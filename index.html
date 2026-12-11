@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StockMan app preview</title>
+<meta name="claude:search" content="A clickable mobile-app preview of StockMan, a cattle herd management app for farmers. Sign in, browse a herd list, open an animal's record with weights, breeds, treatments and pregnancy, add new cattle and manage farms and camps. Looks like an Android Material app in dark green and beige, shown inside a phone frame on wide screens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block" rel="stylesheet">
+<style>
+/* VOICE: a shipped farm app, practical and warm, no marketing.
+   IDEA: the herd book a farmer keeps in the bakkie, turned into an Android app.
+   PICTURE: the phone itself, running the app; on wide screens a short guide beside it.
+   COLOUR and TYPE: StockMan's own dark green #354422 and beige #EFE1CB, Roboto like Flutter, Roboto Slab for the name.
+   LAYOUT: phone frame centred on desktop, full screen on a phone. */
+:root{color-scheme:light;--g:#354422;--g2:#4d6332;--lg:#8bc34a;--b:#efe1cb;--b2:#f7eedf;--ink:#1d2414;--mut:#5d6650;--card:#fffaf1;--line:#d9c9ad;--red:#b3261e;--amber:#c77700;--out:#2b3320}
+:root[data-theme=dark]{--out:#141810}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--out);color:var(--ink);font:15px/1.45 Roboto,system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;gap:56px;padding:24px}
+.ms{font-family:'Material Symbols Rounded';font-size:24px;line-height:1;font-weight:normal;font-style:normal;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;user-select:none}
+.fill{font-variation-settings:'FILL' 1}
+.guide{max-width:340px;color:#e9e2d3}
+.guide h1{font:700 40px/1.05 'Roboto Slab',serif;margin:0 0 12px;color:var(--b)}
+.guide p{margin:0 0 14px;color:#cfc6b4}
+.guide h2{font-size:13px;font-weight:500;color:#a9b48f;margin:22px 0 8px}
+.guide ul{margin:0;padding-left:18px;color:#e9e2d3}.guide li{margin:4px 0}
+.guide small{display:block;margin-top:22px;color:#8f977f}
+.phone{width:390px;height:min(844px,calc(100vh - 48px));border-radius:44px;background:#0d0f0a;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.45);flex:none}
+.scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:var(--b)}
+@media(max-width:860px){.guide{display:none}body{padding:0;display:block}.phone{width:100%;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none}.scr{border-radius:0}}
+.status{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:13px;font-weight:500;color:var(--g)}
+.view{position:absolute;inset:34px 0 0 0;display:flex;flex-direction:column;background:var(--b);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.view.push{transform:translateX(100%)}.view.in{transform:none}
+@media(prefers-reduced-motion:reduce){.view{transition:none}}
+.bar{display:flex;align-items:center;gap:4px;padding:6px 8px 6px 16px;min-height:60px}
+.bar h2{flex:1;margin:0;font:700 22px/1.2 'Roboto Slab',serif;color:#064108;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar.sub{padding-left:4px}.bar.sub h2{font:500 20px Roboto,sans-serif;color:var(--ink)}
+.ib{width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--g);display:grid;place-items:center;cursor:pointer}
+.ib:hover{background:rgba(53,68,34,.08)}
+button,input,select,textarea{font:inherit}
+.body{flex:1;overflow-y:auto;padding:4px 12px 100px;scrollbar-width:none}.body::-webkit-scrollbar{display:none}
+.nav{display:flex;background:var(--g);height:72px;padding-bottom:4px;flex:none}
+.nav button{flex:1;border:0;background:none;color:#8bc34a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font-size:11px}
+.nav button span.ms{width:58px;height:30px;border-radius:15px;display:grid;place-items:center;transition:background .2s}
+.nav button.on{color:var(--b)}.nav button.on span.ms{background:rgba(239,225,203,.16);font-variation-settings:'FILL' 1}
+.fab{position:absolute;right:16px;bottom:88px;height:56px;padding:0 20px 0 16px;border:0;border-radius:16px;background:var(--g);color:var(--b);display:flex;align-items:center;gap:10px;font-weight:500;box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer}
+.sub-fab{bottom:20px}
+.tile{display:flex;align-items:center;gap:14px;background:var(--g);color:#fff;border-radius:12px;padding:12px 14px;margin:6px 0;cursor:pointer;user-select:none}
+.tile .ms{color:#cfe3a8}.tile .t{flex:1}.tile b{font-weight:500;font-size:16px;display:flex;align-items:center;gap:8px}
+.tile .s{display:flex;justify-content:space-between;font-size:13px;color:#d8dfc8}
+.tile.sel{background:var(--g2);outline:2px solid var(--lg)}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.5)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;height:34px;padding:0 12px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.chip.on{background:#d7e8bd;border-color:#9fbf72}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:28px;padding:0 14px;height:48px;margin:0 0 10px;border:1px solid var(--line)}
+.search input{flex:1;border:0;background:none;outline:0;font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px}
+.sh{font-size:14px;font-weight:700;color:var(--g);margin:16px 4px 8px}
+.sum{background:var(--g);color:var(--b);border-radius:16px;padding:16px;margin-bottom:6px}
+.sum .tag{font:700 28px 'Roboto Slab',serif;display:flex;align-items:center;gap:10px}
+.sum .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.sum .row div{background:rgba(239,225,203,.12);border-radius:10px;padding:8px 10px}
+.sum small{display:block;font-size:12px;color:#c9d1b3}.sum strong{font-weight:500}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #eadfca}.kv:last-child{border:0}
+.kv span{color:var(--mut)}.kv b{font-weight:500;text-align:right}
+.bbar{height:10px;border-radius:5px;background:#e8dcc5;overflow:hidden;margin:4px 0 10px}.bbar i{display:block;height:100%;background:var(--g2)}
+.fld{display:block;margin:0 0 12px}
+.fld label{display:block;font-size:12px;color:var(--mut);margin:0 0 4px 4px}
+.fld input,.fld select,.fld textarea{width:100%;height:50px;border:1px solid #b9a988;border-radius:8px;background:#fffdf8;padding:0 12px;font-size:16px;color:var(--ink)}
+.fld textarea{height:80px;padding:10px 12px;resize:none}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--g);border-color:transparent}
+.seg{display:flex;border:1px solid #8a9a6c;border-radius:22px;overflow:hidden;margin:0 0 12px}
+.seg button{flex:1;height:42px;border:0;background:#fffdf8;border-right:1px solid #8a9a6c;cursor:pointer;font-size:14px}
+.seg button:last-child{border:0}.seg button.on{background:#8bc34a;color:#fff;font-weight:500}
+.btn{height:48px;border:0;border-radius:24px;padding:0 22px;background:var(--g);color:var(--b);font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn.ghost{background:none;color:var(--g);border:1px solid #8a9a6c}
+.btn.w{width:100%}
+.ext{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #eadfca}.ext:last-child{border:0}
+.ext .ms{color:var(--g)}.ext div{flex:1}.ext small{display:block;color:var(--mut)}
+.plan{display:flex;gap:10px;align-items:flex-start;background:#fff3d6;border:1px solid #e9c97a;color:#5a4300;border-radius:12px;padding:10px 12px;font-size:13px;margin:0 0 12px}
+.act{display:flex;align-items:center;gap:14px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 10px;cursor:pointer;text-align:left;color:var(--ink)}
+.act .ms{font-size:36px;color:var(--g)}.act b{display:block;font-weight:500;font-size:16px}.act small{color:var(--mut)}
+.pill{font-size:11px;border-radius:10px;padding:2px 8px;background:#fff3d6;color:#7a5a00;border:1px solid #e9c97a;margin-left:auto;flex:none}
+.pill.ok{background:#dcedc8;color:#2e4a12;border-color:#a5c77b}
+.av{width:96px;height:96px;border-radius:50%;background:var(--g);color:var(--b);display:grid;place-items:center;font:700 34px 'Roboto Slab',serif;margin:6px auto 10px;position:relative}
+.av .ms{position:absolute;right:-2px;bottom:-2px;background:var(--lg);color:#fff;border-radius:50%;padding:6px;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stats button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;cursor:pointer;color:var(--ink)}
+.stats b{display:block;font:700 24px 'Roboto Slab',serif;color:var(--g)}.stats small{color:var(--mut)}
+.map{height:180px;border-radius:12px;position:relative;overflow:hidden;background:#c9d8a6;border:1px solid var(--line)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.35);display:none;align-items:flex-end;z-index:20}
+.scrim.on{display:flex}
+.sheet{background:var(--b2);width:100%;border-radius:24px 24px 0 0;padding:10px 18px 22px;max-height:85%;overflow:auto}
+.sheet:before{content:'';display:block;width:36px;height:4px;border-radius:2px;background:#b9a988;margin:0 auto 14px}
+.sheet h3{margin:0 0 6px;font:500 20px Roboto}.sheet p{margin:0 0 12px;color:var(--mut)}
+.dlg{background:var(--b2);margin:auto;width:86%;border-radius:28px;padding:22px}
+.dlg h3{margin:0 0 10px;font:500 22px Roboto}.dlg p{margin:0 0 18px;color:var(--mut)}
+.dlg .row{display:flex;justify-content:flex-end;gap:8px}
+.tbtn{border:0;background:none;color:var(--g);font-weight:500;height:40px;padding:0 12px;border-radius:20px;cursor:pointer}
+.toast{position:absolute;left:16px;right:16px;bottom:156px;background:#30332b;color:#f2efe6;border-radius:8px;padding:14px 16px;font-size:14px;z-index:30;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.login{padding:40px 24px;display:flex;flex-direction:column;justify-content:center;height:100%;overflow:auto}
+.logo{width:92px;height:92px;border-radius:24px;background:var(--g);display:grid;place-items:center;margin:0 auto 18px}
+.login h1{text-align:center;font:700 28px 'Roboto Slab',serif;color:#064108;margin:0}
+.login p.c{text-align:center;color:var(--mut);margin:4px 0 28px}
+.or{display:flex;align-items:center;gap:10px;color:var(--mut);margin:16px 0;font-size:13px}.or:before,.or:after{content:'';flex:1;height:1px;background:#c9b896}
+.demo{text-align:center;font-size:12px;color:var(--mut);margin-top:20px}
+.empty{text-align:center;color:var(--mut);padding:40px 20px}
+.chart{height:120px;margin:6px 0 4px}
+.chart svg{width:100%;height:100%;display:block}
+</style>
+</head>
+<body>
+<aside class="guide">
+  <h1>StockMan</h1>
+  <p>A herd book in your pocket. Farmers keep every animal's record on their phone: tag, breed, weights, treatments, calving and where it grazes.</p>
+  <h2>Built in the app today</h2>
+  <ul><li>Email and Google sign-in</li><li>Herd list, search and multi-delete</li><li>Add cattle with breed mix and documents</li><li>Full animal record with editing</li><li>Profile, farms and camps with GPS location</li></ul>
+  <h2>Planned, shown as previews</h2>
+  <ul><li>Activities: weigh, treat, wean, groups, grazing</li><li>Change log of every edit</li><li>Herd statistics</li></ul>
+  <small>Click through the phone. All data is made up. Nothing is saved.</small>
+</aside>
+<div class="phone"><div class="scr" id="scr">
+  <div class="status"><span id="clock">9:41</span><span><span class="ms" style="font-size:16px">signal_cellular_alt</span> <span class="ms" style="font-size:16px">battery_5_bar</span></span></div>
+  <div id="views"></div>
+  <div class="scrim" id="scrim"></div>
+  <div class="toast" id="toast"></div>
+</div></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I=(n,f)=>`<span class="ms${f?' fill':''}">${n}</span>`;
+const today=new Date(2026,11,11);
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=s=>s?D(s).toLocaleDateString('en-ZA',{day:'numeric',month:'short',year:'numeric'}):'Not set';
+const age=s=>{if(!s)return 'Unknown';const b=D(s);let m=(today.getFullYear()-b.getFullYear())*12+today.getMonth()-b.getMonth();return m<24?m+' mo':Math.floor(m/12)+' yr '+(m%12)+' mo'};
+const COL={Yellow:'#f2c230',Orange:'#ef7d22',Red:'#d63b2f',Blue:'#2f6fd6',Green:'#3e9b3e',White:'#ffffff'};
+const BREEDS=['Afrikaner','Angus','Bonsmara','Brahman','Brangus','Charolais','Drakensberger','Hereford','Jersey','Limousin','Nguni','Simmental','Sussex','Holstein'];
+
+const farmer={name:'Pieter',surname:'Marais',email:'pieter@rietvleiboerdery.co.za',phone:'082 555 0147'};
+const farms=[{id:'f1',name:'Rietvlei',type:'Beef cattle',size:840,loc:'-33.62, 19.01'},{id:'f2',name:'Kleinberg',type:'Mixed',size:310,loc:'-33.71, 18.94'}];
+const camps=[{id:'c1',farm:'f1',name:'Rivierkamp',size:120,loc:'-33.618, 19.012'},{id:'c2',farm:'f1',name:'Bergkamp',size:210,loc:'-33.629, 19.021'},{id:'c3',farm:'f1',name:'Koeikamp',size:65,loc:'-33.611, 19.004'},{id:'c4',farm:'f2',name:'Noordkamp',size:150,loc:'-33.705, 18.939'}];
+let cattle=[
+ {id:1,tag:'RV-0412',col:'Yellow',sex:'Cow',status:'Active',preg:'Pregnant',group:'Breeding cows',camp:'c1',birth:'2020-09-14',wean:'2021-04-02',ww:212,breed:{Bonsmara:75,Nguni:25},w:[['2025-06-10',468],['2025-10-02',482],['2026-03-15',495],['2026-09-20',511]],t:[['2026-09-20','Multimin','6 ml','Pre-mating'],['2026-03-15','Lumpy skin vaccine','2 ml','Annual']],docs:['RV-0412 branding certificate.pdf'],note:'Calm temperament, good mother. Calved twice without help.'},
+ {id:2,tag:'RV-0415',col:'Yellow',sex:'Cow',status:'Active',preg:'Open',group:'Breeding cows',camp:'c1',birth:'2019-10-02',wean:'2020-05-11',ww:198,breed:{Bonsmara:100},w:[['2025-10-02',455],['2026-03-15',470],['2026-09-20',476]],t:[['2026-03-15','Lumpy skin vaccine','2 ml','Annual']],docs:[],note:''},
+ {id:3,tag:'RV-0520',col:'Orange',sex:'Heifer',status:'Active',preg:'Pregnant',group:'Heifers 2024',camp:'c2',birth:'2024-08-21',wean:'2025-03-30',ww:224,breed:{Bonsmara:50,Angus:50},w:[['2025-03-30',224],['2025-10-02',301],['2026-03-15',352],['2026-09-20',389]],t:[['2025-10-02','Brucellosis S19','2 ml','Heifer vaccination']],docs:['RV-0520 brand photo.jpg'],note:'First calf expected Feb 2027.'},
+ {id:4,tag:'RV-0521',col:'Orange',sex:'Heifer',status:'Active',preg:'Unknown',group:'Heifers 2024',camp:'c2',birth:'2024-09-03',wean:'2025-04-10',ww:209,breed:{Nguni:100},w:[['2025-04-10',209],['2026-03-15',331],['2026-09-20',360]],t:[],docs:[],note:''},
+ {id:5,tag:'RV-0003',col:'Red',sex:'Bull',status:'Active',preg:'Unknown',group:'Bulls',camp:'c3',birth:'2018-11-19',wean:'2019-06-01',ww:241,breed:{Bonsmara:100},w:[['2025-10-02',892],['2026-09-20',915]],t:[['2026-08-01','Breeding soundness exam','','Passed, vet Dr Louw']],docs:['Bull RV-0003 SA Stud Book.pdf'],note:'Herd sire. Stud registered.'},
+ {id:6,tag:'RV-0611',col:'Blue',sex:'Calf',status:'Active',preg:'Unknown',group:'Calves 2026',camp:'c1',birth:'2026-08-30',wean:'',ww:null,breed:{Bonsmara:88,Nguni:12},w:[['2026-08-30',34],['2026-10-28',96]],t:[['2026-10-28','Dip (tick control)','','Whole camp']],docs:[],note:'Dam RV-0412.'},
+ {id:7,tag:'RV-0612',col:'Blue',sex:'Calf',status:'Active',preg:'Unknown',group:'Calves 2026',camp:'c1',birth:'2026-09-06',wean:'',ww:null,breed:{Bonsmara:100},w:[['2026-09-06',36],['2026-10-28',91]],t:[],docs:[],note:''},
+ {id:8,tag:'RV-0388',col:'Green',sex:'Steer',status:'Sold',preg:'Unknown',group:'Weaners 2025',camp:'c2',birth:'2025-01-12',wean:'2025-08-15',ww:231,breed:{Bonsmara:50,Simmental:50},w:[['2025-08-15',231],['2026-04-20',388]],t:[],docs:[],note:'Sold at Caledon auction, Apr 2026.'},
+ {id:9,tag:'RV-0291',col:'Yellow',sex:'Cow',status:'Dead',preg:'Unknown',group:'Breeding cows',camp:'c2',birth:'2015-07-07',wean:'',ww:null,breed:{Afrikaner:100},w:[['2025-06-10',430]],t:[],docs:[],note:'Old age, Jul 2026.'},
+ {id:10,tag:'RV-0430',col:'Yellow',sex:'Cow',status:'Active',preg:'Pregnant',group:'Breeding cows',camp:'c1',birth:'2021-02-18',wean:'2021-09-20',ww:205,breed:{Bonsmara:75,Hereford:25},w:[['2026-03-15',462],['2026-09-20',480]],t:[['2026-09-20','Multimin','6 ml','Pre-mating']],docs:[],note:''},
+];
+const S={tab:0,stack:[],filter:'All',q:'',sel:new Set(),edit:false,farm:'f1',camp:'c1'};
+const lastW=c=>c.w.length?c.w[c.w.length-1][1]:null;
+const campName=id=>(camps.find(c=>c.id===id)||{}).name||'—';
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
+
+/* ---------- screens ---------- */
+const NAV=[['home','My herd'],['checklist','Activities'],['history','Change log'],['query_stats','Stats'],['account_circle','Profile']];
+function login(){return `<div class="login"><div class="logo">${I('pets',1).replace('class="ms','style="font-size:52px;color:#efe1cb" class="ms')}</div>
+<h1>Welcome to StockMan</h1><p class="c">Sign in to continue</p>
+<div class="fld"><label>Email</label><input id="le" value="${esc(farmer.email)}" inputmode="email"></div>
+<div class="fld"><label>Password</label><input type="password" value="••••••••"></div>
+<button class="btn w" data-a="signin">Login</button>
+<button class="tbtn" style="margin:8px auto 0;display:block" data-a="register">Don't have an account? Register</button>
+<div class="or">or</div><button class="btn ghost w" data-a="signin"><b style="font:700 18px Roboto;color:#4285f4">G</b> Sign in with Google</button>
+<p class="demo">Demo: any button signs you in as a sample farmer.</p></div>`}
+
+function herd(){
+ const fs=['All','Cow','Heifer','Bull','Calf','Steer','Sold / dead'];
+ let list=cattle.filter(c=>S.filter==='All'?c.status==='Active'||true:S.filter==='Sold / dead'?c.status!=='Active':c.sex===S.filter&&c.status==='Active');
+ if(S.q)list=list.filter(c=>(c.tag+' '+c.group+' '+Object.keys(c.breed).join(' ')).toLowerCase().includes(S.q.toLowerCase()));
+ const sm=S.sel.size>0;
+ return `<div class="bar"><h2>${sm?S.sel.size+' selected':'StockMan'}</h2>${sm?`<button class="ib" data-a="clearsel" aria-label="Cancel">${I('close')}</button><button class="ib" data-a="del" aria-label="Delete">${I('delete')}</button>`:`<button class="ib" data-a="farmpick" aria-label="Switch farm">${I('agriculture')}</button>`}</div>
+ <div class="body"><div class="search">${I('search')}<input id="q" placeholder="Search tag, group or breed" value="${esc(S.q)}"></div>
+ <div class="chips">${fs.map(f=>`<button class="chip${S.filter===f?' on':''}" data-f="${f}">${S.filter===f?I('check'):''}${f}</button>`).join('')}</div>
+ <div style="font-size:12px;color:var(--mut);margin:0 4px 4px">${esc(farms.find(f=>f.id===S.farm).name)} · ${list.length} animals · long-press to select</div>
+ ${list.length?list.map(c=>`<div class="tile${S.sel.has(c.id)?' sel':''}" data-c="${c.id}">${I('pets')}<div class="t"><b>${esc(c.tag)} <i class="dot" style="background:${COL[c.col]}"></i></b><div class="s"><span>${esc(c.status==='Active'?c.sex:c.status)}</span><span>${esc(c.group||'Born: '+c.birth.slice(0,4))}</span></div></div>${sm?I(S.sel.has(c.id)?'check_box':'check_box_outline_blank'):''}</div>`).join(''):`<div class="empty">${I('search_off')}<p>No cattle found!</p></div>`}
+ </div><button class="fab" data-a="add">${I('add')} Add cattle</button>`}
+
+function activities(){
+ const a=[['scale','Weigh','Record weights for a group in the crush, one tag after another.'],['medical_services','Treatment','Log a dose or vaccine for one animal or a whole camp.'],['upgrade','Upgrade calf','Move a calf to heifer, steer or bull when it grows up.'],['all_inclusive','Wean calves','Set wean date and wean weight for this season\'s calves.'],['view_compact','Manage groups','Create groups and move animals between them.'],['grass','Grazing management','Track which camp the herd is in and how long it has rested.']];
+ return `<div class="bar"><h2>Activities</h2><button class="ib">${I('search')}</button></div><div class="body">
+ <div class="plan">${I('construction')}<div>These buttons exist in the app but don't do anything yet. Tap one to see what it is meant to do.</div></div>
+ ${a.map(x=>`<button class="act" data-act="${x[1]}">${I(x[0])}<div><b>${x[1]}</b><small>${x[2]}</small></div><span class="pill">Planned</span></button>`).join('')}</div>`}
+
+function changelog(){
+ const e=[['scale','RV-0412 weighed 511 kg','20 Sep 2026 · Bergkamp crush'],['medical_services','Multimin given to 2 cows','20 Sep 2026'],['add_circle','RV-0612 added (calf)','6 Sep 2026'],['add_circle','RV-0611 added (calf)','30 Aug 2026'],['sell','RV-0388 marked sold','20 Apr 2026'],['edit','RV-0520 pregnancy set to Pregnant','15 Mar 2026']];
+ return `<div class="bar"><h2>Change log</h2></div><div class="body"><div class="plan">${I('construction')}<div>Planned. The app shows "Coming soon" here. Idea: every change to the herd in one timeline, so the family can see who did what.</div></div>
+ <div class="card">${e.map(x=>`<div class="ext">${I(x[0])}<div>${x[1]}<small>${x[2]}</small></div></div>`).join('')}</div></div>`}
+
+function stats(){
+ const act=cattle.filter(c=>c.status==='Active');
+ const by={};act.forEach(c=>by[c.sex]=(by[c.sex]||0)+1);const mx=Math.max(...Object.values(by));
+ const preg=act.filter(c=>c.preg==='Pregnant').length,fem=act.filter(c=>c.sex==='Cow'||c.sex==='Heifer').length;
+ return `<div class="bar"><h2>Stats</h2></div><div class="body"><div class="plan">${I('construction')}<div>Planned. The app shows "Coming soon" here. This is a sketch of the insights it could give.</div></div>
+ <div class="stats"><button><b>${act.length}</b><small>Active</small></button><button><b>${preg}/${fem}</b><small>Pregnant</small></button><button><b>+0.43</b><small>kg/day ADG</small></button></div>
+ <div class="sh">Herd by type</div><div class="card">${Object.entries(by).map(([k,v])=>`<div style="display:flex;justify-content:space-between"><span>${k}</span><b style="font-weight:500">${v}</b></div><div class="bbar"><i style="width:${v/mx*100}%"></i></div>`).join('')}</div>
+ <div class="sh">Average cow weight</div><div class="card"><div class="chart">${spark([['Jun 25',461],['Oct 25',469],['Mar 26',476],['Sep 26',489]],'kg')}</div></div>
+ <div class="sh">Calving due</div><div class="card"><div class="ext">${I('event')}<div>RV-0412<small>Expected 3 Mar 2027</small></div></div><div class="ext">${I('event')}<div>RV-0520 (first calf)<small>Expected 18 Feb 2027</small></div></div><div class="ext">${I('event')}<div>RV-0430<small>Expected 22 Mar 2027</small></div></div></div></div>`}
+
+function profile(){
+ const fc=camps.filter(c=>c.farm===S.farm).length;
+ return `<div class="bar"><h2>Profile</h2><button class="ib" data-a="editprof" aria-label="Edit">${I('edit')}</button><button class="ib" data-a="logout" aria-label="Log out">${I('logout')}</button></div><div class="body">
+ <div class="av">PM${I('photo_camera')}</div><div style="text-align:center;font:500 20px Roboto">${esc(farmer.name+' '+farmer.surname)}</div><div style="text-align:center;color:var(--mut)">${esc(farmer.email)}</div>
+ <div class="stats"><button data-a="farms"><b>${farms.length}</b><small>Farms</small></button><button data-a="camps"><b>${camps.length}</b><small>Camps</small></button><button data-a="tab0"><b>${cattle.length}</b><small>Cattle</small></button></div>
+ <div class="card"><div class="ext">${I('call')}<div>Phone<small>${esc(farmer.phone)}</small></div></div><div class="ext">${I('mail')}<div>Email<small>${esc(farmer.email)}</small></div></div></div>
+ <div class="sh">My farms</div>${farms.map(f=>`<div class="tile" data-farm="${f.id}">${I('agriculture')}<div class="t"><b>${esc(f.name)}</b><div class="s"><span>${esc(f.type)} · ${f.size} ha</span><span>${camps.filter(c=>c.farm===f.id).length} camps</span></div></div>${I('chevron_right')}</div>`).join('')}
+ <button class="btn ghost w" style="margin-top:8px" data-a="addfarm">${I('add')} Add farm</button></div>`}
+
+function cattleInfo(c){
+ const e=S.edit;
+ const F=(l,k,v,t='text')=>e?`<div class="fld"><label>${l}</label><input data-k="${k}" type="${t}" value="${esc(v??'')}"></div>`:`<div class="kv"><span>${l}</span><b>${esc(v||'Not set')}</b></div>`;
+ const Sel=(l,k,v,o)=>e?`<div class="fld"><label>${l}</label><select data-k="${k}">${o.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('')}</select></div>`:`<div class="kv"><span>${l}</span><b>${esc(v)}</b></div>`;
+ return `<div class="bar sub"><button class="ib" data-a="back" aria-label="Back">${I('arrow_back')}</button><h2>${esc(c.tag)}</h2>${e?`<button class="tbtn" data-a="canceledit">Cancel</button><button class="tbtn" data-a="saveedit">Save</button>`:`<button class="ib" data-a="edit" aria-label="Edit">${I('edit')}</button>`}</div>
+ <div class="body"><div class="sum"><div class="tag">${esc(c.tag)} <i class="dot" style="background:${COL[c.col]};width:16px;height:16px"></i><span class="pill ${c.status==='Active'?'ok':''}" style="font:500 12px Roboto">${esc(c.status)}</span></div>
+ <div class="row"><div><small>Age</small><strong>${age(c.birth)}</strong></div><div><small>Sex</small><strong>${esc(c.sex)}</strong></div><div><small>Weight</small><strong>${lastW(c)??'—'} kg</strong></div></div></div>
+ <div class="sh">Identification</div><div class="card">${F('Tag number','tag',c.tag)}${Sel('Tag colour','col',c.col,Object.keys(COL))}${Sel('Sex','sex',c.sex,['Cow','Heifer','Bull','Steer','Calf'])}${F('Group','group',c.group)}${Sel('Camp','camp',campName(c.camp),camps.map(x=>x.name))}</div>
+ <div class="sh">Breed composition</div><div class="card">${Object.entries(c.breed).map(([b,p])=>`<div style="display:flex;justify-content:space-between"><span>${b}</span><b style="font-weight:500">${p}%</b></div><div class="bbar"><i style="width:${p}%"></i></div>`).join('')}${e?`<button class="tbtn" data-a="addbreed">${I('add')} Add breed</button>`:''}</div>
+ <div class="sh">Birth and weaning</div><div class="card">${F('Birth date','birth',e?c.birth:fmt(c.birth),e?'date':'text')}<div class="kv"><span>Age</span><b>${age(c.birth)}</b></div>${F('Wean date','wean',e?c.wean:fmt(c.wean),e?'date':'text')}${F('Wean weight (kg)','ww',c.ww,'number')}</div>
+ <div class="sh">Status</div><div class="card">${Sel('Status','status',c.status,['Active','Sold','Dead'])}${c.sex==='Cow'||c.sex==='Heifer'?Sel('Pregnancy status','preg',c.preg,['Unknown','Open','Pregnant']):''}</div>
+ <div class="sh">Weight history</div><div class="card">${c.w.length>1?`<div class="chart">${spark(c.w.map(x=>[fmt(x[0]).replace(/^\d+ /,''),x[1]]),'kg')}</div>`:''}${c.w.slice().reverse().map(x=>`<div class="kv"><span>${fmt(x[0])}</span><b>${x[1]} kg</b></div>`).join('')}</div>
+ <div class="sh">Treatment history</div><div class="card">${c.t.length?c.t.map(x=>`<div class="ext">${I('vaccines')}<div>${esc(x[1])}${x[2]?' · '+esc(x[2]):''}<small>${fmt(x[0])}${x[3]?' · '+esc(x[3]):''}</small></div></div>`).join(''):'<div style="color:var(--mut)">No treatments recorded.</div>'}</div>
+ <div class="sh">Branding documents</div><div class="card">${c.docs.length?c.docs.map(d=>`<div class="ext">${I(d.endsWith('.pdf')?'picture_as_pdf':'image')}<div>${esc(d)}<small>Tap to open</small></div>${I('open_in_new')}</div>`).join(''):'<div style="color:var(--mut)">No documents uploaded.</div>'}${e?`<button class="tbtn" data-a="adddoc">${I('upload_file')} Add document</button>`:''}</div>
+ <div class="sh">Notes</div><div class="card">${e?`<div class="fld" style="margin:0"><textarea data-k="note">${esc(c.note)}</textarea></div>`:`<div>${esc(c.note)||'<span style="color:var(--mut)">No notes.</span>'}</div>`}</div></div>`}
+
+let draft;
+function addCattle(){
+ const d=draft;
+ const seg=(k,o)=>`<div class="seg">${o.map(x=>`<button data-seg="${k}" data-v="${x}" class="${d[k]===x?'on':''}">${x}</button>`).join('')}</div>`;
+ return `<div class="bar sub"><button class="ib" data-a="back" aria-label="Back">${I('arrow_back')}</button><h2>Add cattle</h2></div>
+ <div class="body"><div class="fld"><label>Tag number *</label><input id="ntag" placeholder="e.g. RV-0613" value="${esc(d.tag)}"></div>
+ <div class="fld"><label>Tag colour</label><select id="ncol">${Object.keys(COL).map(x=>`<option${x===d.col?' selected':''}>${x}</option>`).join('')}</select></div>
+ <label style="font-size:12px;color:var(--mut);margin-left:4px">Sex</label>${seg('sex',['Cow','Heifer','Bull','Steer','Calf'])}
+ <label style="font-size:12px;color:var(--mut);margin-left:4px">Status</label>${seg('status',['Active','Sold','Dead'])}
+ <div class="fld"><label>Birth date</label><input id="nbirth" type="date" value="${d.birth}"></div>
+ <div class="fld"><label>Weight (kg)</label><input id="nw" type="number" placeholder="e.g. 35" value="${esc(d.w)}"></div>
+ <div class="fld"><label>Group</label><input id="ngroup" placeholder="e.g. Calves 2026" value="${esc(d.group)}"></div>
+ <div class="fld"><label>Camp</label><select id="ncamp">${camps.filter(c=>c.farm===S.farm).map(c=>`<option value="${c.id}"${c.id===d.camp?' selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
+ <div class="sh" style="margin-left:0">Breed composition</div><div class="card">${Object.keys(d.breed).length?Object.entries(d.breed).map(([b,p])=>`<div style="display:flex;justify-content:space-between"><span>${b}</span><b style="font-weight:500">${p}%</b></div><div class="bbar"><i style="width:${p}%"></i></div>`).join(''):'<div style="color:var(--mut)">No breeds added. Total must come to 100%.</div>'}<button class="tbtn" data-a="addbreed">${I('add')} Add breed</button></div>
+ <div class="card"><div class="ext">${I('upload_file')}<div>Add documents (PDF, JPG, PNG)<small>${d.docs?d.docs+' file(s) added':'Branding certificate or brand photo'}</small></div><button class="tbtn" data-a="adddoc">Choose</button></div></div>
+ <div class="fld"><label>Notes</label><textarea id="nnote"></textarea></div>
+ <button class="btn w" data-a="savenew">${I('save')} Save cattle</button></div>`}
+
+function farmMgmt(){return `<div class="bar sub"><button class="ib" data-a="back">${I('arrow_back')}</button><h2>Farms</h2></div><div class="body">
+ ${farms.map(f=>`<div class="card"><div style="display:flex;align-items:center;gap:10px">${I('agriculture')}<b style="flex:1;font-weight:500;font-size:17px">${esc(f.name)}</b>${S.farm===f.id?'<span class="pill ok">Current</span>':`<button class="tbtn" data-use="${f.id}">Use</button>`}</div>
+ <div class="kv"><span>Type</span><b>${esc(f.type)}</b></div><div class="kv"><span>Size</span><b>${f.size} ha</b></div><div class="kv"><span>Location</span><b>${f.loc}</b></div><div class="kv"><span>Camps</span><b>${camps.filter(c=>c.farm===f.id).map(c=>c.name).join(', ')}</b></div></div>`).join('')}
+ </div><button class="fab sub-fab" data-a="addfarm">${I('add')} Add farm</button>`}
+
+function campMgmt(){return `<div class="bar sub"><button class="ib" data-a="back">${I('arrow_back')}</button><h2>Camps · ${esc(farms.find(f=>f.id===S.farm).name)}</h2></div><div class="body">
+ ${camps.filter(c=>c.farm===S.farm).map(c=>`<div class="tile" data-camp="${c.id}">${I('fence')}<div class="t"><b>${esc(c.name)}</b><div class="s"><span>${c.size} ha</span><span>${cattle.filter(x=>x.camp===c.id&&x.status==='Active').length} head</span></div></div>${I('more_vert')}</div>`).join('')}
+ </div><button class="fab sub-fab" data-a="addcamp">${I('add')} Add camp</button>`}
+
+function campForm(c){c=c||{name:'',size:'',loc:'-33.620, 19.015'};return `<div class="bar sub"><button class="ib" data-a="back">${I('arrow_back')}</button><h2>${c.id?'Edit camp':'New camp'}</h2></div><div class="body">
+ <div class="fld"><label>Camp name</label><input placeholder="e.g. North Pasture, Camp 1" value="${esc(c.name)}"></div>
+ <div class="fld"><label>Size (ha)</label><input type="number" placeholder="e.g. 50" value="${esc(c.size)}"></div>
+ <label style="font-size:12px;color:var(--mut);margin-left:4px">Camp location · tap the map to move the pin</label>
+ <div class="map" id="map" style="margin:4px 0 6px"><svg viewBox="0 0 300 180" preserveAspectRatio="none"><path d="M0 120 C60 100 90 140 150 118 S250 90 300 110 V180 H0Z" fill="#b5c98d"/><path d="M0 70 C80 60 120 30 300 40" stroke="#7fa7c9" stroke-width="6" fill="none"/><path d="M40 0 L70 180 M180 0 L210 180 M0 140 L300 150" stroke="#e8e1c8" stroke-width="2" stroke-dasharray="4 4" fill="none"/></svg><span class="ms fill" id="pin" style="position:absolute;left:50%;top:45%;transform:translate(-50%,-100%);color:#b3261e;font-size:36px">location_on</span></div>
+ <div style="font-size:13px;color:var(--mut);margin:0 4px 14px" id="coords">${c.loc}</div>
+ <button class="btn ghost w" data-a="gps" style="margin-bottom:10px">${I('my_location')} Use my current location</button>
+ <button class="btn w" data-a="savecamp">${I('save')} Save camp</button></div>`}
+
+function editProfile(){return `<div class="bar sub"><button class="ib" data-a="back">${I('arrow_back')}</button><h2>Edit profile</h2></div><div class="body">
+ <div class="av">PM${I('photo_camera')}</div>
+ <div class="fld"><label>Name</label><input id="pn" value="${esc(farmer.name)}"></div><div class="fld"><label>Surname</label><input id="ps" value="${esc(farmer.surname)}"></div>
+ <div class="fld"><label>Phone</label><input id="pp" value="${esc(farmer.phone)}"></div><div class="fld"><label>Email</label><input value="${esc(farmer.email)}" disabled><small style="color:var(--mut);margin-left:4px">Email cannot be changed</small></div>
+ <button class="btn w" data-a="saveprof">Save</button></div>`}
+
+/* ---------- chart ---------- */
+function spark(pts,u){const W=320,H=110,p=22,vs=pts.map(x=>x[1]),mn=Math.min(...vs),mx=Math.max(...vs),r=mx-mn||1;
+ const X=i=>p+i*(W-2*p)/(pts.length-1||1),Y=v=>H-22-(v-mn)/r*(H-44);
+ const path=pts.map((x,i)=>(i?'L':'M')+X(i)+' '+Y(x[1])).join(' ');
+ return `<svg viewBox="0 0 ${W} ${H}"><path d="${path} L${X(pts.length-1)} ${H-22} L${X(0)} ${H-22}Z" fill="#8bc34a" opacity=".18"/><path d="${path}" fill="none" stroke="#4d6332" stroke-width="2.5"/>${pts.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x[1])}" r="3.5" fill="#354422"/><text x="${X(i)}" y="${Y(x[1])-8}" font-size="10" text-anchor="middle" fill="#354422">${x[1]}</text><text x="${X(i)}" y="${H-6}" font-size="9" text-anchor="middle" fill="#5d6650">${esc(x[0])}</text>`).join('')}</svg>`}
+
+/* ---------- rendering ---------- */
+const views=$('#views');
+function render(){
+ if(S.login===undefined)S.login=true;
+ if(S.login){views.innerHTML=`<div class="view in">${login()}</div>`;return}
+ const tabs=[herd,activities,changelog,stats,profile];
+ let h=`<div class="view in" id="base">${tabs[S.tab]()}<nav class="nav">${NAV.map((n,i)=>`<button class="${i===S.tab?'on':''}" data-tab="${i}">${I(n[0])}${n[1]}</button>`).join('')}</nav></div>`;
+ S.stack.forEach((s,i)=>{h+=`<div class="view in" data-depth="${i}">${s()}</div>`});
+ views.innerHTML=h;
+}
+function push(fn){S.stack.push(fn);render();const v=views.lastElementChild;v.classList.remove('in');v.classList.add('push');requestAnimationFrame(()=>requestAnimationFrame(()=>{v.classList.remove('push');v.classList.add('in')}))}
+function pop(){const v=views.lastElementChild;v.classList.add('push');setTimeout(()=>{S.stack.pop();S.edit=false;render()},230)}
+function refreshTop(){if(S.stack.length){const v=views.lastElementChild,st=v.querySelector('.body')?.scrollTop;v.innerHTML=S.stack[S.stack.length-1]();const b=v.querySelector('.body');if(b)b.scrollTop=st}else{const b=$('#base .body'),st=b?.scrollTop;render();const nb=$('#base .body');if(nb)nb.scrollTop=st}}
+
+/* ---------- sheets & dialogs ---------- */
+const scrim=$('#scrim');
+function sheet(h){scrim.innerHTML=`<div class="sheet">${h}</div>`;scrim.classList.add('on')}
+function dialog(h){scrim.innerHTML=`<div class="dlg">${h}</div>`;scrim.classList.add('on');scrim.style.alignItems='center'}
+function close(){scrim.classList.remove('on');scrim.style.alignItems=''}
+scrim.addEventListener('click',e=>{if(e.target===scrim)close()});
+
+let breedTarget=null;
+function breedSheet(target){breedTarget=target;const used=Object.values(target.breed).reduce((a,b)=>a+b,0);
+ sheet(`<h3>Add breed</h3><p>${100-used}% left to assign</p><div class="fld"><label>Select breed</label><select id="bb">${BREEDS.filter(b=>!(b in target.breed)).map(b=>`<option>${b}</option>`).join('')}</select></div><div class="fld"><label>Percentage (%)</label><input id="bp" type="number" value="${100-used}" min="1" max="${100-used}"></div><div class="row" style="display:flex;gap:8px;justify-content:flex-end"><button class="tbtn" data-a="close">Cancel</button><button class="btn" data-a="breedok">Add</button></div>`)}
+
+/* ---------- events ---------- */
+let pressT,pressed=false;
+document.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-c]');if(!t||S.tab!==0||S.stack.length)return;pressed=false;pressT=setTimeout(()=>{pressed=true;const id=+t.dataset.c;S.sel.has(id)?S.sel.delete(id):S.sel.add(id);refreshTop();if(navigator.vibrate)try{navigator.vibrate(20)}catch(_){}},480)});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(pressT)));
+document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-c]'))e.preventDefault()});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;const pos=e.target.selectionStart;refreshTop();const q=$('#q');q.focus();q.setSelectionRange(pos,pos)}});
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-a],[data-tab],[data-c],[data-f],[data-act],[data-seg],[data-farm],[data-use],[data-camp]');if(!el)return;
+ const d=el.dataset;
+ if(d.tab!==undefined){S.tab=+d.tab;S.stack=[];S.sel.clear();render();return}
+ if(d.f){S.filter=d.f;refreshTop();return}
+ if(d.c){if(pressed){pressed=false;return}const id=+d.c;if(S.sel.size){S.sel.has(id)?S.sel.delete(id):S.sel.add(id);refreshTop();return}const c=cattle.find(x=>x.id===id);S.edit=false;push(()=>cattleInfo(c));S.cur=c;return}
+ if(d.act){const m={'Weigh':'Scan or type a tag, enter the weight, next animal. Each weight lands in that animal\'s weight history and feeds the growth stats.','Treatment':'Pick a treatment and dosage, then the animals or a whole camp. Each one gets a line in its treatment history.','Upgrade calf':'When a calf grows up, change it to heifer, steer or bull in one step and move it to its new group.','Wean calves':'Choose this season\'s calves, set the wean date and weigh them. Wean weight shows on each record.','Manage groups':'Create groups such as Breeding cows or Weaners 2026 and move animals between them in bulk.','Grazing management':'See which camp each group is in, move groups between camps and track how long each camp has rested.'};
+  sheet(`<h3>${d.act}</h3><span class="pill" style="display:inline-block;margin:0 0 10px">Planned · not built yet</span><p>${m[d.act]}</p><button class="btn w" data-a="close">Got it</button>`);return}
+ if(d.seg){draft[d.seg]=d.v;keepDraft();refreshTop();return}
+ if(d.farm){S.farm=d.farm;push(farmMgmt);return}
+ if(d.use){S.farm=d.use;S.camp=camps.find(c=>c.farm===d.use).id;S.stack=[];S.tab=0;render();toast('Switched to '+farms.find(f=>f.id===d.use).name);return}
+ if(d.camp){const c=camps.find(x=>x.id===d.camp);sheet(`<h3>${esc(c.name)}</h3><p>${c.size} ha · ${c.loc}</p><button class="btn ghost w" data-a="editcamp" data-id="${c.id}" style="margin-bottom:8px">${I('edit')} Edit</button><button class="btn ghost w" data-a="delcamp" style="color:#b3261e;border-color:#e3a9a5">${I('delete')} Delete</button>`);return}
+ switch(d.a){
+  case 'signin':S.login=false;render();toast('Signed in as '+farmer.name+' '+farmer.surname);break;
+  case 'register':sheet(`<h3>Register</h3><div class="fld"><label>Email</label><input></div><div class="fld"><label>Password</label><input type="password"></div><div class="fld"><label>Confirm password</label><input type="password"></div><button class="btn w" data-a="regok">Register</button>`);break;
+  case 'regok':dialog(`<h3>Check your email</h3><p>We sent a confirmation link. Open it, then sign in.</p><div class="row"><button class="tbtn" data-a="close">OK</button></div>`);break;
+  case 'logout':S.login=true;S.stack=[];S.tab=0;render();break;
+  case 'close':close();break;
+  case 'back':pop();break;
+  case 'tab0':S.tab=0;S.stack=[];render();break;
+  case 'clearsel':S.sel.clear();refreshTop();break;
+  case 'del':dialog(`<h3>Delete cattle</h3><p>Delete ${S.sel.size} selected animal${S.sel.size>1?'s':''}? This can't be undone.</p><div class="row"><button class="tbtn" data-a="close">Cancel</button><button class="tbtn" style="color:#b3261e" data-a="delok">Delete</button></div>`);break;
+  case 'delok':{const n=S.sel.size;cattle=cattle.filter(c=>!S.sel.has(c.id));S.sel.clear();close();refreshTop();toast(n+' deleted');break}
+  case 'farmpick':sheet(`<h3>Farm</h3><p>The herd list shows one farm at a time.</p>${farms.map(f=>`<div class="tile" data-use="${f.id}">${I('agriculture')}<div class="t"><b>${esc(f.name)}</b><div class="s"><span>${f.size} ha</span></div></div>${S.farm===f.id?I('check'):''}</div>`).join('')}`);break;
+  case 'add':draft={tag:'',col:'Blue',sex:'Calf',status:'Active',birth:'2026-12-11',w:'',group:'Calves 2026',camp:S.camp,breed:{},docs:0};push(addCattle);break;
+  case 'addbreed':if(S.stack.length&&S.stack[S.stack.length-1]===addCattle){keepDraft();breedSheet(draft)}else breedSheet(S.cur);break;
+  case 'breedok':{const b=$('#bb').value,p=Math.max(1,Math.min(100,+$('#bp').value||0)),used=Object.values(breedTarget.breed).reduce((a,c)=>a+c,0);if(used+p>100){toast('Total cannot exceed 100%');break}breedTarget.breed[b]=p;close();refreshTop();break}
+  case 'adddoc':if(draft&&S.stack[S.stack.length-1]===addCattle){keepDraft();draft.docs++;refreshTop()}else{S.cur.docs.push(S.cur.tag+' brand photo '+(S.cur.docs.length+1)+'.jpg');refreshTop()}toast('Document attached');break;
+  case 'savenew':{keepDraft();if(!draft.tag.trim()){toast('Please enter a tag number');break}const id=Math.max(...cattle.map(c=>c.id))+1;cattle.unshift({id,tag:draft.tag.trim(),col:draft.col,sex:draft.sex,status:draft.status,preg:'Unknown',group:draft.group,camp:draft.camp,birth:draft.birth,wean:'',ww:null,breed:Object.keys(draft.breed).length?draft.breed:{Bonsmara:100},w:draft.w?[[draft.birth,+draft.w]]:[],t:[],docs:Array.from({length:draft.docs},(_,i)=>draft.tag+' document '+(i+1)+'.pdf'),note:draft.note||''});S.filter='All';pop();setTimeout(()=>toast('Cattle added successfully'),260);break}
+  case 'edit':S.edit=true;refreshTop();break;
+  case 'canceledit':S.edit=false;refreshTop();break;
+  case 'saveedit':{const c=S.cur;document.querySelectorAll('[data-k]').forEach(i=>{let v=i.value;if(i.dataset.k==='camp')v=(camps.find(x=>x.name===v)||{}).id;if(i.dataset.k==='ww')v=v?+v:null;c[i.dataset.k]=v});S.edit=false;refreshTop();toast('Cattle information updated successfully');break}
+  case 'farms':push(farmMgmt);break;
+  case 'camps':push(campMgmt);break;
+  case 'addcamp':push(()=>campForm());break;
+  case 'editcamp':{close();const c=camps.find(x=>x.id===d.id);push(()=>campForm(c));break}
+  case 'delcamp':close();toast('Demo: camps are not deleted');break;
+  case 'savecamp':pop();setTimeout(()=>toast('Camp saved'),260);break;
+  case 'gps':{const p=$('#pin');p.style.left='50%';p.style.top='45%';$('#coords').textContent='-33.620, 19.015 (current location)';break}
+  case 'addfarm':sheet(`<h3>Add farm</h3><div class="fld"><label>Farm name</label><input placeholder="e.g. Green Valley Farm"></div><div class="fld"><label>Type</label><input placeholder="e.g. Cattle ranch, Dairy, Mixed"></div><div class="fld"><label>Size (ha)</label><input type="number" placeholder="e.g. 500"></div><button class="btn w" data-a="farmok">Save farm</button>`);break;
+  case 'farmok':close();toast('Demo: farm not saved');break;
+  case 'editprof':push(editProfile);break;
+  case 'saveprof':farmer.name=$('#pn').value||farmer.name;farmer.surname=$('#ps').value||farmer.surname;farmer.phone=$('#pp').value||farmer.phone;pop();setTimeout(()=>{render();toast('Profile updated')},260);break;
+ }
+});
+document.addEventListener('click',e=>{const m=e.target.closest('#map');if(!m||e.target.closest('button'))return;const r=m.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;const p=$('#pin');p.style.left=x*100+'%';p.style.top=y*100+'%';$('#coords').textContent=(-33.60-y*0.04).toFixed(3)+', '+(18.99+x*0.05).toFixed(3)});
+function keepDraft(){if(!draft||!$('#ntag'))return;draft.tag=$('#ntag').value;draft.col=$('#ncol').value;draft.birth=$('#nbirth').value;draft.w=$('#nw').value;draft.group=$('#ngroup').value;draft.camp=$('#ncamp').value;draft.note=$('#nnote').value}
+const tick=()=>{const n=new Date();$('#clock').textContent=n.getHours()+':'+String(n.getMinutes()).padStart(2,'0')};tick();setInterval(tick,30000);
+render();
+}
+</script>
+</body>
+</html>
