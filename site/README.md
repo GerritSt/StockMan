@@ -13,7 +13,7 @@ Built from the `project-hub` skill in Gerrit's knowledge base (`agent/skills/pro
 - **Answers** live in D1 (`responses` table, created and migrated on first use). Others' answers show only after you send yours; owners (`OWNERS`) see them all and can download `/api/forms/<slug>/export.csv`.
 - **Work (`/work`):** the project's tasks from `../tasks/*.md` (see Tasks): now, next with estimates, done with the hours each took, progress per phase, and actual against estimate over the tasks he has confirmed. `scripts/build-tasks.mjs` bundles them into the Worker at build time (`src/generated/`, git-ignored). Everyone signed in sees the task list (`WORK_LIST=viewers` limits it to owners and `WORK_VIEWERS`); hours, estimates and tokens go only to owners and `WORK_VIEWERS` (`WORK_NUMBERS=everyone` shows them to all). The server leaves them out of `/api/state`; the browser never gets them.
 - **Deploys:** Cloudflare is connected to this repo with root directory `site/`, so a push to `main` that touches `site/` deploys.
-- **Live at:** (not set up yet). **Worker:** stockman. **D1:** stockman. **OWNERS:** set as a variable in the Worker's dashboard (this repo is public).
+- **Live at:** https://stockman.gerritpstemmet.workers.dev/ (Worker builds from `main`, root `site`; preview-branch builds off). **Worker:** stockman. **D1:** stockman. **OWNERS:** set as a variable in the Worker's dashboard (this repo is public).
 
 Run locally: `npm install`, `npx wrangler dev --var ACCESS_AUD: --var ACCESS_TEAM:`, open http://localhost:8787/. Tests: `npm test`.
 
