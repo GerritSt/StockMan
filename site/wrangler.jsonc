@@ -10,7 +10,7 @@
   "compatibility_date": "2026-12-01",
   "build": { "command": "node scripts/build-docs.mjs" },
   "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "none", "run_worker_first": ["/api/*"] },
-  "vars": { "ACCESS_TEAM": "", "ACCESS_AUD": "", "WORK_VIEWERS": "" },
+  "vars": { "ACCESS_TEAM": "sparkling-recipe-8c34.cloudflareaccess.com", "ACCESS_AUD": "3cc7b3613a8595fdf7e86cf8543c9e1b4639e3b4112b90f59944ed1891eaeab9", "WORK_VIEWERS": "" },
   "durable_objects": { "bindings": [{ "name": "LIVE", "class_name": "Live" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Live"] }],
   "d1_databases": [{ "binding": "DB", "database_name": "stockman", "database_id": "833a9c74-6c61-4c2a-b180-b7db4af4f876" }]
