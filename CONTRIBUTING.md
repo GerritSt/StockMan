@@ -1,0 +1,38 @@
+# Contributing
+
+Use a fresh branch from the baseline under review. Keep one task per change. Give reviewers the story or issue, test evidence and remaining risks. See [AGENTS.md](AGENTS.md) for ownership and review rules.
+
+## Mobile development
+
+The baseline uses Flutter 3.32.8 with Dart 3.8.1. Keep the application lockfile tracked. Run these commands from the repository root in a POSIX shell.
+
+```sh
+cd stockman
+test -e .env || cp .env.example .env
+flutter pub get --enforce-lockfile
+flutter analyze --no-fatal-infos --no-fatal-warnings
+flutter test
+flutter build bundle --debug
+```
+
+PowerShell users can create the example after entering `stockman/` with `if (!(Test-Path .env)) { Copy-Item .env.example .env }`. The example uses a reserved invalid host. Tests require no backend. Existing analyzer warnings are visible, errors fail the check. Avoid introducing new warnings.
+
+For interactive use set SUPABASE_URL and SUPABASE_ANON_KEY in the local .env for an isolated development project. Set GOOGLE_WEB_CLIENT_ID for Google sign-in, configure the Android OAuth client for the application and signing certificate, then run `flutter run`. The Android ID is com.svd.stockman. Mobile settings are packaged with the app. Never put privileged credentials in them. The deployed database schema and policies still need [verification](docs/architecture/data-model.md).
+
+For Maps, provide STOCKMAN_MAPS_ANDROID_KEY to the Gradle process. On iOS set `STOCKMAN_MAPS_IOS_KEY = your-development-value` in the ignored `ios/Flutter/Maps.local.xcconfig` and build with Xcode on macOS. Restrict each key to its intended app and SDK. Without configuration, skip map flows. Check sign-in, map rendering and native permissions on real devices before field use.
+
+The login page uses a generic icon when local artwork is absent. [Branding instructions](stockman/assets/images/README.md). Original launcher artwork and production signing need separate release review. A debug asset bundle does not certify Android or iOS packaging.
+
+## Collaboration hub
+
+From the root with Node 24, run `node tools/check-project.mjs`. In `site/`, run `npm ci`, `npm run build`, then `npm test`. Check that tests actually ran. If Windows reports zero, run the following in that directory.
+
+```sh
+node --test --test-isolation=none --no-warnings "test/*.test.mjs"
+```
+
+The explicit command works on both platforms. The build regenerates task and shared-doc data. For a local preview follow [site/README.md](site/README.md). Use synthetic answers and check the Work and Documents views. Do not deploy from a development checkout.
+
+## Review evidence
+
+For UI changes give the exact flow and synthetic repro data. For schema changes provide a reviewable migration, rollback path and an isolation test against a disposable project. Record gaps when a platform or backend is unavailable. Keep private logs and screenshots out of this public repository.

@@ -1,11 +1,11 @@
 ---
 title: Write the architecture overview and ADRs
-status: todo
+status: in_progress
 phase: Vision
 who: Claude, reviewed by Gerrit
 estimate: 2
-order: 6
+order: 7
 created: 2026-12-17
 from: thread "Set up StockMan hub with questionnaire"
 ---
-docs/architecture/overview.md and docs/adr/, so the mock-ups slot in later. See handoff.md, "What comes next". Open: shape it after reading the business answers and the code.
+Draft overview and decision index exist in docs/architecture and docs/adr. Reconcile the open decisions and record Gerrit's approval before moving to Spec.

@@ -4,8 +4,8 @@ status: todo
 phase: Vision
 who: Claude, reviewed by Gerrit
 estimate: 3
-order: 2
+order: 6
 created: 2026-12-17
 from: thread "Set up StockMan hub with questionnaire"
 ---
-Weigh keeping Flutter + Supabase against Gerrit's local-first standard and the Labit stack; write an ADR. See handoff.md, "What comes next". Open: shape it after reading the business answers and the code.
+Review proposed ADR 0001 after the workflow, device constraints and sync requirements are clear. Record the chosen trade-offs and get approval.

@@ -10,8 +10,8 @@
  },
  "hero": {
   "kicker": "Development hub",
-  "heading": "StockMan: a herd app worth paying for",
-  "text": "One place for Ignus and Gerrit: what StockMan is for, whether there is a business in it, how far the app is, and what needs your input."
+  "heading": "StockMan for commercial beef farmers",
+  "text": "Keep a herd register, record work where it happens and see what needs attention. We are checking which job saves farmers the most time."
  },
  "sections": {
   "about": {
@@ -32,7 +32,7 @@
  },
  "about": {
   "quote": "An app to manage the cattle on the family farm, that could later serve many more farmers.",
-  "text": "Ignus asked Gerrit to help build an app for the cattle on his family's farm. Ignus drew the screens; Gerrit started coding it in Flutter. Sign-in, the herd list, adding and editing cattle and a cattle info page work; weighing, treatments, groups, grazing and statistics are still to come.",
+  "text": "The Flutter app has cattle records, profiles, farms and camps. It can save an initial weight and show treatment history. Repeat weighing, treatment capture, offline sync and reporting still need work.",
   "funnelTitle": "What the app does so far",
   "funnel": [
    "Sign in with email or Google",
@@ -41,22 +41,22 @@
   ],
   "stats": [
    [
-    "26",
-    "commits so far"
+    "3",
+    "uses for one record"
    ],
    [
-    "1",
-    "farm to start with"
+    "5–10",
+    "farmer conversations planned"
    ]
   ],
-  "source": "From the code on GitHub, Jan 2026."
+  "source": "Flutter code review and founder discussion, 17 December 2026."
  },
  "purpose": {
   "heading": "Why StockMan?",
-  "intro": "Before building more, we want to be sure it solves a real, costly problem that farmers will pay to fix.",
-  "goal": "Not agreed yet: settle it in the business questions.",
-  "measure": "Farmers who commit to a pilot or pay, not compliments.",
-  "note": "Draft. Answer the business questions to agree the goal."
+  "intro": "Paper and Excel can mean capturing the same job twice. Sometimes a record gets skipped altogether.",
+  "goal": "Make it easy to manage cattle from a phone wherever the farmer is working.",
+  "measure": "Compare time, missed entries and repeat capture during a real job. Ask for a dated trial.",
+  "note": "Draft for field review. The first workflow and willingness to pay remain open."
  },
  "stages": [
   {
@@ -65,7 +65,7 @@
    "detail": "Agree whose problem it is and whether they'd pay",
    "status": "now",
    "items": [
-    "Answer the 8 business questions together",
+    "Initial answers recorded. Check them with farmers.",
     "Talk to 5 to 10 farmers using the preview",
     "Go or no-go decision"
    ]
@@ -102,10 +102,15 @@
   }
  ],
  "next": [
-  "Ignus and Gerrit answer the business questions and agree an answer to each.",
-  "Phone 5 to 10 farmers with the app preview, then decide go or no-go."
+  "Ignus reviews the mock-up against a real job.",
+  "Talk to 5–10 commercial beef farmers and ask for a dated trial.",
+  "Review the proposed field workflow, data access and offline checks."
  ],
  "updates": [
+  {
+   "date": "2026-12-17",
+   "text": "First founder answers recorded. Draft vision, requirements and field review sheet ready for discussion."
+  },
   {
    "date": "2026-12-17",
    "text": "This hub and the business questions went online. Sign in with your email to answer."
@@ -130,10 +135,10 @@
    "id": "business-questions",
    "kind": "form",
    "form": "business",
-   "title": "Answer the business questions",
-   "text": "Eight questions on whether StockMan is a business worth building. A few words or \"not sure yet\" is fine.",
-   "button": "Answer the questions",
-   "reviewText": "Read them and fold them into the vision."
+   "title": "Review the business assumptions",
+   "text": "Initial answers were supplied separately. Use the form to record your own view or revisions.",
+   "button": "Review questions",
+   "reviewText": "Compare responses with the draft vision."
   }
  ],
  "forms": [
