@@ -13,5 +13,5 @@
   "vars": { "ACCESS_TEAM": "", "ACCESS_AUD": "", "WORK_VIEWERS": "" },
   "durable_objects": { "bindings": [{ "name": "LIVE", "class_name": "Live" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Live"] }],
-  "d1_databases": [{ "binding": "DB", "database_name": "stockman", "database_id": "00000000-0000-0000-0000-000000000000" }]
+  "d1_databases": [{ "binding": "DB", "database_name": "stockman", "database_id": "833a9c74-6c61-4c2a-b180-b7db4af4f876" }]
 }
