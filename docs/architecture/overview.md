@@ -8,6 +8,10 @@ updated: 2026-12-17
 
 # Application architecture
 
+## Account ownership
+
+[Decision 0002](../adr/0002-business-account.md) is accepted. Individual sign-ins receive access within a farming business. [Role assignments](access.md) are proposed. Do not infer a business ID from an auth ID. The existing mobile client still uses legacy farmer ownership.
+
 ## Current product
 
 Start at [main.dart](../../stockman/lib/main.dart). Flutter loads bundled settings, initialises Supabase and routes on authentication state. [MainPage](../../stockman/lib/src/Pages/main_page.dart) asks the farmer service for the profile, takes the first farm and camp, then fetches one camp's cattle. Swipe navigation exists. Herd data uses network requests and manual refresh.

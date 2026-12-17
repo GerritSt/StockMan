@@ -12,6 +12,10 @@ updated: 2026-12-17
 
 A commercial beef farmer should be able to manage cattle wherever the work happens. A phone in the kraal should be enough to record a weight, check when an animal was last treated or find a missing record before the herd moves on.
 
+## Who owns the record?
+
+The farming business holds the account, whether it has one farm or several. Each person signs in separately and works on the farms they can access. When someone leaves, the business keeps its cattle records.
+
 ## Why it matters
 
 Gerrit and Ignus identified paper and Excel as the starting point. Writing something down now and typing it again later is enough trouble that some work goes unrecorded. The time lost, frequency of gaps and willingness to change are still unmeasured.

@@ -19,6 +19,10 @@ updated: 2026-12-17
 | P5 · B3, B4 | reconcile work before leaving | From a known session list see recorded, missing and unsent animals. A failed read is distinguishable from an empty camp. |
 | P6 · B3, B5 | keep the herd private | A user outside the farm cannot read or write its records or fetch its documents. A rejected write is visible to its author. |
 
+## Account boundary
+
+The business owns the account. For P1 and P6 use the same tag on two farms of that business and a third farm of a different business. A worker assigned only to the first farm must see exactly one match. Removing that worker must leave the recorded observation in the business history. On a shared phone the next person must never inherit the previous person's herd, selection or pending entries.
+
 ## Trial boundaries
 
 Start with synthetic records, then one consenting farm after access and recovery checks. Keep the existing register as a fallback during testing. Reconcile before anyone relies on the result. Record time per animal, corrections, missed entries and whether office re-entry was needed.
