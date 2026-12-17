@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:stockman/src/Pages/Home/add_cattle_page.dart';
+import 'package:stockman/src/Pages/Home/cattle_info_page.dart';
 import 'package:stockman/src/config/constants.dart';
 import 'package:stockman/src/config/text_theme.dart';
 import 'package:stockman/src/models/cattle_profile.dart';
+import 'package:stockman/src/providers/cattle_db_service.dart';
 
 class HomePage extends StatefulWidget {
   final String farmerId;
@@ -31,6 +33,7 @@ class _HomePageState extends State<HomePage> {
   bool _selectionMode = false;
   // Dedicated ScrollController for ListView and Scrollbar
   final ScrollController _scrollController = ScrollController();
+  final CattleDbService _cattleDbService = CattleDbService();
 
   void _toggleSelection(Cattle cattleEntry) {
     setState(() {
@@ -52,12 +55,51 @@ class _HomePageState extends State<HomePage> {
     super.dispose();
   }
 
-  void _deleteSelectedCattle() {
-    // Implement the deletion logic here
-    setState(() {
-      _selectedCattle.clear();
-      _selectionMode = false;
-    });
+  // Delete selected cattle
+  // Firstly show popup asking if user is sure
+  void _deleteSelectedCattle() async {
+    final shouldDelete = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Delete Cattle'),
+          content: Text(
+            'Are you sure you want to delete ${_selectedCattle.length} selected cattle?',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: const Text('Delete', style: TextStyle(color: Colors.red)),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (shouldDelete == true) {
+      await _performDeletion();
+      setState(() {
+        _selectedCattle.clear();
+        _selectionMode = false;
+      });
+      widget.refreshCattleData(); // Refresh data from Firestore or wherever
+    }
+  }
+
+  Future<void> _performDeletion() async {
+    for (final cattle in _selectedCattle) {
+      try {
+        await _cattleDbService.deleteCattle(
+          cattleId: cattle.id,
+        );
+      } catch (e) {
+        dlog('Failed to delete cattle ${cattle.id}: $e');
+      }
+    }
   }
 
   @override
@@ -82,6 +124,7 @@ class _HomePageState extends State<HomePage> {
           widget.refreshCattleData();
           setState(() {});
         },
+        // List of all the cattle
         child: FutureBuilder<Map<String, Cattle>>(
           future: widget.cattleDataFuture,
           builder: (context, snapshot) {
@@ -93,8 +136,7 @@ class _HomePageState extends State<HomePage> {
               return Center(child: Text('Error: ${snapshot.error}'));
             }
             if (snapshot.connectionState == ConnectionState.done) {
-              dlog(
-                  'Connection is done, get cattle from snapshot.data: ${snapshot.data}');
+              // dlog('Connection is done, get cattle from snapshot.data: ${snapshot.data}');
               final cattleMap = snapshot.data;
               // First check if data exists or is empty
               if (cattleMap == null || cattleMap.isEmpty) {
@@ -118,6 +160,7 @@ class _HomePageState extends State<HomePage> {
                       isSelected: _selectedCattle.contains(listEntry),
                       onSelected: _toggleSelection,
                       selectionMode: _selectionMode,
+                      refreshCattleData: widget.refreshCattleData,
                     );
                   },
                 ),
@@ -152,8 +195,7 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
-// this is the format of each entry in the list(this is the card and everything
-// in it)
+// this is the format of each entry in the list(this is the card and everything in it)
 class ListEntryFormat extends StatelessWidget {
   const ListEntryFormat({
     super.key,
@@ -161,6 +203,7 @@ class ListEntryFormat extends StatelessWidget {
     required this.isSelected,
     required this.onSelected,
     required this.selectionMode,
+    required this.refreshCattleData,
   });
 
   // Format: { "name": "Cow 1", "breed": "Holstein", "age": 5 }
@@ -168,6 +211,7 @@ class ListEntryFormat extends StatelessWidget {
   final bool isSelected;
   final ValueChanged<Cattle> onSelected;
   final bool selectionMode;
+  final VoidCallback refreshCattleData;
 
   @override
   Widget build(BuildContext context) {
@@ -175,13 +219,31 @@ class ListEntryFormat extends StatelessWidget {
       margin: EdgeInsets.only(left: 7, right: 7, top: 5),
       child: ListTile(
         title: Row(
-          children: [Text(cattleEntry.tag)],
+          children: [
+            Text(cattleEntry.tagNumber),
+            if (cattleEntry.tagColour != null) ...[
+              SizedBox(width: 8),
+              Container(
+                width: 12,
+                height: 12,
+                decoration: BoxDecoration(
+                  color: _getColorFromString(cattleEntry.tagColour!),
+                  shape: BoxShape.circle,
+                ),
+              ),
+            ],
+          ],
         ),
         subtitle: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(cattleEntry.sex),
-            Text(cattleEntry.weight.toString()),
+            // Show status instead of sex
+            Text(cattleEntry.status),
+            // Show birth date or group name instead of weight
+            Text(cattleEntry.groupName ??
+                (cattleEntry.birthDate != null
+                    ? 'Born: ${cattleEntry.birthDate!.year}'
+                    : 'No info')),
           ],
         ),
         leading: Icon(Icons.pets),
@@ -196,12 +258,36 @@ class ListEntryFormat extends StatelessWidget {
           if (selectionMode) {
             onSelected(cattleEntry);
           } else {
-            dlog('Tile tapped!');
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => CattleInfoPage(
+                  cattle: cattleEntry,
+                  refreshCattleData: refreshCattleData,
+                ),
+              ),
+            );
           }
         },
         onLongPress: () => onSelected(cattleEntry),
         selected: isSelected,
       ),
     );
+  }
+
+  // Helper method to convert color string to Color
+  Color _getColorFromString(String colorName) {
+    switch (colorName.toLowerCase()) {
+      case 'red':
+        return Colors.red;
+      case 'yellow':
+        return Colors.yellow;
+      case 'blue':
+        return Colors.blue;
+      case 'green':
+        return Colors.green;
+      default:
+        return Colors.grey;
+    }
   }
 }
