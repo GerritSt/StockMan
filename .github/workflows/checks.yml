@@ -40,7 +40,7 @@ jobs:
           channel: stable
       - run: cp .env.example .env
       - run: flutter pub get --enforce-lockfile
-      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter analyze --no-fatal-infos
       - run: flutter test
       - run: flutter build bundle --debug
   design-contract:
@@ -52,5 +52,5 @@ jobs:
           persist-credentials: false
       - name: Rehearse offline recovery and account separation
         run: python3 -m unittest discover -s design-lab/offline -v
-      - name: Exercise synthetic access rules and replay in isolated PostgreSQL
+      - name: Check metadata query, farm access and replay in disposable PostgreSQL
         run: bash design-lab/postgres/run.sh

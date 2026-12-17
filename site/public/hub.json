@@ -32,7 +32,7 @@
  },
  "about": {
   "quote": "An app to manage the cattle on the family farm, that could later serve many more farmers.",
-  "text": "The Flutter app has cattle records, profiles, farms and camps. It can save an initial weight and show treatment history. Repeat weighing, treatment capture, offline sync and reporting still need work.",
+  "text": "The Flutter app uses online herd records and now separates farm and camp selection. A failed read offers retry. The proposed multi-user and offline design has synthetic tests. It still needs a real development database review and device trials.",
   "funnelTitle": "What the app does so far",
   "funnel": [
    "Sign in with email or Google",
@@ -102,11 +102,15 @@
   }
  ],
  "next": [
-  "Ignus reviews the mock-up against a real job.",
-  "Talk to 5–10 commercial beef farmers and ask for a dated trial.",
-  "Review the proposed field workflow, data access and offline checks."
+  "Ignus checks the proposed permissions and mock-up against a real farm job.",
+  "Both founders compare the experience with paper and Excel and seek a dated trial.",
+  "Gerrit reviews the mobile changes and checks the development database before any migration."
  ],
  "updates": [
+  {
+   "date": "2026-12-17",
+   "text": "The test database kept 50 distinct observations after 100 submissions. Offline use on a phone remains to be tested."
+  },
   {
    "date": "2026-12-17",
    "text": "The farming business holds the account. Each person signs in separately. Review the proposed farm permissions in Documents."

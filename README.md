@@ -12,6 +12,17 @@ A phone-first herd register for commercial beef farmers. The aim is to capture w
 | [Contributing](CONTRIBUTING.md) · [Agent instructions](AGENTS.md) · [Vocabulary](CONTEXT.md) | Set up a clean checkout and work together. |
 | [Architecture](docs/architecture/overview.md) · [Data](docs/architecture/data-model.md) · [Sync](docs/architecture/sync.md) · [Decisions](docs/adr/README.md) | Trace existing code and check proposed changes. |
 
+## Business account foundation
+
+[The business owns the account](docs/adr/0002-business-account.md). People sign in individually. The Flutter client now asks for a location when several are available, but it still gets farms through the legacy user link. Multi-user enforcement and offline sync are design exercises until a live schema is verified.
+
+| To review | Evidence |
+| --- | --- |
+| Business access | [Role examples](docs/architecture/access.md) and [PostgreSQL checks](design-lab/postgres/verify.sql) |
+| Interrupted field work | [Offline and replay lab](design-lab/README.md) |
+| Phone behaviour | [Herd workspace tests](stockman/test/herd_workspace_test.dart) and [registration tests](stockman/test/registration_test.dart) |
+| Eventual cutover | [Schema inventory and recovery plan](docs/architecture/transition.md) |
+
 ## Three separate surfaces
 
 - [stockman/](stockman/) contains the Flutter product and Supabase client. Start in [lib/main.dart](stockman/lib/main.dart).

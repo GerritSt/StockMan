@@ -1,19 +1,23 @@
 # StockMan handoff · 17 December 2026
 
-**Stage · Shape.** Review branch `factory/repository-foundations` targets `main`. It imports the Flutter tree from `front-end/add-cattle-page` at ab5a3fe onto the hub base at dcf88b9 with local configuration and test changes. Treat it as a snapshot. Do not merge the older product branch over it. Check current refs before starting new work.
+**Shape · [draft PR 5](https://github.com/GerritSt/StockMan/pull/5)**. Branch `factory/repository-foundations` targets main. The original app snapshot came from ab5a3fe on top of hub base dcf88b9. Check the PR head and local status before work. Avoid merging the older app branch back over this baseline. Preserve independent tag-colour edits.
 
-## What changed
+## Decisions and evidence
 
-The founders want phone-first management for commercial beef farmers. Daily capture feeds the herd register and later decisions. The first answers came directly from Gerrit. Hub submissions, farmer demand and pricing remain unverified. Read [vision](docs/product/vision.md), [pilot stories](docs/product/prd.md) and [architecture](docs/architecture/overview.md). Public Git must stay free of private business details.
+Gerrit agreed [business account ownership](docs/adr/0002-business-account.md). People sign in separately with access to specific farms. [Vision](docs/product/vision.md), [pilot scope](docs/product/prd.md), [role examples](docs/architecture/access.md) and [architecture](docs/architecture/overview.md) remain drafts. Weighing is a test case. Ignus is reviewing the [preview](docs/design/mockups/README.md). Founder answers came directly from Gerrit. Keep private commercial and contact information out of public Git.
 
-Ignus is reviewing the [preview](docs/design/mockups/README.md). Use the [review sheet](docs/design/feedback/field-review.md). The [task list](tasks/) records live ownership. The [roadmap](docs/plans/roadmap.md) and [ADR](docs/adr/0001-field-client.md) are drafts. Weighing is a candidate, not an agreed build.
+| Phase | Where to resume | What is still open |
+| --- | --- | --- |
+| 1 · Ownership | [Decision and examples](docs/architecture/access.md) | Confirm who can correct records and hand over a business. |
+| 2 · Access | [PostgreSQL exercise](design-lab/postgres/verify.sql) | Synthetic roles only. No deployed policies or production identities. |
+| 3 · Offline | [Recovery exercise](design-lab/README.md) | Fifty events sent twice yielded 50 receipts and 50 matching records for another reader. This used SQLite and disposable PostgreSQL. No phone sync yet. |
+| 4 · Existing client | [Herd module](stockman/lib/src/herd/) | Explicit location choice and retry. Still uses farms.farmer_id. Parent receipt loss needs reconciliation. |
+| 5 · Transition | [Inventory and cutover](docs/architecture/transition.md) | Metadata query prepared. No live Supabase access, migration, deployment or production testing. |
 
-## Next session
+## Next work
 
-1. Gerrit reviews the baseline and historical native Maps settings. Test a fresh checkout using [CONTRIBUTING.md](CONTRIBUTING.md). Do not bring credentials forward.
-2. While Ignus reviews, compare an authorised schema-only export against the [client inventory](docs/architecture/data-model.md). No database changes. Choose a first trial from farmer evidence.
-3. Reconcile open decisions with Gerrit before starting Spec or Build. Preserve unrelated local edits and update this handoff last.
+1. Review the PR, especially the new location selection. Verify the historical Maps keys and replace them where necessary. Check the [CI jobs](.github/workflows/checks.yml) and follow [local verification](CONTRIBUTING.md). Native packages, real credentials and field conditions have not been tested.
+2. Identify the authorised development environment. Run the metadata inventory privately and report sanitised gaps. Resolve ownership exceptions before designing a migration. Never apply the lab schema or its actor setting to a real backend.
+3. In parallel, use [the field sheet](docs/design/feedback/field-review.md) for the last job a farmer actually performed. Confirm the priority job, correction rights and offline access period. Reconcile [open tasks](tasks/) and get explicit agreement before moving to Spec or Build.
 
-## Evidence and limits
-
-The Flutter kernel compiled against cached dependencies. Three model tests and an Activities widget smoke test passed in the Flutter test engine. All 20 hub tests passed using the explicit Node command. The Windows npm test script found zero tests. The local offline npm cache lacked build dependencies. Re-run checks on the PR. No live Supabase audit, native release build, production deploy or field trial has taken place.
+The Windows npm script can find zero tests. Use the explicit Node command in the setup guide. The hub and preview are separate from the product. Do not deploy from this branch.

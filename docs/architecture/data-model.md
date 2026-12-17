@@ -44,6 +44,8 @@ Require an active business membership and a permitted farm scope. Start with an 
 
 ## Read-only audit before migration
 
+Start with the [transition checklist](transition.md) and [metadata query](../../tools/inspect-legacy.sql). The [SQL exercise](../../design-lab/postgres/model.sql) is a proposal for comparison and has no integration with the current backend.
+
 1. Identify the development project and obtain a schema-only export privately. Review functions for embedded settings before versioning anything. Exclude rows, owners, credentials and storage objects.
 2. Compare tables, keys, foreign keys, indexes, row-level policies, triggers, grants, bucket rules and realtime publications to the client calls. Record drift and missing constraints.
 3. Rebuild a disposable database from reviewed SQL. Seed two synthetic farms with the same tag, an owner, a restricted member and an unrelated user. Verify allowed operations and cross-farm denial for tables and files.

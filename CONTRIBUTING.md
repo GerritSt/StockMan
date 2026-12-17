@@ -10,12 +10,12 @@ The baseline uses Flutter 3.32.8 with Dart 3.8.1. Keep the application lockfile 
 cd stockman
 test -e .env || cp .env.example .env
 flutter pub get --enforce-lockfile
-flutter analyze --no-fatal-infos --no-fatal-warnings
+flutter analyze --no-fatal-infos
 flutter test
 flutter build bundle --debug
 ```
 
-PowerShell users can create the example after entering `stockman/` with `if (!(Test-Path .env)) { Copy-Item .env.example .env }`. The example uses a reserved invalid host. Tests require no backend. Existing analyzer warnings are visible, errors fail the check. Avoid introducing new warnings.
+PowerShell users can create the example after entering `stockman/` with `if (!(Test-Path .env)) { Copy-Item .env.example .env }`. The example uses a reserved invalid host. Tests require no backend. Analyzer errors and warnings fail the check. Informational lints are reported.
 
 For interactive use set SUPABASE_URL and SUPABASE_ANON_KEY in the local .env for an isolated development project. Set GOOGLE_WEB_CLIENT_ID for Google sign-in, configure the Android OAuth client for the application and signing certificate, then run `flutter run`. The Android ID is com.svd.stockman. Mobile settings are packaged with the app. Never put privileged credentials in them. The deployed database schema and policies still need [verification](docs/architecture/data-model.md).
 
@@ -32,6 +32,12 @@ node --test --test-isolation=none --no-warnings "test/*.test.mjs"
 ```
 
 The explicit command works on both platforms. The build regenerates task and shared-doc data. For a local preview follow [site/README.md](site/README.md). Use synthetic answers and check the Work and Documents views. Do not deploy from a development checkout.
+
+## Business and recovery design checks
+
+Follow [the disposable exercises](design-lab/README.md). They require Python 3.10+ and Docker on Linux for the PostgreSQL step. CI runs them separately from Flutter. Never point test scripts at a persistent database. See [the transition checklist](docs/architecture/transition.md) for a separate metadata-only review.
+
+For herd changes start at [HerdWorkspace](stockman/lib/src/herd/herd_workspace.dart). Inject a [HerdRepository](stockman/lib/src/herd/herd_repository.dart) in tests. The legacy adapter still lists farms for a person. Keep scoped data separate across logins. Run the suite with duplicate tags, a late response, an empty location, a rejected read and a lost save receipt. Do not reuse a user ID as an account ID.
 
 ## Review evidence
 
