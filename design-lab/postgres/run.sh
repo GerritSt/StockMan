@@ -12,3 +12,4 @@ done
 docker cp model.sql "$id:/tmp/model.sql"
 docker cp verify.sql "$id:/tmp/verify.sql"
 docker exec "$id" psql -X -v ON_ERROR_STOP=1 -U postgres -d stockman_lab -f /tmp/verify.sql
+python3 ../offline/reconcile.py "$id"
