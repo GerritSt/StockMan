@@ -43,3 +43,12 @@ jobs:
       - run: flutter analyze --no-fatal-infos --no-fatal-warnings
       - run: flutter test
       - run: flutter build bundle --debug
+  design-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exercise synthetic access rules and replay in isolated PostgreSQL
+        run: bash design-lab/postgres/run.sh
