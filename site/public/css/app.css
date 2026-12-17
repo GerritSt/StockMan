@@ -1,0 +1,21 @@
+/* The app frame: a fixed header and the deck, a strip of pages side by side. Swiping or a nav click slides the strip
+   one page; each page scrolls on its own. The nav's underline (.ink) is moved by deck.js as the strip moves. */
+html,body{height:100%}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.top{position:relative;flex:none}
+.nav{position:relative}
+.nav a{border-bottom:0!important;padding-bottom:9px}
+.nav .ink{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--gold);pointer-events:none;will-change:transform,width}
+.deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.deck::-webkit-scrollbar{display:none}
+.pane{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;overscroll-behavior-y:contain;position:relative}
+.boot{margin:40px auto}
+body:not(.ready) .nav{visibility:hidden}
+/* A doc opening, or going back to the list, slides in within the Documents page */
+@keyframes in-r{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes in-l{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+.page.in-r{animation:in-r .28s cubic-bezier(.2,.8,.2,1)}.page.in-l{animation:in-l .28s cubic-bezier(.2,.8,.2,1)}
+/* Offline: what you do is kept on this device and sent when the connection is back */
+.top .off{display:none;margin-left:10px;font:600 11px Poppins;text-transform:uppercase;letter-spacing:.6px;color:#fff;background:var(--soft);padding:3px 8px}
+body.offline .top .off{display:inline-block}
+@media (prefers-reduced-motion:reduce){.page.in-r,.page.in-l{animation:none}.qfoot .bar i{transition:none}}

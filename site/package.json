@@ -1,0 +1,17 @@
+{
+ "name": "project-hub-site",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "dev": "wrangler dev",
+  "deploy": "wrangler deploy",
+  "build": "node scripts/build-docs.mjs",
+  "test": "node scripts/build-tasks.mjs && node --test --no-warnings 'test/*.test.mjs'"
+ },
+ "devDependencies": {
+  "wrangler": "^4"
+ },
+ "dependencies": {
+  "marked": "^15.0.12"
+ }
+}
