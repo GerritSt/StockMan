@@ -1,0 +1,79 @@
+{
+ "title": "Business questions",
+ "showOthers": true,
+ "welcome": {
+  "heading": "Is there a business in StockMan?",
+  "text": "Eight questions to settle before more mock-ups or code. Answer what you can; you'll see each other's answers after you send."
+ },
+ "sections": [
+  {
+   "title": "The customer and the problem",
+   "questions": [
+    {
+     "id": "customer",
+     "text": "Whose problem is it, exactly?",
+     "hint": "One specific customer, like a stud breeder with 300 Bonsmaras in the Free State, not \"farmers\". Who can you phone this week?"
+    },
+    {
+     "id": "today",
+     "text": "How do they solve it today?",
+     "hint": "Paper notebook, Excel, WhatsApp, a vet's system, an existing herd app? If nobody is unhappy with what they use now, there's no business.",
+     "chips": [
+      "Paper",
+      "Excel",
+      "WhatsApp",
+      "Another app",
+      "Nothing"
+     ]
+    },
+    {
+     "id": "cost",
+     "text": "What does the problem cost them?",
+     "hint": "In rand or hours: lost calves, missed treatments, wrong weights at sale, theft, time on records."
+    }
+   ]
+  },
+  {
+   "title": "The business",
+   "questions": [
+    {
+     "id": "pay",
+     "text": "Would they pay, and how much?",
+     "hint": "Compliments don't count; a pilot or a pre-order does. What would a farmer pay a month?"
+    },
+    {
+     "id": "wedge",
+     "text": "What's the one job StockMan does better?",
+     "hint": "Herd apps exist. Dead-simple tagging in the kraal, offline in the veld, Afrikaans, auction or abattoir records?"
+    },
+    {
+     "id": "reach",
+     "text": "How do we reach farmers?",
+     "hint": "A co-op, feed or vet supplier, breed society, auctioneer, or farmer to farmer?",
+     "chips": [
+      "Co-op",
+      "Vet or feed supplier",
+      "Breed society",
+      "Auctioneer",
+      "Farmer to farmer"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Us",
+   "questions": [
+    {
+     "id": "founders",
+     "text": "Do we want to run this business?",
+     "hint": "Time each week, roles, who sells, who builds, and what success looks like in 6 months."
+    },
+    {
+     "id": "next-step",
+     "text": "What's the next step that isn't code?",
+     "hint": "For example: 10 farmer conversations by a set date, then a go or no-go."
+    }
+   ]
+  }
+ ]
+}

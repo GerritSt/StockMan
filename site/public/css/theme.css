@@ -1,0 +1,5 @@
+/* StockMan's look, taken from the app preview (gerritst.github.io/StockMan): veld olive, kraal amber, Roboto Slab headings.
+   Keep the @import first: CSS ignores it anywhere else. */
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap");
+:root{--teal:#354422;--night:#1d2414;--gold:#D9901A;--goldDark:#A86400;--goldSoft:#F7EAD2;--green:#6E9B34;--ground:#FFFAF1;--line:#E3D6BF;--ink:#1D2414;--soft:#5D6650;--hfont:"Roboto Slab"}
+body{font-family:Roboto,system-ui,sans-serif}

@@ -1,0 +1,146 @@
+{
+ "updated": "2026-12-17",
+ "project": {
+  "name": "StockMan",
+  "mark": "S",
+  "tagline": "Development hub",
+  "owner": "Gerrit",
+  "footer": "Private to Ignus and Gerrit",
+  "docsIntro": "Research, plans and decisions for StockMan. They grow as we go; each one shows when it last changed."
+ },
+ "hero": {
+  "kicker": "Development hub",
+  "heading": "StockMan: a herd app worth paying for",
+  "text": "One place for Ignus and Gerrit: what StockMan is for, whether there is a business in it, how far the app is, and what needs your input."
+ },
+ "sections": {
+  "about": {
+   "title": "Where StockMan comes from",
+   "sub": "Ignus's family farm, and the app we started for it.",
+   "jump": "The farm"
+  },
+  "plan": {
+   "title": "StockMan: where we are and what is next",
+   "sub": "How far it is, and the steps ahead.",
+   "jump": "The plan",
+   "note": "Point at a phase, or tap it, to see what happens in it. Each phase ends when Ignus and Gerrit agree on it."
+  },
+  "attention": {
+   "title": "Needs your attention",
+   "sub": "Where we need your input now."
+  }
+ },
+ "about": {
+  "quote": "An app to manage the cattle on the family farm, that could later serve many more farmers.",
+  "text": "Ignus asked Gerrit to help build an app for the cattle on his family's farm. Ignus drew the screens; Gerrit started coding it in Flutter. Sign-in, the herd list, adding and editing cattle and a cattle info page work; weighing, treatments, groups, grazing and statistics are still to come.",
+  "funnelTitle": "What the app does so far",
+  "funnel": [
+   "Sign in with email or Google",
+   "Keep the herd list",
+   "Add and edit each animal: tag, birth, breed, weight, camp"
+  ],
+  "stats": [
+   [
+    "26",
+    "commits so far"
+   ],
+   [
+    "1",
+    "farm to start with"
+   ]
+  ],
+  "source": "From the code on GitHub, Jan 2026."
+ },
+ "purpose": {
+  "heading": "Why StockMan?",
+  "intro": "Before building more, we want to be sure it solves a real, costly problem that farmers will pay to fix.",
+  "goal": "Not agreed yet: settle it in the business questions.",
+  "measure": "Farmers who commit to a pilot or pay, not compliments.",
+  "note": "Draft. Answer the business questions to agree the goal."
+ },
+ "stages": [
+  {
+   "name": "Is there a business?",
+   "when": "Now",
+   "detail": "Agree whose problem it is and whether they'd pay",
+   "status": "now",
+   "items": [
+    "Answer the 8 business questions together",
+    "Talk to 5 to 10 farmers using the preview",
+    "Go or no-go decision"
+   ]
+  },
+  {
+   "name": "Vision",
+   "when": "Next",
+   "detail": "The goal, the first users and the first job the app does",
+   "status": "next",
+   "items": [
+    "Vision and requirements in plain language",
+    "Pick the one job StockMan does better than anything else"
+   ]
+  },
+  {
+   "name": "Design",
+   "when": "Later",
+   "detail": "A clickable mock-up around that job",
+   "status": "later",
+   "items": [
+    "Design brief: look, feel and flow",
+    "Clickable mock-up tried with farmers"
+   ]
+  },
+  {
+   "name": "Build",
+   "when": "Later",
+   "detail": "A first working version on a real farm",
+   "status": "later",
+   "items": [
+    "Built in small milestones, each one something to try",
+    "Pilot on the family farm"
+   ]
+  }
+ ],
+ "next": [
+  "Ignus and Gerrit answer the business questions and agree an answer to each.",
+  "Phone 5 to 10 farmers with the app preview, then decide go or no-go."
+ ],
+ "updates": [
+  {
+   "date": "2026-12-17",
+   "text": "This hub and the business questions went online."
+  },
+  {
+   "date": "2026-12-13",
+   "text": "The clickable app preview went online at gerritst.github.io/StockMan."
+  }
+ ],
+ "people": [
+  {
+   "name": "Ignus",
+   "role": "Co-founder; the idea and the farm it starts on"
+  },
+  {
+   "name": "Gerrit Stemmet",
+   "role": "Co-founder; designs and builds the app"
+  }
+ ],
+ "attention": [
+  {
+   "id": "business-questions",
+   "kind": "form",
+   "form": "business",
+   "title": "Answer the business questions",
+   "text": "Eight questions on whether StockMan is a business worth building. A few words or \"not sure yet\" is fine.",
+   "button": "Answer the questions",
+   "reviewText": "Read them and fold them into the vision."
+  }
+ ],
+ "forms": [
+  {
+   "slug": "business",
+   "title": "Business questions",
+   "summary": "Is there a real business in StockMan? Customer, cost of the problem, who pays, how we reach them."
+  }
+ ]
+}
