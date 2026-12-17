@@ -15,15 +15,13 @@ class HomePage extends StatefulWidget {
     required this.farmerId,
     required this.farmId,
     required this.campId,
-    required this.cattleDataFuture,
-    required this.refreshCattleData,
+    required this.loadHerd,
   });
 
-  final Future<Map<String, Cattle>> cattleDataFuture;
-  final VoidCallback refreshCattleData;
+  final Future<Map<String, Cattle>> Function() loadHerd;
 
   @override
-  _HomePageState createState() => _HomePageState();
+  State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
@@ -33,7 +31,28 @@ class _HomePageState extends State<HomePage> {
   bool _selectionMode = false;
   // Dedicated ScrollController for ListView and Scrollbar
   final ScrollController _scrollController = ScrollController();
-  final CattleDbService _cattleDbService = CattleDbService();
+  late Future<Map<String, Cattle>> _herd;
+
+  @override
+  void initState() {
+    super.initState();
+    _herd = widget.loadHerd();
+  }
+
+  Future<void> _refresh() async {
+    if (!mounted) return;
+    final request = widget.loadHerd();
+    setState(() {
+      _selectedCattle.clear();
+      _selectionMode = false;
+      _herd = request;
+    });
+    try {
+      await request;
+    } catch (_) {
+      // FutureBuilder shows the failure. RefreshIndicator only awaits completion.
+    }
+  }
 
   void _toggleSelection(Cattle cattleEntry) {
     setState(() {
@@ -58,6 +77,7 @@ class _HomePageState extends State<HomePage> {
   // Delete selected cattle
   // Firstly show popup asking if user is sure
   void _deleteSelectedCattle() async {
+    final selected = _selectedCattle.toList();
     final shouldDelete = await showDialog<bool>(
       context: context,
       builder: (BuildContext context) {
@@ -80,26 +100,28 @@ class _HomePageState extends State<HomePage> {
       },
     );
 
-    if (shouldDelete == true) {
-      await _performDeletion();
-      setState(() {
-        _selectedCattle.clear();
-        _selectionMode = false;
-      });
-      widget.refreshCattleData(); // Refresh data from Firestore or wherever
-    }
-  }
-
-  Future<void> _performDeletion() async {
-    for (final cattle in _selectedCattle) {
+    if (shouldDelete != true || !mounted || !_selectionMode) return;
+    final service = CattleDbService();
+    var failed = 0;
+    for (final cattle in selected) {
+      if (!mounted) return;
       try {
-        await _cattleDbService.deleteCattle(
+        await service.deleteCattle(
           cattleId: cattle.id,
+          farmId: widget.farmId,
+          campId: widget.campId,
         );
-      } catch (e) {
-        dlog('Failed to delete cattle ${cattle.id}: $e');
+      } catch (_) {
+        failed++;
       }
     }
+    if (!mounted) return;
+    if (failed > 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not delete $failed animal(s). Check the herd.')),
+      );
+    }
+    await _refresh();
   }
 
   @override
@@ -120,20 +142,22 @@ class _HomePageState extends State<HomePage> {
         ],
       ),
       body: RefreshIndicator(
-        onRefresh: () async {
-          widget.refreshCattleData();
-          setState(() {});
-        },
+        onRefresh: _refresh,
         // List of all the cattle
         child: FutureBuilder<Map<String, Cattle>>(
-          future: widget.cattleDataFuture,
+          future: _herd,
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting ||
                 snapshot.connectionState == ConnectionState.active) {
               return const Center(child: CircularProgressIndicator());
             }
             if (snapshot.hasError) {
-              return Center(child: Text('Error: ${snapshot.error}'));
+              return Center(
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  const Text('Could not load this herd.'),
+                  TextButton(onPressed: _refresh, child: const Text('Retry')),
+                ]),
+              );
             }
             if (snapshot.connectionState == ConnectionState.done) {
               // dlog('Connection is done, get cattle from snapshot.data: ${snapshot.data}');
@@ -160,7 +184,7 @@ class _HomePageState extends State<HomePage> {
                       isSelected: _selectedCattle.contains(listEntry),
                       onSelected: _toggleSelection,
                       selectionMode: _selectionMode,
-                      refreshCattleData: widget.refreshCattleData,
+                      refreshCattleData: _refresh,
                     );
                   },
                 ),
@@ -180,7 +204,7 @@ class _HomePageState extends State<HomePage> {
                     farmerId: widget.farmerId,
                     farmId: widget.farmId,
                     campId: widget.campId,
-                    refreshCattleData: widget.refreshCattleData)),
+                    refreshCattleData: _refresh)),
           );
         },
         icon: Icon(Icons.add),

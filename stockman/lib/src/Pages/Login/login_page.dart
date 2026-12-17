@@ -174,12 +174,8 @@ class _LoginPageState extends State<LoginPage> {
 
   // Helper method to check if farmer exists
   Future<bool> _checkFarmerExists(String authId) async {
-    try {
-      final farmer = await FarmerDbService().getFarmer(authId);
-      return farmer.id.isNotEmpty;
-    } catch (e) {
-      return false;
-    }
+    final farmer = await FarmerDbService().getFarmer(authId);
+    return farmer.id.isNotEmpty;
   }
 
   // Helper method to split full name into first and last name

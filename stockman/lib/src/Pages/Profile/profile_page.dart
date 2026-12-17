@@ -26,8 +26,15 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   Future<void> _fetchFarmer() async {
+    if (!mounted) return;
     setState(() => _loading = true);
-    final farmer = await FarmerDbService().getFarmer(widget.farmerId);
+    Farmer? farmer;
+    try {
+      farmer = await FarmerDbService().getFarmer(widget.farmerId);
+    } catch (_) {
+      // Only a successful read can populate the profile.
+    }
+    if (!mounted) return;
     setState(() {
       _farmer = farmer;
       _loading = false;
@@ -45,7 +52,7 @@ class _ProfilePageState extends State<ProfilePage> {
         actions: [
           IconButton(
             icon: const Icon(Icons.edit, color: darkGreen),
-            onPressed: () async {
+            onPressed: _loading || _farmer == null ? null : () async {
               await Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -60,7 +67,7 @@ class _ProfilePageState extends State<ProfilePage> {
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _farmer == null
-              ? const Center(child: Text('No profile data found.'))
+              ? Center(child: TextButton(onPressed: _fetchFarmer, child: const Text('Could not load profile. Retry')))
               : SingleChildScrollView(
                   padding: const EdgeInsets.all(16.0),
                   child: Column(

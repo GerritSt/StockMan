@@ -52,7 +52,7 @@ class StockMan extends StatelessWidget {
 
                 if (verifySnapshot.data == true) {
                   // Valid session - user exists
-                  return MainPage(farmerUID: session.user.id);
+                  return MainPage(key: ValueKey(session.user.id), farmerUID: session.user.id);
                 } else {
                   // Invalid session - user was deleted or session expired
                   return const LoginPage();

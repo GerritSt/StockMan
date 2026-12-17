@@ -1,4 +1,5 @@
 import 'dart:io';
+import '../../herd/registration.dart';
 import 'package:flutter/material.dart';
 import 'package:stockman/src/config/app_theme.dart';
 import 'package:stockman/src/config/text_theme.dart';
@@ -320,76 +321,59 @@ class _AddCattlePageState extends State<AddCattlePage> {
         currentPregnancyStatus: 'unknown',
       );
 
-      final cattleId = await _dbService.addCattle(
-        farmId: widget.farmId,
-        campId: widget.campId,
-        cattle: cattle,
-      );
-
-      // Add initial weight log if provided
-      if (_addInitialWeight && _initialWeightController.text.isNotEmpty) {
-        final weight = double.tryParse(_initialWeightController.text);
-        if (weight != null) {
-          final weightLog = WeightLog(
-            id: '',
-            cattleId: cattleId,
-            date: _initialWeightDate ?? DateTime.now(),
-            weight: weight,
+      final weight = _addInitialWeight
+          ? double.parse(_initialWeightController.text)
+          : null;
+      final date = _initialWeightDate ?? DateTime.now();
+      final files = List<File>.of(_selectedDocuments);
+      final titles = List<String>.of(_documentTitles);
+      final farmId = widget.farmId;
+      final campId = widget.campId;
+      final result = await registerAnimal(
+        create: () => _dbService.addCattle(
+          farmId: farmId,
+          campId: campId,
+          cattle: cattle,
+        ),
+        saveWeight: weight == null ? null : (id) async {
+          await _weightLogService.addWeightLog(
+            weightLog: WeightLog(id: '', cattleId: id, date: date, weight: weight),
           );
-          await _weightLogService.addWeightLog(weightLog: weightLog);
-        }
-      }
-
-      // Upload cattle documents if any
-      List<String> failedDocuments = [];
-      if (_selectedDocuments.isNotEmpty) {
-        for (int i = 0; i < _selectedDocuments.length; i++) {
-          try {
-            await _documentService.uploadDocument(
-              farmId: widget.farmId,
-              cattleId: cattleId,
-              file: _selectedDocuments[i],
-              documentType: 'branding',
-              title: _documentTitles[i],
-            );
-            dlog('Document uploaded successfully: ${_documentTitles[i]}');
-          } catch (e) {
-            dlog('Error uploading document ${_documentTitles[i]}: $e');
-            failedDocuments.add(_documentTitles[i]);
-          }
-        }
-      }
-
+        },
+        documents: [
+          for (var i = 0; i < files.length; i++)
+            (id) async {
+              await _documentService.uploadDocument(
+                farmId: farmId,
+                cattleId: id,
+                file: files[i],
+                documentType: 'branding',
+                title: titles[i],
+              );
+            },
+        ],
+      );
       if (!mounted) return;
-
+      final pending = [
+        if (result.weightUnconfirmed) 'initial weight',
+        if (result.documentsUnconfirmed > 0)
+          '${result.documentsUnconfirmed} document(s)',
+      ];
+      final messenger = ScaffoldMessenger.of(context);
       widget.refreshCattleData();
       Navigator.of(context).pop();
-
-      // Show appropriate success message
-      if (failedDocuments.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Cattle added successfully'),
-            backgroundColor: Colors.green,
-          ),
-        );
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              'Cattle added, but ${failedDocuments.length} document(s) failed to upload. Check storage permissions.',
-            ),
-            backgroundColor: Colors.orange,
-            duration: const Duration(seconds: 5),
-          ),
-        );
-      }
+      messenger.showSnackBar(SnackBar(
+        content: Text(pending.isEmpty
+            ? 'Cattle added successfully'
+            : 'Animal added. Check ${pending.join(' and ')} in its history. Do not add the animal again.'),
+        backgroundColor: pending.isEmpty ? Colors.green : Colors.orange,
+      ));
     } catch (e) {
       dlog('Error adding cattle: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Error adding cattle: $e'),
+            content: Text('Save unconfirmed. Check the herd for this tag before trying again.'),
             backgroundColor: Colors.red,
           ),
         );
@@ -680,6 +664,7 @@ class _AddCattlePageState extends State<AddCattlePage> {
                                 if (_hasBeenWeaned) {
                                   final weight = double.tryParse(value!);
                                   if (weight == null ||
+                                      !weight.isFinite ||
                                       weight <= 0 ||
                                       weight > 1000) {
                                     return 'Enter a valid weight (1-1000 kg)';
@@ -736,6 +721,7 @@ class _AddCattlePageState extends State<AddCattlePage> {
                                 if (_addInitialWeight) {
                                   final weight = double.tryParse(value!);
                                   if (weight == null ||
+                                      !weight.isFinite ||
                                       weight <= 0 ||
                                       weight > 1500) {
                                     return 'Enter a valid weight (1-1500 kg)';

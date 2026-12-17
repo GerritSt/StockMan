@@ -31,7 +31,7 @@ class CattleDbService {
       }).toList();
     } catch (e) {
       dlog('Error fetching cattle: $e');
-      return [];
+      rethrow;
     }
   }
 
@@ -60,10 +60,19 @@ class CattleDbService {
 
   // Delete a cattle
   Future<void> deleteCattle({
+    required String farmId,
+    required String campId,
     required String cattleId,
   }) async {
     try {
-      await _supabase.from('cattle').delete().eq('id', cattleId);
+      await _supabase
+          .from('cattle')
+          .delete()
+          .eq('id', cattleId)
+          .eq('farm_id', farmId)
+          .eq('camp_id', campId)
+          .select('id')
+          .single();
 
       dlog('Cattle deleted successfully');
     } catch (e) {
@@ -116,7 +125,17 @@ class CattleDbService {
     try {
       final cattleData = cattle.toJson();
 
-      await _supabase.from('cattle').update(cattleData).eq('id', cattleId);
+      if (cattle.farmId == null || cattle.campId == null || cattle.id != cattleId) {
+        throw StateError('Missing or inconsistent cattle scope');
+      }
+      await _supabase
+          .from('cattle')
+          .update(cattleData)
+          .eq('id', cattleId)
+          .eq('farm_id', cattle.farmId!)
+          .eq('camp_id', cattle.campId!)
+          .select('id')
+          .single();
 
       dlog('Cattle updated successfully');
     } catch (e) {

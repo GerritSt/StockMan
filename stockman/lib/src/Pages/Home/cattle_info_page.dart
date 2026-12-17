@@ -386,27 +386,14 @@ class _CattleInfoPageState extends State<CattleInfoPage> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Failed to update cattle: $e'),
+            content: Text('Could not confirm this change. Reload the herd and check the animal.'),
             backgroundColor: Colors.red,
           ),
         );
       }
     } finally {
-      setState(() {
-        _isLoading = false;
-      });
+      if (mounted) setState(() => _isLoading = false);
     }
-  }
-
-  int _calculateAge() {
-    if (_birthDate == null) return 0;
-    final today = DateTime.now();
-    int age = today.year - _birthDate!.year;
-    if (today.month < _birthDate!.month ||
-        (today.month == _birthDate!.month && today.day < _birthDate!.day)) {
-      age--;
-    }
-    return age;
   }
 
   String _getAgeDisplay() {
@@ -893,7 +880,6 @@ class _CattleInfoPageState extends State<CattleInfoPage> {
   }
 
   Widget _buildSummaryCard() {
-    final age = _calculateAge();
     final currentWeight = _getCurrentWeight();
 
     return Container(

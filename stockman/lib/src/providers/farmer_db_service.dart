@@ -123,7 +123,7 @@ class FarmerDbService {
       return farms;
     } catch (e) {
       dlog('Error fetching farms: $e');
-      return [];
+      rethrow;
     }
   }
 
@@ -163,7 +163,7 @@ class FarmerDbService {
       }).toList();
     } catch (e) {
       dlog('Error fetching camps: $e');
-      return [];
+      rethrow;
     }
   }
 
