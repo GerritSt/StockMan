@@ -3,10 +3,33 @@ title: Offline field trial
 summary: Failure cases and acceptance checks for a proposed synchronisation experiment.
 status: draft
 share: false
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # Offline field trial
+
+## Lab results · 18 December 2026
+
+The [disposable workflow](https://github.com/GerritSt/StockMan/actions/runs/50253482521) passed on [33c91d8](https://github.com/GerritSt/StockMan/commit/33c91d8bd7435d83d9d67c9abfa135854f9bcff3). The [implementation](../../design-lab/sync/README.md) uses local Supabase CLI 3.7.0, a self-hosted PowerSync service and the PowerSync 2.6.5 Flutter SDK on Linux. All data was synthetic.
+
+- Three identities could read their assigned herds. Five invalid writes failed. The same ear tag existed on three farms.
+- One offline Flutter process saved 20 weights and exited normally. A second verified the queue and values, then saved 30. Withholding local acknowledgements forced 50 retries. The other authorised database matched all 50 payloads and East saw none.
+- An altered retry failed. A genuine repeat with a new ID survived. The ordinary SDK uploader delivered two valid weights around an invalid weight and stored the rejected payload for review.
+- Revoking an online reader removed cached history and animals. A pending operator submission after revocation was rejected and remained queued. Recovery after reauthorisation remains open.
+
+| Measure | Successful run |
+| --- | ---: |
+| Offline insert, 95th percentile of 30 | 1.96 ms |
+| First submission to all 50 visible on the reader | 344 ms |
+| Initial download of 10,000 animals and 100,000 weights | 21.644 s and 10,309,405 downstream bytes |
+| Offline tag lookup, 95th percentile of 100 | 3.621 ms |
+| Reconnect after 50 additional weights | 113 ms and 3,596 downstream bytes |
+| Closed SQLite main file | 110,383,104 bytes |
+| Separate million-weight PostgreSQL table, including indexes | 180,920,320 bytes |
+
+The initial scale query included 50 additional events ten times. The corrected fixture selects the original IDs and asserts exactly one million rows. Only the smaller fixture went through replication. The larger table was unlogged and rolled back. These are single-run measurements on loopback. Use real devices and a field network to assess product targets.
+
+The [compatibility run](https://github.com/GerritSt/StockMan/actions/runs/50253187884) added the SDK to a temporary product copy using Flutter 3.50.3. Dependency resolution changed 31 packages, analysis reported 137 informational findings, all 12 existing tests passed and the debug bundle built. The normal application still uses its original dependencies. Review the upgrade separately and test native packaging and hardware before adoption.
 
 ## Proposed event contract
 
