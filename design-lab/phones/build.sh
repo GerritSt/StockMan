@@ -16,9 +16,22 @@ sdkmanager "$image" 'emulator' 'platform-tools' >"$RUNNER_TEMP/sdk.log" 2>&1 || 
   tail -c 1200 "$RUNNER_TEMP/sdk.log"; exit 1;
 }
 "$ANDROID_HOME/platform-tools/adb" version
+# Use the same directory across both steps, including runners where the
+# SDK manager and emulator have different defaults for Android preferences.
+export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"
+mkdir -p "$ANDROID_AVD_HOME"
+echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
 for name in westA westB; do
-  echo no | avdmanager create avd -n "$name" -k "$image" -d pixel_2
+  path="$ANDROID_AVD_HOME/$name.avd"
+  echo no | avdmanager create avd -n "$name" -k "$image" -d pixel_2 -p "$path"
+  test -f "$path/config.ini"
+  if [[ ! -f "$ANDROID_AVD_HOME/$name.ini" ]]; then
+    printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-33\n' "$path" > "$ANDROID_AVD_HOME/$name.ini"
+  fi
 done
+"$ANDROID_HOME/emulator/emulator" -list-avds | tee "$RUNNER_TEMP/avds"
+grep -Fxq westA "$RUNNER_TEMP/avds"
+grep -Fxq westB "$RUNNER_TEMP/avds"
 app="$RUNNER_TEMP/weighlab"
 if [[ -f "$app/build/app/outputs/flutter-apk/app-debug.apk" ]]; then
   echo "Using the matching credential-free test APK"

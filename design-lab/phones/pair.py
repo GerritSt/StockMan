@@ -103,7 +103,8 @@ class Device:
         return result
 
     def sync(self, expected):
-        self.radios(True)
+        if self.adb("shell", "settings", "get", "global", "airplane_mode_on") == "1":
+            self.radios(True)
         self.command("connect")
         def matches():
             s = self.command()
