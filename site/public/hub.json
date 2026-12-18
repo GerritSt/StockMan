@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "project": {
   "name": "StockMan",
   "mark": "S",
@@ -32,7 +32,7 @@
  },
  "about": {
   "quote": "An app to manage the cattle on the family farm, that could later serve many more farmers.",
-  "text": "The Flutter app uses online herd records and now separates farm and camp selection. A failed read offers retry. The proposed multi-user and offline design has synthetic tests. It still needs a real development database review and device trials.",
+  "text": "The Flutter app can manage an online herd. Two separate Android emulators recovered their offline work and matched 102 weights in the lab. A physical farm trial is still ahead.",
   "funnelTitle": "What the app does so far",
   "funnel": [
    "Sign in with email or Google",
@@ -49,7 +49,7 @@
     "farmer conversations planned"
    ]
   ],
-  "source": "Flutter code review and founder discussion, 17 December 2026."
+  "source": "Flutter review and Android lab results, 18 December 2026."
  },
  "purpose": {
   "heading": "Why StockMan?",
@@ -102,11 +102,15 @@
   }
  ],
  "next": [
-  "Ignus checks the proposed permissions and mock-up against a real farm job.",
-  "Both founders compare the experience with paper and Excel and seek a dated trial.",
-  "Gerrit reviews the mobile changes and checks the development database before any migration."
+  "Ignus tries the short capture flow, missing list and explanation of a target date against an actual farm job.",
+  "Gerrit reviews the phone and web workflows, then the database design and access rules.",
+  "Both founders choose the first job to pilot and a farmer who wants to try it."
  ],
  "updates": [
+  {
+   "date": "2026-12-18",
+   "text": "The app and offline experiments now share one repository baseline. Review the proposed farm workflow in Documents. The pilot and forecast rules remain open."
+  },
   {
    "date": "2026-12-17",
    "text": "The test database kept 50 distinct observations after 100 submissions. Offline use on a phone remains to be tested."

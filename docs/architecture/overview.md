@@ -1,9 +1,9 @@
 ---
 title: Application architecture
-summary: How to trace a record today and what must change before a field pilot.
+summary: How a phone capture reaches the herd register, a second device and an explained forecast.
 status: draft
 share: false
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # Application architecture
@@ -22,9 +22,87 @@ Herd read errors reach a retry state. The repository rejects missing IDs, mismat
 
 [CattleInfoPage](../../stockman/lib/src/Pages/Home/cattle_info_page.dart) edits details and pregnancy status, reads weight and treatment history and opens documents. Providers exist for calvings and pregnancies. The Activities handlers are empty, and Statistics and Change log are placeholders. An auth stream does not update the herd.
 
-## Proposed boundary
+## Proposed application
 
-Keep widgets focused on entry and immediate feedback. A farm-scoped repository would read from local storage, commit an event and its outbox entry together, then let a separate worker exchange changes with the server. Authorisation belongs on the server. See [data and roles](data-model.md), [sync scenarios](sync.md) and [stack proposal](../adr/0001-field-client.md).
+**Start with the job.** [Follow one weighing session](../product/field-decisions.md) from a quick entry to an explained estimate. The primary client is Flutter on Android and iOS. Reuse the same domain logic and design components in Flutter Web, with layouts designed for a larger screen. Keep all management actions available on the phone. Use a single modular application and one PostgreSQL backend until operations show a specific reason to split them.
+
+**Decision status.** Business ownership is agreed. Flutter first is the working direction. The module boundaries, upload protocol, forecast rules and rollout below are proposals. PowerSync is the leading sync candidate. The [isolated results](sync.md) cover synthetic workloads. Existing product widgets still call online services.
+
+### How a record moves
+
+```mermaid
+flowchart TD
+  M["Phone"] --> F["Flutter features"]
+  W["Web"] --> F
+  E["Tag reader or scale"] --> D["Device adapter"]
+  D --> U["Job commands and validation"]
+  F --> U
+  U --> R["Farm-scoped repositories"]
+  R --> L["Local SQLite and upload queue"]
+  L -->|"Pending commands"| C["Upload connector"]
+  C -->|"Authenticated writes"| P["Supabase Postgres"]
+  P -->|"Published changes"| S["PowerSync"]
+  S -->|"Allowed farm rows"| L
+  P --> V["Scoped reports and estimates"]
+  V -->|"Online detail"| R
+  L -->|"Local views"| F
+```
+
+The diagram shows the proposed mobile path. Web shares commands and queries. Start with online reads and the same authenticated write contract on shared browsers. Keep persistent browser caching off until isolation and logout have been verified. On a disconnected browser, make the limitation explicit and preserve an unsent draft in the open page. Never indicate a durable save before confirmation.
+
+### Responsibilities and interfaces
+
+| Area | Owns | Must keep separate |
+| --- | --- | --- |
+| Session and access | Supabase Auth, selected business, allowed farms, device lock and last verified access | An identity is never a business key. Switching user closes the previous store and streams. |
+| Herd | Tag and RFID resolution, animal card, current location, history, grouping | One permanent animal ID survives moves and replacement tags. |
+| Jobs | Session roster, capture, batch preview, corrections, missing animals | Reweighing adds history. Retry reuses the same event ID. |
+| Transfers and lifecycle | Origin and destination checks, count changes, exits and audit | A change of camp is distinct from an ownership change. |
+| Insights | Coverage, exceptions, trend inputs, forecast explanations, exports | Drill down with the same filters and permissions as the summary. |
+| Platform adapters | Local database, network connector, attachments, camera, reader and scale | No vendor SDK or server key in a screen or calculation. |
+
+Keep each feature's widgets, controller, domain rules and repository interface together under `lib/src/features/<feature>/` as work is approved. Bind implementations at app startup. Begin with immutable view state and small controllers using Flutter listenable objects and streams. Use one local query stream per view, cancel it on a scope change and discard late responses. Keep network state, local-save state and server receipt distinct.
+
+### From commands to views
+
+| User action | Contract | Data the view needs |
+| --- | --- | --- |
+| Start weighing | `startSession(scope, selection)` | Authorised location, expected animal IDs, selection time and sync status |
+| Scan or type 0017 | `resolveIdentifier(scope, value, asOf)` | Matching active assignments, animal ID, camp, last accepted weight |
+| Save 348.5 kg | `recordWeight(session, animal, grams, eventId)` | Local event, actor, original farm, observed time, pending status |
+| Check the camp | `watchProgress(sessionId)` | Distinct expected, covered, skipped, unexpected, missing and unsent |
+| Correct | `correctWeight(originalId, expectedRevision, grams, reason)` | Previous value, authorisation, replacement, reason and receipt |
+| Review gain | `growthSummary(scope, window, target)` | Eligible observations, gaps, exclusions, data cutoff and calculation version |
+
+The phone should return to capture after a local commit. On web, keep the animal list beside the history and let the user compare two camps. Carry the same scope, units, date range and cutoff into a drill-down or export. Phone and web totals must reconcile when they use the same accepted records. Display a pending overlay when local results differ.
+
+### Save, reconnect and recover
+
+1. **Open.** First use needs online sign-in and a verified initial download. Cache authorised identifiers, roster, current location, recent measurements and pending work. Load older details on demand. Label incomplete history. A first load without signal must explain what is unavailable.
+2. **Capture.** Convert decimal kilograms to integer grams. Generate one UUID for the observation. Commit the local row and the PowerSync queue entry together. The SDK queue is the proposed single upload queue. Show “Saved on this phone” only after commit. Keep the editable input on disk-full or validation failure.
+3. **Upload.** A connector submits immutable commands to an authenticated Supabase function. Derive the actor from the session. Recheck farm, permission, animal and revision at commit. A replay returns the original receipt. An ID collision with different content requires review. See the [transaction design](data-model.md#write-contract).
+4. **Reconcile.** Retry temporary failures with bounded backoff. On permanent rejection preserve the original in a private review store before advancing the queue. Dependent writes wait for the parent receipt. Continue unrelated writes. Upload files separately and track incomplete attachments. Never retry a rejected event under another login.
+5. **Refresh.** PowerSync delivers authorised changes, including corrections. Reconcile by event ID and stream results to the active screen. Cache “as of” time and mark shared totals partial if a device still has unconfirmed work. Do not treat silence from an offline phone as evidence of completion.
+
+An offline device cannot learn of a fresh revocation. Decide the maximum offline interval and shared-device unlock rule before the pilot. On expiry lock access and preserve pending data for the original identity. On reconnection revalidate before sending or exposing the cache, remove revoked data from visible searches, reports and files and isolate unsent work. Test these behaviours separately from table access.
+
+### Calculations and equipment
+
+Keep counts and progress available locally. Use an authorised server query for complete history and comparisons. Start with plain SQL views or functions under caller permissions. Cache versioned results only when measurement shows a need. A correction invalidates the affected animal, time window and dependent totals. A phone can show a provisional local estimate from sufficient cached evidence with its cutoff. Never silently mix it into a confirmed business total.
+
+Manual input, camera, Bluetooth readers and scales should all propose the same draft measurement. Keep the original unit, source and device reading ID. Pair one stable reading with one confirmed animal. If a tag is ambiguous or a scale disconnects, allow manual fallback and display the source. Always deduplicate re-delivery of the same device reading. Automatic acceptance needs its own decision.
+
+### Change the existing product in small steps
+
+1. Keep [HerdRepository](../../stockman/lib/src/herd/herd_repository.dart) as the seam. Introduce an authorised business context alongside the legacy implementation and compare reads on a disposable dataset. Never infer a membership from the signed-in user's ID.
+2. Implement a single job behind a feature switch after approval. Start with a fixed roster, manual entry, corrections and reconciliation. Compare with the [trial stories](../product/prd.md). Require a single writer per workflow during cutover.
+3. Derive the animal history and missing list from the same observations. Add the web comparison view using the same query contract. Add target estimates only after coverage and forecast review. Retire old providers one at a time using the [transition plan](transition.md).
+
+Proposed field targets at the 95th percentile are under 100 ms for local lookup and durable save, under 200 ms for ordinary navigation, under two seconds to a usable cached herd and under five seconds for connected peer visibility. Record device, dataset, network and sample size. Count lost, duplicated or leaked rows separately. A single integrity failure blocks a pilot regardless of speed.
+
+### Environments and operation
+
+Use disposable services and synthetic fixtures in CI, isolated development accounts for devices and a separate production environment only after approval. Keep server credentials outside the app. Version database migrations and sync rules together. Track queue age, rejected commands, replication lag, stale results, storage and traffic by environment. Avoid tags, tokens, payloads and personal details in diagnostics. Rehearse backup restore, rebuilding the replica and replaying pending work before cutover.
 
 ## Systems that stay separate
 
@@ -32,7 +110,7 @@ The [hub](../../site/README.md) is a Cloudflare Worker with D1, Access and a liv
 
 ## Verification boundary
 
-The [disposable lab](../../design-lab/README.md) tests one proposed PostgreSQL model and SQLite replay using synthetic actors. The app has no dependency on this lab. Its session setting is a test stub. The [transition plan](transition.md) describes how to check a real development schema privately and how to reconcile legacy records before making a deployment decision.
+The [disposable lab](../../design-lab/README.md) includes SQL exercises with simulated actors and separate Flutter tests with synthetic Supabase Auth users. The product has no dependency on the lab. The [transition plan](transition.md) describes how to check a real development schema privately and how to reconcile legacy records before making a deployment decision.
 
 ## Before accepting this design
 

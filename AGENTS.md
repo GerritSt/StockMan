@@ -14,7 +14,7 @@ Read [handoff.md](handoff.md) first. Then read [CONTEXT.md](CONTEXT.md), the [vi
 2. Claim one task in `tasks/YYYY-MM-DD-<slug>.md`. Follow [the task format](site/README.md#tasks). Record an estimate before starting, scope, owner, acceptance evidence and dependencies. Keep it in progress while work is partial. Record actual hours when known. Only Gerrit confirms them.
 3. Trace the screen, model, service and tests. Add regression coverage. For farm data test farm boundaries, offline interruption and replay as relevant. Record untested paths. Never infer deployed policies from the client.
 4. Update the relevant living docs and [decision index](docs/adr/README.md) when warranted. Update task state and `site/public/hub.json` together when a milestone moves. Keep `share: true` to partner-facing docs. Run the relevant checks.
-5. Rewrite the handoff last with branch, evidence, limitations and the next decision. Open a PR for Gerrit. Never merge, deploy to production, spend money or contact people on the project.
+5. Rewrite the handoff last with branch, evidence, limitations and the next decision. Open a PR for Gerrit. Merge only the pull requests Gerrit explicitly approves, after verifying the intended heads and checks. Approval for one batch does not carry forward. Never deploy to production, spend money or contact people on the project.
 
 ## Hub ownership
 

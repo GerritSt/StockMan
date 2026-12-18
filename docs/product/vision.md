@@ -3,12 +3,12 @@ title: StockMan on the farm
 summary: The first customer, why records get skipped and how we will test the idea.
 status: draft
 share: true
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # StockMan on the farm
 
-**Draft for review · 17 December 2026**
+**Draft for review · 18 December 2026**
 
 A commercial beef farmer should be able to manage cattle wherever the work happens. A phone in the kraal should be enough to record a weight, check when an animal was last treated or find a missing record before the herd moves on.
 
@@ -25,6 +25,10 @@ Gerrit and Ignus identified paper and Excel as the starting point. Writing somet
 1. **Daily work.** Find an animal and record the job while doing it, including when the phone has no signal.
 2. **Herd register.** The same entry becomes part of that animal's history. A change of camp or ear tag should leave the history intact.
 3. **Decisions.** Use the accumulated records to answer practical questions. For example, which animals missed the last weighing? Show where the evidence is incomplete.
+
+## How much detail belongs on a phone?
+
+Keep daily capture short. Show the last reading and any decision the operator needs now. Open the animal's full timeline, filters and supporting records on demand. Every management action should be possible on the phone. Use wider web layouts for comparison and reporting. Separate measured facts, calculated trends and assumptions about the future. Try [the weighing and target-date example](field-decisions.md) with the farmer.
 
 ## What would convince us?
 

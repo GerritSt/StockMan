@@ -4,6 +4,8 @@ A phone-first herd register for commercial beef farmers. The aim is to capture w
 
 **Stage · Shape.** This is an early Flutter app. It can manage animal records online. Offline capture, shared farm permissions and reporting are proposals. Do not rely on it as the sole farm record.
 
+**Review together** · [A day in the kraal](docs/product/field-decisions.md) → [Application architecture](docs/architecture/overview.md) → [Database architecture](docs/architecture/data-model.md). The walkthrough uses one example so reviewers can check the numbers across all three.
+
 | Start here | What you can do |
 | --- | --- |
 | [Preview](https://gerritst.github.io/StockMan/) · [Review sheet](docs/design/feedback/field-review.md) | Try the mock-up with synthetic data and report a specific change. |
@@ -23,10 +25,11 @@ A phone-first herd register for commercial beef farmers. The aim is to capture w
 | Phone behaviour | [Herd workspace tests](stockman/test/herd_workspace_test.dart) and [registration tests](stockman/test/registration_test.dart) |
 | Eventual cutover | [Schema inventory and recovery plan](docs/architecture/transition.md) |
 
-## Three separate surfaces
+## Repository map
 
 - [stockman/](stockman/) contains the Flutter product and Supabase client. Start in [lib/main.dart](stockman/lib/main.dart).
 - [site/](site/README.md) contains the private project hub. It reads shared docs and tasks from this repository. Source files in Git are public, even when omitted from the hub.
+- [design-lab/](design-lab/README.md) contains isolated experiments and the [phone trial](design-lab/field/README.md). No lab dependency is installed in the Flutter product.
 - [gh-pages](https://github.com/GerritSt/StockMan/tree/gh-pages) hosts the static prototype. It is separate from both apps.
 
 ## First checks
