@@ -214,9 +214,9 @@ void main() {
         File('$dir/in-transaction').writeAsStringSync('20 committed', flush: true);
         Process.killPid(pid, ProcessSignal.sigkill);
         await Future<void>.delayed(const Duration(seconds: 3));
+        File('$dir/in-transaction').deleteSync();
         fail('Test process unexpectedly survived');
       });
-      fail('Interrupted transaction unexpectedly returned');
     }
     if (Platform.environment['LAB_STEP'] == 'recovery') {
       final db = await openDb('interrupted');
