@@ -5,8 +5,12 @@ create unlogged table stress (like lab_weights including all);
 insert into stress
 select md5('stress-' || i || '-' || w.id::text)::uuid, w.farm_id,
   w.animal_id, w.actor_id, w.observed_utc, w.local_day, w.grams, w.received_at
-from lab_weights w cross join generate_series(1,10) as i
-where w.farm_id = 'east';
+-- Reconnect added 50 more rows. Take exactly the base fixture again.
+from (select * from lab_weights
+      where farm_id = 'east' and id in
+        (select md5('event-' || n)::uuid from generate_series(1,100000) as n)
+     ) w
+cross join generate_series(1,10) as i;
 analyze stress;
 do $$
 begin
