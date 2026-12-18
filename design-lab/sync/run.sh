@@ -40,6 +40,10 @@ docker run -d --name "$LAB_PS" --network "supabase_network_$LAB_ID" \
 curl -fsS --retry 35 --retry-all-errors --retry-delay 2 \
   http://127.0.0.1:18080/probes/liveness >/dev/null
 echo "PowerSync service live"
+if [[ "${1:-}" == android ]]; then
+  python3 ../phones/pair.py
+  exit 0
+fi
 flutter analyze --no-pub
 for step in prime rejoin; do
   LAB_STEP="$step" flutter test --no-pub -r expanded --timeout 3m test/pair_test.dart

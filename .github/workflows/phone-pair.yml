@@ -1,0 +1,38 @@
+name: Android pair
+on:
+  push:
+    branches: [factory/sync-proof]
+    paths:
+      - 'design-lab/phones/**'
+      - 'design-lab/sync/lib/**'
+      - 'design-lab/sync/*.py'
+      - 'design-lab/sync/schema.sql'
+      - 'design-lab/sync/run.sh'
+      - 'design-lab/sync/streams.yaml'
+      - '.github/workflows/phone-pair.yml'
+permissions:
+  contents: read
+concurrency:
+  group: phone-pair-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: supabase/setup-cli@v1
+        with:
+          version: '3.7.0'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.3'
+      - name: Build isolated debug APK and install emulator image
+        working-directory: design-lab/phones
+        run: bash build.sh
+      - name: Run staggered reconnects on two Android devices
+        working-directory: design-lab/sync
+        run: bash run.sh android

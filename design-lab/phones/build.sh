@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[[ "${RUNNER_ENVIRONMENT:-}" == github-hosted && "${RUNNER_OS:-}" == Linux ]]
+export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+df -h .
+test -c /dev/kvm
+if [[ ! -w /dev/kvm ]]; then
+  if command -v setfacl >/dev/null; then
+    sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+  else
+    sudo chown "$(id -un)" /dev/kvm
+  fi
+fi
+image='system-images;android-33;google_apis;x86_64'
+sdkmanager "$image" 'emulator' >"$RUNNER_TEMP/sdk.log" 2>&1 || {
+  tail -c 1200 "$RUNNER_TEMP/sdk.log"; exit 1;
+}
+for name in westA westB; do
+  echo no | avdmanager create avd -n "$name" -k "$image" -d pixel_2
+done
+app="$RUNNER_TEMP/weighlab"
+flutter create --org dev.stockman --platforms android --no-pub "$app"
+cp ../sync/lib/lab.dart "$app/lib/"
+cp main.dart "$app/lib/"
+cp ../sync/pubspec.yaml "$app/"
+cd "$app"
+sed -i '/^  powersync:/a\  path_provider: ^2.1.5' pubspec.yaml
+sed -i 's/<application$/<application android:usesCleartextTraffic="true" android:allowBackup="false"/' android/app/src/main/AndroidManifest.xml
+grep -q usesCleartextTraffic android/app/src/main/AndroidManifest.xml
+flutter pub get
+# The scaffold's lint packages belong to its discarded sample.
+printf 'analyzer:\n  errors:\n    unused_import: error\n' >analysis_options.yaml
+flutter analyze --no-pub lib
+flutter build apk --debug --no-pub --target-platform android-x64 --dart-define=LAB_DRIVER=true
+df -h .
