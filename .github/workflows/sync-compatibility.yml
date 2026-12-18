@@ -7,6 +7,8 @@ on:
       - 'stockman/pubspec.yaml'
       - 'stockman/pubspec.lock'
       - 'design-lab/sync/pubspec.yaml'
+      - 'design-lab/sync/lib/**'
+      - 'design-lab/sync/test/sync_test.dart'
 permissions:
   contents: read
 jobs:
@@ -26,7 +28,9 @@ jobs:
           set -euo pipefail
           scratch="$(mktemp -d)"
           cp -R stockman "$scratch/app"
-          cp design-lab/sync/test/sync_test.dart "$scratch/app/test/lab_compile_only.dart"
+          cp design-lab/sync/lib/lab.dart "$scratch/app/test/lab.dart"
+          sed 's|package:stockman_sync_proof/lab.dart|lab.dart|' \
+            design-lab/sync/test/sync_test.dart > "$scratch/app/test/lab_compile_only.dart"
           cd "$scratch/app"
           cp .env.example .env
           flutter pub add powersync:2.6.5
