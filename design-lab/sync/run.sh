@@ -31,11 +31,12 @@ supabase start -x realtime,storage-api,imgproxy,mailpit,postgres-meta,studio,edg
 supabase status -o json >status.json 2>status.log
 cd "$src"
 python3 provision.py
-docker pull journeyapps/powersync-service:latest
+image=journeyapps/powersync-service@sha256:c08305a4f413291589de54b1b0ab08dcf41cac8eeb6bb07c81713271f65db62d
+docker pull "$image"
 docker run -d --name "$LAB_PS" --network "supabase_network_$LAB_ID" \
   -p 127.0.0.1:18080:8080 -v "$LAB_DIR/config:/config:ro" \
   -e POWERSYNC_CONFIG_PATH=/config/service.yaml \
-  journeyapps/powersync-service:latest start -r unified >/dev/null
+  "$image" start -r unified >/dev/null
 curl -fsS --retry 35 --retry-all-errors --retry-delay 2 \
   http://127.0.0.1:18080/probes/liveness >/dev/null
 echo "PowerSync service live"

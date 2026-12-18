@@ -44,6 +44,7 @@ class Client extends PowerSyncBackendConnector {
   final String role;
   final http = HttpClient();
   int replays = 0;
+  int created = 0;
   String get token => clients[role]['token'];
 
   @override
@@ -67,6 +68,7 @@ class Client extends PowerSyncBackendConnector {
     final res = await req.close();
     final json = jsonDecode(await utf8.decoder.bind(res).join());
     if (res.statusCode == 403 && json['code'] == '42501') return 'denied';
+    if (res.statusCode == 400 && json['code'] == '23514') return 'invalid';
     if (res.statusCode != 200) {
       throw StateError('PostgREST ${res.statusCode}, code ${json["code"]}');
     }
@@ -86,10 +88,22 @@ class Client extends PowerSyncBackendConnector {
     if (batch == null) return;
     for (final op in batch.crud) {
       final result = await send(op);
-      if (result != 'replay') {
-        throw StateError('Expected an earlier receipt, got $result');
+      switch (result) {
+        case 'accepted':
+          created++;
+        case 'replay':
+          replays++;
+        case 'invalid':
+        case 'conflict':
+          // A permanent failure must survive before we advance the queue.
+          // Repeating this step after a crash is safe for this insert-only fixture.
+          await database.execute(
+            'INSERT OR IGNORE INTO review(id, reason, event) VALUES (?,?,?)',
+            [op.id, result, jsonEncode({...op.opData!, 'id': op.id})],
+          );
+        default:
+          throw StateError('Upload requires attention: $result');
       }
-      replays++;
     }
     await batch.complete();
   }
@@ -187,6 +201,8 @@ void main() {
     final op = Client('operator');
     addTearDown(() => op.http.close(force: true));
     final db = await openDb('operator');
+    await db.execute('CREATE TABLE IF NOT EXISTS review('
+        'id TEXT PRIMARY KEY, reason TEXT NOT NULL, event TEXT NOT NULL)');
     if (Platform.environment['LAB_STEP'] == 'capture') {
       await connect(db, op);
       expect((await db.getAll('SELECT id FROM lab_animals')).single['id'], north);
@@ -246,6 +262,24 @@ void main() {
     expect(await op.api('rpc/lab_submit', repeat), 'accepted');
     await until('repeat', () async => (await rows(peer)).length == 51);
     expect(await rows(peer), [...intended, repeat]);
+    // Restore a normal connection after queuing a bad value between valid ones.
+    await db.disconnect();
+    await capture(db, 52);
+    final invalid = {...weight(53), 'grams': 0};
+    await db.execute(
+      'INSERT INTO lab_weights (${invalid.keys.join(',')}) VALUES (?,?,?,?,?,?,?)',
+      invalid.values.toList(),
+    );
+    await capture(db, 54);
+    await connect(db, op);
+    await until('ordinary upload', () async => await db.getCrudBatch() == null);
+    await until('peer after rejection', () async => (await rows(peer)).length == 53);
+    expect(op.created, 2);
+    expect(await rows(peer), [...intended, repeat, weight(52), weight(54)]);
+    final held = (await db.getAll('SELECT * FROM review')).single;
+    expect(held['reason'], 'invalid');
+    expect(jsonDecode(held['event']), invalid);
+    print('Ordinary SDK delivery kept both valid weights and isolated one invalid weight');
     await revoke('reader');
     await until('withdraw history', () async => (await rows(peer)).isEmpty &&
         (await peer.getAll('SELECT * FROM lab_animals')).isEmpty);

@@ -1,6 +1,10 @@
 # Disposable design exercises
 
-These examples are outside the app, production migrations and Cloudflare hub. Use only invented data. They model decisions under review and do not connect to Supabase.
+These examples are outside the app, production migrations and Cloudflare hub. Use only invented data. They model decisions under review and never connect to a hosted project.
+
+## Supabase and PowerSync
+
+The [weighing experiment](sync/README.md) uses a temporary local Supabase CLI stack, a self-hosted PowerSync service and the Flutter SDK. It tests real service boundaries separately from the simpler exercises below.
 
 ## Farm access
 
