@@ -20,10 +20,11 @@ jobs:
           persist-credentials: false
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: '3.7.0'
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: '3.50.3'
       - name: Disposable services and synthetic records
         working-directory: design-lab/sync
         run: bash run.sh

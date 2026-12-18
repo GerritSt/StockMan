@@ -1,0 +1,204 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:powersync/powersync.dart';
+
+const schema = Schema([
+  Table('lab_animals', [Column.text('farm_id'), Column.text('tag')]),
+  Table('lab_weights', [
+    Column.text('farm_id'),
+    Column.text('animal_id'),
+    Column.text('actor_id'),
+    Column.text('observed_utc'),
+    Column.text('local_day'),
+    Column.integer('grams'),
+  ]),
+]);
+
+const north = '00000000-0000-4000-8000-000000000001';
+final dir = Platform.environment['LAB_DIR']!;
+final clients = jsonDecode(File('$dir/clients.json').readAsStringSync());
+typedef Row = Map<String, dynamic>;
+
+Row weight(int i) => {
+  'id': '10000000-0000-4000-8000-${i.toString().padLeft(12, '0')}',
+  'farm_id': 'north',
+  'animal_id': north,
+  'actor_id': clients['operator']['id'],
+  'observed_utc': DateTime.utc(2026, 12, 17, 22, i).toIso8601String(),
+  'local_day': '2026-12-18',
+  'grams': 348500 + (i % 7) * 250,
+};
+
+Future<void> capture(PowerSyncDatabase db, int i) async {
+  final e = weight(i);
+  await db.execute(
+    'INSERT INTO lab_weights (${e.keys.join(',')}) VALUES (?,?,?,?,?,?,?)',
+    e.values.toList(),
+  );
+}
+
+class Client extends PowerSyncBackendConnector {
+  Client(this.role);
+  final String role;
+  final http = HttpClient();
+  int replays = 0;
+  String get token => clients[role]['token'];
+
+  @override
+  Future<PowerSyncCredentials> fetchCredentials() async =>
+      PowerSyncCredentials(endpoint: 'http://127.0.0.1:18080', token: token);
+
+  Future<dynamic> api(String route, [Row? event]) async {
+    final req = await http.openUrl(event == null ? 'GET' : 'POST',
+        Uri.parse('http://127.0.0.1:54321/rest/v1/$route'));
+    req.headers.set('apikey', clients['key']);
+    req.headers.set('Authorization', 'Bearer $token');
+    if (event != null) {
+      req.headers.contentType = ContentType.json;
+      req.write(jsonEncode({'event': event}));
+    }
+    final res = await req.close();
+    final json = jsonDecode(await utf8.decoder.bind(res).join());
+    if (res.statusCode == 403 && json['code'] == '42501') return 'denied';
+    if (res.statusCode != 200) {
+      throw StateError('PostgREST ${res.statusCode}, code ${json["code"]}');
+    }
+    return json;
+  }
+
+  Future<String> send(CrudEntry op) async {
+    if (op.table != 'lab_weights' || op.op != UpdateType.put) {
+      throw StateError('Only append-only weights are supported');
+    }
+    return await api('rpc/lab_submit', {...op.opData!, 'id': op.id});
+  }
+
+  @override
+  Future<void> uploadData(PowerSyncDatabase database) async {
+    final batch = await database.getCrudBatch(limit: 100);
+    if (batch == null) return;
+    for (final op in batch.crud) {
+      final result = await send(op);
+      if (result != 'replay') {
+        throw StateError('Expected an earlier receipt, got $result');
+      }
+      replays++;
+    }
+    await batch.complete();
+  }
+}
+
+Future<PowerSyncDatabase> openDb(String name) async {
+  final db = PowerSyncDatabase(schema: schema, path: '$dir/$name.sqlite');
+  await db.initialize();
+  addTearDown(() => db.close());
+  return db;
+}
+
+Future<void> connect(PowerSyncDatabase db, Client client) async {
+  await db.connect(connector: client);
+  await db.waitForFirstSync().timeout(const Duration(seconds: 60));
+}
+
+Future<void> until(String label, Future<bool> Function() condition) async {
+  final clock = Stopwatch()..start();
+  while (!await condition()) {
+    if (clock.elapsed.inSeconds > 60) throw StateError('Timeout: $label');
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+  }
+}
+
+Future<List<Row>> rows(PowerSyncDatabase db) async =>
+    (await db.getAll('SELECT * FROM lab_weights ORDER BY id'))
+        .map((row) => Row.from(row)).toList();
+
+Future<void> revoke(String role) async {
+  final id = clients[role]['id'] as String;
+  if (!RegExp(r'^[0-9a-f-]{36}$').hasMatch(id)) throw StateError('Invalid ID');
+  final result = await Process.run('docker', [
+    'exec', Platform.environment['LAB_DB']!, 'psql', '-U', 'postgres', '-X',
+    '-v', 'ON_ERROR_STOP=1', '-c', "delete from lab_access where user_id='$id'",
+  ]);
+  expect(result.exitCode, 0);
+  expect(result.stdout, contains('DELETE 1'));
+}
+
+void main() {
+  test('two process offline weighing', () async {
+    final op = Client('operator');
+    addTearDown(() => op.http.close(force: true));
+    final db = await openDb('operator');
+    if (Platform.environment['LAB_STEP'] == 'capture') {
+      await connect(db, op);
+      expect((await db.getAll('SELECT id FROM lab_animals')).single['id'], north);
+      await db.disconnect();
+      for (var i = 0; i < 20; i++) {
+        await capture(db, i);
+      }
+      expect((await db.getCrudBatch())!.crud, hasLength(20));
+      print('Offline first process queued 20 weights');
+      return;
+    }
+    // Fresh VM and database connection. Stay disconnected until the queue is verified.
+    expect(await rows(db), List.generate(20, weight));
+    expect((await db.getCrudBatch())!.crud, hasLength(20));
+    final times = <int>[];
+    for (var i = 20; i < 50; i++) {
+      final clock = Stopwatch()..start();
+      await capture(db, i);
+      times.add(clock.elapsedMicroseconds);
+    }
+    times.sort();
+    print('Offline save n=30 p95_us=${times[28]} max_us=${times.last}');
+    final intended = List.generate(50, weight);
+    expect(await rows(db), intended);
+    final reader = Client('reader');
+    final other = Client('other');
+    addTearDown(() => reader.http.close(force: true));
+    addTearDown(() => other.http.close(force: true));
+    final peer = await openDb('reader');
+    final east = await openDb('other');
+    await connect(peer, reader);
+    await connect(east, other);
+    expect((await east.getAll('SELECT farm_id FROM lab_animals')).single['farm_id'], 'east');
+    expect(await rows(peer), isEmpty);
+
+    // Server commits all 50. Simulate lost acknowledgements by never completing
+    // this batch. Reconnect the SDK and let its uploader redeliver the same IDs.
+    final batch = (await db.getCrudBatch())!;
+    expect(batch.crud, hasLength(50));
+    final clock = Stopwatch()..start();
+    for (final opEntry in batch.crud) {
+      expect(await op.send(opEntry), 'accepted');
+    }
+    await until('reader replication', () async => (await rows(peer)).length == 50);
+    print('First submit to all 50 visible on peer ms=${clock.elapsedMilliseconds}');
+    expect(await rows(peer), intended);
+    await connect(db, op);
+    await until('drain', () async => await db.getCrudBatch() == null);
+    expect(op.replays, 50);
+    expect(await reader.api('lab_weights?select=id,farm_id,animal_id,actor_id,observed_utc,local_day,grams&order=id'), intended);
+    expect(await other.api('lab_weights'), isEmpty);
+    expect(await rows(east), isEmpty);
+    print('50 inserts + 50 SDK retries, 50 exact matches, 0 foreign rows');
+
+    expect(await op.api('rpc/lab_submit', {...weight(0), 'grams': 1}), 'conflict');
+    final repeat = {...weight(0), 'id': weight(50)['id']};
+    expect(await op.api('rpc/lab_submit', repeat), 'accepted');
+    await until('repeat', () async => (await rows(peer)).length == 51);
+    expect(await rows(peer), [...intended, repeat]);
+    await revoke('reader');
+    await until('withdraw history', () async => (await rows(peer)).isEmpty &&
+        (await peer.getAll('SELECT * FROM lab_animals')).isEmpty);
+    expect(await reader.api('lab_weights'), isEmpty);
+    await db.disconnect();
+    await capture(db, 51);
+    await revoke('operator');
+    final pending = (await db.getCrudBatch())!.crud.single;
+    expect(await op.send(pending), 'denied');
+    expect((await db.getCrudBatch())!.crud.single.id, weight(51)['id']);
+    print('Conflict rejected, repeat retained, reader cleared, revoked write denied and pending');
+  });
+}

@@ -21,6 +21,7 @@ flutter --version
 flutter pub get
 cd "$LAB_DIR"
 supabase init
+if [[ ! -f supabase/config.toml ]]; then supabase config convert --to toml; fi
 sed -i "s/^project_id = .*/project_id = \"$LAB_ID\"/" supabase/config.toml
 grep -Fxq "project_id = \"$LAB_ID\"" supabase/config.toml
 # Supabase prints credentials at startup. Keep all output inside the temporary directory.
@@ -38,10 +39,10 @@ docker run -d --name "$LAB_PS" --network "supabase_network_$LAB_ID" \
 curl -fsS --retry 35 --retry-all-errors --retry-delay 2 \
   http://127.0.0.1:18080/probes/liveness >/dev/null
 echo "PowerSync service live"
-if [[ -f test/sync_test.dart ]]; then
-  flutter analyze --no-pub
-  flutter test --no-pub -r expanded --timeout 3m test/sync_test.dart
-fi
+flutter analyze --no-pub
+for step in capture replay; do
+  LAB_STEP="$step" flutter test --no-pub -r expanded --timeout 3m test/sync_test.dart
+done
 if [[ -f scale.sql ]]; then
   docker exec -i "$LAB_DB" psql -U postgres -X -v ON_ERROR_STOP=1 <scale.sql
 fi

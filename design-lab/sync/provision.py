@@ -1,4 +1,5 @@
 """Provision only a disposable local CLI instance. Never pass a hosted URL."""
+import base64
 import json
 import os
 import secrets
@@ -77,13 +78,12 @@ config.chmod(0o755)
 (config / "sync-config.yaml").write_bytes(Path("streams.yaml").read_bytes())
 # Inline public verification keys for asymmetric tokens and the disposable
 # CLI secret for legacy local HS256. Never send service credentials to Flutter.
-jwks = request("/auth/v1/.well-known/jwks.json")
-import base64
 header = users["operator"]["token"].split(".")[0]
 alg = json.loads(base64.urlsafe_b64decode(header + "==="))["alg"]
 if alg == "HS256":
     auth = {"supabase": True, "supabase_jwt_secret": status["JWT_SECRET"]}
 else:
+    jwks = request("/auth/v1/.well-known/jwks.json")
     assert jwks["keys"]
     auth = {"jwks": jwks, "audience": ["authenticated"]}
 
