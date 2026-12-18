@@ -8,6 +8,30 @@ updated: 2026-12-18
 
 # Offline field trial
 
+## Two offline writers · 18 December 2026
+
+[Flutter integration run](https://github.com/GerritSt/StockMan/actions/runs/50312594457) · [test](../../design-lab/sync/test/pair_test.dart) · [Android procedure](../../design-lab/field/README.md)
+
+Two synthetic users shared access to one animal on West. Each Flutter client had its own SQLite file. Both clients closed after 20 offline observations and reopened in a fresh Linux process. Each queue and every saved field matched before another 30 observations per client. Matching weight and time across users were intentional. The server had zero West observations.
+
+| Network state | A | B | Server |
+| --- | ---: | ---: | ---: |
+| Both offline | 50 pending | 50 pending | 0 |
+| A reconnects | 50 | 50 pending | 50 |
+| A offline again and B reconnects | 50 | 100 | 100 |
+| Both return | 100 | 100 | 100 |
+| Each adds one offline and both reconnect together | 102 | 102 | 102 |
+
+The final payloads matched by ID, farm, animal, actor, timestamp, local day and grams. Neither client had pending or rejected writes. The unrelated farm saw zero West events. Staged reconciliation took 686 ms on this runner. Simultaneous reconnection for the last two observations took 114 ms. These measurements include the test queries over loopback. Do not use them as field latency predictions.
+
+The [application compatibility check](https://github.com/GerritSt/StockMan/actions/runs/50312758135) copied the shared connector into a temporary product project. All 12 existing tests passed and the debug bundle built. The product lockfile and preview remain unchanged.
+
+[Two Android emulators](https://github.com/GerritSt/StockMan/actions/runs/50315706822) passed on [1b8b1c3](https://github.com/GerritSt/StockMan/commit/1b8b1c336cc28589c2fd006584833f47714cd70f). Two Android 13 virtual devices ran separate Flutter installations with distinct users. Both preserved 20 measurements and their pending IDs across independent force-stops in airplane mode. Each added 30 more while disconnected. PostgreSQL still had zero West rows. When A returned, the server held 50 and B retained only its own 50. After B returned, both devices and the server matched all 100 events. Both went offline again and each saved the same weight. Reconnecting B first and then A left 102 matching events and no pending entries.
+
+The Android driver deliberately disconnects the SDK as well as disabling the radios. It tests application restarts and explicit reconnection. It does not establish unattended recovery from signal loss, a shared live tally without connectivity, physical power loss or cloud delivery. The emulators used a disposable local Supabase and PowerSync stack.
+
+The [field build](https://github.com/GerritSt/StockMan/actions/runs/50313133417) passed analysis with three informational Material deprecation notices, two tests and an ARM64 debug APK build. The tests reject unsafe project origins and exercise input validation, decimal commas, pending status, reconnect and disabling capture when the animal disappears. They use a fake controller. CI receives no hosted credentials, so the successful build does not establish cloud sign-in.
+
 ## Lab results · 18 December 2026
 
 The [disposable workflow](https://github.com/GerritSt/StockMan/actions/runs/50253482521) passed on [33c91d8](https://github.com/GerritSt/StockMan/commit/33c91d8bd7435d83d9d67c9abfa135854f9bcff3). The [implementation](../../design-lab/sync/README.md) uses local Supabase CLI 3.7.0, a self-hosted PowerSync service and the PowerSync 2.6.5 Flutter SDK on Linux. All data was synthetic.
