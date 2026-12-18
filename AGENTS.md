@@ -1,8 +1,21 @@
-# Agent rules — StockMan
+# Working on StockMan
 
-- Start with `handoff.md`: where work stopped and what to read first.
-- Business side (people, story, status) lives in Gerrit's KB at `projects/stockman/stockman.md`; the process is the KB's `agent/factory.md` (Shape → Spec → Build → Review, each agreed by Gerrit).
-- `site/` is the project hub, built from the KB skill `agent/skills/project-hub/`. Read `site/README.md` before changing it; only `public/hub.json`, `public/css/theme.css`, `public/forms/`, `wrangler.jsonc` and the README are StockMan's own. When a milestone moves, update `site/public/hub.json` in the same change. Run `npm test` in `site/` before pushing.
-- This repo is public: no emails, prices or private notes in committed files.
-- Every piece of work is a task in `tasks/` (format and rules in `site/README.md`, Tasks): estimate when it starts, `status` and `actual` updated with the work, `confirmed: yes` only on Gerrit's word.
-- Never merge, deploy to production, spend money or contact anyone on the project.
+Read [handoff.md](handoff.md) first. Then read [CONTEXT.md](CONTEXT.md), the [vision](docs/product/vision.md), [architecture](docs/architecture/overview.md), the relevant task and its linked files. Verify the checked-out branch and code before trusting a summary. [CONTRIBUTING.md](CONTRIBUTING.md) holds the exact commands.
+
+## Scope and decisions
+
+- Gerrit owns stage changes. Shape → Spec → Build → Review. Keep proposals marked draft until he agrees. Spec and Build require agreed vision and architecture plus permission for the next stage. An estimate or idea does not grant approval.
+- In Shape, test assumptions against the farmer's real job. Keep the preview stable while Ignus reviews. Describe conflicts and the smallest decision needed. Do not turn an example into a feature commitment.
+- Business history and private answers live in Gerrit's private KB at `projects/stockman/stockman.md`. Its process is `agent/factory.md`. Public contributors can work from these repository docs. Never copy private notes, personal emails, pricing, keys, tokens, real farm records or database dumps into Git, PRs, logs or tests.
+
+## One reviewable change
+
+1. Check `git status -sb` and the target branch. Preserve other people's edits. Work from the current integration base on a focused `factory/<topic>` branch. Avoid unrelated formatting or generated output.
+2. Claim one task in `tasks/YYYY-MM-DD-<slug>.md`. Follow [the task format](site/README.md#tasks). Record an estimate before starting, scope, owner, acceptance evidence and dependencies. Keep it in progress while work is partial. Record actual hours when known. Only Gerrit confirms them.
+3. Trace the screen, model, service and tests. Add regression coverage. For farm data test farm boundaries, offline interruption and replay as relevant. Record untested paths. Never infer deployed policies from the client.
+4. Update the relevant living docs and [decision index](docs/adr/README.md) when warranted. Update task state and `site/public/hub.json` together when a milestone moves. Keep `share: true` to partner-facing docs. Run the relevant checks.
+5. Rewrite the handoff last with branch, evidence, limitations and the next decision. Open a PR for Gerrit. Never merge, deploy to production, spend money or contact people on the project.
+
+## Hub ownership
+
+Read [site/README.md](site/README.md) before touching the hub. Only hub.json, theme.css, forms, wrangler.jsonc and the site README are project-owned. Core changes start in the KB project-hub template. Never hand-edit generated task or document files. Run the hub tests before pushing and check the test count. Keep farmer auth and hub Access separate.

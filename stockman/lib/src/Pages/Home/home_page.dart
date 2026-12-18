@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:stockman/src/Pages/Home/add_cattle_page.dart';
+import 'package:stockman/src/Pages/Home/cattle_info_page.dart';
 import 'package:stockman/src/config/constants.dart';
 import 'package:stockman/src/config/text_theme.dart';
 import 'package:stockman/src/models/cattle_profile.dart';
+import 'package:stockman/src/providers/cattle_db_service.dart';
 
 class HomePage extends StatefulWidget {
   final String farmerId;
@@ -13,15 +15,13 @@ class HomePage extends StatefulWidget {
     required this.farmerId,
     required this.farmId,
     required this.campId,
-    required this.cattleDataFuture,
-    required this.refreshCattleData,
+    required this.loadHerd,
   });
 
-  final Future<Map<String, Cattle>> cattleDataFuture;
-  final VoidCallback refreshCattleData;
+  final Future<Map<String, Cattle>> Function() loadHerd;
 
   @override
-  _HomePageState createState() => _HomePageState();
+  State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
@@ -31,6 +31,28 @@ class _HomePageState extends State<HomePage> {
   bool _selectionMode = false;
   // Dedicated ScrollController for ListView and Scrollbar
   final ScrollController _scrollController = ScrollController();
+  late Future<Map<String, Cattle>> _herd;
+
+  @override
+  void initState() {
+    super.initState();
+    _herd = widget.loadHerd();
+  }
+
+  Future<void> _refresh() async {
+    if (!mounted) return;
+    final request = widget.loadHerd();
+    setState(() {
+      _selectedCattle.clear();
+      _selectionMode = false;
+      _herd = request;
+    });
+    try {
+      await request;
+    } catch (_) {
+      // FutureBuilder shows the failure. RefreshIndicator only awaits completion.
+    }
+  }
 
   void _toggleSelection(Cattle cattleEntry) {
     setState(() {
@@ -52,12 +74,54 @@ class _HomePageState extends State<HomePage> {
     super.dispose();
   }
 
-  void _deleteSelectedCattle() {
-    // Implement the deletion logic here
-    setState(() {
-      _selectedCattle.clear();
-      _selectionMode = false;
-    });
+  // Delete selected cattle
+  // Firstly show popup asking if user is sure
+  void _deleteSelectedCattle() async {
+    final selected = _selectedCattle.toList();
+    final shouldDelete = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Delete Cattle'),
+          content: Text(
+            'Are you sure you want to delete ${_selectedCattle.length} selected cattle?',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: const Text('Delete', style: TextStyle(color: Colors.red)),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (shouldDelete != true || !mounted || !_selectionMode) return;
+    final service = CattleDbService();
+    var failed = 0;
+    for (final cattle in selected) {
+      if (!mounted) return;
+      try {
+        await service.deleteCattle(
+          cattleId: cattle.id,
+          farmId: widget.farmId,
+          campId: widget.campId,
+        );
+      } catch (_) {
+        failed++;
+      }
+    }
+    if (!mounted) return;
+    if (failed > 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not delete $failed animal(s). Check the herd.')),
+      );
+    }
+    await _refresh();
   }
 
   @override
@@ -78,23 +142,25 @@ class _HomePageState extends State<HomePage> {
         ],
       ),
       body: RefreshIndicator(
-        onRefresh: () async {
-          widget.refreshCattleData();
-          setState(() {});
-        },
+        onRefresh: _refresh,
+        // List of all the cattle
         child: FutureBuilder<Map<String, Cattle>>(
-          future: widget.cattleDataFuture,
+          future: _herd,
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting ||
                 snapshot.connectionState == ConnectionState.active) {
               return const Center(child: CircularProgressIndicator());
             }
             if (snapshot.hasError) {
-              return Center(child: Text('Error: ${snapshot.error}'));
+              return Center(
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  const Text('Could not load this herd.'),
+                  TextButton(onPressed: _refresh, child: const Text('Retry')),
+                ]),
+              );
             }
             if (snapshot.connectionState == ConnectionState.done) {
-              dlog(
-                  'Connection is done, get cattle from snapshot.data: ${snapshot.data}');
+              // dlog('Connection is done, get cattle from snapshot.data: ${snapshot.data}');
               final cattleMap = snapshot.data;
               // First check if data exists or is empty
               if (cattleMap == null || cattleMap.isEmpty) {
@@ -118,6 +184,7 @@ class _HomePageState extends State<HomePage> {
                       isSelected: _selectedCattle.contains(listEntry),
                       onSelected: _toggleSelection,
                       selectionMode: _selectionMode,
+                      refreshCattleData: _refresh,
                     );
                   },
                 ),
@@ -137,7 +204,7 @@ class _HomePageState extends State<HomePage> {
                     farmerId: widget.farmerId,
                     farmId: widget.farmId,
                     campId: widget.campId,
-                    refreshCattleData: widget.refreshCattleData)),
+                    refreshCattleData: _refresh)),
           );
         },
         icon: Icon(Icons.add),
@@ -152,8 +219,7 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
-// this is the format of each entry in the list(this is the card and everything
-// in it)
+// this is the format of each entry in the list(this is the card and everything in it)
 class ListEntryFormat extends StatelessWidget {
   const ListEntryFormat({
     super.key,
@@ -161,6 +227,7 @@ class ListEntryFormat extends StatelessWidget {
     required this.isSelected,
     required this.onSelected,
     required this.selectionMode,
+    required this.refreshCattleData,
   });
 
   // Format: { "name": "Cow 1", "breed": "Holstein", "age": 5 }
@@ -168,6 +235,7 @@ class ListEntryFormat extends StatelessWidget {
   final bool isSelected;
   final ValueChanged<Cattle> onSelected;
   final bool selectionMode;
+  final VoidCallback refreshCattleData;
 
   @override
   Widget build(BuildContext context) {
@@ -175,13 +243,31 @@ class ListEntryFormat extends StatelessWidget {
       margin: EdgeInsets.only(left: 7, right: 7, top: 5),
       child: ListTile(
         title: Row(
-          children: [Text(cattleEntry.tag)],
+          children: [
+            Text(cattleEntry.tagNumber),
+            if (cattleEntry.tagColour != null) ...[
+              SizedBox(width: 8),
+              Container(
+                width: 12,
+                height: 12,
+                decoration: BoxDecoration(
+                  color: _getColorFromString(cattleEntry.tagColour!),
+                  shape: BoxShape.circle,
+                ),
+              ),
+            ],
+          ],
         ),
         subtitle: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(cattleEntry.sex),
-            Text(cattleEntry.weight.toString()),
+            // Show status instead of sex
+            Text(cattleEntry.status),
+            // Show birth date or group name instead of weight
+            Text(cattleEntry.groupName ??
+                (cattleEntry.birthDate != null
+                    ? 'Born: ${cattleEntry.birthDate!.year}'
+                    : 'No info')),
           ],
         ),
         leading: Icon(Icons.pets),
@@ -196,12 +282,36 @@ class ListEntryFormat extends StatelessWidget {
           if (selectionMode) {
             onSelected(cattleEntry);
           } else {
-            dlog('Tile tapped!');
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => CattleInfoPage(
+                  cattle: cattleEntry,
+                  refreshCattleData: refreshCattleData,
+                ),
+              ),
+            );
           }
         },
         onLongPress: () => onSelected(cattleEntry),
         selected: isSelected,
       ),
     );
+  }
+
+  // Helper method to convert color string to Color
+  Color _getColorFromString(String colorName) {
+    switch (colorName.toLowerCase()) {
+      case 'red':
+        return Colors.red;
+      case 'yellow':
+        return Colors.yellow;
+      case 'blue':
+        return Colors.blue;
+      case 'green':
+        return Colors.green;
+      default:
+        return Colors.grey;
+    }
   }
 }

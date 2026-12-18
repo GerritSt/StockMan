@@ -1,5 +1,42 @@
 # StockMan
 
-This is an app designed for farmers to keep track of their cattle. 
-StockMan will enable them to make easy mobile adjustments to their database of cattle updating weights, herding, vaccination etc.
-StockMan will also provide statistics to help the farmer with valueble insights.
+A phone-first herd register for commercial beef farmers. The aim is to capture work once, where it happens, and use that history for decisions.
+
+**Stage · Shape.** This is an early Flutter app. It can manage animal records online. Offline capture, shared farm permissions and reporting are proposals. Do not rely on it as the sole farm record.
+
+| Start here | What you can do |
+| --- | --- |
+| [Preview](https://gerritst.github.io/StockMan/) · [Review sheet](docs/design/feedback/field-review.md) | Try the mock-up with synthetic data and report a specific change. |
+| [Vision](docs/product/vision.md) · [Business requirements](docs/product/brd.md) · [Pilot stories](docs/product/prd.md) | Understand the customer, proposed trial and pass criteria. |
+| [Roadmap](docs/plans/roadmap.md) · [Tasks](tasks/) · [Handoff](handoff.md) | Find the current work, owners and open decisions. |
+| [Contributing](CONTRIBUTING.md) · [Agent instructions](AGENTS.md) · [Vocabulary](CONTEXT.md) | Set up a clean checkout and work together. |
+| [Architecture](docs/architecture/overview.md) · [Data](docs/architecture/data-model.md) · [Sync](docs/architecture/sync.md) · [Decisions](docs/adr/README.md) | Trace existing code and check proposed changes. |
+
+## Business account foundation
+
+[The business owns the account](docs/adr/0002-business-account.md). People sign in individually. The Flutter client now asks for a location when several are available, but it still gets farms through the legacy user link. Multi-user enforcement and offline sync are design exercises until a live schema is verified.
+
+| To review | Evidence |
+| --- | --- |
+| Business access | [Role examples](docs/architecture/access.md) and [PostgreSQL checks](design-lab/postgres/verify.sql) |
+| Interrupted field work | [Offline and replay lab](design-lab/README.md) |
+| Phone behaviour | [Herd workspace tests](stockman/test/herd_workspace_test.dart) and [registration tests](stockman/test/registration_test.dart) |
+| Eventual cutover | [Schema inventory and recovery plan](docs/architecture/transition.md) |
+
+## Three separate surfaces
+
+- [stockman/](stockman/) contains the Flutter product and Supabase client. Start in [lib/main.dart](stockman/lib/main.dart).
+- [site/](site/README.md) contains the private project hub. It reads shared docs and tasks from this repository. Source files in Git are public, even when omitted from the hub.
+- [gh-pages](https://github.com/GerritSt/StockMan/tree/gh-pages) hosts the static prototype. It is separate from both apps.
+
+## First checks
+
+Use Flutter 3.32.8 and Node 24. From the root on a clean checkout run the following commands. The [setup guide](CONTRIBUTING.md) covers environment files, tests and platform configuration.
+
+```sh
+node tools/check-project.mjs
+cd site
+npm ci
+npm run build
+node --test --test-isolation=none --no-warnings "test/*.test.mjs"
+```

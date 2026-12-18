@@ -1,0 +1,17 @@
+# Disposable design exercises
+
+These examples are outside the app, production migrations and Cloudflare hub. Use only invented data. They model decisions under review and do not connect to Supabase.
+
+## Farm access
+
+Run `bash design-lab/postgres/run.sh` from the repo root with Python 3.10+ and Docker on Linux. It starts an isolated PostgreSQL 16 container with no published ports, runs [the test script](postgres/verify.sql) as a transaction and discards the container. No host database URL is read. The job fails if any expected denial unexpectedly succeeds.
+
+The [model](postgres/model.sql) tests [these assignments](../docs/architecture/access.md). The actor setting is an intentionally replaceable test double. A signed-in production client must never supply the authenticated subject. Read and write policies run as a restricted role. The fixture does not cover storage, invitations, transferring animals, concurrent role changes or offline expiry. Do not copy it into a deployable migration.
+
+## Offline capture
+
+Run `python -m unittest discover -s design-lab/offline -v` from the root. The [device exercise](offline/device.py) uses SQLite and the Python standard library. It models an immutable observation, a durable outbox, scoped recovery and acknowledgements. It stores synthetic data in a temporary file and tests transaction rollback, reopening, receipt collisions, rejected events and scope changes. A scope filter is not encryption.
+
+The Docker command above then creates a fresh synthetic schema in the same disposable container for [reconciliation](offline/reconcile.py). Fifty generated observations are saved in two sessions, sent twice across separate database transactions and checked from a second authorised identity. Compare IDs and values rather than totals alone. SQL identity is fixed by the harness. No live device, real network or automatic change feed participates.
+
+Discard the folder after testing. No external Python dependencies or database credentials are required.

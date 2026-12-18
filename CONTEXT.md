@@ -1,0 +1,17 @@
+# StockMan vocabulary and rules
+
+| Term | Meaning |
+| --- | --- |
+| Account | One farming business owns one or more farms. See [decision 0002](docs/adr/0002-business-account.md). |
+| User | One person's authenticated identity. A membership links the person to the business. The farms they can use depend on access grants. |
+| Farmer | Initially a commercial beef farmer. The operator recording a job and the buyer may be different people. |
+| Farm / camp | A farm contains camps. A camp is a location within one farm. The app opens the only available location or asks the operator to choose. |
+| Animal / cattle | One animal is a row in `cattle`. Use the stable ID for references. Keep the ear tag as text including leading zeros. A tag is a lookup value. |
+| Group | A label in today's client. A managed group is still proposed. |
+| Observation | One actual measurement or action. Two identical readings can be genuine. A retry of one observation must never create another. |
+| Session | In field discussions, a series of jobs on animals. Distinguish this from an authenticated login session. |
+| Local save / acknowledgement | A durable save on the phone versus a server receipt. This distinction belongs to the proposed sync design. |
+
+The current app queries a person's farms directly. A location is scoped by user, farm and camp. Server-side grants in the [design lab](design-lab/README.md) have yet to replace the legacy link. Same-named camps can occur on different farms. Use IDs for every operation.
+
+The source of truth for implemented behaviour is [the client](stockman/lib/src). [Pilot stories](docs/product/prd.md) specify desired behaviour. [Decisions](docs/adr/README.md) separate proposals from commitments. If they disagree, document the gap before coding.

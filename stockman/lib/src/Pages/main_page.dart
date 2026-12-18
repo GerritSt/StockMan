@@ -1,24 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:stockman/src/Pages/Activities/activities_page.dart';
 import 'package:stockman/src/Pages/Changeslog/changeslog_page.dart';
-import 'package:stockman/src/Pages/Home/home_page.dart';
 import 'package:stockman/src/Pages/Profile/profile_page.dart';
 import 'package:stockman/src/Pages/Statistics/statistics_page.dart';
-import 'package:stockman/src/models/cattle_profile.dart';
-import 'package:stockman/src/models/full_farmer_model.dart';
 import 'package:stockman/src/widgets/navigation_bar.dart';
-
-const String defaultFarmID = 'farm_001';
-const String defaultCampID = 'camp_001001';
+import '../herd/herd_repository.dart';
+import '../herd/herd_workspace.dart';
 
 class MainPage extends StatefulWidget {
   final String farmerUID;
-  final String farmID = defaultFarmID;
-  final String campID = defaultCampID;
+
   const MainPage({
     super.key,
     required this.farmerUID,
   });
+
   @override
   State<MainPage> createState() => _MainPageState();
 }
@@ -26,17 +22,12 @@ class MainPage extends StatefulWidget {
 class _MainPageState extends State<MainPage> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
-
-  // This is the full model
-  late FullFarmerModel _farmerModel;
-  late final Future<void> _initializationFuture;
+  final _repository = HerdRepository.legacy();
 
   @override
-  void initState() {
-    super.initState();
-    _farmerModel = FullFarmerModel(uid: widget.farmerUID);
-    // Store the future so it's only created once
-    _initializationFuture = _farmerModel.initialize();
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
   }
 
   void _onItemTapped(int index) {
@@ -56,12 +47,6 @@ class _MainPageState extends State<MainPage> {
     });
   }
 
-  void _refreshCattleData() {
-    setState(() {
-      _farmerModel.refreshCattle();
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -69,23 +54,10 @@ class _MainPageState extends State<MainPage> {
         controller: _pageController,
         onPageChanged: _onPageChanged,
         children: [
-          FutureBuilder<void>(
-            future: _initializationFuture,
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              if (snapshot.hasError) {
-                return Center(child: Text('Error: ${snapshot.error}'));
-              }
-              return HomePage(
-                farmerId: widget.farmerUID,
-                farmId: widget.farmID,
-                campId: widget.campID,
-                cattleDataFuture: _farmerModel.getCattle(),
-                refreshCattleData: _refreshCattleData,
-              );
-            },
+          HerdWorkspace(
+            userId: widget.farmerUID,
+            repository: _repository,
+            openProfile: () => _onItemTapped(4),
           ),
           ActivitiesPage(),
           const ChangeslogPage(),

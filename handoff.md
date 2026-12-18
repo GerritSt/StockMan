@@ -1,29 +1,23 @@
-# Handoff — StockMan
+# StockMan handoff · 17 December 2026
 
-_Last written 17 Dec 2026, from the thread "Set up StockMan hub with questionnaire"._
+**Shape · [draft PR 5](https://github.com/GerritSt/StockMan/pull/5)**. Branch `factory/repository-foundations` targets main. The original app snapshot came from ab5a3fe on top of hub base dcf88b9. Check the PR head and local status before work. Avoid merging the older app branch back over this baseline. Preserve independent tag-colour edits.
 
-## Where work stopped
-- **Business side.** On 17 Dec 2026 Gerrit and Ignus met about the mock-ups. Gerrit wants StockMan to be a business with real value, "not just something to build an app". They started on 8 business questions (customer, how farmers cope today, what it costs them, would they pay, the one job StockMan does better, how to reach farmers, do we want to run it, next step that isn't code). Answers: none saved yet. Read them first from the hub (`/business`, CSV at `/api/forms/business/export.csv`) or from the interim page Gerrit holds (a private Claude artifact, "StockMan business questions"). Ignus is still working on the mock-ups.
-- **Hub.** `site/` is the project hub (PR #1). Cloudflare setup (D1 `stockman`, Worker `stockman`, root `site`, `OWNERS` as a dashboard variable, Access) was being done on 17 Dec; check `site/README.md` "Live at" for whether it finished.
-- **Code.** The Flutter app is in `stockman/` (Supabase backend since Jan 2026). `main` is stale; the newest work is on `front-end/add-cattle-page`. Built: sign-in, farmer profile, farms and camps, herd list, add/edit cattle, cattle info with pregnancy, calving, weight and treatment logs, branding documents. Placeholders: Activities, Statistics. Clickable preview: https://gerritst.github.io/StockMan/ (`gh-pages`).
+## Decisions and evidence
 
-## Read first, in this order
-1. Gerrit's KB: `projects/stockman/stockman.md` (story, people, status), `agent/factory.md` (Shape → Spec → Build → Review, each agreed by Gerrit), `agent/skills/app-toolkit/app-standard.md` (his standard for every app: local first, realtime, pages side by side that slide and swipe).
-2. The business answers (above). They decide who the first user is and what StockMan does first; do not design foundations past what they support.
-3. The code on `front-end/add-cattle-page`: `stockman/lib/src/models/` and `providers/` are the current data model in practice.
-4. `tasks/` in this repo and the hub's Work page.
-5. Labit (`GerritSt/labit-app`) as the reference build of his app standard. Moving those foundations into the general project template is being handled in a separate thread ("Labit foundations into the hub template" in the KB project); check the KB's `agent/skills/project-hub/` and `app-toolkit/` for whether it landed.
+Gerrit agreed [business account ownership](docs/adr/0002-business-account.md). People sign in separately with access to specific farms. [Vision](docs/product/vision.md), [pilot scope](docs/product/prd.md), [role examples](docs/architecture/access.md) and [architecture](docs/architecture/overview.md) remain drafts. Weighing is a test case. Ignus is reviewing the [preview](docs/design/mockups/README.md). Founder answers came directly from Gerrit. Keep private commercial and contact information out of public Git.
 
-## What comes next (open; decide after reading)
-These are the foundations that don't depend on the screens. Treat them as starting points, not a fixed plan; drop, merge or reorder them once the business answers and the code are read, and agree the order with Gerrit before building.
-- **Stack decision.** The app is Flutter + Supabase; Gerrit's standard (13 Dec 2026) is local first with realtime sync, proven on Labit's web stack (Cloudflare Workers, D1, Durable Objects). Decide: keep Flutter and make it local first (e.g. a local database that syncs to Supabase), or move to the web stack, or a mix. Write it as an ADR.
-- **Data model.** Draft from the existing models: farmer, farm, camp, animal (tag, birth, sex, breed mix, mother), weights, treatments, pregnancy and calving, movements between camps, documents; plus what the business answers add (e.g. sales, groups, auction records). Note what's missing for the first job StockMan must do well.
-- **Logins and roles.** Who signs in: the farmer, family, farm workers, a vet? What each may see and change; one farm or several per person.
-- **Offline first.** Records are taken in the kraal and the veld with no signal or during load-shedding. Write how changes queue and sync, and what happens when two people change the same animal (e.g. append-only logs for weights and treatments, last-write-wins only for profile fields).
-- **Architecture note.** `docs/architecture/overview.md` (stack, data model, sync, auth) and `docs/adr/` for each decision, so Ignus's mock-up changes slot in later.
-- **Repo housekeeping.** Bring `main` up to date with the newest branch (Gerrit decides), remove the old Firebase `google-services.json`. The repo is public: no emails, keys or private notes in files.
+| Phase | Where to resume | What is still open |
+| --- | --- | --- |
+| 1 · Ownership | [Decision and examples](docs/architecture/access.md) | Confirm who can correct records and hand over a business. |
+| 2 · Access | [PostgreSQL exercise](design-lab/postgres/verify.sql) | Synthetic roles only. No deployed policies or production identities. |
+| 3 · Offline | [Recovery exercise](design-lab/README.md) | Fifty events sent twice yielded 50 receipts and 50 matching records for another reader. This used SQLite and disposable PostgreSQL. No phone sync yet. |
+| 4 · Existing client | [Herd module](stockman/lib/src/herd/) | Explicit location choice and retry. Still uses farms.farmer_id. Parent receipt loss needs reconciliation. |
+| 5 · Transition | [Inventory and cutover](docs/architecture/transition.md) | Metadata query prepared. No live Supabase access, migration, deployment or production testing. |
 
-Leave the screens until Ignus's mock-ups are done and the business questions are settled.
+## Next work
 
-## Rules
-`AGENTS.md`. One piece of work per session, on a branch with a PR; update `tasks/` and `site/public/hub.json` with the work; rewrite this file at the end of every session.
+1. Review the PR, especially the new location selection. Verify the historical Maps keys and replace them where necessary. Check the [CI jobs](.github/workflows/checks.yml) and follow [local verification](CONTRIBUTING.md). Native packages, real credentials and field conditions have not been tested.
+2. Identify the authorised development environment. Run the metadata inventory privately and report sanitised gaps. Resolve ownership exceptions before designing a migration. Never apply the lab schema or its actor setting to a real backend.
+3. In parallel, use [the field sheet](docs/design/feedback/field-review.md) for the last job a farmer actually performed. Confirm the priority job, correction rights and offline access period. Reconcile [open tasks](tasks/) and get explicit agreement before moving to Spec or Build.
+
+The Windows npm script can find zero tests. Use the explicit Node command in the setup guide. The hub and preview are separate from the product. Do not deploy from this branch.

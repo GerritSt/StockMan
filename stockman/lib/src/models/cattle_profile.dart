@@ -1,59 +1,70 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:stockman/src/config/constants.dart';
-
 class Cattle {
   final String id;
-  final String tag;
-  final DateTime birthDate;
-  final int group;
-  final String sex;
-  final Map<String, double> breed;
-  final Map<String, dynamic> weight;
-  final Map<DateTime, String> farm;
-  final Map<DateTime, String> camp;
+  final String tagNumber;
+  final String? tagColour;
+  final String? sex;
+  final Map<String, dynamic>? breed;
+  final DateTime? birthDate;
+  final DateTime? weanDate;
+  final double? weanWeight;
+  final String? groupName;
+  final String? campId;
+  final String? farmId;
+  final String? note;
+  final String status;
+  final String currentPregnancyStatus;
 
   Cattle({
     required this.id,
-    required this.tag,
-    required this.birthDate,
-    required this.group,
-    required this.sex,
-    required this.breed,
-    required this.weight,
-    required this.farm,
-    required this.camp,
+    required this.tagNumber,
+    this.tagColour,
+    this.sex,
+    this.breed,
+    this.birthDate,
+    this.weanDate,
+    this.weanWeight,
+    this.groupName,
+    this.campId,
+    this.farmId,
+    this.note,
+    this.status = 'alive',
+    this.currentPregnancyStatus = 'unknown',
   });
 
-  // Factory constructor from Firestore DocumentSnapshot
-  factory Cattle.fromSnapshot(DocumentSnapshot doc) {
-    final data = doc.data() as Map<String, dynamic>;
+  factory Cattle.fromJson(Map<String, dynamic> json) => Cattle(
+        id: json['id'] ?? '',
+        tagNumber: json['tag_number'] ?? '',
+        tagColour: json['tag_colour'],
+        sex: json['sex'],
+        breed: json['breed'],
+        birthDate: json['birth_date'] != null
+            ? DateTime.parse(json['birth_date'])
+            : null,
+        weanDate: json['wean_date'] != null
+            ? DateTime.parse(json['wean_date'])
+            : null,
+        weanWeight: json['wean_weight']?.toDouble(),
+        groupName: json['group_name'],
+        campId: json['camp_id'],
+        farmId: json['farm_id'],
+        note: json['note'],
+        status: json['status'] ?? 'alive',
+        currentPregnancyStatus: json['current_pregnancy_status'] ?? 'unknown',
+      );
 
-    return Cattle(
-      id: doc.id,
-      tag: data['tag'] ?? 'Unknown',
-      birthDate: (data['birthdate'] is Timestamp)
-          ? (data['birthdate'] as Timestamp).toDate()
-          : DateTime(1950, 1, 1),
-      group: data['group'] ?? 0,
-      sex: data['sex'] ?? 'Unknown',
-      breed: Map<String, double>.from(data['breed'] ?? {'Unknown': 1.0}),
-      weight: Map<String, dynamic>.from(data['weight'] ?? {'1950-01-01': 0.0}),
-      farm: Map<DateTime, String>.from(data['farm'] ?? {RANDOMDATE: 'Unknown'}),
-      camp: Map<DateTime, String>.from(data['camp'] ?? {RANDOMDATE: 'Unknown'}),
-    );
-  }
-
-  // Optional: for saving to Firestore
-  Map<String, dynamic> toMap() {
-    return {
-      'tag': tag,
-      'birthdate': Timestamp.fromDate(birthDate),
-      'group': group,
-      'sex': sex,
-      'breed': breed,
-      'weight': weight,
-      'farm': farm,
-      'camp': camp,
-    };
-  }
+  Map<String, dynamic> toJson() => {
+        'tag_number': tagNumber,
+        if (tagColour != null) 'tag_colour': tagColour,
+        if (sex != null) 'sex': sex,
+        if (breed != null) 'breed': breed,
+        if (birthDate != null)
+          'birth_date': birthDate!.toIso8601String().split('T')[0],
+        if (weanDate != null)
+          'wean_date': weanDate!.toIso8601String().split('T')[0],
+        if (weanWeight != null) 'wean_weight': weanWeight,
+        if (groupName != null) 'group_name': groupName,
+        'note': note,
+        'status': status,
+        'current_pregnancy_status': currentPregnancyStatus,
+      };
 }

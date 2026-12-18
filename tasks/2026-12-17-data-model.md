@@ -1,6 +1,6 @@
 ---
 title: Draft the data model
-status: todo
+status: in_progress
 phase: Vision
 who: Claude, reviewed by Gerrit
 estimate: 4
@@ -8,4 +8,6 @@ order: 3
 created: 2026-12-17
 from: thread "Set up StockMan hub with questionnaire"
 ---
-From the existing models (farmer, farm, camp, animal, weights, treatments, pregnancy, calving, documents) plus what the business answers add. See handoff.md, "What comes next". Open: shape it after reading the business answers and the code.
+Draft in docs/architecture/data-model.md. Compare the deployed schema and storage policies against the inventory. Resolve tag reuse, movements and history before agreement.
+
+Decision 0002 settles the business boundary. Disposable SQL checks cover farm and camp references. Resolve the remaining differences through the transition checklist. No live migration has run.
