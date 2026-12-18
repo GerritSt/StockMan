@@ -1,0 +1,8 @@
+config:
+  edition: 3
+streams:
+  assigned:
+    auto_subscribe: true
+    queries:
+      - SELECT * FROM lab_animals WHERE farm_id IN (SELECT farm_id FROM lab_access WHERE user_id = auth.user_id())
+      - SELECT id, farm_id, animal_id, actor_id, observed_utc, local_day, grams FROM lab_weights WHERE farm_id IN (SELECT farm_id FROM lab_access WHERE user_id = auth.user_id())
