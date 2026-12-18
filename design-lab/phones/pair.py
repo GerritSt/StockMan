@@ -9,6 +9,7 @@ from pathlib import Path
 assert os.environ["RUNNER_ENVIRONMENT"] == "github-hosted"
 root = Path(os.environ["LAB_DIR"])
 sdk = Path(os.environ["ANDROID_HOME"])
+bridge = str(sdk / "platform-tools/adb")
 apk = Path(os.environ["RUNNER_TEMP"]) / "weighlab/build/app/outputs/flutter-apk/app-debug.apk"
 package = "dev.stockman.weighlab"
 clients = json.loads((root / "clients.json").read_text())
@@ -49,7 +50,7 @@ class Device:
         devices.append(self)
 
     def adb(self, *args, data=None, check=True):
-        result = sp.run(["adb", "-s", self.serial, *args], text=True, timeout=90,
+        result = sp.run([bridge, "-s", self.serial, *args], text=True, timeout=90,
                         input=data, capture_output=True)
         if check and result.returncode:
             raise RuntimeError(f"{self.name}: adb {args[0]} failed: {result.stderr[:180]}")
@@ -67,7 +68,8 @@ class Device:
             return self.adb("shell", "getprop", "sys.boot_completed", check=False) == "1"
         wait_for(self.name + " boot", boot, 210)
         self.adb("shell", "input", "keyevent", "82")
-        assert "Success" in self.adb("install", "-t", str(apk))
+        outcome = self.adb("install", "-t", str(apk))
+        assert "Success" in outcome, outcome[:200]
         config = dict(clients[self.name], key=clients["key"])
         self.private("mkdir -p files && cat > files/lab.json", data=json.dumps(config))
         self.start()
@@ -88,7 +90,14 @@ class Device:
         self.private("cat > files/next && mv files/next files/request", data=cmd)
         def reply():
             return self.private("if test -f files/reply; then cat files/reply; rm files/reply; fi")
-        result = json.loads(wait_for(self.name + " app " + cmd, reply, 65))
+        try:
+            result = json.loads(wait_for(self.name + " app " + cmd, reply, 65))
+        except RuntimeError:
+            log = self.adb("logcat", "-d", "-s", "flutter:I", check=False)
+            for line in log.splitlines():
+                if "WeighLab startup failed:" in line:
+                    print(line.split("WeighLab startup failed:")[-1][:64])
+            raise
         assert "error" not in result, result.get("error")
         assert result["review"] == 0
         return result
@@ -98,9 +107,14 @@ class Device:
         self.command("connect")
         def matches():
             s = self.command()
+            self.progress = (s["connected"], len(s["herd"]), len(s["rows"]), len(s["pending"]))
             return (s["connected"] and s["herd"] == herd and not s["pending"]
                     and s["rows"] == expected)
-        wait_for(self.name + " sync " + str(len(expected)), matches)
+        try:
+            wait_for(self.name + " sync " + str(len(expected)), matches)
+        except RuntimeError:
+            print(self.name, "connected, herd, weights, pending:", getattr(self, "progress", None))
+            raise
 
     def capture(self, cmd, n):
         state = self.command(cmd)
@@ -121,7 +135,7 @@ def ordered(events):
 
 
 def exercise():
-    sp.run(["adb", "start-server"], check=True)
+    sp.run([bridge, "start-server"], check=True)
     a = Device("westA", 5554, "alice")
     b = Device("westB", 5556, "bob")
     assert clients[a.name]["id"] != clients[b.name]["id"]

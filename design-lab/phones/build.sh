@@ -12,13 +12,18 @@ if [[ ! -w /dev/kvm ]]; then
   fi
 fi
 image='system-images;android-33;google_apis;x86_64'
-sdkmanager "$image" 'emulator' >"$RUNNER_TEMP/sdk.log" 2>&1 || {
+sdkmanager "$image" 'emulator' 'platform-tools' >"$RUNNER_TEMP/sdk.log" 2>&1 || {
   tail -c 1200 "$RUNNER_TEMP/sdk.log"; exit 1;
 }
+"$ANDROID_HOME/platform-tools/adb" version
 for name in westA westB; do
   echo no | avdmanager create avd -n "$name" -k "$image" -d pixel_2
 done
 app="$RUNNER_TEMP/weighlab"
+if [[ -f "$app/build/app/outputs/flutter-apk/app-debug.apk" ]]; then
+  echo "Using the matching credential-free test APK"
+  exit 0
+fi
 flutter create --org dev.stockman --platforms android --no-pub "$app"
 cp ../sync/lib/lab.dart "$app/lib/"
 cp main.dart "$app/lib/"

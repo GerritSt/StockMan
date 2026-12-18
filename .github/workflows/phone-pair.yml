@@ -5,6 +5,7 @@ on:
     paths:
       - 'design-lab/phones/**'
       - 'design-lab/sync/lib/**'
+      - 'design-lab/sync/pubspec.yaml'
       - 'design-lab/sync/*.py'
       - 'design-lab/sync/schema.sql'
       - 'design-lab/sync/run.sh'
@@ -30,6 +31,11 @@ jobs:
         with:
           channel: stable
           flutter-version: '3.50.3'
+      - name: Reuse only the emulator APK built from these sources
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/weighlab/build/app/outputs/flutter-apk/app-debug.apk
+          key: emulator-x64-${{ hashFiles('design-lab/phones/main.dart', 'design-lab/phones/build.sh', 'design-lab/sync/pubspec.yaml', 'design-lab/sync/lib/**', '.github/workflows/phone-pair.yml') }}
       - name: Build isolated debug APK and install emulator image
         working-directory: design-lab/phones
         run: bash build.sh
