@@ -27,6 +27,8 @@ The [disposable workflow](https://github.com/GerritSt/StockMan/actions/runs/5025
 | Closed SQLite main file | 110,383,104 bytes |
 | Separate million-weight PostgreSQL table, including indexes | 180,920,320 bytes |
 
+The [abrupt-stop follow-up](https://github.com/GerritSt/StockMan/actions/runs/50295695888) terminated a Linux Flutter process inside the 21st transaction. After restart, the 20 committed weights and queue IDs matched, the unfinished write was absent and a retry left exactly 21 records. This run also repeated the suite, with a 14.894 s full load and a 111 ms reconnect. These timings vary by runner. Test physical power loss separately.
+
 The initial scale query included 50 additional events ten times. The corrected fixture selects the original IDs and asserts exactly one million rows. Only the smaller fixture went through replication. The larger table was unlogged and rolled back. These are single-run measurements on loopback. Use real devices and a field network to assess product targets.
 
 The [compatibility run](https://github.com/GerritSt/StockMan/actions/runs/50253187884) added the SDK to a temporary product copy using Flutter 3.50.3. Dependency resolution changed 31 packages, analysis reported 137 informational findings, all 12 existing tests passed and the debug bundle built. The normal application still uses its original dependencies. Review the upgrade separately and test native packaging and hardware before adoption.

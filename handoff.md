@@ -13,11 +13,11 @@ Gerrit agreed [business account ownership](docs/adr/0002-business-account.md). P
 | 3 · Offline | [Recovery exercise](design-lab/README.md) | Fifty events sent twice yielded 50 receipts and 50 matching records for another reader. This used SQLite and disposable PostgreSQL. No phone sync yet. |
 | 4 · Existing client | [Herd module](stockman/lib/src/herd/) | Explicit location choice and retry. Still uses farms.farmer_id. Parent receipt loss needs reconciliation. |
 | 5 · Transition | [Inventory and cutover](docs/architecture/transition.md) | Metadata query prepared. No legacy schema changes, deployment or production tests. |
-| 6 · Sync proof | [Results](docs/architecture/sync.md) · [lab](design-lab/sync/README.md) | Flutter restart, replay, normal uploads, revocation and scale passed against disposable services. Real phones and hosted replication remain open. |
+| 6 · Sync proof | [Results](docs/architecture/sync.md) · [lab](design-lab/sync/README.md) | Clean and abrupt Flutter restarts, replay, normal uploads, revocation and scale passed against disposable services. Real phones and hosted replication remain open. |
 
 ## Next work
 
-Continue the [sync task](tasks/2026-12-18-sync-proof.md) with a separate development setup, two phones and a hard restart. Review the Flutter upgrade separately. Confirm whether two disconnected workers must see a live shared tally. Keep the mockups unchanged.
+Continue the [sync task](tasks/2026-12-18-sync-proof.md) with a separate development setup, two phones and device power loss. Review the Flutter upgrade separately. Confirm whether two disconnected workers must see a live shared tally. Keep the mockups unchanged.
 
 1. Review the PR, especially the new location selection. Verify the historical Maps keys and replace them where necessary. Check the [CI jobs](.github/workflows/checks.yml) and follow [local verification](CONTRIBUTING.md). Native packages, real credentials and field conditions have not been tested.
 2. Identify the authorised development environment. Run the metadata inventory privately and report sanitised gaps. Resolve ownership exceptions before designing a migration. Never apply the lab schema or its actor setting to a real backend.
