@@ -41,6 +41,9 @@ curl -fsS --retry 35 --retry-all-errors --retry-delay 2 \
   http://127.0.0.1:18080/probes/liveness >/dev/null
 echo "PowerSync service live"
 flutter analyze --no-pub
+for step in prime rejoin; do
+  LAB_STEP="$step" flutter test --no-pub -r expanded --timeout 3m test/pair_test.dart
+done
 # The interrupted child cannot return a passing test. Require a marker written
 # inside its open transaction and verify the exact rows and queue in a fresh VM.
 if LAB_STEP=interrupted flutter test --no-pub -r expanded --timeout 1m \

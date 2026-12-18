@@ -44,11 +44,13 @@ create policy weighing on lab_weights for insert to authenticated
               farm_id in (select farm_id from lab_access where can_write));
 
 insert into lab_access(user_id,farm_id,can_write) values
-  (:'operator','north',true), (:'reader','north',false), (:'other','east',true);
+  (:'operator','north',true), (:'reader','north',false), (:'other','east',true),
+  (:'alice','west',true), (:'bob','west',true);
 insert into lab_animals values
   ('00000000-0000-4000-8000-000000000001','north','0017'),
   ('00000000-0000-4000-8000-000000000002','south','0017'),
-  ('00000000-0000-4000-8000-000000000003','east','0017');
+  ('00000000-0000-4000-8000-000000000003','east','0017'),
+  ('00000000-0000-4000-8000-000000000004','west','0017');
 
 -- The caller stays subject to RLS. Never update a prior observation on retry.
 create function public.lab_submit(event jsonb) returns text

@@ -4,22 +4,12 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:powersync/powersync.dart';
 
-const schema = Schema([
-  Table('lab_animals', [Column.text('farm_id'), Column.text('tag')]),
-  Table('lab_weights', [
-    Column.text('farm_id'),
-    Column.text('animal_id'),
-    Column.text('actor_id'),
-    Column.text('observed_utc'),
-    Column.text('local_day'),
-    Column.integer('grams'),
-  ]),
-]);
+import 'package:stockman_sync_proof/lab.dart';
 
 const north = '00000000-0000-4000-8000-000000000001';
 final dir = Platform.environment['LAB_DIR']!;
 final clients = jsonDecode(File('$dir/clients.json').readAsStringSync());
-typedef Row = Map<String, dynamic>;
+
 
 Row weight(int i) => {
   'id': '10000000-0000-4000-8000-${i.toString().padLeft(12, '0')}',
@@ -31,87 +21,18 @@ Row weight(int i) => {
   'grams': 348500 + (i % 7) * 250,
 };
 
-Future<void> capture(PowerSyncDatabase db, int i) async {
-  final e = weight(i);
-  await db.execute(
-    'INSERT INTO lab_weights (${e.keys.join(',')}) VALUES (?,?,?,?,?,?,?)',
-    e.values.toList(),
-  );
-}
+Future<void> capture(PowerSyncDatabase db, int i) => save(db, weight(i));
 
-class Client extends PowerSyncBackendConnector {
-  Client(this.role);
-  final String role;
-  final http = HttpClient();
-  int replays = 0;
-  int created = 0;
-  String get token => clients[role]['token'];
-
-  @override
-  Future<PowerSyncCredentials> fetchCredentials() async =>
-      PowerSyncCredentials(
-        endpoint: Platform.environment['LAB_STEP'] == 'capacity'
-            ? 'http://127.0.0.1:18081'
-            : 'http://127.0.0.1:18080',
-        token: token,
-      );
-
-  Future<dynamic> api(String route, [Row? event]) async {
-    final req = await http.openUrl(event == null ? 'GET' : 'POST',
-        Uri.parse('http://127.0.0.1:54321/rest/v1/$route'));
-    req.headers.set('apikey', clients['key']);
-    req.headers.set('Authorization', 'Bearer $token');
-    if (event != null) {
-      req.headers.contentType = ContentType.json;
-      req.write(jsonEncode({'event': event}));
-    }
-    final res = await req.close();
-    final json = jsonDecode(await utf8.decoder.bind(res).join());
-    if (res.statusCode == 403 && json['code'] == '42501') return 'denied';
-    if (res.statusCode == 400 && json['code'] == '23514') return 'invalid';
-    if (res.statusCode != 200) {
-      throw StateError('PostgREST ${res.statusCode}, code ${json["code"]}');
-    }
-    return json;
-  }
-
-  Future<String> send(CrudEntry op) async {
-    if (op.table != 'lab_weights' || op.op != UpdateType.put) {
-      throw StateError('Only append-only weights are supported');
-    }
-    return await api('rpc/lab_submit', {...op.opData!, 'id': op.id});
-  }
-
-  @override
-  Future<void> uploadData(PowerSyncDatabase database) async {
-    final batch = await database.getCrudBatch(limit: 100);
-    if (batch == null) return;
-    for (final op in batch.crud) {
-      final result = await send(op);
-      switch (result) {
-        case 'accepted':
-          created++;
-        case 'replay':
-          replays++;
-        case 'invalid':
-        case 'conflict':
-          // A permanent failure must survive before we advance the queue.
-          // Repeating this step after a crash is safe for this insert-only fixture.
-          await database.execute(
-            'INSERT OR IGNORE INTO review(id, reason, event) VALUES (?,?,?)',
-            [op.id, result, jsonEncode({...op.opData!, 'id': op.id})],
-          );
-        default:
-          throw StateError('Upload requires attention: $result');
-      }
-    }
-    await batch.complete();
-  }
-}
+Client fixture(String role) => Client(
+    clients[role]['id'], clients[role]['token'], clients['key'],
+    'http://127.0.0.1:54321',
+    Platform.environment['LAB_STEP'] == 'capacity'
+        ? 'http://127.0.0.1:18081'
+        : 'http://127.0.0.1:18080');
 
 Future<PowerSyncDatabase> openDb(String name) async {
   final db = PowerSyncDatabase(schema: schema, path: '$dir/$name.sqlite');
-  await db.initialize();
+  await prepare(db);
   addTearDown(() => db.close());
   return db;
 }
@@ -129,10 +50,6 @@ Future<void> until(String label, Future<bool> Function() condition) async {
   }
 }
 
-Future<List<Row>> rows(PowerSyncDatabase db) async =>
-    (await db.getAll('SELECT * FROM lab_weights ORDER BY id'))
-        .map((row) => Row.from(row)).toList();
-
 Future<void> revoke(String role) async {
   final id = clients[role]['id'] as String;
   if (!RegExp(r'^[0-9a-f-]{36}$').hasMatch(id)) throw StateError('Invalid ID');
@@ -145,7 +62,7 @@ Future<void> revoke(String role) async {
 }
 
 Future<void> measureHerd() async {
-  final client = Client('other');
+  final client = fixture('other');
   addTearDown(() => client.http.close(force: true));
   final db = await openDb('large');
   final timer = Stopwatch()..start();
@@ -235,11 +152,9 @@ void main() {
       await measureHerd();
       return;
     }
-    final op = Client('operator');
+    final op = fixture('operator');
     addTearDown(() => op.http.close(force: true));
     final db = await openDb('operator');
-    await db.execute('CREATE TABLE IF NOT EXISTS review('
-        'id TEXT PRIMARY KEY, reason TEXT NOT NULL, event TEXT NOT NULL)');
     if (Platform.environment['LAB_STEP'] == 'capture') {
       await connect(db, op);
       expect((await db.getAll('SELECT id FROM lab_animals')).single['id'], north);
@@ -264,8 +179,8 @@ void main() {
     print('Offline save n=30 p95_us=${times[28]} max_us=${times.last}');
     final intended = List.generate(50, weight);
     expect(await rows(db), intended);
-    final reader = Client('reader');
-    final other = Client('other');
+    final reader = fixture('reader');
+    final other = fixture('other');
     addTearDown(() => reader.http.close(force: true));
     addTearDown(() => other.http.close(force: true));
     final peer = await openDb('reader');

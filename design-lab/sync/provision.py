@@ -44,7 +44,7 @@ def sql(statement, *options):
 
 users = {}
 variables = []
-for role in ("operator", "reader", "other"):
+for role in ("operator", "reader", "other", "alice", "bob"):
     session = request("/auth/v1/signup", {"email": role + "@example.com",
                                           "password": secrets.token_urlsafe(30)})
     uid = str(uuid.UUID(session["user"]["id"]))
