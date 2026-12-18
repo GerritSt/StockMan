@@ -1,0 +1,37 @@
+name: Sync compatibility
+on:
+  push:
+    branches: [factory/sync-proof]
+    paths:
+      - '.github/workflows/sync-compatibility.yml'
+      - 'stockman/pubspec.yaml'
+      - 'stockman/pubspec.lock'
+      - 'design-lab/sync/pubspec.yaml'
+permissions:
+  contents: read
+jobs:
+  flutter-copy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.3'
+      - name: Test a temporary product copy against the lab toolchain
+        run: |
+          set -euo pipefail
+          scratch="$(mktemp -d)"
+          cp -R stockman "$scratch/app"
+          cp design-lab/sync/test/sync_test.dart "$scratch/app/test/lab_compile_only.dart"
+          cd "$scratch/app"
+          cp .env.example .env
+          flutter pub add powersync:2.6.5
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+          flutter test
+          flutter build bundle --debug
+          cd "$GITHUB_WORKSPACE"
+          git diff --exit-code -- stockman
