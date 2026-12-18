@@ -1,0 +1,11 @@
+name: stockman_sync_proof
+publish_to: none
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  powersync: 2.6.5
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

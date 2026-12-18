@@ -1,0 +1,51 @@
+name: Android pair
+on:
+  push:
+    branches: [factory/sync-proof]
+    paths:
+      - 'design-lab/phones/**'
+      - 'design-lab/sync/lib/**'
+      - 'design-lab/sync/pubspec.yaml'
+      - 'design-lab/sync/*.py'
+      - 'design-lab/sync/schema.sql'
+      - 'design-lab/sync/run.sh'
+      - 'design-lab/sync/streams.yaml'
+      - '.github/workflows/phone-pair.yml'
+permissions:
+  contents: read
+concurrency:
+  group: phone-pair-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: supabase/setup-cli@v1
+        with:
+          version: '3.7.0'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.3'
+      - name: Reuse only the emulator APK built from these sources
+        id: apk
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/weighlab/build/app/outputs/flutter-apk/app-debug.apk
+          key: emulator-x64-${{ hashFiles('design-lab/phones/main.dart', 'design-lab/phones/build.sh', 'design-lab/sync/pubspec.yaml', 'design-lab/sync/lib/**', '.github/workflows/phone-pair.yml') }}
+      - name: Build isolated debug APK and install emulator image
+        working-directory: design-lab/phones
+        run: bash build.sh
+      - name: Cache the debug APK before starting disposable services
+        if: steps.apk.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/weighlab/build/app/outputs/flutter-apk/app-debug.apk
+          key: ${{ steps.apk.outputs.cache-primary-key }}
+      - name: Run staggered reconnects on two Android devices
+        working-directory: design-lab/sync
+        run: bash run.sh android

@@ -1,6 +1,12 @@
 # Disposable design exercises
 
-These examples are outside the app, production migrations and Cloudflare hub. Use only invented data. They model decisions under review and do not connect to Supabase.
+These examples are outside the app, production migrations and Cloudflare hub. Use only invented data. Automated tests use disposable services. The [private field build](field/README.md) is a separate opt-in for the isolated development project.
+
+## Supabase and PowerSync
+
+The [weighing experiment](sync/README.md) uses a temporary local Supabase CLI stack, a self-hosted PowerSync service and the Flutter SDK. It tests real service boundaries separately from the simpler exercises below.
+
+Two additional users share the West animal. The [Linux pair test](sync/test/pair_test.dart) stages separate and simultaneous reconnects. The [Android driver](phones/pair.py) uses two emulators with separate app data. The shared [weighing screen](phones/main.dart) and [field procedure](field/README.md) are isolated from the app under review.
 
 ## Farm access
 
