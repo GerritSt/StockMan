@@ -194,6 +194,43 @@ Future<void> measureHerd() async {
 
 void main() {
   test('two process offline weighing', () async {
+    // Deliberately stop only the throwaway Linux test process. Never arm
+    // this in the product, on developer machines or in a normal test run.
+    if (Platform.environment['LAB_STEP'] == 'interrupted') {
+      if (!Platform.isLinux ||
+          Platform.environment['RUNNER_ENVIRONMENT'] != 'github-hosted') {
+        fail('Expected the isolated Linux runner');
+      }
+      final db = await openDb('interrupted');
+      for (var i = 0; i < 20; i++) {
+        await capture(db, i);
+      }
+      final next = weight(20);
+      await db.writeTransaction((tx) async {
+        await tx.execute(
+          'INSERT INTO lab_weights (${next.keys.join(',')}) VALUES (?,?,?,?,?,?,?)',
+          next.values.toList(),
+        );
+        File('$dir/in-transaction').writeAsStringSync('20 committed', flush: true);
+        Process.killPid(pid, ProcessSignal.sigkill);
+        await Future<void>.delayed(const Duration(seconds: 3));
+        fail('Test process unexpectedly survived');
+      });
+      fail('Interrupted transaction unexpectedly returned');
+    }
+    if (Platform.environment['LAB_STEP'] == 'recovery') {
+      final db = await openDb('interrupted');
+      expect(await rows(db), List.generate(20, weight));
+      final pending = (await db.getCrudBatch())!.crud;
+      expect(pending.map((op) => op.id).toList(),
+          List.generate(20, (i) => weight(i)['id']));
+      await capture(db, 20);
+      expect(await rows(db), List.generate(21, weight));
+      expect((await db.getCrudBatch())!.crud, hasLength(21));
+      print('Abrupt stop recovered 20 matching weights and queue IDs, '
+          'rolled back unfinished save, retry produced exactly 21');
+      return;
+    }
     if (Platform.environment['LAB_STEP'] == 'capacity') {
       await measureHerd();
       return;

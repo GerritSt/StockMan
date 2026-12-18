@@ -41,7 +41,14 @@ curl -fsS --retry 35 --retry-all-errors --retry-delay 2 \
   http://127.0.0.1:18080/probes/liveness >/dev/null
 echo "PowerSync service live"
 flutter analyze --no-pub
-for step in capture replay; do
+# The interrupted child cannot return a passing test. Require a marker written
+# inside its open transaction and verify the exact rows and queue in a fresh VM.
+if LAB_STEP=interrupted flutter test --no-pub -r expanded --timeout 1m \
+    test/sync_test.dart >"$LAB_DIR/interrupted.log" 2>&1; then
+  echo "Expected an interrupted test process"; exit 1
+fi
+grep -Fxq "20 committed" "$LAB_DIR/in-transaction"
+for step in recovery capture replay; do
   LAB_STEP="$step" flutter test --no-pub -r expanded --timeout 3m test/sync_test.dart
 done
 docker exec -i "$LAB_DB" psql -U postgres -X -v ON_ERROR_STOP=1 <seed.sql
