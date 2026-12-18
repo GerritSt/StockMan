@@ -43,6 +43,12 @@ flutter analyze --no-pub
 for step in capture replay; do
   LAB_STEP="$step" flutter test --no-pub -r expanded --timeout 3m test/sync_test.dart
 done
-if [[ -f scale.sql ]]; then
-  docker exec -i "$LAB_DB" psql -U postgres -X -v ON_ERROR_STOP=1 <scale.sql
-fi
+docker exec -i "$LAB_DB" psql -U postgres -X -v ON_ERROR_STOP=1 <seed.sql
+python3 meter.py &
+meter_pid=$!
+for i in {1..50}; do [[ -f "$LAB_DIR/downstream" ]] && break; sleep 0.1; done
+LAB_STEP=capacity flutter test --no-pub -r expanded --timeout 5m test/sync_test.dart
+kill "$meter_pid"
+echo "closed_client_bytes=$(stat -c %s "$LAB_DIR/large.sqlite")"
+docker exec "$LAB_DB" psql -U postgres -X -At -c "select 'local_bucket_database_bytes=' || pg_database_size('ps_buckets')"
+docker exec -i "$LAB_DB" psql -U postgres -X -v ON_ERROR_STOP=1 <scale.sql

@@ -48,7 +48,12 @@ class Client extends PowerSyncBackendConnector {
 
   @override
   Future<PowerSyncCredentials> fetchCredentials() async =>
-      PowerSyncCredentials(endpoint: 'http://127.0.0.1:18080', token: token);
+      PowerSyncCredentials(
+        endpoint: Platform.environment['LAB_STEP'] == 'capacity'
+            ? 'http://127.0.0.1:18081'
+            : 'http://127.0.0.1:18080',
+        token: token,
+      );
 
   Future<dynamic> api(String route, [Row? event]) async {
     final req = await http.openUrl(event == null ? 'GET' : 'POST',
@@ -125,8 +130,60 @@ Future<void> revoke(String role) async {
   expect(result.stdout, contains('DELETE 1'));
 }
 
+Future<void> measureHerd() async {
+  final client = Client('other');
+  addTearDown(() => client.http.close(force: true));
+  final db = await openDb('large');
+  final timer = Stopwatch()..start();
+  await connect(db, client);
+  Future<int> count(String table) async =>
+      (await db.get('SELECT count(*) AS n FROM $table'))['n'] as int;
+  await until('100k weights', () async => await count('lab_weights') == 100000);
+  expect(await count('lab_animals'), 10000);
+  await db.disconnect();
+  final coldMs = timer.elapsedMilliseconds;
+  final meter = File('$dir/downstream');
+  final coldBytes = int.parse(await meter.readAsString());
+  expect(coldBytes, greaterThan(0));
+  final lookups = <int>[];
+  for (var i = 1; i <= 100; i++) {
+    final tag = 'E${(i * 97).toString().padLeft(5, '0')}';
+    timer.reset();
+    final animal = await db.get(
+        'SELECT id FROM lab_animals WHERE farm_id = ? AND tag = ?',
+        ['east', tag]);
+    lookups.add(timer.elapsedMicroseconds);
+    expect(animal['id'], isNotNull);
+  }
+  lookups.sort();
+  print('10000 cattle 100000 weights cold_ms=$coldMs downstream_bytes=$coldBytes '
+      'lookup_n=100 p95_us=${lookups[94]} max_us=${lookups.last}');
+
+  // Change 50 records while the client is away. Count only downstream data
+  // for rejoining the same database, including protocol framing.
+  final animal = (await db.get("SELECT id FROM lab_animals WHERE tag='0017'"))['id'];
+  for (var i = 100; i < 150; i++) {
+    final result = await client.api('rpc/lab_submit', {
+      ...weight(i), 'farm_id': 'east', 'actor_id': clients['other']['id'],
+      'animal_id': animal,
+    });
+    expect(result, 'accepted');
+  }
+  timer.reset();
+  await connect(db, client);
+  await until('delta', () async => await count('lab_weights') == 100050);
+  await db.disconnect();
+  final extra = int.parse(await meter.readAsString()) - coldBytes;
+  expect(extra, greaterThan(0));
+  print('50 new weights resume_ms=${timer.elapsedMilliseconds} delta_bytes=$extra');
+}
+
 void main() {
   test('two process offline weighing', () async {
+    if (Platform.environment['LAB_STEP'] == 'capacity') {
+      await measureHerd();
+      return;
+    }
     final op = Client('operator');
     addTearDown(() => op.http.close(force: true));
     final db = await openDb('operator');
