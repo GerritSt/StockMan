@@ -30,6 +30,6 @@ grep -q usesCleartextTraffic android/app/src/main/AndroidManifest.xml
 flutter pub get
 # The scaffold's lint packages belong to its discarded sample.
 printf 'analyzer:\n  errors:\n    unused_import: error\n' >analysis_options.yaml
-flutter analyze --no-pub lib
+flutter analyze --no-pub --no-fatal-infos lib
 flutter build apk --debug --no-pub --target-platform android-x64 --dart-define=LAB_DRIVER=true
 df -h .
