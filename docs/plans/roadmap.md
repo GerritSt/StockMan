@@ -1,30 +1,22 @@
 ---
-title: From mock-up to field trial
-summary: What can move now and which decisions unlock the next stage.
+title: From the first local build to a field trial
+summary: What is in the Activities MVP, what still needs proof and what can wait.
 status: draft
 share: true
 updated: 2026-12-19
 ---
 
-# From mock-up to field trial
+# From the first local build to a field trial
 
-This is a discussion draft. The [Work page](../../tasks/) owns live status and estimates.
+Gerrit authorised foundational activity work on 19 December 2026 while the page review is deferred. This is a scoped build. The full architecture, role model, screens and release still need review.
 
-| Stage | Work | Evidence to move forward |
+| Milestone | Outcome | Evidence to move forward |
 | --- | --- | --- |
-| Shape · now | Ignus reviews the flow. Both founders interview farmers. Reviewers check the baseline and development schema. | One recurring problem, trial interest, reviewed access assumptions and a chosen workflow. |
-| Shape · decision | Revise the vision, requirements and architecture together. | Gerrit explicitly agrees the vision and architecture and approves moving to Spec. |
-| Spec | Write one feature plan for the chosen job, including field failures, mock-up references and a rollback path. | Acceptance checks and milestone approved. |
-| Build | Deliver a small demonstrable change on a branch with synthetic fixtures and tests. | Development branch comparison, test evidence, known limitations and recovery steps. |
-| Review | Gerrit tests it, then the founders arrange a supervised trial if ready. | Reconcile results and decide to continue, adjust or stop. |
+| 1 · Local Activities MVP | Select a loaded camp list, capture independent jobs, correct, resume and export. | [Phone walkthrough](../features/activity-mvp.md), scope and journal tests, widget journey and an independently reviewed workbook. |
+| 2 · Field reliability | Test a real phone under interruption using invented data. Agree how to handle an unreadable tag, corrected result or owner change. | Verify restart, loss of login, stale list, storage failure, backup, device access and export. No silent lost or wrong-animal records. |
+| 3 · Shared records | Approve the membership and sync design. Connect one activity first, preserving local IDs and original setup. | Two authorised devices reconcile an interruption, retry and conflict. Rejected and revoked access are visible and safe. Preserve recovery and rollback. |
+| 4 · Supervised trial | Reconcile results with one farm's normal process and a copy of its Excel layout. | Measure preparation, recording, corrections and office time. Confirm who wants to repeat the job and on which date. |
 
-## Foundations ready for review
+The [business account](../adr/0002-business-account.md) remains the accepted ownership direction. Review [permissions](../architecture/access.md), [application](../architecture/overview.md) and [data](../architecture/data-model.md) before backend work. Validate the business assumptions alongside the build. Keep the [review preview](../design/mockups/README.md) separate.
 
-- Try the [activity rehearsal](../features/activities.md) to compare combined and separate jobs before selecting a pilot.
-
-- The business owns its farms. Review the [permissions example](../architecture/access.md) with a real operator.
-- The mobile client can select a herd location and recover from failed loads. It still needs a connection.
-- Synthetic checks cover separate farms, interrupted capture and replay. They do not prove that a phone in the veld will synchronise.
-- The next technical checkpoint is a private review of the development database and its access rules.
-
-Weighing is the working example. Do not commit to a full Activities menu before the [field review](../design/feedback/field-review.md).
+[Optional ideas](nice-to-haves.md) hold scheduling, AI and other later work. [Tasks](../../tasks/) hold live estimates and owners.

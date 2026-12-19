@@ -20,7 +20,7 @@ Follow [AddCattlePage](../../stockman/lib/src/Pages/Home/add_cattle_page.dart) â
 
 Herd read errors reach a retry state. The repository rejects missing IDs, mismatched locations and duplicate IDs. Edits and deletes from the herd use the animal ID, farm and camp and require a returned row. These client filters cannot enforce authorisation. Check server policies and returning privileges before a pilot.
 
-[CattleInfoPage](../../stockman/lib/src/Pages/Home/cattle_info_page.dart) edits details and pregnancy status, reads weight and treatment history and opens documents. Providers exist for calvings and pregnancies. The Activities handlers are empty, and Statistics and Change log are placeholders. An auth stream does not update the herd.
+[CattleInfoPage](../../stockman/lib/src/Pages/Home/cattle_info_page.dart) edits details and pregnancy status, reads weight and treatment history and opens documents. Providers exist for calvings and pregnancies. [Activities](activities.md) reads a confirmed subset of a loaded camp and saves a local session, including corrections and a separate Excel export. Statistics and Change log remain placeholders. An auth stream does not update the herd.
 
 ## Proposed application
 
@@ -101,7 +101,7 @@ Manual input, camera, Bluetooth readers and scales should all propose the same d
 ### Change the existing product in small steps
 
 1. Keep [HerdRepository](../../stockman/lib/src/herd/herd_repository.dart) as the seam. Introduce an authorised business context alongside the legacy implementation and compare reads on a disposable dataset. Never infer a membership from the signed-in user's ID.
-2. Implement a single job behind a feature switch after approval. Start with a fixed roster, manual entry, corrections and reconciliation. Compare with the [trial stories](../product/prd.md). Require a single writer per workflow during cutover.
+2. When server integration is approved, connect one job behind a feature switch. Start with a fixed roster, manual entry, corrections and reconciliation. Compare with the [trial stories](../product/prd.md). Require a single writer per workflow during cutover.
 3. Derive the animal history and missing list from the same observations. Add the web comparison view using the same query contract. Add target estimates only after coverage and forecast review. Retire old providers one at a time using the [transition plan](transition.md).
 
 Proposed field targets at the 95th percentile are under 100 ms for local lookup and durable save, under 200 ms for ordinary navigation, under two seconds to a usable cached herd and under five seconds for connected peer visibility. Record device, dataset, network and sample size. Count lost, duplicated or leaked rows separately. A single integrity failure blocks a pilot regardless of speed.

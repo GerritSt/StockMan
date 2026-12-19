@@ -8,7 +8,17 @@ updated: 2026-12-19
 
 # Extending cattle activities
 
-Status is Shape. Read the [farmer walkthrough](../features/activities.md) first. The [sample](../../design-lab/activities/stockman-activities.html) is a disposable interaction test. Keep the production client in Flutter. No database migration or server behaviour is approved here.
+The local MVP is in development. The shared architecture remains a proposal. Read the [farmer walkthrough](../features/activities.md) first. The [sample](../../design-lab/activities/stockman-activities.html) is a disposable interaction test. Keep the production client in Flutter. No database migration or server behaviour is approved here.
+
+## What the Flutter build does today
+
+[ActivitiesPage](../../stockman/lib/src/Pages/Activities/activities_page.dart) owns a nested navigator keyed to the authenticated user. The existing repository supplies permitted camps and validates cattle IDs on load. The operator explicitly selects a subset. A loaded response does not prove full camp coverage. [Session setup](../../stockman/lib/src/features/activities/setup.dart) freezes a minimal roster of animal IDs, tags, groups and colours. Each session covers one camp. The sample uses a different application ID and seeded camps.
+
+[ActivityBook](../../stockman/lib/src/features/activities/activity_book.dart) applies a validated journal command only after a successful write. An animal can have one effective outcome per session and template ID. Each template appears at most once per session. An edit publishes a new revision. A correction references its predecessor and includes a reason. Local locking is final. The job ID in this build is the pair of session and template IDs.
+
+[PhoneJournal](../../stockman/lib/src/features/activities/journal.dart) appends a newline-delimited versioned command and flushes it in the app support directory. It checks the owner, sequence and event identity on replay. A torn final frame is excluded and removed on the next append. Invalid complete records block opening. An uncertain write requires reopening. This is an interim single-device store, without application-level encryption, server receipts, backup or a sync queue. Review retention, device access, revocation, compaction and migration before using real records. Do not simply run a second writer beside this one.
+
+[Workbook export](../../stockman/lib/src/features/activities/workbook.dart) creates a new XLSX with inline text for tags and a numeric weight cell. Results reflect the latest effective entry. The local history preserves earlier values. The export is a report, not a restorable database backup.
 
 ## Four separate concepts
 
@@ -62,6 +72,6 @@ Use scoped foreign keys across business, farm, job and animal. A typed weight ro
 
 The trial runs a single synthetic operator with a fixed, verified four-animal list. It indexes a template once per session. A real session needs independent job IDs. The demo uses visible option strings and a simple event chain, saves to browser storage when available and otherwise stays in memory. It has no authentication, real offline guarantees, cross-device updates, real herd access, workbook integration, server validation or post-close corrections. It records information only. Do not enter real farm data.
 
-For the eventual Flutter feature, first implement one job behind a feature switch. Prove restart recovery, authorisation, conflicting edits and duplicate delivery before allowing a second job. Then add the template editor using the same bounded components. The current [Activities page](../../stockman/lib/src/Pages/Activities/activities_page.dart) remains unchanged during the trial.
+Before integrating the local workflow with a production backend, choose one job and prove idempotent upload, recovery, revocation, history projection and conflict handling. The existing standalone coverage experiment models remote outcomes. The local book has no remote state and only tracks effective local outcomes.
 
 Run `node tools/check-activities.mjs` from the repository root with Node 24 and Google Chrome, or set `CHROME` to a compatible executable. The check opens local, synthetic pages at 360 and 1100 pixels. It exercises registration, setup, reordered reuse, invalid entries, independent results, skipped work, corrections, paused versions, review and closure. It does not replace physical field testing.

@@ -27,8 +27,12 @@ class PhoneJournal implements ActivityJournal {
   Future<List<Map<String, dynamic>>> read() async {
     final bytes = await _file.exists() ? await _file.readAsBytes() : <int>[];
     final end = bytes.lastIndexOf(10) + 1;
-    final lines = const LineSplitter().convert(utf8.decode(bytes.sublist(0, end)));
-    final result = lines.map((s) => jsonDecode(s) as Map<String, dynamic>).toList();
+    final lines = const LineSplitter().convert(
+      utf8.decode(bytes.sublist(0, end)),
+    );
+    final result = lines
+        .map((s) => jsonDecode(s) as Map<String, dynamic>)
+        .toList();
     _valid = end;
     _size = bytes.length;
     return result;
@@ -44,7 +48,9 @@ class PhoneJournal implements ActivityJournal {
       final file = await _file.open(mode: FileMode.append);
       try {
         await file.lock(FileLock.exclusive);
-        if (await file.length() != _size) throw StateError('Reload the changed journal.');
+        if (await file.length() != _size) {
+          throw StateError('Reload the changed journal.');
+        }
         if (_valid != _size) {
           await file.truncate(_valid);
           await file.setPosition(_valid);

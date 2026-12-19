@@ -32,12 +32,13 @@
  },
  "about": {
   "quote": "An app to manage the cattle on the family farm, that could later serve many more farmers.",
-  "text": "The Flutter app can manage an online herd. Two separate Android emulators recovered their offline work and matched 102 weights in the lab. A physical farm trial is still ahead.",
+  "text": "The Flutter MVP uses an online camp list to start work. Confirmed activity results stay on this device and can be exported to Excel. Shared sync still needs integration and field testing.",
   "funnelTitle": "What the app does so far",
   "funnel": [
    "Sign in with email or Google",
    "Keep the herd list",
-   "Add and edit each animal: tag, birth, breed, weight, camp"
+   "Add and edit each animal: tag, birth, breed, weight, camp",
+   "Record activities for selected cattle and export an Excel copy"
   ],
   "stats": [
    [
@@ -49,21 +50,21 @@
     "farmer conversations planned"
    ]
   ],
-  "source": "Flutter review and Android lab results, 18 December 2026."
+  "source": "Local Flutter MVP and separate offline experiments, 19 December 2026."
  },
  "purpose": {
   "heading": "Why StockMan?",
   "intro": "Paper and Excel can mean capturing the same job twice. Sometimes a record gets skipped altogether.",
   "goal": "Make it easy to manage cattle from a phone wherever the farmer is working.",
   "measure": "Compare time, missed entries and repeat capture during a real job. Ask for a dated trial.",
-  "note": "Draft for field review. The first workflow and willingness to pay remain open."
+  "note": "Test a complete job from preparing the cattle list to the evening workbook. Review the screens after the first build."
  },
  "stages": [
   {
    "name": "Is there a business?",
-   "when": "Now",
+   "when": "In parallel",
    "detail": "Agree whose problem it is and whether they'd pay",
-   "status": "now",
+   "status": "later",
    "items": [
     "Initial answers recorded. Check them with farmers.",
     "Talk to 5 to 10 farmers using the preview",
@@ -72,9 +73,9 @@
   },
   {
    "name": "Vision",
-   "when": "Next",
+   "when": "Open for review",
    "detail": "The goal, the first users and the first job the app does",
-   "status": "next",
+   "status": "later",
    "items": [
     "Vision and requirements in plain language",
     "Pick the one job StockMan does better than anything else"
@@ -82,9 +83,9 @@
   },
   {
    "name": "Design",
-   "when": "Later",
+   "when": "Next review",
    "detail": "A clickable mock-up around that job",
-   "status": "later",
+   "status": "next",
    "items": [
     "Design brief: look, feel and flow",
     "Clickable mock-up tried with farmers"
@@ -92,21 +93,26 @@
   },
   {
    "name": "Build",
-   "when": "Later",
-   "detail": "A first working version on a real farm",
-   "status": "later",
+   "when": "Now",
+   "detail": "Foundational Activities MVP with sample cattle",
+   "status": "now",
    "items": [
-    "Built in small milestones, each one something to try",
-    "Pilot on the family farm"
+    "Confirm the list and record independent results",
+    "Check a correction and resume on one device",
+    "Export a workbook and review before a field pilot"
    ]
   }
  ],
  "next": [
-  "Try weighing and vaccination together. Change the order, skip one result and add a tag check. Compare that with the printed list.",
-  "Gerrit reviews the phone and web workflows, then the database design and access rules.",
-  "Both founders choose the first job to pilot and a farmer who wants to try it."
+  "Try the sample herd. Record a weight and skip a vaccination. Resume and export the results.",
+  "Compare the output with a blank farm spreadsheet when available.",
+  "Review page changes, then verify access, backup and shared records before using real data."
  ],
  "updates": [
+  {
+   "date": "2026-12-19",
+   "text": "The Flutter Activities MVP is ready for a local trial. Find the walkthrough and Nice-to-haves in Documents. Scheduling and AI can wait."
+  },
   {
    "date": "2026-12-19",
    "text": "A separate activity trial lets you reuse a session and edit a template without changing earlier records. Find the steps in Activities at the kraal."

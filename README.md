@@ -2,7 +2,7 @@
 
 A phone-first herd register for commercial beef farmers. The aim is to capture work once, where it happens, and use that history for decisions.
 
-**Stage · Shape.** This is an early Flutter app. It can manage animal records online. Offline capture, shared farm permissions and reporting are proposals. Do not rely on it as the sole farm record.
+**Activities MVP · development.** The Flutter app reads existing cattle online and saves new session results on this device only. Use invented data for review. The server, herd history and other devices do not receive these results. Keep the normal register.
 
 **Development** · Review the [current branch](https://github.com/GerritSt/StockMan/tree/development) and [changes since main](https://github.com/GerritSt/StockMan/compare/main...development). See the [research index](docs/research/README.md) for the published sources, reported farm workflow and technology trials.
 
@@ -10,10 +10,11 @@ A phone-first herd register for commercial beef farmers. The aim is to capture w
 
 | Start here | What you can do |
 | --- | --- |
+| [Try the Flutter MVP](docs/features/activity-mvp.md) · [Android sample builds](https://github.com/GerritSt/StockMan/actions/workflows/activity-sample.yml) | Select cattle, record jobs, resume and export to Excel. The sample uses invented animals. |
 | [Activity trial](docs/features/activities.md) · [Downloadable sample](design-lab/activities/stockman-activities.html) | Download the HTML and open it locally. Combine jobs, change a template and review a sample worksheet. |
 | [Preview](https://gerritst.github.io/StockMan/) · [Review sheet](docs/design/feedback/field-review.md) | Try the mock-up with synthetic data and report a specific change. |
 | [Vision](docs/product/vision.md) · [Business requirements](docs/product/brd.md) · [Pilot stories](docs/product/prd.md) | Understand the customer, proposed trial and pass criteria. |
-| [Roadmap](docs/plans/roadmap.md) · [Tasks](tasks/) · [Handoff](handoff.md) | Find the current work, owners and open decisions. |
+| [Roadmap](docs/plans/roadmap.md) · [Nice-to-haves](docs/plans/nice-to-haves.md) · [Tasks](tasks/) · [Handoff](handoff.md) | Find the current work, owners and open decisions. |
 | [Contributing](CONTRIBUTING.md) · [Agent instructions](AGENTS.md) · [Vocabulary](CONTEXT.md) | Set up a clean checkout and work together. |
 | [Architecture](docs/architecture/overview.md) · [Data](docs/architecture/data-model.md) · [Sync](docs/architecture/sync.md) · [Decisions](docs/adr/README.md) | Trace existing code and check proposed changes. |
 

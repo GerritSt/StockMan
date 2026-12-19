@@ -33,7 +33,10 @@ class _ActivitiesPageState extends State<ActivitiesPage>
   Widget build(BuildContext context) {
     super.build(context);
     // Tie all session routes, including an open capture form, to the account.
-    return _Workspace(key: ValueKey(widget.userId), page: widget);
+    return Theme(
+      data: ThemeData(colorSchemeSeed: const Color(0xff164c3a), useMaterial3: true),
+      child: _Workspace(key: ValueKey(widget.userId), page: widget),
+    );
   }
 }
 
@@ -52,7 +55,10 @@ class _WorkspaceState extends State<_Workspace> {
   Future<ActivityBook> open() async {
     final p = widget.page;
     final result = p.openBook == null
-        ? await ActivityBook.open(p.userId, await PhoneJournal.forUser(p.userId))
+        ? await ActivityBook.open(
+            p.userId,
+            await PhoneJournal.forUser(p.userId),
+          )
         : await p.openBook!();
     if (result.owner != p.userId) throw StateError('Wrong account.');
     return result;
@@ -63,12 +69,22 @@ class _WorkspaceState extends State<_Workspace> {
     future: book,
     builder: (context, snap) {
       if (snap.hasError) {
-        return Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Text('Could not read saved activities.'),
-          TextButton(onPressed: () => setState(() => book = open()), child: const Text('Retry')),
-        ]));
+        return Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text('Could not read saved activities.'),
+              TextButton(
+                onPressed: () => setState(() => book = open()),
+                child: const Text('Retry'),
+              ),
+            ],
+          ),
+        );
       }
-      if (!snap.hasData) return const Center(child: CircularProgressIndicator());
+      if (!snap.hasData) {
+        return const Center(child: CircularProgressIndicator());
+      }
       return NavigatorPopHandler<Object?>(
         enabled: widget.page.active,
         onPopWithResult: (result) => nav.currentState?.maybePop(result),
@@ -96,93 +112,145 @@ class _HomeState extends State<_Home> {
   ActivityBook get book => widget.book;
 
   Future<void> showSession(FieldSession session) async {
-    await Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => SessionView(book: book, session: session),
-    ));
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SessionView(book: book, session: session),
+      ),
+    );
     if (mounted) setState(() {});
   }
 
   Future<void> start([FieldSession? reuse]) async {
-    final session = await Navigator.of(context).push(MaterialPageRoute<FieldSession>(
-      builder: (_) => SessionSetup(book: book, camps: widget.page.camps, reuse: reuse),
-    ));
+    final session = await Navigator.of(context).push(
+      MaterialPageRoute<FieldSession>(
+        builder: (_) =>
+            SessionSetup(book: book, camps: widget.page.camps, reuse: reuse),
+      ),
+    );
     if (mounted && session != null) await showSession(session);
   }
 
   Future<void> edit([Activity? template]) async {
-    await Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => TemplateEditor(book: book, template: template),
-    ));
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => TemplateEditor(book: book, template: template),
+      ),
+    );
     if (mounted) setState(() {});
   }
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(widget.page.sample ? 'Activities · Sample' : 'Activities')),
-    body: ListView(padding: const EdgeInsets.all(16), children: [
-      Card(
-        color: const Color(0xff164c3a),
-        child: Padding(padding: const EdgeInsets.all(18), child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Text('Work at the kraal', style: TextStyle(
-              fontSize: 22, fontWeight: FontWeight.bold, color: Colors.white)),
-            const SizedBox(height: 6),
-            Text(widget.page.sample
-                ? 'Practice herd only. Changes stay on this device.'
-                : 'Saved on this device only. Export a copy before switching phones. No cloud sync.',
-              style: const TextStyle(color: Colors.white)),
-            const SizedBox(height: 16),
-            FilledButton.icon(
-              style: FilledButton.styleFrom(backgroundColor: const Color(0xffddf3ad),
-                foregroundColor: const Color(0xff123928), minimumSize: const Size(0,50)),
-              onPressed: () => start(), icon: const Icon(Icons.add),
-              label: const Text('Start a session')),
-          ],
-        )),
-      ),
-      for (final closed in [false,true])
-        if (book.sessions.any((s) => s.closed == closed)) ...[
-          _heading(closed ? 'Finished' : 'In progress'),
-          for (final s in book.sessions.where((s) => s.closed == closed))
-            Card(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              ListTile(
-                title: Text(s.label),
-                subtitle: Text('${s.started.toLocal().toString().substring(0,16)}\n'
-                  '${s.jobs.values.map((j) => j.definition.title).join(' · ')}\n'
-                  '${s.animals.length} cattle · ${s.outstanding} left · ${s.skipped} skips'),
-                isThreeLine: true,
-                onTap: () => showSession(s),
+    appBar: AppBar(
+      title: Text(widget.page.sample ? 'Activities · Sample' : 'Activities'),
+    ),
+    body: ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Card(
+          color: const Color(0xff164c3a),
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text(
+                  'Work at the kraal',
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  widget.page.sample
+                      ? 'Practice herd only. Changes stay on this device.'
+                      : 'Saved on this device only. Export a copy before switching phones. No cloud sync.',
+                  style: const TextStyle(color: Colors.white),
+                ),
+                const SizedBox(height: 16),
+                FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xffddf3ad),
+                    foregroundColor: const Color(0xff123928),
+                    minimumSize: const Size(0, 50),
+                  ),
+                  onPressed: () => start(),
+                  icon: const Icon(Icons.add),
+                  label: const Text('Start a session'),
+                ),
+              ],
+            ),
+          ),
+        ),
+        for (final closed in [false, true])
+          if (book.sessions.any((s) => s.closed == closed)) ...[
+            _heading(closed ? 'Finished' : 'In progress'),
+            for (final s in book.sessions.where((s) => s.closed == closed))
+              Card(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ListTile(
+                      title: Text(s.label),
+                      subtitle: Text(
+                        '${s.started.toLocal().toString().substring(0, 16)}\n'
+                        '${s.jobs.values.map((j) => j.definition.title).join(' · ')}\n'
+                        '${s.animals.length} cattle · ${s.outstanding} left · ${s.skipped} skips',
+                      ),
+                      isThreeLine: true,
+                      onTap: () => showSession(s),
+                    ),
+                    Wrap(
+                      alignment: WrapAlignment.end,
+                      children: [
+                        TextButton(
+                          onPressed: () => start(s),
+                          child: const Text('Reuse activities'),
+                        ),
+                        FilledButton.tonal(
+                          onPressed: () => showSession(s),
+                          child: Text(s.closed ? 'View results' : 'Resume'),
+                        ),
+                        const SizedBox(width: 10),
+                      ],
+                    ),
+                  ],
+                ),
               ),
-              Wrap(alignment: WrapAlignment.end, children: [
-                TextButton(onPressed: () => start(s), child: const Text('Reuse activities')),
-                FilledButton.tonal(onPressed: () => showSession(s),
-                    child: Text(s.closed ? 'View results' : 'Resume')),
-                const SizedBox(width: 10),
-              ]),
-            ])),
-        ],
-      _heading('Activity templates'),
-      for (final t in book.templates)
-        Card(child: ListTile(
-          leading: Icon(switch (t.kind) {
-            InputKind.weight => Icons.scale_outlined,
-            InputKind.vaccination => Icons.vaccines_outlined,
-            InputKind.choice => Icons.checklist,
-            InputKind.confirmation => Icons.task_alt,
-            InputKind.note => Icons.notes,
-          }),
-          title: Text(t.title),
-          subtitle: Text('${t.kind.name} · v${t.version}'),
-          trailing: const Icon(Icons.edit_outlined),
-          onTap: () => edit(t),
-        )),
-      OutlinedButton.icon(onPressed: () => edit(), icon: const Icon(Icons.add),
-        label: const Text('Add activity')),
-      const Text('Edits apply to future sessions. Custom checks only record information.'),
-    ]),
+          ],
+        _heading('Activity templates'),
+        for (final t in book.templates)
+          Card(
+            child: ListTile(
+              leading: Icon(switch (t.kind) {
+                InputKind.weight => Icons.scale_outlined,
+                InputKind.vaccination => Icons.vaccines_outlined,
+                InputKind.choice => Icons.checklist,
+                InputKind.confirmation => Icons.task_alt,
+                InputKind.note => Icons.notes,
+              }),
+              title: Text(t.title),
+              subtitle: Text('${t.kind.name} · v${t.version}'),
+              trailing: const Icon(Icons.edit_outlined),
+              onTap: () => edit(t),
+            ),
+          ),
+        OutlinedButton.icon(
+          onPressed: () => edit(),
+          icon: const Icon(Icons.add),
+          label: const Text('Add activity'),
+        ),
+        const Text(
+          'Edits apply to future sessions. Custom checks only record information.',
+        ),
+      ],
+    ),
   );
 
-  Widget _heading(String title) => Padding(padding: const EdgeInsets.fromLTRB(4,18,4,6),
-      child: Text(title,style: Theme.of(context).textTheme.titleLarge));
+  Widget _heading(String title) => Padding(
+    padding: const EdgeInsets.fromLTRB(4, 18, 4, 6),
+    child: Text(title, style: Theme.of(context).textTheme.titleLarge),
+  );
 }

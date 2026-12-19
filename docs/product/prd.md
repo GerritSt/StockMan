@@ -8,7 +8,7 @@ updated: 2026-12-19
 
 # First field trial
 
-**Draft.** The task for the first trial remains open. The examples use a weighing session. Replace the event type if discovery identifies a better job.
+**Scope.** The [local Activities MVP](../features/activity-mvp.md) starts with a confirmed list, independent jobs, corrections and Excel export. These pilot criteria go beyond this build. P3 and P6 still require a shared backend and physical-device testing.
 
 | Story | As a farmer I want to… | Pass condition |
 | --- | --- | --- |
@@ -22,9 +22,9 @@ updated: 2026-12-19
 
 Use the [worked session](field-decisions.md) to review P2–P5. Validate the missing list before considering projections. Forecast examples are for design discussion and do not expand this first trial.
 
-## Optional activity rehearsal
+## Activity rehearsal
 
-Before adding anything to the pilot, try the [sample activities](../features/activities.md). Save one weight and leave another job outstanding for the same animal. Verify separate progress, then change a template and confirm that resuming the first session preserves its original fields. Add a simple check without a release. A custom record must never change placement or create a treatment.
+Before using real farm data, try the [sample activities](../features/activities.md). Save one weight and leave another job outstanding for the same animal. Verify separate progress, then change a template and confirm that resuming the first session preserves its original fields. Add a simple check without a release. A custom record must never change placement or create a treatment.
 
 ## Account boundary
 

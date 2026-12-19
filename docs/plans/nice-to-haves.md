@@ -1,0 +1,32 @@
+---
+title: Nice-to-haves
+summary: Useful ideas to revisit once farmers can finish a cattle list without evening re-entry.
+status: draft
+share: true
+updated: 2026-12-19
+---
+
+# Nice-to-haves
+
+**Keep the first release focused.** A farmer should be able to pick cattle, record results while handling them, check omissions and leave with a usable workbook. None of the ideas below is a release commitment.
+
+| Idea | What it might help a farmer do | Revisit when | First experiment |
+| --- | --- | --- | --- |
+| Scheduled activities | Plan the next session, assign work and see what is coming up | The recorder repeatedly rebuilds the same dated list | Prepare a suggested list from a farmer-chosen date. Require confirmation before starting. |
+| Reminders and follow-ups | Return to an unresolved animal without keeping a separate diary | Farmers can show missed follow-ups after sessions | An optional due list with snooze, completion and cancellation. No automatic messages. |
+| AI assistance | Ask a question about the herd or draft a short handover | Records have stable meanings, useful history and access boundaries | Answer “Which cattle did we skip?” with the source records. Compare with a deterministic filter. Keep any write behind explicit review. |
+| Voice and camera entry | Reduce typing with gloves on | Measured time or wrong-tag errors justify another input path | Test noisy conditions and similar tags. Never save a guessed identity. |
+| Forecasts and comparisons | Plan sale groups or identify animals needing another measurement | There are repeated dated weights with comparable management groups | Show assumptions and sample size. Check predictions against later readings before using them for decisions. |
+| Reader and scale connections | Capture a tag and stable weight directly | A pilot farm identifies its actual hardware and bottleneck | Compare one reader and scale with manual entry. Test disconnects and duplicate signals. |
+| Named favourites | Launch a typical set of activities in one tap | Reusing the previous session order proves insufficient | Save an ordered combination without inheriting prior outcomes, product or batch. |
+| Rich Excel mapping | Accommodate different workbook layouts and formula columns | We have examples of more than one real layout | Preview changes to a copy and reconcile unmatched identifiers. Keep originals untouched. |
+
+## What stays in the foundational work
+
+Record integrity, safe user and farm separation, reliable local saves, recovery, correction history, usable exports and a verified path for backup and synchronisation are essential for trusting StockMan. Some are still unfinished. Keep them on the [roadmap](roadmap.md) rather than waiting for the optional features above.
+
+Scheduling a vaccination is a plan. It must never count as an administered treatment. A suggestion from a model carries no authority to change stock, history, access or treatment records.
+
+## How to promote an idea
+
+Record an example of the problem, the current workaround and the outcome that would justify the change. Link supporting evidence in [research](../research/README.md). Move an idea to an agreed milestone only after a scope decision. Preserve its rationale here.
