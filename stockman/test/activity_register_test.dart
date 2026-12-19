@@ -187,7 +187,7 @@ void main() {
       await tap(tester, find.text('North / Ridge'));
       await tester.enterText(find.byType(TextField), '0017');
       await tester.pumpAndSettle();
-      expect(find.text('0017'), findsNWidgets(2));
+      expect(find.widgetWithText(ListTile, '0017'), findsNWidgets(2));
       expect(find.textContaining('Same tag'), findsOneWidget);
       await tap(tester, find.textContaining('Green'));
       expect(find.textContaining('Skipped'), findsOneWidget);

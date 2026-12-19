@@ -65,7 +65,8 @@ void main() {
       ),
     ));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Add activity'));
+    await tester.scrollUntilVisible(find.text('Add activity'), 200);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Add activity'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextFormField).first, 'Inspect hooves');

@@ -22,6 +22,12 @@ Herd read errors reach a retry state. The repository rejects missing IDs, mismat
 
 [CattleInfoPage](../../stockman/lib/src/Pages/Home/cattle_info_page.dart) edits details and pregnancy status, reads weight and treatment history and opens documents. Providers exist for calvings and pregnancies. [Activities](activities.md) reads a confirmed subset of a loaded camp and saves a local session, including corrections and a separate Excel export. Statistics and Change log remain placeholders. An auth stream does not update the herd.
 
+### Read an animal's local history
+
+The [Activities register](../../stockman/lib/src/features/activities/cattle_register.dart) can load a camp from the existing repository or open a frozen session roster on this device. An [animal history](../../stockman/lib/src/features/activities/animal_history.dart) is a read-only projection of the open user's book. Filter by farm and animal ID, retain each job's revisions, and order effective results by the original journal sequence. A later correction therefore leaves a newer weighing in first place. The register does not write to the legacy profile or to a second store.
+
+The phone currently scans matching sessions for a single selected animal. Measure on large histories before introducing indexed local queries. Review the [shared weighing decisions](mvp-review.md) before connecting this view to server records.
+
 ## Proposed application
 
 **Start with the job.** [Follow one weighing session](../product/field-decisions.md) from a quick entry to an explained estimate. The primary client is Flutter on Android and iOS. Reuse the same domain logic and design components in Flutter Web, with layouts designed for a larger screen. Keep all management actions available on the phone. Use a single modular application and one PostgreSQL backend until operations show a specific reason to split them.

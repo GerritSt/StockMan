@@ -25,6 +25,16 @@ Use the latest successful development run on [Android builds](https://github.com
 5. Open **Review and export**. Export an Excel copy. Check that 0017 is distinct from 17, the corrected weight is numeric, skipped cattle are visible and unused results remain outstanding. Check the reasons before locking. A locked session is read-only in this build.
 6. **Reuse activities**. Confirm a fresh roster and new product and batch. Previous results must stay in the first session. Try adding **Inspect hooves** with choices **OK, Recheck** and editing its name after starting a session. The earlier session keeps its original template.
 
+## Look up an animal
+
+Open **Activities → Cattle register**. Choose a camp to load its list, or choose a dated list from a saved session. A saved list contains only the selected animals. It stays available if the camp lookup fails. A saved tag or camp describes that session and may have changed since.
+
+1. Search for **17** in Ridge. Check the colour and animal ID before choosing **0017**. An exact match appears before partial matches. Two animals with the same tag require a choice.
+2. Open the animal. Review the latest recorded weight and open work on this phone. A skip stays visible and never counts as a vaccination. Expand a corrected result to check the previous value and reason.
+3. During entry, tap the history icon beside the tag. Go back to continue without losing the draft. Only saved results appear in history.
+
+The card reads this user's local Activities records across camps on one farm. It omits other phones, the old online weight and treatment logs, and results on other farms.
+
 ## What is included
 
 - Weighing, explicit vaccination confirmation, an ear-tag check and custom confirmation, choice or short-note templates. The order you tap the activities determines the capture order.

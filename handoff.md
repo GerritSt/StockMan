@@ -14,7 +14,9 @@ Gerrit authorised the foundational MVP while page feedback is deferred until the
 
 Start with [the phone guide](docs/features/activity-mvp.md), [task](tasks/2026-12-19-activity-mvp.md) and [local architecture](docs/architecture/activities.md). Work originated on `feature/activity-mvp`. The [browser exercise](docs/features/activities.md) is retained for comparison. [Nice-to-haves](docs/plans/nice-to-haves.md) hold scheduled work, AI and later proposals.
 
-Session results are local only. They are not written to Supabase or the animal history. Use invented cattle. The [Android sample workflow](https://github.com/GerritSt/StockMan/actions/workflows/activity-sample.yml) builds a separate debug package with no sign-in or server keys. Development checks cover journal recovery, typed Excel rows and a combined widget journey. Physical use, native file picker behaviour, real Excel layouts and shared access are unverified.
+Session results are local only. The [cattle register](docs/features/activity-mvp.md#look-up-an-animal) shows them per animal. They remain separate from the legacy online profile and Supabase. Use invented cattle. The [Android sample workflow](https://github.com/GerritSt/StockMan/actions/workflows/activity-sample.yml) builds a separate debug package with no sign-in or server keys. Physical use, native file picker behaviour, real Excel layouts and shared access are unverified.
+
+The [register task](tasks/2026-12-19-activity-register.md) links the test cases. Next, discuss the [first shared weighing](docs/architecture/mvp-review.md) before proposing migrations. Confirm how many phones will write the same list and which history follows a farm transfer.
 
 ## Local development
 

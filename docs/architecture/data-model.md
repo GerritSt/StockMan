@@ -101,6 +101,8 @@ Compute on demand first. If storing a forecast later, keep animal, target, input
 
 ### Decisions that change the schema
 
+Use the [four-animal example](mvp-review.md) to decide session ownership, movement history and correction rights. A phone's local sequence can order results within one journal only. Keep event time, correction time and server receipt separate across devices.
+
 Confirm the tag reuse and RFID uniqueness scope, whether an animal can be temporarily unplaced, the right to correct, what transfers with a sale, the definition of a session roster and which weighing is representative. Approve the application flow and these rules before drafting migration SQL.
 
 ## Read-only audit before migration

@@ -80,7 +80,9 @@ class _WorkspaceState extends State<_Workspace> {
             children: [
               const Text('Could not read saved activities.'),
               TextButton(
-                onPressed: () => setState(() => book = open()),
+                onPressed: () => setState(() {
+                  book = open();
+                }),
                 child: const Text('Retry'),
               ),
             ],

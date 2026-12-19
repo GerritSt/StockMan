@@ -48,7 +48,9 @@ class _CattleRegisterState extends State<CattleRegister> {
                   snapshot.hasError
                       ? 'Could not load camps.'
                       : 'No camps available.',
-                  () => setState(() => camps = Future.sync(widget.camps)),
+                  () => setState(() {
+                    camps = Future.sync(widget.camps);
+                  }),
                 );
               }
               return Column(
@@ -158,7 +160,9 @@ class _CampListState extends State<_CampList> {
               return Center(
                 child: _Retry(
                   'Could not verify the camp list.',
-                  () => setState(() => request = load()),
+                  () => setState(() {
+                    request = load();
+                  }),
                 ),
               );
             }
