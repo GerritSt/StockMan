@@ -1,28 +1,41 @@
 {
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "stockman",
-            "cwd": "stockman",
-            "request": "launch",
-            "type": "dart"
-        },
-        {
-            "name": "stockman (profile mode)",
-            "cwd": "stockman",
-            "request": "launch",
-            "type": "dart",
-            "flutterMode": "profile"
-        },
-        {
-            "name": "stockman (release mode)",
-            "cwd": "stockman",
-            "request": "launch",
-            "type": "dart",
-            "flutterMode": "release"
-        }
-    ]
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "StockMan - Demo",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/stockman",
+      "program": "${workspaceFolder}/stockman/lib/activity_sample.dart",
+      "flutterMode": "debug",
+      "toolArgs": [
+        "--flavor",
+        "demo"
+      ]
+    },
+    {
+      "name": "StockMan - Offline",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/stockman",
+      "program": "${workspaceFolder}/stockman/lib/activity_sample.dart",
+      "flutterMode": "debug",
+      "toolArgs": [
+        "--flavor",
+        "offline"
+      ]
+    },
+    {
+      "name": "StockMan - Development",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/stockman",
+      "program": "${workspaceFolder}/stockman/lib/main.dart",
+      "flutterMode": "debug",
+      "toolArgs": [
+        "--flavor",
+        "development"
+      ]
+    }
+  ]
 }

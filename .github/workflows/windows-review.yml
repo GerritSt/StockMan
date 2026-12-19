@@ -1,0 +1,30 @@
+name: Windows setup
+on:
+  push:
+    branches: [feature/local-flutter, development]
+    paths:
+      - '.github/workflows/windows-review.yml'
+      - 'tools/windows/**'
+      - 'StockMan.code-workspace'
+      - '.vscode/launch.json'
+permissions:
+  contents: read
+jobs:
+  setup:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test a fresh install and protect existing work in Windows PowerShell
+        shell: powershell
+        run: |
+          $workspace = Get-Content StockMan.code-workspace -Raw | ConvertFrom-Json
+          $profiles = (Get-Content .vscode/launch.json -Raw | ConvertFrom-Json).configurations
+          if ($profiles.Count -ne 3 -or $workspace.folders[0].path -ne '.') { throw 'Check workspace' }
+          foreach ($profile in $profiles) {
+            if (!(Test-Path ($profile.program.Replace('${workspaceFolder}', $PWD.Path)))) { throw 'Missing Flutter target' }
+            if ($profile.toolArgs[1] -ne $profile.name.Split(' ')[-1].ToLower()) { throw 'Check Android flavor' }
+          }
+          & ./tools/windows/test-setup.ps1
