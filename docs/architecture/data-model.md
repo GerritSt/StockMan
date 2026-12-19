@@ -35,7 +35,10 @@ erDiagram
   MEMBERSHIP ||--o{ GRANT_SCOPE : receives
   FARM ||--o{ GRANT_SCOPE : limits
   FARM ||--o{ CAMP : contains
-  BUSINESS ||--o{ ANIMAL : owns
+  BUSINESS ||--o{ ANIMAL : manages
+  BUSINESS ||--o{ CATTLE_OWNER : records
+  CATTLE_OWNER ||--o{ OWNERSHIP_PERIOD : holds
+  ANIMAL ||--o{ OWNERSHIP_PERIOD : has
   ANIMAL ||--o{ IDENTIFIER : wears
   ANIMAL ||--o{ PLACEMENT : occupies
   CAMP ||--o{ PLACEMENT : locates
@@ -55,10 +58,12 @@ Use UUIDs for stable IDs, including IDs created offline. Every tenant-owned row 
 
 | Relation | Essential fields beyond scope | Integrity rule |
 | --- | --- | --- |
-| businesses, memberships | Name, user ID, role, active interval | One active membership per business and user. The last active owner cannot be removed. |
+| businesses, memberships | Name, user ID, role, active interval | One active membership per business and user. The last active account administrator cannot be removed. |
 | farms, farm_grants, camps | Farm time zone, membership, allowed capabilities, camp name | Grant references membership and farm in the same business. Camp references its farm. |
 | animals | Animal ID, sex, birth date and precision, breed, lifecycle status, revision | Stable identity through retagging and moves. Exit by dated event, retain prior records. |
-| identifiers | Animal ID, kind, display value, normalised lookup value, valid interval | Store tags as text. Proposed visual tag uniqueness per farm while active. Reject overlapping assignments for the same farm, kind and value. Preserve leading zeros. |
+| cattle_owners | Business, owner ID, person or organisation, display name, optional reference to the operating business | Owner records are scoped to the register. No sign-in or permission follows from this link. |
+| ownership_periods | Business, animal, owner, effective start and optional end, recorder, recorded time | Proposed single owner at a time. Enforce non-overlapping half-open intervals per animal and same-business references. Keep unresolved imports visibly unassigned. |
+| identifiers | Animal ID, kind, display value, normalised lookup value, valid interval | Store tags as text. Confirm whether different owners use the same tag on one farm. Until the scope is agreed, preserve leading zeros, show all matches and require explicit animal selection. Enforce non-overlapping assignments within the agreed scope. |
 | placements, movements | Animal, source, destination, effective interval, actor, revision | One open placement per active animal. Use half-open intervals. No overlapping stays. Each camp belongs to the stated farm. |
 | field_sessions, activity_templates, activity_template_versions | Session, farm, business, template, revision, field schema | [Draft activity design](activities.md). Group jobs within one farm. Retain published revisions for old sessions. |
 | jobs, roster_items | Job ID, session, order, template revision, setup snapshot, type, farm, start, cutoff, state, list mode, target count, list source and time, animal, skip reason | A confirmed list freezes unique same-farm IDs, even if empty. Count mode requires a nonnegative integer target. Open mode has neither. Only list mode permits roster rows. Validate the selected mode and membership atomically at start. Never reconstruct the list from current placement. |
@@ -94,10 +99,16 @@ Compute on demand first. If storing a forecast later, keep animal, target, input
 
 ### Access and physical design
 
-- Deny access by default. Use a current membership plus the [capability matrix](access.md) on all table, function, report and storage paths. A scoped reader cannot mutate via a function. An owner sees only their business. Derive report rows under the caller's authority before aggregation.
+- Deny access by default. Use a current membership plus the [capability matrix](access.md) on all table, function, report and storage paths. A scoped reader cannot mutate via a function. An account administrator sees only their business. Derive report rows under the caller's authority before aggregation.
 - Scope PowerSync independently to the authenticated user's authorised farms and required columns. Keep a narrow publication. Do not synchronise raw grants, administrative data or every original file to a phone. A user at the destination farm does not acquire unrestricted access to the source farm's history.
 - Start with indexes on user and active membership, membership and farm, active tag by farm and kind, animal and effective time, job and animal, and pending receipt lookup. Enforce placement and tag interval exclusions in the database. Inspect plans with realistic farm sizes before introducing partitions, rollups or a warehouse.
 - Keep business data separate from the collaboration hub. Rehearse revocation, account switching, concurrent transfers, cross-farm tag reuse, two same-value observations, replay, correction and restore on synthetic fixtures. The [existing tests](sync.md) prove only a subset.
+
+### Which owner's report includes a weighing?
+
+Use the [mixed-herd example](mvp-review.md#one-camp-two-owners). Within the authorised business and farm, resolve ownership at the original observation time. A later change of owner or a correction to the recorded weight must not reassign that measurement. Use the report date for stock on hand. Flag gaps for review instead of guessing. Resolve ambiguous date-only changes before releasing owner reports.
+
+A staff change updates membership or grants. A camp move updates placement. A sale within the same register closes one ownership period and opens the next in one transaction. A handover between independent businesses needs a separate transfer agreement and scoped data copy. A manager's access alone must not permit reassignment of cattle ownership.
 
 ### Decisions that change the schema
 

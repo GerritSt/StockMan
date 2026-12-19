@@ -18,6 +18,8 @@ A commercial beef farmer should be able to manage cattle wherever the work happe
 
 The farming business holds the account, whether it has one farm or several. Each person signs in separately and works on the farms they can access. When someone leaves, the business keeps its cattle records.
 
+StockMan must also work for people who manage cattle for others. A manager should be able to work through a mixed herd in one pass and give each owner an accurate account of their own animals. Keep the ordinary owner-operator workflow short.
+
 ## Why it matters
 
 The [reported workflow](../research/kraal-workflows.md) starts with printed cattle lists for weighing or vaccination and ends with a manual Excel update that evening. Writing something down now and typing it again later is enough trouble that some work goes unrecorded. The time lost, frequency of gaps and willingness to change are still unmeasured.

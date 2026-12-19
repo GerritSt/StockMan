@@ -2,7 +2,9 @@
 
 | Term | Meaning |
 | --- | --- |
-| Account | One farming business owns one or more farms. See [decision 0002](docs/adr/0002-business-account.md). |
+| Account | One farming business operates one or more farms. See [decision 0002](docs/adr/0002-business-account.md). |
+| Cattle owner | The person or business that owns an animal. They may have no login. See [decision 0003](docs/adr/0003-managed-cattle.md). |
+| Manager | A person appointed to manage work on specific farms. The original recorder stays identified after staff changes. |
 | User | One person's authenticated identity. A membership links the person to the business. The farms they can use depend on access grants. |
 | Farmer | Initially a commercial beef farmer. The operator recording a job and the buyer may be different people. |
 | Farm / camp | A farm contains camps. A camp is a location within one farm. The app opens the only available location or asks the operator to choose. |

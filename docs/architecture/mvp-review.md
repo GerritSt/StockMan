@@ -10,6 +10,20 @@ updated: 2026-12-19
 
 **For discussion.** The [business owns the account](../adr/0002-business-account.md). The next decisions concern what happens to the same animal across phones, sessions and farms. No schema change or activation is part of this review.
 
+## One camp, two owners
+
+A manager looks after 100 animals at Ridge. The operating business owns 80 and a neighbour owns 20. During weighing the team records 78 and 19 respectively. Two cattle have a reasoned skip, one for each owner. One business animal remains outstanding.
+
+| Report | Expected | Weighed | Skipped | Outstanding |
+| --- | ---: | ---: | ---: | ---: |
+| Whole session | 100 | 97 | 2 | 1 |
+| Operating business | 80 | 78 | 1 | 1 |
+| Neighbour | 20 | 19 | 1 | 0 |
+
+The manager should select the camp once and weigh in any order. The neighbour's report should include only their own animals. Check that a replacement manager can continue the work without changing the names attached to earlier entries. If one of the neighbour's animals sells to the operating business tomorrow and stays at Ridge, today's session still splits 80/20. Tomorrow's stock on hand splits 81/19.
+
+**Decide next.** Does the neighbour need their own login on day one, or would a filtered report be sufficient? Does either owner ever hold a share of the same animal? These answers change permissions and the ownership model. The table describes expected behaviour for review. The current app has no owner filter.
+
 ## Start at the crush
 
 A farmer selects four animals in Ridge. A worker saves 348.5 kg for 0017, leaves vaccination outstanding and loses signal. A second person checks the list at the office. The next day the same animal weighs 350 kg. A supervisor then corrects the first weight to 348.7 kg.

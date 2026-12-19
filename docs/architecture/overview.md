@@ -12,6 +12,8 @@ updated: 2026-12-19
 
 [Decision 0002](../adr/0002-business-account.md) is accepted. Individual sign-ins receive access within a farming business. [Role assignments](access.md) are proposed. Do not infer a business ID from an auth ID. The existing mobile client still uses legacy farmer ownership.
 
+[Decision 0003](../adr/0003-managed-cattle.md) includes managers and cattle kept for other owners. The proposed app selects the operating business and authorised farm first. Within that scope ownership is a reporting dimension. Keep ownership selection out of routine weighing. See the [mixed-herd example](mvp-review.md#one-camp-two-owners).
+
 ## Current product
 
 Start at [main.dart](../../stockman/lib/main.dart). Flutter loads bundled settings, initialises Supabase and routes on authentication state. [MainPage](../../stockman/lib/src/Pages/main_page.dart) hosts [HerdWorkspace](../../stockman/lib/src/herd/herd_workspace.dart). Its [repository](../../stockman/lib/src/herd/herd_repository.dart) requests the user's farms and camps. It opens a sole location directly and requires a choice for multiple locations. Selecting a different scope replaces the old list and clears selection. Reload locations after changing farm setup. Swipe navigation exists. Herd data uses network requests and manual refresh.
@@ -32,7 +34,7 @@ The phone currently scans matching sessions for a single selected animal. Measur
 
 **Start with the job.** [Follow one weighing session](../product/field-decisions.md) from a quick entry to an explained estimate. The primary client is Flutter on Android and iOS. Reuse the same domain logic and design components in Flutter Web, with layouts designed for a larger screen. Keep all management actions available on the phone. Use a single modular application and one PostgreSQL backend until operations show a specific reason to split them.
 
-**Decision status.** Business ownership is agreed. Flutter first is the working direction. The module boundaries, upload protocol, forecast rules and rollout below are proposals. PowerSync is the leading sync candidate. The [isolated results](sync.md) cover synthetic workloads. Existing product widgets still call online services.
+**Decision status.** The business account and support for managed cattle are agreed. Flutter first is the working direction. The module boundaries, upload protocol, forecast rules and rollout below are proposals. PowerSync is the leading sync candidate. The [isolated results](sync.md) cover synthetic workloads. Existing product widgets still call online services.
 
 ### How a record moves
 
