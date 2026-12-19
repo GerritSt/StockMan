@@ -1,26 +1,19 @@
-# StockMan handoff · 18 December 2026
+# StockMan handoff · 19 December 2026
 
-**Shape · [draft PR 6](https://github.com/GerritSt/StockMan/pull/6)**. Branch `factory/sync-proof` targets `factory/repository-foundations` in [draft PR 5](https://github.com/GerritSt/StockMan/pull/5). Review foundations first. The original app snapshot came from ab5a3fe on top of hub base dcf88b9. Check the PR head and local status before work. Avoid merging the older app branch back over this baseline. Preserve independent tag-colour edits.
+**Shape · review pending.** [PR 5](https://github.com/GerritSt/StockMan/pull/5) and [PR 6](https://github.com/GerritSt/StockMan/pull/6) are merged into [main at a320b07](https://github.com/GerritSt/StockMan/commit/a320b07c0e0eeafffdd096f5b97b237e6d5cdf2d). Start future code work from current main. The proposed next design is on `factory/architecture-review`. Keep the [preview](docs/design/mockups/README.md) stable for Ignus. Preserve other work and check branch status before editing.
 
-## Decisions and evidence
+## Product direction · 19 December
 
-Gerrit agreed [business account ownership](docs/adr/0002-business-account.md). People sign in separately with access to specific farms. [Vision](docs/product/vision.md), [pilot scope](docs/product/prd.md), [role examples](docs/architecture/access.md) and [architecture](docs/architecture/overview.md) remain drafts. Weighing is a test case. Ignus is reviewing the [preview](docs/design/mockups/README.md). Founder answers came directly from Gerrit. Keep private commercial and contact information out of public Git.
+**Make recording effortless and understanding the herd powerful.** Gerrit confirmed the principle. [Draft 8](https://github.com/GerritSt/StockMan/pull/8) on `factory/herd-check` separately tests tag lookup in a loaded camp and an isolated tally. See the [research and trial](https://github.com/GerritSt/StockMan/blob/factory/herd-check/docs/product/kraal-workflows.md). No new capture, sync or forecast path is live. The first question for the recorder is whether they have a list of individual tags, just a count or neither.
 
-| Phase | Where to resume | What is still open |
-| --- | --- | --- |
-| 1 · Ownership | [Decision and examples](docs/architecture/access.md) | Confirm who can correct records and hand over a business. |
-| 2 · Access | [PostgreSQL exercise](design-lab/postgres/verify.sql) | Synthetic roles only. No deployed policies or production identities. |
-| 3 · Offline | [Recovery exercise](design-lab/README.md) | Fifty events sent twice yielded 50 receipts and 50 matching records for another reader. This used SQLite and disposable PostgreSQL. No phone sync yet. |
-| 4 · Existing client | [Herd module](stockman/lib/src/herd/) | Explicit location choice and retry. Still uses farms.farmer_id. Parent receipt loss needs reconciliation. |
-| 5 · Transition | [Inventory and cutover](docs/architecture/transition.md) | Metadata query prepared. No legacy schema changes, deployment or production tests. |
-| 6 · Sync proof | [Results](docs/architecture/sync.md) · [lab](design-lab/sync/README.md) | [Two Android emulators](https://github.com/GerritSt/StockMan/actions/runs/50315706822) matched 102 events after offline restarts and both reconnect orders. The [Linux suite](https://github.com/GerritSt/StockMan/actions/runs/50312594457) also passed simultaneous rejoin, replay, revocation and scale. Hosted device sync remains open. |
+## What to review next
 
-## Next work
+1. Read [the job and forecast example](docs/product/field-decisions.md). Choose weighing, moving or another first job based on actual farm practice. Check whether the missing list and a target date would change a decision.
+2. Review [application architecture](docs/architecture/overview.md) before [database architecture](docs/architecture/data-model.md). Follow one correction from phone to session totals to forecast. Decide how long a phone may work offline, who may correct a record and whether disconnected workers must share a live tally.
+3. Reconcile the [architecture task](tasks/2026-12-18-architecture-review.md), [permission examples](docs/architecture/access.md) and [pilot stories](docs/product/prd.md) after feedback. Keep designs in draft until Gerrit accepts them. Only the [business account decision](docs/adr/0002-business-account.md) is accepted in the decision log.
 
-Continue the [sync task](tasks/2026-12-18-sync-proof.md) with the [field procedure](design-lab/field/README.md). The [private-build smoke test](https://github.com/GerritSt/StockMan/actions/runs/50313133417) produced a debug APK without cloud settings. Use the existing isolated development environment, two physical Android phones and separate synthetic sign-ins. Test real signal loss with sync enabled, device power loss and hosted usage. Review the Flutter upgrade separately. Confirm whether two disconnected workers must see a live shared tally. Keep the mockups unchanged.
+## Evidence and limits
 
-1. Review the PR, especially the new location selection. Verify the historical Maps keys and replace them where necessary. Check the [CI jobs](.github/workflows/checks.yml) and follow [local verification](CONTRIBUTING.md). Native packages, real credentials and field conditions have not been tested.
-2. Identify the authorised development environment. Run the metadata inventory privately and report sanitised gaps. Resolve ownership exceptions before designing a migration. Never apply the lab schema or its actor setting to a real backend.
-3. In parallel, use [the field sheet](docs/design/feedback/field-review.md) for the last job a farmer actually performed. Confirm the priority job, correction rights and offline access period. Reconcile [open tasks](tasks/) and get explicit agreement before moving to Spec or Build.
-
-The Windows npm script can find zero tests. Use the explicit Node command in the setup guide. The hub and preview are separate from the product. Do not deploy from this branch.
+- The [product client](stockman/lib/src/herd/) uses scoped online queries through the legacy farmer link. Location selection and retry are present. Shared farm membership, offline jobs and forecasts remain proposals. A lost initial registration response still requires reconciliation.
+- [Two emulators](https://github.com/GerritSt/StockMan/actions/runs/50315706822) matched 102 observations using disposable services. [Linux checks](https://github.com/GerritSt/StockMan/actions/runs/50312594457) covered simultaneous reconnects, retries and revocation. [Field build](https://github.com/GerritSt/StockMan/actions/runs/50313133417) used no hosted credentials. See [results](docs/architecture/sync.md). Defer [real phone testing](design-lab/field/README.md) until the workflow is ready.
+- Follow the [transition checklist](docs/architecture/transition.md) and [setup guide](CONTRIBUTING.md). Review the legacy schema, file policies and historical Maps configuration privately before any rollout. Never apply the lab SQL to a real backend. No production migration, release or change to the mock-ups was requested.

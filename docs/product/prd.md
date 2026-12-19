@@ -3,7 +3,7 @@ title: First field trial
 summary: Proposed user stories and pass criteria for a small offline trial.
 status: draft
 share: true
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # First field trial
@@ -18,6 +18,8 @@ updated: 2026-12-17
 | P4 · B3 | undo a recording mistake safely | Correct the wrong weight. Retain who changed it, when and the previous value. A second genuine measurement remains separate. |
 | P5 · B3, B4 | reconcile work before leaving | From a known session list see recorded, missing and unsent animals. A failed read is distinguishable from an empty camp. |
 | P6 · B3, B5 | keep the herd private | A user outside the farm cannot read or write its records or fetch its documents. A rejected write is visible to its author. |
+
+Use the [worked session](field-decisions.md) to review P2–P5. Validate the missing list before considering projections. Forecast examples are for design discussion and do not expand this first trial.
 
 ## Account boundary
 

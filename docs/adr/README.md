@@ -1,6 +1,6 @@
 # Architecture decisions
 
-[0001 · Field client and sync](0001-field-client.md) is proposed. No stack decision has been accepted.
+[0001 · Field client and sync](0001-field-client.md) is proposed. Flutter first is the working direction. Managed sync adoption in the product remains open. Compare the [application proposal](../architecture/overview.md) with the [data proposal](../architecture/data-model.md) before recording a decision.
 
 [0002 · Farming business account](0002-business-account.md) was accepted on 17 December 2026.
 

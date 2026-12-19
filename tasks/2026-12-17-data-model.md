@@ -11,3 +11,5 @@ from: thread "Set up StockMan hub with questionnaire"
 Draft in docs/architecture/data-model.md. Compare the deployed schema and storage policies against the inventory. Resolve tag reuse, movements and history before agreement.
 
 Decision 0002 settles the business boundary. Disposable SQL checks cover farm and camp references. Resolve the remaining differences through the transition checklist. No live migration has run.
+
+The [paired review](2026-12-18-architecture-review.md) now traces capture, correction and reporting into the proposed tables. Validate roster semantics and the ownership of history before any migration.

@@ -1,12 +1,12 @@
 ---
-title: Herd data and access
-summary: Observed database calls, proposed ownership rules and a schema audit.
+title: Database architecture
+summary: How permissions, animal history, job totals and forecasts fit together, with the legacy schema audit.
 status: draft
 share: false
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
-# Herd data and access
+# Database architecture
 
 ## What the client expects
 
@@ -20,27 +20,85 @@ These names come from [models](../../stockman/lib/src/models) and [providers](..
 | pregnancies, calvings | Status on the animal, pregnancy records, cow_id and optional calf_id | Reconcile status names and distinguish a calving outcome from a live calf. |
 | cattle_documents | Metadata and paths into cattle-documents. Profile photos use profile-images. | Check scoped reads, upload failures, orphan cleanup and signed link expiry. |
 
-## Agreed ownership and proposed keys
+## Proposed database architecture
 
-[Decision 0002](../adr/0002-business-account.md) puts the business above farms. The current client still reads farms by farmer ID. Use the [access scenarios](access.md) to review the proposed replacement before changing any queries.
+**Review in this order.** Start with the [farmer's job](../product/field-decisions.md), follow the [application commands](overview.md#from-commands-to-views), then challenge the relationships below. This is a logical PostgreSQL design for Supabase. The physical schema, current policies and migration remain unapproved. Keep the legacy relations intact until the [inventory and transition checks](transition.md) pass.
 
-| Object | Candidate identity | Protect this relationship |
+### Why store both current state and history?
+
+A person scanning 0017 needs the current camp in one fast lookup. A person comparing two camps last month needs the camp at the time of weighing. Use normal relational tables for current state, append-only records for observations and changes, and rebuildable views for reports. Do not derive an old observation's farm by joining to the animal's current farm.
+
+```mermaid
+erDiagram
+  BUSINESS ||--o{ MEMBERSHIP : includes
+  BUSINESS ||--o{ FARM : contains
+  MEMBERSHIP ||--o{ GRANT_SCOPE : receives
+  FARM ||--o{ GRANT_SCOPE : limits
+  FARM ||--o{ CAMP : contains
+  BUSINESS ||--o{ ANIMAL : owns
+  ANIMAL ||--o{ IDENTIFIER : wears
+  ANIMAL ||--o{ PLACEMENT : occupies
+  CAMP ||--o{ PLACEMENT : locates
+  FARM ||--o{ JOB : runs
+  JOB ||--o{ ROSTER_ITEM : expects
+  ANIMAL ||--o{ ROSTER_ITEM : appears
+  ANIMAL ||--o{ OBSERVATION : has
+  JOB o|--o{ OBSERVATION : groups
+  OBSERVATION ||--o| WEIGHT : measures
+```
+
+### Logical tables and invariants
+
+Use UUIDs for stable IDs, including IDs created offline. Every tenant-owned row carries a business ID. Carry farm ID on scoped records. Use composite unique keys and foreign keys including those scopes to prevent accidental cross-business joins. Store instants as UTC timestamps with time zone, the effective local date and farm time zone used to assign it. Preserve the original precision for date-only imports.
+
+| Relation | Essential fields beyond scope | Integrity rule |
 | --- | --- | --- |
-| Business | business ID | Stable when people leave or ownership changes |
-| Membership | business + user | Individual identity, active status and business role |
-| Farm | business + farm | A farm belongs to exactly one business |
-| Farm access | business + user + farm | Both membership and farm must belong to this business |
-| Camp | business + farm + camp | A location belongs to one farm |
-| Animal | business + stable animal ID | Current farm and camp must agree. Tag is text and may change. |
-| Observation | business + event ID | Original farm, animal, actor, versioned content and observation time survive retries |
+| businesses, memberships | Name, user ID, role, active interval | One active membership per business and user. The last active owner cannot be removed. |
+| farms, farm_grants, camps | Farm time zone, membership, allowed capabilities, camp name | Grant references membership and farm in the same business. Camp references its farm. |
+| animals | Animal ID, sex, birth date and precision, breed, lifecycle status, revision | Stable identity through retagging and moves. Exit by dated event, retain prior records. |
+| identifiers | Animal ID, kind, display value, normalised lookup value, valid interval | Store tags as text. Proposed visual tag uniqueness per farm while active. Reject overlapping assignments for the same farm, kind and value. Preserve leading zeros. |
+| placements, movements | Animal, source, destination, effective interval, actor, revision | One open placement per active animal. Use half-open intervals. No overlapping stays. Each camp belongs to the stated farm. |
+| jobs, roster_items | Job ID, type, farm, start, cutoff, state, list mode, target count, list source and time, animal, skip reason | A confirmed list freezes unique same-farm IDs, even if empty. Count mode requires a nonnegative integer target. Open mode has neither. Only list mode permits roster rows. Validate the selected mode and membership atomically at start. Never reconstruct the list from current placement. |
+| observations | Event ID, animal, placement, optional job, actor, effective and receipt times, source, type, supersedes, reason | Preserve the farm at occurrence. Validate the placement and job scope at the effective time. One accepted successor per revision. Keep the original. |
+| weights | Event ID, integer grams, original unit and raw reading reference | One positive weight per weighing event. No uniqueness on animal, date or value. |
+| command_receipts | Actor, command ID, canonical payload digest, outcome, event ID, revision, receipt time | Unique business and command ID. Authorise before returning a previous result. |
+| files, equipment_readings | Private object key, upload state, linked event, device ID, source reading ID | Check scope on file access. Deduplicate by stable device and source ID when available. Ambiguous matches wait for a person. |
 
-Treat movements separately. The reference model keeps the farm fixed while allowing a change of camp. A later transfer design must preserve the farm on past events, avoid granting a new farm access to the originating farm's other animals and distinguish movement from sale. The owner of historic records after a sale remains open.
+**Later extensions.** Store treatment details in typed rows linked to observations. Keep recorded schedules separate from completed work. Link pregnancy checks, calving outcomes and zero or more calves to the dam. A group is a dated many-to-many selection and can span camps within the permitted scope. A camp represents physical location. Model purchases, births, sales and deaths as effective-dated lifecycle events. A sale closes a placement. No automatic disclosure of business history to a buyer.
 
-## Proposed rules to test
+### Write contract
 
-Stable animal identity survives a new tag or camp. Keep farm ownership separate from location. A camp must belong to the selected farm. Record moves with source, destination and effective time. Decide whether a sale transfers history before implementing transfers. Prefer a recorded departure over hard deletion for real animals.
+1. The phone supplies an event ID, a command ID, versioned content, scope and effective time. Derive the actor from the authenticated session. Validate active membership, capability and original placement on the server. Treat source device time as evidence, never as proof of authority.
+2. Within a transaction reserve the unique command key. Concurrent identical submissions must wait for the first outcome. Compare canonical payloads including unit, actor and scope. Return the original receipt on an exact repeat. Different content under the same key produces a conflict. Do not overwrite the original.
+3. Write the observation and typed detail, affected current state and successful receipt atomically. Ensure the event type and required child row agree. A failed transaction leaves no partial weight. Track uploads independently after their parent is acknowledged.
+4. A correction references the prior event and its expected revision, preserves the old value, records a reason and produces a new receipt. A second correction based on the same obsolete revision goes to review. A void is a reasoned change and drops the event from effective totals. The audit view still includes it.
+5. A move locks the current placement, checks the expected revision and validates both ends. Close the old interval and open the new one together. If another operator moved the animal first, show both destinations. Never resolve a move just by the latest device clock. If a late offline weight predates the move, validate the historic placement plus current permission or hold for review.
 
-Require an active business membership and a permitted farm scope. Start with an owner managing membership and corrections, a recorder entering observations, and a reader viewing allowed history. These are candidate capabilities. Ask who works unattended, whether devices are shared and whether a vet needs persistent access.
+### Queries a farmer can check
+
+| Question | Derivation | What must be visible |
+| --- | --- | --- |
+| Who is missing? | Return unknown for count or open jobs. For a confirmed list, start with the frozen IDs. Subtract the union of distinct covered IDs and authorised skips. Flag a skip with a later valid observation for reconciliation and count the animal once. | Partition expected animals into weighed, skipped, conflicting and missing. Report visitors separately. Pending and rejected event counts are separate from animal counts. |
+| How many cattle are here? | Opening head count + arrivals + births + purchases − departures − deaths − sales. Count a movement once per side, avoiding double classification of purchases and sales. | Date, scope, excluded exceptions and reconciliation to current placements. Within a business an internal transfer nets to zero. |
+| Which animals gained slowly? | Latest two eligible distinct weighing days. Use the agreed representative reading for each day. Divide the change in kilograms by elapsed local days. | Both dates, weights, interval, threshold and eligible count. Retain all original readings. |
+| When might they reach target? | For a positive rate below target, add the ceiling of remaining kilograms divided by daily gain to the latest measurement date. | Target, input dates and values, rate, model version, calculation cutoff, confidence limitations and excluded animals. |
+
+**Starter forecast for review.** Use the latest accepted, unvoided reading per local day, with a stable ID tie-breaker. Withhold the estimate if same-time readings disagree. Proposed trial settings are 14–90 days between observations and a latest weight no older than 30 days at the report cutoff. Validate these settings with the farm. Show missing, stale, disputed, reached and non-positive gain as explicit states. Do not extrapolate an overdue date as current. Ask for a fresh weighing. Display an estimate only for eligible records and keep unconfirmed local alternatives separate.
+
+For the [worked example](../product/field-decisions.md), 320,500 g to 348,500 g in 28 days implies 1,000 g/day. From 29 August, 31,500 g remaining takes 32 whole days. Correcting the second weight to 345,700 g changes the rate to 900 g/day and the remaining time to 39 days, or 7 October. Both readings remain auditable. The replacement alone contributes to the current estimate.
+
+Compute on demand first. If storing a forecast later, keep animal, target, input event IDs, version, cutoff, output and reason for withholding. Invalidate dependent results on corrections, late events, target or access changes. Compare saved projections with later actual weights using only information known at each prediction date. Track eligible share, absolute error and systematic over- or underestimation by camp and season. Do not describe a slope as a calibrated probability.
+
+### Access and physical design
+
+- Deny access by default. Use a current membership plus the [capability matrix](access.md) on all table, function, report and storage paths. A scoped reader cannot mutate via a function. An owner sees only their business. Derive report rows under the caller's authority before aggregation.
+- Scope PowerSync independently to the authenticated user's authorised farms and required columns. Keep a narrow publication. Do not synchronise raw grants, administrative data or every original file to a phone. A user at the destination farm does not acquire unrestricted access to the source farm's history.
+- Start with indexes on user and active membership, membership and farm, active tag by farm and kind, animal and effective time, job and animal, and pending receipt lookup. Enforce placement and tag interval exclusions in the database. Inspect plans with realistic farm sizes before introducing partitions, rollups or a warehouse.
+- Keep business data separate from the collaboration hub. Rehearse revocation, account switching, concurrent transfers, cross-farm tag reuse, two same-value observations, replay, correction and restore on synthetic fixtures. The [existing tests](sync.md) prove only a subset.
+
+### Decisions that change the schema
+
+Confirm the tag reuse and RFID uniqueness scope, whether an animal can be temporarily unplaced, the right to correct, what transfers with a sale, the definition of a session roster and which weighing is representative. Approve the application flow and these rules before drafting migration SQL.
 
 ## Read-only audit before migration
 
