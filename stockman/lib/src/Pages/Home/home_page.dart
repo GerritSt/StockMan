@@ -3,6 +3,7 @@ import 'package:stockman/src/Pages/Home/add_cattle_page.dart';
 import 'package:stockman/src/Pages/Home/cattle_info_page.dart';
 import 'package:stockman/src/config/constants.dart';
 import 'package:stockman/src/config/text_theme.dart';
+import 'package:stockman/src/herd/tag_lookup.dart';
 import 'package:stockman/src/models/cattle_profile.dart';
 import 'package:stockman/src/providers/cattle_db_service.dart';
 
@@ -52,6 +53,18 @@ class _HomePageState extends State<HomePage> {
     } catch (_) {
       // FutureBuilder shows the failure. RefreshIndicator only awaits completion.
     }
+  }
+
+  // Null closes the field. An empty query keeps the field and all rows.
+  String? _query;
+
+  void _setSearch(String? query) {
+    if (_scrollController.hasClients) _scrollController.jumpTo(0);
+    setState(() {
+      _selectionMode = false;
+      _selectedCattle.clear();
+      _query = query;
+    });
   }
 
   void _toggleSelection(Cattle cattleEntry) {
@@ -128,17 +141,27 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'StockMan',
-          style: TextColorTheme.heading,
-        ),
+        title: _query == null
+            ? const Text('StockMan', style: TextColorTheme.heading)
+            : TextField(
+                autofocus: true,
+                autocorrect: false,
+                enableSuggestions: false,
+                decoration: const InputDecoration(hintText: 'Find tag in camp'),
+                textInputAction: TextInputAction.search,
+                onChanged: _setSearch,
+              ),
         actions: [
           if (_selectionMode)
             IconButton(
               onPressed: _deleteSelectedCattle,
               icon: const Icon(Icons.delete),
             ),
-          IconButton(onPressed: () {}, icon: const Icon(Icons.search)),
+          IconButton(
+            tooltip: _query == null ? 'Find cattle' : 'Close search',
+            onPressed: () => _setSearch(_query == null ? '' : null),
+            icon: Icon(_query == null ? Icons.search : Icons.close),
+          ),
         ],
       ),
       body: RefreshIndicator(
@@ -167,19 +190,22 @@ class _HomePageState extends State<HomePage> {
                 dlog('cattleMap is null or empty: ${cattleMap.toString()}');
                 return const Center(child: Text('No cattle found!'));
               }
-              final cattleList = cattleMap.values.toList();
-              // Show the list
-              return Scrollbar(
+              final result = findTags(cattleMap.values, _query ?? '');
+              final cattleList = result.matches;
+              final list = Scrollbar(
                 controller: _scrollController,
                 thumbVisibility: true,
                 trackVisibility: true,
                 child: ListView.builder(
                   physics: const AlwaysScrollableScrollPhysics(),
                   controller: _scrollController,
+                  keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                  padding: const EdgeInsets.only(bottom: 88),
                   itemCount: cattleList.length,
                   itemBuilder: (context, index) {
                     final listEntry = cattleList[index];
                     return ListEntryFormat(
+                      key: ValueKey(listEntry.id),
                       cattleEntry: listEntry,
                       isSelected: _selectedCattle.contains(listEntry),
                       onSelected: _toggleSelection,
@@ -188,6 +214,22 @@ class _HomePageState extends State<HomePage> {
                     );
                   },
                 ),
+              );
+              if (_query == null) return list;
+              return Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Text(
+                      cattleList.isEmpty
+                          ? 'No match in ${cattleMap.length} loaded cattle'
+                          : '${cattleList.length} of ${cattleMap.length} loaded cattle',
+                    ),
+                  ),
+                  if (result.exactCount > 1)
+                    const Text('Same tag on multiple animals. Check details.'),
+                  Expanded(child: list),
+                ],
               );
             }
             return const Center(child: Text('An error occurred'));
@@ -244,7 +286,7 @@ class ListEntryFormat extends StatelessWidget {
       child: ListTile(
         title: Row(
           children: [
-            Text(cattleEntry.tagNumber),
+            Flexible(child: Text(cattleEntry.tagNumber)),
             if (cattleEntry.tagColour != null) ...[
               SizedBox(width: 8),
               Container(
@@ -264,10 +306,15 @@ class ListEntryFormat extends StatelessWidget {
             // Show status instead of sex
             Text(cattleEntry.status),
             // Show birth date or group name instead of weight
-            Text(cattleEntry.groupName ??
-                (cattleEntry.birthDate != null
-                    ? 'Born: ${cattleEntry.birthDate!.year}'
-                    : 'No info')),
+            Flexible(
+              child: Text(
+                cattleEntry.groupName ??
+                    (cattleEntry.birthDate != null
+                        ? 'Born: ${cattleEntry.birthDate!.year}'
+                        : 'No info'),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
           ],
         ),
         leading: Icon(Icons.pets),
