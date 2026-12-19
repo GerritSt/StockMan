@@ -16,3 +16,5 @@ Check identity boundaries, local recovery and failed writes, duplicate actions, 
 [Review guide](../docs/features/activity-mvp.md) · [Device store](../docs/architecture/activities.md) · [Later work](../docs/plans/nice-to-haves.md).
 
 The [first client checks](https://github.com/GerritSt/StockMan/actions/runs/50498433845) passed analysis with informational lints, 25 tests, a debug bundle, hub and design checks. Verify the final commit on the [branch](https://github.com/GerritSt/StockMan/tree/feature/activity-mvp). This milestone ends with one-device capture and separate worksheet export. It leaves real phone testing, existing Excel formats, access policy, backup and shared writes unverified.
+
+The [workbook check](https://github.com/GerritSt/StockMan/actions/runs/50499076181) verified the exported sample through an independent XLSX reader. It includes four synthetic tags, two activities and a correction. The final widget suite also exercises creating a template from the Activities tab.

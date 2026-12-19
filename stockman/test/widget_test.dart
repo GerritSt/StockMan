@@ -27,6 +27,29 @@ void main() {
     ],
   );
 
+  testWidgets('adding a custom check leaves the built-in jobs intact', (tester) async {
+    final journal = MemoryJournal();
+    await tester.pumpWidget(MaterialApp(
+      home: ActivitiesPage(
+        userId: 'u',
+        camps: () async => [camp],
+        openBook: () => ActivityBook.open('u', journal),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Add activity'));
+    await tester.tap(find.text('Add activity'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField).first, 'Inspect hooves');
+    await tester.tap(find.text('Save template'));
+    await tester.pumpAndSettle();
+    final reopened = await ActivityBook.open('u', journal);
+    expect(reopened.templates.last.title, 'Inspect hooves');
+    expect(reopened.templates.last.kind, InputKind.confirmation);
+    expect(reopened.templates.first.kind, InputKind.weight);
+    expect(reopened.sessions, isEmpty);
+  });
+
   testWidgets(
     'capture, pause, reopen and review a combined session on a phone',
     (tester) async {
@@ -62,7 +85,11 @@ void main() {
       await tap('Vaccinate');
       await tester.enterText(find.byType(TextFormField).first, 'Sample');
       await tester.enterText(find.byType(TextFormField).last, 'Batch A');
-      await tap('Choose farm and camp');
+      final picker = find.byType(DropdownButton<CampOption>);
+      await tester.ensureVisible(picker);
+      await tester.pumpAndSettle();
+      await tester.tap(picker);
+      await tester.pumpAndSettle();
       await tap('North / Ridge');
       await tap('Select loaded tags');
       await tap('Start with 1 animal');
