@@ -39,7 +39,7 @@ Open Run and Debug, select **StockMan - Demo** and press **F5**. Allow time for 
 | StockMan - Offline | com.svd.stockman.offline | Separate practice data. Dart HTTP clients fail immediately. |
 | StockMan - Development | com.svd.stockman | Normal app with sign-in. Use only a configured development backend. |
 
-The original development ID remains in use. Back up existing exports first. Stop on a signing conflict. Do not uninstall a copy with valuable local records. Treat local builds as private since the example or your own client .env is bundled. Use the [isolated sample build](../features/activity-mvp.md) for sharing. Supabase client settings are covered in [Contributing](../../CONTRIBUTING.md).
+The two additional Development modes are for profiling and release diagnostics. Use debug for hot reload. The original development ID remains in use. Back up existing exports first. Stop on a signing conflict. Do not uninstall a copy with valuable local records. Treat local builds as private since the example or your own client .env is bundled. Use the [isolated sample build](../features/activity-mvp.md) for sharing. Supabase client settings are covered in [Contributing](../../CONTRIBUTING.md).
 
 ### Terminal equivalents
 

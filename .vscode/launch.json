@@ -36,6 +36,30 @@
         "--flavor",
         "development"
       ]
+    },
+    {
+      "name": "StockMan - Development (profile)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/stockman",
+      "program": "${workspaceFolder}/stockman/lib/main.dart",
+      "flutterMode": "profile",
+      "toolArgs": [
+        "--flavor",
+        "development"
+      ]
+    },
+    {
+      "name": "StockMan - Development (release)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/stockman",
+      "program": "${workspaceFolder}/stockman/lib/main.dart",
+      "flutterMode": "release",
+      "toolArgs": [
+        "--flavor",
+        "development"
+      ]
     }
   ]
 }

@@ -20,7 +20,7 @@ The [Android setup guide](https://docs.flutter.dev/platform-integration/android/
 
 ## Android toolchain
 
-Use JDK 17 with the [Android Gradle plugin 8.7 compatibility table](https://developer.android.com/build/releases/past-releases/agp-8-7-0-release-notes), Gradle 8.10.2 and Kotlin 2.1.0 for this Flutter baseline. The original install relied on local image files and a missing colour resource. A simple vector ear tag and solid background keep a clean checkout buildable without that artwork. Production branding and signing remain separate work.
+Use JDK 17 with the [Android Gradle plugin 8.7 compatibility table](https://developer.android.com/build/releases/past-releases/agp-8-7-0-release-notes), Gradle 8.10.2 and Kotlin 2.1.0 for this Flutter baseline. The [initial APK inspection](https://github.com/GerritSt/StockMan/actions/runs/50502273372) failed while resolving an icon. Read the application ID directly from the packaged manifest and avoid relying on untracked PNGs or an external colour definition. A simple vector ear tag and solid background keep a clean checkout buildable without that artwork. Production branding and signing remain separate work.
 
 ## Next test
 

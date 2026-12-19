@@ -33,11 +33,15 @@ jobs:
         run: |
           cp .env.example .env
           flutter pub get --enforce-lockfile
-          aapt=$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -1)
+          analyzer="$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer"
           for flavor in demo offline development; do
-            flutter build apk --debug --flavor "$flavor"
+            target=lib/activity_sample.dart
+            if [ "$flavor" = development ]; then target=lib/main.dart; fi
+            flutter build apk --debug --flavor "$flavor" -t "$target"
             app="com.svd.stockman.$flavor"
             if [ "$flavor" = development ]; then app=com.svd.stockman; fi
-            "$aapt" dump badging "build/app/outputs/flutter-apk/app-$flavor-debug.apk" > "$RUNNER_TEMP/manifest"
-            grep -F "package: name='$app'" "$RUNNER_TEMP/manifest"
+            apk="build/app/outputs/flutter-apk/app-$flavor-debug.apk"
+            actual=$("$analyzer" manifest application-id "$apk")
+            echo "$flavor uses $actual"
+            test "$actual" = "$app"
           done
