@@ -207,7 +207,7 @@ function stats(s){
 function home(){
   session=null;animal=null;
   const cards=db.sessions.map(s=>'<section><div class="between"><h2>Session '+s.number+'</h2>'+badge(s.closed?'Finished':'Paused',s.closed?'':'amber')+'</div>'+
-    stats(s)+btn(s.closed?'View results':'Resume session','open',s.number,'wide')+'</section>').join('');
+    stats(s)+btn(s.closed?'View results':'Resume session','open',s.number,'wide')+btn('Reuse activities','reuse',s.number,'flat wide')+'</section>').join('');
   page(title('Activities')+'<p class="sub">Choose the work for this pass through the kraal.</p><div class="twocol"><div>'+
     '<section class="dark"><div class="eyebrow">Sample cattle list</div><h2>4 cattle · Ridge camp</h2><p class="sub">0017 · 17 · B-04 · A-27</p>'+
     btn('Start a session','setup','','wide')+'</section>'+cards+'</div><section><div class="between"><h2>Activity templates</h2>'+btn('+ Add activity','edit','','flat')+'</div>'+
@@ -231,16 +231,31 @@ function edit(id){
   if(!t) $('kind').onchange=show;
   show();
 }
-function setup(){
-  page(btn('‹ Activities','home','','flat')+title('What are you doing?')+'<p class="sub">4 cattle on a confirmed sample list. Choose one or more activities.</p><section>'+
-    db.templates.map(t=>'<label class="pick">'+icon(t)+'<span class="grow"><b>'+esc(t.name)+'</b><small>'+inputs[t.kind].label+'</small></span><input id="pick-'+t.id+'" type="checkbox" '+(t.id==='mass'?'checked':'')+'></label>'+
-      '<div id="setup-'+t.id+'">'+fields(t).map((f,i)=>input('field-'+t.id+'-'+i,f,'','placeholder="Sample values only"')).join('')+'</div>').join('')+
+function refreshOrder(){
+  const steps=[...$('order').children];
+  steps.forEach((el,i)=>{
+    el.querySelector('[data-cmd="up"]').disabled=i===0;
+    el.querySelector('[data-cmd="down"]').disabled=i===steps.length-1;
+  });
+}
+function setup(reuse){
+  const ids=reuse ? reuse.jobs.map(j=>j.id) : ['mass'];
+  const order=[...ids,...db.templates.map(t=>t.id).filter(id=>!ids.includes(id))];
+  const ordered=order.map(id=>db.templates.find(t=>t.id===id));
+  page(btn('‹ Activities','home','','flat')+title('What are you doing?')+'<p class="sub">4 cattle on a confirmed sample list. Choose activities and set the order for each animal.</p>'+
+    (reuse?'<p class="notice">Using the latest templates. Enter new setup details for this session.</p>':'')+
+    '<section><div id="order">'+ordered.map(t=>
+      '<div class="step" data-step="'+t.id+'"><label class="pick">'+icon(t)+'<span class="grow"><b>'+esc(t.name)+'</b><small>'+inputs[t.kind].label+'</small></span>'+
+      '<input id="pick-'+t.id+'" type="checkbox" '+(ids.includes(t.id)?'checked':'')+'></label>'+
+      '<div id="setup-'+t.id+'">'+fields(t).map((f,i)=>input('field-'+t.id+'-'+i,f,'','placeholder="Sample values only"')).join('')+
+      '<div class="row">'+btn('↑ Earlier','up',t.id,'flat')+btn('↓ Later','down',t.id,'flat')+'</div></div></div>').join('')+'</div>'+
     '<div role="alert" id="error" class="notice"></div>'+btn('Use this list','start','','wide primary')+'</section>');
   for(const t of db.templates){
     const box=$('pick-'+t.id);
     box.onchange=()=>$('setup-'+t.id).hidden=!box.checked;
     box.onchange();
   }
+  refreshOrder();
 }
 function selectAnimal(){
   animal=null;
@@ -323,12 +338,21 @@ $('app').addEventListener('click',event=>{
     switch(cmd){
       case 'home': home();break;
       case 'setup': setup();break;
+      case 'reuse': setup(db.sessions.find(s=>s.number===Number(id)));break;
+      case 'up':
+      case 'down': {
+        const step=target.closest('.step');
+        if(cmd==='up') step.previousElementSibling?.before(step);
+        else step.nextElementSibling?.after(step);
+        refreshOrder();
+        break;
+      }
       case 'edit': edit(id);break;
       case 'saveTemplate':
         saveTemplate(db,id,{name:$('name').value,kind:$('kind')?.value,options:$('options').value,shared:$('shared').value,allowNote:$('note').checked});
         persist();home();break;
       case 'start':
-        session=startSession(db,db.templates.filter(t=>$('pick-'+t.id).checked).map(t=>({id:t.id,v:t.v,values:fields(t).map((_,i)=>$('field-'+t.id+'-'+i).value)})));
+        session=startSession(db,[...$('order').children].map(el=>db.templates.find(t=>t.id===el.dataset.step)).filter(t=>$('pick-'+t.id).checked).map(t=>({id:t.id,v:t.v,values:fields(t).map((_,i)=>$('field-'+t.id+'-'+i).value)})));
         persist();selectAnimal();break;
       case 'open':
         session=db.sessions.find(s=>s.number===Number(id));

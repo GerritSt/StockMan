@@ -65,6 +65,15 @@ function exercise(){
   $('note').click();
   click('saveTemplate');
   check(db.templates[0].v===2 && original.jobs[0].name==='Weigh','Template changed a live session');
+  click('reuse',String(original.number));
+  check($('pick-vac').checked && !$('field-vac-1').value, 'Reuse must clear the batch');
+  click('up','vac');
+  $('field-vac-0').value='New sample';
+  $('field-vac-1').value='Y';
+  click('start');
+  check(session.jobs[0].id==='vac' && session.jobs[1].v===2 && !session.events.length,'New order and revision');
+  check(original.jobs[0].id==='mass' && original.jobs[1].sharedValues[1].value==='Lot X','Old values changed');
+  click('home');
   click('open',String(original.number));
   click('animal','b');
   $('raw').value='330';
@@ -107,7 +116,7 @@ function exercise(){
   check(completed.jobs[0].options[0]==='OK','Closed snapshot');
   if(!$('storage').textContent.includes('cannot store')){
     const saved=JSON.parse(localStorage.getItem(storeKey));
-    check(saved.sessions[0].closed && saved.sessions[1].events.length===5,'Persisted sample');
+    check(saved.sessions[0].closed && saved.sessions.at(-1).events.length===5,'Persisted sample');
   }
   document.body.textContent='ACTIVITY_TRIAL_OK';
 }
@@ -116,15 +125,18 @@ const dir=mkdtempSync(join(tmpdir(),'stockman-trial-'));
 try{
   const file=join(dir,'trial.html');
   const script='<script>try { ('+exercise.toString()+')() } catch(e) { document.body.textContent="FAILED "+e.stack }</script>';
-  writeFileSync(file,html.replace('</body>',()=>script+'</body>'));
+  const trial=html.replace('</body>',()=>script+'</body>');
   for (const width of [360, 1100]) {
+    // Give the page an exact viewport even on Chrome versions with a minimum window size.
+    const encoded=trial.replaceAll('&','&amp;').replaceAll('"','&quot;');
+    writeFileSync(file,'<!doctype html><body><iframe width="'+width+'" height="820" onload="document.body.textContent=this.contentWindow.innerWidth+\':\'+this.contentDocument.body.textContent.trim().slice(0,450)" srcdoc="'+encoded+'"></iframe></body>');
     const output=execFileSync(process.env.CHROME || 'google-chrome',[
       '--headless','--disable-gpu','--disable-background-networking','--no-first-run',
       '--user-data-dir='+join(dir,'profile-'+width),'--window-size='+width+',820',
       '--dump-dom',pathToFileURL(file).href
     ],{encoding:'utf8',timeout:30000,stdio:['ignore','pipe','pipe']});
     const body=output.split('<body>')[1]?.split('</body>')[0].trim();
-    assert.equal(body?.slice(0,450),'ACTIVITY_TRIAL_OK','Trial failed at '+width+'px: '+body?.slice(0,450));
+    assert.equal(body?.slice(0,450),width+':ACTIVITY_TRIAL_OK','Trial failed at '+width+'px: '+body?.slice(0,450));
     console.log('Activity trial passed at '+width+'px');
   }
 } finally {
