@@ -10,7 +10,7 @@
 
 1. Read [the job and forecast example](docs/product/field-decisions.md). Choose weighing, moving or another first job based on actual farm practice. Check whether the missing list and a target date would change a decision.
 2. Review [application architecture](docs/architecture/overview.md) before [database architecture](docs/architecture/data-model.md). Follow one correction from phone to session totals to forecast. Decide how long a phone may work offline, who may correct a record and whether disconnected workers must share a live tally.
-3. Reconcile the [architecture task](tasks/2026-12-19-architecture-review.md), [permission examples](docs/architecture/access.md) and [pilot stories](docs/product/prd.md) after feedback. Keep designs in draft until Gerrit accepts them. Only the [business account decision](docs/adr/0002-business-account.md) is accepted in the decision log.
+3. Reconcile the [architecture task](tasks/2026-12-18-architecture-review.md), [permission examples](docs/architecture/access.md) and [pilot stories](docs/product/prd.md) after feedback. Keep designs in draft until Gerrit accepts them. Only the [business account decision](docs/adr/0002-business-account.md) is accepted in the decision log.
 
 ## Evidence and limits
 
