@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../features/activities/activity_book.dart';
+import '../../features/activities/cattle_register.dart';
 import '../../features/activities/journal.dart';
 import '../../features/activities/session_view.dart';
 import '../../features/activities/setup.dart';
@@ -35,7 +36,10 @@ class _ActivitiesPageState extends State<ActivitiesPage>
     super.build(context);
     // Tie all session routes, including an open capture form, to the account.
     return Theme(
-      data: ThemeData(colorSchemeSeed: const Color(0xff164c3a), useMaterial3: true),
+      data: ThemeData(
+        colorSchemeSeed: const Color(0xff164c3a),
+        useMaterial3: true,
+      ),
       child: _Workspace(key: ValueKey(widget.userId), page: widget),
     );
   }
@@ -143,11 +147,13 @@ class _HomeState extends State<_Home> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: Text(widget.page.offlinePractice
-          ? 'Offline practice'
-          : widget.page.sample
-              ? 'Activities · Sample'
-              : 'Activities'),
+      title: Text(
+        widget.page.offlinePractice
+            ? 'Offline practice'
+            : widget.page.sample
+            ? 'Activities · Sample'
+            : 'Activities',
+      ),
     ),
     body: ListView(
       padding: const EdgeInsets.all(16),
@@ -186,6 +192,20 @@ class _HomeState extends State<_Home> {
                   label: const Text('Start a session'),
                 ),
               ],
+            ),
+          ),
+        ),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.manage_search),
+            title: const Text('Cattle register'),
+            subtitle: const Text('Find a tag and review past activities'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) =>
+                    CattleRegister(book: book, camps: widget.page.camps),
+              ),
             ),
           ),
         ),

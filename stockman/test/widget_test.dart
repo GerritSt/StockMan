@@ -123,6 +123,12 @@ void main() {
       await tap('Start with 1 animal');
       await tap('0017');
       await tester.enterText(find.byType(TextField).last, '348,5');
+      await tester.tap(find.byTooltip('Animal history'));
+      await tester.pumpAndSettle();
+      expect(find.text('No weight recorded'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text('348,5'), findsOneWidget);
       journal.fail = true;
       await tap('Save weight · 0017');
       expect(journal.rows.length, 1);

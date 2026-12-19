@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../herd/tag_lookup.dart';
 import '../../models/cattle_profile.dart';
 import 'activity_book.dart';
+import 'cattle_register.dart';
 import 'setup.dart';
 import 'workbook.dart';
 
@@ -354,7 +355,18 @@ class _AnimalPageState extends State<_AnimalPage> {
     return PopScope(
       canPop: !busy,
       child: Scaffold(
-        appBar: AppBar(title: Text('Tag ${a.tagNumber}')),
+        appBar: AppBar(
+          title: Text('Tag ${a.tagNumber}'),
+          actions: [
+            IconButton(
+              tooltip: 'Animal history',
+              icon: const Icon(Icons.history),
+              onPressed: busy
+                  ? null
+                  : () => showAnimalHistory(context, widget.book, a, s.label),
+            ),
+          ],
+        ),
         body: AbsorbPointer(
           absorbing: busy,
           child: ListView(

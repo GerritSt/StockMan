@@ -117,6 +117,7 @@ class ActivityJob {
 class Entry {
   Entry._(
     this.id,
+    this.sequence,
     this.animal,
     this.job,
     this.at,
@@ -126,6 +127,9 @@ class Entry {
     this.previous,
   );
   final String id, animal, job, skip, reason;
+  // Position in this device's journal. Corrections keep the original's place
+  // in the animal timeline even when two sessions overlap.
+  final int sequence;
   final String? previous;
   final DateTime at;
   final Object? value;
@@ -217,7 +221,17 @@ class FieldSession {
       );
     }
     final value = skip.isEmpty ? task.definition.parse(raw) : null;
-    final e = Entry._(d['id'], a, j, at, value, skip, reason, prior?.id);
+    final e = Entry._(
+      d['id'],
+      d['seq'],
+      a,
+      j,
+      at,
+      value,
+      skip,
+      reason,
+      prior?.id,
+    );
     return () {
       _entries[(a, j)] = e;
       _history.add(e);
