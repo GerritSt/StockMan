@@ -4,6 +4,7 @@ import 'package:stockman/src/Pages/Changeslog/changeslog_page.dart';
 import 'package:stockman/src/Pages/Profile/profile_page.dart';
 import 'package:stockman/src/Pages/Statistics/statistics_page.dart';
 import 'package:stockman/src/widgets/navigation_bar.dart';
+import '../features/activities/activity_book.dart';
 import '../herd/herd_repository.dart';
 import '../herd/herd_workspace.dart';
 
@@ -59,7 +60,22 @@ class _MainPageState extends State<MainPage> {
             repository: _repository,
             openProfile: () => _onItemTapped(4),
           ),
-          ActivitiesPage(),
+          ActivitiesPage(
+            userId: widget.farmerUID,
+            active: _selectedIndex == 1,
+            camps: () async {
+              final locations = await _repository.locations(widget.farmerUID);
+              return <CampOption>[
+                for (final place in locations)
+                  (
+                    farmId: place.scope.farmId,
+                    campId: place.scope.campId,
+                    label: place.label,
+                    load: () async => (await _repository.herd(place.scope)).values.toList(),
+                  ),
+              ];
+            },
+          ),
           const ChangeslogPage(),
           const StatisticsPage(),
           ProfilePage(farmerId: widget.farmerUID),

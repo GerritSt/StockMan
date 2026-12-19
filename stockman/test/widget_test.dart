@@ -1,11 +1,85 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/src/Pages/Activities/activities_page.dart';
+import 'package:stockman/src/features/activities/activity_book.dart';
+import 'package:stockman/src/features/activities/journal.dart';
+import 'package:stockman/src/models/cattle_profile.dart';
+
+class MemoryJournal implements ActivityJournal {
+  final rows = <Data>[];
+  bool fail = false;
+  @override
+  Future<List<Data>> read() async => rows;
+  @override
+  Future<void> append(Data action) async {
+    if (fail) throw StateError('disk full');
+    rows.add(action);
+  }
+}
 
 void main() {
-  testWidgets('activities lists field jobs without a backend', (tester) async {
-    await tester.pumpWidget(MaterialApp(home: ActivitiesPage()));
-    expect(find.text('Weigh'), findsOneWidget);
-    expect(find.text('Treatment'), findsOneWidget);
+  final CampOption camp = (
+    label:'North / Ridge', farmId:'north', campId:'ridge',
+    load: () async => [
+      Cattle(id:'a',tagNumber:'0017',farmId:'north',campId:'ridge'),
+    ],
+  );
+
+  testWidgets('capture, pause, reopen and review a combined session on a phone', (tester) async {
+    tester.view.physicalSize = const Size(360,760);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final journal = MemoryJournal();
+    Widget app(String owner) => MaterialApp(home: ActivitiesPage(userId:owner,
+      camps: () async => [camp],
+      openBook: () => ActivityBook.open(owner,owner=='u'?journal:MemoryJournal())));
+    Future<void> tap(String value) async {
+      final f=find.text(value).last;
+      await tester.ensureVisible(f);
+      await tester.pumpAndSettle();
+      await tester.tap(f);
+      await tester.pumpAndSettle();
+    }
+    await tester.pumpWidget(app('u'));
+    await tester.pumpAndSettle();
+    expect(find.text('Weigh'),findsOneWidget);
+    expect(find.text('Vaccinate'),findsOneWidget);
+    await tap('Start a session');
+    await tap('Weigh');
+    await tap('Vaccinate');
+    await tester.enterText(find.byType(TextFormField).first,'Sample');
+    await tester.enterText(find.byType(TextFormField).last,'Batch A');
+    await tap('Choose farm and camp');
+    await tap('North / Ridge');
+    await tap('Select loaded tags');
+    await tap('Start with 1 cattle');
+    await tap('0017');
+    await tester.enterText(find.byType(TextField).last,'348,5');
+    journal.fail=true;
+    await tap('Save weight · 0017');
+    expect(journal.rows.length,1);
+    expect(find.textContaining('Could not confirm'),findsOneWidget);
+    expect(find.text('348,5'),findsOneWidget);
+    journal.fail=false;
+    await tap('Save weight · 0017');
+    expect(find.text('Confirm vaccination · 0017'),findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tap('Pause');
+    await tester.pumpWidget(app('different'));
+    await tester.pumpAndSettle();
+    expect(find.text('Resume'),findsNothing);
+    await tester.pumpWidget(app('u'));
+    await tester.pumpAndSettle();
+    await tap('Resume');
+    await tap('0017');
+    await tap('Confirm vaccination · 0017');
+    await tap('Next animal');
+    await tap('Review and export');
+    await tap('Finish session');
+    await tap('Lock results');
+    expect((await ActivityBook.open('u',journal)).sessions.single.closed,isTrue);
+    expect(find.text('Session results'),findsOneWidget);
   });
 }

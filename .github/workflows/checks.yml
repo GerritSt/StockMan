@@ -42,6 +42,14 @@ jobs:
           channel: stable
       - run: cp .env.example .env
       - run: flutter pub get --enforce-lockfile
+      - name: Inspect Dart formatting for the activity branch
+        working-directory: stockman
+        run: |
+          for f in lib/activity_sample.dart lib/src/features/activities/*.dart lib/src/Pages/Activities/activities_page.dart test/activity_book_test.dart test/widget_test.dart; do
+            echo "begin-format $f"
+            dart format --summary=none --output=show "$f"
+            echo "end-format $f"
+          done
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
       - run: flutter build bundle --debug
