@@ -9,7 +9,10 @@
 | Animal / cattle | One animal is a row in `cattle`. Use the stable ID for references. Keep the ear tag as text including leading zeros. A tag is a lookup value. |
 | Group | A label in today's client. A managed group is still proposed. |
 | Observation | One actual measurement or action. Two identical readings can be genuine. A retry of one observation must never create another. |
-| Session | In field discussions, a series of jobs on animals. Distinguish this from an authenticated login session. |
+| Activity type | Proposed record or operation with defined meaning and permissions. |
+| Template | A named, editable setup for one activity. A job keeps the revision it started with. |
+| Job | One run of an activity with its own list, shared details, results and progress. |
+| Field session | One pass with one or more jobs. Identify the animal once. Confirm results separately. See [Activities](docs/features/activities.md). |
 | Local save / acknowledgement | A durable save on the phone versus a server receipt. This distinction belongs to the proposed sync design. |
 
 The current app queries a person's farms directly. A location is scoped by user, farm and camp. Server-side grants in the [design lab](design-lab/README.md) have yet to replace the legacy link. Same-named camps can occur on different farms. Use IDs for every operation.

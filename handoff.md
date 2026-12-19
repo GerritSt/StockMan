@@ -8,9 +8,13 @@
 
 A farm prints Excel lists for weighing and vaccination, then retypes results that evening. See [field research](docs/research/kraal-workflows.md) and [technology research](docs/research/mobile-stack.md). The [workflow task](tasks/2026-12-19-project-workflow.md) records the transition.
 
+## Activities · design trial
+
+Work from `feature/activity-templates` is intended for `development`. Start with the [walkthrough](docs/features/activities.md) and [sample](design-lab/activities/stockman-activities.html). The [task](tasks/2026-12-19-activity-templates.md) links the browser checks. The [design](docs/architecture/activities.md) and [research](docs/research/activity-templates.md) explain how to change templates without changing past records. This trial uses browser storage for invented records only. It leaves the live Flutter client and existing preview untouched.
+
 ## What to review next
 
-1. Read [the job and forecast example](docs/product/field-decisions.md). Recreate the printed list from blank column headings. Find out whether the evening update adds a dated column, appends rows or updates a different sheet. Compare total effort for weighing and vaccination before choosing the pilot.
+1. Read [the job and forecast example](docs/product/field-decisions.md). First test separate and combined jobs, change a template and check past results. When the example becomes available, recreate the printed list with invented records. Find out whether the evening update adds a dated column, appends rows or updates a different sheet. Compare total effort for weighing and vaccination before choosing the pilot.
 2. Review [application architecture](docs/architecture/overview.md) before [database architecture](docs/architecture/data-model.md). Follow one correction from phone to session totals to forecast. Decide how long a phone may work offline, who may correct a record and whether disconnected workers must share a live tally.
 3. Reconcile the [architecture task](tasks/2026-12-18-architecture-review.md), [permission examples](docs/architecture/access.md) and [pilot stories](docs/product/prd.md) after feedback. Keep designs in draft until Gerrit accepts them. Only the [business account decision](docs/adr/0002-business-account.md) is accepted in the decision log.
 

@@ -39,7 +39,9 @@ erDiagram
   ANIMAL ||--o{ IDENTIFIER : wears
   ANIMAL ||--o{ PLACEMENT : occupies
   CAMP ||--o{ PLACEMENT : locates
-  FARM ||--o{ JOB : runs
+  FARM ||--o{ FIELD_SESSION : hosts
+  FIELD_SESSION ||--|{ JOB : includes
+  TEMPLATE_REVISION ||--o{ JOB : configures
   JOB ||--o{ ROSTER_ITEM : expects
   ANIMAL ||--o{ ROSTER_ITEM : appears
   ANIMAL ||--o{ OBSERVATION : has
@@ -58,7 +60,8 @@ Use UUIDs for stable IDs, including IDs created offline. Every tenant-owned row 
 | animals | Animal ID, sex, birth date and precision, breed, lifecycle status, revision | Stable identity through retagging and moves. Exit by dated event, retain prior records. |
 | identifiers | Animal ID, kind, display value, normalised lookup value, valid interval | Store tags as text. Proposed visual tag uniqueness per farm while active. Reject overlapping assignments for the same farm, kind and value. Preserve leading zeros. |
 | placements, movements | Animal, source, destination, effective interval, actor, revision | One open placement per active animal. Use half-open intervals. No overlapping stays. Each camp belongs to the stated farm. |
-| jobs, roster_items | Job ID, type, farm, start, cutoff, state, list mode, target count, list source and time, animal, skip reason | A confirmed list freezes unique same-farm IDs, even if empty. Count mode requires a nonnegative integer target. Open mode has neither. Only list mode permits roster rows. Validate the selected mode and membership atomically at start. Never reconstruct the list from current placement. |
+| field_sessions, activity_templates, activity_template_versions | Session, farm, business, template, revision, field schema | [Draft activity design](activities.md). Group jobs within one farm. Retain published revisions for old sessions. |
+| jobs, roster_items | Job ID, session, order, template revision, setup snapshot, type, farm, start, cutoff, state, list mode, target count, list source and time, animal, skip reason | A confirmed list freezes unique same-farm IDs, even if empty. Count mode requires a nonnegative integer target. Open mode has neither. Only list mode permits roster rows. Validate the selected mode and membership atomically at start. Never reconstruct the list from current placement. |
 | observations | Event ID, animal, placement, optional job, actor, effective and receipt times, source, type, supersedes, reason | Preserve the farm at occurrence. Validate the placement and job scope at the effective time. One accepted successor per revision. Keep the original. |
 | weights | Event ID, integer grams, original unit and raw reading reference | One positive weight per weighing event. No uniqueness on animal, date or value. |
 | command_receipts | Actor, command ID, canonical payload digest, outcome, event ID, revision, receipt time | Unique business and command ID. Authorise before returning a previous result. |

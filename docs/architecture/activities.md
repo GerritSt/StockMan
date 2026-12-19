@@ -1,0 +1,67 @@
+---
+title: Extending cattle activities
+summary: Versioned forms, per-job outcomes and typed effects within a shared field session.
+status: draft
+share: false
+updated: 2026-12-19
+---
+
+# Extending cattle activities
+
+Status is Shape. Read the [farmer walkthrough](../features/activities.md) first. The [sample](../../design-lab/activities/stockman-activities.html) is a disposable interaction test. Keep the production client in Flutter. No database migration or server behaviour is approved here.
+
+## Four separate concepts
+
+1. **Activity type** defines what a result means. The app owns stable keys such as `weight`, validation, units, authorisation, history and effects. A label never selects a handler.
+2. **Template revision** is an immutable, business-owned description of one activity. It chooses a supported type, display label, approved optional fields, stable choice codes and shared prompts. Publish edits as the next revision. Archive instead of deleting a referenced revision.
+3. **Field session** represents a pass through the kraal. Each selected activity creates a distinct **job**. Jobs may share a location, printed list and animal lookup. Each has its own version, eligible animals, setup values, progress and permissions.
+4. **Observation** is one recorded result for one job. A reasoned skip is a separate outcome. Neither identifies an action on a sibling job. Keep history even if a label, tag or template changes.
+
+## UI contract
+
+| Owner | Responsibilities |
+| --- | --- |
+| Activity catalogue | Expose permitted types and published templates. Offer a preview and a future-only edit. An unknown revision opens read-only until supported. |
+| Session controller | Freeze the selected revisions, set job order, resolve the animal once, expose the eligible jobs, resume work and review the list. |
+| Input widgets | Render supported controls for setup or individual capture. Field IDs, choice codes and units travel with values. Human labels may change. |
+| Job handler | Validate typed input and produce a domain command. Register each type once at app startup. Avoid switches in the menu, session controller and worksheet. |
+| Local repository and upload service | Commit each event and queued command together. Check scope and permissions again at acceptance. Return receipts and project the latest effective outcomes. |
+| Worksheet adapter | Map stable IDs to the chosen workbook layout outside the activity definition. Preserve source row identity and text tags. Export a separate preview, never infer completion from a blank. |
+
+### Extension paths
+
+**A farm adds an informational activity.** Use a supported form such as confirmation, text or a single choice. Set its label, options, shared prompt and optional per-animal note. Preview, publish and reuse the existing informational handler. Store typed answers with bounded size and stable field IDs. No arbitrary scripts, formulas or table names are allowed. A farm label such as “Move” cannot alter a camp. Prevent confusing imitations of managed operations in the production editor.
+
+**A developer adds a new operation.** For a camp move, register a location picker and move handler, capability, validated command, server transaction and result projection. Check both camps and current placement. Add integration tests for a stale destination, a conflicting move, retry and access loss. Migration may be necessary for a genuinely new domain effect. Existing activity forms and rendering should not need edits.
+
+**An owner revises a template.** Keep the type fixed. Save a new version with optimistic concurrency on the parent revision. New jobs use the new version. Earlier sessions use their frozen one, including offline and after retirement. Never change the meaning of a stored code. Add a new code or type instead. Reusing a session copies template identities and order only. Require fresh setup values and explicit list confirmation.
+
+## Proposed data additions
+
+| Entity | Essential fields and constraints |
+| --- | --- |
+| activity_templates | Business, template ID, type key, current published revision, retired time. Authorise editing separately from recording. |
+| activity_template_versions | Template ID and integer revision, schema version, display name, ordered field definitions, actor, publish time. Immutable after publication. |
+| field_sessions | Business, farm, ID, operator, effective date, source list reference, state and last reconciliation. Distinct from an auth session. |
+| jobs | Session, job ID, order, template ID and revision, typed setup snapshot, eligibility and state. Multiple jobs can use one template. |
+| roster_items | Unique job and animal, original row reference, original display tag. Never use the tag as a database key. Confirm duplicates before freezing membership. |
+| observations and outcomes | Job, animal, event ID, operator, time, source and revision. A correction points at the event it replaces. Store a reasoned skip independently of a domain measurement. |
+
+Use scoped foreign keys across business, farm, job and animal. A typed weight row continues to own integer grams. Keep clinical facts and moves in their domain tables. Only bounded informational answers and display metadata need flexible fields. A new custom field must not silently change a standard report. Reconcile this proposal with [the logical schema](data-model.md) before any SQL.
+
+## Failure and replay rules
+
+- Confirm an animal before capture. Commit each job independently. If the phone dies after saving a weight, vaccination is still outstanding. Resuming should open the unfinished job with no action pre-confirmed.
+- Preserve the template revision, original job setup and event ID in the local command. Retry the same payload with the same ID. A real reweigh has a new ID. A correction has a new ID, a target revision and a reason. Keep the audit chain.
+- For each verified job list, partition eligible IDs into done, skipped, conflicting and outstanding. Unexpected IDs are separate. Pending counts are overlays on events. A rejected event cannot establish completion. The session's remaining headcount is the union of outstanding and conflicting IDs across jobs. Never sum job headcounts.
+- Allow a local pause with no loss of committed results. Display partial results while devices are outstanding. Permit shared closure only after reconciling devices, pending events, unresolved exceptions and permissions. Preserve skips for follow-up. Reopening or correcting a closed session needs an explicit authorised flow.
+- The existing [KraalCheck](../../stockman/lib/src/herd/kraal_check.dart) assumes a single weighing per job scope. Extract a neutral per-job coverage calculation before reuse. Feed it resolved outcomes keyed by job ID, never a whole multi-job session. Preserve the existing replay and farm tests.
+- Cache approved definitions with the working set. Unknown or unsupported types must preserve data and explain why entry is unavailable. Enforce all required fields and domain invariants at the server even if a client is stale.
+
+## Boundaries of the demonstration
+
+The trial runs a single synthetic operator with a fixed, verified four-animal list. It indexes a template once per session. A real session needs independent job IDs. The demo uses visible option strings and a simple event chain, saves to browser storage when available and otherwise stays in memory. It has no authentication, real offline guarantees, cross-device updates, real herd access, workbook integration, server validation or post-close corrections. It records information only. Do not enter real farm data.
+
+For the eventual Flutter feature, first implement one job behind a feature switch. Prove restart recovery, authorisation, conflicting edits and duplicate delivery before allowing a second job. Then add the template editor using the same bounded components. The current [Activities page](../../stockman/lib/src/Pages/Activities/activities_page.dart) remains unchanged during the trial.
+
+Run `node tools/check-activities.mjs` from the repository root with Node 24 and Google Chrome, or set `CHROME` to a compatible executable. The check opens local, synthetic pages at 360 and 1100 pixels. It exercises registration, setup, reordered reuse, invalid entries, independent results, skipped work, corrections, paused versions, review and closure. It does not replace physical field testing.

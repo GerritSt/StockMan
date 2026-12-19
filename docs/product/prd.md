@@ -22,6 +22,10 @@ updated: 2026-12-19
 
 Use the [worked session](field-decisions.md) to review P2–P5. Validate the missing list before considering projections. Forecast examples are for design discussion and do not expand this first trial.
 
+## Optional activity rehearsal
+
+Before adding anything to the pilot, try the [sample activities](../features/activities.md). Save one weight and leave another job outstanding for the same animal. Verify separate progress, then change a template and confirm that resuming the first session preserves its original fields. Add a simple check without a release. A custom record must never change placement or create a treatment.
+
 ## Account boundary
 
 The business owns the account. For P1 and P6 use the same tag on two farms of that business and a third farm of a different business. A worker assigned only to the first farm must see exactly one match. Removing that worker must leave the recorded observation in the business history. On a shared phone the next person must never inherit the previous person's herd, selection or pending entries.

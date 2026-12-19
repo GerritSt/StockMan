@@ -63,14 +63,18 @@ The diagram shows the proposed mobile path. Web shares commands and queries. Sta
 
 Keep each feature's widgets, controller, domain rules and repository interface together under `lib/src/features/<feature>/` as work is approved. Bind implementations at app startup. Begin with immutable view state and small controllers using Flutter listenable objects and streams. Use one local query stream per view, cancel it on a scope change and discard late responses. Keep network state, local-save state and server receipt distinct.
 
+### Activity templates
+
+The [activity design](activities.md) tests one session with several independent jobs. Each job pins a template revision and an eligible list. The [trial](../features/activities.md) runs separately from the app. Preserve typed domain handlers for anything that changes farm state.
+
 ### From commands to views
 
 | User action | Contract | Data the view needs |
 | --- | --- | --- |
 | Start weighing | `startSession(scope, selection)` | Authorised farm, location context, start mode, list or target if supplied, selection time and sync status |
 | Scan or type 0017 | `resolveIdentifier(scope, value, asOf)` | Matching active assignments, animal ID, camp, last accepted weight |
-| Save 348.5 kg | `recordWeight(session, animal, grams, eventId)` | Local event, actor, original farm, observed time, pending status |
-| Check the camp | `watchProgress(sessionId)` | Distinct covered, skipped and conflicting IDs plus upload state. Only a confirmed list supports missing and unexpected IDs. |
+| Save 348.5 kg | `recordWeight(job, animal, grams, eventId)` | Local event, actor, original farm, observed time, pending status |
+| Check the camp | `watchProgress(sessionId, jobId)` | Distinct covered, skipped and conflicting IDs plus upload state. Only a confirmed list supports missing and unexpected IDs. |
 | Correct | `correctWeight(originalId, expectedRevision, grams, reason)` | Previous value, authorisation, replacement, reason and receipt |
 | Review gain | `growthSummary(scope, window, target)` | Eligible observations, gaps, exclusions, data cutoff and calculation version |
 
