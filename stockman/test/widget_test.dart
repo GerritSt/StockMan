@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:stockman/activity_sample.dart' show OfflinePractice;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/src/Pages/Activities/activities_page.dart';
 import 'package:stockman/src/features/activities/activity_book.dart';
@@ -26,6 +29,31 @@ void main() {
       Cattle(id: 'a', tagNumber: '0017', farmId: 'north', campId: 'ridge'),
     ],
   );
+
+  test('offline practice refuses Dart HTTP clients', () {
+    HttpOverrides.runWithHttpOverrides<void>(() {
+      expect(() => HttpClient(), throwsA(isA<SocketException>()));
+    }, OfflinePractice());
+  });
+
+  testWidgets('offline practice stays labelled and uses a local journal',
+      (tester) async {
+    final journal = MemoryJournal();
+    await tester.pumpWidget(MaterialApp(
+      home: ActivitiesPage(
+        userId: 'practice',
+        camps: () async => [camp],
+        sample: true,
+        offlinePractice: true,
+        openBook: () => ActivityBook.open('practice', journal),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Offline practice'), findsOneWidget);
+    expect(find.text('Practice herd only. Changes stay on this device.'),
+        findsOneWidget);
+    expect(journal.rows, isEmpty);
+  });
 
   testWidgets('adding a custom check leaves the built-in jobs intact', (tester) async {
     final journal = MemoryJournal();

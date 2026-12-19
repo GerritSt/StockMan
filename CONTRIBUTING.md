@@ -6,6 +6,8 @@ File findings in [docs/research](docs/research/README.md) and link them from the
 
 ## Mobile development
 
+For Android use the [VS Code workspace and phone guide](docs/development/phone.md). Start with **StockMan - Demo** for a synthetic review.
+
 The baseline uses Flutter 3.32.8 with Dart 3.8.1. Keep the application lockfile tracked. Run these commands from the repository root in a POSIX shell.
 
 ```sh
@@ -19,7 +21,7 @@ flutter build bundle --debug
 
 PowerShell users can create the example after entering `stockman/` with `if (!(Test-Path .env)) { Copy-Item .env.example .env }`. The example uses a reserved invalid host. Tests require no backend. Analyzer errors and warnings fail the check. Informational lints are reported.
 
-For interactive use set SUPABASE_URL and SUPABASE_ANON_KEY in the local .env for an isolated development project. Set GOOGLE_WEB_CLIENT_ID for Google sign-in, configure the Android OAuth client for the application and signing certificate, then run `flutter run`. The Android ID is com.svd.stockman. Mobile settings are packaged with the app. Never put privileged credentials in them. The deployed database schema and policies still need [verification](docs/architecture/data-model.md).
+For interactive use set SUPABASE_URL and SUPABASE_ANON_KEY in the local .env for an isolated development project. Set GOOGLE_WEB_CLIENT_ID for Google sign-in, configure the Android OAuth client for the application and signing certificate, then run `flutter run --flavor development` on Android. The Android ID is com.svd.stockman. Mobile settings are packaged with the app. Never put privileged credentials in them. The deployed database schema and policies still need [verification](docs/architecture/data-model.md).
 
 For Maps, provide STOCKMAN_MAPS_ANDROID_KEY to the Gradle process. On iOS set `STOCKMAN_MAPS_IOS_KEY = your-development-value` in the ignored `ios/Flutter/Maps.local.xcconfig` and build with Xcode on macOS. Restrict each key to its intended app and SDK. Without configuration, skip map flows. Check sign-in, map rendering and native permissions on real devices before field use.
 

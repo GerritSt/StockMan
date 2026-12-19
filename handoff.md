@@ -16,6 +16,10 @@ Start with [the phone guide](docs/features/activity-mvp.md), [task](tasks/2026-1
 
 Session results are local only. They are not written to Supabase or the animal history. Use invented cattle. The [Android sample workflow](https://github.com/GerritSt/StockMan/actions/workflows/activity-sample.yml) builds a separate debug package with no sign-in or server keys. Development checks cover journal recovery, typed Excel rows and a combined widget journey. Physical use, native file picker behaviour, real Excel layouts and shared access are unverified.
 
+## Local development
+
+Open [StockMan.code-workspace](StockMan.code-workspace) on development or a feature branch. Start with **StockMan - Demo** on Android. The [phone guide](docs/development/phone.md) covers the launcher, the three profiles, package identities and a restart exercise. [Setup task](tasks/2026-12-19-local-flutter.md) tracks verification. Real-device checks remain open.
+
 ## What to review next
 
 1. Read [the job and forecast example](docs/product/field-decisions.md). First test separate and combined jobs, change a template and check past results. When the example becomes available, recreate the printed list with invented records. Find out whether the evening update adds a dated column, appends rows or updates a different sheet. Compare total effort for weighing and vaccination before choosing the pilot.
