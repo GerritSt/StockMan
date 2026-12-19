@@ -12,6 +12,8 @@ updated: 2026-12-19
 
 | Idea | What it might help a farmer do | Revisit when | First experiment |
 | --- | --- | --- | --- |
+| External owner login | Let an owner check their own cattle directly | Managers repeatedly need to send updated reports | Prove access stays limited to that owner's cattle in a mixed herd. |
+| Shared ownership | Record percentage interests in one animal | A pilot farm actually needs split ownership | Try one jointly owned bull and verify that herd totals count it once. |
 | Scheduled activities | Plan the next session, assign work and see what is coming up | The recorder repeatedly rebuilds the same dated list | Prepare a suggested list from a farmer-chosen date. Require confirmation before starting. |
 | Reminders and follow-ups | Return to an unresolved animal without keeping a separate diary | Farmers can show missed follow-ups after sessions | An optional due list with snooze, completion and cancellation. No automatic messages. |
 | AI assistance | Ask a question about the herd or draft a short handover | Records have stable meanings, useful history and access boundaries | Answer “Which cattle did we skip?” with the source records. Compare with a deterministic filter. Keep any write behind explicit review. |

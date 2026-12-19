@@ -22,7 +22,9 @@ A manager looks after 100 animals at Ridge. The operating business owns 80 and a
 
 The manager should select the camp once and weigh in any order. The neighbour's report should include only their own animals. Check that a replacement manager can continue the work without changing the names attached to earlier entries. If one of the neighbour's animals sells to the operating business tomorrow and stays at Ridge, today's session still splits 80/20. Tomorrow's stock on hand splits 81/19.
 
-**Decide next.** Does the neighbour need their own login on day one, or would a filtered report be sufficient? Does either owner ever hold a share of the same animal? These answers change permissions and the ownership model. The table describes expected behaviour for review. The current app has no owner filter.
+**Simple first release.** Record one owner per animal at a time. Default new cattle to the farming business. When taking in someone else's cattle, choose their owner once for the batch. Never ask about ownership at weighing. Leave uncertain imports for review.
+
+When the neighbour needs a report, the manager selects the owner and checks the 20 animals before exporting a separate file. Omit all other animals and farm-wide totals from that file. Sharing stays manual. The current app exports whole sessions, so keep mixed-herd exports internal until filtering is implemented and tested. External owner logins and percentage splits are [later ideas](../plans/nice-to-haves.md).
 
 ## Start at the crush
 

@@ -26,7 +26,7 @@ One business runs North and South. Another runs East. All three have a cow tagge
 
 Each farm assignment must belong to an active business membership. A manager can work for more than one business through separate memberships. Changing the selected business must also switch the cached lists, drafts and pending uploads. A manager leaving one business keeps only their other authorised access.
 
-If an external owner is given a login later, a farm-wide reader role would expose other people's cattle. Define a separate owner-specific view and export policy first. Test it with two owners sharing one camp.
+For the MVP, external owners receive a report from the manager without a StockMan login. A farm-wide reader role would expose other people's cattle. Test that each owner's file contains only their own animals, including when tags repeat. Until that filter exists, keep mixed-herd exports internal.
 
 ## Decisions for the founders
 
