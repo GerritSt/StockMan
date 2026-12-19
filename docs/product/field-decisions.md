@@ -13,11 +13,25 @@ Could a worker finish the job without opening a report, and could the farmer exp
 
 Start with a commercial beef herd. Weighing gives us a concrete example to debate. Compare it with moving cattle and recording treatments before choosing the pilot. All numbers here are invented.
 
-## What did the recorder start with?
+## Can we remove the evening typing?
 
-Ask for the last real example before showing a screen. With a verified tag list, 99 expected animals and one visitor still leave one to find. With a headcount alone, 100 seen against a target of 100 tells us nothing about who was absent. With neither, show what was recorded and what still needs identification. Offer the farmer a list for next time.
+On one farm, a cattle list goes from Excel to paper for weighing or vaccinations and back into Excel manually in the evening. Use the [farm workflow research](../research/kraal-workflows.md) to test a complete return trip. The following is a proposed rehearsal using invented data. Spreadsheet import, offline capture and export are still to be built.
 
-See the [South African field research and trial](https://github.com/GerritSt/StockMan/blob/factory/herd-check/docs/product/kraal-workflows.md) in the separate implementation draft. If the farm sells calves at weaning, compare the value of a list of cows with unresolved calf outcomes against a target date for growing stock.
+1. **Before leaving.** On the phone or web, choose a copy of the list and preview the tag column as text. Keep the original file untouched. Confirm the farm, job, date and column mapping. Show exact, ambiguous and unknown matches separately. Confirm the expected animals before leaving signal range.
+2. **During work.** Select Weigh once and enter kilograms per confirmed animal. In a separate Vaccinate job, record shared product and batch details once if applicable, then explicitly confirm each animal done. A blank row means unknown. A skipped row needs a reason. Never turn an expected list into an automatic claim that every animal received a vaccination.
+3. **Before release.** Check omissions, unexpected animals, conflicting entries and pending uploads. With a verified tag list, 99 expected animals and one visitor still leave one missing. With only a headcount show variance. With no list show recorded animals only.
+4. **At the computer.** Preview a separate results sheet in source order with text tags, job date, recorded values, exceptions and a stable reference for each event. Test updating a copy of the real layout without retyping results. A repeat export must be recognisable, and a late correction must remain traceable. Avoid writing over the original workbook or its formulas. No automatic Excel integration is assumed.
+
+### Try these rows
+
+| Tag on sheet | Weighing job | Separate vaccination job | Expected outcome |
+| --- | --- | --- | --- |
+| 0017 | 348.5 kg | Confirmed | Keep the leading zeros in Excel. |
+| 17 | 311 kg, corrected to 313 kg | Skipped with a reason | Keep distinct from 0017. Export the corrected reading once. |
+| A-4 | Blank | Blank | Show as unresolved until checked. |
+| B-9 appears twice | Hold | Hold | Ask which animal the row refers to. Preserve both source rows for review. |
+
+Measure preparation, field and office minutes separately, plus retyped values and incorrect matches. Success requires no silent wrong-animal matches, no retyping of accepted results and less total work. Ask to see a blank example of the printed columns and where a result goes in Excel. The farmer may add a dated column, append rows or update another sheet.
 
 ## A session at North Farm
 

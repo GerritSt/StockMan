@@ -3,7 +3,7 @@ title: First field trial
 summary: Proposed user stories and pass criteria for a small offline trial.
 status: draft
 share: true
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # First field trial
@@ -18,6 +18,7 @@ updated: 2026-12-18
 | P4 · B3 | undo a recording mistake safely | Correct the wrong weight. Retain who changed it, when and the previous value. A second genuine measurement remains separate. |
 | P5 · B3, B4 | reconcile work before leaving | From a known session list see recorded, missing and unsent animals. A failed read is distinguishable from an empty camp. |
 | P6 · B3, B5 | keep the herd private | A user outside the farm cannot read or write its records or fetch its documents. A rejected write is visible to its author. |
+| P7 · B1, B3 | return a completed list to Excel | Use a synthetic list with 0017, 17 and duplicate tags. Preview matches, preserve row order and export confirmed results to a separate worksheet without retyping, treating blanks as unresolved. Leave the source intact. |
 
 Use the [worked session](field-decisions.md) to review P2–P5. Validate the missing list before considering projections. Forecast examples are for design discussion and do not expand this first trial.
 
@@ -29,4 +30,4 @@ The business owns the account. For P1 and P6 use the same tag on two farms of th
 
 Start with synthetic records, then one consenting farm after access and recovery checks. Keep the existing register as a fallback during testing. Reconcile before anyone relies on the result. Record time per animal, corrections, missed entries and whether office re-entry was needed.
 
-Full breeding management, billing, predictive reporting, scale integration and bulk imports remain outside this proposed experiment. The first useful insight is the list of missed animals. See [technical checks](../architecture/sync.md).
+Full breeding management, billing, predictive reporting, scale integration and general register migration remain outside this proposed experiment. The first useful insight is the list of missed animals. See [technical checks](../architecture/sync.md).

@@ -14,8 +14,8 @@ Acceptance requires scoped search, no silent matches, no hidden bulk selections,
 
 ## Review handoff · 19 December
 
-[Draft 8](https://github.com/GerritSt/StockMan/pull/8) on `factory/herd-check` starts from main at a320b07. Read the [field trial and trade-offs](../docs/product/kraal-workflows.md). This task stays in progress for review. The [architecture handoff](https://github.com/GerritSt/StockMan/blob/factory/architecture-review/handoff.md) remains separate in draft 7.
+The original experiment on `factory/herd-check` is included in development. Read the [field trial and trade-offs](../docs/research/kraal-workflows.md) and [handoff](../handoff.md). The trial is still open for review.
 
 - [Search and scope tests](../stockman/test/herd_workspace_test.dart) exercise the real Flutter workspace with injected reads. The [first run](https://github.com/GerritSt/StockMan/actions/runs/50464608536) reached the bundle build after analysis and tests.
-- [Tally tests](../stockman/test/kraal_check_test.dart) model retries, rejected events, unknown membership and incompatible records. Check the latest [PR checks](https://github.com/GerritSt/StockMan/pull/8/checks) before review.
-- The prototype has no live job writes. No field timings, large-herd completeness, hardware or physical-device evidence. Decide whether operators start with an individual list, a count or neither before adding a capture screen.
+- [Tally tests](../stockman/test/kraal_check_test.dart) model retries, rejected events, unknown membership and incompatible records. The [original tests](https://github.com/GerritSt/StockMan/actions/runs/50464803788) passed. See branch checks for current results.
+- The prototype has no live job writes. No field timings, large-herd completeness, hardware or physical-device evidence. A printed list is confirmed for one farm. Check its columns and how results go back into Excel.

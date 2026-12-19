@@ -12,7 +12,19 @@ updated: 2026-12-19
 
 Take the last weighing sheet to the kraal. Could the person recording weights tell the person at the gate which calves still need to come through, before everyone disperses? Start with this test because the answer can change what happens in the next five minutes.
 
-This is desk research and a proposed trial. We have no new interviews, timings, willingness-to-pay evidence or representative estimates of how many farms use each method.
+## What happens on one farm
+
+**Reported on 19 December 2026.** A commercial beef operation keeps its cattle register in Excel on a computer. The team prints cattle lists for jobs such as weighing and vaccination, uses those sheets at the kraal and updates Excel manually that evening. This is a founder's account of one operation. We have not watched a session, seen the workbook or measured how long it takes. The other farms in the literature may work differently.
+
+**Product hypothesis.** The useful first deliverable is a completed list that can go back into the farmer's spreadsheet without retyping each animal. A faster way to enter a weight still leaves half the job undone if someone has to type it again that night. Keep paper available during a trial. See the [proposed spreadsheet trial](../product/field-decisions.md).
+
+| Step | Current work | What to test and measure |
+| --- | --- | --- |
+| Before | Prepare and print a list | Load the same selection on the phone. Compare preparation minutes, number of rows and unresolved identifiers. |
+| At the kraal | Use the printed list during weighing or vaccination | Find and confirm a tag, capture the result once, correct the last entry and see what is outstanding. Compare time per head and errors, including interruptions. |
+| That evening | Manually update the workbook | Reconcile missing, unexpected and duplicate records. Use a separate results sheet in the existing Excel process. Count retyped values, discrepancies and office minutes. |
+
+**What is unknown.** Does a printed row contain a unique tag, and how are missing tags handled? Is the return destination a dated column, a new event row, or a different workbook? Who makes corrections? How often does weighing happen compared with vaccination? No time saving or willingness to pay has yet been established.
 
 ## What South African evidence changes
 
@@ -60,7 +72,7 @@ For a breeder, try **“Which cows need following up?”** With 40 known exposed
 
 - [Tag search](../../stockman/lib/src/herd/tag_lookup.dart) works on the existing validated camp response. [Widget tests](../../stockman/test/herd_workspace_test.dart) exercise selection, duplicate tags, camp changes and read counts. The initial product read still needs connectivity. Verify pagination, large herds, small screens and field legibility before relying on full coverage.
 - [Reconciliation](../../stockman/lib/src/herd/kraal_check.dart) is an isolated calculation with [synthetic cases](../../stockman/test/kraal_check_test.dart). It receives current validated observations by ID and a frozen optional list. It has no capture screen, authorisation layer, headcount-only counter, correction store or upload queue. It cannot determine whether another device has finished.
-- Everything else above is proposed. The preview stays unchanged. See the [architecture discussion](https://github.com/GerritSt/StockMan/pull/7) separately.
+- Everything else above is proposed. The preview stays unchanged. See the [application architecture draft](../architecture/overview.md).
 
 ## Learn from a real job
 

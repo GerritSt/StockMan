@@ -1,0 +1,18 @@
+---
+title: StockMan research
+summary: Evidence for decisions about the farmer's work, mobile capture and synchronisation.
+status: draft
+share: false
+updated: 2026-12-19
+---
+
+# StockMan research
+
+| Question | Evidence and implications | Next check |
+| --- | --- | --- |
+| What happens from the office to the kraal and back? | [Cattle lists, weighing and vaccination](kraal-workflows.md) | Rehearse the printed list and evening Excel update with synthetic records. |
+| What should run on the phone, web and server? | [Mobile technology, hosting and sync](mobile-stack.md) | Measure a cold load, a small incremental sync and a recovery on real phones when field testing resumes. |
+
+Read the [proposed field trial](../product/field-decisions.md) and [offline evidence](../architecture/sync.md) alongside these notes. Research informs the [decision log](../adr/README.md). A finding alone does not approve a design.
+
+Maintain one file per question or topic. Include the date, linked sources, direct evidence, interpretation, uncertainty, product impact and the next way to test it. Update this index and link from affected docs. Keep names, contact details, actual spreadsheets, private account links and raw interview material out of the public repository.

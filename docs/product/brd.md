@@ -3,7 +3,7 @@ title: Business requirements
 summary: What the founders believe and what a farmer still needs to demonstrate.
 status: draft
 share: true
-updated: 2026-12-17
+updated: 2026-12-19
 ---
 
 # Business requirements
@@ -12,7 +12,7 @@ updated: 2026-12-17
 
 | ID | Need | What to check on a farm |
 | --- | --- | --- |
-| B1 | Reduce repeat work in paper and Excel | Follow one record from the kraal to the office. Count copies, minutes and missing fields. |
+| B1 | Reduce repeat work in paper and Excel | Follow a [printed cattle list](../research/kraal-workflows.md) through weighing or vaccination and the evening update. Count minutes, retyped values and missing fields. |
 | B2 | Make a phone useful where the work happens | Watch the operator handle tags and enter the next animal under ordinary signal and handling conditions. |
 | B3 | Keep a dependable register | Reconcile one session against the farmer's list. Check corrections and missing animals. |
 | B4 | Help decide what to do next | Ask the farmer to find the animals still needing attention using the session. |

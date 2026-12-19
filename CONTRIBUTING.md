@@ -1,6 +1,8 @@
 # Contributing
 
-Use a fresh branch from the baseline under review. Keep one task per change. Give reviewers the story or issue, test evidence and remaining risks. See [AGENTS.md](AGENTS.md) for ownership and review rules.
+Branch from current `development`. Use `feature/<topic>`, `fix/<topic>` or `docs/<topic>`. Push small commits as work progresses. Automatic checks run on these branches and `development`. Integrate passing changes there and review the [difference from main](https://github.com/GerritSt/StockMan/compare/main...development). Open PRs only when asked. Gerrit authorises each promotion to `main`. Preserve the unrelated historical `dev` branch.
+
+File findings in [docs/research](docs/research/README.md) and link them from the affected work. Keep one task per change. Give reviewers the story or issue, test evidence and remaining risks. See [AGENTS.md](AGENTS.md) for ownership and review rules.
 
 ## Mobile development
 

@@ -4,6 +4,8 @@ A phone-first herd register for commercial beef farmers. The aim is to capture w
 
 **Stage · Shape.** This is an early Flutter app. It can manage animal records online. Offline capture, shared farm permissions and reporting are proposals. Do not rely on it as the sole farm record.
 
+**Development** · Review the [current branch](https://github.com/GerritSt/StockMan/tree/development) and [changes since main](https://github.com/GerritSt/StockMan/compare/main...development). See the [research index](docs/research/README.md) for the published sources, reported farm workflow and technology trials.
+
 **Review together** · [A day in the kraal](docs/product/field-decisions.md) → [Application architecture](docs/architecture/overview.md) → [Database architecture](docs/architecture/data-model.md). The walkthrough uses one example so reviewers can check the numbers across all three.
 
 | Start here | What you can do |

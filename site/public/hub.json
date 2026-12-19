@@ -102,11 +102,15 @@
   }
  ],
  "next": [
-  "Reconstruct the last job at the kraal. Did the recorder start with individual tags, a headcount or neither?",
+  "Recreate a printed cattle list with invented rows. Try a weighing and a vaccination, then check whether Excel can be updated without retyping.",
   "Gerrit reviews the phone and web workflows, then the database design and access rules.",
   "Both founders choose the first job to pilot and a farmer who wants to try it."
  ],
  "updates": [
+  {
+   "date": "2026-12-19",
+   "text": "A reported workflow starts with a printed Excel list and ends with evening data entry. The proposed trial measures the entire job. See the field research in Documents."
+  },
   {
    "date": "2026-12-19",
    "text": "The product direction is agreed. Try the weighing example with a missed calf and an extra animal. The first pilot job is still open."

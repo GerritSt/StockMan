@@ -20,7 +20,7 @@ The farming business holds the account, whether it has one farm or several. Each
 
 ## Why it matters
 
-Gerrit and Ignus identified paper and Excel as the starting point. Writing something down now and typing it again later is enough trouble that some work goes unrecorded. The time lost, frequency of gaps and willingness to change are still unmeasured.
+The [reported workflow](../research/kraal-workflows.md) starts with printed cattle lists for weighing or vaccination and ends with a manual Excel update that evening. Writing something down now and typing it again later is enough trouble that some work goes unrecorded. The time lost, frequency of gaps and willingness to change are still unmeasured.
 
 ## One product, three uses
 
