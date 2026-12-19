@@ -3,7 +3,7 @@ title: From a day in the kraal to a herd decision
 summary: Review how a short phone workflow can support detailed management and a credible target-weight estimate.
 status: draft
 share: true
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # From a day in the kraal to a herd decision
@@ -13,9 +13,15 @@ Could a worker finish the job without opening a report, and could the farmer exp
 
 Start with a commercial beef herd. Weighing gives us a concrete example to debate. Compare it with moving cattle and recording treatments before choosing the pilot. All numbers here are invented.
 
+## What did the recorder start with?
+
+Ask for the last real example before showing a screen. With a verified tag list, 99 expected animals and one visitor still leave one to find. With a headcount alone, 100 seen against a target of 100 tells us nothing about who was absent. With neither, show what was recorded and what still needs identification. Offer the farmer a list for next time.
+
+See the [South African field research and trial](https://github.com/GerritSt/StockMan/blob/factory/herd-check/docs/product/kraal-workflows.md) in the separate implementation draft. If the farm sells calves at weaning, compare the value of a list of cows with unresolved calf outcomes against a target date for growing stock.
+
 ## A session at North Farm
 
-**At the gate.** Choose North Farm, Ridge camp and Weigh once. The phone shows the expected 100 cattle, the last successful update and whether the list is available offline. If the list has never loaded, explain what is missing. A failed download must never look like an empty camp.
+**At the gate.** Choose North Farm, Ridge camp and Weigh once. Confirm the list of 100 calves from last season, which may differ from today's camp occupants. The phone shows the expected animals, the last successful update and whether the list is available offline. If the list has never loaded, explain what is missing. A failed download must never look like an empty camp.
 
 **At the scale.** Find tag **0017**, confirm the animal and enter **348.5 kg**. Keep the farm, camp, date, unit and operator visible or available without asking again. Show the previous weight and date for a quick sanity check. One Save records the measurement on the device and prepares for the next animal. Offer Correct on the last entry. Leave notes, photos, breed and history out of the required path.
 
@@ -58,7 +64,7 @@ For a group of 100, first show coverage. If only 70 have enough data and 24 of t
 
 ## Decisions and delivery order
 
-1. **First useful release.** Find, capture, correct and reconcile one job. A phone can answer “Who did we miss?” even when the data is incomplete. Compare time per head, skipped animals and office re-entry with the last paper or Excel session.
+1. **First useful release.** Find, capture, correct and reconcile one job. Identify missing animals only against a confirmed list. Always show the scope and age of the available records. Compare time per head, skipped animals and office re-entry with the last paper or Excel session.
 2. **Management.** Add camp moves, group actions and movement history. Reconcile the head count after each action. Add treatments and breeding workflows in the order actual farmers need them.
 3. **Analysis.** Start with measured growth and coverage. Trial the target-date estimate only after reviewing real weighing intervals, seasonality and errors. Compare estimates with later measurements before offering herd projections.
 4. **Equipment.** Try one reader and one scale against the manual workflow. Measure wrong matches, time saved and recovery from a dropped connection.

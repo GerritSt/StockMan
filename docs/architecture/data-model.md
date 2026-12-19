@@ -3,7 +3,7 @@ title: Database architecture
 summary: How permissions, animal history, job totals and forecasts fit together, with the legacy schema audit.
 status: draft
 share: false
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Database architecture
@@ -58,7 +58,7 @@ Use UUIDs for stable IDs, including IDs created offline. Every tenant-owned row 
 | animals | Animal ID, sex, birth date and precision, breed, lifecycle status, revision | Stable identity through retagging and moves. Exit by dated event, retain prior records. |
 | identifiers | Animal ID, kind, display value, normalised lookup value, valid interval | Store tags as text. Proposed visual tag uniqueness per farm while active. Reject overlapping assignments for the same farm, kind and value. Preserve leading zeros. |
 | placements, movements | Animal, source, destination, effective interval, actor, revision | One open placement per active animal. Use half-open intervals. No overlapping stays. Each camp belongs to the stated farm. |
-| jobs, roster_items | Job ID, type, start, cutoff, state, animal, skip reason | Freeze the expected IDs at start. Unique job and animal pair. Record explicit additions and exceptions. Never silently rebuild from today's camp. |
+| jobs, roster_items | Job ID, type, farm, start, cutoff, state, list mode, target count, list source and time, animal, skip reason | A confirmed list freezes unique same-farm IDs, even if empty. Count mode requires a nonnegative integer target. Open mode has neither. Only list mode permits roster rows. Validate the selected mode and membership atomically at start. Never reconstruct the list from current placement. |
 | observations | Event ID, animal, placement, optional job, actor, effective and receipt times, source, type, supersedes, reason | Preserve the farm at occurrence. Validate the placement and job scope at the effective time. One accepted successor per revision. Keep the original. |
 | weights | Event ID, integer grams, original unit and raw reading reference | One positive weight per weighing event. No uniqueness on animal, date or value. |
 | command_receipts | Actor, command ID, canonical payload digest, outcome, event ID, revision, receipt time | Unique business and command ID. Authorise before returning a previous result. |
@@ -78,7 +78,7 @@ Use UUIDs for stable IDs, including IDs created offline. Every tenant-owned row 
 
 | Question | Derivation | What must be visible |
 | --- | --- | --- |
-| Who is missing? | Start with expected roster IDs. Subtract the union of distinct covered IDs and authorised skips. Flag a skip with a later valid observation for reconciliation and count the animal once. | Expected, weighed, skipped, missing, unexpected and pending. Pending is an overlay. |
+| Who is missing? | Return unknown for count or open jobs. For a confirmed list, start with the frozen IDs. Subtract the union of distinct covered IDs and authorised skips. Flag a skip with a later valid observation for reconciliation and count the animal once. | Partition expected animals into weighed, skipped, conflicting and missing. Report visitors separately. Pending and rejected event counts are separate from animal counts. |
 | How many cattle are here? | Opening head count + arrivals + births + purchases − departures − deaths − sales. Count a movement once per side, avoiding double classification of purchases and sales. | Date, scope, excluded exceptions and reconciliation to current placements. Within a business an internal transfer nets to zero. |
 | Which animals gained slowly? | Latest two eligible distinct weighing days. Use the agreed representative reading for each day. Divide the change in kilograms by elapsed local days. | Both dates, weights, interval, threshold and eligible count. Retain all original readings. |
 | When might they reach target? | For a positive rate below target, add the ceiling of remaining kilograms divided by daily gain to the latest measurement date. | Target, input dates and values, rate, model version, calculation cutoff, confidence limitations and excluded animals. |

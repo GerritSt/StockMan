@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "project": {
   "name": "StockMan",
   "mark": "S",
@@ -11,7 +11,7 @@
  "hero": {
   "kicker": "Development hub",
   "heading": "StockMan for commercial beef farmers",
-  "text": "Keep a herd register, record work where it happens and see what needs attention. We are checking which job saves farmers the most time."
+  "text": "Make recording effortless and understanding the herd powerful. We are testing how farmers know a job is finished."
  },
  "sections": {
   "about": {
@@ -102,11 +102,15 @@
   }
  ],
  "next": [
-  "Ignus tries the short capture flow, missing list and explanation of a target date against an actual farm job.",
+  "Reconstruct the last job at the kraal. Did the recorder start with individual tags, a headcount or neither?",
   "Gerrit reviews the phone and web workflows, then the database design and access rules.",
   "Both founders choose the first job to pilot and a farmer who wants to try it."
  ],
  "updates": [
+  {
+   "date": "2026-12-19",
+   "text": "The product direction is agreed. Try the weighing example with a missed calf and an extra animal. The first pilot job is still open."
+  },
   {
    "date": "2026-12-18",
    "text": "The app and offline experiments now share one repository baseline. Review the proposed farm workflow in Documents. The pilot and forecast rules remain open."

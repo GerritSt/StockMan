@@ -3,12 +3,14 @@ title: StockMan on the farm
 summary: The first customer, why records get skipped and how we will test the idea.
 status: draft
 share: true
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # StockMan on the farm
 
-**Draft for review · 18 December 2026**
+**Make recording effortless and understanding the herd powerful.**
+
+Gerrit agreed this direction on 19 December 2026. The workflow and pilot remain open for review.
 
 A commercial beef farmer should be able to manage cattle wherever the work happens. A phone in the kraal should be enough to record a weight, check when an animal was last treated or find a missing record before the herd moves on.
 

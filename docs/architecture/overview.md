@@ -3,7 +3,7 @@ title: Application architecture
 summary: How a phone capture reaches the herd register, a second device and an explained forecast.
 status: draft
 share: false
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Application architecture
@@ -67,18 +67,20 @@ Keep each feature's widgets, controller, domain rules and repository interface t
 
 | User action | Contract | Data the view needs |
 | --- | --- | --- |
-| Start weighing | `startSession(scope, selection)` | Authorised location, expected animal IDs, selection time and sync status |
+| Start weighing | `startSession(scope, selection)` | Authorised farm, location context, start mode, list or target if supplied, selection time and sync status |
 | Scan or type 0017 | `resolveIdentifier(scope, value, asOf)` | Matching active assignments, animal ID, camp, last accepted weight |
 | Save 348.5 kg | `recordWeight(session, animal, grams, eventId)` | Local event, actor, original farm, observed time, pending status |
-| Check the camp | `watchProgress(sessionId)` | Distinct expected, covered, skipped, unexpected, missing and unsent |
+| Check the camp | `watchProgress(sessionId)` | Distinct covered, skipped and conflicting IDs plus upload state. Only a confirmed list supports missing and unexpected IDs. |
 | Correct | `correctWeight(originalId, expectedRevision, grams, reason)` | Previous value, authorisation, replacement, reason and receipt |
 | Review gain | `growthSummary(scope, window, target)` | Eligible observations, gaps, exclusions, data cutoff and calculation version |
+
+Model a confirmed list, a count target and open recording as separate start modes. An incomplete download is a load error. Never silently fall back to an open job. Confirm a change of scope. Compute list membership from stable IDs across authorised camps within the selected farm. A cross-camp observation needs confirmation and does not move the animal. Keep any anonymous headcount separate from animal histories.
 
 The phone should return to capture after a local commit. On web, keep the animal list beside the history and let the user compare two camps. Carry the same scope, units, date range and cutoff into a drill-down or export. Phone and web totals must reconcile when they use the same accepted records. Display a pending overlay when local results differ.
 
 ### Save, reconnect and recover
 
-1. **Open.** First use needs online sign-in and a verified initial download. Cache authorised identifiers, roster, current location, recent measurements and pending work. Load older details on demand. Label incomplete history. A first load without signal must explain what is unavailable.
+1. **Open.** First use needs online sign-in and a verified initial download. Cache authorised identifiers, any selected roster, current location, recent measurements and pending work. Load older details on demand. Label incomplete history. A first load without signal must explain what is unavailable.
 2. **Capture.** Convert decimal kilograms to integer grams. Generate one UUID for the observation. Commit the local row and the PowerSync queue entry together. The SDK queue is the proposed single upload queue. Show “Saved on this phone” only after commit. Keep the editable input on disk-full or validation failure.
 3. **Upload.** A connector submits immutable commands to an authenticated Supabase function. Derive the actor from the session. Recheck farm, permission, animal and revision at commit. A replay returns the original receipt. An ID collision with different content requires review. See the [transaction design](data-model.md#write-contract).
 4. **Reconcile.** Retry temporary failures with bounded backoff. On permanent rejection preserve the original in a private review store before advancing the queue. Dependent writes wait for the parent receipt. Continue unrelated writes. Upload files separately and track incomplete attachments. Never retry a rejected event under another login.
