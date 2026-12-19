@@ -44,6 +44,30 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
+        env:
+          STOCKMAN_SAMPLE_OUTPUT: '1'
+      - name: Read back the sample export with an independent spreadsheet reader
+        run: |
+          python3 -m venv "$RUNNER_TEMP/sheet"
+          "$RUNNER_TEMP/sheet/bin/pip" install --disable-pip-version-check openpyxl==3.1.5 et-xmlfile==2.0.0
+          "$RUNNER_TEMP/sheet/bin/python" - <<'PY'
+          import openpyxl
+          book = openpyxl.load_workbook("stockman-example.xlsx")
+          sheet = book["Activities"]
+          assert (sheet.max_row, sheet.max_column) == (9, 12)
+          assert sheet["A2"].value == "0017" and sheet["A4"].value == "17"
+          assert sheet["D2"].value == 348.7 and sheet["D2"].data_type == "n"
+          assert sheet["C3"].value == "Skipped" and sheet["G3"].value in ("", None)
+          assert sheet["G5"].value == "007" and sheet["C7"].value == "Outstanding"
+          assert all(cell.data_type != "f" for row in sheet for cell in row)
+          print("Verified tag text, numeric weights, correction, skips and outstanding rows")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stockman-example-workbook
+          path: stockman/stockman-example.xlsx
+          retention-days: 14
+          if-no-files-found: error
       - run: flutter build bundle --debug
   design-contract:
     runs-on: ubuntu-latest

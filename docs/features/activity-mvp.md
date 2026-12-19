@@ -12,6 +12,10 @@ The first build answers one question. Can the person at the crush leave with a c
 
 **Test with invented records first.** This build keeps activities on one device. It does not post them to the shared herd, populate the existing animal history or synchronise them with another phone. Keep the normal register and paper backup. Export before clearing data, replacing a device or removing the app.
 
+### Sample downloads
+
+Use the latest successful development run on [Android builds](https://github.com/GerritSt/StockMan/actions/workflows/activity-sample.yml) for the debug APK. [StockMan checks](https://github.com/GerritSt/StockMan/actions/workflows/checks.yml) also supplies a separate example workbook made by the export test. Look under Artifacts. The downloads are ZIP files retained for 14 days. The workbook uses four invented cattle, with one corrected weight, a skipped vaccination and incomplete rows.
+
 ## Try it in five minutes
 
 1. Use the sample app. Under **Start a session**, select **Weigh**, then **Vaccinate**. Enter a made-up product and batch. Choose **Sample Farm / Ridge** and select the four loaded tags. Check the selection before starting.

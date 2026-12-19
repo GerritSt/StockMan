@@ -12,6 +12,8 @@ cp "$root/lib/src/herd/tag_lookup.dart" lib/src/herd/
 cp "$root/lib/src/models/cattle_profile.dart" lib/src/models/
 cp -r "$root/lib/src/features/activities" lib/src/features/
 sed -i 's/android:label="stockman"/android:label="StockMan Sample"/' android/app/src/main/AndroidManifest.xml
+# Match the version requested by file_picker and path_provider in this SDK.
+sed -i 's/ndkVersion = flutter.ndkVersion/ndkVersion = "27.0.12077973"/' android/app/build.gradle.kts
 cat > pubspec.yaml <<'EOF'
 name: stockman
 publish_to: none
