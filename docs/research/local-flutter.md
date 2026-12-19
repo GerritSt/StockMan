@@ -18,6 +18,10 @@ The shortest useful test is to keep the selected camp and current animal on scre
 
 The [Android setup guide](https://docs.flutter.dev/platform-integration/android/setup) covers USB authorisation and device discovery. A Windows checkout test can exercise the script without a phone. A successful Android build can verify the installed package name. Neither measures time saved in the kraal.
 
+## Android toolchain
+
+Use JDK 17 with the [Android Gradle plugin 8.7 compatibility table](https://developer.android.com/build/releases/past-releases/agp-8-7-0-release-notes), Gradle 8.10.2 and Kotlin 2.1.0 for this Flutter baseline. The original install relied on local image files and a missing colour resource. A simple vector ear tag and solid background keep a clean checkout buildable without that artwork. Production branding and signing remain separate work.
+
 ## Next test
 
 Follow the [phone guide](../development/phone.md). Measure time to the first changed screen and the time from weighing four cattle to opening the exported workbook. Reopen a saved session after terminating the process with radios off. Record the phone model and any missing or duplicate rows using invented data only.
