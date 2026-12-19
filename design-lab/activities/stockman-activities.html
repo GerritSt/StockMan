@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>StockMan · Try a kraal session</title>
+<style>
+*{box-sizing:border-box}
+:root{--pine:#123e34;--green:#116348;--lime:#d8f3a7;--text:#182f29;--muted:#546a60;--border:#d6dfd6;--canvas:#f3f5ef;--amber:#865415;--cream:#fff1d6}
+body{margin:0;background:var(--canvas);font:16px/1.45 system-ui,sans-serif;color:var(--text);overflow-wrap:anywhere}
+header{background:var(--pine);color:white}
+nav,main,footer{max-width:940px;margin:auto;padding:18px clamp(14px,4vw,30px)}
+nav,.row,.between{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav,.between{justify-content:space-between}
+.brand{font-weight:780;letter-spacing:-.6px;font-size:21px}
+.logo{display:inline-grid;place-items:center;background:var(--lime);border-radius:9px;color:var(--pine);width:32px;height:32px;margin-right:9px}
+small,.sub,footer{font-size:14px;color:var(--muted)}
+nav small{color:var(--lime);font-weight:650}
+main{padding-bottom:4px}
+h1,h2,h3,p{margin:0 0 10px}
+h1{font-size:clamp(25px,4vw,34px);line-height:1.12;letter-spacing:-1px}
+h2{font-size:19px;letter-spacing:-.35px}h3{font-size:16px}
+.eyebrow{font-size:12px;font-weight:750;letter-spacing:1.25px;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+section,.card{background:white;border:1px solid var(--border);border-radius:18px;padding:18px;margin:0 0 14px;min-width:0;box-shadow:0 2px 4px #112e2510}
+.dark{background:var(--pine);color:white;border:0}.dark .sub,.dark .eyebrow{color:var(--lime)}
+.twocol{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+input,select,button,textarea{font:inherit;color:inherit;max-width:100%;border-radius:11px;border:1px solid #b2c6bb;background:white;min-height:48px;padding:10px 12px}
+button{font-weight:670;cursor:pointer;color:var(--pine);line-height:1.25}
+button:hover{border-color:var(--green);background:#e7f2e9}button:disabled{opacity:.52;cursor:default}
+.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover{background:var(--pine)}
+.flat{background:none;border:0;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.wide{width:100%}.grow{flex:1;min-width:0}.right{margin-left:auto}
+:focus-visible{outline:3px solid #bf7400;outline-offset:3px}
+label{display:block;font-size:14px;font-weight:650;margin:10px 0}
+label input:not([type=checkbox]),select,textarea{width:100%;font-size:16px;font-weight:400;margin-top:5px;background:#fcfdf9}
+input[type=checkbox]{min-height:22px;width:22px;accent-color:var(--green);flex-shrink:0}
+.pick{display:flex;align-items:center;gap:10px;cursor:pointer;padding:12px;border:1px solid var(--border);border-radius:12px;min-height:64px}
+.pick:has(:checked){background:#edf7e8;border-color:var(--green)}
+.pick b{font-size:16px}.pick small{display:block;font-weight:400}
+.icon{width:40px;height:40px;border-radius:11px;background:#e1eee5;color:var(--green);display:grid;place-items:center;flex-shrink:0}
+svg{height:23px;width:23px}
+.badge{display:inline-block;color:var(--green);background:#e4f2e8;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:690}
+.amber{color:var(--amber);background:var(--cream)}.dim{color:var(--muted);background:var(--canvas)}
+.tag{font-size:28px;font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.result{border-top:1px solid var(--border);padding:12px 0}.result:last-child{padding-bottom:0}
+.bar{border-radius:20px;height:8px;background:#e1e8df;margin:10px 0;overflow:hidden}.bar i{display:block;background:var(--green);height:100%}
+.action{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.action button{flex:auto}
+.foot{border-top:1px solid var(--border);padding-top:12px;margin-top:14px}
+.notice{background:#fbe9ca;color:#743d0f;border-radius:10px;padding:12px;margin-bottom:12px}
+[hidden],.notice:empty{display:none!important}
+summary{cursor:pointer;font-weight:650;padding:10px 0;min-height:44px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}td,th{border-bottom:1px solid var(--border);padding:10px 8px;min-width:115px;max-width:240px;vertical-align:top}th{background:#edf3e9}
+td:first-child,th:first-child{min-width:80px;font-weight:750;position:sticky;left:0;background:#f5f8f2}
+.scroll{overflow-x:auto}
+footer{padding-top:8px}footer button{padding-left:0}
+@media(max-width:700px){.twocol{display:block}section,.card{padding:15px}nav{padding-block:12px}.tag{font-size:25px}}
+</style>
+</head>
+<body>
+<header><nav><div class="brand"><span class="logo">S</span>StockMan</div><small>Design trial · Sample data</small></nav></header>
+<main id="app"></main>
+<footer><div id="storage" role="status"></div>Use invented data only. No connection to your farm, Excel or other devices.<br><button class="flat" id="reset">Reset sample</button></footer>
+<script>
+'use strict';
+
+const storeKey = 'stockman.field-trial.v1';
+const sample = [
+  {id:'a',tag:'0017',group:'Blue tag · Heifer'},
+  {id:'b',tag:'17',group:'Yellow tag · Steer'},
+  {id:'c',tag:'B-04',group:'Blue tag · Steer'},
+  {id:'d',tag:'A-27',group:'Green tag · Heifer'}
+];
+const inputs = {
+  kg: {label:'Weight in kg', parse(raw) {
+    const s = raw.trim().replace(',', '.');
+    if(!/^\d{1,6}(?:\.\d{1,3})?$/.test(s) || Number(s)<=0)
+      throw Error('Enter a positive weight, with up to three decimal places.');
+    return Math.round(Number(s)*1000);
+  }, display: grams => grams/1000+' kg'},
+  confirm: {label:'Confirmation', parse: () => true, display: () => 'Confirmed'},
+  text: {label:'Short note', parse(raw) {
+    const note=raw.trim();
+    if(!note) throw Error('Enter a note before saving.');
+    return note;
+  }, display: v=>v},
+  choice: {label:'Choose one', parse(raw,t) {
+    if(!t.options.includes(raw)) throw Error('Choose an outcome first.');
+    return raw;
+  }, display: v=>v}
+};
+function fresh(){
+  return {templates:[
+    {id:'mass',v:1,name:'Weigh',kind:'kg',fields:[],action:'Save weight'},
+    {id:'vac',v:1,name:'Vaccinate',kind:'confirm',fields:['Product','Batch'],action:'Confirm vaccination'},
+    {id:'tag',v:1,name:'Check ear tags',kind:'choice',fields:[],options:['Readable','Replace tag']}
+  ],sessions:[],next:1};
+}
+function saveTemplate(db, id, spec){
+  const old=db.templates.find(t=>t.id===id);
+  const name=spec.name.trim();
+  if(!name || db.templates.some(t=>t!==old && t.name.toLowerCase()===name.toLowerCase()))
+    throw Error('Give the activity a unique name.');
+  const kind=old?.kind || spec.kind;
+  if(!old && !['confirm','choice','text'].includes(kind)) throw Error('Choose a supported record type.');
+  const options=kind==='choice' ? spec.options.split(',').map(x=>x.trim()).filter(Boolean) : [];
+  if(kind==='choice' && (options.length<2 || new Set(options.map(x=>x.toLowerCase())).size!==options.length))
+    throw Error('Enter at least two distinct choices, separated by commas.');
+  const t={...old,id:old?.id||'custom'+db.next++,v:(old?.v||0)+1,name,kind,options,
+    fields:old?.fields||[],allowNote:spec.allowNote,shared:spec.shared.trim()};
+  if(old) db.templates[db.templates.indexOf(old)]=t;
+  else db.templates.push(t);
+  return t;
+}
+// Freeze all labels, options, shared values and animal identities at start.
+function startSession(db, specs, roster=sample){
+  if(!specs.length || new Set(specs.map(s=>s.id)).size!==specs.length)
+    throw Error('Select one or more different activities.');
+  if(!roster.length || new Set(roster.map(a=>a.id)).size!==roster.length)
+    throw Error('Review the animal list first.');
+  const jobs=specs.map(spec=>{
+    const t=db.templates.find(t=>t.id===spec.id);
+    if(!t || t.v!==spec.v) throw Error('Reload the selected activity.');
+    const shared=fields(t).map((f,i)=>{
+      const v=spec.values[i]?.trim();
+      if(!v) throw Error('Enter '+f+' for '+t.name+'.');
+      return {label:f,value:v};
+    });
+    return {...t,sharedValues:shared};
+  });
+  const session=JSON.parse(JSON.stringify({number:db.next++,jobs,animals:roster,events:[],closed:false}));
+  db.sessions.unshift(session);
+  return session;
+}
+const fields=t=>t.shared ? [...t.fields,t.shared] : t.fields;
+function outcome(s,animal,job){
+  return s.events.slice().reverse().find(e=>e.animal===animal && e.job===job);
+}
+function record(s,animal,job,{raw='',skip='',note='',reason='',previous=null}={}){
+  const t=s.jobs.find(j=>j.id===job);
+  if(s.closed || !t || !s.animals.some(a=>a.id===animal)) throw Error('This record is outside the open job.');
+  const prior=outcome(s,animal,job);
+  if((prior?.id??null)!==previous) throw Error('This row changed. Review it before correcting.');
+  if(prior && !reason.trim()) throw Error('Explain why you are correcting this record.');
+  if(skip && !skip.trim()) throw Error('Choose a reason for skipping.');
+  const value=skip ? null : inputs[t.kind].parse(raw,t);
+  const event={id:s.events.length+1,animal,job,version:t.v,skip:skip.trim(),value,
+    note:t.allowNote ? note.trim() : '',reason:reason.trim(),previous};
+  s.events.push(event);
+  return event;
+}
+function tally(s,job){
+  const rows=s.animals.map(a=>outcome(s,a.id,job));
+  const done=rows.filter(e=>e&&!e.skip).length;
+  const skipped=rows.filter(e=>e?.skip).length;
+  return {done,skipped,left:rows.length-done-skipped};
+}
+function remaining(s,a){
+  return s.jobs.filter(j=>!outcome(s,a,j.id)).length;
+}
+function finish(s){
+  if(s.animals.some(a=>remaining(s,a.id))) throw Error('Review outstanding animals first.');
+  s.closed=true;
+}
+function describe(t,e){
+  if(!e) return 'Outstanding';
+  const result=e.skip ? 'Skipped · '+e.skip : inputs[t.kind].display(e.value);
+  return e.note ? result+' · '+e.note : result;
+}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const attr=(key,val)=>' data-'+key+'="'+esc(val)+'"';
+const btn=(label,cmd,id='',css='')=>'<button type="button" class="'+css+'"'+attr('cmd',cmd)+attr('id',id)+'>'+esc(label)+'</button>';
+const badge=(label,css='')=>'<span class="badge '+css+'">'+esc(label)+'</span>';
+const title=(name,top='North Farm · Ridge camp')=>'<div class="eyebrow">'+esc(top)+'</div><h1>'+esc(name)+'</h1>';
+const icon=t=>'<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+({
+  kg:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2z M7 9q5-5 10 0 M12 12l3-5',
+  confirm:'M4 12l5 5L20 6',
+  text:'M4 5h16M4 11h16M4 17h10',
+  choice:'M9 5h11M9 12h11M9 19h11M4 5h.1M4 12h.1M4 19h.1'
+})[t.kind]+'"/></svg></span>';
+let db=fresh(), session, animal;
+const memoryOnly='This browser cannot store the trial. Changes last until you close this tab. ';
+function persist(){
+  try {
+    localStorage.setItem(storeKey,JSON.stringify(db));
+    $('storage').textContent='Saved in this browser only. ';
+  } catch { $('storage').textContent=memoryOnly; }
+}
+try {
+  db=JSON.parse(localStorage.getItem(storeKey))||fresh();
+  $('storage').textContent='Sample changes stay in this browser. ';
+} catch { $('storage').textContent=memoryOnly; }
+function page(html){
+  $('app').innerHTML=html;
+  window.scrollTo(0,0);
+}
+function stats(s){
+  return s.jobs.map(j=>{
+    const n=tally(s,j.id);
+    return '<div class="result"><div class="between"><b>'+esc(j.name)+'</b>'+badge(n.left+' left',n.left?'amber':'')+'</div>'+
+      '<div class="bar"><i style="width:'+100*(n.done+n.skipped)/s.animals.length+'%"></i></div>'+
+      '<small>'+n.done+' done · '+n.skipped+' skipped · '+s.animals.length+' expected</small></div>';
+  }).join('');
+}
+function home(){
+  session=null;animal=null;
+  const cards=db.sessions.map(s=>'<section><div class="between"><h2>Session '+s.number+'</h2>'+badge(s.closed?'Finished':'Paused',s.closed?'':'amber')+'</div>'+
+    stats(s)+btn(s.closed?'View results':'Resume session','open',s.number,'wide')+'</section>').join('');
+  page(title('Activities')+'<p class="sub">Choose the work for this pass through the kraal.</p><div class="twocol"><div>'+
+    '<section class="dark"><div class="eyebrow">Sample cattle list</div><h2>4 cattle · Ridge camp</h2><p class="sub">0017 · 17 · B-04 · A-27</p>'+
+    btn('Start a session','setup','','wide')+'</section>'+cards+'</div><section><div class="between"><h2>Activity templates</h2>'+btn('+ Add activity','edit','','flat')+'</div>'+
+    db.templates.map(t=>'<div class="result row">'+icon(t)+'<div class="grow"><b>'+esc(t.name)+'</b><div class="sub">'+inputs[t.kind].label+' · v'+t.v+'</div></div>'+btn('Edit','edit',t.id)+'</div>').join('')+
+    '<p class="sub foot">Changes apply to future sessions. Existing lists keep their original settings.</p></section></div>');
+}
+const input=(id,label,value='',extra='')=>'<label>'+esc(label)+'<input id="'+id+'" autocomplete="off" maxlength="80" value="'+esc(value)+'" '+extra+'></label>';
+function edit(id){
+  const t=db.templates.find(t=>t.id===id);
+  page(btn('‹ Activities','home','','flat')+title(t?'Edit activity':'New activity','Templates · Sample farm')+'<section>'+
+    input('name','Activity name',t?.name,'placeholder="e.g. Inspect hooves"')+
+    (t?'<p>Record type · '+inputs[t.kind].label+' '+badge('v'+t.v)+'</p>':
+      '<label>For each animal<select id="kind"><option value="confirm">Confirm an action</option><option value="choice">Pick from a list</option><option value="text">Write a short note</option></select></label>')+
+    '<div id="optionsWrap">'+input('options','Choices, separated by commas',t?.options?.join(', '),'placeholder="OK, Recheck"')+'</div>'+
+    (t?.fields.length?'<p class="sub">Required at setup · '+esc(t.fields.join(' · '))+'</p>':'')+
+    input('shared','Extra question asked once per session (optional)',t?.shared,'placeholder="e.g. Team name"')+
+    '<label class="pick"><input id="note" type="checkbox" '+(t?.allowNote?'checked':'')+'>Allow an extra note for each animal</label>'+
+    '<p class="sub">Saved changes apply to the next session. A custom activity only records information.</p><div role="alert" id="error" class="notice"></div>'+
+    btn(t?'Save new version':'Add to activities','saveTemplate',id,'primary wide')+'</section>');
+  const show=()=>$('optionsWrap').hidden=(t?.kind||$('kind').value)!=='choice';
+  if(!t) $('kind').onchange=show;
+  show();
+}
+function setup(){
+  page(btn('‹ Activities','home','','flat')+title('What are you doing?')+'<p class="sub">4 cattle on a confirmed sample list. Choose one or more activities.</p><section>'+
+    db.templates.map(t=>'<label class="pick">'+icon(t)+'<span class="grow"><b>'+esc(t.name)+'</b><small>'+inputs[t.kind].label+'</small></span><input id="pick-'+t.id+'" type="checkbox" '+(t.id==='mass'?'checked':'')+'></label>'+
+      '<div id="setup-'+t.id+'">'+fields(t).map((f,i)=>input('field-'+t.id+'-'+i,f,'','placeholder="Sample values only"')).join('')+'</div>').join('')+
+    '<div role="alert" id="error" class="notice"></div>'+btn('Use this list','start','','wide primary')+'</section>');
+  for(const t of db.templates){
+    const box=$('pick-'+t.id);
+    box.onchange=()=>$('setup-'+t.id).hidden=!box.checked;
+    box.onchange();
+  }
+}
+function selectAnimal(){
+  animal=null;
+  page('<div class="between">'+btn('Pause','home','','flat')+btn('Review list','review')+'</div>'+title('Find an animal','Ridge camp · Session '+session.number)+
+    '<div class="twocol"><section>'+input('query','Search the sample list','','placeholder="Enter a tag"')+
+    '<div id="animals"></div></section><section><h2>Progress by activity</h2>'+stats(session)+'</section></div>');
+  $('query').oninput=()=>{
+    const q=$('query').value.trim().toLowerCase();
+    const matches=session.animals.filter(a=>a.tag.toLowerCase().includes(q)).sort((a,b)=>Number(b.tag.toLowerCase()===q)-Number(a.tag.toLowerCase()===q));
+    $('animals').innerHTML=matches.map(a=>{
+      const left=remaining(session,a.id);
+      return '<div class="row result"><div class="grow"><b class="tag">'+esc(a.tag)+'</b><div class="sub">'+esc(a.group)+'</div></div>'+
+        badge(left?left+' left':'Recorded',left?'dim':'')+btn(left?'Select':'View','animal',a.id)+'</div>';
+    }).join('')||'<p class="notice">Tag not on this list. Check the tag or review the list.</p>';
+  };
+  $('query').oninput();
+}
+
+function capture(jobId){
+  const jobs=session.jobs;
+  const active=jobId ? jobs.find(t=>t.id===jobId) : jobs.find(t=>!outcome(session,animal.id,t.id));
+  const old=active && outcome(session,animal.id,active.id);
+  const list=jobs.map(t=>{
+    const e=outcome(session,animal.id,t.id);
+    return '<div class="result row"><div class="grow"><b>'+esc(t.name)+'</b><div class="sub">'+esc(describe(t,e))+'</div></div>'+
+      (t===active ? badge('Now') : btn(e?'Correct':'Open','job',t.id,'flat'))+'</div>';
+  }).join('');
+  let form='';
+  if(active){
+    const t=active;
+    form='<section><div class="between"><h2>'+esc(t.name)+'</h2>'+badge('v'+t.v,'dim')+'</div>'+
+      t.sharedValues.map(f=>'<p>'+esc(f.label)+' · <b>'+esc(f.value)+'</b></p>').join('')+
+      (old?'<p class="notice">Correcting '+esc(describe(t,old))+'</p>'+input('reason','Reason for correction'):'')+
+      (t.kind==='kg'?input('raw','Weight (kg)','','inputmode="decimal" placeholder="0.0"'):
+       t.kind==='text'?input('raw','Observation'):
+       t.kind==='choice'?'<label>Result<select id="raw"><option value="">Choose a result</option>'+t.options.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></label>':
+       '<p class="sub">Confirm only after completing this action for tag '+esc(animal.tag)+'.</p>')+
+      (t.allowNote?input('extra','Note (optional)',old?.note):'')+
+      '<div role="alert" id="error" class="notice"></div>'+
+      btn((t.action|| (t.kind==='confirm'?'Confirm action':'Save result'))+' · '+animal.tag,'record',t.id,'wide primary')+
+      '<details><summary>Skip this activity</summary><label>Reason<select id="skip"><option value="">Choose a reason</option><option>Not done</option><option>Equipment unavailable</option><option>Needs follow-up</option></select></label>'+
+      btn('Record skip','skip',t.id,'wide')+'</details></section>';
+  }
+  page('<div class="between">'+btn('‹ List','list','','flat')+btn('Pause session','home','','flat')+'</div>'+
+    title('Tag '+animal.tag,animal.group)+'<div class="twocol"><div>'+
+    (active?form:'<section class="dark"><h2>All activities accounted for</h2><p class="sub">Check the outcomes below, including skips.</p>'+btn('Next animal','list','','wide')+'</section>')+
+    '</div><section><h2>This animal</h2>'+list+'<div class="foot">'+btn('Review session','review','','wide')+'</div></section></div>');
+  if(active){
+    $('app').querySelector('[data-cmd="record"]').dataset.previous=String(old?.id??'');
+    $('app').querySelector('[data-cmd="skip"]').dataset.previous=String(old?.id??'');
+  }
+}
+function review(){
+  const s=session;
+  const pending=s.animals.filter(a=>remaining(s,a.id));
+  const skipped=s.jobs.reduce((n,t)=>n+tally(s,t.id).skipped,0);
+  const matrix='<div class="scroll"><table><thead><tr><th>Tag</th>'+s.jobs.map(t=>'<th>'+esc(t.name)+'</th>').join('')+'</tr></thead><tbody>'+
+    s.animals.map(a=>'<tr><td>'+(s.closed?esc(a.tag):btn(a.tag,'animal',a.id,'flat'))+'</td>'+s.jobs.map(t=>{
+      const e=outcome(s,a.id,t.id);
+      return '<td>'+(!e?badge('Outstanding','amber'):esc(describe(t,e)))+'</td>';
+    }).join('')+'</tr>').join('')+'</tbody></table></div>';
+  const history=s.events.slice().reverse().map(e=>{
+    const t=s.jobs.find(t=>t.id===e.job);
+    return '<div class="result"><b>#'+e.id+' · '+esc(s.animals.find(a=>a.id===e.animal).tag)+' · '+esc(t.name)+' v'+t.v+'</b><div>'+esc(describe(t,e))+'</div>'+
+      (e.previous?'<small>Corrects #'+e.previous+' · '+esc(e.reason)+'</small>':'')+'</div>';
+  }).join('');
+  page('<div class="between">'+btn('‹ Activities','home','','flat')+(s.closed?badge('Finished'):btn('Return to list','list'))+'</div>'+
+    title('Session '+s.number+' results')+'<p class="sub">Sample worksheet · Original tag order · No Excel file changed</p><section>'+matrix+
+    (pending.length?'<div class="foot"><b>Still to check</b><p>'+pending.map(a=>esc(a.tag)).join(' · ')+'</p></div>':'')+
+    (skipped?'<p class="notice">'+skipped+' skipped. Check the reasons before finishing.</p>':'')+
+    (!s.closed&&!pending.length?btn('Finish session','finish','','wide primary'):'')+'</section>'+
+    '<section><h2>Activity totals</h2>'+stats(s)+s.jobs.map(t=>t.sharedValues.map(f=>'<small>'+esc(t.name)+' · '+esc(f.label)+' · '+esc(f.value)+'</small><br>').join('')).join('')+
+    '<details class="foot"><summary>Entry history ('+s.events.length+')</summary>'+history+'</details></section>');
+}
+$('app').addEventListener('click',event=>{
+  const target=event.target.closest('button[data-cmd]');
+  if(!target || !$('app').contains(target))return;
+  const {cmd,id,previous}=target.dataset;
+  try{
+    switch(cmd){
+      case 'home': home();break;
+      case 'setup': setup();break;
+      case 'edit': edit(id);break;
+      case 'saveTemplate':
+        saveTemplate(db,id,{name:$('name').value,kind:$('kind')?.value,options:$('options').value,shared:$('shared').value,allowNote:$('note').checked});
+        persist();home();break;
+      case 'start':
+        session=startSession(db,db.templates.filter(t=>$('pick-'+t.id).checked).map(t=>({id:t.id,v:t.v,values:fields(t).map((_,i)=>$('field-'+t.id+'-'+i).value)})));
+        persist();selectAnimal();break;
+      case 'open':
+        session=db.sessions.find(s=>s.number===Number(id));
+        if(session.closed) review(); else selectAnimal();
+        break;
+      case 'animal': animal=session.animals.find(a=>a.id===id); capture();break;
+      case 'job': capture(id);break;
+      case 'record':
+      case 'skip':
+        if(cmd==='skip'&&!$('skip').value) throw Error('Choose a reason for skipping.');
+        record(session,animal.id,id,{raw:$('raw')?.value,skip:cmd==='skip'?$('skip').value:'',
+          note:$('extra')?.value,reason:$('reason')?.value,previous:previous?Number(previous):null});
+        persist();capture();break;
+      case 'list':selectAnimal();break;
+      case 'review':review();break;
+      case 'finish':finish(session);persist();review();break;
+    }
+  }catch(err){
+    if(!$('error'))throw err;
+    $('error').textContent=err.message;
+  }
+});
+$('reset').onclick=()=>{
+  if(confirm('Remove only the sample sessions and template changes?')){db=fresh();persist();home();}
+};
+home();
+</script>
+</body>
+</html>

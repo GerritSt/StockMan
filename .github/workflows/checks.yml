@@ -18,6 +18,8 @@ jobs:
         with:
           node-version: '24'
       - run: node tools/check-project.mjs
+      - name: Rehearse cattle activities on phone and desktop layouts
+        run: node tools/check-activities.mjs
       - name: Build the collaboration hub and test it
         working-directory: site
         run: |
