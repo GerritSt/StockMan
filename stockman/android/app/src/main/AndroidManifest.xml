@@ -8,7 +8,7 @@
         android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <application
-        android:label="stockman"
+        android:label="${stockmanLabel}"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

@@ -12,12 +12,13 @@ class ActivitiesPage extends StatefulWidget {
     required this.camps,
     this.active = true,
     this.sample = false,
+    this.offlinePractice = false,
     this.openBook,
   });
 
   final String userId;
   final Camps camps;
-  final bool active, sample;
+  final bool active, sample, offlinePractice;
   final Future<ActivityBook> Function()? openBook;
 
   @override
@@ -142,7 +143,11 @@ class _HomeState extends State<_Home> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: Text(widget.page.sample ? 'Activities · Sample' : 'Activities'),
+      title: Text(widget.page.offlinePractice
+          ? 'Offline practice'
+          : widget.page.sample
+              ? 'Activities · Sample'
+              : 'Activities'),
     ),
     body: ListView(
       padding: const EdgeInsets.all(16),

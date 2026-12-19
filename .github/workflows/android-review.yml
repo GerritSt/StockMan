@@ -1,0 +1,43 @@
+name: Android review builds
+on:
+  push:
+    branches: [feature/local-flutter, development]
+    paths:
+      - 'stockman/android/**'
+      - 'stockman/lib/main.dart'
+      - 'stockman/lib/activity_sample.dart'
+      - 'stockman/pubspec.*'
+      - '.github/workflows/android-review.yml'
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: stockman
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.32.8'
+      - name: Build and verify all local install IDs
+        run: |
+          cp .env.example .env
+          flutter pub get --enforce-lockfile
+          aapt=$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -1)
+          for flavor in demo offline development; do
+            flutter build apk --debug --flavor "$flavor"
+            app="com.svd.stockman.$flavor"
+            if [ "$flavor" = development ]; then app=com.svd.stockman; fi
+            "$aapt" dump badging "build/app/outputs/flutter-apk/app-$flavor-debug.apk" > "$RUNNER_TEMP/manifest"
+            grep -F "package: name='$app'" "$RUNNER_TEMP/manifest"
+          done

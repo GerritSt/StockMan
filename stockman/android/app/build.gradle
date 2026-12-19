@@ -8,7 +8,7 @@ plugins {
 android {
     namespace = "com.example.stockman"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    ndkVersion = "27.0.12077973"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
@@ -29,6 +29,24 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+    }
+
+    flavorDimensions "environment"
+    productFlavors {
+        development {
+            dimension "environment"
+            manifestPlaceholders["stockmanLabel"] = "StockMan"
+        }
+        demo {
+            dimension "environment"
+            applicationIdSuffix ".demo"
+            manifestPlaceholders["stockmanLabel"] = "StockMan Demo"
+        }
+        offline {
+            dimension "environment"
+            applicationIdSuffix ".offline"
+            manifestPlaceholders["stockmanLabel"] = "StockMan Offline"
+        }
     }
 
     buildTypes {
