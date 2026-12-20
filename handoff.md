@@ -4,12 +4,15 @@
 
 ## Start here
 
-Review the [full Demo](tasks/2026-12-20-full-demo.md) from `feature/full-demo` using the [phone guide](docs/development/phone.md). Start as Johan in Sample Farm / Ridge. Check that earlier Demo sessions appear in Activities, then switch to Thabo to test separate histories. The [tests](stockman/test/demo_test.dart) cover local switching and recovery. Physical confirmation of the upgrade is still open. Development needs a configured backend. The isolated Activities APK remains separate.
+Check [Development sign-in](docs/development/phone.md#development-sign-in) with a verified development backend. Rebuild before testing registration, email confirmation and access to the signed-in profile. Keep the setup check separate from live account testing.
+
+[Full Demo](tasks/2026-12-20-full-demo.md) opens on the phone. Check that earlier Demo sessions appear in Activities for Johan in Sample Farm / Ridge, then switch to Thabo to test separate histories. The [tests](stockman/test/demo_test.dart) cover local switching and recovery. Physical confirmation of the upgrade is still open.
 
 Resume the [architecture review](tasks/2026-12-18-architecture-review.md) with [two phones and one list](docs/architecture/mvp-review.md#two-phones-one-list). Both recorders tick vaccination for 0017 while offline. Recommend preserving both entries, flagging the conflict and letting a manager reconcile it with a reason. Ask who may resolve conflicting entries. Then review corrections, missing phones and offline access duration.
 
 ## Where we stopped
 
+- [Development setup](tasks/2026-12-20-development-signup.md) on `fix/development-signup` stops sign-in before a request to the example host. All 42 local Flutter tests passed. Live account creation remains untested.
 - [Decision 0007](docs/adr/0007-online-joining.md) settles joining for [shared sessions](docs/adr/0006-shared-activity-sessions.md). Everyone joins online and prepared phones can continue offline. [First-time offline joining](docs/plans/nice-to-haves.md) is deferred. Use the [four starting formats](docs/features/activities.md#ways-to-enter-a-result) and refine them as activities are built.
 - Gerrit chose [group movements](docs/adr/0004-group-movements.md) and [family trees](docs/adr/0005-cattle-parentage.md). The [phone flow](docs/architecture/overview.md#groups-and-family-trees) and [data model](docs/architecture/data-model.md#group-and-camp-history) propose one group per animal, one camp per group and optional dam and sire links. The [examples](docs/architecture/mvp-review.md#a-camp-move-before-weighing) are design checks. No SQL or app feature was added.
 - The [decision index](docs/adr/README.md) separates agreed business and manager scope from proposed roles and sync. Build approval covers the [local Activities MVP](docs/features/activity-mvp.md) and the local phone demo. This review does not authorise a hosted database change or a release.

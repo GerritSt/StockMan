@@ -40,6 +40,12 @@ Open Run and Debug, select **StockMan - Demo** and press **F5**. Allow time for 
 
 Open **StockMan.code-workspace**. Opening its parent folder skips the launch settings and can leave Flutter looking for an unflavoured APK. Stop debugging with **Shift + F5** before switching. Both launches run `lib/main.dart` in debug mode. Development is listed first. VS Code can remember your last choice. The two apps can coexist. If Android reports a signature conflict, stop and back up records before considering removal.
 
+### Development sign-in
+
+If you see **Development needs setup**, stop the app. The example file uses a deliberately invalid host. In the ignored `stockman/.env` file set `SUPABASE_URL` to the development project origin and `SUPABASE_ANON_KEY` to the matching publishable key. Use an active development project with the app schema. Keep secret and service-role keys out of the client. The separate sync experiment has a different schema.
+
+Rebuild with **StockMan - Development** and **F5**. Hot reload does not replace the settings bundled in the APK. The startup check catches missing and example values. Server reachability, valid keys, email confirmation and profile access still require a live test.
+
 ### Try the demo
 
 1. Choose **Johan** for full access. Open **Sample Farm / Ridge** and check that 0017 and 17 are distinct. Edit an animal. Try adding a farm and camp from Profile. Use a sample location in place of online maps. Reload the herd list after changing locations.
