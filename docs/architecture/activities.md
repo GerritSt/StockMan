@@ -29,9 +29,11 @@ The local MVP is in development. The [shared session requirement](../adr/0006-sh
 
 ## Joining and finishing a shared session
 
-**Proposed first workflow.** Start one session under a farm. The creator is the first participant. List open sessions only for permitted members. Show the group number, farm, date, jobs and organiser to disambiguate them. Joining rechecks the current farm grant and recording capability and attaches the member and device to the existing session ID. Rejoining from the same device resumes the same work. Opening a read-only report never registers a recording device.
+**[Agreed boundary](../adr/0007-online-joining.md).** Everyone joins online. Prepared participants can continue offline. The following workflow is proposed.
 
-Before losing coverage, download the confirmed roster, pinned templates, setup and accepted results. Mark a phone ready only after verifying the full snapshot. Offline entry requires that prepared copy and valid cached authority. A new phone without a prepared copy cannot join until connected in this proposal. Keep the [access rules](access.md) separate from session participation.
+Start one shared session under a farm while connected. The creator is the first participant. List open sessions only for permitted members. Show the group number, farm, date, jobs and organiser to disambiguate them. Joining rechecks the current farm grant and recording capability and attaches the member and device to the existing session ID. Retrying the same join after a lost response resumes the same registration. Opening a read-only report never registers a recording device.
+
+Before losing coverage, download the confirmed roster, pinned templates, setup and accepted results. Mark a phone ready only after verifying the full snapshot. Offline entry requires that prepared copy and valid cached authority. A first join, device change or incomplete download requires a connection. Show "Connect to join" or "Reconnect to finish download" as appropriate. Reopening a prepared session on the same phone under the same account uses the local copy without a new join. Keep the [access rules](access.md) separate from session participation.
 
 One person can capture several jobs. Two people can focus on different jobs or divide one list. Give each phone its own selected animal and job. A selection on one phone must never silently advance the other phone. Show the recorder and last sync time for each job. Connected phones receive accepted changes. When disconnected, distinguish local saves, last known results and unknown remote progress. Agree who covers which animals before splitting the work. Never assume an unseen result means the action did not happen.
 
@@ -39,7 +41,7 @@ One person can capture several jobs. Two people can focus on different jobs or d
 
 ## Input formats and activity rules
 
-The proposed [input formats](../features/activities.md#ways-to-enter-a-result) describe fields. The activity type defines what those answers mean. Keep session setup, per-animal answers and the resulting operation separate. Each template version declares which fields are shared, which apply per animal and which are required. A blank is outstanding. Skips and corrections have their own reason and author.
+The four [initial input formats](../features/activities.md#ways-to-enter-a-result) describe fields. Adjust them as activities are built, retaining support for earlier template versions. The activity type defines what those answers mean. Keep session setup, per-animal answers and the resulting operation separate. Each template version declares which fields are shared, which apply per animal and which are required. A blank is outstanding. Skips and corrections have their own reason and author.
 
 | Field | Current Flutter example | Shared design |
 | --- | --- | --- |

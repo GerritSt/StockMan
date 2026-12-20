@@ -40,9 +40,9 @@ The agreed product direction includes group movements and family trees. These ar
 
 ## Shared activity requirement
 
-A farmer starts a session for Group 1. A second authorised member joins from another phone. They can record different activities for the same animal or divide one activity between them. A solo farmer can do the same work on one phone. See [the proposed workflow](../features/activities.md#one-session-on-two-phones).
+A farmer starts a shared session for Group 1 while connected. Each additional member joins online from their own phone. Once prepared, each phone can continue recording without signal. They can record different activities for the same animal or divide one activity between them. A solo farmer can do the same work on one phone. See [the proposed workflow](../features/activities.md#one-session-on-two-phones).
 
-**Acceptance example.** Prepare both phones, disconnect, save a weight and a vaccination for 0017 on different phones, then reconnect in either order. Both results must survive with the right recorder and count once in their respective jobs. A replay must leave totals unchanged. Two independent claims for one task require review. A missing phone keeps the final report provisional.
+**Acceptance example.** Try joining the second phone without signal. It must prompt for a connection. Join online, finish preparing both phones, disconnect, save a weight and a vaccination for 0017 on different phones, then reconnect in either order. Both results must survive with the right recorder and count once in their respective jobs. A replay must leave totals unchanged. Two independent claims for one task require review. A missing phone keeps the final report provisional.
 
 ## Trial boundaries
 

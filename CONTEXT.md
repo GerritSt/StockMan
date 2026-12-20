@@ -13,10 +13,10 @@
 | Family tree | Relationships between cattle independent of location and owner. Proposed direct links are dam and sire where known. See [0005](docs/adr/0005-cattle-parentage.md). |
 | Observation | One actual measurement or action. Two identical readings can be genuine. A retry of one observation must never create another. |
 | Activity type | What the result means and which checks, permissions and effects it requires. |
-| Input format | How someone answers. Proposed formats are tick, number with unit, choice and text. Several activities can share the same format. |
+| Input format | How someone answers. Start with a tick list, measurement with unit, choice or short text. Several activities can share the same format. |
 | Template | A named, editable setup for one activity. A job keeps the revision it started with. |
 | Job | One run of an activity with its own list, shared details, results and progress. |
-| Activity session (field session) | One pass with one or more independent jobs. Farm members can join and work together in the [shared design](docs/adr/0006-shared-activity-sessions.md). The current app works on one phone. |
+| Activity session (field session) | One pass with one or more independent jobs. Members [join online](docs/adr/0007-online-joining.md) and can keep recording offline once prepared. The current app works on one phone. |
 | Participant | An authorised member who joins a particular session. Each result retains its own recorder. |
 | Local save / acknowledgement | The Activities MVP saves on one device. An acknowledgement from the server is separate and still proposed. |
 

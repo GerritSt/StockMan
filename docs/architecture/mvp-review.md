@@ -60,6 +60,9 @@ Use the steps from the [shared session walkthrough](../features/activities.md#on
 
 | Rehearsal | Expected result |
 | --- | --- |
+| B tries to join without signal | Ask B to connect. No local participant or second session is created. |
+| B loses signal during download | Keep B unready. Reconnect, retry the same registration and finish downloading the confirmed list. |
+| B restarts offline after preparation | The same authorised recorder can resume the prepared session and see saved results without joining again. |
 | Weigh 0017 on A, confirm vaccination on B, reconnect in either order | Both entries survive with their original recorders. Each job counts 0017 once. |
 | Retry A after losing its receipt | The weight appears once. The vaccination is untouched. |
 | Both phones independently tick vaccination for 0017 | Flag conflicting entries, preserve both and ask what happened. No automatic second dose or duplicate credit. |
@@ -86,7 +89,6 @@ The [current register](../features/activity-mvp.md#look-up-an-animal) illustrate
 
 | Decision | Proposed starting point | What would change it |
 | --- | --- | --- |
-| When can a member join? | Join and download the session before leaving coverage. Joined phones can keep recording offline. | First-time joining without a connection would need a separate way to verify access and exchange the same list. |
 | What follows a move? | Keep one animal ID across farms of the same business. Record dated departures and arrivals. Filter past results by the farm where they happened. | A sale to another business needs an explicit handover with agreed fields. A move alone must never grant access to the previous farm's private records. |
 | Who fixes an error? | Recorder may correct an open job with a reason. Manager handles a locked job by appending an amendment. | For concurrent edits require the expected predecessor. Keep competing changes for review. |
 | What must survive loss of signal? | Prepare a named farm and its confirmed working list before leaving coverage. Show the last successful refresh. | Agree how many days a device may remain authorised offline. Keep pending work recoverable if access expires. Do not silently upload it as another user. |

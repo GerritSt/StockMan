@@ -16,11 +16,11 @@ For what works in the current Flutter build, see [the MVP walkthrough](activity-
 
 ## One session on two phones
 
-**Design for review.** The current app supports several jobs on one phone. Joining from a second phone is planned.
+**Agreed for shared sessions.** Everyone joins while connected. Once prepared, each phone can keep recording without signal. The current app supports several jobs on one phone. Joining from a second phone is planned.
 
-1. **Start.** At Ridge, choose Group 1, confirm 100 animals and select Weigh and Vaccinate. Enter the product and batch once. Leave Vaccinate off for a weighing-only day.
-2. **Join.** A second member opens the farm's active sessions, checks the group, date and organiser, then taps **Join**. Both phones show the same confirmed list. The first recorder opens Weigh and the second opens Vaccinate. A solo recorder can keep both open.
-3. **Prepare for no signal.** While connected, check that both phones show **Ready offline**. Agree who records each job. If the team splits one job, divide the animals before going offline.
+1. **Start online.** At Ridge, choose Group 1, confirm 100 animals and select Weigh and Vaccinate. Enter the product and batch once. Leave Vaccinate off for a weighing-only day.
+2. **Join while connected.** A second member opens the farm's active sessions, checks the group, date and organiser, then taps **Join**. Both phones show the same confirmed list. The first recorder opens Weigh and the second opens Vaccinate. A solo recorder can keep both open.
+3. **Prepare for no signal.** Check that both phones show **Ready offline** before leaving coverage. If a download stops, reconnect and finish it first. Agree who records each job. If the team splits one job, divide the animals before going offline.
 4. **Record.** Each recorder checks the animal at their station. On phone A, save 348.5 kg for 0017. On phone B, confirm the vaccination for 0017 only after the work is done. Each sees their own save immediately. Show the last update time for the other phone. A blank on a disconnected phone cannot tell the team whether a dose was given.
 5. **Finish.** Each recorder finishes their part and syncs. The organiser checks missing entries, skips and conflicts before closing. Keep a waiting phone visible. Never mark the whole session complete from one phone's tally.
 
@@ -37,7 +37,7 @@ Two weights and two confirmations leave **three animals** with work outstanding.
 
 ## Ways to enter a result
 
-Start with four formats. A template can combine them and ask for common details once.
+These four formats are the agreed starting point. Refine them as each activity is built. A template can combine formats and ask for common details once.
 
 | Format | Example at the crush | What to save |
 | --- | --- | --- |
@@ -109,7 +109,7 @@ Only the first three and custom informational records are in the sample. Some fu
 
 ## Decisions to test with the recorder
 
-- Can both people join before they lose signal, or does someone first arrive at the kraal without coverage?
+- Can each person tell when their phone is ready? Try to join without signal, reconnect and join, then reopen the prepared session offline. [Joining offline](../plans/nice-to-haves.md) is deferred.
 - Can the team identify which person is responsible for each job during a signal loss? Try a handover and check for duplicate entries.
 - Does every animal need every job? The demo assumes yes. In a real mixed group, confirm each job's eligible list before starting. Show excluded animals as outside that job, distinct from skips.
 - When a batch changes, is stopping for a second job too slow? Test a clearly confirmed change for the next animal, preserving the batch on existing records.

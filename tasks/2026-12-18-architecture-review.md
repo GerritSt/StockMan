@@ -22,8 +22,10 @@ The [farm example](../docs/product/field-decisions.md), [application proposal](.
 
 **20 December 2026, shared work.** Gerrit chose numbered groups and concurrent recording in a joinable session containing one or more activities. [Decision 0006](../docs/adr/0006-shared-activity-sessions.md) records the scope. The [two-phone example](../docs/features/activities.md#one-session-on-two-phones) and [technical design](../docs/architecture/activities.md) propose four input formats, offline preparation and reconciliation. Multi-device joins and conflict handling still need implementation and device tests.
 
+**20 December 2026, joining and formats.** [Decision 0007](../docs/adr/0007-online-joining.md) confirms online joining, offline continuation and four starting input formats that can evolve during implementation. Moved [offline joining](../docs/plans/nice-to-haves.md) to later ideas. Added review cases for a failed join, a partial download and an offline restart.
+
 ## Remaining review
 
-- Confirm whether a member must first join without signal. Rehearse [two phones and one list](../docs/architecture/mvp-review.md#two-phones-one-list) and check the owner reports.
+- Rehearse [two phones and one list](../docs/architecture/mvp-review.md#two-phones-one-list) and check the owner reports.
 - Settle corrections, transfer visibility and offline access using the [four-animal example](../docs/architecture/mvp-review.md#start-at-the-crush). Trace one correction into totals and the forecast.
 - Record agreed outcomes and unresolved risks in the relevant designs. Check the [transition plan](../docs/architecture/transition.md) before proposing a separate migration task.

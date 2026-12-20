@@ -84,7 +84,7 @@ Keep each feature's widgets, controller, domain rules and repository interface t
 
 ### Shared activity sessions
 
-[Decision 0006](../adr/0006-shared-activity-sessions.md) adds group numbers and joinable sessions. Display the group number within the selected farm. The organiser creates one session. Other authorised members select it from active sessions and join on their own phones. Each person can focus on one job or switch between jobs. Keep animal selection local to the operator. The [proposed workflow](activities.md#joining-and-finishing-a-shared-session) requires each phone to join and prepare before going offline. Show local and shared progress separately until every phone has reconciled.
+[Decision 0006](../adr/0006-shared-activity-sessions.md) adds group numbers and joinable sessions. Display the group number within the selected farm. The organiser creates one session. Other authorised members select it from active sessions and join on their own phones. Each person can focus on one job or switch between jobs. Keep animal selection local to the operator. [Decision 0007](../adr/0007-online-joining.md) requires everyone to join online. Each prepared phone can [resume offline](activities.md#joining-and-finishing-a-shared-session). Show local and shared progress separately until every phone has reconciled.
 
 The [activity design](activities.md) keeps several independent jobs in a session. Each job pins a template revision and an eligible list. The [trial](../features/activities.md) runs separately from the app. Preserve typed domain handlers for anything that changes farm state.
 
@@ -96,7 +96,7 @@ The [activity design](activities.md) keeps several independent jobs in a session
 | Change group | `transferMembers(animalIds, fromGroup, toGroup, asOf, revisions)` | Selected IDs, both groups and their camps, updated counts |
 | Open family | `familyOf(scope, animalId)` | Permitted direct parents and offspring by stable ID |
 | Start a session | `startSession(scope, selection, jobs)` | Authorised farm, location context, start mode, list or target if supplied, selection time and sync status |
-| Join | `joinSession(sessionId, deviceId)` | Membership, permitted jobs, verified list and setup, participant identity and offline readiness |
+| Join online | `joinSession(sessionId, deviceId)` | Membership, permitted jobs, verified list and setup, participant identity and offline readiness |
 | Finish my part | `finishDevice(sessionId, deviceId, finalSequence)` | Outstanding receipts, rejected entries and other devices still recording |
 | Scan or type 0017 | `resolveIdentifier(scope, value, asOf)` | Matching active assignments, animal ID, camp, last accepted weight |
 | Save 348.5 kg | `recordWeight(job, animal, grams, eventId)` | Local event, actor, original farm, observed time, pending status |

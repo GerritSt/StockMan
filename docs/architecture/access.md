@@ -30,7 +30,7 @@ For the MVP, external owners receive a report from the manager without a StockMa
 
 ## Joining an activity session
 
-Show active sessions only within the selected authorised farm. A member with recording permission can join. A reader can review permitted results without becoming a recorder. Joining does not expand a person's farm access or give them permission to correct another person's work. Check each upload and any closure against current permissions. Keep the original recorder visible when another member takes over.
+Show active sessions only within the selected authorised farm. A member with recording permission joins while connected. A prepared phone can resume offline within its authorised period. A reader can review permitted results without becoming a recorder. Joining does not expand a person's farm access or give them permission to correct another person's work. Check each upload and any closure against current permissions. Keep the original recorder visible when another member takes over.
 
 ## Groups and relatives
 
