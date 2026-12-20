@@ -12,13 +12,21 @@ updated: 2026-12-20
 
 ## A camp move before weighing
 
-**Open design question.** Yesterday the farmer weighed 0017 in Ridge camp. Today 0017 moves to River camp on the same farm. The farmer still wants to find the spring weaners and prepare a vaccination list. Should 0017 stay on that list after the move? Is there a real job where it also belongs to a second group at the same time?
+Yesterday a farmer weighed 0017 at 348.5 kg in Ridge and confirmed a vaccination list that included this calf. The vaccination is still outstanding. At 09:00 today the farmer moves 0017 to River on the same farm.
 
-The [herd loader](../../stockman/lib/src/herd/herd_repository.dart) checks farm and camp for each animal. The [cattle model](../../stockman/lib/src/models/cattle_profile.dart) has one optional group label. A session starts from a camp list. Check [local history](../../stockman/lib/src/features/activities/animal_history.dart) before changing how animals are selected.
+| Farmer opens | Proposed result after the move |
+| --- | --- |
+| Current stock | Ridge drops from 60 to 59 and River rises from 40 to 41. The farm still has 100 animals. The owner stays the same. |
+| Yesterday's weighing | Ridge still shows 0017 at 348.5 kg, even if the phone uploads that reading after 09:00. |
+| Confirmed vaccination job | Keep 0017 outstanding. Show River as the current camp once refreshed. A move cannot record a dose or a skip. |
+| New Ridge job | Leave 0017 out of the new camp selection. Keep the previous job intact. |
+| Spring weaners across the farm | Find 0017 by its label and show River. Confirm a fresh list for each new job. |
 
-**Recommended first step.** Give each active animal one current physical camp. Record a dated move and keep yesterday's roster and weight in Ridge. Moving camps leaves ownership unchanged. Start with a label for the weaners if that is enough. Only add separate group memberships if a real list must follow animals across camps, overlap another group or be reconstructed for a past date. Confirm which terms farmers use for camp and paddock.
+**Open decision.** Would one current camp, a spring weaner label and a fixed list for each confirmed job cover the work? Start there unless the farmer needs to maintain several reusable groups at once. For example, the farmer might need to keep a sale shortlist across camps for several months while 0017 remains a spring weaner.
 
-Trace the answer through [selection on the phone](overview.md), [placement and group history](data-model.md) and [farm permissions](access.md). Check that a worker can find 0017 in River, the current farm total counts it once and yesterday's Ridge report is unchanged. Then review ownership, the working list and corrections below before proposing SQL.
+**What works today.** The [herd loader](../../stockman/lib/src/herd/herd_repository.dart) checks one farm and camp. The [cattle model](../../stockman/lib/src/models/cattle_profile.dart) carries one optional group label. [Local history](../../stockman/lib/src/features/activities/animal_history.dart) uses farm and animal IDs. The [register tests](../../stockman/test/activity_register_test.dart) simulate a different camp and tag in a later session and retain the earlier reading and unfinished work after restart. They do not perform a move, refresh a saved list with a new location or verify shared reports.
+
+Trace the decision through [phone selection](overview.md), [placement history](data-model.md) and [farm permissions](access.md). Rehearse a stale phone and a second farm with the same tag. The operator must be able to identify which farm and refresh time the displayed location comes from.
 
 ## One camp, two owners
 

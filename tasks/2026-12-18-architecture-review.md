@@ -16,6 +16,8 @@ Acceptance requires a farmer-readable walkthrough, two linked designs, a worked 
 
 The [farm example](../docs/product/field-decisions.md), [application proposal](../docs/architecture/overview.md) and [database proposal](../docs/architecture/data-model.md) are on development. The [decision index](../docs/adr/README.md) records the business account and managed cattle scope. Implementation details remain open.
 
+**20 December 2026.** Traced the [camp move](../docs/architecture/mvp-review.md#a-camp-move-before-weighing) through the camp loader, saved roster and local animal history. All four [register tests](../stockman/test/activity_register_test.dart) passed locally on development at `dd719a5`. A simulated change of camp and tag preserves outstanding work after restart. The table describes proposed behaviour for a real move. The farmer's choice of reusable lists remains open.
+
 ## Remaining review
 
 - Follow an animal through the [camp move](../docs/architecture/mvp-review.md#a-camp-move-before-weighing) and the mixed-owner session. Establish which lists the farmer needs.

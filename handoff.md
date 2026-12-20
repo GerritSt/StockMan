@@ -4,7 +4,7 @@
 
 ## Start here
 
-Resume the [architecture review task](tasks/2026-12-18-architecture-review.md) at [a camp move before weighing](docs/architecture/mvp-review.md#a-camp-move-before-weighing). Walk Gerrit through animal 0017 moving from Ridge to River. Recommend the simplest way to keep yesterday's report accurate and ask which working lists should still include 0017 today. Use the answer to update the [application](docs/architecture/overview.md) and [database](docs/architecture/data-model.md) drafts before proposing SQL.
+Resume the [architecture review task](tasks/2026-12-18-architecture-review.md) at the [Ridge to River example](docs/architecture/mvp-review.md#a-camp-move-before-weighing). The open choice is whether 0017 needs several reusable groups across camps. The recommendation is one current camp, a spring weaner label and a fixed list for each confirmed job. A move would keep yesterday's weight in Ridge and leave vaccination outstanding. Record Gerrit's answer in the [application](docs/architecture/overview.md) and [database](docs/architecture/data-model.md) drafts, then review the mixed-owner session.
 
 ## Where we stopped
 
