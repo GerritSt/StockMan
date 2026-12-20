@@ -3,7 +3,7 @@ title: Who can work on each farm?
 summary: Review the proposed roles against a two-farm business and a shared phone.
 status: draft
 share: true
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 # Who can work on each farm?
@@ -27,6 +27,12 @@ One business runs North and South. Another runs East. All three have a cow tagge
 Each farm assignment must belong to an active business membership. A manager can work for more than one business through separate memberships. Changing the selected business must also switch the cached lists, drafts and pending uploads. A manager leaving one business keeps only their other authorised access.
 
 For the MVP, external owners receive a report from the manager without a StockMan login. A farm-wide reader role would expose other people's cattle. Test that each owner's file contains only their own animals, including when tags repeat. Until that filter exists, keep mixed-herd exports internal.
+
+## Groups and relatives
+
+A group stays within its farm. Check permission on both groups when moving an animal and verify the destination camp before moving a whole group. A change of group or camp leaves ownership and access unchanged.
+
+When showing family trees, apply farm permissions to every relative. A link to a bull on another farm does not grant access to that farm. Test that a restricted user cannot find hidden relatives by searching, counting offspring or exporting the tree.
 
 ## Decisions for the founders
 

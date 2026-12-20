@@ -3,7 +3,7 @@ title: Activities at the kraal
 summary: Pick the work once, identify each animal once and review each result separately.
 status: draft
 share: true
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 # Activities at the kraal
@@ -65,10 +65,11 @@ For the product, propose that a farm manager can publish and retire templates. A
 | Vaccinate | Product and batch for the sample job | Explicit confirmation or skip | A blank, a plan or presence in the list cannot create a treatment record. This example tests the interaction. A complete treatment register needs further design. |
 | Check tags | Choice of outcomes | Readable or Replace tag | A finding leaves animal identity unchanged. |
 | Count | List, headcount target or open tally | Identified sighting or a separate anonymous count | Only verified lists can identify who is missing. |
-| Move cattle | Source and destination | Confirm selection and exceptions | Preview both camp totals. Recheck current location and change placement atomically. |
+| Move group | Group, destination camp and effective time | Confirm members and headcount | Preview both camp totals. Check the group still has the same members before moving it. |
+| Change group | Source and destination groups and effective time | Select cattle and check the destination camp | Preview both group totals. Camp totals change only if the groups are in different camps. |
 | Wean | Group and effective date | Calf, dam link if known, optional measured weight | Preserve parentage and distinguish weaning from weighing. |
 | Pregnancy check | Date and recorder | Explicit result and follow-up | Keep unknown distinct from a negative result. |
-| Birth | Date and location | Dam and zero or more calf outcomes | Handle twins and provisional identity. This requires a dedicated flow. |
+| Birth | Date and location | Cow giving birth and zero or more calf outcomes | Handle twins and provisional identity. This requires a dedicated flow. |
 
 Only the first three and custom informational records are in the sample. Some future jobs involve a group or create other animals. Reuse the session and review mechanics without forcing every event into one animal form.
 

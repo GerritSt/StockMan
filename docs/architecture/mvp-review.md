@@ -12,21 +12,31 @@ updated: 2026-12-20
 
 ## A camp move before weighing
 
-Yesterday a farmer weighed 0017 at 348.5 kg in Ridge and confirmed a vaccination list that included this calf. The vaccination is still outstanding. At 09:00 today the farmer moves 0017 to River on the same farm.
+**Agreed direction.** [Cattle belong to groups and groups move between camps](../adr/0004-group-movements.md). The examples below test the proposed rule of one group per animal and one camp per group at a time. All records are invented.
 
-| Farmer opens | Proposed result after the move |
-| --- | --- |
-| Current stock | Ridge drops from 60 to 59 and River rises from 40 to 41. The farm still has 100 animals. The owner stays the same. |
-| Yesterday's weighing | Ridge still shows 0017 at 348.5 kg, even if the phone uploads that reading after 09:00. |
-| Confirmed vaccination job | Keep 0017 outstanding. Show River as the current camp once refreshed. A move cannot record a dose or a skip. |
-| New Ridge job | Leave 0017 out of the new camp selection. Keep the previous job intact. |
-| Spring weaners across the farm | Find 0017 by its label and show River. Confirm a fresh list for each new job. |
+Yesterday Ridge held 20 Spring Weaners, including 0017, and 40 animals in the Cows group. River held 40 Finishers. The farmer weighed 0017 at 348.5 kg in Ridge and confirmed a vaccination list for the 20 weaners. The dose for 0017 is still outstanding.
 
-**Open decision.** Would one current camp, a spring weaner label and a fixed list for each confirmed job cover the work? Start there unless the farmer needs to maintain several reusable groups at once. For example, the farmer might need to keep a sale shortlist across camps for several months while 0017 remains a spring weaner.
+| Today | Ridge | River | Farm | Where to find 0017 |
+| --- | ---: | ---: | ---: | --- |
+| Before 09:00 | 60 | 40 | 100 | Spring Weaners in Ridge |
+| 09:00. Move Spring Weaners to River | 40 | 60 | 100 | Spring Weaners in River |
+| 10:00. Transfer 0017 to Finishers | 40 | 60 | 100 | Finishers in River |
+
+At 10:00 the groups in River have 19 and 41 animals. A new Spring Weaners job starts with 19. Yesterday's vaccination list still expects 20 and shows 0017 outstanding. Yesterday's weight still belongs to Ridge even if the phone uploads it at noon. The owner stays the same.
+
+**Try the opposite order.** If 0017 must stay in Ridge, transfer it to the Cows group in Ridge before moving Spring Weaners. The move now takes 19, leaving 41 in Ridge and 59 in River. A second phone that prepared a move for 20 must refresh and confirm the changed count.
+
+## Follow a family
+
+[Family trees](../adr/0005-cattle-parentage.md) should work even when relatives are in different groups. In this proposed example 0017 has a known dam 0042 and an unknown sire. The dam of 0042 is 0081. From 0017, follow 0042 to see 0081 as the maternal grandmother. From 0042, open offspring to find 0017 after both moves. Add a confirmed sire later without changing either movement or the birth record.
+
+Try a replacement tag, two calves with the same dam and a parent outside the viewer's access. Verify that a loop such as assigning 0017 as a parent of 0081 is rejected. See [family links](data-model.md#family-links).
+
+## Current limits
 
 **What works today.** The [herd loader](../../stockman/lib/src/herd/herd_repository.dart) checks one farm and camp. The [cattle model](../../stockman/lib/src/models/cattle_profile.dart) carries one optional group label. [Local history](../../stockman/lib/src/features/activities/animal_history.dart) uses farm and animal IDs. The [register tests](../../stockman/test/activity_register_test.dart) simulate a different camp and tag in a later session and retain the earlier reading and unfinished work after restart. They do not perform a move, refresh a saved list with a new location or verify shared reports.
 
-Trace the decision through [phone selection](overview.md), [placement history](data-model.md) and [farm permissions](access.md). Rehearse a stale phone and a second farm with the same tag. The operator must be able to identify which farm and refresh time the displayed location comes from.
+Review the proposed rules in [phone selection](overview.md), [placement history](data-model.md) and [farm permissions](access.md). Rehearse a stale phone and a second farm with the same tag. The operator must be able to identify which farm and refresh time the displayed location comes from.
 
 ## One camp, two owners
 

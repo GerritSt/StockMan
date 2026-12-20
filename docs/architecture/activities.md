@@ -3,7 +3,7 @@ title: Extending cattle activities
 summary: Versioned forms, per-job outcomes and typed effects within a shared field session.
 status: draft
 share: false
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 # Extending cattle activities
@@ -42,7 +42,7 @@ The local MVP is in development. The shared architecture remains a proposal. Rea
 
 **A farm adds an informational activity.** Use a supported form such as confirmation, text or a single choice. Set its label, options, shared prompt and optional per-animal note. Preview, publish and reuse the existing informational handler. Store typed answers with bounded size and stable field IDs. No arbitrary scripts, formulas or table names are allowed. A farm label such as “Move” cannot alter a camp. Prevent confusing imitations of managed operations in the production editor.
 
-**A developer adds a new operation.** For a camp move, register a location picker and move handler, capability, validated command, server transaction and result projection. Check both camps and current placement. Add integration tests for a stale destination, a conflicting move, retry and access loss. Migration may be necessary for a genuinely new domain effect. Existing activity forms and rendering should not need edits.
+**A developer adds a new operation.** For [group movements](../adr/0004-group-movements.md), provide separate handlers for moving a group to another camp and transferring selected animals to another group. Check both locations, current membership, permissions and group revisions before committing the previewed change. Add integration tests for a stale destination, a conflicting move, retry and access loss. Migration may be necessary for a genuinely new domain effect. Existing activity forms and rendering should not need edits.
 
 **An owner revises a template.** Keep the type fixed. Save a new version with optimistic concurrency on the parent revision. New jobs use the new version. Earlier sessions use their frozen one, including offline and after retirement. Never change the meaning of a stored code. Add a new code or type instead. Reusing a session copies template identities and order only. Require fresh setup values and explicit list confirmation.
 

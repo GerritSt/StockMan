@@ -9,7 +9,8 @@
 | Farmer | Initially a commercial beef farmer. The operator recording a job and the buyer may be different people. |
 | Farm / camp | A farm contains camps. A camp is a location within one farm. The app opens the only available location or asks the operator to choose. |
 | Animal / cattle | One animal is a row in `cattle`. Use the stable ID for references. Keep the ear tag as text including leading zeros. A tag is a lookup value. |
-| Group | A label in today's client. A managed group is still proposed. |
+| Group | Cattle move between groups. Groups move between camps on a farm. The current client has only a label. See [0004](docs/adr/0004-group-movements.md). |
+| Family tree | Relationships between cattle independent of location and owner. Proposed direct links are dam and sire where known. See [0005](docs/adr/0005-cattle-parentage.md). |
 | Observation | One actual measurement or action. Two identical readings can be genuine. A retry of one observation must never create another. |
 | Activity type | Record or operation with defined meaning and permissions. |
 | Template | A named, editable setup for one activity. A job keeps the revision it started with. |

@@ -40,8 +40,13 @@ erDiagram
   CATTLE_OWNER ||--o{ OWNERSHIP_PERIOD : holds
   ANIMAL ||--o{ OWNERSHIP_PERIOD : has
   ANIMAL ||--o{ IDENTIFIER : wears
-  ANIMAL ||--o{ PLACEMENT : occupies
-  CAMP ||--o{ PLACEMENT : locates
+  FARM ||--o{ CATTLE_GROUP : manages
+  ANIMAL ||--o{ GROUP_MEMBERSHIP : joins
+  CATTLE_GROUP ||--o{ GROUP_MEMBERSHIP : includes
+  CATTLE_GROUP ||--o{ GROUP_PLACEMENT : occupies
+  CAMP ||--o{ GROUP_PLACEMENT : hosts
+  ANIMAL ||--o{ PARENT_LINK : offspring
+  ANIMAL ||--o{ PARENT_LINK : parent
   FARM ||--o{ FIELD_SESSION : hosts
   FIELD_SESSION ||--|{ JOB : includes
   TEMPLATE_REVISION ||--o{ JOB : configures
@@ -64,23 +69,43 @@ Use UUIDs for stable IDs, including IDs created offline. Every tenant-owned row 
 | cattle_owners | Business, owner ID, person or organisation, display name, optional reference to the operating business | Owner records are scoped to the register. No sign-in or permission follows from this link. |
 | ownership_periods | Business, animal, owner, effective start and optional end, recorder, recorded time | Proposed single owner at a time. Enforce non-overlapping half-open intervals per animal and same-business references. Keep unresolved imports visibly unassigned. |
 | identifiers | Animal ID, kind, display value, normalised lookup value, valid interval | Store tags as text. Confirm whether different owners use the same tag on one farm. Until the scope is agreed, preserve leading zeros, show all matches and require explicit animal selection. Enforce non-overlapping assignments within the agreed scope. |
-| placements, movements | Animal, source, destination, effective interval, actor, revision | One open placement per active animal. Use half-open intervals. No overlapping stays. Each camp belongs to the stated farm. |
+| cattle_groups | Group ID, farm, name, status, revision | Use a stable key within the farm. A rename preserves history. Retire only after moving all members. |
+| group_memberships | Animal, group, valid from and until, actor, change ID | One active group per active animal. No overlapping memberships for the same animal. |
+| group_placements | Group, camp, valid from and until, actor, change ID | One camp per active group. Many groups can occupy the same camp. No overlapping placements for a group. |
+| parent_links | Child ID, parent ID, role, source, recorder, recorded time, superseded link | One current known parent per child and role. Validate both ends and ancestry. Keep previous versions. |
 | field_sessions, activity_templates, activity_template_versions | Session, farm, business, template, revision, field schema | [Draft activity design](activities.md). Group jobs within one farm. Retain published revisions for old sessions. |
-| jobs, roster_items | Job ID, session, order, template revision, setup snapshot, type, farm, start, cutoff, state, list mode, target count, list source and time, animal, skip reason | A confirmed list freezes unique same-farm IDs, even if empty. Count mode requires a nonnegative integer target. Open mode has neither. Only list mode permits roster rows. Validate the selected mode and membership atomically at start. Never reconstruct the list from current placement. |
-| observations | Event ID, animal, placement, optional job, actor, effective and receipt times, source, type, supersedes, reason | Preserve the farm at occurrence. Validate the placement and job scope at the effective time. One accepted successor per revision. Keep the original. |
+| jobs, roster_items | Job ID, session, order, template revision, setup snapshot, type, farm, start, cutoff, state, list mode, target count, list source and time, animal, original tag, group and camp snapshot, skip reason | A confirmed list freezes unique same-farm IDs, even if empty. Count mode requires a nonnegative integer target. Open mode has neither. Only list mode permits roster rows. Validate the selected mode and membership atomically at start. Never reconstruct the list from current placement. |
+| observations | Event ID, animal, membership and group placement at observation, optional job, actor, effective and receipt times, source, type, supersedes, reason | Preserve the farm at occurrence. Validate the placement and job scope at the effective time. One accepted successor per revision. Keep the original. |
 | weights | Event ID, integer grams, original unit and raw reading reference | One positive weight per weighing event. No uniqueness on animal, date or value. |
 | command_receipts | Actor, command ID, canonical payload digest, outcome, event ID, revision, receipt time | Unique business and command ID. Authorise before returning a previous result. |
 | files, equipment_readings | Private object key, upload state, linked event, device ID, source reading ID | Check scope on file access. Deduplicate by stable device and source ID when available. Ambiguous matches wait for a person. |
 
-**Later extensions.** Store treatment details in typed rows linked to observations. Keep recorded schedules separate from completed work. Link pregnancy checks, calving outcomes and zero or more calves to the dam. If the [camp move example](mvp-review.md#a-camp-move-before-weighing) requires overlapping groups, consider dated group memberships within the permitted scope. Keep physical placement separate. Model purchases, births, sales and deaths as effective-dated lifecycle events. A sale closes a placement. No automatic disclosure of business history to a buyer.
+### Group and camp history
+
+[Decision 0004](../adr/0004-group-movements.md) makes the group the unit of camp placement. For an animal at time T, find the membership covering T, then the placement of that group covering T. Both intervals include their start and exclude their end. At exactly 09:00 the [example group](mvp-review.md#a-camp-move-before-weighing) is in River. A late upload for yesterday still resolves to Ridge. Preserve the recorded IDs and display values for past reports. Flag conflicting or missing history for review.
+
+A whole-group move closes the group's previous stay and opens its new one. A transfer changes membership for the selected animals only. Derive the current camp from those records. Never maintain a separately editable camp on the animal. Filter by business and farm at both steps. A confirmed job freezes animal IDs independently of subsequent movements. Count each animal once at the chosen time and check for missing assignments before reporting totals.
+
+Keep ownership independent. A change of owner within the same register can leave group and camp intact. On exit close the departing animal's membership, leaving the group's placement intact. External handovers need their own access review.
+
+### Family links
+
+[Decision 0005](../adr/0005-cattle-parentage.md) requires family trees. The proposed model stores one link from child to parent for each known role (`dam` or `sire`). Omit an unknown link. Index both child and parent so the same record answers ancestry and offspring queries. Link by permanent animal ID within the same business. Membership, location and tag changes never rewrite a link.
+
+Validate permission to link both animals. Reject self-links, the same parent in both roles and any path from the proposed parent back to the child through current parent links. Serialize edits to a business's pedigree during this check so concurrent edits cannot create a cycle. Check known dates for impossible chronology. An authorised correction supersedes the previous link with a reason and rechecks the whole path. Apply read permissions at every step, including reverse lookups and counts. An inaccessible relative must reveal no identity or further relationships.
+
+The cow in a [calving](../../stockman/lib/src/models/calving.dart) records who gave birth. Keep the outcome even without a registered calf. A confirmed link can cite the calving as evidence. Never automatically turn a pregnancy, a shared camp or a birth record into genetic parentage. See the [family walkthrough](mvp-review.md#follow-a-family).
+
+**Later extensions.** Store treatment details in typed rows linked to observations. Keep recorded schedules separate from completed work. Link pregnancy checks, calving outcomes and zero or more registered calves. Model purchases, births, sales and deaths as effective-dated lifecycle events.
 
 ### Write contract
 
-1. The phone supplies an event ID, a command ID, versioned content, scope and effective time. Derive the actor from the authenticated session. Validate active membership, capability and original placement on the server. Treat source device time as evidence, never as proof of authority.
+1. The phone supplies an event ID, a command ID, versioned content, scope and effective time. Derive the actor from the authenticated session. Validate business membership, capability and the records affected by the command on the server. For field observations check the original placement. Treat source device time as evidence, never as proof of authority.
 2. Within a transaction reserve the unique command key. Concurrent identical submissions must wait for the first outcome. Compare canonical payloads including unit, actor and scope. Return the original receipt on an exact repeat. Different content under the same key produces a conflict. Do not overwrite the original.
-3. Write the observation and typed detail, affected current state and successful receipt atomically. Ensure the event type and required child row agree. A failed transaction leaves no partial weight. Track uploads independently after their parent is acknowledged.
+3. Write the command's changes and successful receipt atomically. For an observation, include its typed detail and affected current state. Ensure the event type and required child row agree. A failed transaction leaves no partial weight. Track uploads independently after their parent is acknowledged.
 4. A correction references the prior event and its expected revision, preserves the old value, records a reason and produces a new receipt. A second correction based on the same obsolete revision goes to review. A void is a reasoned change and drops the event from effective totals. The audit view still includes it.
-5. A move locks the current placement, checks the expected revision and validates both ends. Close the old interval and open the new one together. If another operator moved the animal first, show both destinations. Never resolve a move just by the latest device clock. If a late offline weight predates the move, validate the historic placement plus current permission or hold for review.
+5. For a group move, lock the group and validate its farm, destination, current placement and expected revision. Close the old placement and open the new one at the same instant. For a transfer, lock both groups in stable ID order and verify the selected memberships and both camps. Close and open the selected memberships together. Bump the affected group revisions on changes to either placement or membership. Commit the changes and receipt atomically. A retry uses the original command ID.
+6. On a stale revision, show the revised counts and locations before reconfirmation. Hold backdated changes that conflict with later history for review. Validate a late offline weight against historical membership and placement plus current permission. Never resolve competing moves by the latest phone clock.
 
 ### Queries a farmer can check
 
@@ -101,20 +126,20 @@ Compute on demand first. If storing a forecast later, keep animal, target, input
 
 - Deny access by default. Use a current membership plus the [capability matrix](access.md) on all table, function, report and storage paths. A scoped reader cannot mutate via a function. An account administrator sees only their business. Derive report rows under the caller's authority before aggregation.
 - Scope PowerSync independently to the authenticated user's authorised farms and required columns. Keep a narrow publication. Do not synchronise raw grants, administrative data or every original file to a phone. A user at the destination farm does not acquire unrestricted access to the source farm's history.
-- Start with indexes on user and active membership, membership and farm, active tag by farm and kind, animal and effective time, job and animal, and pending receipt lookup. Enforce placement and tag interval exclusions in the database. Inspect plans with realistic farm sizes before introducing partitions, rollups or a warehouse.
+- Start with indexes on user and active membership, membership and farm, active tag by farm and kind, animal and effective time, job and animal, and pending receipt lookup. Enforce membership, group placement and tag interval exclusions in the database. Inspect plans with realistic farm sizes before introducing partitions, rollups or a warehouse.
 - Keep business data separate from the collaboration hub. Rehearse revocation, account switching, concurrent transfers, cross-farm tag reuse, two same-value observations, replay, correction and restore on synthetic fixtures. The [existing tests](sync.md) prove only a subset.
 
 ### Which owner's report includes a weighing?
 
 Use the [mixed-herd example](mvp-review.md#one-camp-two-owners). Within the authorised business and farm, resolve ownership at the original observation time. A later change of owner or a correction to the recorded weight must not reassign that measurement. Use the report date for stock on hand. Flag gaps for review instead of guessing. Resolve ambiguous date-only changes before releasing owner reports.
 
-A staff change updates membership or grants. A camp move updates placement. A sale within the same register closes one ownership period and opens the next in one transaction. A handover between independent businesses needs a separate transfer agreement and scoped data copy. A manager's access alone must not permit reassignment of cattle ownership.
+A staff change updates membership or grants. A group move updates its camp placement. A sale within the same register closes one ownership period and opens the next in one transaction. A handover between independent businesses needs a separate transfer agreement and scoped data copy. A manager's access alone must not permit reassignment of cattle ownership.
 
 ### Decisions that change the schema
 
-Use the [four-animal example](mvp-review.md) to decide session ownership, movement history and correction rights. A phone's local sequence can order results within one journal only. Keep event time, correction time and server receipt separate across devices.
+Use the [four-animal example](mvp-review.md) to decide session ownership and correction rights. A phone's local sequence can order results within one journal only. Keep event time, correction time and server receipt separate across devices.
 
-Confirm the tag reuse and RFID uniqueness scope, whether an animal can be temporarily unplaced, the right to correct, what transfers with a sale, the definition of a session roster and which weighing is representative. Approve the application flow and these rules before drafting migration SQL.
+Confirm the tag reuse and RFID uniqueness scope, how to handle temporary separation from a group, the right to correct, what transfers with a sale, the definition of a session roster and which weighing is representative. Approve the application flow and these rules before drafting migration SQL.
 
 ## Read-only audit before migration
 

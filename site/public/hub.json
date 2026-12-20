@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "project": {
   "name": "StockMan",
   "mark": "S",
@@ -109,6 +109,10 @@
   "Review page changes, then verify access, backup and shared records before using real data."
  ],
  "updates": [
+  {
+   "date": "2026-12-20",
+   "text": "The register design now follows cattle between groups and groups between camps. It also includes family trees. See the examples in First field trial. These features are still in design."
+  },
   {
    "date": "2026-12-19",
    "text": "In Activities, open Cattle register to compare a current camp with a saved list. Choose an animal to review its weights, skips and corrections on this phone. Try the history button during weighing."

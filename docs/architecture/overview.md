@@ -3,7 +3,7 @@ title: Application architecture
 summary: How a phone capture reaches the herd register, a second device and an explained forecast.
 status: draft
 share: false
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 # Application architecture
@@ -13,6 +13,17 @@ updated: 2026-12-19
 [Decision 0002](../adr/0002-business-account.md) is accepted. Individual sign-ins receive access within a farming business. [Role assignments](access.md) are proposed. Do not infer a business ID from an auth ID. The existing mobile client still uses legacy farmer ownership.
 
 [Decision 0003](../adr/0003-managed-cattle.md) includes managers and cattle kept for other owners. The proposed app selects the operating business and authorised farm first. Within that scope ownership is a reporting dimension. Keep ownership selection out of routine weighing. See the [mixed-herd example](mvp-review.md#one-camp-two-owners).
+
+## Groups and family trees
+
+[Group movements](../adr/0004-group-movements.md) and [family links](../adr/0005-cattle-parentage.md) are agreed product requirements. The following phone workflow is proposed.
+
+- **Move group.** Select Spring Weaners, check the current camp and headcount, choose River and confirm the effective time and resulting camp counts. If some animals stay behind, transfer them to another group in Ridge first. Reconfirm when the membership has changed since preview.
+- **Change group.** Select one or more animals and a destination group on the farm. Show its camp before saving. This also moves the selected animals if the two groups are in different camps. Keep the source and destination groups in place.
+- **Prepare a job.** Choose a camp or a group. Confirm the animal list once. When resuming, keep the original list and show refreshed locations separately with their last update time. A transfer never marks a job done or skipped.
+- **Open Family.** Show known parents and offspring on the animal card. Tap a relative to continue the tree within the user's access. Allow each parent to be added later. Check matching tags and identity before confirming a link. Avoid requiring pedigree details at weighing.
+
+See [two moves and a family](mvp-review.md#a-camp-move-before-weighing) and the [proposed history rules](data-model.md#group-and-camp-history). The current Flutter app does not implement these workflows.
 
 ## Current product
 
@@ -34,7 +45,7 @@ The phone currently scans matching sessions for a single selected animal. Measur
 
 **Start with the job.** [Follow one weighing session](../product/field-decisions.md) from a quick entry to an explained estimate. The primary client is Flutter on Android and iOS. Reuse the same domain logic and design components in Flutter Web, with layouts designed for a larger screen. Keep all management actions available on the phone. Use a single modular application and one PostgreSQL backend until operations show a specific reason to split them.
 
-**Decision status.** The business account and support for managed cattle are agreed. Flutter first is the working direction. The module boundaries, upload protocol, forecast rules and rollout below are proposals. PowerSync is the leading sync candidate. The [isolated results](sync.md) cover synthetic workloads. Existing product widgets still call online services.
+**Decision status.** The business account, managed cattle, group movement and family tree requirements are agreed. Flutter first is the working direction. The module boundaries, upload protocol, forecast rules and rollout below are proposals. PowerSync is the leading sync candidate. The [isolated results](sync.md) cover synthetic workloads. Existing product widgets still call online services.
 
 ### How a record moves
 
@@ -63,7 +74,7 @@ The diagram shows the proposed mobile path. Web shares commands and queries. Sta
 | Area | Owns | Must keep separate |
 | --- | --- | --- |
 | Session and access | Supabase Auth, selected business, allowed farms, device lock and last verified access | An identity is never a business key. Switching user closes the previous store and streams. |
-| Herd | Tag and RFID resolution, animal card, current location, history, grouping | One permanent animal ID survives moves and replacement tags. |
+| Herd | Tag and RFID resolution, animal card, group membership, camp history, parentage | One permanent animal ID survives moves and replacement tags. |
 | Jobs | Session roster, capture, batch preview, corrections, missing animals | Reweighing adds history. Retry reuses the same event ID. |
 | Transfers and lifecycle | Origin and destination checks, count changes, exits and audit | A change of camp is distinct from an ownership change. |
 | Insights | Coverage, exceptions, trend inputs, forecast explanations, exports | Drill down with the same filters and permissions as the summary. |
@@ -79,6 +90,9 @@ The [activity design](activities.md) tests one session with several independent 
 
 | User action | Contract | Data the view needs |
 | --- | --- | --- |
+| Move a group | `moveGroup(groupId, campId, asOf, expectedRevision)` | Farm, current camp, roster revision, member count and preview of both camps |
+| Change group | `transferMembers(animalIds, fromGroup, toGroup, asOf, revisions)` | Selected IDs, both groups and their camps, updated counts |
+| Open family | `familyOf(scope, animalId)` | Permitted direct parents and offspring by stable ID |
 | Start weighing | `startSession(scope, selection)` | Authorised farm, location context, start mode, list or target if supplied, selection time and sync status |
 | Scan or type 0017 | `resolveIdentifier(scope, value, asOf)` | Matching active assignments, animal ID, camp, last accepted weight |
 | Save 348.5 kg | `recordWeight(job, animal, grams, eventId)` | Local event, actor, original farm, observed time, pending status |

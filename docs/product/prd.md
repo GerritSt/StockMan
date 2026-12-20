@@ -3,7 +3,7 @@ title: First field trial
 summary: Proposed user stories and pass criteria for a small offline trial.
 status: draft
 share: true
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 # First field trial
@@ -29,6 +29,14 @@ Before using real farm data, try the [sample activities](../features/activities.
 ## Account boundary
 
 The business owns the account. For P1 and P6 use the same tag on two farms of that business and a third farm of a different business. A worker assigned only to the first farm must see exactly one match. Removing that worker must leave the recorded observation in the business history. On a shared phone the next person must never inherit the previous person's herd, selection or pending entries.
+
+## Herd register requirements beyond the trial
+
+The agreed product direction includes group movements and family trees. These are design examples for review. The local trial still uses a camp list.
+
+- **Move a group.** Move 20 Spring Weaners from Ridge to River in one action. The farm total stays the same. Yesterday's weighing stays in Ridge.
+- **Change an animal's group.** Transfer 0017 from Spring Weaners to Finishers in River. Both group totals change. The camp total stays the same. An outstanding vaccination remains visible on the original job.
+- **Trace a family.** Find 0017 from its mother's list of calves after weaning. Follow the mother's own parents where known. Record an unknown sire later without changing the calf's history.
 
 ## Trial boundaries
 

@@ -3,7 +3,7 @@ title: Moving from personal ownership to businesses
 summary: Safe checkpoints, validation evidence and rollback limits for an eventual cutover.
 status: draft
 share: false
-updated: 2026-12-17
+updated: 2026-12-20
 ---
 
 # Moving from personal ownership to businesses
@@ -26,8 +26,12 @@ Record the operating business and the cattle owner separately. For a mixed herd,
 | farms.farmer_id | Explicit owner-confirmed business and membership | Ownership is inferred solely from a shared email, name or login |
 | camps.farm_id | Existing farm under the assigned business | Farm is missing or maps to more than one business |
 | cattle.id, farm_id, camp_id | Preserve animal ID, current location and tag text | Camp belongs elsewhere, tag collision or ambiguous transfer |
+| cattle.group_name and camp_id | Confirm the group identity and starting camp with the farmer. Reconcile each animal once at the cutover date. | Missing label, same label in different camps or a proposed group spanning farms |
+| calvings.cow_id and calf_id | Preserve birth evidence and verify each proposed parent link separately. | Missing animal reference, disputed identity or unclear genetic parentage |
 | Historical child records | Stable source table and source ID to event mapping | Orphan, unknown date precision or time zone, or ambiguous cow/calf |
 | Documents | Verified metadata, parent and private object path | Missing object, public access or a path outside the farm |
+
+Check the [group and camp history](data-model.md#group-and-camp-history) against original camp totals. Never project today's groups onto past weighings. Keep unknown historical membership explicit. Preserve unlinked calving outcomes without creating placeholder animals.
 
 Do not merge farms automatically. Keep a reviewed mapping for every farm and a list of exceptions. Preserve calendar-only dates as dates. Never invent a recorder, observation time or weight precision for old data. Record provenance and reconcile every source ID before retrying an import.
 

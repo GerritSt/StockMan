@@ -6,4 +6,6 @@
 
 [0003 - Managing cattle for others](0003-managed-cattle.md) records the agreed product scope. See the [simple MVP scope](../architecture/mvp-review.md#one-camp-two-owners). Roles and schema remain proposed.
 
+[0004 - Group movements](0004-group-movements.md) and [0005 - Cattle parentage](0005-cattle-parentage.md) record the product direction agreed on 20 December 2026. The proposed constraints and implementation remain under review.
+
 Use the next number and include context, options, trade-offs, evidence, owner and status. Only record acceptance after Gerrit agrees. Keep accepted decisions immutable and supersede them with a linked record. Update the [overview](../architecture/overview.md) when a decision takes effect.
