@@ -1,8 +1,10 @@
 # Continue StockMan
 
-**20 December 2026 | Database foundation review.** Work from [development](https://github.com/GerritSt/StockMan/tree/development). Check the branch and local edits first. [Working rules](AGENTS.md) | [Living documents](docs/README.md) | [Changes since main](https://github.com/GerritSt/StockMan/compare/main...development)
+**20 December 2026 | Full phone demo and database review.** Work from [development](https://github.com/GerritSt/StockMan/tree/development). Check the branch and local edits first. [Working rules](AGENTS.md) | [Living documents](docs/README.md) | [Changes since main](https://github.com/GerritSt/StockMan/compare/main...development)
 
 ## Start here
+
+Review the [full Demo](tasks/2026-12-20-full-demo.md) from `feature/full-demo` using the [phone guide](docs/development/phone.md). Verify switching users and offline recovery on Android. Development needs a configured backend. The isolated Activities APK remains separate.
 
 Resume the [architecture review](tasks/2026-12-18-architecture-review.md) with [two phones and one list](docs/architecture/mvp-review.md#two-phones-one-list). Both recorders tick vaccination for 0017 while offline. Recommend preserving both entries, flagging the conflict and letting a manager reconcile it with a reason. Ask who may resolve conflicting entries. Then review corrections, missing phones and offline access duration.
 
@@ -10,6 +12,6 @@ Resume the [architecture review](tasks/2026-12-18-architecture-review.md) with [
 
 - [Decision 0007](docs/adr/0007-online-joining.md) settles joining for [shared sessions](docs/adr/0006-shared-activity-sessions.md). Everyone joins online and prepared phones can continue offline. [First-time offline joining](docs/plans/nice-to-haves.md) is deferred. Use the [four starting formats](docs/features/activities.md#ways-to-enter-a-result) and refine them as activities are built.
 - Gerrit chose [group movements](docs/adr/0004-group-movements.md) and [family trees](docs/adr/0005-cattle-parentage.md). The [phone flow](docs/architecture/overview.md#groups-and-family-trees) and [data model](docs/architecture/data-model.md#group-and-camp-history) propose one group per animal, one camp per group and optional dam and sire links. The [examples](docs/architecture/mvp-review.md#a-camp-move-before-weighing) are design checks. No SQL or app feature was added.
-- The [decision index](docs/adr/README.md) separates agreed business and manager scope from proposed roles and sync. Only the [local Activities MVP](docs/features/activity-mvp.md) has build approval. This review does not authorise a hosted database change or a release.
+- The [decision index](docs/adr/README.md) separates agreed business and manager scope from proposed roles and sync. Build approval covers the [local Activities MVP](docs/features/activity-mvp.md) and the local phone demo. This review does not authorise a hosted database change or a release.
 - Flutter loads a camp through the [legacy client](stockman/lib/src/herd/herd_repository.dart). Activity results stay on one device. The [two-emulator sync test](docs/architecture/sync.md) ran in isolation. Verify deployed policies privately using the [transition plan](docs/architecture/transition.md).
 - [Physical phone checks](docs/development/phone.md) and a sample farm workbook are pending. Use invented cattle and continue the design without waiting for either.

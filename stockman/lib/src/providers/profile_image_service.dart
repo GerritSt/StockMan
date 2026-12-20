@@ -5,14 +5,13 @@ import 'package:stockman/src/config/constants.dart';
 
 class ProfileImageService {
   final SupabaseClient _supabase = Supabase.instance.client;
-  final ImagePicker _picker = ImagePicker();
 
   /// Pick image from gallery or camera
-  Future<File?> pickImage({required ImageSource source}) async {
+  static Future<File?> pickImage({required ImageSource source}) async {
     try {
       dlog('Starting image picker with source: $source');
 
-      final XFile? image = await _picker.pickImage(
+      final XFile? image = await ImagePicker().pickImage(
         source: source,
         maxWidth: 512, // Resize for performance
         maxHeight: 512,
@@ -46,15 +45,18 @@ class ProfileImageService {
       dlog('Uploading image to: $filePath');
 
       // Upload to Supabase Storage
-      await _supabase.storage.from('profile-images').upload(
+      await _supabase.storage
+          .from('profile-images')
+          .upload(
             filePath,
             imageFile,
             fileOptions: const FileOptions(upsert: true),
           );
 
       // Get public URL
-      final String imageUrl =
-          _supabase.storage.from('profile-images').getPublicUrl(filePath);
+      final String imageUrl = _supabase.storage
+          .from('profile-images')
+          .getPublicUrl(filePath);
 
       dlog('Image uploaded successfully: $imageUrl');
       return imageUrl;
@@ -90,7 +92,8 @@ class ProfileImageService {
     try {
       await _supabase
           .from('farmers')
-          .update({'profile_image_url': imageUrl}).eq('id', userId);
+          .update({'profile_image_url': imageUrl})
+          .eq('id', userId);
 
       dlog('Profile image URL updated in database');
     } catch (e) {

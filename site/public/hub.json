@@ -104,11 +104,15 @@
   }
  ],
  "next": [
-  "Try the sample herd. Record a weight and skip a vaccination. Resume and export the results.",
+  "Choose Johan in Demo and open Sample Farm / Ridge. Record a weight and skip a vaccination. Resume and export the results.",
   "Compare the output with a blank farm spreadsheet when available.",
   "Review page changes, then verify access, backup and shared records before using real data."
  ],
  "updates": [
+  {
+   "date": "2026-12-20",
+   "text": "In StockMan Demo, choose Johan, Pieter or Thabo. Try the same herd with different responsibilities. Farm changes are shared locally and each person has their own activity history."
+  },
   {
    "date": "2026-12-20",
    "text": "The design uses numbered groups. Everyone joins while connected. Prepared phones can continue weighing and recording vaccinations offline. See Activities at the kraal for the example. The current app still records on one phone."

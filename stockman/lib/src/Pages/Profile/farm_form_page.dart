@@ -1,9 +1,10 @@
+import '../../demo/demo_tools.dart';
+import 'package:stockman/src/providers/stock_data.dart';
 import 'package:flutter/material.dart';
 import 'package:stockman/src/config/app_theme.dart';
 import 'package:stockman/src/config/text_theme.dart';
 import 'package:stockman/src/models/farmer_profile.dart';
 import 'package:stockman/src/widgets/gps_location_picker.dart';
-import 'package:stockman/src/providers/farm_db_service.dart';
 
 class FarmFormPage extends StatefulWidget {
   final String farmerId;
@@ -20,6 +21,7 @@ class FarmFormPage extends StatefulWidget {
 }
 
 class _FarmFormPageState extends State<FarmFormPage> {
+  late final StockData _data = context.stock;
   final _formKey = GlobalKey<FormState>();
   late TextEditingController _nameController;
   late TextEditingController _typeController;
@@ -50,6 +52,13 @@ class _FarmFormPageState extends State<FarmFormPage> {
   }
 
   void _showLocationPicker() {
+    if (StockScope.demo(context) != null) {
+      chooseDemoLocation(context,(lat,lng,label) => setState((){
+        _location=GeoPoint(lat,lng);
+        _locationAddress=label;
+      }));
+      return;
+    }
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -97,11 +106,10 @@ class _FarmFormPageState extends State<FarmFormPage> {
         cattle: widget.farm?.cattle ?? [],
       );
 
-      // Save farm to Supabase
       if (_isEditing) {
-        await FarmDbService().updateFarm(farm);
+        await _data.updateFarm(farm);
       } else {
-        await FarmDbService().createFarm(widget.farmerId, farm);
+        await _data.createFarm(widget.farmerId, farm);
       }
 
       if (mounted) {

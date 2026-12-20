@@ -1,9 +1,10 @@
+import '../../demo/demo_tools.dart';
+import 'package:stockman/src/providers/stock_data.dart';
 import 'package:flutter/material.dart';
 import 'package:stockman/src/config/app_theme.dart';
 import 'package:stockman/src/config/text_theme.dart';
 import 'package:stockman/src/models/farmer_profile.dart';
 import 'package:stockman/src/widgets/gps_location_picker.dart';
-import 'package:stockman/src/providers/camp_db_service.dart';
 
 class CampFormPage extends StatefulWidget {
   final String farmId;
@@ -20,6 +21,7 @@ class CampFormPage extends StatefulWidget {
 }
 
 class _CampFormPageState extends State<CampFormPage> {
+  late final StockData _data = context.stock;
   final _formKey = GlobalKey<FormState>();
   late TextEditingController _nameController;
   late TextEditingController _sizeController;
@@ -47,6 +49,13 @@ class _CampFormPageState extends State<CampFormPage> {
   }
 
   void _showLocationPicker() {
+    if (StockScope.demo(context) != null) {
+      chooseDemoLocation(context,(lat,lng,label) => setState((){
+        _location=GeoPoint(lat,lng);
+        _locationAddress=label;
+      }));
+      return;
+    }
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -91,11 +100,10 @@ class _CampFormPageState extends State<CampFormPage> {
         size: int.parse(_sizeController.text.trim()),
       );
 
-      // Save camp to Supabase
       if (_isEditing) {
-        await CampDbService().updateCamp(camp);
+        await _data.updateCamp(camp);
       } else {
-        await CampDbService().createCamp(widget.farmId, camp);
+        await _data.createCamp(widget.farmId, camp);
       }
 
       if (mounted) {

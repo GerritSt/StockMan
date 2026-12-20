@@ -1,8 +1,8 @@
+import 'package:stockman/src/providers/stock_data.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:stockman/src/config/app_theme.dart';
 import 'package:stockman/src/config/text_theme.dart';
-import 'package:stockman/src/providers/farmer_db_service.dart';
 import 'package:stockman/src/models/farmer_profile.dart';
 import 'package:stockman/src/utils/validation.dart';
 import 'package:stockman/src/providers/profile_image_service.dart';
@@ -17,14 +17,15 @@ class EditProfilePage extends StatefulWidget {
 }
 
 class _EditProfilePageState extends State<EditProfilePage> {
+  late final StockData _data = context.stock;
   final _formKey = GlobalKey<FormState>();
   late TextEditingController _nameController;
   late TextEditingController _surnameController;
   late TextEditingController _emailController;
   late TextEditingController _phoneController;
   File? _selectedImage;
+  late String? _imageUrl = widget.farmer.profileImageUrl;
   bool _uploadingImage = false;
-  final ProfileImageService _imageService = ProfileImageService();
 
   @override
   void initState() {
@@ -47,7 +48,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   Future<void> _pickAndUploadImage(ImageSource source) async {
     try {
       print('DEBUG: Starting image pick with source: $source');
-      final image = await _imageService.pickImage(source: source);
+      final image = await ProfileImageService.pickImage(source: source);
       print('DEBUG: Image picker returned: ${image?.path ?? "null"}');
 
       if (image == null) {
@@ -72,20 +73,21 @@ class _EditProfilePageState extends State<EditProfilePage> {
       });
 
       // Upload image
-      final imageUrl = await _imageService.uploadProfileImage(
+      final imageUrl = await _data.uploadProfileImage(
         widget.farmer.id,
         image,
       );
 
       if (imageUrl != null) {
         // Delete old image if exists
-        if (widget.farmer.profileImageUrl != null) {
-          await _imageService
-              .deleteProfileImage(widget.farmer.profileImageUrl!);
+        if (_imageUrl != null) {
+          await _data
+              .deleteProfileImage(_imageUrl!);
         }
 
         // Update database
-        await _imageService.updateProfileImageUrl(widget.farmer.id, imageUrl);
+        await _data.updateProfileImageUrl(widget.farmer.id, imageUrl);
+        _imageUrl = imageUrl;
 
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -170,7 +172,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   _pickAndUploadImage(ImageSource.camera);
                 },
               ),
-              if (widget.farmer.profileImageUrl != null)
+              if (_imageUrl != null)
                 ListTile(
                   leading: const Icon(Icons.delete, color: Colors.red),
                   title: const Text(
@@ -180,12 +182,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   onTap: () async {
                     Navigator.pop(context);
                     setState(() => _uploadingImage = true);
-                    await _imageService
-                        .deleteProfileImage(widget.farmer.profileImageUrl!);
-                    await _imageService.updateProfileImageUrl(
+                    await _data
+                        .deleteProfileImage(_imageUrl!);
+                    await _data.updateProfileImageUrl(
                         widget.farmer.id, null);
                     setState(() {
                       _selectedImage = null;
+                      _imageUrl = null;
                       _uploadingImage = false;
                     });
                     if (mounted) {
@@ -216,9 +219,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
         phone: _phoneController.text.trim(),
         location: const GeoPoint(0, 0), // Location no longer stored in database
         farms: widget.farmer.farms,
-        profileImageUrl: widget.farmer.profileImageUrl, // Preserve image URL
+        profileImageUrl: _imageUrl, // Preserve image URL
       );
-      await FarmerDbService().addFarmer(updatedFarmer);
+      await _data.addFarmer(updatedFarmer);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -302,10 +305,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         backgroundColor: darkGreen.withOpacity(0.1),
                         backgroundImage: _selectedImage != null
                             ? FileImage(_selectedImage!)
-                            : (widget.farmer.profileImageUrl != null
-                                ? NetworkImage(widget.farmer.profileImageUrl!)
-                                : null) as ImageProvider?,
-                        child: (widget.farmer.profileImageUrl == null &&
+                            : (_imageUrl != null
+                                ? _data.avatar(_imageUrl!)
+                                : null),
+                        child: (_imageUrl == null &&
                                 _selectedImage == null)
                             ? Icon(
                                 Icons.person,

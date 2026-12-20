@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show appFlavor;
-import 'activity_sample.dart' as sample;
+import 'src/demo/demo_app.dart';
 import 'package:stockman/src/Pages/main_page.dart';
 import 'package:stockman/src/config/app_theme.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -11,8 +11,8 @@ import 'src/Pages/Login/login_page.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  if (appFlavor == 'demo' || appFlavor == 'offline') {
-    sample.main();
+  if (appFlavor == 'demo') {
+    runApp(const DemoApp());
     return;
   }
 

@@ -40,12 +40,8 @@ android {
         demo {
             dimension "environment"
             applicationIdSuffix ".demo"
+            manifestPlaceholders["stockmanMapsKey"] = ""
             manifestPlaceholders["stockmanLabel"] = "StockMan Demo"
-        }
-        offline {
-            dimension "environment"
-            applicationIdSuffix ".offline"
-            manifestPlaceholders["stockmanLabel"] = "StockMan Offline"
         }
     }
 

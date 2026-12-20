@@ -1,3 +1,5 @@
+import '../../demo/demo_tools.dart';
+import 'package:stockman/src/providers/stock_data.dart';
 import 'package:flutter/material.dart';
 import 'package:stockman/src/config/app_theme.dart';
 import 'package:stockman/src/config/constants.dart';
@@ -6,10 +8,6 @@ import 'package:stockman/src/models/cattle_profile.dart';
 import 'package:stockman/src/models/weight_log.dart';
 import 'package:stockman/src/models/treatment_log.dart';
 import 'package:stockman/src/models/cattle_document.dart';
-import 'package:stockman/src/providers/cattle_db_service.dart';
-import 'package:stockman/src/providers/weight_log_db_service.dart';
-import 'package:stockman/src/providers/treatment_log_db_service.dart';
-import 'package:stockman/src/providers/cattle_document_db_service.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class CattleInfoPage extends StatefulWidget {
@@ -27,10 +25,7 @@ class CattleInfoPage extends StatefulWidget {
 }
 
 class _CattleInfoPageState extends State<CattleInfoPage> {
-  final CattleDbService _dbService = CattleDbService();
-  final WeightLogDbService _weightLogService = WeightLogDbService();
-  final TreatmentLogDbService _treatmentLogService = TreatmentLogDbService();
-  final CattleDocumentDbService _documentService = CattleDocumentDbService();
+  late final StockData _data = context.stock;
   final _formKey = GlobalKey<FormState>();
   bool _isEditMode = false;
   bool _isLoading = false;
@@ -74,7 +69,7 @@ class _CattleInfoPageState extends State<CattleInfoPage> {
         TextEditingController(text: widget.cattle.groupName ?? '');
     _noteController = TextEditingController(text: widget.cattle.note ?? '');
 
-    _selectedTagColor = widget.cattle.tagColour;
+    _selectedTagColor = widget.cattle.tagColour?.toLowerCase();
     _selectedSex = widget.cattle.sex;
     _selectedStatus = widget.cattle.status;
     _selectedCurrentPregnancyStatus = widget.cattle.currentPregnancyStatus;
@@ -89,16 +84,17 @@ class _CattleInfoPageState extends State<CattleInfoPage> {
 
   Future<void> _loadLogs() async {
     try {
-      final weightLogs = await _weightLogService.getWeightLogs(
+      final weightLogs = await _data.getWeightLogs(
         cattleId: widget.cattle.id,
       );
-      final treatmentLogs = await _treatmentLogService.getTreatmentLogs(
+      final treatmentLogs = await _data.getTreatmentLogs(
         cattleId: widget.cattle.id,
       );
-      final documents = await _documentService.getDocuments(
+      final documents = await _data.getDocuments(
         cattleId: widget.cattle.id,
       );
 
+      if (!mounted) return;
       setState(() {
         _weightLogs = weightLogs;
         _treatmentLogs = treatmentLogs;
@@ -282,9 +278,14 @@ class _CattleInfoPageState extends State<CattleInfoPage> {
     try {
       dlog('Opening document: ${doc.title}');
       // Get signed URL from Supabase Storage
-      final signedUrl = await _documentService.getDocumentUrl(doc.filePath);
+      final signedUrl = await _data.getDocumentUrl(doc.filePath);
 
       final uri = Uri.parse(signedUrl);
+      if (!mounted) return;
+      if (uri.scheme == 'file' && StockScope.demo(context) != null) {
+        await viewLocalDocument(context,uri,doc.title ?? 'Document');
+        return;
+      }
       if (await canLaunchUrl(uri)) {
         await launchUrl(uri, mode: LaunchMode.externalApplication);
       } else {
@@ -364,7 +365,7 @@ class _CattleInfoPageState extends State<CattleInfoPage> {
         currentPregnancyStatus: _selectedCurrentPregnancyStatus,
       );
 
-      await _dbService.updateCattle(
+      await _data.updateCattle(
         cattleId: widget.cattle.id,
         cattle: updatedCattle,
       );
@@ -443,7 +444,7 @@ class _CattleInfoPageState extends State<CattleInfoPage> {
           style: TextColorTheme.heading,
         ),
         actions: [
-          if (!_isEditMode)
+          if (!_isEditMode && _data.canManageHerd)
             IconButton(
               onPressed: () {
                 setState(() {

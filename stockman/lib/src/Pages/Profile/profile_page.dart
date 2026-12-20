@@ -1,9 +1,9 @@
+import 'package:stockman/src/providers/stock_data.dart';
 import 'package:flutter/material.dart';
 import 'package:stockman/src/config/app_theme.dart';
 import 'package:stockman/src/config/text_theme.dart';
 import 'package:stockman/src/Pages/Profile/edit_profile_page.dart';
 import 'package:stockman/src/Pages/Profile/farm_management_page.dart';
-import 'package:stockman/src/providers/farmer_db_service.dart';
 import 'package:stockman/src/models/farmer_profile.dart';
 
 class ProfilePage extends StatefulWidget {
@@ -15,6 +15,7 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
+  late final StockData _data = context.stock;
   Farmer? _farmer;
   bool _loading = true;
   // Remove the hardcoded farmerId
@@ -30,7 +31,7 @@ class _ProfilePageState extends State<ProfilePage> {
     setState(() => _loading = true);
     Farmer? farmer;
     try {
-      farmer = await FarmerDbService().getFarmer(widget.farmerId);
+      farmer = await _data.getFarmer(widget.farmerId);
     } catch (_) {
       // Only a successful read can populate the profile.
     }
@@ -95,10 +96,10 @@ class _ProfilePageState extends State<ProfilePage> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            _buildSectionHeader('My Farms'),
+                            Expanded(child: _buildSectionHeader('My Farms')),
                             TextButton(
-                              onPressed: () {
-                                Navigator.push(
+                              onPressed: () async {
+                                await Navigator.push(
                                   context,
                                   MaterialPageRoute(
                                     builder: (context) => FarmManagementPage(
@@ -106,6 +107,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                     ),
                                   ),
                                 );
+                                _fetchFarmer();
                               },
                               child: Text(
                                 'View All',
@@ -158,7 +160,7 @@ class _ProfilePageState extends State<ProfilePage> {
             radius: 55,
             backgroundColor: darkGreen.withOpacity(0.1),
             backgroundImage: _farmer!.profileImageUrl != null
-                ? NetworkImage(_farmer!.profileImageUrl!)
+                ? _data.avatar(_farmer!.profileImageUrl!)
                 : null,
             child: _farmer!.profileImageUrl == null
                 ? Icon(
@@ -317,12 +319,14 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
         ),
         const SizedBox(width: 12),
-        Text(
-          title,
-          style: TextColorTheme.heading.copyWith(
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-            color: darkGreen,
+        Flexible(
+          child: Text(
+            title,
+            style: TextColorTheme.heading.copyWith(
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+              color: darkGreen,
+            ),
           ),
         ),
       ],

@@ -8,6 +8,10 @@ updated: 2026-12-20
 
 # Application architecture
 
+## Phone demo
+
+Both Android launches enter through [main.dart](../../stockman/lib/main.dart). [Demo](../development/phone.md) starts before loading development settings or initialising Supabase. It injects local [farm data](../../stockman/lib/src/demo/demo_data.dart) and per-user journals into the same MainPage and forms. Changing users replaces the navigator. The sample locations, change log and head counts are local previews. Demo role checks do not establish hosted permissions. Development keeps the existing authenticated backend and its original app ID.
+
 ## Account ownership
 
 [Decision 0002](../adr/0002-business-account.md) is accepted. Individual sign-ins receive access within a farming business. [Role assignments](access.md) are proposed. Do not infer a business ID from an auth ID. The existing mobile client still uses legacy farmer ownership.

@@ -1,9 +1,9 @@
+import 'package:stockman/src/providers/stock_data.dart';
 import 'package:flutter/material.dart';
 import 'package:stockman/src/config/app_theme.dart';
 import 'package:stockman/src/config/text_theme.dart';
 import 'package:stockman/src/models/farmer_profile.dart';
 import 'package:stockman/src/Pages/Camp/camp_form_page.dart';
-import 'package:stockman/src/providers/camp_db_service.dart';
 
 class CampManagementPage extends StatefulWidget {
   final String farmId;
@@ -20,6 +20,7 @@ class CampManagementPage extends StatefulWidget {
 }
 
 class _CampManagementPageState extends State<CampManagementPage> {
+  late final StockData _data = context.stock;
   List<Camp> _camps = [];
   bool _loading = true;
 
@@ -32,7 +33,7 @@ class _CampManagementPageState extends State<CampManagementPage> {
   Future<void> _loadCamps() async {
     setState(() => _loading = true);
     try {
-      final camps = await CampDbService().getCamps(widget.farmId);
+      final camps = await _data.getCamps(widget.farmId);
       setState(() {
         _camps = camps;
         _loading = false;
@@ -82,7 +83,7 @@ class _CampManagementPageState extends State<CampManagementPage> {
 
     if (confirmed == true) {
       try {
-        await CampDbService().deleteCamp(camp.id);
+        await _data.deleteCamp(camp.id);
         _loadCamps();
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -128,7 +129,7 @@ class _CampManagementPageState extends State<CampManagementPage> {
           ],
         ),
         actions: [
-          IconButton(
+          if (_data.canManageCamps) IconButton(
             icon: const Icon(Icons.add, color: darkGreen),
             onPressed: () async {
               final result = await Navigator.push(
@@ -158,7 +159,7 @@ class _CampManagementPageState extends State<CampManagementPage> {
                     return _buildCampCard(camp);
                   },
                 ),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: !_data.canManageCamps ? null : FloatingActionButton.extended(
         onPressed: () async {
           final result = await Navigator.push(
             context,
@@ -216,7 +217,7 @@ class _CampManagementPageState extends State<CampManagementPage> {
               ),
             ),
             const SizedBox(height: 32),
-            ElevatedButton.icon(
+            if (_data.canManageCamps) ElevatedButton.icon(
               onPressed: () async {
                 final result = await Navigator.push(
                   context,
@@ -305,7 +306,7 @@ class _CampManagementPageState extends State<CampManagementPage> {
                   ],
                 ),
               ),
-              PopupMenuButton(
+              if (_data.canManageCamps) PopupMenuButton(
                 icon: Icon(
                   Icons.more_vert,
                   color: darkGreen.withOpacity(0.7),

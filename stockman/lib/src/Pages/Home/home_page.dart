@@ -1,3 +1,4 @@
+import 'package:stockman/src/providers/stock_data.dart';
 import 'package:flutter/material.dart';
 import 'package:stockman/src/Pages/Home/add_cattle_page.dart';
 import 'package:stockman/src/Pages/Home/cattle_info_page.dart';
@@ -5,7 +6,6 @@ import 'package:stockman/src/config/constants.dart';
 import 'package:stockman/src/config/text_theme.dart';
 import 'package:stockman/src/herd/tag_lookup.dart';
 import 'package:stockman/src/models/cattle_profile.dart';
-import 'package:stockman/src/providers/cattle_db_service.dart';
 
 class HomePage extends StatefulWidget {
   final String farmerId;
@@ -26,6 +26,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  late final StockData _data = context.stock;
   // _selectedCattle is a set of selected cattle entries
   final Set<Cattle> _selectedCattle = {};
   // if true selection mode is enabled
@@ -114,7 +115,7 @@ class _HomePageState extends State<HomePage> {
     );
 
     if (shouldDelete != true || !mounted || !_selectionMode) return;
-    final service = CattleDbService();
+    final service = _data;
     var failed = 0;
     for (final cattle in selected) {
       if (!mounted) return;
@@ -237,7 +238,7 @@ class _HomePageState extends State<HomePage> {
         ),
       ),
       // Add cattle button
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: !_data.canManageHerd ? null : FloatingActionButton.extended(
         onPressed: () {
           Navigator.push(
             context,
@@ -340,7 +341,7 @@ class ListEntryFormat extends StatelessWidget {
             );
           }
         },
-        onLongPress: () => onSelected(cattleEntry),
+        onLongPress: context.stock.canManageHerd ? () => onSelected(cattleEntry) : null,
         selected: isSelected,
       ),
     );

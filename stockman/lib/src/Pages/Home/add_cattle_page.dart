@@ -1,11 +1,9 @@
+import 'package:stockman/src/providers/stock_data.dart';
 import 'dart:io';
 import '../../herd/registration.dart';
 import 'package:flutter/material.dart';
 import 'package:stockman/src/config/app_theme.dart';
 import 'package:stockman/src/config/text_theme.dart';
-import 'package:stockman/src/providers/cattle_db_service.dart';
-import 'package:stockman/src/providers/weight_log_db_service.dart';
-import 'package:stockman/src/providers/cattle_document_db_service.dart';
 import 'package:stockman/src/models/cattle_profile.dart';
 import 'package:stockman/src/models/weight_log.dart';
 import 'package:stockman/src/config/constants.dart';
@@ -30,9 +28,7 @@ class AddCattlePage extends StatefulWidget {
 }
 
 class _AddCattlePageState extends State<AddCattlePage> {
-  final CattleDbService _dbService = CattleDbService();
-  final WeightLogDbService _weightLogService = WeightLogDbService();
-  final CattleDocumentDbService _documentService = CattleDocumentDbService();
+  late final StockData _data = context.stock;
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _tagNumberController = TextEditingController();
   final TextEditingController _birthDateController = TextEditingController();
@@ -330,20 +326,20 @@ class _AddCattlePageState extends State<AddCattlePage> {
       final farmId = widget.farmId;
       final campId = widget.campId;
       final result = await registerAnimal(
-        create: () => _dbService.addCattle(
+        create: () => _data.addCattle(
           farmId: farmId,
           campId: campId,
           cattle: cattle,
         ),
         saveWeight: weight == null ? null : (id) async {
-          await _weightLogService.addWeightLog(
+          await _data.addWeightLog(
             weightLog: WeightLog(id: '', cattleId: id, date: date, weight: weight),
           );
         },
         documents: [
           for (var i = 0; i < files.length; i++)
             (id) async {
-              await _documentService.uploadDocument(
+              await _data.uploadDocument(
                 farmId: farmId,
                 cattleId: id,
                 file: files[i],

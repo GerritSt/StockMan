@@ -19,8 +19,12 @@ class PhoneJournal implements ActivityJournal {
 
   static Future<PhoneJournal> forUser(String userId) async {
     final dir = await getApplicationSupportDirectory();
+    return PhoneJournal(fileFor(dir, userId));
+  }
+
+  static File fileFor(Directory dir, String userId) {
     final key = base64Url.encode(utf8.encode(userId));
-    return PhoneJournal(File('${dir.path}/stockman-activities-$key.jsonl'));
+    return File('${dir.path}/stockman-activities-$key.jsonl');
   }
 
   @override

@@ -1,11 +1,12 @@
 name: Android review builds
 on:
   push:
-    branches: [feature/local-flutter, development]
+    branches: [feature/local-flutter, feature/full-demo, development]
     paths:
       - 'stockman/android/**'
       - 'stockman/lib/main.dart'
-      - 'stockman/lib/activity_sample.dart'
+      - 'stockman/lib/src/demo/**'
+      - '.vscode/launch.json'
       - 'stockman/pubspec.*'
       - '.github/workflows/android-review.yml'
 permissions:
@@ -34,14 +35,18 @@ jobs:
           cp .env.example .env
           flutter pub get --enforce-lockfile
           analyzer="$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer"
-          for flavor in demo offline development; do
-            target=lib/activity_sample.dart
-            if [ "$flavor" = development ]; then target=lib/main.dart; fi
-            flutter build apk --debug --flavor "$flavor" -t "$target"
+          for flavor in demo development; do
+            flutter build apk --debug --flavor "$flavor" -t lib/main.dart
             app="com.svd.stockman.$flavor"
             if [ "$flavor" = development ]; then app=com.svd.stockman; fi
             apk="build/app/outputs/flutter-apk/app-$flavor-debug.apk"
             actual=$("$analyzer" manifest application-id "$apk")
             echo "$flavor uses $actual"
             test "$actual" = "$app"
+            unzip -Z1 "$apk" > "$RUNNER_TEMP/entries"
+            if [ "$flavor" = demo ]; then
+              if grep -Fxq assets/flutter_assets/.env "$RUNNER_TEMP/entries"; then exit 1; fi
+            else
+              grep -Fxq assets/flutter_assets/.env "$RUNNER_TEMP/entries"
+            fi
           done

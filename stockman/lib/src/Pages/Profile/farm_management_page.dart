@@ -1,10 +1,10 @@
+import 'package:stockman/src/providers/stock_data.dart';
 import 'package:flutter/material.dart';
 import 'package:stockman/src/config/app_theme.dart';
 import 'package:stockman/src/config/text_theme.dart';
 import 'package:stockman/src/models/farmer_profile.dart';
 import 'package:stockman/src/Pages/Profile/farm_form_page.dart';
 import 'package:stockman/src/Pages/Camp/camp_management_page.dart';
-import 'package:stockman/src/providers/farm_db_service.dart';
 
 class FarmManagementPage extends StatefulWidget {
   final String farmerId;
@@ -16,6 +16,7 @@ class FarmManagementPage extends StatefulWidget {
 }
 
 class _FarmManagementPageState extends State<FarmManagementPage> {
+  late final StockData _data = context.stock;
   List<Farm> _farms = [];
   bool _loading = true;
 
@@ -28,7 +29,7 @@ class _FarmManagementPageState extends State<FarmManagementPage> {
   Future<void> _loadFarms() async {
     setState(() => _loading = true);
     try {
-      final farms = await FarmDbService().getFarms(widget.farmerId);
+      final farms = await _data.getFarms(widget.farmerId);
       setState(() {
         _farms = farms;
         _loading = false;
@@ -78,7 +79,7 @@ class _FarmManagementPageState extends State<FarmManagementPage> {
 
     if (confirmed == true) {
       try {
-        await FarmDbService().deleteFarm(farm.id);
+        await _data.deleteFarm(farm.id);
         _loadFarms();
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -112,7 +113,7 @@ class _FarmManagementPageState extends State<FarmManagementPage> {
           style: TextColorTheme.heading,
         ),
         actions: [
-          IconButton(
+          if (_data.canManageFarms) IconButton(
             icon: const Icon(Icons.add, color: darkGreen),
             onPressed: () async {
               final result = await Navigator.push(
@@ -142,7 +143,7 @@ class _FarmManagementPageState extends State<FarmManagementPage> {
                     return _buildFarmCard(farm);
                   },
                 ),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: !_data.canManageFarms ? null : FloatingActionButton.extended(
         onPressed: () async {
           final result = await Navigator.push(
             context,
@@ -200,7 +201,7 @@ class _FarmManagementPageState extends State<FarmManagementPage> {
               ),
             ),
             const SizedBox(height: 32),
-            ElevatedButton.icon(
+            if (_data.canManageFarms) ElevatedButton.icon(
               onPressed: () async {
                 final result = await Navigator.push(
                   context,
@@ -250,7 +251,7 @@ class _FarmManagementPageState extends State<FarmManagementPage> {
                   farmName: farm.name,
                 ),
               ),
-            );
+            ).then((_) {if(mounted) _loadFarms();});
           },
           borderRadius: BorderRadius.circular(12),
           child: Padding(
@@ -296,7 +297,7 @@ class _FarmManagementPageState extends State<FarmManagementPage> {
                         ],
                       ),
                     ),
-                    PopupMenuButton(
+                    if (_data.canManageFarms) PopupMenuButton(
                       icon: Icon(
                         Icons.more_vert,
                         color: darkGreen.withOpacity(0.7),

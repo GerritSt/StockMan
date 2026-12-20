@@ -2,30 +2,6 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "StockMan - Demo",
-      "type": "dart",
-      "request": "launch",
-      "cwd": "${workspaceFolder}/stockman",
-      "program": "${workspaceFolder}/stockman/lib/activity_sample.dart",
-      "flutterMode": "debug",
-      "toolArgs": [
-        "--flavor",
-        "demo"
-      ]
-    },
-    {
-      "name": "StockMan - Offline",
-      "type": "dart",
-      "request": "launch",
-      "cwd": "${workspaceFolder}/stockman",
-      "program": "${workspaceFolder}/stockman/lib/activity_sample.dart",
-      "flutterMode": "debug",
-      "toolArgs": [
-        "--flavor",
-        "offline"
-      ]
-    },
-    {
       "name": "StockMan - Development",
       "type": "dart",
       "request": "launch",
@@ -38,27 +14,15 @@
       ]
     },
     {
-      "name": "StockMan - Development (profile)",
+      "name": "StockMan - Demo",
       "type": "dart",
       "request": "launch",
       "cwd": "${workspaceFolder}/stockman",
       "program": "${workspaceFolder}/stockman/lib/main.dart",
-      "flutterMode": "profile",
+      "flutterMode": "debug",
       "toolArgs": [
         "--flavor",
-        "development"
-      ]
-    },
-    {
-      "name": "StockMan - Development (release)",
-      "type": "dart",
-      "request": "launch",
-      "cwd": "${workspaceFolder}/stockman",
-      "program": "${workspaceFolder}/stockman/lib/main.dart",
-      "flutterMode": "release",
-      "toolArgs": [
-        "--flavor",
-        "development"
+        "demo"
       ]
     }
   ]
