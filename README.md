@@ -1,5 +1,7 @@
 # StockMan
 
+**Continue StockMan** — Open the [current handoff on development](https://github.com/GerritSt/StockMan/blob/development/handoff.md) or the [handoff in this checkout](handoff.md). The [documentation index](docs/README.md) shows where decisions and designs live.
+
 A phone-first herd register for commercial beef farmers. The aim is to capture work once, where it happens, and use that history for decisions.
 
 **Activities MVP · development.** The Flutter app reads existing cattle online and saves new session results on this device only. Use invented data for review. The server, herd history and other devices do not receive these results. Keep the normal register.

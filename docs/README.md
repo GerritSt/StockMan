@@ -1,0 +1,15 @@
+# StockMan living documents
+
+[Resume work](../handoff.md) for the current task and next step. Use this index when a question needs more context or an answer needs a permanent home.
+
+| Question | Where to read and update |
+| --- | --- |
+| Whose problem are we solving? | [Vision](product/vision.md), [field walkthrough](product/field-decisions.md) and [vocabulary](../CONTEXT.md). Keep the farmer's job and examples here. |
+| What has Gerrit agreed? | [Decision records](adr/README.md). Distinguish an accepted direction from proposed implementation. Supersede an accepted record with a linked decision if it changes. |
+| What needs a decision? | [MVP review](architecture/mvp-review.md). Work through one scenario at a time. When settled, link the outcome and update the affected designs. |
+| How should it work? | [Application](architecture/overview.md) and [activities](architecture/activities.md) describe the workflow. [Data model](architecture/data-model.md), [access](architecture/access.md) and [transition](architecture/transition.md) describe storage, permissions and migration. Check each document's status. |
+| What can I try? | [Flutter Activities](features/activity-mvp.md) and [phone setup](development/phone.md). Keep the [browser exercise](features/activities.md) and [sync lab results](architecture/sync.md) separate from product behaviour. |
+| What evidence supports it? | [Research by topic](research/README.md). Add sources, dates, uncertainties and what changed. Keep private records in the private KB. |
+| What is in scope? | [Roadmap](plans/roadmap.md) for milestones, [tasks](../tasks/) for work and verification, [later ideas](plans/nice-to-haves.md) for deferred features. |
+
+Keep each answer in one place and link to it. Check current behaviour against code and tests. If evidence conflicts with the design, record the gap. A working prototype does not establish approval or deployment. See [how to resume and finish work](../AGENTS.md).

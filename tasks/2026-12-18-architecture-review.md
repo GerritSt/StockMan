@@ -8,8 +8,16 @@ created: 2026-12-18
 from: Founder request for a consolidated foundation and paired architecture drafts
 ---
 
-Keep the project in Shape. Use the combined foundations and offline lab as the reference. Work from the job on a phone to the application boundaries, data model and reporting rules. Trace a real design example through all three. Preserve the mock-up, current product and deployment settings.
+Keep the wider design in review. The [local Activities build](2026-12-19-activity-mvp.md) has separate approval. Use the combined foundations and offline lab as the reference. Work from the job on a phone to the application boundaries, data model and reporting rules. Trace a real design example through all three. Preserve the mock-up, current product and deployment settings.
 
 Acceptance requires a farmer-readable walkthrough, two linked designs, a worked forecast with evidence limits, explicit open decisions and a handoff. Include what remains a proposal. Physical trials are deferred. No database migration or feature implementation in this review.
 
-The combined baseline is on main through PRs 5 and 6. Branch factory/architecture-review adds the [farm example](../docs/product/field-decisions.md), [application proposal](../docs/architecture/overview.md) and [database proposal](../docs/architecture/data-model.md). Review the workflow, roster, correction rights, offline access and forecast assumptions together. No stage change is implied by merging earlier groundwork.
+## Progress
+
+The [farm example](../docs/product/field-decisions.md), [application proposal](../docs/architecture/overview.md) and [database proposal](../docs/architecture/data-model.md) are on development. The [decision index](../docs/adr/README.md) records the business account and managed cattle scope. Implementation details remain open.
+
+## Remaining review
+
+- Follow an animal through the [camp move](../docs/architecture/mvp-review.md#a-camp-move-before-weighing) and the mixed-owner session. Establish which lists the farmer needs.
+- Settle session writers, corrections, transfer visibility and offline access using the [four-animal example](../docs/architecture/mvp-review.md#start-at-the-crush). Trace one correction into totals and the forecast.
+- Record agreed outcomes and unresolved risks in the relevant designs. Check the [transition plan](../docs/architecture/transition.md) before proposing a separate migration task.

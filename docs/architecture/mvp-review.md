@@ -1,14 +1,24 @@
 ---
 title: Decisions before the first shared weighing
-summary: Use a four-animal list to settle phone coordination, transfers, corrections and database setup.
+summary: Work through camp moves, ownership, phone coordination and corrections before choosing a schema.
 status: draft
 share: false
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 # Decide how the first shared weighing should work
 
 **For discussion.** The [business owns the account](../adr/0002-business-account.md). The next decisions concern what happens to the same animal across phones, sessions and farms. No schema change or activation is part of this review.
+
+## A camp move before weighing
+
+**Open design question.** Yesterday the farmer weighed 0017 in Ridge camp. Today 0017 moves to River camp on the same farm. The farmer still wants to find the spring weaners and prepare a vaccination list. Should 0017 stay on that list after the move? Is there a real job where it also belongs to a second group at the same time?
+
+The [herd loader](../../stockman/lib/src/herd/herd_repository.dart) checks farm and camp for each animal. The [cattle model](../../stockman/lib/src/models/cattle_profile.dart) has one optional group label. A session starts from a camp list. Check [local history](../../stockman/lib/src/features/activities/animal_history.dart) before changing how animals are selected.
+
+**Recommended first step.** Give each active animal one current physical camp. Record a dated move and keep yesterday's roster and weight in Ridge. Moving camps leaves ownership unchanged. Start with a label for the weaners if that is enough. Only add separate group memberships if a real list must follow animals across camps, overlap another group or be reconstructed for a past date. Confirm which terms farmers use for camp and paddock.
+
+Trace the answer through [selection on the phone](overview.md), [placement and group history](data-model.md) and [farm permissions](access.md). Check that a worker can find 0017 in River, the current farm total counts it once and yesterday's Ridge report is unchanged. Then review ownership, the working list and corrections below before proposing SQL.
 
 ## One camp, two owners
 

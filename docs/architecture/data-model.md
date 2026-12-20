@@ -3,7 +3,7 @@ title: Database architecture
 summary: How permissions, animal history, job totals and forecasts fit together, with the legacy schema audit.
 status: draft
 share: false
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 # Database architecture
@@ -15,7 +15,7 @@ These names come from [models](../../stockman/lib/src/models) and [providers](..
 | Relation | Observed behaviour | Decision or risk |
 | --- | --- | --- |
 | farmers, farms, camps | Auth user ID identifies a farmer. Farms use farmer_id and camps use farm_id. | Separate membership from ownership if several people work together. |
-| cattle | ID, tag string, colour, sex, breed mix, dates, status, farm_id and camp_id. Creation adds location separately. | Keep leading zeros. Confirm tag reuse, transfers and uniqueness scope with farmers. Preserve history on moves. |
+| cattle | ID, tag string, colour, sex, breed mix, dates, status, farm_id, camp_id and optional [group_name](../../stockman/lib/src/models/cattle_profile.dart). Creation adds location separately. | Keep leading zeros. Confirm tag reuse, transfers and uniqueness scope with farmers. Preserve history on moves. |
 | weight_logs, treatment_logs | cattle_id and calendar date, plus kg or treatment and dosage | Date and value are insufficient for deduplication. Preserve separate observations. |
 | pregnancies, calvings | Status on the animal, pregnancy records, cow_id and optional calf_id | Reconcile status names and distinguish a calving outcome from a live calf. |
 | cattle_documents | Metadata and paths into cattle-documents. Profile photos use profile-images. | Check scoped reads, upload failures, orphan cleanup and signed link expiry. |
@@ -72,7 +72,7 @@ Use UUIDs for stable IDs, including IDs created offline. Every tenant-owned row 
 | command_receipts | Actor, command ID, canonical payload digest, outcome, event ID, revision, receipt time | Unique business and command ID. Authorise before returning a previous result. |
 | files, equipment_readings | Private object key, upload state, linked event, device ID, source reading ID | Check scope on file access. Deduplicate by stable device and source ID when available. Ambiguous matches wait for a person. |
 
-**Later extensions.** Store treatment details in typed rows linked to observations. Keep recorded schedules separate from completed work. Link pregnancy checks, calving outcomes and zero or more calves to the dam. A group is a dated many-to-many selection and can span camps within the permitted scope. A camp represents physical location. Model purchases, births, sales and deaths as effective-dated lifecycle events. A sale closes a placement. No automatic disclosure of business history to a buyer.
+**Later extensions.** Store treatment details in typed rows linked to observations. Keep recorded schedules separate from completed work. Link pregnancy checks, calving outcomes and zero or more calves to the dam. If the [camp move example](mvp-review.md#a-camp-move-before-weighing) requires overlapping groups, consider dated group memberships within the permitted scope. Keep physical placement separate. Model purchases, births, sales and deaths as effective-dated lifecycle events. A sale closes a placement. No automatic disclosure of business history to a buyer.
 
 ### Write contract
 

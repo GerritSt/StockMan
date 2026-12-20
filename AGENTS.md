@@ -1,6 +1,12 @@
 # Working on StockMan
 
-Read [handoff.md](handoff.md) first. Then read [CONTEXT.md](CONTEXT.md), the [vision](docs/product/vision.md), [architecture](docs/architecture/overview.md), the relevant task and its linked files. Verify the checked-out branch and code before trusting a summary. [CONTRIBUTING.md](CONTRIBUTING.md) holds the exact commands.
+## When Gerrit says "Continue StockMan"
+
+1. Read [handoff.md](handoff.md) first. Check the working tree, branch and latest [development handoff](https://github.com/GerritSt/StockMan/blob/development/handoff.md). A pinned checkout or the older `dev` branch can be behind. Preserve active topic work and reconcile differences before editing.
+2. Follow the active task and its next action. Check [vocabulary](CONTEXT.md), [vision](docs/product/vision.md), [architecture](docs/architecture/overview.md), relevant decisions and actual code. Use the [document index](docs/README.md) for detail and [CONTRIBUTING.md](CONTRIBUTING.md) for commands. If Gerrit names a different priority, follow it.
+3. Continue from the first unfinished step without asking for a recap. If a decision is pending, give a concrete farm example and your recommendation, then ask only what changes the design. Keep approvals scoped to what was agreed.
+
+Record decisions and progress in the relevant document and task as they happen, including discussion-only sessions. Update the handoff last at each stopping point. Replace stale next steps with one actionable starting point, link the evidence and flag outstanding checks. Keep the handoff short enough to read before any other file.
 
 ## Scope and decisions
 
