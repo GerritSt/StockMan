@@ -448,8 +448,10 @@ class GpsLocationField extends StatelessWidget {
   final String? address;
   final VoidCallback onTap;
   final String label;
+  final String placeholder;
 
   const GpsLocationField({
+    this.placeholder = 'Tap to select location on map',
     super.key,
     this.location,
     this.address,
@@ -463,7 +465,7 @@ class GpsLocationField extends StatelessWidget {
     }
     if (location == null ||
         (location!.latitude == 0 && location!.longitude == 0)) {
-      return 'Tap to select location on map';
+      return placeholder;
     }
     return '${location!.latitude.toStringAsFixed(4)}, ${location!.longitude.toStringAsFixed(4)}';
   }

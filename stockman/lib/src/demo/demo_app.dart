@@ -45,10 +45,11 @@ class _DemoAppState extends State<DemoApp> {
                 ),
               );
             }
-            if (!snapshot.hasData)
+            if (!snapshot.hasData) {
               return const Scaffold(
                 body: Center(child: CircularProgressIndicator()),
               );
+            }
             return _Chooser(
               store: snapshot.requireData,
               select: (user) => setState(() {
@@ -274,10 +275,12 @@ class _Stats extends StatelessWidget {
     body: FutureBuilder(
       future: data.getFarms(data.user.id),
       builder: (context, snap) {
-        if (snap.hasError)
+        if (snap.hasError) {
           return const Center(child: Text('Could not load statistics.'));
-        if (!snap.hasData)
+        }
+        if (!snap.hasData) {
           return const Center(child: CircularProgressIndicator());
+        }
         final farms = snap.requireData;
         final total = farms
             .expand((f) => f.cattle)

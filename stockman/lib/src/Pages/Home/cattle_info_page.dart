@@ -571,7 +571,7 @@ class _CattleInfoPageState extends State<CattleInfoPage> {
                                   border: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(8)),
                                 ),
-                                items: ['Bull', 'Cow', 'Heifer', 'Steer']
+                                items: ['Bull', 'Cow', 'Heifer', 'Steer', 'Calf']
                                     .map((sex) => DropdownMenuItem(
                                           value: sex,
                                           child: Text(sex),

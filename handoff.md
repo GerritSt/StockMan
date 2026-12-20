@@ -4,7 +4,7 @@
 
 ## Start here
 
-Review the [full Demo](tasks/2026-12-20-full-demo.md) from `feature/full-demo` using the [phone guide](docs/development/phone.md). Verify switching users and offline recovery on Android. Development needs a configured backend. The isolated Activities APK remains separate.
+Review the [full Demo](tasks/2026-12-20-full-demo.md) from `feature/full-demo` using the [phone guide](docs/development/phone.md). Start as Johan in Sample Farm / Ridge. Check that earlier Demo sessions appear in Activities, then switch to Thabo to test separate histories. The [tests](stockman/test/demo_test.dart) cover local switching and recovery. Physical confirmation of the upgrade is still open. Development needs a configured backend. The isolated Activities APK remains separate.
 
 Resume the [architecture review](tasks/2026-12-18-architecture-review.md) with [two phones and one list](docs/architecture/mvp-review.md#two-phones-one-list). Both recorders tick vaccination for 0017 while offline. Recommend preserving both entries, flagging the conflict and letting a manager reconcile it with a reason. Ask who may resolve conflicting entries. Then review corrections, missing phones and offline access duration.
 

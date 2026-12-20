@@ -133,8 +133,9 @@ class DemoStore {
     if (await file.exists()) {
       final state = jsonDecode(await file.readAsString()) as _Row;
       for (final table in _seed().keys) {
-        if (state[table] is! List)
+        if (state[table] is! List) {
           throw const FormatException('Invalid demo data');
+        }
       }
       return DemoStore._(dir, state);
     }
@@ -205,7 +206,8 @@ class DemoData implements StockData {
     if (!allowed) throw StateError('Unavailable for this demo user.');
   }
 
-  List<_Row> get changes => _rows(_state, 'changes').reversed.toList();
+  List<Map<String, dynamic>> get changes =>
+      _rows(_state, 'changes').reversed.toList();
   Future<void> _edit(
     bool allowed,
     String label,
@@ -410,7 +412,7 @@ class DemoData implements StockData {
   @override
   Future<List<WeightLog>> getWeightLogs({required String cattleId}) async =>
       _history('weights', cattleId).map(WeightLog.fromJson).toList()
-        ..sort((a, b) => b.date.compareTo(a.date));
+        ..sort((a, b) => a.date.compareTo(b.date));
   @override
   Future<String> addWeightLog({required WeightLog weightLog}) async {
     final id = const Uuid().v4();
@@ -496,7 +498,8 @@ class DemoData implements StockData {
     await store._write(
       (s) => _one(s, 'people', userId)['profile_image_url'] = imageUrl,
     );
-    if (prior != null && prior != imageUrl && await _file(prior).exists())
+    if (prior != null && prior != imageUrl && await _file(prior).exists()) {
       await _file(prior).delete();
+    }
   }
 }

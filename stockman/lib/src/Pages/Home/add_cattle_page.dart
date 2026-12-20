@@ -426,6 +426,7 @@ class _AddCattlePageState extends State<AddCattlePage> {
                             children: [
                               Expanded(
                                 child: DropdownButtonFormField<String>(
+                                  isExpanded: true,
                                   value: _selectedTagColor,
                                   decoration: _inputDecoration(
                                     'Tag Color',
@@ -455,7 +456,7 @@ class _AddCattlePageState extends State<AddCattlePage> {
                                                   ),
                                                 ),
                                                 const SizedBox(width: 8),
-                                                Text(color),
+                                                Flexible(child: Text(color, overflow: TextOverflow.ellipsis)),
                                               ],
                                             ),
                                           ))
@@ -470,6 +471,7 @@ class _AddCattlePageState extends State<AddCattlePage> {
                               const SizedBox(width: 12),
                               Expanded(
                                 child: DropdownButtonFormField<String>(
+                                  isExpanded: true,
                                   value: _selectedSex,
                                   decoration: _inputDecoration(
                                     'Sex',

@@ -153,6 +153,48 @@ void main() {
     },
   );
 
+  test(
+    'attachments and avatars are private local copies scoped to Demo',
+    () async {
+      final store = await DemoStore.open(dir);
+      final owner = DemoData(store, DemoUser.owner);
+      final worker = DemoData(store, DemoUser.worker);
+      final input = await File(
+        '${dir.path}/example.jpg',
+      ).writeAsBytes([1, 2, 3]);
+      final image = await owner.uploadProfileImage(owner.user.id, input);
+      await owner.updateProfileImageUrl(owner.user.id, image);
+      expect((await owner.getFarmer(owner.user.id)).profileImageUrl, image);
+      expect((await worker.getFarmer(worker.user.id)).profileImageUrl, isNull);
+      await expectLater(
+        worker.updateProfileImageUrl(owner.user.id, null),
+        throwsStateError,
+      );
+      final attachment = await owner.uploadDocument(
+        farmId: 'north',
+        cattleId: 'Ridge-a',
+        file: input,
+        documentType: 'branding',
+      );
+      final url = await worker.getDocumentUrl(attachment.filePath);
+      final copy = File.fromUri(Uri.parse(url));
+      expect(copy.path, isNot(input.path));
+      expect(await copy.readAsBytes(), [1, 2, 3]);
+      expect(
+        (await worker.getDocuments(cattleId: 'Ridge-a')).single.id,
+        attachment.id,
+      );
+      await expectLater(
+        owner.getDocumentUrl('../example.jpg'),
+        throwsStateError,
+      );
+      await store.reset();
+      expect(await copy.exists(), isFalse);
+      expect(await input.exists(), isTrue);
+      expect((await owner.getFarmer(owner.user.id)).profileImageUrl, isNull);
+    },
+  );
+
   testWidgets(
     'phone demo opens real screens without Supabase and switches roles',
     (tester) async {
@@ -171,6 +213,9 @@ void main() {
       await tap(find.byIcon(Icons.arrow_drop_down));
       await tap(find.text('Sample Farm / Ridge').last);
       expect(find.text('Add cattle'), findsOneWidget);
+      await tap(find.text('Add cattle'));
+      expect(find.text('Tag Number'), findsOneWidget);
+      await tap(find.text('Cancel'));
       await tap(find.text('0017'));
       expect(find.text('Cattle Information'), findsOneWidget);
       await tap(find.byTooltip('Edit'));
@@ -202,8 +247,19 @@ void main() {
       expect(find.text('Johan Demo'), findsOneWidget);
       await tap(find.text('View All'));
       expect(find.text('Add Farm'), findsOneWidget);
+      await tap(find.text('Add Farm'));
+      await tester.pageBack();
+      await tester.pumpAndSettle();
       await tap(find.text('Sample Farm'));
       expect(find.text('Add Camp'), findsOneWidget);
+      await tap(find.text('Add Camp'));
+      await tester.ensureVisible(find.text('Choose a sample location'));
+      await tester.pumpAndSettle();
+      await tap(find.text('Choose a sample location'));
+      await tap(find.textContaining('North gate'));
+      expect(find.text('North gate'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
       await tester.pageBack();
       await tester.pumpAndSettle();
       await tester.pageBack();

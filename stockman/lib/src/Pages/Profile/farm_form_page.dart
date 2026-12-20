@@ -302,6 +302,9 @@ class _FarmFormPageState extends State<FarmFormPage> {
                     ),
                     const SizedBox(height: 8),
                     GpsLocationField(
+                      placeholder: StockScope.demo(context) == null
+                          ? 'Tap to select location on map'
+                          : 'Choose a sample location',
                       location: _location,
                       address: _locationAddress,
                       onTap: _showLocationPicker,
