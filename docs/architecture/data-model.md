@@ -48,6 +48,10 @@ erDiagram
   ANIMAL ||--o{ PARENT_LINK : offspring
   ANIMAL ||--o{ PARENT_LINK : parent
   FARM ||--o{ FIELD_SESSION : hosts
+  FIELD_SESSION ||--|{ SESSION_PARTICIPANT : admits
+  MEMBERSHIP ||--o{ SESSION_PARTICIPANT : joins
+  SESSION_PARTICIPANT ||--o{ SESSION_DEVICE : uses
+  SESSION_DEVICE o|--o{ OBSERVATION : submits
   FIELD_SESSION ||--|{ JOB : includes
   TEMPLATE_REVISION ||--o{ JOB : configures
   JOB ||--o{ ROSTER_ITEM : expects
@@ -69,15 +73,18 @@ Use UUIDs for stable IDs, including IDs created offline. Every tenant-owned row 
 | cattle_owners | Business, owner ID, person or organisation, display name, optional reference to the operating business | Owner records are scoped to the register. No sign-in or permission follows from this link. |
 | ownership_periods | Business, animal, owner, effective start and optional end, recorder, recorded time | Proposed single owner at a time. Enforce non-overlapping half-open intervals per animal and same-business references. Keep unresolved imports visibly unassigned. |
 | identifiers | Animal ID, kind, display value, normalised lookup value, valid interval | Store tags as text. Confirm whether different owners use the same tag on one farm. Until the scope is agreed, preserve leading zeros, show all matches and require explicit animal selection. Enforce non-overlapping assignments within the agreed scope. |
-| cattle_groups | Group ID, farm, name, status, revision | Use a stable key within the farm. A rename preserves history. Retire only after moving all members. |
+| cattle_groups | Group ID, farm, number, status, revision | Propose a positive number unique among active groups on the farm. Display Group 1, Group 2 and so on. Keep a stable ID and snapshot the number on rosters. Retire only after moving all members. |
 | group_memberships | Animal, group, valid from and until, actor, change ID | One active group per active animal. No overlapping memberships for the same animal. |
 | group_placements | Group, camp, valid from and until, actor, change ID | One camp per active group. Many groups can occupy the same camp. No overlapping placements for a group. |
 | parent_links | Child ID, parent ID, role, source, recorder, recorded time, superseded link | One current known parent per child and role. Validate both ends and ancestry. Keep previous versions. |
-| field_sessions, activity_templates, activity_template_versions | Session, farm, business, template, revision, field schema | [Draft activity design](activities.md). Group jobs within one farm. Retain published revisions for old sessions. |
+| field_sessions | Session ID, farm, creator, effective date, state, revision | One farm and one or more jobs. Check the creator's grant and register participation at creation. |
+| session_participants | Session, membership, joined time, state | Unique per session and member. Participation cannot grant farm access. |
+| session_devices | Participant, recording device, snapshot revision, last receipt, final sequence, state | One registration per participant and device in the session. Rejoining is idempotent. Confirm every sequence through the declared finish before closure. |
+| activity_templates, activity_template_versions | Template, revision, type, field schema | Retain the published revision for each job. Distinguish [input formats and activity rules](activities.md#input-formats-and-activity-rules). |
 | jobs, roster_items | Job ID, session, order, template revision, setup snapshot, type, farm, start, cutoff, state, list mode, target count, list source and time, animal, original tag, group and camp snapshot, skip reason | A confirmed list freezes unique same-farm IDs, even if empty. Count mode requires a nonnegative integer target. Open mode has neither. Only list mode permits roster rows. Validate the selected mode and membership atomically at start. Never reconstruct the list from current placement. |
 | observations | Event ID, animal, membership and group placement at observation, optional job, actor, effective and receipt times, source, type, supersedes, reason | Preserve the farm at occurrence. Validate the placement and job scope at the effective time. One accepted successor per revision. Keep the original. |
 | weights | Event ID, integer grams, original unit and raw reading reference | One positive weight per weighing event. No uniqueness on animal, date or value. |
-| command_receipts | Actor, command ID, canonical payload digest, outcome, event ID, revision, receipt time | Unique business and command ID. Authorise before returning a previous result. |
+| command_receipts | Actor, session device and local sequence when applicable, command ID, canonical payload digest, outcome, event ID, revision, receipt time | Unique business and command ID. Authorise before returning a previous result. |
 | files, equipment_readings | Private object key, upload state, linked event, device ID, source reading ID | Check scope on file access. Deduplicate by stable device and source ID when available. Ambiguous matches wait for a person. |
 
 ### Group and camp history
@@ -106,6 +113,14 @@ The cow in a [calving](../../stockman/lib/src/models/calving.dart) records who g
 4. A correction references the prior event and its expected revision, preserves the old value, records a reason and produces a new receipt. A second correction based on the same obsolete revision goes to review. A void is a reasoned change and drops the event from effective totals. The audit view still includes it.
 5. For a group move, lock the group and validate its farm, destination, current placement and expected revision. Close the old placement and open the new one at the same instant. For a transfer, lock both groups in stable ID order and verify the selected memberships and both camps. Close and open the selected memberships together. Bump the affected group revisions on changes to either placement or membership. Commit the changes and receipt atomically. A retry uses the original command ID.
 6. On a stale revision, show the revised counts and locations before reconfirmation. Hold backdated changes that conflict with later history for review. Validate a late offline weight against historical membership and placement plus current permission. Never resolve competing moves by the latest phone clock.
+
+### Shared work and totals
+
+Use the [session workflow](activities.md#joining-and-finishing-a-shared-session). Every job submission must reference a permitted participant and device in the same session, business and farm as the job. Bind the recorder to the authenticated member. Check the job's frozen eligible list when applicable. A device sequence is unique within its registration. A high sequence alone cannot prove that earlier entries arrived.
+
+For a list job, derive a single effective status per job and animal from immutable attempts and their resolution history. Serialize updates to that pair. Keep distinct commands for competing answers, including an explicit conflict record when they cannot both stand. An authorised resolution references the competing IDs and reason. Replays do not create new attempts. Keep deliberate repeat observations outside the uniqueness rule for status.
+
+With complete job lists, the session's remaining animals are the union of outstanding and conflicting IDs across jobs. Apply access and owner filters before aggregating. Display skips separately. For count or open jobs, show partial progress without claiming a complete missing list. A pending phone keeps results provisional even when the received list looks complete. Review [both reconnect orders](mvp-review.md#two-phones-one-list).
 
 ### Queries a farmer can check
 
@@ -137,7 +152,7 @@ A staff change updates membership or grants. A group move updates its camp place
 
 ### Decisions that change the schema
 
-Use the [four-animal example](mvp-review.md) to decide session ownership and correction rights. A phone's local sequence can order results within one journal only. Keep event time, correction time and server receipt separate across devices.
+Use the [four-animal example](mvp-review.md) to decide correction rights and offline recovery for a shared session. A phone's local sequence can order results within one journal only. Keep event time, correction time and server receipt separate across devices.
 
 Confirm the tag reuse and RFID uniqueness scope, how to handle temporary separation from a group, the right to correct, what transfers with a sale, the definition of a session roster and which weighing is representative. Approve the application flow and these rules before drafting migration SQL.
 

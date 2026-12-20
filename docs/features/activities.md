@@ -1,6 +1,6 @@
 ---
 title: Activities at the kraal
-summary: Pick the work once, identify each animal once and review each result separately.
+summary: Start or join a session, divide the work and check each animal before finishing.
 status: draft
 share: true
 updated: 2026-12-20
@@ -13,6 +13,40 @@ For what works in the current Flutter build, see [the MVP walkthrough](activity-
 **One pass through the crush can cover several jobs.** Select Weigh and Vaccinate together. When 0017 arrives, find her once. Save 348.5 kg. Now decide whether vaccination was done, skipped or still needs attention. A weight tells us nothing about vaccination.
 
 [Try the sample on a phone or computer](../../design-lab/activities/stockman-activities.html). Download the file and open it in a browser. Use invented data only. This design trial is separate from the Flutter app and the mock-up under review. Its four cattle are a fixed example of a printed list. It does not import, edit or export an Excel workbook.
+
+## One session on two phones
+
+**Design for review.** The current app supports several jobs on one phone. Joining from a second phone is planned.
+
+1. **Start.** At Ridge, choose Group 1, confirm 100 animals and select Weigh and Vaccinate. Enter the product and batch once. Leave Vaccinate off for a weighing-only day.
+2. **Join.** A second member opens the farm's active sessions, checks the group, date and organiser, then taps **Join**. Both phones show the same confirmed list. The first recorder opens Weigh and the second opens Vaccinate. A solo recorder can keep both open.
+3. **Prepare for no signal.** While connected, check that both phones show **Ready offline**. Agree who records each job. If the team splits one job, divide the animals before going offline.
+4. **Record.** Each recorder checks the animal at their station. On phone A, save 348.5 kg for 0017. On phone B, confirm the vaccination for 0017 only after the work is done. Each sees their own save immediately. Show the last update time for the other phone. A blank on a disconnected phone cannot tell the team whether a dose was given.
+5. **Finish.** Each recorder finishes their part and syncs. The organiser checks missing entries, skips and conflicts before closing. Keep a waiting phone visible. Never mark the whole session complete from one phone's tally.
+
+### A separate four-animal practice list after both phones sync
+
+| Tag | Weigh | Vaccinate | Next action |
+| --- | --- | --- | --- |
+| 0017 | 348.5 kg | Confirmed | None |
+| 0018 | 311 kg | Outstanding | Check with the recorder |
+| 0019 | Outstanding | Confirmed | Weigh |
+| 0020 | Outstanding | Outstanding | Check both jobs |
+
+Two weights and two confirmations leave **three animals** with work outstanding. Open the relevant column to see just the two missing from that job. A skip needs a reason and remains visible for follow-up.
+
+## Ways to enter a result
+
+Start with four formats. A template can combine them and ask for common details once.
+
+| Format | Example at the crush | What to save |
+| --- | --- | --- |
+| Tick list | Check an animal off as seen or confirm vaccination | One explicit confirmation per animal. Leave untouched rows outstanding. |
+| Number with unit | Weigh an animal | The measured value and its unit, such as 348.5 kg. |
+| Choice | Inspect an ear tag | One outcome such as Readable, Missing or Damaged. |
+| Short text | Record a finding | A note such as "Blue tag hard to read". |
+
+A vaccine job uses a tick plus a shared product and batch. A custom tick labelled "Vaccinated" cannot create an official treatment. Moving a group, replacing a tag or registering a birth needs a dedicated action with its own checks. A simple headcount can use a tally without identifying cattle. It cannot tell the farmer which animals are missing.
 
 ## A five-minute review
 
@@ -75,8 +109,8 @@ Only the first three and custom informational records are in the sample. Some fu
 
 ## Decisions to test with the recorder
 
-- Do weighing and vaccination happen on the same pass? If separate, start each from the same list and preserve independent outcomes.
-- Does the same person capture both results? If two people work offline, show each device's partial status until results meet. Do not promise a shared live tally without a connection.
+- Can both people join before they lose signal, or does someone first arrive at the kraal without coverage?
+- Can the team identify which person is responsible for each job during a signal loss? Try a handover and check for duplicate entries.
 - Does every animal need every job? The demo assumes yes. In a real mixed group, confirm each job's eligible list before starting. Show excluded animals as outside that job, distinct from skips.
 - When a batch changes, is stopping for a second job too slow? Test a clearly confirmed change for the next animal, preserving the batch on existing records.
 - When the example workbook arrives, check its tag column, row order, dated columns versus event rows, exceptions and corrections. Keep the source untouched. Measure office retyping and incorrect links.

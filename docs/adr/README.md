@@ -8,4 +8,6 @@
 
 [0004 - Group movements](0004-group-movements.md) and [0005 - Cattle parentage](0005-cattle-parentage.md) record the product direction agreed on 20 December 2026. The proposed constraints and implementation remain under review.
 
+[0006 - Shared activity sessions](0006-shared-activity-sessions.md) records numbered groups and concurrent work on one or more activities, agreed on 20 December 2026. Entry formats and coordination rules are proposed.
+
 Use the next number and include context, options, trade-offs, evidence, owner and status. Only record acceptance after Gerrit agrees. Keep accepted decisions immutable and supersede them with a linked record. Update the [overview](../architecture/overview.md) when a decision takes effect.

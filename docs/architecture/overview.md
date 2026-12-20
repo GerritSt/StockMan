@@ -18,7 +18,7 @@ updated: 2026-12-20
 
 [Group movements](../adr/0004-group-movements.md) and [family links](../adr/0005-cattle-parentage.md) are agreed product requirements. The following phone workflow is proposed.
 
-- **Move group.** Select Spring Weaners, check the current camp and headcount, choose River and confirm the effective time and resulting camp counts. If some animals stay behind, transfer them to another group in Ridge first. Reconfirm when the membership has changed since preview.
+- **Move group.** Select Group 1, check the current camp and headcount, choose River and confirm the effective time and resulting camp counts. If some animals stay behind, transfer them to another group in Ridge first. Reconfirm when the membership has changed since preview.
 - **Change group.** Select one or more animals and a destination group on the farm. Show its camp before saving. This also moves the selected animals if the two groups are in different camps. Keep the source and destination groups in place.
 - **Prepare a job.** Choose a camp or a group. Confirm the animal list once. When resuming, keep the original list and show refreshed locations separately with their last update time. A transfer never marks a job done or skipped.
 - **Open Family.** Show known parents and offspring on the animal card. Tap a relative to continue the tree within the user's access. Allow each parent to be added later. Check matching tags and identity before confirming a link. Avoid requiring pedigree details at weighing.
@@ -82,9 +82,11 @@ The diagram shows the proposed mobile path. Web shares commands and queries. Sta
 
 Keep each feature's widgets, controller, domain rules and repository interface together under `lib/src/features/<feature>/` as work is approved. Bind implementations at app startup. Begin with immutable view state and small controllers using Flutter listenable objects and streams. Use one local query stream per view, cancel it on a scope change and discard late responses. Keep network state, local-save state and server receipt distinct.
 
-### Activity templates
+### Shared activity sessions
 
-The [activity design](activities.md) tests one session with several independent jobs. Each job pins a template revision and an eligible list. The [trial](../features/activities.md) runs separately from the app. Preserve typed domain handlers for anything that changes farm state.
+[Decision 0006](../adr/0006-shared-activity-sessions.md) adds group numbers and joinable sessions. Display the group number within the selected farm. The organiser creates one session. Other authorised members select it from active sessions and join on their own phones. Each person can focus on one job or switch between jobs. Keep animal selection local to the operator. The [proposed workflow](activities.md#joining-and-finishing-a-shared-session) requires each phone to join and prepare before going offline. Show local and shared progress separately until every phone has reconciled.
+
+The [activity design](activities.md) keeps several independent jobs in a session. Each job pins a template revision and an eligible list. The [trial](../features/activities.md) runs separately from the app. Preserve typed domain handlers for anything that changes farm state.
 
 ### From commands to views
 
@@ -93,7 +95,9 @@ The [activity design](activities.md) tests one session with several independent 
 | Move a group | `moveGroup(groupId, campId, asOf, expectedRevision)` | Farm, current camp, roster revision, member count and preview of both camps |
 | Change group | `transferMembers(animalIds, fromGroup, toGroup, asOf, revisions)` | Selected IDs, both groups and their camps, updated counts |
 | Open family | `familyOf(scope, animalId)` | Permitted direct parents and offspring by stable ID |
-| Start weighing | `startSession(scope, selection)` | Authorised farm, location context, start mode, list or target if supplied, selection time and sync status |
+| Start a session | `startSession(scope, selection, jobs)` | Authorised farm, location context, start mode, list or target if supplied, selection time and sync status |
+| Join | `joinSession(sessionId, deviceId)` | Membership, permitted jobs, verified list and setup, participant identity and offline readiness |
+| Finish my part | `finishDevice(sessionId, deviceId, finalSequence)` | Outstanding receipts, rejected entries and other devices still recording |
 | Scan or type 0017 | `resolveIdentifier(scope, value, asOf)` | Matching active assignments, animal ID, camp, last accepted weight |
 | Save 348.5 kg | `recordWeight(job, animal, grams, eventId)` | Local event, actor, original farm, observed time, pending status |
 | Check the camp | `watchProgress(sessionId, jobId)` | Distinct covered, skipped and conflicting IDs plus upload state. Only a confirmed list supports missing and unexpected IDs. |
@@ -123,7 +127,7 @@ Manual input, camera, Bluetooth readers and scales should all propose the same d
 ### Change the existing product in small steps
 
 1. Keep [HerdRepository](../../stockman/lib/src/herd/herd_repository.dart) as the seam. Introduce an authorised business context alongside the legacy implementation and compare reads on a disposable dataset. Never infer a membership from the signed-in user's ID.
-2. When server integration is approved, connect one job behind a feature switch. Start with a fixed roster, manual entry, corrections and reconciliation. Compare with the [trial stories](../product/prd.md). Require a single writer per workflow during cutover.
+2. When server integration is approved, connect one job behind a feature switch. Start with a fixed roster, manual entry, corrections and reconciliation. Compare with the [trial stories](../product/prd.md). Route each workflow through one write path during cutover. Multiple authorised recorders can use that path.
 3. Derive the animal history and missing list from the same observations. Add the web comparison view using the same query contract. Add target estimates only after coverage and forecast review. Retire old providers one at a time using the [transition plan](transition.md).
 
 Proposed field targets at the 95th percentile are under 100 ms for local lookup and durable save, under 200 ms for ordinary navigation, under two seconds to a usable cached herd and under five seconds for connected peer visibility. Record device, dataset, network and sample size. Count lost, duplicated or leaked rows separately. A single integrity failure blocks a pilot regardless of speed.

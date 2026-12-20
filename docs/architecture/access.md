@@ -28,6 +28,10 @@ Each farm assignment must belong to an active business membership. A manager can
 
 For the MVP, external owners receive a report from the manager without a StockMan login. A farm-wide reader role would expose other people's cattle. Test that each owner's file contains only their own animals, including when tags repeat. Until that filter exists, keep mixed-herd exports internal.
 
+## Joining an activity session
+
+Show active sessions only within the selected authorised farm. A member with recording permission can join. A reader can review permitted results without becoming a recorder. Joining does not expand a person's farm access or give them permission to correct another person's work. Check each upload and any closure against current permissions. Keep the original recorder visible when another member takes over.
+
 ## Groups and relatives
 
 A group stays within its farm. Check permission on both groups when moving an animal and verify the destination camp before moving a whole group. A change of group or camp leaves ownership and access unchanged.

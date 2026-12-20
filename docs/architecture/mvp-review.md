@@ -14,17 +14,17 @@ updated: 2026-12-20
 
 **Agreed direction.** [Cattle belong to groups and groups move between camps](../adr/0004-group-movements.md). The examples below test the proposed rule of one group per animal and one camp per group at a time. All records are invented.
 
-Yesterday Ridge held 20 Spring Weaners, including 0017, and 40 animals in the Cows group. River held 40 Finishers. The farmer weighed 0017 at 348.5 kg in Ridge and confirmed a vaccination list for the 20 weaners. The dose for 0017 is still outstanding.
+Yesterday Ridge held 20 animals in Group 1, including 0017, and 40 in Group 2. River held 40 in Group 3. The farmer weighed 0017 at 348.5 kg in Ridge and confirmed a vaccination list for the 20 animals in Group 1. The dose for 0017 is still outstanding.
 
 | Today | Ridge | River | Farm | Where to find 0017 |
 | --- | ---: | ---: | ---: | --- |
-| Before 09:00 | 60 | 40 | 100 | Spring Weaners in Ridge |
-| 09:00. Move Spring Weaners to River | 40 | 60 | 100 | Spring Weaners in River |
-| 10:00. Transfer 0017 to Finishers | 40 | 60 | 100 | Finishers in River |
+| Before 09:00 | 60 | 40 | 100 | Group 1 in Ridge |
+| 09:00. Move Group 1 to River | 40 | 60 | 100 | Group 1 in River |
+| 10:00. Transfer 0017 to Group 3 | 40 | 60 | 100 | Group 3 in River |
 
-At 10:00 the groups in River have 19 and 41 animals. A new Spring Weaners job starts with 19. Yesterday's vaccination list still expects 20 and shows 0017 outstanding. Yesterday's weight still belongs to Ridge even if the phone uploads it at noon. The owner stays the same.
+At 10:00 the groups in River have 19 and 41 animals. A new Group 1 job starts with 19. Yesterday's vaccination list still expects 20 and shows 0017 outstanding. Yesterday's weight still belongs to Ridge even if the phone uploads it at noon. The owner stays the same.
 
-**Try the opposite order.** If 0017 must stay in Ridge, transfer it to the Cows group in Ridge before moving Spring Weaners. The move now takes 19, leaving 41 in Ridge and 59 in River. A second phone that prepared a move for 20 must refresh and confirm the changed count.
+**Try the opposite order.** If 0017 must stay in Ridge, transfer it to Group 2 in Ridge before moving Group 1. The move now takes 19, leaving 41 in Ridge and 59 in River. A second phone that prepared a move for 20 must refresh and confirm the changed count.
 
 ## Follow a family
 
@@ -40,7 +40,7 @@ Review the proposed rules in [phone selection](overview.md), [placement history]
 
 ## One camp, two owners
 
-A manager looks after 100 animals at Ridge. The operating business owns 80 and a neighbour owns 20. During weighing the team records 78 and 19 respectively. Two cattle have a reasoned skip, one for each owner. One business animal remains outstanding.
+In a separate example, a manager looks after 100 animals in Group 1 at Ridge. The operating business owns 80 and a neighbour owns 20. During weighing the team records 78 and 19 respectively. Two cattle have a reasoned skip, one for each owner. One business animal remains outstanding.
 
 | Report | Expected | Weighed | Skipped | Outstanding |
 | --- | ---: | ---: | ---: | ---: |
@@ -53,6 +53,19 @@ The manager should select the camp once and weigh in any order. The neighbour's 
 **Simple first release.** Record one owner per animal at a time. Default new cattle to the farming business. When taking in someone else's cattle, choose their owner once for the batch. Never ask about ownership at weighing. Leave uncertain imports for review.
 
 When the neighbour needs a report, the manager selects the owner and checks the 20 animals before exporting a separate file. Omit all other animals and farm-wide totals from that file. Sharing stays manual. The current app exports whole sessions, so keep mixed-herd exports internal until filtering is implemented and tested. External owner logins and percentage splits are [later ideas](../plans/nice-to-haves.md).
+
+## Two phones, one list
+
+Use the steps from the [shared session walkthrough](../features/activities.md#one-session-on-two-phones) with the 100 animals above. The weighing phone has 97 results, two skips and one outstanding animal (0018). The vaccination phone has 98 confirmations and two outstanding animals (0018 and 0019). Both jobs include all 100. After reconciliation, two distinct animals need entries. Show the two weighing skips separately. Filter each owner's report before calculating these totals.
+
+| Rehearsal | Expected result |
+| --- | --- |
+| Weigh 0017 on A, confirm vaccination on B, reconnect in either order | Both entries survive with their original recorders. Each job counts 0017 once. |
+| Retry A after losing its receipt | The weight appears once. The vaccination is untouched. |
+| Both phones independently tick vaccination for 0017 | Flag conflicting entries, preserve both and ask what happened. No automatic second dose or duplicate credit. |
+| B is still offline when A finishes | Show A's saved or received work, the last refresh and B's pending reconciliation. Block final closure. |
+| A member loses farm access while offline | Recheck access on return. Protect unsent work for review. No upload under another member's identity. |
+| Another farm has Group 1 and tag 0017 | No cross-farm join, result or report access. |
 
 ## Start at the crush
 
@@ -73,7 +86,7 @@ The [current register](../features/activity-mvp.md#look-up-an-animal) illustrate
 
 | Decision | Proposed starting point | What would change it |
 | --- | --- | --- |
-| Who enters results? | One phone owns a session for the first field trial. Other phones can run separate sessions. | If two workers split the same list, derive shared totals from distinct animal and job IDs. If they split jobs, each job needs independent ownership. A disconnected phone cannot promise an up-to-date shared count. |
+| When can a member join? | Join and download the session before leaving coverage. Joined phones can keep recording offline. | First-time joining without a connection would need a separate way to verify access and exchange the same list. |
 | What follows a move? | Keep one animal ID across farms of the same business. Record dated departures and arrivals. Filter past results by the farm where they happened. | A sale to another business needs an explicit handover with agreed fields. A move alone must never grant access to the previous farm's private records. |
 | Who fixes an error? | Recorder may correct an open job with a reason. Manager handles a locked job by appending an amendment. | For concurrent edits require the expected predecessor. Keep competing changes for review. |
 | What must survive loss of signal? | Prepare a named farm and its confirmed working list before leaving coverage. Show the last successful refresh. | Agree how many days a device may remain authorised offline. Keep pending work recoverable if access expires. Do not silently upload it as another user. |
@@ -83,6 +96,6 @@ The [current register](../features/activity-mvp.md#look-up-an-animal) illustrate
 1. **Rehearse locally.** Keep the original project and the isolated sync lab separate. Inventory the existing schema and policies privately before choosing a migration path. Create a disposable local Supabase database from versioned migrations with synthetic data. No third hosted project is required for this step.
 2. **Prove the register and access rules.** Seed two businesses, farms with identical camp names and tags, and a worker limited to one farm. Test direct reads, writes, history and sync visibility separately. Include retagging, transfers and revoked access. Review [access](access.md) and [database constraints](data-model.md).
 3. **Connect one activity.** Flutter reads from a local store. A durable command records the weighing. An authenticated server transaction verifies scope and records a receipt, then PowerSync delivers accepted changes to authorised devices. Use one write path per activity. Keep the existing journal readable during transition and reconcile imported IDs before retiring it.
-4. **Prove the office result.** Reopen offline, reconnect, replay an upload, change one weight, and reconcile phone, office and export totals. Require a successful restore exercise before using actual farm records. Carry over the [sync experiments](sync.md) as tests, then add shared-session conflicts if required.
+4. **Prove the office result.** Reopen offline, reconnect, replay an upload, change one weight, and reconcile phone, office and export totals. Require a successful restore exercise before using actual farm records. Carry over the [sync experiments](sync.md) as tests, then run the [two-phone checks](#two-phones-one-list).
 
 Keep [application boundaries](overview.md) and the [transition checklist](transition.md) together. A shared report must say what is missing before it attempts a forecast.

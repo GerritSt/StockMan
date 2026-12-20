@@ -111,6 +111,10 @@
  "updates": [
   {
    "date": "2026-12-20",
+   "text": "The design uses numbered groups. Members can join one session and split weighing and vaccination between phones. See Activities at the kraal for the example. The current app still records on one phone."
+  },
+  {
+   "date": "2026-12-20",
    "text": "The register design now follows cattle between groups and groups between camps. It also includes family trees. See the examples in First field trial. These features are still in design."
   },
   {

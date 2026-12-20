@@ -9,13 +9,15 @@
 | Farmer | Initially a commercial beef farmer. The operator recording a job and the buyer may be different people. |
 | Farm / camp | A farm contains camps. A camp is a location within one farm. The app opens the only available location or asks the operator to choose. |
 | Animal / cattle | One animal is a row in `cattle`. Use the stable ID for references. Keep the ear tag as text including leading zeros. A tag is a lookup value. |
-| Group | Cattle move between groups. Groups move between camps on a farm. The current client has only a label. See [0004](docs/adr/0004-group-movements.md). |
+| Group | Use a number such as Group 1 for now. Cattle move between groups. Groups move between camps on a farm. The current client has only a label. See [0004](docs/adr/0004-group-movements.md). |
 | Family tree | Relationships between cattle independent of location and owner. Proposed direct links are dam and sire where known. See [0005](docs/adr/0005-cattle-parentage.md). |
 | Observation | One actual measurement or action. Two identical readings can be genuine. A retry of one observation must never create another. |
-| Activity type | Record or operation with defined meaning and permissions. |
+| Activity type | What the result means and which checks, permissions and effects it requires. |
+| Input format | How someone answers. Proposed formats are tick, number with unit, choice and text. Several activities can share the same format. |
 | Template | A named, editable setup for one activity. A job keeps the revision it started with. |
 | Job | One run of an activity with its own list, shared details, results and progress. |
-| Field session | One pass with one or more jobs. Identify the animal once. Confirm results separately. See [Activities](docs/features/activities.md). |
+| Activity session (field session) | One pass with one or more independent jobs. Farm members can join and work together in the [shared design](docs/adr/0006-shared-activity-sessions.md). The current app works on one phone. |
+| Participant | An authorised member who joins a particular session. Each result retains its own recorder. |
 | Local save / acknowledgement | The Activities MVP saves on one device. An acknowledgement from the server is separate and still proposed. |
 
 The current app queries a person's farms directly. A location is scoped by user, farm and camp. Server-side grants in the [design lab](design-lab/README.md) have yet to replace the legacy link. Same-named camps can occur on different farms. Use IDs for every operation.

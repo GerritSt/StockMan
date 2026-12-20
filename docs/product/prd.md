@@ -34,9 +34,15 @@ The business owns the account. For P1 and P6 use the same tag on two farms of th
 
 The agreed product direction includes group movements and family trees. These are design examples for review. The local trial still uses a camp list.
 
-- **Move a group.** Move 20 Spring Weaners from Ridge to River in one action. The farm total stays the same. Yesterday's weighing stays in Ridge.
-- **Change an animal's group.** Transfer 0017 from Spring Weaners to Finishers in River. Both group totals change. The camp total stays the same. An outstanding vaccination remains visible on the original job.
+- **Move a group.** Move 20 animals in Group 1 from Ridge to River in one action. The farm total stays the same. Yesterday's weighing stays in Ridge.
+- **Change an animal's group.** Transfer 0017 from Group 1 to Group 3 in River. Both group totals change. The camp total stays the same. An outstanding vaccination remains visible on the original job.
 - **Trace a family.** Find 0017 from its mother's list of calves after weaning. Follow the mother's own parents where known. Record an unknown sire later without changing the calf's history.
+
+## Shared activity requirement
+
+A farmer starts a session for Group 1. A second authorised member joins from another phone. They can record different activities for the same animal or divide one activity between them. A solo farmer can do the same work on one phone. See [the proposed workflow](../features/activities.md#one-session-on-two-phones).
+
+**Acceptance example.** Prepare both phones, disconnect, save a weight and a vaccination for 0017 on different phones, then reconnect in either order. Both results must survive with the right recorder and count once in their respective jobs. A replay must leave totals unchanged. Two independent claims for one task require review. A missing phone keeps the final report provisional.
 
 ## Trial boundaries
 
