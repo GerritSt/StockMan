@@ -96,6 +96,30 @@ Use StockMan's existing Herdbook colours, cream cards, bold tag numbers and larg
 - A saved job keeps its place on the page and shows the result in large type. The next Save cannot slide under the same finger.
 - Weighing is ready to type on a first visit when it is the first job.
 
+### When something goes wrong or changes
+
+**Direction agreed with Gerrit on 22 December 2026. The screens below are for review** in the [local study](mockups/alpha-session.html).
+
+**His rule for a changed session.** Everything recorded stays available in a session after its settings change. Data that was replaced or removed may only go when the session is discarded or finished.
+
+| Moment | Proposed behaviour |
+| --- | --- |
+| Correct a result | **Correct** on each saved job shows the saved value, takes the new one and asks why. The animal page then shows both, for example 348.5 kg, was 9999 kg. A dose confirmed by mistake becomes a skip with its reason. |
+| Do a skipped job later | **Do now** on a skipped job records it. The skip stays in the history. |
+| A save fails | Stay on the page with the entry intact. Say **Not saved** beside the button. Opening saved work never depends on a new save. |
+| Skipped jobs | Keep them apart from finished cattle in the list, the progress bar and the counts. |
+| Product and batch | Type both from the bottle. Read them back in large type before Start and require one tick that they were compared. Any change clears the tick. |
+| Export | Show the file name and counts, then open the phone's save window. Say clearly whether the copy was saved, cancelled or failed. Number each copy. Say when results changed after the last export. |
+| Saved | Show **Saved on this device** and the time on every saved job. |
+| Phone Back | Go up one step. Ask first when something typed is not saved. |
+| Edit activities | Add, remove or reorder activities in an open session and see what will change before saving. A new activity applies to every animal, including finished ones. Removing one keeps its results in the session. **Put back** restores it. The batch can change only while no dose has been recorded. |
+| Finish | When a removed activity still has results, ask for each whether to keep or discard them. |
+| Discard session | Show how many results will be deleted, offer an export first and make keeping the session the main button. |
+
+**Open.** Gerrit still has to choose what finishing does with the results of a removed activity. The study asks each time. Changing the cattle or camp of an open session, and a second bottle after the first dose, are not designed here.
+
+**Gap in the app.** Flutter already keeps a correction with its reason and exports through the phone's save window. It fixes a session's activities at the start and has no way to edit or discard a session.
+
 The Flutter app does not have these screens yet. This agreement covers the design and does not approve either build task.
 
 ## Known answers for one rehearsal

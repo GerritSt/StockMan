@@ -1,0 +1,13 @@
+---
+title: Design corrections, failed saves, export and session changes for Alpha
+status: in_progress
+who: Alpha design
+phase: Design
+estimate: 4
+created: 2026-12-22
+from: Gerrit agreed to design the first group of gaps and asked for session editing on 22 December 2026
+---
+
+Covers the first group in the [walkthrough](../docs/design/feedback/2026-12-22-alpha-walkthrough.md) and editing an open session. The [proposed behaviour](../docs/design/brief.md#when-something-goes-wrong-or-changes) is for review. No Flutter work, release check or approval changes.
+
+Checked in Chromium at 360 pixels wide. Corrections and bottle entry were also checked at 320. Covered a corrected weight, a skip done later, a dose recorded by mistake, failed saves while starting, recording, editing and discarding, resuming when storage fails, Back with unsaved entries, three export outcomes, changed results after an export, swapping an activity that has a result, putting it back, both endings and sessions saved by the earlier study. Not tested on a phone.
