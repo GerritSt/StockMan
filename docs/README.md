@@ -4,6 +4,7 @@
 
 | Question | Where to read and update |
 | --- | --- |
+| How do different agents work together? | [Parallel work](development/parallel-agents.md) covers the shared goal, portable briefing, ownership, changes of direction and integration. [Working instructions](../AGENTS.md) apply across platforms. |
 | Whose problem are we solving? | [Vision](product/vision.md), [field walkthrough](product/field-decisions.md) and [vocabulary](../CONTEXT.md). Keep the farmer's job and examples here. |
 | What has Gerrit agreed? | [Decision records](adr/README.md). Distinguish an accepted direction from proposed implementation. Supersede an accepted record with a linked decision if it changes. |
 | What needs a decision? | [MVP review](architecture/mvp-review.md). Work through one scenario at a time. When settled, link the outcome and update the affected designs. |

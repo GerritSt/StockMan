@@ -4,6 +4,8 @@
 
 ## Start here
 
+**Any agent platform.** Use the [parallel guide](docs/development/parallel-agents.md) and [current task list](tasks/). Run `node tools/team.mjs brief` from a clean checkout or read the same sources manually. The coordinator alone publishes assignments, integrates work and rewrites this handoff. A worker reads its assigned branch and writes its own task. The process on docs/parallel-agents passed local scope checks with two synthetic worktrees. Check current assignments before editing.
+
 [Product experience](docs/plans/product-experience.md) on docs/product-experience replaces the optional list. Gerrit agreed to perfect one experience first. Review the proposed MVP against one synthetic case. Find 0017 beside 17, record 348.5 kg, restart offline with vaccination outstanding and check the final workbook. Start with the tag and exact value on Save. Keep each job independent.
 
 [Performance review](docs/research/mobile-stack.md#what-makes-the-phone-feel-fast) identifies search, journal replay and export to profile on hardware during testing. The [store roadmap](docs/plans/roadmap.md) still needs signing, SDK, privacy and recovery checks. All 12 shared documents rendered locally and 20 hub tests passed. No store upload, release or new backend work was approved.

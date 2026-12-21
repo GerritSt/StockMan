@@ -4,6 +4,14 @@ Branch from current `development`. Use `feature/<topic>`, `fix/<topic>` or `docs
 
 File findings in [docs/research](docs/research/README.md) and link them from the affected work. Keep one task per change. Give reviewers the story or issue, test evidence and remaining risks. See [AGENTS.md](AGENTS.md) for ownership and review rules.
 
+## Parallel work
+
+Read the [platform-independent guide](docs/development/parallel-agents.md). One coordinator publishes the assignments on development. Workers use separate worktrees or clones. Only the coordinator integrates and updates shared documents. The same rules apply to patches supplied by a tool without Git access.
+
+- `node tools/team.mjs brief` prints the current goal, next demo, handoff, decisions and active assignments. Append a task ID for its story and instructions.
+- `node tools/check-project.mjs` validates assignments and document links. `node --test tools/team.test.mjs` exercises two isolated worktrees against a disposable Git repository.
+- After fetching and committing, workers run `node tools/team.mjs verify` before a checkpoint push and `node tools/team.mjs ready` before handoff. Include the test results for the actual feature.
+
 ## Mobile development
 
 For Android use the [VS Code workspace and phone guide](docs/development/phone.md). Start with **StockMan - Demo** for a synthetic review.

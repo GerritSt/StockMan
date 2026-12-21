@@ -2,9 +2,11 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import assert from 'node:assert/strict';
+import { assignments } from './team.mjs';
 
 process.chdir(resolve(import.meta.dirname, '..'));
 const read = path => readFileSync(path, 'utf8').replaceAll('\r', '');
+console.log(assignments().length + ' active team assignments checked.');
 const hub = JSON.parse(read('site/public/hub.json'));
 const phases = new Set(hub.stages.map(stage => stage.name));
 const tasks = readdirSync('tasks').filter(p => /^\d{4}-\d\d-\d\d-.*\.md$/.test(p));
@@ -19,7 +21,7 @@ for (const name of tasks) {
 }
 const docs = readdirSync('docs', {recursive: true}).filter(p => p.endsWith('.md')).map(p => 'docs/' + p);
 const slugs = new Set();
-for (const path of ['README.md','AGENTS.md','CONTEXT.md','CONTRIBUTING.md','handoff.md','stockman/README.md',...docs]) {
+for (const path of ['README.md','AGENTS.md','CONTEXT.md','CONTRIBUTING.md','handoff.md',...tasks.map(name => 'tasks/' + name),'stockman/README.md',...docs]) {
   const body = read(path);
   for (const [,target] of body.matchAll(/\]\(([^)]+)\)/g)) {
     if (/^(https?:|#)/.test(target)) continue;

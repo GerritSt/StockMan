@@ -14,10 +14,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: ${{ contains(github.ref_name, '/team-') && '0' || '1' }}
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - run: node tools/check-project.mjs
+      - run: node --test tools/team.test.mjs
+      - name: Check assigned worker scope against development
+        if: startsWith(github.ref_name, 'feature/team-') || startsWith(github.ref_name, 'fix/team-') || startsWith(github.ref_name, 'docs/team-')
+        run: node tools/team.mjs verify
       - name: Rehearse cattle activities on phone and desktop layouts
         run: node tools/check-activities.mjs
       - name: Build the collaboration hub and test it
