@@ -21,7 +21,7 @@ Open the farm, choose an activity and select a level. Show exactly what the reco
 | Proposed level | Weigh | Vaccinate |
 | --- | --- | --- |
 | Basic | Check the tag, value and kg before saving. | Check the product and batch at setup. Confirm each animal explicitly. |
-| Standard · suggested default | Also show the last dated weight. Ask for a second look on an unusual change. | Also recheck the label when changing bottles. Use a deliberate confirmation for each animal. |
+| Standard · suggested default | Also show the last dated weight. Ask for hidden re-entry on a suspicious weight. | Also recheck the label when changing bottles. Use a deliberate confirmation for each animal. |
 | Strict | Require an independent second reading for every weight. Start with hidden re-entry from the display. | Re-enter the batch from each bottle with the first entry hidden. Require a distinct confirmation step per animal. |
 
 Keep invalid values, unresolved identities and accidental duplicate saves out of completed records at every level. A surprising weight can be genuine. Allow a recheck or leave it pending. A skip needs a reason. A pending result, a skip and a completed job must remain distinguishable.
@@ -29,6 +29,24 @@ Keep invalid values, unresolved identities and accidental duplicate saves out of
 **Example.** At North Farm the owner sets Weigh to Strict and leaves Vaccinate on Standard. When either the owner or a worker weighs 0017, each must verify the weight. Neither has to repeat the batch for every animal. South Farm keeps its own settings. Restoring the weighing default at North leaves vaccination unchanged.
 
 For a simple custom check, use the same pattern. Basic requires an explicit answer, Standard also flags an unexpected response and Strict asks for a second deliberate check. Keep a custom “Vaccinated” tick separate from the dedicated vaccine record.
+
+## When to read the scale again
+
+**Agreed.** When a manual weight looks suspicious, [hide it and ask for a fresh entry](../adr/0010-weight-recheck.md). **Proposed for Standard.** Use the animal's recent history to decide when to interrupt. Keep the estimate off the keypad and never fill in a reading for the recorder.
+
+Suppose 0017 weighed 300, 316 and 332 kg at 30-day intervals. Another 30 days at the same rate suggests about 348 kg. A change in feed, water intake or calving can make the estimate poor. The [trial rules](../research/recording-errors.md#testing-a-weight-prediction) use invented tolerances.
+
+| What the recorder types | Proposed response for this example |
+| --- | --- |
+| 348.5 kg | **Save 348.5 kg for 0017**. One tap. |
+| 354 kg | Save normally. Swapping digits gives 345, but both readings fit. |
+| 384 kg | Recheck. The reading is well away from the estimate and a single swap gives 348. |
+| 3480 or 34.8 kg | Recheck the scale, unit and tag. A shifted decimal could explain the gap. |
+| 390 kg | Recheck even without a likely typo. A genuine 390 must still be recordable. |
+
+**Proposed interaction.** On Save, replace the form with **Tag 0017 · Read the scale again** and an empty kg field. Hide the estimate, first reading, change and any suggested correction. Offer **Check reading** and **Leave outstanding**. Compare in grams, so 348,50 and 348.5 agree. Two matching entries save once, even for a surprising result. On a mismatch, say **Readings differ. Check the tag and scale.** Ask for a fresh blind reading. Accept two consecutive matches or leave it outstanding. Never choose the value nearest the estimate.
+
+Keep each attempt tied to the same farm, animal, session and job. Leaving or restarting before verification clears the attempts and leaves that job unresolved. A correction keeps its previous saved result until a verified replacement succeeds. On a write error show the failure and allow retry. Only a successful local save completes weighing. Vaccination stays independent.
 
 ## Development order
 
@@ -54,7 +72,7 @@ Read from the top down. The ranking estimates mistakes avoided, animals affected
 | Rank and method | Farmer value | Effort and difficulty |
 | --- | --- | --- |
 | 9. Compare with the last dated weight | High when history exists. Show change and elapsed time. Flag unusual gains, losses or values outside a reviewed range. Allow first weights. | Medium. Handle stale history, short intervals and genuine outliers. |
-| 10. Ask for blind re-entry | High. Hide the first number. Read the scale or bottle again. On disagreement show both and ask for a fresh check. | Medium. Keep both attempts tied to the same animal or bottle. Repetition costs time. |
+| 10. Ask for blind re-entry | High. Hide the first number. Read the scale or bottle again. For weight disagreements keep the next entry blind. | Medium. Keep both attempts tied to the same animal or bottle. Repetition costs time. |
 | 11. Try hold to confirm | Medium. A short hold can catch a stray tick. Provide a clearly labelled accessible alternative. | Small. Test release, cancellation and use with gloves. |
 | 12. Offer farm-wide activity levels | High. The owner can adopt stricter checks where errors matter without slowing every job. | Large. Requires owner permissions, saved defaults, offline rules and consistent enforcement. Build the local selection first. |
 | 13. Try swipe to confirm | Medium. Compare with holding when hands are wet or gloved. | Small. Avoid competing with page swipes. Provide a button alternative. |

@@ -29,7 +29,9 @@ The local MVP is in development. [One person at a time](../adr/0008-single-recor
 
 ## Verification settings
 
-[Decision 0009](../adr/0009-farm-verification.md) gives the owner a farm-wide choice per activity. [Methods and suggested levels](../features/verification.md) remain proposals.
+[Decision 0009](../adr/0009-farm-verification.md) gives the owner a farm-wide choice per activity. [Decision 0010](../adr/0010-weight-recheck.md) requires hidden re-entry for suspicious manual weights. The [trigger and retry flow](../features/verification.md#when-to-read-the-scale-again) remain proposals.
+
+For the offline trial, derive prior readings from the open user's [animal history](../../stockman/lib/src/features/activities/animal_history.dart) by farm and stable animal ID. Take the current accepted grams of each weighing at its original observation time. Exclude the result being corrected, superseded readings, skips, future entries and unverified attempts. History is local and can be incomplete. Avoid a history scan on every keystroke. Compute a reference once at animal selection and evaluate the completed input on Save. Keep drafts out of the journal and workbook. Retaining verification evidence needs a separate storage decision.
 
 **Proposed implementation for review.** Resolve a farm setting by farm and stable activity ID, falling back to the StockMan default only when the farm has no override. Renaming a template must not reset its checks. Validate the owner's authority and farm scope when saving changes. Keep a revision and show the effective rule at setup. A missing download is different from a known default.
 

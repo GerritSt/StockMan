@@ -147,6 +147,8 @@ Use disposable services and synthetic fixtures in CI, isolated development accou
 
 The [hub](../../site/README.md) is a Cloudflare Worker with D1, Access and a live update channel for project collaboration. It has no authority over cattle. The static [preview](../design/mockups/README.md) is a third surface. A hub login, questionnaire answer or mock record is never a production farmer account or herd event.
 
+[Hidden re-entry](../adr/0010-weight-recheck.md) applies to suspicious manual weights. The [proposed check](activities.md#verification-settings) runs on the prepared phone before a result reaches the journal.
+
 ## Verification boundary
 
 The [disposable lab](../../design-lab/README.md) includes SQL exercises with simulated actors and separate Flutter tests with synthetic Supabase Auth users. The product has no dependency on the lab. The [transition plan](transition.md) describes how to check a real development schema privately and how to reconcile legacy records before making a deployment decision.
