@@ -10,11 +10,11 @@ updated: 2026-12-21
 
 **Agreed on 21 December 2026.** Gerrit chose the core recording experience for Alpha. After saving 348.5 kg, stay on **0017**. Show vaccination as **Outstanding** and offer **Next animal**. The operator decides whether to open vaccination or leave it outstanding. A later visit must preserve the saved weight.
 
-**For review.** The wording, layout, return to the same summary on reopening, second weight and skip example below are proposed details. The [clickable study](mockups/alpha-session.html) starts with the list prepared. Open the file locally in a browser. It stores fictional entries in this browser, simulates restarting and previews workbook rows. Reset study clears only those entries. The Flutter app is the place to verify persistence and the real Excel file. The [existing preview](mockups/README.md) stays separate.
+**For review.** The wording, layout, return to the same summary on reopening, second weight and skip example below are proposed details. The [clickable study](mockups/alpha-session.html) covers the Alpha recording flow. Open the file locally in a browser. It stores fictional entries in this browser, simulates restarting and previews workbook rows. Reset study clears only those entries. The Flutter app is the place to verify persistence and the real Excel file. The [existing preview](mockups/README.md) stays separate.
 
 ## What the operator sees
 
-Use StockMan's existing Herdbook colours, cream cards, bold tag numbers and large, thumb-reachable actions. Keep one animal in focus. Use text alongside colour. Keep the weight, unit and full tag readable when the keypad is visible. Use the existing Activities navigation and local journal. No new dashboard or sign-in.
+Use StockMan's existing Herdbook colours, cream cards, bold tag numbers and large, thumb-reachable actions. Keep one animal in focus. Use text alongside colour. Keep the weight, unit and full tag readable when the keypad is visible. Use the existing Activities navigation and local journal. Gerrit chose contextual Home on 21 December 2026. Show the farm overview when there is no open session, and give saved work priority when there is. Keep sign-in unchanged.
 
 | Moment | What should happen |
 | --- | --- |
