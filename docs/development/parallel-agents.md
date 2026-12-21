@@ -1,105 +1,76 @@
-# Working on StockMan in parallel
+# Continue StockMan from any chat
 
-**One product, one coordinator per batch, one owner per change.** Anyone can coordinate, including a different AI platform next time. Use the repository as the shared record. Each worker gets an isolated checkout and a dated task. A chat transcript, a vendor memory or access to a private knowledge base is unnecessary.
+Use [development](https://github.com/GerritSt/StockMan/tree/development) for live work. A pinned checkout, the deployed hub and the default branch may be older. Every chat can discover work and deliver one approved change. The shared record is Git. No permanent lead session, vendor memory or private chat log is needed.
 
-## Start from any tool
+## What to say
 
-Paste this into a fresh agent session. Substitute the actual task ID, branch and commit. For a browser-only agent, supply links pinned to that commit or attach the named files and the generated brief. Give it only material safe to share from this public repository.
-
-> Work on GerritSt/StockMan as the worker for TASK_ID on BRANCH starting at COMMIT. Read handoff.md, AGENTS.md and docs/development/parallel-agents.md. Read the sources below at that revision. Explain the farmer's goal in your own words, how your change contributes, the failure you must prevent, what you will leave untouched and what will prove success. Record this in your task before editing code. Check your assignment against current development. Work only on your files. Return a tested revision or a scoped patch with evidence, gaps and next step. Leave integration to the coordinator. If the inputs or authority are missing, identify exactly what is missing.
-
-**If there is no assignment**, read and propose a split. Do not infer one from a task marked in progress, a familiar filename or an earlier chat. An agent that cannot read Git may provide analysis or a patch against supplied files. The coordinator revalidates and applies it in the assigned checkout. Never claim to have run checks on a platform that cannot run them.
-
-## Share the goal
-
-| Read in every session | What it answers |
+| Request | Behaviour |
 | --- | --- |
-| [Handoff](../../handoff.md) and [working rules](../../AGENTS.md) | What is the next action and what is authorised? |
-| [Vision](../product/vision.md) and [product experience](../plans/product-experience.md) | Who benefits? What is the next demonstration? What stays out of this milestone? |
-| [Vocabulary](../../CONTEXT.md), [trial stories](../product/prd.md) and [decisions](../adr/README.md) | Which terms, acceptance example and latest accepted constraints govern this task? Read the relevant decisions in full. |
-| [Architecture](../architecture/overview.md), affected feature, implementation and tests | What works today, which parts are proposals and which interfaces must stay stable? |
-| [Task](../../tasks/) on development and current worker branch | Which files, dependencies, tests and remaining questions are yours? |
+| “Continue StockMan.” | Read the remote board. Report recent completions, busy branches, blockers and the best available task. Claim one eligible task and carry it through checks and integration. |
+| “Design StockMan with me. Focus on … Design only.” | Explore alternatives, interaction details, architecture and failure cases. Publish the design and pending tasks. No feature coding. |
+| “I approve these tasks for implementation. Leave them for other chats.” | Record the exact approval against the named scope, check the plan, publish it on development and stop. |
+| “Implement the first approved task here.” | The design chat switches to the execution rules below and claims one task like any other session. |
+| “Show me StockMan progress.” | Read the board and report. No claim. |
 
-Gerrit decides product scope and releases. Keep accepted decisions and directions distinct from drafts, estimates and observed behaviour. For example, decision 0008 supersedes concurrent **farm recording** in 0006. Parallel developers still build for one recorder per session. If sources conflict, surface the exact conflict to the coordinator. Continue independent work only. The coordinator records a decision at its source, updates affected references, publishes the revision and asks affected workers to explain what changed before resuming.
+An agent does not gain better reasoning by being called smart. Choose a model that handles trade-offs well for design. A fresh implementation session is useful for testing whether the design actually stands alone.
 
-From the repository root, with Node 24, run `node tools/team.mjs brief` for a portable Markdown summary, or append a task ID to include its story and assignment. It reads the current checkout, including local changes. Generate the shared copy from a clean, fetched development revision. Send the commit and brief together. Discard the copy when the sources change. The source files above are the fallback on any platform.
+**One-time setup for other tools.** Connect GerritSt/StockMan, select development and supply this instruction if the tool does not load [AGENTS.md](../../AGENTS.md) automatically.
 
-## Coordinator · publish the split before work begins
+> When I say “Continue StockMan”, read GerritSt/StockMan on current development. Follow AGENTS.md and docs/development/parallel-agents.md. Check the remote board before writing. Choose one approved unclaimed task and finish it. If none is available, identify the next design decision. Never assume permission from an old chat.
 
-1. Check current development, topic branches, open tasks and uncommitted work. Establish one authorised milestone and the end-to-end test. Confirm owners of existing work before reassigning it. Existing single-agent tasks have no automatic file reservation.
-2. Separate work by stable interfaces. If two tasks change one model, schema, dependency, route, fixture or screen, settle the contract first or put both changes with one owner. Specify inputs, outputs, error semantics and tests. Keep a dependent task at **todo** until its prerequisite is integrated and marked **done**.
-3. Create a normal [task file](../../site/README.md#tasks) for each approved worker in a coordination topic branch. Include the fields below. Use distinct public-safe worker labels, never access tokens or private conversation IDs. Check with `node tools/check-project.mjs`. Integrate the checked assignments into development once. Distribute the exact commit, assigned branch and task ID. Re-fetch after a rejected push and recheck ownership before dispatch.
-4. Only a published **in_progress** team task is writable. **blocked** retains its files. Pause, transfer or close an assignment on development after checking the last pushed checkpoint and outstanding patches. Notify the previous owner. Reassignment needs a fresh brief. Never take over solely because time passed.
+## Start every time
 
-### Task example · illustrative only
+1. Read [handoff](../../handoff.md), [instructions](../../AGENTS.md), [vision](../product/vision.md), [first experience](../plans/product-experience.md), [vocabulary](../../CONTEXT.md), [trial stories](../product/prd.md), [decision index](../adr/README.md) and [architecture](../architecture/overview.md). Review the actual design, code and tests for your task. Decision 0008 supersedes simultaneous farm recording even though developers can work concurrently.
+2. Check the Git root, origin and local changes. From the StockMan root with Node 24 run `node tools/team.mjs board`. This fetches the published development and team refs without changing the working tree. Read the latest remote handoff. Use `node tools/team.mjs brief` from a clean checkout of the intended revision for a shareable summary with pinned sources.
+3. Check new work against older open records and active design branches. A task title or an old “in progress” flag cannot establish a live claim. If the same chat is already the known owner, resume its existing checkout. Another chat leaves that work alone.
+4. If nothing is available, identify the highest-value unresolved decision and show a concrete example and recommendation. If every eligible item is busy, report the owners' latest checkpoints and any safe independent review. Never silently start an unapproved design, take over a quiet branch or dispatch another agent.
 
-Save as `tasks/2026-12-21-weight-confirmation.md` only if actually assigned, adjusting date, approval source and estimate. The task file itself belongs to its worker automatically. List other files exactly, space-separated from the repository root. No globs or directory claims. Use a unique branch starting with `feature/team-`, `fix/team-` or `docs/team-`. Use a current PRD story ID and space-separated task IDs without extensions for dependencies.
+### What the board can see
 
-```markdown
----
-title: Show the animal and exact weight before confirming
-status: in_progress
-phase: Build
-who: Capture worker
-estimate: 3
-created: 2026-12-21
-from: Local Activities milestone
-branch: feature/team-weight-confirmation
-story: P2
-outcome: A recorder can confirm 348.5 kg for 0017 without vaccinating it.
-contract: Use the existing ActivityBook.record call and field meanings. No journal or schema change.
-depends: none
-owns: stockman/lib/src/features/activities/session_view.dart stockman/test/weight_confirmation_test.dart
----
+| State | Meaning |
+| --- | --- |
+| DESIGN / DESIGN BRANCH | A proposal needs review or a design branch has commits outside development. |
+| WAITING | Listed prerequisite task IDs are not all done on development. |
+| AVAILABLE | Approved, dependencies done and no known remote branch for this task. The successful claim determines ownership. |
+| BUSY / BLOCKED | A published claim, progress checkpoint or blocker exists. Check the label, time, branch and latest update. Silence is ambiguous. |
+| CHECK CI | A finished candidate is on its topic. Check the actual run and development before calling it integrated. |
+| Recently completed | The task reached development with a completion date. Check the task body for evidence. |
 
-Exercise 17 and 0017, decimal input, a rapid tap and a failed save. Keep vaccination outstanding.
-```
+The board sees pushed work only. Agents cannot inspect unsent thoughts, uncommitted work or other platforms' private conversations. Give commits descriptive public-safe subjects. Use synthetic examples. Never include a session URL, a private ID or farm information. Keep the permanent topic branch for review.
 
-The coordinator owns headers, shared product and architecture documents, ADRs, indexes, dependency and workflow changes, hub and root handoff. Keep milestone and hub changes together. Use regular coordinator tasks for changes to shared contracts. The team fields above are for parallel work against a trial story. Solo work retains the existing process.
+## Design once, execute anywhere
 
-## Worker · isolate and explain
+Start on a separate `docs/design-<topic>` branch from current development. Check existing design branches first. Push the first design checkpoint early so other sessions see it. A live design discussion with Gerrit can change direction. Keep unaccepted options clearly labelled. Use a single decision writer per subject.
 
-Use a separate clone on another platform or one Git worktree per local worker. Keep worktrees outside the KB and the original checkout. Run these examples from the StockMan repository in PowerShell or a POSIX shell. Check that the path and branch are free first.
+**Leave a design another session can implement without guessing.** Describe the farmer's starting point and end result. Walk through the exact controls, text, inputs and screen states. Compare alternatives and explain the trade-off. Define the public interfaces, identity rules, data ownership, offline behaviour, failure recovery, permissions, performance target and test examples that matter. Mark unresolved issues, excluded work and deliberate compromises. Put accepted choices in the relevant living doc and decision record. Keep drafts separate from approval.
 
-```sh
-git fetch origin
-git worktree list
-git worktree add --no-track -b feature/team-weight-confirmation "$HOME/StockMan-weight" origin/development
-cd "$HOME/StockMan-weight"
-git rev-parse HEAD
-node tools/team.mjs brief 2026-12-21-weight-confirmation
-```
+Create one [dated task](../../site/README.md#tasks) per independently testable change. Start from the [weight confirmation](../../tasks/2026-12-21-weight-confirmation.md) and [restart/export proof](../../tasks/2026-12-21-restart-export-proof.md) examples. They share a farmer outcome and touch different files. Each needs these fields in addition to the normal header.
 
-Check the printed SHA against dispatch. If an assigned branch exists, resume that branch in its own checkout. Never reset or clean another worker's files. Use the [setup and test commands](../../CONTRIBUTING.md) per checkout. Use synthetic data, independent temporary databases and distinct ports. Reserve a shared physical device for one tester at a time. Never copy a live environment into a worker checkout.
+| Header | What to write |
+| --- | --- |
+| status, approval | Start with `status: todo` and `approval: pending`. After explicit build approval use `approval: approved` and add `decision: Gerrit, DATE, exact authorised scope`. Keep status todo until delivery. A design sign-off alone is insufficient. |
+| branch, order | A unique lowercase `feature/team-…`, `fix/team-…` or `docs/team-…` branch. Lower positive order goes first. Do not create the branch in advance. |
+| story, design | Current PRD story ID and one existing repository-relative Markdown design path under docs. |
+| outcome, contract, acceptance | Observable result, interface and constraints, exact pass conditions. Include exclusions, commands and edge cases in the body. |
+| depends, owns | Space-separated prerequisite task IDs or `none`. List exact write paths for implementation and tests, separated by spaces. The task itself is implicit. |
 
-Append these lines to the **body** of the issued task, preserving its original text and header. Write the first line before coding, then checkpoint progress in the branch. Give an actual response, with a result someone else can reproduce.
+Resolve shared models and interfaces before splitting work. Two eligible tasks may never own the same file. Use dependencies where changes must be ordered. Shared architecture, decisions, instructions, indexes, build configuration and root handoff changes belong in separately reviewed work. Keep decisions and approvals traceable. Publish proposals or approved task definitions via the normal checked integration process. Do not dispatch a worker manually.
 
-```text
-Understanding: The farmer needs ... My story covers ... I must prevent ... I will leave ... unchanged. I will prove this by ...
-Evidence: Commands and outcomes, example observed, checks not run, remaining risks and any contract questions.
-Next: First remaining step or ready for integration. Include any time spent and unconfirmed assumptions.
-```
+If direction changes, first mark affected plans blocked on development, record the change and communicate through the published task. An executing session must recheck before each push and integration. Preserve any existing work. For an abandoned branch, explicitly confirm the previous session has stopped, inspect its last commit, retire the old task and publish a new approved ID and branch with recovery instructions. Do not force-push, delete or automatically expire claims.
 
-Commit only assigned files. Fetch origin and run `node tools/team.mjs verify` on the committed checkout. Push explicitly with `git push -u origin HEAD`. When complete run `node tools/team.mjs ready`. Send the exact SHA, task ID, evidence and next step. A worker leaves status in progress for review. On a blocker, record it and send the coordinator the contract change needed. Do not widen the header yourself.
+## Execute one task
 
-## Coordinator · integrate one result at a time
+1. Select the first AVAILABLE task that fits the session's capabilities. Run `node tools/team.mjs claim capture` with a short public role label instead of “capture”. Optionally append a task ID. This creates one empty claim commit on the task's remote topic branch and prints its SHA. A normal push gives one contender the branch. On rejection refresh the board. If another agent won, take another available task. If connectivity or permission is uncertain, verify the remote outcome before retrying.
+2. Fetch origin and use a fresh worktree or clone at that exact claim commit. For example, substitute the printed branch in `git worktree add --no-track -b feature/team-example "$HOME/StockMan-example" origin/feature/team-example`. Keep worktrees outside the personal KB. Check `git rev-parse HEAD` against the claim. Read `node tools/team.mjs brief TASK_ID` in that checkout. Recheck the task, decision and contract before editing. Never switch another session's checkout.
+3. Append `Understanding: …` to the task body before coding. Explain the farmer outcome, failure to prevent, boundaries and proof. Preserve the published task header and original body. Include your public claim label. Work only in owned files. Append `Progress: …` at meaningful checkpoints or `Blocked: …` with the exact unresolved choice. Push updates so the next chat sees them. A design gap goes back to a design conversation.
+4. Commit and fetch origin. Run `node tools/team.mjs verify` on the clean worker branch before pushing. Use `git push -u origin HEAD` from that assigned branch. If the design or authorised scope changed, stop and reassess. Never merge away a conflict without understanding it.
+5. Run the [relevant checks](../../CONTRIBUTING.md) and the cross-feature rehearsal. Append `Evidence: …` with results, actual time if known and gaps, then `Next: …`. For the final candidate only, change status to done and add a separate `done: YYYY-MM-DD` header line. Commit and run `node tools/team.mjs ready`. Push the task branch and verify CI on that SHA. A done marker on the topic is provisional.
+6. Integrate your own verified change. Fetch again. If development moved, merge it into your topic, reread affected decisions, rerun tests and ready, push and verify the new SHA. Push the checked revision with `git push origin HEAD:refs/heads/development`. A competing push can reject it. Repeat the checks on the combined result. Leave unresolved conflicts on the topic. Verify development CI and report the SHA, comparison and remaining risks. Never force-push. Do not change main, deploy, spend or open a PR without the applicable authorisation.
 
-- Fetch, confirm the published assignment and review the worker's explanation against the story. Check the exact SHA, its diff, focused tests and CI. Run `ready` on the worker branch against current development. A stale goal, changed contract or overlapping edit requires a fresh brief and reconciliation. Merge development into the topic without rewriting published history, then recheck the new SHA. Review reads and cross-file effects manually.
-- Combine passing changes on a separate integration topic from current development. Rehearse the full [next demo](../plans/product-experience.md) across seams, including wrong-tag prevention, separate jobs, interrupted save and checked export. Run the [applicable checks](../../CONTRIBUTING.md). If the combined result fails, leave it on the topic and isolate the failing change.
-- Record the reviewed worker SHA, test evidence, estimates and actuals, unresolved gaps and next decision. Close only accepted tasks with status **done** and a completion date. Update shared sources and the hub for milestone changes. Write the root handoff last. Push the checked integration topic, verify CI and fast-forward development only from the expected base. Recheck if development moved. Report the combined SHA and comparison with main. No PR, promotion, deployment or store submission without the required instruction.
+A worker finishes in its task. Update the shared handoff and hub only in a separate checked design or milestone change. Use the board and task evidence for everyday progress.
 
-## First split to consider
+## Tool limits
 
-| Owner | Independent change | Boundary and proof |
-| --- | --- | --- |
-| Capture worker · P2 | Session screen and a dedicated widget test | Show tag and kg. Preserve the record API. A weight does not confirm treatment. |
-| Export worker · P7 | Workbook writer and export test | Preserve text IDs, numeric kg and unresolved vaccination. No change to capture or the journal. |
-| Coordinator · P5 | Reconciliation review, shared fixtures and handoff | Check that the operator sees the same incomplete job after restart and in the workbook. Resolve any shared model change before dispatch. |
+With only a browser, read the latest development tasks, branch history and checked revisions. Without write access or support for this claim protocol, provide analysis or a scoped patch for an existing owner. Do not claim exclusive work by editing an offline copy. Git and Node 24 are sufficient for coordination. Running the feature tests needs the relevant toolchain.
 
-This example grants no new build approval. Start small. Compare time saved with coordination, rework and failed integrations before adding workers.
-
-## What the checks establish
-
-Project checks validate team headers, unique branches, active file claims, reserved files and completed dependencies. Worker pushes on the team branch convention also run `verify`. It compares the committed diff and issued header with the fetched development branch and requires an understanding line. `ready` additionally requires evidence and next steps. Use a full Git history and an up-to-date origin/development ref.
-
-These are coordination checks. They cannot prove understanding, lock an unpublished checkout, verify a person's identity, detect every semantic conflict or enforce branch protection. A worker on an ordinary branch bypasses worker-specific CI. The coordinator must check the branch, reviewed diff and actual behaviour. The hub reflects its deployed revision. Use Git for current assignments.
+Checks catch overlapping eligible writes, invalid dependencies, stale designs, unclaimed work on team branches and missing handovers. They cannot verify a human approval, enforce honesty, detect every semantic conflict or replace protected branch settings. The live hub updates separately from Git.

@@ -6,7 +6,7 @@ import { assignments } from './team.mjs';
 
 process.chdir(resolve(import.meta.dirname, '..'));
 const read = path => readFileSync(path, 'utf8').replaceAll('\r', '');
-console.log(assignments().length + ' active team assignments checked.');
+console.log(assignments().length + ' open team plans checked.');
 const hub = JSON.parse(read('site/public/hub.json'));
 const phases = new Set(hub.stages.map(stage => stage.name));
 const tasks = readdirSync('tasks').filter(p => /^\d{4}-\d\d-\d\d-.*\.md$/.test(p));

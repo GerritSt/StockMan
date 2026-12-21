@@ -1,7 +1,8 @@
+import {promisify} from 'node:util';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
-import {mkdtempSync, mkdirSync, writeFileSync, appendFileSync, cpSync, rmSync, realpathSync} from 'node:fs';
+import {execFileSync,execFile} from 'node:child_process';
+import {mkdtempSync, mkdirSync, writeFileSync, appendFileSync, cpSync, readFileSync, rmSync, realpathSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 
@@ -14,11 +15,12 @@ const task = name => 'tasks/' + id(name) + '.md';
 const branch = name => 'feature/team-' + name;
 const file = name => 'src/' + name + '.dart';
 
-function issue(dir,name,{owns = file(name),status = 'in_progress',depends = 'none',story = 'P2',topic = branch(name)} = {}) {
+function issue(dir,name,{owns = file(name),approval = 'approved',status = 'todo',depends = 'none',story = 'P2',topic = branch(name)} = {}) {
   writeFileSync(join(dir,task(name)),[
     '---','title: Synthetic ' + name,'estimate: 1','who: ' + name,'phase: Build','status: ' + status,
     'branch: ' + topic,'story: ' + story,'contract: Retain leading zeroes.',
-    'outcome: Confirm the intended animal.','depends: ' + depends,'owns: ' + owns,'---','','Original instructions.',''
+    'design: docs/plans/product-experience.md','approval: ' + approval,'decision: Synthetic test authorisation',
+    'acceptance: Save and reconcile one synthetic row.', 'outcome: Confirm the intended animal.','depends: ' + depends,'owns: ' + owns,'---','','Original instructions.',''
   ].join('\n'));
 }
 
@@ -49,10 +51,7 @@ function commit(dir) {
   git(dir,'add','.');
   git(dir,'commit','-m','Synthetic test');
 }
-function publish(dir) {
-  commit(dir);
-  git(dir,'update-ref','refs/remotes/origin/development','HEAD');
-}
+
 
 test('the portable brief reflects the live product sources', () => {
   const brief = node(root,'brief');
@@ -62,66 +61,120 @@ test('the portable brief reflects the live product sources', () => {
   assert.match(brief,/0009/);
 });
 
-test('exclusive paths, coordinator files, branches and dependencies', t => {
+test('a plan rejects shared edits, collisions, cycles and invalid inputs', t => {
   const repo = setup(t);
-  assert.match(node(repo,'check'),/2 active/);
+  assert.match(node(repo,'check'),/2 open team plans/);
   for (const [change,error] of [
     [{owns:'src/Capture.dart',status:'blocked'},/claimed by/],
-    [{owns:'handoff.md'},/Coordinator owns/],
-    [{owns:'docs/product/vision.md'},/Coordinator owns/],
+    [{owns:'handoff.md'},/Shared file/],
+    [{owns:'docs/product/vision.md'},/Shared file/],
     [{owns:'src/../handoff.md'},/exact repository paths/],
     [{owns:'src/*'},/exact repository paths/],
     [{topic:branch('capture')},/Reused team branch/],
     [{story:'PX'},/valid PRD story/],
-    [{depends:id('capture')},/waiting on/]
+    [{depends:'unknown'},/Unknown dependency/],
+    [{depends:id('export')},/cycle/]
   ]) {
     issue(repo,'export',change);
     assert.throws(() => node(repo,'check'),error);
   }
-  issue(repo,'capture',{status:'done'});
-  issue(repo,'export',{depends:id('capture')});
-  assert.match(node(repo,'check'),/1 active/);
 });
 
-test('two independent checkouts can deliver, but cannot expand their assignments', t => {
+function clones(t,prepare = () => {}) {
   const repo = setup(t);
-  publish(repo);
-  for (const name of ['capture','export']) {
-    const work = join(dirname(repo),name);
-    git(repo,'worktree','add','-b',branch(name),work,'development');
-    assert.match(node(work,'brief',id(name)),name === 'capture' ? /P2 ·/ : /P7 ·/);
+  prepare(repo);
+  commit(repo);
+  const origin = join(dirname(repo),'remote.git');
+  git(repo,'init','--bare',origin);
+  git(repo,'remote','add','origin',origin);
+  git(repo,'push','origin','development');
+  const agents = ['one','two'].map(name => {
+    const dir = join(dirname(repo),name);
+    git(repo,'clone','-b','development',origin,dir);
+    git(dir,'config','user.name','Test');
+    git(dir,'config','user.email','test@example.invalid');
+    git(dir,'config','commit.gpgsign','false');
+    return dir;
+  });
+  return {repo,agents};
+}
+
+test('pending approval and open dependencies cannot be claimed', t => {
+  const {agents:[work]} = clones(t,repo => {
+    issue(repo,'capture',{approval:'pending'});
+    issue(repo,'export',{depends:id('capture')});
+  });
+  assert.match(node(work,'board'),/DESIGN .*capture[\s\S]*WAITING .*export/);
+  assert.throws(() => node(work,'claim','agent'),/No matching/);
+  assert.equal(git(work,'ls-remote','--heads','origin','feature/team-*'),'');
+});
+
+test('independent sessions race for one task, publish progress and integrate separately', async t => {
+  const {repo,agents} = clones(t);
+  const race = await Promise.allSettled(agents.map((cwd,i) => promisify(execFile)(process.execPath,
+    ['tools/team.mjs','claim','agent-'+i,id('capture')],{cwd})));
+  const wins = race.filter(r => r.status === 'fulfilled');
+  assert.equal(wins.length,1,JSON.stringify(race));
+  const winner = race.indexOf(wins[0]);
+  const first = agents[winner], second = agents[1-winner];
+  assert.match(node(second,'board'),/BUSY .*capture.*agent-/);
+  assert.match(node(second,'claim','other'),/Claim .*export/);
+  for (const [work,name] of [[first,'capture'],[second,'export']]) {
+    git(work,'fetch','origin');
+    git(work,'switch','--track','origin/' + branch(name));
+    assert.match(node(work,'verify'),/Scope verified/);
+    assert.match(node(work,'brief',id(name)), name==='capture' ? /P2 ·/ : /P7 ·/);
     writeFileSync(join(work,file(name)),'// synthetic');
     assert.throws(() => node(work,'verify'),/local changes/);
     commit(work);
     assert.throws(() => node(work,'verify'),/Understanding/);
-    appendFileSync(join(work,task(name)),'\nUnderstanding: Preserve 0017 across the two independent jobs.\n');
+    appendFileSync(join(work,task(name)),'\nUnderstanding: Preserve 0017 across jobs.\nProgress: Checking tag text.\n');
     commit(work);
     assert.match(node(work,'verify'),/Scope verified/);
     assert.throws(() => node(work,'ready'),/Evidence/);
-    appendFileSync(join(work,task(name)),'Evidence: Checked 0017 and 17.\nNext: Rehearse offline.\n');
+    git(work,'push','origin','HEAD');
+    assert.match(node(repo,'board'),/Checking tag text/);
+    const path = join(work,task(name));
+    writeFileSync(path,readFileSync(path,'utf8').replace('status: todo','status: done\ndone: 2026-12-21') +
+      'Evidence: Checked 0017 and 17.\nNext: Rehearse offline.\n');
     commit(work);
     assert.match(node(work,'ready'),/Scope verified/);
+    git(work,'push','origin','HEAD');
   }
-  // Check the combined result separately from the still-running tasks.
-  git(repo,'switch','-c','integration');
-  git(repo,'merge','--ff-only',branch('capture'));
-  git(repo,'merge','--no-edit',branch('export'));
-  assert.equal(git(repo,'ls-files','src/capture.dart','src/export.dart'),'src/capture.dart\nsrc/export.dart');
-  git(repo,'switch','development');
-  const capture = join(dirname(repo),'capture');
-  writeFileSync(join(capture,'handoff.md'),'unassigned');
-  commit(capture);
-  assert.throws(() => node(capture,'ready'),/Outside assignment/);
-  issue(capture,'capture',{owns:'src/new.dart'});
-  commit(capture);
-  assert.throws(() => node(capture,'verify'),/Assignment changed/);
-  const second = join(dirname(repo),'export');
-  appendFileSync(join(repo,'docs/product/vision.md'),'\nNew decision\n');
-  publish(repo);
-  assert.throws(() => node(second,'ready'),/Development changed/);
-  git(second,'merge','--no-edit','development');
+  assert.match(node(repo,'board'),/CHECK CI/);
+  git(first,'push','origin','HEAD:development');
+  assert.throws(() => git(second,'push','origin','HEAD:development'),/rejected/);
+  git(second,'fetch','origin');
+  git(second,'merge','--no-edit','origin/development');
   assert.match(node(second,'ready'),/Scope verified/);
-  issue(repo,'export',{status:'blocked'});
-  publish(repo);
-  assert.throws(() => node(second,'ready'),/Assignment changed/);
+  git(second,'push','origin','HEAD:development');
+  const result = node(repo,'board');
+  assert.match(result,/No approved unclaimed/);
+  assert.doesNotMatch(result,/BUSY|CHECK CI/);
+  assert.equal(git(repo,'ls-tree','-r','--name-only','origin/development','src/capture.dart','src/export.dart'),
+    'src/capture.dart\nsrc/export.dart');
+});
+
+test('worker cannot expand scope or ignore new decisions and revoked work', t => {
+  const {repo,agents:[work]} = clones(t);
+  node(work,'claim','agent',id('capture'));
+  git(work,'fetch','origin');
+  git(work,'switch','--track','origin/' + branch('capture'));
+  issue(work,'capture',{owns:'src/new.dart'});
+  commit(work);
+  assert.throws(() => node(work,'verify'),/Assignment changed/);
+  issue(work,'capture');
+  appendFileSync(join(work,'handoff.md'),'\nUnassigned\n');
+  commit(work);
+  assert.throws(() => node(work,'verify'),/Outside assignment/);
+  appendFileSync(join(repo,'docs/product/vision.md'),'\nNew direction\n');
+  commit(repo);
+  git(repo,'push','origin','development');
+  git(work,'fetch','origin');
+  assert.throws(() => node(work,'verify'),/Development changed/);
+  issue(repo,'capture',{status:'blocked'});
+  commit(repo);
+  git(repo,'push','origin','development');
+  git(work,'fetch','origin');
+  assert.throws(() => node(work,'verify'),/No approved/);
 });

@@ -1,6 +1,6 @@
 # StockMan
 
-**Starting from another AI platform?** Read [the shared instructions](AGENTS.md) and [parallel work guide](docs/development/parallel-agents.md). Run `node tools/team.mjs brief` in a current checkout or use the linked Markdown sources. The coordinator assigns each writer a separate branch and task.
+**Starting from another AI platform?** Read [the shared instructions](AGENTS.md) and [parallel work guide](docs/development/parallel-agents.md). Run `node tools/team.mjs brief` in a current checkout or use the linked Markdown sources. Run `node tools/team.mjs board` for remote progress. Each session can claim an approved task on its own branch.
 
 **Continue StockMan** — Open the [current handoff on development](https://github.com/GerritSt/StockMan/blob/development/handoff.md) or the [handoff in this checkout](handoff.md). The [documentation index](docs/README.md) shows where decisions and designs live.
 

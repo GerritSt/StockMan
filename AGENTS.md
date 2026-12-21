@@ -1,22 +1,16 @@
 # Working on StockMan
 
-## Start every session on any platform
+## Continue StockMan
 
-Read [handoff.md](handoff.md) and the [parallel work guide](docs/development/parallel-agents.md) first. Fetch current development. Follow the same [vision](docs/product/vision.md), [first experience](docs/plans/product-experience.md), [vocabulary](CONTEXT.md), [trial stories](docs/product/prd.md), [accepted decisions](docs/adr/README.md) and [architecture](docs/architecture/overview.md) across tools. Those sources live here. A private KB or previous chat is unnecessary.
+Read [handoff.md](handoff.md) first. Check the Git root, branch and local edits. Use current [development](https://github.com/GerritSt/StockMan/tree/development), even when the default branch, hub or local pin is older. Preserve other sessions' work. Read the [cross-platform guide](docs/development/parallel-agents.md) before any claim.
 
-**Explain before editing.** State the farmer's outcome, what this task contributes, one failure to prevent, what remains out of scope and how to prove it. Check those statements against the task, current decisions and actual code. If the sources disagree, isolate the uncertainty and raise it with the coordinator. A draft or past agent's plan cannot expand authorisation.
+**Start independently.** Run `node tools/team.mjs board` and report what was completed, claimed, blocked and available. Check [vision](docs/product/vision.md), [first experience](docs/plans/product-experience.md), [vocabulary](CONTEXT.md), [stories](docs/product/prd.md), [decisions](docs/adr/README.md), [architecture](docs/architecture/overview.md) and relevant code. No private KB or prior chat is required.
 
-**Parallel workers** follow their published assignment on development. Run `node tools/team.mjs brief TASK_ID` or read the linked sources manually. Use a separate checkout and assigned branch. Append Understanding, Evidence and Next to your task body. Change only assigned files. Push checkpoints and run `node tools/team.mjs ready` for handover. Leave integration and shared documents to the coordinator. No assignment means no parallel edits.
+- **“Continue StockMan”** means take the highest-priority eligible task you can complete. Claim one using `node tools/team.mjs claim worker`. Use the returned remote branch in an isolated checkout. If another session wins, refresh and choose the next eligible task. If nothing is available, explain the next unresolved design choice and recommend an answer. Do not infer approval from a task title or a previous chat.
+- **Design with Gerrit** means compare alternatives, decide the farmer experience and interface contracts with him and publish reviewable tasks. Start with pending approval. “Design only” stops there. Record the source and scope of explicit implementation approval before marking tasks approved. The designer may execute when asked, through the same claim process.
+- **Status only** means show the board without claiming. Without Git write access, review or prepare a patch for an existing owner. Never imply visibility into another chat's private or unpushed state.
 
-**Coordinator or solo session** follows the process below. One coordinator publishes assignments, reviews each worker's understanding and verifies the combined result. Never run concurrent agents in the same working directory.
-
-## When Gerrit says "Continue StockMan"
-
-1. Read [handoff.md](handoff.md) first. Check the working tree, branch and latest [development handoff](https://github.com/GerritSt/StockMan/blob/development/handoff.md). A pinned checkout or the older `dev` branch can be behind. Preserve active topic work and reconcile differences before editing.
-2. Follow the active task and its next action. Check [vocabulary](CONTEXT.md), [vision](docs/product/vision.md), [architecture](docs/architecture/overview.md), relevant decisions and actual code. Use the [document index](docs/README.md) for detail and [CONTRIBUTING.md](CONTRIBUTING.md) for commands. If Gerrit names a different priority, follow it.
-3. Continue from the first unfinished step without asking for a recap. If a decision is pending, give a concrete farm example and your recommendation, then ask only what changes the design. Keep approvals scoped to what was agreed.
-
-Record decisions and progress in the relevant document and task as they happen, including discussion-only sessions. Update the handoff last at each stopping point. Replace stale next steps with one actionable starting point, link the evidence and flag outstanding checks. Only the coordinator or solo agent writes the root handoff. Workers finish with their own task note.
+**Before coding**, append Understanding to your task body in your own words. State the farm outcome, failure to prevent, excluded work and acceptance test. Change only owned files. Push meaningful checkpoints with Progress or Blocked. Finish with Evidence and Next. Fetch and run `node tools/team.mjs verify` before checkpoint pushes and `node tools/team.mjs ready` for a completed candidate. Follow the guide to test and integrate your own revision. Keep shared files out of worker diffs. Stop on a changed scope or contract.
 
 ## Scope and decisions
 
@@ -24,13 +18,13 @@ Record decisions and progress in the relevant document and task as they happen, 
 - In Shape, test assumptions against the farmer's real job. Keep the preview stable while Ignus reviews. Describe conflicts and the smallest decision needed. Do not turn an example into a feature commitment.
 - Business history and private answers live in Gerrit's private KB at `projects/stockman/stockman.md`. Its process is `agent/factory.md`. Public contributors can work from these repository docs. Never copy private notes, personal emails, pricing, keys, tokens, real farm records or database dumps into Git, PRs, logs or tests.
 
-## One reviewable change for the coordinator or solo session
+## Design, milestone and standalone maintenance changes
 
 1. Check `git status -sb` and the target branch. Preserve other people's edits. Start a focused `feature/<topic>`, `fix/<topic>` or `docs/<topic>` branch from current `development`. The older `dev` branch holds separate historical work. Avoid unrelated formatting or generated output.
-2. Claim one task in `tasks/YYYY-MM-DD-<slug>.md`. Follow [the task format](site/README.md#tasks) and [additional fields for parallel assignments](docs/development/parallel-agents.md). Record an estimate before starting, scope, owner, acceptance evidence and dependencies. Keep it in progress while work is partial. Record actual hours when known. Only Gerrit confirms them.
+2. Record one task in `tasks/YYYY-MM-DD-<slug>.md`. Follow [the task format](site/README.md#tasks) and use the [team fields](docs/development/parallel-agents.md) when designing independently claimable tasks. Record an estimate before starting, scope, owner, acceptance evidence and dependencies. Keep it in progress while work is partial. Record actual hours when known. Only Gerrit confirms them.
 3. Trace the screen, model, service and tests. Add regression coverage. For farm data test farm boundaries, offline interruption and replay as relevant. Record untested paths. Never infer deployed policies from the client.
 4. Update the relevant living docs and [decision index](docs/adr/README.md) when warranted. Update task state and `site/public/hub.json` together when a milestone moves. Keep `share: true` to partner-facing docs. Run the relevant checks.
-5. Rewrite the handoff last with branch, evidence, limitations and the next decision. Commit and push to the topic branch. Verify the branch checks and integrate passing work into `development`. Give Gerrit the branch, commit, comparison and test results. Open a pull request only if he asks. Promote to `main` only on his explicit approval for that revision after verifying the diff and checks. Preserve history and never force-push. Never deploy to production, spend money or contact people on the project.
+5. For shared design and milestone changes, rewrite the handoff last with branch, evidence, limitations and the next decision. Parallel implementation sessions use their own task instead. Commit and push to the topic branch. Verify the branch checks and integrate passing work into `development`. Give Gerrit the branch, commit, comparison and test results. Open a pull request only if he asks. Promote to `main` only on his explicit approval for that revision after verifying the diff and checks. Preserve history and never force-push. Never deploy to production, spend money or contact people on the project.
 
 ## Research
 

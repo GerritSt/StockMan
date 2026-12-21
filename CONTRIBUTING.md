@@ -4,13 +4,13 @@ Branch from current `development`. Use `feature/<topic>`, `fix/<topic>` or `docs
 
 File findings in [docs/research](docs/research/README.md) and link them from the affected work. Keep one task per change. Give reviewers the story or issue, test evidence and remaining risks. See [AGENTS.md](AGENTS.md) for ownership and review rules.
 
-## Parallel work
+## Independent chats
 
-Read the [platform-independent guide](docs/development/parallel-agents.md). One coordinator publishes the assignments on development. Workers use separate worktrees or clones. Only the coordinator integrates and updates shared documents. The same rules apply to patches supplied by a tool without Git access.
+Read [Continue StockMan](docs/development/parallel-agents.md) first. Use `node tools/team.mjs board` to see remote work, `node tools/team.mjs brief` for shared context and `node tools/team.mjs claim worker` to publish a claim for one eligible task. Use a separate checkout for each session. Only run claim for actual authorised work.
 
-- `node tools/team.mjs brief` prints the current goal, next demo, handoff, decisions and active assignments. Append a task ID for its story and instructions.
-- `node tools/check-project.mjs` validates assignments and document links. `node --test tools/team.test.mjs` exercises two isolated worktrees against a disposable Git repository.
-- After fetching and committing, workers run `node tools/team.mjs verify` before a checkpoint push and `node tools/team.mjs ready` before handoff. Include the test results for the actual feature.
+Design sessions record the experience, interfaces, dependencies and acceptance evidence. Implementation approval is separate. Workers update their task, verify and integrate one change at a time. Fetch development and recheck the combined result after any competing update.
+
+Run `node tools/check-project.mjs` and `node --test tools/team.test.mjs` to check the plans and exercise competing clones on a disposable local remote. For team branches, run `node tools/team.mjs verify` on committed checkpoints and `node tools/team.mjs ready` on the final candidate. Never push unfinished work to development.
 
 ## Mobile development
 

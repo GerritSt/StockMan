@@ -4,7 +4,9 @@
 
 ## Start here
 
-**Any agent platform.** Use the [parallel guide](docs/development/parallel-agents.md) and [current task list](tasks/). Run `node tools/team.mjs brief` from a clean checkout or read the same sources manually. The coordinator alone publishes assignments, integrates work and rewrites this handoff. A worker reads its assigned branch and writes its own task. The process on docs/parallel-agents passed local scope checks with two synthetic worktrees. Check current assignments before editing.
+**Any agent platform.** Read [Continue StockMan](docs/development/parallel-agents.md). Run `node tools/team.mjs board` to see published work and `node tools/team.mjs brief` for the goal. Claim one available task from an isolated checkout. An ordinary worker finishes in its own task. The shared handoff changes with design and milestones.
+
+**First design review.** If the board shows no eligible work, inspect [weight confirmation](tasks/2026-12-21-weight-confirmation.md) and the independent [restart and export test](tasks/2026-12-21-restart-export-proof.md). Review the proposed kg and tag confirmation and test evidence with Gerrit. They start pending. Publish approval only for the scope he explicitly chooses. The self-service workflow on docs/self-service-work was exercised on a disposable remote, without a live product claim.
 
 [Product experience](docs/plans/product-experience.md) on docs/product-experience replaces the optional list. Gerrit agreed to perfect one experience first. Review the proposed MVP against one synthetic case. Find 0017 beside 17, record 348.5 kg, restart offline with vaccination outstanding and check the final workbook. Start with the tag and exact value on Save. Keep each job independent.
 

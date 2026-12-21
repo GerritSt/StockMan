@@ -1,4 +1,5 @@
-// Read-only, platform-independent views and checks over the existing StockMan tasks.
+// Only "claim" publishes a new remote branch. Board reads Git, never chat history.
+import {randomUUID} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readFileSync, readdirSync} from 'node:fs';
@@ -27,43 +28,144 @@ function parse(id, text) {
   return {...fields, id, header, body};
 }
 
-function stories() {
-  return new Map([...read('docs/product/prd.md').matchAll(/^\| (P\d+) · .+$/gm)].map(m => [m[1],m[0]]));
+function at(rev,path) {
+  return git('show',rev + ':' + path) + '\n';
+}
+function stories(rev) {
+  const file = 'docs/product/prd.md';
+  return new Map([...(rev ? at(rev,file) : read(file)).matchAll(/^\| (P\d+) · .+$/gm)].map(m => [m[1],m[0]]));
 }
 
-export function assignments() {
-  const tasks = readdirSync('tasks').filter(f => /^\d{4}-\d\d-\d\d-.*\.md$/.test(f))
-    .map(file => parse(file.slice(0,-3), read('tasks/' + file)));
-  const active = [], owners = new Map(), branches = new Set(), criteria = stories();
+const completed = t => ['done','dropped'].includes(t.status);
+const isTeam = t => ['branch','story','owns','depends','contract'].some(key => Object.hasOwn(t,key));
+const pending = (t,tasks) => words(t.depends).filter(id => !tasks.some(d => d.id === id && d.status === 'done'));
+
+// One batch process keeps board refreshes cheap even with a long task history.
+function readTasks(rev,files) {
+  if (!rev) return files.map(f => read('tasks/' + f));
+  const data = execFileSync('git',['cat-file','--batch'],{
+    input: files.map(f => rev + ':tasks/' + f + '\n').join(''), maxBuffer: 16*1024*1024
+  });
+  let offset = 0;
+  return files.map(file => {
+    const end = data.indexOf(10,offset);
+    const header = data.toString('ascii',offset,end).match(/ blob (\d+)$/);
+    assert(header,'Missing task blob ' + file);
+    offset = end + 1 + Number(header[1]) + 1;
+    return data.toString('utf8',end+1,offset-1).replaceAll('\r','');
+  });
+}
+
+function plan(rev) {
+  const files = rev ? git('ls-tree','--name-only',rev + ':tasks').split('\n') : readdirSync('tasks');
+  const names = files.filter(f => /^\d{4}-\d\d-\d\d-.*\.md$/.test(f));
+  const tasks = readTasks(rev,names).map((text,i) => parse(names[i].slice(0,-3),text));
+  const active = [], owners = new Map(), branches = new Set(), criteria = stories(rev);
   assert(criteria.size, 'No trial stories found in the PRD');
-  for (const t of tasks) {
-    if (!['branch','story','owns','depends','contract'].some(key => Object.hasOwn(t,key))) continue;
+  for (const t of tasks.filter(isTeam)) {
     assert(/^(feature|fix|docs)\/team-[a-z0-9]+(-[a-z0-9]+)*$/.test(t.branch), 'Invalid team branch for ' + t.id);
     assert(!branches.has(t.branch), 'Reused team branch ' + t.branch);
     branches.add(t.branch);
-    if (['done','dropped'].includes(t.status)) continue;
-    for (const key of ['who','story','owns','contract','depends','outcome']) assert(t[key], t.id + ' needs ' + key);
+    if (completed(t)) continue;
+    for (const key of ['who','story','owns','contract','depends','outcome','design','acceptance','approval']) assert(t[key], t.id + ' needs ' + key);
     assert(criteria.has(t.story), t.id + ' needs a valid PRD story');
-    if (t.status === 'todo') continue;
-    assert(['in_progress','blocked'].includes(t.status), 'Invalid active status for ' + t.id);
-    if (t.status === 'in_progress') {
-      for (const dep of words(t.depends)) {
-        assert(tasks.some(d => d.id === dep && d.status === 'done'), t.id + ' is waiting on ' + dep);
-      }
-    }
+    assert(['pending','approved'].includes(t.approval), 'Invalid approval for ' + t.id);
+    assert(/^docs\/[\w/-]+\.md$/.test(t.design),'Use a repository design path');
+    if (rev) at(rev,t.design); else read(t.design);
+    assert(['todo','blocked'].includes(t.status),'Use todo or blocked for open work: ' + t.id);
+    if (t.approval === 'approved') assert(t.decision?.trim(), 'Cite explicit implementation approval for ' + t.id);
+    for (const dep of words(t.depends)) assert(tasks.some(d => d.id === dep), 'Unknown dependency ' + dep);
     const files = words(t.owns);
     assert(files.length, 'No files assigned to ' + t.id);
     for (const path of files) {
       assert(/^[\w-][\w./-]*$/.test(path) && path.split('/').every(part => part && !part.startsWith('.') && !part.endsWith('.')),
         'Use exact repository paths for ' + t.id + ': ' + path);
-      assert(!reserved.test(path), 'Coordinator owns ' + path);
+      assert(!reserved.test(path), 'Shared file requires separate design work: ' + path);
+      if (t.approval !== 'approved' || pending(t,tasks).length) continue;
       const key = path.toLowerCase();
       assert(!owners.has(key), path + ' claimed by ' + owners.get(key) + ' and ' + t.id);
       owners.set(key,t.id);
     }
     active.push(t);
   }
-  return active;
+  const seen = new Set();
+  function visit(t,chain) {
+    if (!t || seen.has(t.id)) return;
+    assert(!chain.includes(t.id),'Dependency cycle at ' + t.id);
+    for (const id of words(t.depends)) visit(active.find(d => d.id === id),[...chain,t.id]);
+    seen.add(t.id);
+  }
+  for (const t of active) visit(t,[]);
+  return {tasks,active:active.sort((a,b) => (Number(a.order)||999)-(Number(b.order)||999) || a.id.localeCompare(b.id))};
+}
+
+export function assignments() { return plan().active; }
+
+function snapshot() {
+  const patterns = ['development','feature/team-*','fix/team-*','docs/team-*','docs/design-*'];
+  git('fetch','--no-tags','--quiet','origin', ...patterns.map(p => 'refs/heads/' + p + ':refs/remotes/origin/' + p));
+  const rev = git('rev-parse',reference);
+  const {tasks,active} = plan(rev);
+  const refs = new Map(git('for-each-ref','--format=%(refname:strip=3) %(objectname)','refs/remotes/origin')
+    .split('\n').map(line => line.split(' ')));
+  const rows = active.map(t => {
+    const tip = refs.get(t.branch);
+    const waiting = pending(t,tasks);
+    let state = t.status === 'blocked' ? 'BLOCKED' : t.approval !== 'approved' ? 'DESIGN' :
+      waiting.length ? 'WAITING' : tip ? 'BUSY' : 'AVAILABLE';
+    let detail = waiting.join(' ');
+    if (tip) {
+      const entry = at(tip,taskFile(t.id));
+      const update = entry.split('\n').filter(s => /^(Progress|Blocked|Next|Evidence): .+/.test(s)).at(-1);
+      const owner = git('log','-1','--format=%s','--grep=^Claim ' + t.id + ' by ',tip,'--not',rev);
+      if (state === 'BUSY' && update?.startsWith('Blocked:')) state = 'BLOCKED';
+      if (state === 'BUSY' && parse(t.id,entry).status === 'done') state = 'CHECK CI';
+      detail = [owner,git('log','-1','--format=%h %cI %s',tip),update].filter(Boolean).join(' | ');
+    }
+    return {t,state,detail};
+  });
+  return {rev,refs,tasks,rows};
+}
+
+export function board() {
+  const {rev,tasks,refs,rows} = snapshot();
+  const lines = ['Development ' + rev + ' | pushed checkpoints only'];
+  for (const {state,t,detail} of rows)
+    lines.push([state,t.id,t.story,t.title,t.branch,detail].filter(Boolean).join(' | '));
+  for (const [branch,tip] of refs) {
+    if (branch.startsWith('docs/design-') && git('rev-list','-1',tip,'--not',rev))
+      lines.push('DESIGN BRANCH | ' + branch + ' | ' + git('log','-1','--format=%h %cI %s',tip));
+  }
+  if (!rows.some(row => row.state === 'AVAILABLE')) lines.push('No approved unclaimed task. Review pending designs and blockers.');
+  const legacy = tasks.filter(t => !isTeam(t) && ['blocked','in_progress'].includes(t.status));
+  if (legacy.length) lines.push('Other open records (check for overlap, no live claim implied):',
+    ...legacy.map(t => [t.status,t.id,t.title].join(' | ')));
+  lines.push('Recently completed on development:');
+  for (const t of tasks.filter(t => t.status === 'done').sort((a,b) => (b.done||'').localeCompare(a.done||'')).slice(0,12))
+    lines.push([t.done,t.id,t.title].join(' | '));
+  lines.push('Latest integrated changes:',git('log','-5','--format=%h %s',rev));
+  return lines.join('\n');
+}
+
+// Both contenders create different children of the same development snapshot.
+// A normal non-forced push can create the branch once. The other push diverges.
+export function claim(label,id) {
+  assert(/^[a-z][a-z0-9-]{1,29}$/.test(label || ''),'Supply a short public role label');
+  const {rev,rows} = snapshot();
+  const row = rows.find(r => r.state === 'AVAILABLE' && (!id || r.t.id === id));
+  assert(row,'No matching approved unclaimed task. Refresh board.');
+  const t = row.t;
+  const title = 'Claim ' + t.id + ' by ' + label + '-' + randomUUID().slice(0,8);
+  const marker = git('commit-tree',rev+'^{tree}','-p',rev,'-m',title);
+  const ref = 'refs/heads/' + t.branch;
+  try {
+    git('push','--porcelain','origin',marker + ':' + ref);
+  } catch {
+    throw Error('Claim not confirmed. Check board and remote permissions before retrying. Do not edit or force-push.');
+  }
+  assert(git('ls-remote','origin',ref).split(/\s/)[0] === marker,'Claim changed. Stop and refresh board.');
+  return [title, 'Branch: ' + t.branch, 'Claim commit: ' + marker, 'Development: ' + rev,
+    'Use a separate checkout at this claim and read the task before coding.'].join('\n');
 }
 
 export function brief(id) {
@@ -81,60 +183,78 @@ export function brief(id) {
   const at = 'https://github.com/GerritSt/StockMan/blob/' + sha + '/';
   const sources = ['AGENTS.md','handoff.md','docs/development/parallel-agents.md','docs/product/vision.md',
     'docs/plans/product-experience.md','CONTEXT.md','docs/product/prd.md','docs/adr/README.md','docs/architecture/overview.md'];
-  if (task) sources.push(taskFile(task.id));
+  if (task) sources.push(taskFile(task.id),task.design);
   const lines = [
     '# StockMan at ' + sha,
     sources.map(path => '- [' + path + '](' + at + path + ')').join('\n'),
     'Read AGENTS.md, handoff.md and docs/development/parallel-agents.md. Check this revision against development.',
     vision.split('## Who owns the record?')[0].split('\n# StockMan on the farm\n').at(-1).trim(),
     goal, demo, '## Current handoff', start, read('docs/adr/README.md').trim(),
-    '## Assignments in this checkout. Confirm against origin/development.',
-    ...active.map(t => [t.id,t.status,t.who,t.branch,t.owns].join(' | '))
+    '## Plans in this checkout. Run node tools/team.mjs board for current claims.',
+    ...active.map(t => [t.id,t.status,t.approval,t.branch,t.owns].join(' | '))
   ];
   if (!active.length) lines.push('None. Existing tasks without a team assignment do not grant parallel ownership.');
   if (task) lines.push('## Your story', stories().get(task.story), read(taskFile(task.id)).trim());
-  lines.push('Read CONTEXT.md, the full vision and product experience, relevant decisions, architecture and code. Explain the farm outcome, a failure to prevent, scope and proof before editing. Only the coordinator integrates.');
+  lines.push('Read CONTEXT.md, the full vision and product experience, relevant decisions, architecture and code. Explain the farm outcome, a failure to prevent, scope and proof before editing. Claim only approved work. Verify the combined result before integrating to development.');
   // Point readers to the pinned sources instead of broken relative links.
   return lines.join('\n\n').replace(/\[([^\]]+)\]\((?!https?:)[^)]+\)/g, '$1');
 }
 
-// Compare with the published assignment, never the worker's own list of allowed paths.
+// Validate the published task rather than trusting scope supplied by the worker.
 export function verify(branch, ready = false) {
   assert(!git('status','--porcelain','--untracked-files=all'), 'Commit or isolate local changes before verification');
-  const t = assignments().find(t => t.branch === branch);
-  assert(t && t.status === 'in_progress', 'No in-progress assignment for ' + branch);
-  const base = git('merge-base',reference,'HEAD');
+  const rev = git('rev-parse',reference);
+  const {active,tasks} = plan(rev);
+  const t = active.find(t => t.branch === branch);
+  assert(t && t.status === 'todo' && t.approval === 'approved' && !pending(t,tasks).length,
+    'No approved available plan for ' + branch);
+  const base = git('merge-base',rev,'HEAD');
   const file = taskFile(t.id);
-  const published = parse(t.id,git('show',reference + ':' + file) + '\n');
-  assert.equal(t.header,published.header,'Assignment changed. Reconcile with the coordinator.');
-  const allowed = new Set([...words(published.owns),file]);
+  const allowed = new Set([...words(t.owns),file]);
   const diff = (from,to) => paths('diff','--name-only','--no-renames','-z',from,to,'--');
-  for (const path of diff(base,reference)) {
-    if (allowed.has(path) || (reserved.test(path) && !path.startsWith('tasks/'))) {
+  for (const path of diff(base,rev)) {
+    if (allowed.has(path) || path === t.design || (reserved.test(path) && !path.startsWith('tasks/'))) {
       throw Error('Development changed ' + path + '. Re-read the brief and merge development before continuing.');
     }
   }
-  for (const path of diff(base,'HEAD')) assert(allowed.has(path), 'Outside assignment: ' + path);
-  assert(t.body.startsWith(published.body.trimEnd()), 'Preserve the issued task and append progress');
-  const report = t.body.slice(published.body.trimEnd().length);
-  for (const label of ready ? ['Understanding','Evidence','Next'] : ['Understanding']) {
+  const changed = diff(base,'HEAD');
+  for (const path of changed) assert(allowed.has(path), 'Outside assignment: ' + path);
+  const remote = 'refs/remotes/origin/' + branch;
+  git('merge-base','--is-ancestor',remote,'HEAD');
+  const marker = git('log','-1','--format=%H','--grep=^Claim ' + t.id + ' by ',remote,'--not',rev);
+  assert(marker,'No published claim for ' + t.id);
+  assert.equal(git('rev-parse',marker+'^{tree}'),git('rev-parse',marker+'^1^{tree}'),'Claim must be an empty checkpoint');
+  if (!ready && marker === git('rev-parse','HEAD') && !changed.length) return t.id;
+  const local = parse(t.id,read(file));
+  const finishing = local.status === 'done';
+  const header = finishing ? local.header.replace(/^status: done$/m,'status: todo').replace(/\ndone: \d{4}-\d\d-\d\d$/m,'') : local.header;
+  assert.equal(header,t.header,'Assignment changed. Reconcile with the published design.');
+  assert(local.body.startsWith(t.body.trimEnd()), 'Preserve the issued task and append progress');
+  const report = local.body.slice(t.body.trimEnd().length);
+  for (const label of ready || finishing ? ['Understanding','Evidence','Next'] : ['Understanding']) {
     assert(report.split('\n').some(line => line.startsWith(label + ': ') && line.slice(label.length+1).trim()),
       'Append ' + label + ' to ' + file);
+  }
+  if (ready || finishing) {
+    assert(finishing && local.done,'Set status to done and add a done date for the final candidate.');
+    assert(changed.some(path => path !== file),'No implementation changes to deliver');
   }
   return t.id;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   process.chdir(fileURLToPath(new URL('../',import.meta.url)));
-  const [command = 'brief', id] = process.argv.slice(2);
+  const [command = 'brief', id, requested] = process.argv.slice(2);
   try {
     if (command === 'brief') console.log(brief(id));
-    else if (command === 'check') console.log(assignments().length + ' active team assignments checked.');
+    else if (command === 'board') console.log(board());
+    else if (command === 'claim') console.log(claim(id,requested));
+    else if (command === 'check') console.log(assignments().length + ' open team plans checked.');
     else if (command === 'verify' || command === 'ready') {
       const branch = git('branch','--show-current');
       assert(branch, 'Check out your assigned branch before verification.');
       console.log('Scope verified for ' + verify(branch, command === 'ready'));
-    } else throw Error('Usage: node tools/team.mjs [brief [task-id] | check | verify | ready]');
+    } else throw Error('Usage: node tools/team.mjs [board | claim label [task-id] | brief [task-id] | check | verify | ready]');
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
