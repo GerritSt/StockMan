@@ -3,7 +3,7 @@ title: Try StockMan on Android from VS Code
 summary: Open the live checkout, run the demo and test a change without downloading another APK.
 status: draft
 share: false
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # Run a phone review
@@ -42,9 +42,11 @@ Open **StockMan.code-workspace**. Opening its parent folder skips the launch set
 
 ### Development sign-in
 
-If you see **Development needs setup**, stop the app. The example file uses a deliberately invalid host. In the ignored `stockman/.env` file set `SUPABASE_URL` to the development project origin and `SUPABASE_ANON_KEY` to the matching publishable key. Use an active development project with the app schema. Keep secret and service-role keys out of the client. The separate sync experiment has a different schema.
+If you see **Development needs setup**, stop the app. The example file uses a deliberately invalid host. In the ignored `stockman/.env` file set `SUPABASE_URL` to the development project origin and `SUPABASE_ANON_KEY` to the matching publishable or legacy anonymous client key. Use an active development project with the app schema. Keep secret and service-role keys out of the client. The separate sync experiment has a different schema.
 
-Rebuild with **StockMan - Development** and **F5**. Hot reload does not replace the settings bundled in the APK. The startup check catches missing and example values. Server reachability, valid keys, email confirmation and profile access still require a live test.
+Rebuild with **StockMan - Development** and **F5**. Hot reload does not replace the settings bundled in the APK. A downloaded review APK uses example settings. Use the local build for sign-in.
+
+Choose **Register** and enter an email and password. If prompted, open the confirmation link and return to StockMan to sign in. Otherwise the app opens automatically. StockMan creates the profile only after sign-in. If the connection drops during this step, select **Retry**. Google sign-in is shown only when a web client ID is configured.
 
 ### Try the demo
 

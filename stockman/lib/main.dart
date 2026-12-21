@@ -7,6 +7,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:stockman/src/config/supabase_config.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'src/Pages/Login/login_page.dart';
+import 'src/Pages/Login/profile_gate.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -105,50 +106,15 @@ class StockMan extends StatelessWidget {
 
           final session = snapshot.hasData ? snapshot.data!.session : null;
 
-          if (session != null) {
-            // Verify the session is still valid by checking if user exists
-            return FutureBuilder(
-              future: _verifySession(session),
-              builder: (context, verifySnapshot) {
-                if (verifySnapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-
-                if (verifySnapshot.data == true) {
-                  // Valid session - user exists
-                  return MainPage(
-                    key: ValueKey(session.user.id),
-                    farmerUID: session.user.id,
-                  );
-                } else {
-                  // Invalid session - user was deleted or session expired
-                  return const LoginPage();
-                }
-              },
-            );
-          } else {
-            return const LoginPage();
-          }
+          if (session == null) return const LoginPage();
+          return ProfileGate(
+            key: ValueKey(session.user.id),
+            user: session.user,
+            client: Supabase.instance.client,
+            child: MainPage(farmerUID: session.user.id),
+          );
         },
       ),
     );
-  }
-
-  // Verify if the session is still valid
-  Future<bool> _verifySession(Session session) async {
-    try {
-      // Try to get the current user - this will fail if user was deleted
-      final user = Supabase.instance.client.auth.currentUser;
-      if (user == null) {
-        await Supabase.instance.client.auth.signOut();
-        return false;
-      }
-      // You could also make an API call here to verify the user exists in your database
-      return true;
-    } catch (e) {
-      // If there's an error, sign out and return false
-      await Supabase.instance.client.auth.signOut();
-      return false;
-    }
   }
 }

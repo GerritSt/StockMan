@@ -4,10 +4,6 @@ import 'register_page.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import '../../config/text_theme.dart';
 import '../../config/app_theme.dart';
-import 'dart:async';
-import 'package:stockman/src/providers/farmer_db_service.dart';
-import 'package:stockman/src/models/farmer_profile.dart';
-import 'package:stockman/src/config/constants.dart';
 import 'package:stockman/src/config/supabase_config.dart';
 
 class LoginPage extends StatefulWidget {
@@ -22,33 +18,12 @@ class _LoginPageState extends State<LoginPage> {
   final TextEditingController _passwordController = TextEditingController();
   bool _isLoading = false;
   String? _errorMessage;
-  Timer? _debounce;
-
-  @override
-  void initState() {
-    super.initState();
-    _emailController.addListener(_onEmailChanged);
-  }
 
   @override
   void dispose() {
-    _debounce?.cancel();
-    _emailController.removeListener(_onEmailChanged);
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
-  }
-
-  void _onEmailChanged() {
-    if (_debounce?.isActive ?? false) _debounce!.cancel();
-    // This is a timer that only check the email controller every 500 milliseconds once there has not been typed
-    _debounce = Timer(const Duration(milliseconds: 500), () async {
-      final email = _emailController.text.trim();
-      print(email);
-      // Call your database/email check function here
-      // Example: bool exists = await checkIfEmailExists(email);
-      // Then update your UI or state accordingly
-    });
   }
 
   Future<void> _login() async {
@@ -57,32 +32,22 @@ class _LoginPageState extends State<LoginPage> {
       _errorMessage = null;
     });
     try {
-      var email = _emailController.text;
-      print(email);
-      final authResponse =
-          await Supabase.instance.client.auth.signInWithPassword(
+      await Supabase.instance.client.auth.signInWithPassword(
         email: _emailController.text.trim(),
         password: _passwordController.text.trim(),
       );
-
-      // Update last sign-in timestamp
-      if (authResponse.user != null) {
-        await FarmerDbService().updateLastSignin(authResponse.user!.id);
-      }
-
-      // On success, navigation will be handled by the main app
     } on AuthException catch (e) {
+      if (!mounted) return;
       setState(() {
         _errorMessage = e.message;
       });
-    } catch (e) {
+    } catch (_) {
+      if (!mounted) return;
       setState(() {
         _errorMessage = 'An error occurred during login';
       });
     } finally {
-      setState(() {
-        _isLoading = false;
-      });
+      if (mounted) setState(() => _isLoading = false);
     }
   }
 
@@ -104,6 +69,7 @@ class _LoginPageState extends State<LoginPage> {
       final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
 
       if (googleUser == null) {
+        if (!mounted) return;
         setState(() {
           _isLoading = false;
           _errorMessage = 'Google sign-in cancelled.';
@@ -118,6 +84,7 @@ class _LoginPageState extends State<LoginPage> {
       final accessToken = googleAuth.accessToken;
 
       if (idToken == null) {
+        if (!mounted) return;
         setState(() {
           _isLoading = false;
           _errorMessage =
@@ -126,72 +93,23 @@ class _LoginPageState extends State<LoginPage> {
         return;
       }
 
-      final authResponse =
-          await Supabase.instance.client.auth.signInWithIdToken(
+      await Supabase.instance.client.auth.signInWithIdToken(
         provider: OAuthProvider.google,
         idToken: idToken,
         accessToken: accessToken,
       );
-
-      // Check if farmer record exists, create if not
-      if (authResponse.user != null) {
-        final farmerExists = await _checkFarmerExists(authResponse.user!.id);
-        if (!farmerExists) {
-          // Split the display name into name and surname
-          final nameParts = _splitName(googleUser.displayName);
-
-          final farmer = Farmer(
-            id: authResponse.user!.id,
-            name: nameParts['name']!,
-            surname: nameParts['surname']!,
-            email: googleUser.email,
-            phone: '',
-            location: NOWHERE,
-            farms: [],
-          );
-          await FarmerDbService().addFarmer(farmer);
-        }
-
-        // Update last sign-in timestamp
-        await FarmerDbService().updateLastSignin(authResponse.user!.id);
-      }
-
-      // Success! Navigation will be handled by the main app
     } on AuthException catch (e) {
+      if (!mounted) return;
       setState(() {
         _errorMessage = e.message;
       });
-    } catch (e) {
+    } catch (_) {
+      if (!mounted) return;
       setState(() {
-        _errorMessage = 'Google sign-in failed: ${e.toString()}';
+        _errorMessage = 'Google sign-in failed. Please try again.';
       });
     } finally {
-      setState(() {
-        _isLoading = false;
-      });
-    }
-  }
-
-  // Helper method to check if farmer exists
-  Future<bool> _checkFarmerExists(String authId) async {
-    final farmer = await FarmerDbService().getFarmer(authId);
-    return farmer.id.isNotEmpty;
-  }
-
-  // Helper method to split full name into first and last name
-  Map<String, String> _splitName(String? fullName) {
-    if (fullName == null || fullName.trim().isEmpty) {
-      return {'name': 'User', 'surname': ''};
-    }
-
-    final parts = fullName.trim().split(' ');
-    if (parts.length == 1) {
-      return {'name': parts[0], 'surname': ''};
-    } else if (parts.length == 2) {
-      return {'name': parts[0], 'surname': parts[1]};
-    } else {
-      // If more than 2 parts, first name is first word, surname is rest
-      return {'name': parts[0], 'surname': parts.sublist(1).join(' ')};
+      if (mounted) setState(() => _isLoading = false);
     }
   }
 
@@ -207,10 +125,12 @@ class _LoginPageState extends State<LoginPage> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 // Logo
-                Image.asset('assets/images/stockman_logo_test_1.png',
-                    height: 120,
-                    errorBuilder: (_, __, ___) =>
-                        const Icon(Icons.agriculture, size: 120)),
+                Image.asset(
+                  'assets/images/stockman_logo_test_1.png',
+                  height: 120,
+                  errorBuilder: (_, __, ___) =>
+                      const Icon(Icons.agriculture, size: 120),
+                ),
                 const SizedBox(height: 24),
                 // Heading
                 Text('Welcome to StockMan', style: TextColorTheme.heading),
@@ -301,37 +221,44 @@ class _LoginPageState extends State<LoginPage> {
                           child: const Text('Don\'t have an account? Register'),
                         ),
                         const SizedBox(height: 8),
-                        // Text: or
-                        Row(
-                          children: const [
-                            Expanded(child: Divider()),
-                            Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 8.0),
-                              child: Text('or'),
-                            ),
-                            Expanded(child: Divider()),
-                          ],
-                        ),
-                        const SizedBox(height: 8),
-                        // Button: Sign in with Google
-                        // onPressed => _loginWithGoogle
-                        SizedBox(
-                          width: double.infinity,
-                          child: OutlinedButton.icon(
-                            icon: Icon(Icons.g_mobiledata,
-                                size: 28, color: darkGreen),
-                            label: const Text('Sign in with Google'),
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: darkGreen,
-                              side: const BorderSide(color: darkGreen),
-                              padding: const EdgeInsets.symmetric(vertical: 14),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(8),
+                        if (SupabaseConfig.googleWebClientId.isNotEmpty) ...[
+                          // Text: or
+                          Row(
+                            children: const [
+                              Expanded(child: Divider()),
+                              Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 8.0),
+                                child: Text('or'),
                               ),
-                            ),
-                            onPressed: _isLoading ? null : _loginWithGoogle,
+                              Expanded(child: Divider()),
+                            ],
                           ),
-                        ),
+                          const SizedBox(height: 8),
+                          // Button: Sign in with Google
+                          // onPressed => _loginWithGoogle
+                          SizedBox(
+                            width: double.infinity,
+                            child: OutlinedButton.icon(
+                              icon: Icon(
+                                Icons.g_mobiledata,
+                                size: 28,
+                                color: darkGreen,
+                              ),
+                              label: const Text('Sign in with Google'),
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: darkGreen,
+                                side: const BorderSide(color: darkGreen),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 14,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                              ),
+                              onPressed: _isLoading ? null : _loginWithGoogle,
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                   ),

@@ -1,10 +1,10 @@
 # Continue StockMan
 
-**20 December 2026 | Full phone demo and database review.** Work from [development](https://github.com/GerritSt/StockMan/tree/development). Check the branch and local edits first. [Working rules](AGENTS.md) | [Living documents](docs/README.md) | [Changes since main](https://github.com/GerritSt/StockMan/compare/main...development)
+**21 December 2026 | Development registration and phone demo.** Work from [development](https://github.com/GerritSt/StockMan/tree/development). Check the branch and local edits first. [Working rules](AGENTS.md) | [Living documents](docs/README.md) | [Changes since main](https://github.com/GerritSt/StockMan/compare/main...development)
 
 ## Start here
 
-Check [Development sign-in](docs/development/phone.md#development-sign-in) with a verified development backend. Rebuild before testing registration, email confirmation and access to the signed-in profile. Keep the setup check separate from live account testing.
+Open **StockMan** on the phone and choose **Register** for [Development sign-in](docs/development/phone.md#development-sign-in). The local Development build started with Supabase. The user handles their own registration. Keep implementation focused on a working app. Reserve broader manual, automated and AI-assisted testing for a dedicated testing phase.
 
 [Full Demo](tasks/2026-12-20-full-demo.md) opens on the phone. Check that earlier Demo sessions appear in Activities for Johan in Sample Farm / Ridge, then switch to Thabo to test separate histories. The [tests](stockman/test/demo_test.dart) cover local switching and recovery. Physical confirmation of the upgrade is still open.
 
@@ -12,6 +12,7 @@ Resume the [architecture review](tasks/2026-12-18-architecture-review.md) with [
 
 ## Where we stopped
 
+- [Signed-in profiles](tasks/2026-12-21-confirmed-registration.md) on `fix/confirmed-registration` wait for an authenticated session and preserve existing data. A local rebuild uses the ignored settings file. Downloadable review builds have placeholder settings.
 - [Development setup](tasks/2026-12-20-development-signup.md) on `fix/development-signup` stops sign-in before a request to the example host. All 42 local Flutter tests passed. Live account creation remains untested.
 - [Decision 0007](docs/adr/0007-online-joining.md) settles joining for [shared sessions](docs/adr/0006-shared-activity-sessions.md). Everyone joins online and prepared phones can continue offline. [First-time offline joining](docs/plans/nice-to-haves.md) is deferred. Use the [four starting formats](docs/features/activities.md#ways-to-enter-a-result) and refine them as activities are built.
 - Gerrit chose [group movements](docs/adr/0004-group-movements.md) and [family trees](docs/adr/0005-cattle-parentage.md). The [phone flow](docs/architecture/overview.md#groups-and-family-trees) and [data model](docs/architecture/data-model.md#group-and-camp-history) propose one group per animal, one camp per group and optional dam and sire links. The [examples](docs/architecture/mvp-review.md#a-camp-move-before-weighing) are design checks. No SQL or app feature was added.
