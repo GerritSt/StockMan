@@ -10,7 +10,7 @@ updated: 2026-12-22
 
 **Does the result match a real working day on one farm?** The field MVP is the first time a farmer uses StockMan on real cattle. The founders are there and the farm's normal register stays the official record.
 
-**Agreed.** This stage follows Alpha, and one person records at a time. **Proposed.** Everything else on this page, including the pilot itself.
+**Agreed.** This stage follows Alpha, one person records at a time, and the activities below. **Proposed.** Everything else on this page, including the pilot itself.
 
 ## Who it is for
 
@@ -30,8 +30,10 @@ One commercial beef farm that has agreed to take part. The person at the crush r
 
 ## Activities
 
-- **Proposed now:** weigh and vaccinate, carried over from Alpha.
-- **Others:** none chosen yet. Add one here when Gerrit assigns it to this stage.
+**Agreed by Gerrit on 22 December 2026**, from the [activity list](https://github.com/GerritSt/StockMan/blob/development/docs/research/livestock-activities.md). This sets the scope and does not approve building.
+
+- **From Alpha:** weigh and vaccinate. Record the vaccine's expiry date with the product and batch.
+- **New:** check ear tags, inspect an animal (such as hooves, eyes or udder) and score body condition. These only add information, so custom forms can hold them.
 
 ## What it leaves out
 

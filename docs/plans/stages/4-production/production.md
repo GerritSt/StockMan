@@ -10,7 +10,7 @@ updated: 2026-12-22
 
 **Can a farm rely on StockMan as its register?** People already use the app in Beta. Production is the finished version, listed on the App Store and Google Play without a test label.
 
-**Agreed.** Production follows Beta and needs Gerrit's separate approval for the exact build and platform. **Proposed.** Everything else on this page.
+**Agreed.** Production follows Beta and needs Gerrit's separate approval for the exact build and platform. The activities below are agreed too. **Proposed.** Everything else on this page.
 
 ## Who it is for
 
@@ -29,9 +29,12 @@ Everything Beta does. Sign-up, backup, access, deletion and support moved to Bet
 
 ## Activities
 
-- **Proposed now:** the activities proven in Beta, including [deaths and sales](../3-beta/beta.md#activities).
-- **Others:** none chosen yet. Add one here when Gerrit assigns it to this stage.
-- **After production launches, decided by Gerrit on 22 December 2026:** births, purchases and moves. Until then new calves and moves still come from the spreadsheet.
+**Agreed by Gerrit on 22 December 2026**, from the [activity list](https://github.com/GerritSt/StockMan/blob/development/docs/research/livestock-activities.md). This sets the scope and does not approve building.
+
+- **From Beta:** all its activities, including [deaths and sales](../3-beta/beta.md#activities).
+- **New:** treat a sick or injured animal, and check pregnancy. Each needs a follow-up date the farmer can rely on.
+- **First after launch:** births, purchases, theft or loss, tagging or branding, moves, sorting into groups and weaning. Until then new calves and moves still come from the spreadsheet.
+- **Later:** the rest of the list, when a farmer asks for it.
 - **Already agreed for the product:** [group movements](../../../adr/0004-group-movements.md) follow with moves. [Family trees](../../../adr/0005-cattle-parentage.md) have no decided stage. The proposal is that they need not delay the launch.
 
 ## What it leaves out of the first release

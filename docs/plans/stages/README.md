@@ -17,7 +17,7 @@ Each stage has its own folder with two pages. The first defines the stage. The s
 | 3 · Beta | [What Beta is](3-beta/beta.md) | [How Beta is tested](3-beta/beta-testing.md) |
 | 4 · Production | [What production is](4-production/production.md) | [How production is tested](4-production/production-testing.md) |
 
-**What is agreed.** On 21 December 2026 Gerrit agreed the four stages, their order and the core job for Alpha. On 22 December 2026 he decided that Beta is where the app goes on the stores for people to start using it. Everything else about the later stages is a proposal until he decides. Each page says which is which.
+**What is agreed.** On 21 December 2026 Gerrit agreed the four stages, their order and the core job for Alpha. On 22 December 2026 he decided that Beta is where the app goes on the stores for people to start using it. He also agreed which [activities belong to each stage](#activities-by-stage). Everything else about the later stages is a proposal until he decides. Each page says which is which.
 
 ## What changes from stage to stage
 
@@ -31,6 +31,19 @@ Each stage has its own folder with two pages. The first defines the stage. The s
 | Help from the founders | They are the testers | Present on the day | Normal support route | The same |
 | The farm's own register | Not involved | Stays the official record | Kept beside StockMan (proposed) | StockMan can replace it |
 | Question it answers | Does the job work? | Does it match a real working day? | Do farmers start and come back without us? | Can a farm rely on it? |
+
+## Activities by stage
+
+Agreed by Gerrit on 22 December 2026. Each stage keeps the activities of the one before. The [activity list](https://github.com/GerritSt/StockMan/blob/development/docs/research/livestock-activities.md) explains each choice. None of this approves building.
+
+| Stage | Added here |
+| --- | --- |
+| Alpha | Weigh, vaccinate |
+| Field MVP | Check ear tags, inspect an animal, score body condition, and the vaccine's expiry date |
+| Beta, before the public step | Record a death, sell or send to slaughter |
+| Beta | Deworm, dip or spray, count the herd |
+| Production | Treat a sick or injured animal, check pregnancy |
+| First after launch | Births, purchases, theft or loss, tagging or branding, moves, sorting into groups, weaning |
 
 ## Rules for every stage
 

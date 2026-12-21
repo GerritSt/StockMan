@@ -10,7 +10,7 @@ updated: 2026-12-22
 
 **Will farmers find it, start on their own and come back?** Beta puts StockMan in the stores as a test version that anyone can join.
 
-**Decided by Gerrit on 22 December 2026.** Beta is where the app goes on the Play Store and the App Store for people to start using it. **Proposed.** Everything else on this page, including a short step with invited farms first.
+**Decided by Gerrit on 22 December 2026.** Beta is where the app goes on the Play Store and the App Store for people to start using it. The activities below are agreed too. **Proposed.** Everything else on this page, including a short step with invited farms first.
 
 ## Who it is for
 
@@ -39,9 +39,11 @@ Everything the [field MVP](../2-field-mvp/field-mvp.md) does, and the following.
 
 ## Activities
 
-- **Proposed now:** the field MVP's activities.
-- **Decided by Gerrit on 22 December 2026, ready before the public step:** record a death, and sell an animal, including sending it to slaughter. Animals that have left drop off the list, so they no longer show as missing. The invited farms can start without it. This sets the scope and does not approve building.
-- **Others:** none chosen yet. Add one here when Gerrit assigns it to this stage. Prefer a job that a field MVP farmer asked for.
+**Agreed by Gerrit on 22 December 2026**, from the [activity list](https://github.com/GerritSt/StockMan/blob/development/docs/research/livestock-activities.md). This sets the scope and does not approve building.
+
+- **From the field MVP:** all its activities.
+- **New, ready before the public step:** record a death, and sell an animal, including sending it to slaughter. Animals that have left drop off the list, so they no longer show as missing. The invited farms can start without it. The sale page only knows about treatments recorded in StockMan, so it must never call an animal safe to slaughter.
+- **New, any time in Beta:** deworm, dip or spray, and count the herd. The public step need not wait for them.
 
 ## What it leaves out
 

@@ -22,6 +22,7 @@ Run the [seven trial stories](../../../product/prd.md) and the first three rows 
 
 - **Access.** Log in, change a permission, remove a person and check that they lose access.
 - **Interruption.** No signal, slow storage, a lost server reply and a rejected upload.
+- **Vaccine expiry.** The date is recorded with product and batch and appears in the workbook.
 - **Second phone.** An authorised phone reads received results. It cannot record in the same active session.
 - **Installation.** Verify the package identity, signing and separate backend. Install, then update while work is still waiting to upload.
 
