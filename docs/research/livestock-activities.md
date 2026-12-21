@@ -1,7 +1,7 @@
 ---
 title: What livestock farmers do
-summary: Every regular livestock job, what the farmer records for it and a proposed product stage for Gerrit to decide.
-status: draft
+summary: Every regular livestock job, what the farmer records for it and the product stage Gerrit agreed for it.
+status: agreed
 share: true
 updated: 2026-12-22
 ---
@@ -10,23 +10,23 @@ updated: 2026-12-22
 
 **Question.** Which jobs do livestock farmers do, and at which product stage should StockMan support each one?
 
-**Decided by Gerrit on 22 December 2026.** Beta is when the public gets the app through the stores. Recording deaths and sales must be ready before that public step. Births, purchases and moves come after Production launches, which is what "after launch" means in this list. **Every other stage below is still a proposal**, apart from weighing and vaccinating in Alpha. Nothing here changes the [active release](../plans/release.json) or approves building. The list covers cattle in full, because the first customer is a commercial beef farmer in South Africa. Jobs that only other livestock need are in [their own table](#sheep-goats-pigs-and-dairy).
+**Gerrit agreed the stage for every activity on 22 December 2026.** Beta is when the public gets the app through the stores. Recording deaths and sales must be ready before that public step. Births, purchases and moves come after Production launches, which is what "after launch" means in this list. Nothing here changes the [active release](../plans/release.json) or approves building. The list covers cattle in full, because the first customer is a commercial beef farmer in South Africa. Jobs that only other livestock need are in [their own table](#sheep-goats-pigs-and-dairy).
 
 ## The short version
 
-| Proposed stage | Activities | Why here |
+| Stage | Activities | Why here |
 | --- | --- | --- |
 | **Alpha** | Weigh, vaccinate | Already agreed. |
 | **Field MVP** | Check ear tags, inspect an animal, score body condition | They only add information, so the custom forms already designed can hold them. |
-| **Beta, before the public joins** | Record a death, sell or send to slaughter | Decided. Animals that left the farm drop off the list. |
-| **Beta** | Deworm, dip, count the herd | Proposed. They give a farmer a reason to come back between weighings. The public step need not wait for them. |
-| **Production** | Treat a sick animal, check pregnancy | Proposed. Each needs a follow-up date the farmer can rely on. |
+| **Beta, before the public joins** | Record a death, sell or send to slaughter | Animals that left the farm drop off the list. |
+| **Beta** | Deworm, dip, count the herd | They give a farmer a reason to come back between weighings. The public step need not wait for them. |
+| **Production** | Treat a sick animal, check pregnancy | Each needs a follow-up date the farmer can rely on. |
 | **After launch, first** | Birth, purchase, theft or loss, tag or brand, move, wean | They change which animals the farmer has, or where. The farmer's own spreadsheet stays the register for these until then. |
 | **After launch, later** | Mating, artificial insemination, bull tests, castration, dehorning, disease tests, feed, water, grazing and more | Useful, but each needs a farmer who asks for it. |
 
-**What the decision means.** A sold or dead animal no longer shows up as missing at the end of a session. New calves, bought animals and moves still come from the farmer's spreadsheet, so the farmer keeps reloading the list. That reload must not bring back an animal already recorded as sold or dead. Treating a sick animal is still proposed for Production, so in Beta the sale page must say that it only knows about treatments recorded in StockMan. It must never call an animal safe to slaughter.
+**What the decision means.** A sold or dead animal no longer shows up as missing at the end of a session. New calves, bought animals and moves still come from the farmer's spreadsheet, so the farmer keeps reloading the list. That reload must not bring back an animal already recorded as sold or dead. Treating a sick animal comes in Production, so in Beta the sale page must say that it only knows about treatments recorded in StockMan. It must never call an animal safe to slaughter.
 
-**One gap affects vaccination in the Field MVP.** South Africa's July 2026 foot-and-mouth rules define a vaccination history as a digital record with the date, product, batch number **and expiry date** [1]. The current design asks for product and batch only. Add the expiry date before real farm records are used.
+**Vaccination also records the expiry date.** Gerrit agreed this on 22 December 2026. South Africa's July 2026 foot-and-mouth rules define a vaccination history as a digital record with the date, product, batch number and expiry date [1].
 
 ## How to read the tables
 
@@ -43,9 +43,9 @@ A dagger (†) marks a job or timing taken from general farming knowledge, witho
 
 ### Health
 
-| Activity | When | What the farmer records | Screens | Proposed stage |
+| Activity | When | What the farmer records | Screens | Stage |
 | --- | --- | --- | --- | --- |
-| Vaccinate | On a yearly plan made with the vet. Calves from about three months [2] | Animal, date, product, batch, expiry | Same, plus expiry | Alpha, expiry in Field MVP |
+| Vaccinate | On a yearly plan made with the vet. Calves from about three months [2] | Animal, date, product, batch, expiry | Already designed, plus expiry | Alpha |
 | Vaccinate heifers against brucellosis | Required by law. The S19 vaccine is given once, at 4 to 8 months [3] | As above, with the heifer's age | Extended with an age check | After launch, later |
 | Deworm | Around weaning and before mating, or when parasites build up [2] [4] | Product, dose, date, days before slaughter is allowed | Same as vaccination, plus dose | Beta |
 | Dip or spray for ticks, lice and flies | Often weekly in spring and on new pasture [4] | Animals or group, product, date | Same, or once for the group | Beta |
@@ -57,7 +57,7 @@ A dagger (†) marks a job or timing taken from general farming knowledge, witho
 
 ### Breeding and calves
 
-| Activity | When | What the farmer records | Screens | Proposed stage |
+| Activity | When | What the farmer records | Screens | Stage |
 | --- | --- | --- | --- | --- |
 | Test bulls for fertility | 30 to 60 days before mating [5] | Bull, result, date | Same, custom form | After launch, later |
 | Put bulls with cows, and take them out | A season of about 42 days for heifers and 63 for cows [5] | Bulls, group, dates | Own page | After launch, later |
@@ -72,7 +72,7 @@ A dagger (†) marks a job or timing taken from general farming knowledge, witho
 
 ### Identity and numbers
 
-| Activity | When | What the farmer records | Screens | Proposed stage |
+| Activity | When | What the farmer records | Screens | Stage |
 | --- | --- | --- | --- | --- |
 | Check ear tags | Whenever cattle are handled † | Readable, damaged or missing | Same, custom form | Field MVP |
 | Tag, or replace a tag | Early in life or when lost | Old tag, new tag, date | Own page | After launch, first |
@@ -82,24 +82,24 @@ A dagger (†) marks a job or timing taken from general farming knowledge, witho
 
 ### Growth and condition
 
-| Activity | When | What the farmer records | Screens | Proposed stage |
+| Activity | When | What the farmer records | Screens | Stage |
 | --- | --- | --- | --- | --- |
 | Weigh | At birth, weaning and during growth [5] | Animal, weight, date | Already designed | Alpha |
 | Score body condition | Before calving, at calving, mating and weaning, from 1 to 5 [11] | Animal or group, score | Same, custom form | Field MVP |
 
 ### Buying, selling and losses
 
-| Activity | When | What the farmer records | Screens | Proposed stage |
+| Activity | When | What the farmer records | Screens | Stage |
 | --- | --- | --- | --- | --- |
 | Buy or receive animals | When needed | Seller, animals, date, health papers | Own page | After launch, first |
-| Sell or send to slaughter | After weaning or finishing | Buyer, animals, date, weight, price | Own page, checks the withdrawal period | Beta, decided |
+| Sell or send to slaughter | After weaning or finishing | Buyer, animals, date, weight, price | Own page, checks the withdrawal period | Beta, before the public joins |
 | Write the sale and transport papers | At every sale, and when someone else moves the stock on a public road [12] [13] | Seller, buyer, animals, route, vehicle | Made from the sale or move | After launch, later |
-| Record a death | When it happens | Animal, date, cause | Own page | Beta, decided |
+| Record a death | When it happens | Animal, date, cause | Own page | Beta, before the public joins |
 | Report theft or a missing animal | When a count is short | Animal, last seen, police case number | Own page | After launch, first |
 
 ### Camps, feed and water
 
-| Activity | When | What the farmer records | Screens | Proposed stage |
+| Activity | When | What the farmer records | Screens | Stage |
 | --- | --- | --- | --- | --- |
 | Move a group to another camp | As grazing requires | Group, from, to, date, headcount | Own page that shows both totals | After launch, first |
 | Put out licks and feed | A summer lick from November to April and a winter lick from May to October in one North West plan [5] | Camp or group, product, amount | Not at the crush | After launch, later |
@@ -136,9 +136,9 @@ Other species are [a later idea](../plans/product-experience.md#nice-to-haves), 
 
 - **Evidence.** The list comes from South African government, industry and farming press sources. AgriWebb's [published record types](https://help.agriwebb.com/en/articles/3173701-mobile-app-vs-web) were used to look for gaps. Web pages were read through a summarising tool. The foot-and-mouth definition of a vaccination history was checked as a quotation.
 - **Timing varies.** Dates depend on region, rainfall and breeding season. Some sources are from 2008 and 2010.
-- **Not known.** No farmer has said how often each job happens or which one hurts most. The stages come from the agreed roadmap and from how much each job needs beyond the current screens.
+- **Not known.** No farmer has said how often each job happens or which one hurts most. The stages follow the agreed roadmap and from how much each job needs beyond the current screens.
 
-**Next test.** Show Ignus the short version. Ask which three jobs his family did most in the past year, and which one they would drop paper for next. Move jobs between stages on his answer.
+**Next test.** Show Ignus the short version. Ask which three jobs his family did most in the past year, and which one they would drop paper for next. Bring any change of stage to Gerrit.
 
 ## Sources
 
