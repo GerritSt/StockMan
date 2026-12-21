@@ -1,6 +1,7 @@
 ---
 title: Show an animal's jobs and keep the dose in its own step
-status: todo
+status: done
+done: 2026-12-22
 phase: Build
 who: Unclaimed
 estimate: 2
@@ -32,3 +33,11 @@ Follow the [code design](../docs/plans/stages/1-alpha/alpha-code-design.md) and 
 Keep corrections with their reason, entry history, animal history and read-only results. The existing [phone test](../stockman/test/widget_test.dart) expects the jump to vaccination. Update those steps and keep its other checks.
 
 **Outside this task.** The kg on the Save button, the cattle list, setup, Home, editing a session and any change to saved records.
+
+Understanding: alpha-builder-77a474b0. The recorder must see what is open for 0017 and never create a dose by tapping twice. This is the new `animal_page.dart` in the code design. The book, journal and workbook stay as they are. The proof is a repeated tap at the same point of the screen, with real letter widths.
+
+Evidence: Before the change, two taps on Save weight recorded a dose at all four widths. The new tests repeat each tap three more times on Save, Open vaccination and Confirm at 320, 360, 390 and 412 pixels, normal and 1.3 times text, and find one weight and one deliberate dose. They also cover the keypad closing on a scrolled page, drafts, leaving, a failed save, a skip, a correction and a finished session. Removing the fixed card height, the kept scroll range or the closing of an open dose makes a test fail. Analysis is clean. Not covered: a real phone, its keypad and gloves.
+
+Any save closes an opened vaccination that is not confirmed. The dose then needs both taps again.
+
+Next: Show the exact weight on Save.

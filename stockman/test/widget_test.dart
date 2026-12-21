@@ -137,7 +137,8 @@ void main() {
       expect(find.text('348,5'), findsOneWidget);
       journal.fail = false;
       await tap('Save weight · 0017');
-      expect(find.text('Confirm vaccination · 0017'), findsOneWidget);
+      expect(find.text('348.5 kg'), findsOneWidget);
+      expect(find.textContaining('Confirm 1 dose'), findsNothing);
       await tester.pageBack();
       await tester.pumpAndSettle();
       await tap('Pause');
@@ -148,7 +149,9 @@ void main() {
       await tester.pumpAndSettle();
       await tap('Resume');
       await tap('0017');
-      await tap('Confirm vaccination · 0017');
+      expect(find.text('348.5 kg'), findsOneWidget);
+      await tap('Open vaccination');
+      await tap('Confirm 1 dose for 0017');
       await tap('Next animal');
       await tap('Review and export');
       await tap('Finish session');
