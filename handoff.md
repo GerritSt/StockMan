@@ -1,6 +1,6 @@
 # Continue StockMan
 
-**21 December 2026 | One complete cattle session.** Work from [development](https://github.com/GerritSt/StockMan/tree/development). Check the branch and local edits first. [Working rules](AGENTS.md) | [Living documents](docs/README.md) | [Changes since main](https://github.com/GerritSt/StockMan/compare/main...development)
+**22 December 2026 | One complete cattle session.** Work from [development](https://github.com/GerritSt/StockMan/tree/development). Check the branch and local edits first. [Working rules](AGENTS.md) | [Living documents](docs/README.md) | [Changes since main](https://github.com/GerritSt/StockMan/compare/main...development)
 
 ## Start here
 
@@ -12,13 +12,15 @@
 
 **Roadmap agreed · Alpha screen review.** Gerrit chose the [core recording experience](docs/plans/roadmap.md) for Alpha. [Open the study locally](docs/design/mockups/alpha-session.html) and read the [screen brief and expected workbook](docs/design/brief.md). After saving the weight, stay on 0017 with vaccination outstanding and Next animal available. [Recording screens](docs/design/brief.md#recording-screens-agreed) are agreed, including job marks and the job list first. Flutter does not have them yet. The browser study handles fictional entries only. It does not prove the Flutter build. Pilot sizes and numeric targets for later stages remain proposals.
 
+**Stage folders · for review.** [Alpha, field MVP, Beta and production](docs/plans/stages/README.md) each have a definition and a testing page. They gather what was in the roadmap. Later-stage details are still proposals and no approval, check or phase changed. Next, Gerrit reviews them and assigns livestock activities to the Activities section of each stage.
+
 **Any agent platform.** Read [Continue StockMan](docs/development/parallel-agents.md). Run `node tools/team.mjs board` to see published work and `node tools/team.mjs brief` for the goal. Only in the development phase, claim one available task from an isolated checkout. An ordinary worker finishes in its own task. The shared handoff changes with design and milestones.
 
 **First design review.** While in design, inspect [weight confirmation](tasks/2026-12-21-weight-confirmation.md) and the independent [restart and export test](tasks/2026-12-21-restart-export-proof.md). Review the updated weight summary and two-snapshot regression with Gerrit. Both remain pending. The stage selection and post-save decision do not grant coding approval. Publish approval only for the scope he explicitly chooses. The self-service workflow on docs/self-service-work was exercised on a disposable remote, without a live product claim.
 
 [Product experience](docs/plans/product-experience.md) on docs/product-experience replaces the optional list. Gerrit agreed to perfect one experience first. Rehearse Alpha against one synthetic case during testing. Find 0017 beside 17, record 348.5 kg, restart offline with vaccination outstanding and check the final workbook. Start with the tag and exact value on Save. Keep each job independent.
 
-[Performance review](docs/research/mobile-stack.md#what-makes-the-phone-feel-fast) identifies search, journal replay and export to profile on hardware during testing. The [store roadmap](docs/plans/roadmap.md) still needs signing, SDK, privacy and recovery checks. No store upload, release or new backend work was approved.
+[Performance review](docs/research/mobile-stack.md#what-makes-the-phone-feel-fast) identifies search, journal replay and export to profile on hardware during testing. The [store checklist](docs/plans/stages/4-production/production-testing.md#store-checklist) still needs signing, SDK, privacy and recovery checks. No store upload, release or new backend work was approved.
 
 [Decision 0009](docs/adr/0009-farm-verification.md) gives each activity a default. The farm owner sets one level for everyone on that farm. [Per-user settings](docs/plans/product-experience.md#nice-to-haves) are deferred. The [ranked reference](docs/features/verification.md) is on `docs/activity-verification`. This documents scope only.
 

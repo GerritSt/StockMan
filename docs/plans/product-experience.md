@@ -3,7 +3,7 @@ title: StockMan product experience
 summary: What works on the phone, what a farmer must finish in the MVP and what comes after public release.
 status: draft
 share: true
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # StockMan product experience
@@ -12,7 +12,7 @@ updated: 2026-12-21
 
 The [local Activities build](../features/activity-mvp.md) is the starting point. **MVP** means a complete experience for invited farmers. **Production** means a supported public release and the wider product that follows. **Nice-to-haves** need evidence before they get development time. The proposed order and targets below are open for review. [Accepted decisions](../adr/README.md) still apply. The [release roadmap](roadmap.md) tracks distribution and checks.
 
-**First release target.** [Alpha v1.0.0](release-stages.md) combines the phone rehearsal and internal testing. Stop after its eight checks for review by Gerrit and Ignus. The broader field scorecard below belongs to the next stage.
+**First release target.** [Alpha v1.0.0](release-stages.md) combines the phone rehearsal and internal testing. Stop after its eight checks for review by Gerrit and Ignus. The broader field scorecard belongs to the next stage. Each stage is defined in [its own folder](stages/README.md).
 
 ## What to build first
 
@@ -38,19 +38,11 @@ Each row is required for the proposed field MVP. Read down for development order
 
 ## When the MVP is ready
 
-Use the [seven trial stories](../product/prd.md) as the detailed checks. Keep the normal register authoritative throughout a supervised trial. Record each result against the build, phone and test date. All checks below are pending.
-
-| Test | Proposed pass condition |
-| --- | --- |
-| A full headcount with errors | Expect 100 animals. Present 99 of them plus one unlisted visitor. Weigh all 99 and vaccinate 98. Identify the absent tag, visitor and one weighed animal still awaiting vaccination. Show 99 weights, 98 confirmed doses and no invented results. |
-| Lose signal and restart | Force a stop after a confirmed save. Reopen offline, change a bottle, correct a weight, then retry a lost upload acknowledgement. All accepted events match exactly once, the old batch stays intact and a genuine repeat remains separate. |
-| Lose a phone or change users | Restore acknowledged results on a replacement device. A different business sees nothing. Demonstrate what remains at risk before upload and how to use the fallback. |
-| Feel fast | On the agreed test phone, aim for a returning launch under 2 seconds, page changes under 200 ms and local lookup and durable save each under 100 ms. Rehearse seven days offline under an agreed access policy. See [how to measure](../research/mobile-stack.md#what-makes-the-phone-feel-fast). |
-| Finish without help | A farmer repeats the job unaided, with zero critical errors or retyping. Compare setup through evening corrections with the previous method. Aim for 30% less administrative time without slowing cattle handling. |
+The [field scorecard](stages/2-field-mvp/field-mvp-testing.md#field-scorecard) holds the pass conditions, beside the [seven trial stories](../product/prd.md). All checks are pending. The [stage definition](stages/2-field-mvp/field-mvp.md) says who the MVP is for and what must be true before it starts.
 
 ## Production · a product farmers can rely on
 
-**Required before general availability.** Carry forward every MVP check. The following are additional public launch requirements. The [store checklist](roadmap.md) separates Android and iOS.
+**Required before general availability.** Carry forward every MVP check. The following are additional public launch requirements. The [store checklist](stages/4-production/production-testing.md#store-checklist) separates Android and iOS.
 
 | Priority | Current gap | Public release outcome |
 | --- | --- | --- |
