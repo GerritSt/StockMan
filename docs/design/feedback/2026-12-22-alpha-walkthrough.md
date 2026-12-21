@@ -8,7 +8,7 @@ updated: 2026-12-22
 
 # Where the Alpha design needs more detail
 
-Gerrit asked on 22 December 2026 to page through the design and find what needs attention. This lists gaps. The suggestions are proposals and approve nothing. Checked in the [study](../mockups/alpha-session.html) with checks already open, at 360 by 640 pixels in Chromium, and against the Flutter source on development. Nothing was tested on a phone.
+Gerrit asked on 22 December 2026 to page through the design and find what needs attention. He agreed the same day to design the first group next and leave the rest until after Alpha. This lists gaps. The suggestions are proposals and approve nothing. Checked in the [study](../mockups/alpha-session.html) with checks already open, at 360 by 640 pixels in Chromium, and against the Flutter source on development. Nothing was tested on a phone.
 
 ## Settle before the Alpha rehearsal
 

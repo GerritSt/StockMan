@@ -32,7 +32,7 @@ For a simple custom check, use the same pattern. Basic requires an explicit answ
 
 ## Balancing speed and correctness
 
-**Proposed on 22 December 2026** after Gerrit asked for a measure that weighs ease and speed against prevention and verification. Use it to decide whether a tap, warning or second reading earns its place.
+**Agreed with Gerrit on 22 December 2026.** He asked for a measure that weighs ease and speed against prevention and verification. The two rules are agreed. The numbers in the example are assumptions. Use it to decide whether a tap, warning or second reading earns its place.
 
 **1. Some mistakes are never traded for speed.** A design fails if it silently records a result on the wrong animal, records a dose nobody confirmed or loses a saved result. No time saving makes up for that.
 
