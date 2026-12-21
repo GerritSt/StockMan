@@ -1,6 +1,7 @@
 ---
 title: Show the exact weight and tag on Save
-status: todo
+status: done
+done: 2026-12-22
 phase: Build
 who: Unclaimed
 estimate: 1
@@ -24,3 +25,9 @@ While a valid weight is typed, the button reads **Save 348.5 kg for 0017**. Reus
 Check 0017 beside 17, a decimal comma and point, up to three decimals, a corrected weight and a narrow phone with enlarged text. Update the button text in the existing [phone test](../stockman/test/widget_test.dart).
 
 **Outside this task.** Warnings for unusual weights and any change to saved records.
+
+Understanding: alpha-builder-4d1b1e8c. The recorder must read the exact kg and tag that will be stored before saving. `weightText` in the book writes every weight, so the button and the record cannot differ. Parsing and saved records stay as they are.
+
+Evidence: The full Flutter suite passes, 60 tests. The new tests cover comma, point, leading and trailing zeros, three decimals, 0017 and 17, six invalid entries after a valid one, two quick taps, a correction and its history, on a 320 pixel phone with 1.3 times text. A whole weight now reads 312 kg instead of 312.0 kg everywhere in the app. Analysis of the changed files is clean. Not covered: a real phone and its keypad.
+
+Next: All three Alpha tasks are built. A chat that built none of them starts the test phase.

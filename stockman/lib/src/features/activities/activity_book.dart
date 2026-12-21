@@ -14,6 +14,12 @@ typedef Camps = Future<List<CampOption>> Function();
 
 enum InputKind { weight, vaccination, confirmation, choice, note }
 
+/// The one way a stored weight is written, on Save and everywhere after it.
+String weightText(int grams) {
+  final kg = grams / 1000;
+  return '${grams % 1000 == 0 ? grams ~/ 1000 : kg} kg';
+}
+
 String _required(String value, String message) {
   if (value.trim().isEmpty) throw FormatException(message);
   return value.trim();
@@ -136,7 +142,7 @@ class Entry {
   bool get skipped => skip.isNotEmpty;
   String get label {
     if (skipped) return 'Skipped · $skip';
-    if (value is int) return '${(value as int) / 1000} kg';
+    if (value is int) return weightText(value as int);
     return value == true ? 'Confirmed' : value.toString();
   }
 }

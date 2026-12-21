@@ -309,9 +309,20 @@ class _AnimalPageState extends State<AnimalPage> {
     ];
   }
 
+  /// The weight that Save would record, or null while the entry is not valid.
+  int? _reading(ActivityJob job, _Draft d) {
+    try {
+      return job.definition.parse(d.answer.text) as int;
+    } on FormatException {
+      return null;
+    }
+  }
+
   List<Widget> _form(ActivityJob job, Entry? prior, _Draft d) {
     final kind = job.definition.kind;
     final dose = kind == InputKind.vaccination;
+    final weighing = kind == InputKind.weight && !d.skipping;
+    final reading = weighing ? _reading(job, d) : null;
     final closedDose = dose && openDose != job.id && !d.skipping;
     return [
       if (prior != null) ...[
@@ -352,7 +363,9 @@ class _AnimalPageState extends State<AnimalPage> {
         FilledButton(
           key: ValueKey('save-${job.id}'),
           style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
-          onPressed: saving != null ? null : () => save(job),
+          onPressed: saving != null || (weighing && reading == null)
+              ? null
+              : () => save(job),
           child: Text(
             saving == job.id
                 ? 'Saving…'
@@ -360,7 +373,10 @@ class _AnimalPageState extends State<AnimalPage> {
                 ? 'Record skip for $tag'
                 : switch (kind) {
                     InputKind.vaccination => 'Confirm 1 dose for $tag',
-                    InputKind.weight => 'Save weight · $tag',
+                    InputKind.weight =>
+                      reading == null
+                          ? 'Save weight for $tag'
+                          : 'Save ${weightText(reading)} for $tag',
                     InputKind.confirmation => 'Confirm action · $tag',
                     InputKind.choice || InputKind.note => 'Save result · $tag',
                   },
@@ -417,6 +433,13 @@ class _AnimalPageState extends State<AnimalPage> {
             : TextInputType.text,
         decoration: InputDecoration(
           labelText: kind == InputKind.weight ? 'Weight (kg)' : 'Observation',
+          errorText:
+              kind == InputKind.weight &&
+                  d.answer.text.trim().isNotEmpty &&
+                  _reading(job, d) == null
+              ? 'Enter positive kg with up to three decimals.'
+              : null,
+          errorMaxLines: 2,
         ),
         onChanged: (_) => setState(() {}),
       ),

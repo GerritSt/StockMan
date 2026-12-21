@@ -131,12 +131,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('348,5'), findsOneWidget);
       journal.fail = true;
-      await tap('Save weight · 0017');
+      await tap('Save 348.5 kg for 0017');
       expect(journal.rows.length, 1);
       expect(find.textContaining('Could not confirm'), findsOneWidget);
       expect(find.text('348,5'), findsOneWidget);
       journal.fail = false;
-      await tap('Save weight · 0017');
+      await tap('Save 348.5 kg for 0017');
       expect(find.text('348.5 kg'), findsOneWidget);
       expect(find.textContaining('Confirm 1 dose'), findsNothing);
       await tester.pageBack();
