@@ -8,15 +8,15 @@ File findings in [docs/research](docs/research/README.md) and link them from the
 
 Read [Continue StockMan](docs/development/parallel-agents.md) first. Use `node tools/team.mjs board` to see remote work, `node tools/team.mjs brief` for shared context and `node tools/team.mjs claim worker` to publish a claim for one eligible task. Use a separate checkout for each session. Only run claim for actual authorised work.
 
-Design sessions record the experience, interfaces, dependencies and acceptance evidence. Implementation approval is separate. Workers update their task, verify and integrate one change at a time. Fetch development and recheck the combined result after any competing update.
+Design sessions record the experience, the code design, dependencies and acceptance evidence. One approval at Gate 1 covers the design, code design and task plan. Workers update their task, verify and integrate one change at a time. Fetch development and recheck the combined result after any competing update.
 
 Run `node tools/check-project.mjs` and `node --test tools/team.test.mjs` to check the plans and exercise competing clones on a disposable local remote. For team branches, run `node tools/team.mjs verify` on committed checkpoints and `node tools/team.mjs ready` on the final candidate. Never push unfinished work to development.
 
 ## Choose checks by phase
 
-Read [release stages](docs/plans/release-stages.md). Design changes need plan and link checks. Development needs analysis and focused regression tests for the affected paths. Report the actual commands. Mobile CI runs analysis and two activity smoke tests. Run additional affected tests locally. Access, storage, migrations and sync changes need their relevant isolation and recovery checks immediately.
+Read [release stages](docs/plans/release-stages.md). Design changes need plan and link checks. Build changes need analysis and focused regression tests for the affected paths. Report the actual commands. Mobile CI runs analysis and two activity smoke tests. Run additional affected tests locally. Access, storage, migrations and sync changes need their relevant isolation and recovery checks immediately.
 
-Full verification runs on `test/**`, version tags, main, pull requests into main and selected high-risk changes including workflow edits. Routine pushes run project checks and select extra jobs by changed path. A skipped job provides no release evidence. During dedicated testing check the full CI run for the pinned commit, then follow the phone script and record the observed results.
+Full verification runs on `test/**`, version tags, main, pull requests into main and selected high-risk changes including workflow edits. Routine pushes run project checks and select extra jobs by changed path. A skipped job provides no release evidence. In the test phase check the full CI run for the pinned commit, then follow the phone script and record the observed results.
 
 ## Mobile development
 

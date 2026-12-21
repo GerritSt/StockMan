@@ -9,7 +9,6 @@ created: 2026-12-21
 from: Contextual Home design with Gerrit on 21 December 2026
 branch: feature/team-home-session-entry
 story: P1
-approval: pending
 design: docs/design/brief.md
 outcome: Reach a new confirmed roster or resume a selected saved session directly from the farm overview.
 contract: One local book per current user. Preserve farm separation, journal format, recorder semantics, existing Activities and selected roster identity.

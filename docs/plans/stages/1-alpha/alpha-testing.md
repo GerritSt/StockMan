@@ -30,10 +30,10 @@ Use the [Alpha screen flow and expected workbook](../../../design/brief.md). The
 
 ## Before the phone comes out
 
-Run the full automated suite on the exact build, as the [release procedure](../../release-stages.md#release-stages-and-stop-rules) requires. The two proposed tasks cover weight confirmation and an automated restart and export test. Writing that test belongs to development. The phone rehearsal belongs to testing. Both tasks await approval.
+Run the full automated suite on the exact build, as the [release procedure](../../release-stages.md#release-stages-and-stop-rules) requires. The two proposed tasks cover weight confirmation and an automated restart and export test. Writing that test belongs to the build phase. The phone rehearsal belongs to the test phase. Both tasks need rewriting to match the agreed screens before Gerrit approves the plan.
 
 ## If a step fails
 
-Stop on a lost or wrong record. Write down the steps that caused it and the check it breaks. After an approved repair, start again on a new build and repeat all eight checks.
+Stop on a lost or wrong record. Write down the steps that caused it and the check it breaks. A repair that only restores that check is approved in advance. Anything wider needs Gerrit. Then start again on a new build and repeat all eight checks.
 
 Back to [what Alpha is](alpha.md).

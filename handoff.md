@@ -4,7 +4,7 @@
 
 ## Start here
 
-**Alpha v1.0.0 · Design.** The internal test for Gerrit and Ignus is the [first stop](docs/plans/release-stages.md). Run `node tools/team.mjs readiness` for the authoritative scorecard on development. Review the eight checks, then decide whether to approve the proposed work. During development only listed approved tasks may be claimed. At READY FOR TESTING hand over the SHA and stop. In testing record one candidate's evidence. At READY FOR REVIEW stop for Gerrit. No tag, store upload or real farm data is needed now.
+**Alpha v1.0.0 · Design.** The internal test for Gerrit and Ignus is the [first stop](docs/plans/release-stages.md). Run `node tools/team.mjs readiness` for the authoritative scorecard on development. It lists what is missing before Gate 1. **Next:** settle the two open questions with Gerrit, write the [code design](docs/development/code-design-template.md), then cut the tasks. One “Build it” from him covers all three. In the build phase only listed tasks may be claimed. At READY FOR TEST a chat that built none of it starts testing. At READY FOR REVIEW stop for Gerrit. No tag, store upload or real farm data is needed now.
 
 **Current design review · Activity combinations.** [Read the decision and example](docs/design/brief.md#choosing-activities) and [try a custom inspection](docs/design/mockups/README.md#try-a-custom-inspection). Gerrit chose ordered activity selection, reuse and multi-field custom forms. Each form produces one result per animal. The local HTML study demonstrates this. Flutter still takes one custom answer. Keep the two-job A1–A8 rehearsal and release work list unchanged. See the [implementation considerations](docs/architecture/activities.md#multi-field-custom-activities-under-review) before proposing a change.
 
@@ -14,9 +14,9 @@
 
 **Stage folders · on development.** [Alpha, field MVP, Beta and production](docs/plans/stages/README.md) each have a definition and a testing page. On 22 December 2026 Gerrit agreed the activities for each stage, moved public store access to Beta and wants deaths and sales ready before it. The store checklist, backup, account deletion and support are due there too. Other later-stage details are still proposals. No build approval, check or phase changed.
 
-**Any agent platform.** Read [Continue StockMan](docs/development/parallel-agents.md). Run `node tools/team.mjs board` to see published work and `node tools/team.mjs brief` for the goal. Only in the development phase, claim one available task from an isolated checkout. An ordinary worker finishes in its own task. The shared handoff changes with design and milestones.
+**Any agent platform.** Read [Continue StockMan](docs/development/parallel-agents.md). Run `node tools/team.mjs board` to see published work and `node tools/team.mjs brief` for the goal. Only in the build phase, claim one available task from an isolated checkout. An ordinary worker finishes in its own task. The shared handoff changes with design and milestones.
 
-**First design review.** While in design, inspect [weight confirmation](tasks/2026-12-21-weight-confirmation.md) and the independent [restart and export test](tasks/2026-12-21-restart-export-proof.md). Review the updated weight summary and two-snapshot regression with Gerrit. Both remain pending. The stage selection and post-save decision do not grant coding approval. Publish approval only for the scope he explicitly chooses. The self-service workflow on docs/self-service-work was exercised on a disposable remote, without a live product claim.
+**First design review.** While in design, inspect [weight confirmation](tasks/2026-12-21-weight-confirmation.md) and the independent [restart and export test](tasks/2026-12-21-restart-export-proof.md). Both predate the agreed recording screens. Rewrite them from the settled design and code design. No coding is approved yet. The self-service workflow on docs/self-service-work was exercised on a disposable remote, without a live product claim.
 
 [Product experience](docs/plans/product-experience.md) on docs/product-experience replaces the optional list. Gerrit agreed to perfect one experience first. Rehearse Alpha against one synthetic case during testing. Find 0017 beside 17, record 348.5 kg, restart offline with vaccination outstanding and check the final workbook. Start with the tag and exact value on Save. Keep each job independent.
 
@@ -30,7 +30,7 @@ Then review [corrections](docs/architecture/mvp-review.md#start-at-the-crush), r
 
 ## Phone checks
 
-Open **StockMan** on the phone and choose **Register** for [Development sign-in](docs/development/phone.md#development-sign-in). The local Development build started with Supabase. The user handles their own registration. Keep implementation focused on a working app. Reserve broader manual, automated and AI-assisted testing for a dedicated testing phase.
+Open **StockMan** on the phone and choose **Register** for [Development sign-in](docs/development/phone.md#development-sign-in). The local Development build started with Supabase. The user handles their own registration. Keep implementation focused on a working app. Reserve broader manual, automated and AI-assisted testing for the test phase.
 
 [Full Demo](tasks/2026-12-20-full-demo.md) opens on the phone. Check that earlier Demo sessions appear in Activities for Johan in Sample Farm / Ridge, then switch to Thabo to test separate histories. The [tests](stockman/test/demo_test.dart) cover local switching and recovery. Physical confirmation of the upgrade is still open.
 

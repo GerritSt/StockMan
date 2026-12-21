@@ -8,7 +8,7 @@ share: true
 
 # StockMan release stages and testing
 
-**First goal — Alpha v1.0.0.** Gerrit and Ignus will test one complete session in Demo with invented cattle. Alpha includes internal testing. A local install is enough for this rehearsal. No store upload, second phone, live register, sign-up, shared sync, performance target or wider feature is required for this stop. The [roadmap](roadmap.md#what-each-stage-must-prove) explains what each audience should be able to do and which decisions follow. The product remains in the factory Build stage while each release cycles through its own phases.
+**First goal — Alpha v1.0.0.** Gerrit and Ignus will test one complete session in Demo with invented cattle. Alpha includes internal testing. A local install is enough for this rehearsal. No store upload, second phone, live register, sign-up, shared sync, performance target or wider feature is required for this stop. The [roadmap](roadmap.md#what-each-stage-must-prove) explains what each audience should be able to do and which decisions follow. Every release runs Design, Build, Test and Review.
 
 ## First rehearsal
 
@@ -16,7 +16,7 @@ The five steps are in [how Alpha is tested](stages/1-alpha/alpha-testing.md#firs
 
 ## Release stages and stop rules
 
-Use `node tools/team.mjs readiness` for the current integration branch. The board includes the same scorecard. `brief` and `check` use local files. Check the revision before acting. The release record is [release.json](release.json). A stage describes the audience. A phase describes what agents may do now. Track the phase in Git and the project summary. Never infer it from a branch name or a count of closed tasks.
+Use `node tools/team.mjs readiness` for the current integration branch. The board includes the same scorecard. `brief` and `check` use local files. Check the revision before acting. The release record is [release.json](release.json). A stage describes the audience. A phase describes what agents may do now. Never infer it from a branch name or a count of closed tasks.
 
 | Stage | Audience and decision before widening access | Example candidate tag |
 | --- | --- | --- |
@@ -25,16 +25,41 @@ Use `node tools/team.mjs readiness` for the current integration branch. The boar
 | [beta](stages/3-beta/beta.md) | Invited farms, then anyone through the store test channels, complete the job without assistance. Confirm privacy, recovery, upgrades and support before opening to the public. | `v1.0.0-beta.1` |
 | [production](stages/4-production/production.md) | Finished store release after operational, privacy and distribution checks and separate approval. | `v1.0.0-rc.1`, then `v1.0.0` |
 
-Each stage repeats the following cycle. Use an ordinary reviewed milestone change for the record. Only Gerrit can approve scope changes, phase transitions and promotion. Treat missing or stale evidence as unverified.
+Every release runs Design, Build, Test and Review. Gerrit approves twice: Gate 1 "Build it" and Gate 2 "Accept". Tagging, distribution and deployment are a separate yes each time.
 
-1. **Design.** Write the single `goal`, `version`, `stage`, a finite set of `checks` such as `{"id":"A1","check":"Reopen the saved record offline"}` and the smallest necessary `work` list. Map each Build task once, e.g. `{"task":"2026-12-21-weight-confirmation","check":"A3"}`. Existing behaviour can go straight to a check. Leave new ideas in future opportunities outside this list. Do not manufacture work to fill gaps in the queue.
-2. **Development.** After explicit agreement record the scope, date and authority in `decision`, set `phase` to `development` and record each task approval separately. Only approved in-scope Build tasks can be claimed. DEFERRED and PAUSED are unavailable. For each change run focused checks and the affected regression tests. Keep essential access, migration and data integrity checks when relevant. Save broad device, performance and end-to-end runs for the release. When listed work is integrated and no blockers remain, READY FOR TESTING stops coding. Hand over the exact integration SHA, build instructions, known limitations and rehearsal steps.
-3. **Testing.** After approval, pin that development commit and an unambiguous artifact ID in `candidate`, e.g. `{"commit":"<full Git SHA>","build":"demo-12"}`, and set `phase` to `testing`. Use a full-history checkout. Test that exact artifact. Run the full automated release suite, upgrade with pending data, rehearse the checklist on the intended device and test recovery. Store a dated report, device, OS, reviewer, CI links and limitations in `docs/releases/<candidate>.md`. For each check add one entry to `results` like `{"check":"A1","status":"pass","commit":"<same SHA>","build":"demo-12","evidence":"<report and observed result>"}`. A fail blocks review. Never mark an untested check passed. A green task or test command alone cannot prove usability.
-4. **Stop for review.** All checks passed on one candidate with no blockers yields READY FOR REVIEW. Present that artifact and evidence, then stop. Wait for the owner's decision to accept, repeat or defer. Keep release reports in Git. Start the next stage in design with a newly approved goal, retaining applicable requirements. Reset `decision` and `candidate` to null and `work`, `blockers` and `results` to empty lists after archiving the prior outcome. Never carry a pass across builds.
+### 1. Design
 
-A **blocker** is a reproducible failure against a named check, including data loss, disclosure or false records. Record it under `blockers` as `{"check":"A1","issue":"Steps and observed failure"}`. Escalate a newly discovered serious risk immediately. With approval, archive the failed report, return to development, clear the candidate and results, and authorise the smallest repair against the failed check. While blocked only work mapped to affected checks can proceed. Resolve the blocker with evidence and repeat testing on a fresh build. During testing only the record, handoff, hub summary and release report may change. A product change invalidates the candidate.
+Work live with Gerrit on a `docs/design-<topic>` branch and push checkpoints. No code. The phase ends with three things that agree with each other:
 
-Use unique annotated Git tags for selected candidate commits with owner authorisation. Increase the suffix for each new candidate and the installable build number for each update. Never move a published tag. Keep phase changes in the record. Plan backwards-compatible migrations, recovery and a clean install test. Where app identities differ, use isolated installs and verify migration explicitly. Approve tagging, distribution, public release and production changes separately.
+1. **The design.** The user, the experience, chosen behaviour, failure cases and exclusions. In `release.json`: one `goal`, the `version` and `stage`, and a finite list of `checks` such as `{"id":"A1","check":"Reopen the saved record offline"}`. Add `"existing":"<what already does this>"` to a check that needs no work. Keep every undecided point in `questions` until Gerrit answers it or moves it to later.
+2. **The code design.** Copy the [template](../development/code-design-template.md) to the stage folder, for example `docs/plans/stages/1-alpha/alpha-code-design.md`, and set `codeDesign` to that path. Read the code that exists first. It settles structure, interfaces, data, efficiency and reliability before anyone builds, so that parallel builders produce one coherent system. Prefer the simplest structure that meets the goal, and reuse before adding. Bring Gerrit the choices that matter, with trade-offs and a recommendation, in plain words. Record a lasting choice as a decision record and link it.
+3. **The task plan.** Compare the design with the code, list the gaps, and cut every gap into small tasks (see [task fields](../development/parallel-agents.md#design-once-execute-anywhere)). Map each task once in `work`, e.g. `{"task":"2026-12-21-weight-confirmation","check":"A3"}`. New ideas go to [future opportunities](product-experience.md#nice-to-haves). Do not manufacture work.
+
+Write tasks after the design has settled, never before. `readiness` lists what is still missing and shows READY FOR GATE 1 when nothing is.
+
+**Gate 1, "Build it".** Show Gerrit the design, a short summary of the code design and the task list together. Commit the whole plan first. On an explicit yes, make a second commit that sets `approved` to the full SHA of the plan commit, `decision` to who approved what and when, and `phase` to `build`. That one approval covers every task in `work`. Integrate without squashing or rebasing, because `approved` must stay in the history.
+
+**Changing an approved design.** Prepare a change request on a design branch: the design or code design edit, the tasks it touches and why. Set touched tasks to `blocked` on development if building them now would waste work. Untouched tasks keep going. On Gerrit's yes, commit the change, record that commit as the new `approved` with an updated `decision`, unblock and integrate. A task whose text or designs differ from the approved commit shows as STALE and cannot be claimed.
+
+### 2. Build
+
+Only tasks in `work` can be claimed. DEFERRED, PAUSED and STALE mean leave it alone. Build to the code design: its modules, interfaces and limits. A builder that needs a new dependency, module or interface, or finds the code design wrong, appends `Blocked: ` with the reason and stops for a change request. It does not improvise. Run focused checks, the acceptance test and affected regression tests, and keep essential access, migration and data integrity checks. The builder merges its own work. When all listed work is integrated, READY FOR TEST stops coding.
+
+### 3. Test
+
+Any fresh chat that built none of this release may start, without approval, because it changes no product code. Pin the integrated commit and an unambiguous artifact ID in `candidate`, e.g. `{"commit":"<full Git SHA>","build":"demo-12"}`, and set `phase` to `test`. Use a full-history checkout. Run that exact artifact in the `testEnvironment` named in `tools/team.json`, never in a live system. Then:
+
+- Run the full automated suite, an upgrade with pending data, recovery, and the checklist on the intended device. Prepare the rehearsal for Gerrit and the testers. For each check add one entry to `results` like `{"check":"A1","status":"pass","commit":"<same SHA>","build":"demo-12","evidence":"<report and observed result>"}`. Never mark an untested check passed.
+- Do the structure check. Compare the code changed in this release with the code design: modules and dependency direction, interfaces, unplanned dependencies, duplicated logic, and the measured efficiency and reliability limits. Put the outcome in `candidate.structure`. A difference that breaks a check is a failure. List the others for Gerrit at Review.
+- Store a dated report with device, OS, reviewer, CI links and limitations in `docs/releases/<candidate>.md`. Only the record, handoff, hub summary and release report may change. A product change invalidates the candidate.
+
+**Failures.** A blocker is a reproducible failure against a named check, including data loss, disclosure or false records. Escalate a serious risk immediately. Archive the failed report, set `phase` to `build`, `candidate` to null and `results` to an empty list, and add `{"check":"A1","issue":"Steps and observed failure"}` to `blockers`. A repair that only restores that check, inside the approved design and code design, is approved in advance: issue the smallest task and add it to `work` as `{"task":"<id>","check":"A1","repair":true}`. Anything wider is a change request. Remove the blocker once the repair is integrated with evidence, then test a fresh build. Never carry a pass across builds.
+
+### 4. Review
+
+All checks passed on one candidate with a structure check yields READY FOR REVIEW. **Gate 2, "Accept".** Hand Gerrit the artifact, evidence and structure findings, then stop. Gerrit accepts, repeats or defers. Afterwards keep the report in Git, bring `docs/architecture/` in line with what was built, and start the next release in `design`: reset `decision`, `approved`, `codeDesign` and `candidate` to null and `work`, `questions`, `blockers` and `results` to empty lists.
+
+Use unique annotated Git tags for selected candidate commits with Gerrit's authorisation. Increase the suffix for each new candidate and the installable build number for each update. Never move a published tag. Plan backwards-compatible migrations, recovery and a clean install test. Where app identities differ, use isolated installs and verify migration explicitly.
 
 ## Version and upgrade procedure
 

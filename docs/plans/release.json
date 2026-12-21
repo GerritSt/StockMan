@@ -4,6 +4,12 @@
   "phase": "design",
   "goal": "Gerrit and Ignus rehearse one complete cattle session offline on an internal Demo phone with invented records.",
   "decision": null,
+  "approved": null,
+  "codeDesign": null,
+  "questions": [
+    "Do checks A1 to A8 still describe Alpha now that corrections, session editing and finishing are agreed?",
+    "Which agreed screens must the Alpha build include, and does the new Home belong in it? Then re-cut the weight and restart tasks, which were written before those screens were agreed."
+  ],
   "checks": [
     {
       "id": "A1",

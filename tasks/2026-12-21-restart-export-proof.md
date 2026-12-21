@@ -9,7 +9,6 @@ created: 2026-12-21
 from: Alpha session design review, 21 December 2026
 branch: feature/team-restart-export
 story: P7
-approval: pending
 design: docs/design/brief.md
 outcome: A farmer can see in the exported sheet which weighed animal still needs its vaccination.
 contract: Exercise the existing local journal and workbook format. Preserve the existing sample and CI fixture. No production code edits.
@@ -17,6 +16,8 @@ acceptance: Reopen a synthetic journal twice and check the actual worksheet befo
 depends: none
 owns: stockman/test/restart_export_test.dart
 ---
+
+**Rewrite before Gate 1.** Written before the [recording screens](../docs/design/brief.md#recording-screens-agreed) and [session changes](../docs/design/brief.md#when-something-goes-wrong-or-changes) were agreed. Cut it again from the settled design and code design.
 
 Follow the [two snapshot examples](../docs/design/brief.md#known-answers-for-one-rehearsal). Keep the existing four-animal test unchanged.
 

@@ -15,16 +15,21 @@ const task = name => 'tasks/' + id(name) + '.md';
 const branch = name => 'feature/team-' + name;
 const file = name => 'src/' + name + '.dart';
 
-function issue(dir,name,{owns = file(name),approval = 'approved',status = 'todo',depends = 'none',story = 'P2',topic = branch(name)} = {}) {
+function issue(dir,name,{owns = file(name),status = 'todo',depends = 'none',story = 'P2',topic = branch(name)} = {}) {
   writeFileSync(join(dir,task(name)),[
     '---','title: Synthetic ' + name,'estimate: 1','who: ' + name,'phase: Build','status: ' + status,
-    'branch: ' + topic,'story: ' + story,'contract: Retain leading zeroes.',
-    'design: docs/plans/product-experience.md','approval: ' + approval,'decision: Synthetic test authorisation',
-    'acceptance: Save and reconcile one synthetic row.', 'outcome: Confirm the intended animal.','depends: ' + depends,'owns: ' + owns,'---','','Original instructions.',''
+    'branch: ' + topic,'story: ' + story,'contract: Preserve the source ID.',
+    'design: docs/design.md',
+    'acceptance: Reopen a saved sample row.', 'outcome: Identify each record.','depends: ' + depends,'owns: ' + owns,'---','','Original instructions.',''
   ].join('\n'));
 }
 
-function setup(t) {
+const codeDesign = 'docs/plans/alpha-code-design.md';
+const sections = ['Goal','Structure','Interfaces','Data','Efficiency','Reliability','Gaps'];
+const codeText = sections.map(s => '## '+s+'\n\nFixture answer.\n').join('\n') + '\nTasks may change `package.json` and db/schema.sql.\n';
+
+// Leaves a repository whose plan is committed and approved, with the Gate 1 record still to commit.
+function setup(t,{plan = () => {},gate = true} = {}) {
   const parent = realpathSync(tmpdir());
   const dir = mkdtempSync(join(parent,'stockman-team-'));
   t.after(() => {
@@ -38,10 +43,17 @@ function setup(t) {
   for (const p of ['tools/team.mjs','handoff.md','docs/product','docs/plans','docs/adr/README.md']) {
     cpSync(join(root,p),join(repo,p),{recursive:true});
   }
+  writeFileSync(join(repo,'tools/team.json'), JSON.stringify({
+    testEnvironment:'Local fixture',living:['docs/architecture/'],protected:['db/']
+  }));
+  writeFileSync(join(repo,'docs/design.md'),'Test design');
   cpSync(join(import.meta.dirname,'release.mjs'),join(repo,'tools/release.mjs'));
   mkdirSync(join(repo,'docs/plans'),{recursive:true});
+  mkdirSync(join(repo,'docs/architecture'));
+  writeFileSync(join(repo,'docs/architecture/overview.md'),'One module.');
+  writeFileSync(join(repo,codeDesign),codeText);
   writeFileSync(join(repo,'docs/plans/release.json'), JSON.stringify({
-    stage:'alpha',version:'1.0.0',phase:'development',goal:'Test capture',decision:'Fixture only',
+    stage:'alpha',version:'1.0.0',phase:'design',goal:'Test capture',decision:null,approved:null,codeDesign,questions:[],
     checks:[{id:'A',check:'Match records'}],candidate:null,results:[],blockers:[],
     work:['capture','export'].map(name => ({task:id(name),check:'A'}))
   }));
@@ -51,12 +63,27 @@ function setup(t) {
   git(repo,'config','commit.gpgsign','false');
   issue(repo,'capture');
   issue(repo,'export',{story:'P7'});
+  plan(repo);
+  commit(repo);
+  if (gate) approve(repo);
   return repo;
 }
 
 function commit(dir) {
   git(dir,'add','.');
-  git(dir,'commit','-m','Synthetic test');
+  git(dir,'commit','--allow-empty','-m','Synthetic test');
+}
+
+function manifest(repo,edit) {
+  const file = join(repo,'docs/plans/release.json');
+  const data = JSON.parse(readFileSync(file,'utf8'));
+  edit(data);
+  writeFileSync(file,JSON.stringify(data));
+}
+
+function approve(repo) {
+  const approved = git(repo,'rev-parse','HEAD');
+  manifest(repo,r => Object.assign(r,{phase:'build',approved,decision:'Fixture owner said yes'}));
 }
 
 
@@ -68,8 +95,12 @@ test('the portable brief reflects the live product sources', () => {
   assert.match(brief,/0009/);
 });
 
+test('a task brief carries the code design', t => {
+  assert.match(node(setup(t),'brief',id('capture')),/P2 ·[\s\S]*Code design to build to[\s\S]*## Interfaces/);
+});
+
 test('a plan rejects shared edits, collisions, cycles and invalid inputs', t => {
-  const repo = setup(t);
+  const repo = setup(t,{gate:false});
   assert.match(node(repo,'check'),/2 open team plans/);
   for (const [change,error] of [
     [{owns:'src/Capture.dart',status:'blocked'},/claimed by/],
@@ -78,6 +109,10 @@ test('a plan rejects shared edits, collisions, cycles and invalid inputs', t => 
     [{owns:'src/../handoff.md'},/exact repository paths/],
     [{owns:'src/*'},/exact repository paths/],
     [{topic:branch('capture')},/Reused team branch/],
+    [{owns:'docs/design.md'},/Shared file/],
+    [{owns:codeDesign},/Shared file/],
+    [{owns:'uv.lock'},/Name this protected file/],
+    [{owns:'db/other.sql'},/Name this protected file/],
     [{story:'PX'},/valid PRD story/],
     [{depends:'unknown'},/Unknown dependency/],
     [{depends:id('export')},/cycle/]
@@ -85,11 +120,14 @@ test('a plan rejects shared edits, collisions, cycles and invalid inputs', t => 
     issue(repo,'export',change);
     assert.throws(() => node(repo,'check'),error);
   }
+  for (const owns of ['package.json','db/schema.sql','docs/architecture/overview.md']) {
+    issue(repo,'export',{owns});
+    assert.match(node(repo,'check'),/2 open/);
+  }
 });
 
-function clones(t,prepare = () => {}) {
-  const repo = setup(t);
-  prepare(repo);
+function clones(t,options) {
+  const repo = setup(t,options);
   commit(repo);
   const origin = join(dirname(repo),'remote.git');
   git(repo,'init','--bare',origin);
@@ -106,13 +144,15 @@ function clones(t,prepare = () => {}) {
   return {repo,agents};
 }
 
-test('pending approval and open dependencies cannot be claimed', t => {
-  const {agents:[work]} = clones(t,repo => {
-    issue(repo,'capture',{approval:'pending'});
-    issue(repo,'export',{depends:id('capture')});
-  });
-  assert.match(node(work,'board'),/DESIGN .*capture[\s\S]*WAITING .*export/);
+test('unapproved plans and open dependencies cannot be claimed', t => {
+  const {repo,agents:[work]} = clones(t,{gate:false,plan:repo => issue(repo,'export',{depends:id('capture')})});
+  assert.match(node(work,'board'),/READY FOR GATE 1[\s\S]*DESIGN .*capture/);
   assert.throws(() => node(work,'claim','agent'),/No matching/);
+  approve(repo);
+  commit(repo);
+  git(repo,'push','origin','HEAD');
+  assert.match(node(work,'board'),/AVAILABLE .*capture[\s\S]*WAITING .*export/);
+  assert.throws(() => node(work,'claim','agent',id('export')),/No matching/);
   assert.equal(git(work,'ls-remote','--heads','origin','feature/team-*'),'');
 });
 
@@ -186,56 +226,119 @@ test('worker cannot expand scope or ignore new decisions and revoked work', t =>
   assert.throws(() => node(work,'verify'),/No approved/);
 });
 
-function manifest(repo,edit) {
-  const file = join(repo,'docs/plans/release.json');
-  const data = JSON.parse(readFileSync(file,'utf8'));
-  edit(data);
-  writeFileSync(file,JSON.stringify(data));
-}
+test('Gate 1 needs a covered, answered and complete plan', t => {
+  const repo = setup(t,{gate:false});
+  const path = join(repo,codeDesign);
+  const config = join(repo,'tools/team.json');
+  const refuse = (error,undo) => {
+    assert.match(node(repo,'brief'),new RegExp('Before Gate 1: .*'+error.source));
+    commit(repo);
+    approve(repo);
+    assert.throws(() => node(repo,'check'),error);
+    manifest(repo,r => Object.assign(r,{phase:'design',approved:null,decision:null}));
+    undo();
+  };
+  manifest(repo,r => r.questions = ['Who may export?']);
+  refuse(/1 open question/,() => manifest(repo,r => r.questions = []));
+  manifest(repo,r => r.checks.push({id:'B',check:'Reopen offline'}));
+  refuse(/existing behaviour: B/,() => manifest(repo,r => r.checks[1].existing = 'Journal already reopens'));
+  writeFileSync(path,codeText.replace('## Reliability\n\nFixture answer.','## Reliability\n\n<!-- What happens on a crash. -->'));
+  refuse(/sections to fill: Reliability/,() => writeFileSync(path,codeText));
+  manifest(repo,r => r.codeDesign = null);
+  refuse(/no code design/,() => manifest(repo,r => r.codeDesign = codeDesign));
+  const before = readFileSync(config,'utf8');
+  writeFileSync(config,JSON.stringify({...JSON.parse(before),testEnvironment:null}));
+  refuse(/no testEnvironment/,() => writeFileSync(config,before));
+  assert.match(node(repo,'brief'),/READY FOR GATE 1/);
+  commit(repo);
+  approve(repo);
+  assert.match(node(repo,'check'),/2 open/);
+});
+
+test('changes after Gate 1 need a new approval, untouched tasks keep going', t => {
+  const {repo,agents:[a]} = clones(t);
+  const publish = () => { commit(repo); git(repo,'push','origin','HEAD'); };
+  issue(repo,'capture',{owns:'src/capture.dart src/wider.dart'});
+  publish();
+  assert.match(node(a,'board'),/STALE .*capture[\s\S]*AVAILABLE .*export/);
+  assert.throws(() => node(a,'claim','dev',id('capture')),/No matching/);
+  approve(repo);
+  publish();
+  assert.match(node(a,'board'),/AVAILABLE .*capture/);
+  appendFileSync(join(repo,codeDesign),'\nA second module.\n');
+  publish();
+  assert.match(node(a,'board'),/STALE .*capture[\s\S]*STALE .*export/);
+  approve(repo);
+  manifest(repo,r => r.work.pop());
+  assert.throws(() => node(repo,'check'),/Differs from the approved plan: work/);
+  manifest(repo,r => r.work.push({task:id('export'),check:'A'}));
+  manifest(repo,r => r.goal = 'Something wider');
+  assert.throws(() => node(repo,'check'),/Differs from the approved plan: goal/);
+});
 
 test('design and scope lock override individual approvals and stale worker claims', t => {
-  const {repo,agents:[a]} = clones(t,dir => manifest(dir,r => {
-    r.phase = 'design';
-    r.work.pop();
-  }));
+  const {repo,agents:[a]} = clones(t,{gate:false,plan:dir => manifest(dir,r => r.work.pop())});
   const publish = () => { commit(repo); git(repo,'push','origin','HEAD'); };
   assert.match(node(a,'board'),/DESIGN .*capture[\s\S]*DEFERRED .*export/);
   assert.throws(() => node(a,'claim','dev'),/No matching/);
-  manifest(repo,r => r.phase = 'development');
+  approve(repo);
   publish();
   assert.throws(() => node(a,'claim','dev',id('export')),/No matching/);
   node(a,'claim','dev',id('capture'));
   git(a,'fetch','origin');
   git(a,'switch','--track','origin/'+branch('capture'));
-  manifest(repo,r => r.phase = 'design');
+  manifest(repo,r => Object.assign(r,{phase:'design',approved:null}));
   publish();
   git(a,'fetch','origin');
   assert.throws(() => node(a,'verify'),/No approved/);
 });
 
-test('finishing development stops claims, proof must match the frozen candidate', t => {
-  const {repo,agents:[a]} = clones(t,dir => manifest(dir,r => r.work = []));
+test('testing pins a build, a failure allows only its repair, review needs every proof', t => {
+  const {repo,agents:[a]} = clones(t,{plan:dir => manifest(dir,r => {
+    r.work = [];
+    r.checks = [{id:'A',check:'Match records',existing:'Already there'},{id:'B',check:'Reopen',existing:'Already there'}];
+  })});
   const publish = () => { commit(repo); git(repo,'push','origin','HEAD'); };
-  assert.match(node(a,'readiness'),/READY FOR TESTING/);
-  const candidate = {commit:git(repo,'rev-parse','HEAD'),build:'demo-7'};
-  manifest(repo,r => { r.phase = 'testing'; r.candidate = candidate; });
+  const pin = build => {
+    const candidate = {commit:git(repo,'rev-parse','HEAD'),build};
+    manifest(repo,r => Object.assign(r,{phase:'test',candidate}));
+    return candidate;
+  };
+  assert.match(node(a,'readiness'),/READY FOR TEST[\s\S]*Candidates run in: Local fixture/);
+  let candidate = pin('demo-7');
   publish();
-  assert.match(node(a,'readiness'),/TESTING[\s\S]*0\/1 passed/);
+  assert.match(node(a,'readiness'),/\| TEST[\s\S]*0\/2 passed/);
   assert.throws(() => node(a,'claim','dev'),/No matching/);
-  const result = {...candidate,check:'A',status:'pass',evidence:'Test fixture'};
-  manifest(repo,r => r.results = [{...result,build:'old'}]);
+  const result = (check,extra) => ({...candidate,check,status:'pass',evidence:'Test fixture',...extra});
+  manifest(repo,r => r.results = [result('A',{build:'old'})]);
   assert.throws(() => node(repo,'check'),/Evidence/);
-  manifest(repo,r => r.results = [{...result,status:'fail'}]);
+  manifest(repo,r => r.results = [result('A',{status:'fail'}),result('B')]);
   publish();
   assert.match(node(a,'readiness'),/BLOCKED/);
-  manifest(repo,r => { r.results = [result]; r.blockers = [{check:'A',issue:'test problem'}]; });
+
+  manifest(repo,r => Object.assign(r,{phase:'build',candidate:null,results:[],
+    work:[{task:id('capture'),check:'A',repair:true}]}));
+  assert.throws(() => node(repo,'check'),/repair needs a recorded blocker/);
+  manifest(repo,r => r.blockers = [{check:'B',issue:'Lost on reopen'}]);
+  assert.throws(() => node(repo,'check'),/repair needs a recorded blocker/);
+  manifest(repo,r => r.blockers = [{check:'A',issue:'0017 became 17'}]);
   publish();
-  assert.match(node(a,'readiness'),/BLOCKED/);
+  assert.match(node(a,'board'),/BLOCKED[\s\S]*AVAILABLE .*capture[\s\S]*DEFERRED .*export/);
+  issue(repo,'capture',{status:'done\ndone: 2026-12-22'});
+  writeFileSync(join(repo,file('capture')),'repaired');
   manifest(repo,r => r.blockers = []);
   publish();
-  assert.match(node(a,'readiness'),/READY FOR REVIEW/);
+  assert.match(node(a,'readiness'),/READY FOR TEST/);
+
+  candidate = pin('demo-8');
+  manifest(repo,r => r.results = ['A','B'].map(c => result(c)));
+  publish();
+  assert.match(node(a,'readiness'),/\| TEST[\s\S]*2\/2 passed[\s\S]*Structure check: pending/);
+  manifest(repo,r => r.candidate.structure = 'Matches the code design');
+  publish();
+  assert.match(node(a,'readiness'),/Phase: review \| READY FOR REVIEW/);
   manifest(repo,r => r.checks[0].check = 'Changed');
-  assert.throws(() => node(repo,'check'),/Scope changed/);
+  assert.throws(() => node(repo,'check'),/Differs from the approved plan/);
   manifest(repo,r => r.checks[0].check = 'Match records');
   writeFileSync(join(repo,file('capture')),'different code');
   publish();
