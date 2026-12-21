@@ -45,7 +45,7 @@ Printing and Word, which follow straight after Alpha. The vaccine's expiry date,
 ## Before it starts
 
 1. Gerrit agrees the eight checks.
-2. Gerrit approves or drops the two proposed tasks, [weight confirmation](../../../../tasks/2026-12-21-weight-confirmation.md) and the [restart and export test](../../../../tasks/2026-12-21-restart-export-proof.md).
+2. Gerrit approves or drops the two proposed tasks, [weight confirmation](../../../../tasks/2026-12-21-weight-confirmation.md) and the [restart and export test](../../../../tasks/2026-12-21-restart-export-proof.md). The [build list](build-list.md) compares the app with the design and recommends both.
 
 ## Done when
 

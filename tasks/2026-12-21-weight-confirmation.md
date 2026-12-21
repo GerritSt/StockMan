@@ -1,9 +1,9 @@
 ---
-title: Read back the exact weight and animal before saving
+title: Record on one animal page without an accidental dose
 status: todo
 phase: Build
 who: Unclaimed
-estimate: 3
+estimate: 2
 order: 1
 created: 2026-12-21
 from: Alpha session design review, 21 December 2026
@@ -11,17 +11,28 @@ branch: feature/team-weight-confirmation
 story: P2
 approval: pending
 design: docs/design/brief.md
-outcome: Read back the exact kg and full tag before saving once. Stay on the same animal with vaccination outstanding and Next animal available.
+outcome: See the jobs of the chosen animal, save the exact kg and tag once and stay there. A dose needs its own step.
 contract: Keep ActivityBook.record and its validation, identity and journal format unchanged. A weight never confirms vaccination.
-acceptance: Check 0017 versus 17, decimal comma and point, invalid input, repeat tap and failed save. Verify a saved weight stays visible alongside Open vaccination and Next animal on a narrow phone.
+acceptance: Repeat the tap at the Save position at 320, 360, 390 and 412 pixels and find one weight and no dose. Check 0017 versus 17, comma and point, invalid input, a failed save, an unsaved entry on Back and reopening an animal with one open job.
 depends: none
-owns: stockman/lib/src/features/activities/session_view.dart stockman/test/weight_confirmation_test.dart
+owns: stockman/lib/src/features/activities/session_view.dart stockman/test/weight_confirmation_test.dart stockman/test/widget_test.dart
 ---
 
-**Design decision, 21 December 2026.** Gerrit chose to stay on 0017 after saving, leave vaccination outstanding and offer Next animal. This is a design choice. Implementation remains pending. See [the Alpha walkthrough](../docs/design/brief.md).
+Proposal only. Revised on 22 December 2026 to follow the screens Gerrit agreed after this task was written. See the [build list](../docs/plans/stages/1-alpha/build-list.md) and the [design](../docs/design/brief.md#recording-screens-agreed).
 
-Proposed wording for review. In the existing weight form, show the valid, normalised reading and tag on the save action, for example “Save 348.5 kg for 0017”. Keep editing possible. Do not introduce another modal or move the vaccination action into the same tap position. Show success only after the existing save completes.
+**Failure to repair.** Saving a weight opens the vaccination form with Confirm in almost the same place. A second tap at that point records a dose. Start with a regression test that shows this.
 
-Use invented animals. Prove that an invalid value cannot display a stale valid reading. Run the new widget test and existing activity tests. If the current parser cannot be reused, report the contract issue before changing any shared model. No sync, ownership, policy or backend changes.
+**Animal page.**
 
-Separate a saved-weight summary from the existing all-jobs-complete state. The summary must not launch the confirmation form automatically. Open vaccination shows product and batch and needs a separate explicit confirmation. Next animal returns to the list without writing a skip or completing a dose. For this two-job flow, show the same choice when reopening an animal with a saved weight and outstanding vaccination. Preserve explicit correction, history, completed and read-only paths. Cover both choices in the widget test. Verify the initial save cannot be replayed by a rapid second tap.
+- Picking an animal shows its jobs in session order. Weighing, choices, notes and custom confirmations are open, each with its own Save. Selecting records nothing.
+- Vaccination stays closed. **Open vaccination** shows the product, batch and tag. **Confirm 1 dose for 0017** is a separate tap, away from the last Save position.
+- A valid weight changes the button to **Save 348.5 kg for 0017**. Blank, zero or invalid input removes the reading and disables Save. Reuse the existing parser.
+- After a save, keep the job in its place with the result, a green tick, the word Weighed or Vaccinated, **Saved on this device** and the time. The next Save must not slide under the finger.
+- A skip shows an amber dash with its reason. The button says **Record skip for 17**.
+- Offer **Next animal** throughout. It returns to the list and writes nothing.
+- A typed value stays while another job is saved. It never reaches the next animal. Back and Next animal ask first when an entry is unsaved.
+- When a save fails, keep the entry and say **Not saved** beside the button. Keep the instruction to reopen and check when the outcome is uncertain.
+
+Keep the correction with its reason, entry history, animal history and read-only results. The existing [phone test](../stockman/test/widget_test.dart) expects the old button and the automatic jump to vaccination. Update those steps and keep the rest of its checks.
+
+**Outside this task.** The cattle list, setup, bottle check, fixed activity order, Home, editing a session and any change to saved records. Use invented animals. Check the keypad on the phone during testing.
