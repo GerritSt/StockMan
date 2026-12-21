@@ -27,6 +27,14 @@ The local MVP is in development. [One person at a time](../adr/0008-single-recor
 3. **Field session** represents a pass through the kraal. Each selected activity creates a distinct **job**. Jobs may share a location, printed list and animal lookup. Each has its own version, eligible animals, setup values, progress and permissions.
 4. **Observation** is one recorded result for one job. A reasoned skip is a separate outcome. Neither identifies an action on a sibling job. Keep history even if a label, tag or template changes.
 
+## Verification settings
+
+[Decision 0009](../adr/0009-farm-verification.md) gives the owner a farm-wide choice per activity. [Methods and suggested levels](../features/verification.md) remain proposals.
+
+**Proposed implementation for review.** Resolve a farm setting by farm and stable activity ID, falling back to the StockMan default only when the farm has no override. Renaming a template must not reset its checks. Validate the owner's authority and farm scope when saving changes. Keep a revision and show the effective rule at setup. A missing download is different from a known default.
+
+Apply changes to new jobs after refresh. Keep the revision used by each prepared job so an offline restart resumes consistently. If an older phone submits work after a change, preserve the original result and flag any unmet check for review. Never silently relax a required check or discard unsent work. Agree how existing jobs adopt changes before implementation.
+
 ## One active recorder
 
 Proposed workflow for a connected backend. Bind the session to its recorder and prepared phone. Check the farm and job permissions before accepting results. Another member may view permitted records or start a separate session. Never grant recording access from a report.

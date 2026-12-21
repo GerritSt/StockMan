@@ -8,7 +8,7 @@ updated: 2026-12-21
 
 # Preventing recording mistakes at the crush
 
-**21 December 2026.** Which mistakes can a single recorder catch before the animal leaves, without slowing down every normal entry? Prevention comes first. Keep corrections available when a mistake gets through. The options below are proposals.
+**21 December 2026.** Which mistakes can a single recorder catch before the animal leaves, without slowing down every normal entry? Prevention comes first. Keep corrections available when a mistake gets through. The [owner setting](../adr/0009-farm-verification.md) is agreed. See [Verification at the crush](../features/verification.md) for the proposed defaults, effort estimates and development order. The options below are proposals.
 
 ## What the app checks
 

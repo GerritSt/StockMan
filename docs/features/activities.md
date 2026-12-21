@@ -106,6 +106,10 @@ For the product, propose that a farm manager can publish and retire templates. A
 
 Only the first three and custom informational records are in the sample. Some future jobs involve a group or create other animals. Reuse the session and review mechanics without forcing every event into one animal form.
 
+## Verification before saving
+
+The farm owner can set [one level per activity](verification.md) for everyone on the farm. In the proposed flow the same person can weigh and vaccinate on one pass with a different check for each job. The phone build still uses fixed checks.
+
 ## Decisions to test with the recorder
 
 - Can one person switch between the two jobs and resume offline without missing or repeating a result?

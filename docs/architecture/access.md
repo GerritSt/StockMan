@@ -28,6 +28,10 @@ Each farm assignment must belong to an active business membership. A manager can
 
 For the MVP, external owners receive a report from the manager without a StockMan login. A farm-wide reader role would expose other people's cattle. Test that each owner's file contains only their own animals, including when tags repeat. Until that filter exists, keep mixed-herd exports internal.
 
+## Who sets verification?
+
+The farm owner can change the [verification level](../features/verification.md) for each activity. It applies to everyone recording that activity on that farm, including the owner. Recording permission or owning some of the cattle does not confer this authority. How the signed-in farm owner is identified in the role model remains open.
+
 ## Recording an activity session
 
 [One member at a time](../adr/0008-single-recorder.md) records across all jobs in the session. A prepared phone can resume offline within its authorised period. Other members can review permitted results or record in separate sessions. Recheck the active recorder and current permissions on upload and closure. Keep unsent work under its original identity. Correction and recovery rights still need review.

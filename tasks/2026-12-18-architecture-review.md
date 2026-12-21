@@ -28,6 +28,8 @@ The [farm example](../docs/product/field-decisions.md), [application proposal](.
 
 **21 December 2026, error prevention.** Review [prevention options](../docs/research/recording-errors.md) before deciding correction rights. The photo idea is a candidate. No image requirement, threshold or implementation has been approved.
 
+**21 December 2026, verification settings.** Gerrit chose a default per activity and an owner setting that applies to everyone on that farm. Individual exceptions are deferred. Compare [verification methods in development order](../docs/features/verification.md) by likely benefit, time and difficulty. See [0009](../docs/adr/0009-farm-verification.md). The methods and proposed defaults still need review.
+
 ## Remaining review
 
 - Walk through a wrong tag, a plausible mistyped weight, an accidental confirmation and a batch change. Decide which should stop entry, warn or allow a pending record.

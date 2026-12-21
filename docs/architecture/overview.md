@@ -90,6 +90,8 @@ Keep each feature's widgets, controller, domain rules and repository interface t
 
 [Decision 0008](../adr/0008-single-recorder.md) limits each session to one recorder at a time. The recorder can switch jobs on a prepared phone and [resume offline](activities.md#one-active-recorder). Other authorised people can review received results or run their own sessions. [Simultaneous recording](../plans/nice-to-haves.md) is optional future work.
 
+[Decision 0009](../adr/0009-farm-verification.md) sets one verification level per farm and activity. The owner can change it for everyone. Review [offline changes](activities.md#verification-settings) before implementing the [ranked checks](../features/verification.md).
+
 The [activity design](activities.md) keeps several independent jobs in a session. Each job pins a template revision and an eligible list. The [trial](../features/activities.md) runs separately from the app. Preserve typed domain handlers for anything that changes farm state.
 
 ### From commands to views

@@ -12,6 +12,7 @@ updated: 2026-12-21
 
 | Idea | What it might help a farmer do | Revisit when | First experiment |
 | --- | --- | --- | --- |
+| Different verification levels by user | Tailor checks for a particular user and activity. The [initial design](../features/verification.md) uses the same level for everyone on that farm. | A farm can show where the common rule costs time or misses errors | Test an owner-defined exception, removal and return to the farm rule after an offline restart. |
 | Multiple people recording in one activity session | Divide one job by animal or weigh and vaccinate at separate stations. The [MVP](../adr/0008-single-recorder.md) has one recorder at a time. | One recorder slows the team down at the crush | [Join two phones online](../features/activities.md#one-session-on-two-phones), record offline and reconnect in either order. Check attribution, duplicate ticks and a missing phone. |
 | Join a shared session offline | Let a late arrival join at a kraal without signal. The [initial design](../adr/0007-online-joining.md) covers continuing offline after joining online. | Farms regularly need someone to join after leaving coverage | Try joining a second phone with invented cattle. Verify farm access, the same confirmed list and no duplicate session after reconnecting. |
 | External owner login | Let an owner check their own cattle directly | Managers repeatedly need to send updated reports | Prove access stays limited to that owner's cattle in a mixed herd. |

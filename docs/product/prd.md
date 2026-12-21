@@ -44,6 +44,12 @@ The agreed product direction includes group movements and family trees. These ar
 
 **Acceptance example.** Save a weight for 0017, pause and reopen offline. Vaccination must still be outstanding. Confirm it once. When sync is available, retry the upload and check that each job counts once. Another authorised viewer can see received results but cannot enter a result while the recorder is working.
 
+## Verification for everyone on the farm
+
+Each activity starts with a default verification level. The farm owner can change it for all recorders, including themselves. [Individual settings](../plans/nice-to-haves.md) are deferred. The [methods and development order](../features/verification.md) are proposals.
+
+**Acceptance example.** The owner changes Weigh at North Farm. In separate sessions the owner and a recorder must see the same new check. Vaccinate and South Farm keep their previous settings. Restore the default and check both users again.
+
 ## Trial boundaries
 
 Start with synthetic records, then one consenting farm after access and recovery checks. Keep the existing register as a fallback during testing. Reconcile before anyone relies on the result. Record time per animal, corrections, missed entries and whether office re-entry was needed.

@@ -73,7 +73,7 @@ Use the [one-person walkthrough](../features/activities.md#one-recorder-several-
 
 ## Prevent mistakes first
 
-Use [the prevention comparison](../research/recording-errors.md) before discussing corrections. If the scale shows 348 kg and the recorder enters 384 kg for 0017, both numbers could be plausible. Decide when to recheck against the display, request independent entry or leave the result pending. Repeat with a wrong tag, accidental vaccination tap and incorrect batch. Keep photo capture optional during design.
+Review the [proposed defaults and priorities](../features/verification.md) and use [the prevention comparison](../research/recording-errors.md) before discussing corrections. If the scale shows 348 kg and the recorder enters 384 kg for 0017, both numbers could be plausible. Decide when to recheck against the display, request independent entry or leave the result pending. Repeat with a wrong tag, accidental vaccination tap and incorrect batch. Keep photo capture optional during design.
 
 ## Start at the crush
 

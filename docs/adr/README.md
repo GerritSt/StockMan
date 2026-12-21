@@ -14,4 +14,6 @@
 
 [0008 - One recorder at a time](0008-single-recorder.md) was accepted on 21 December 2026. It supersedes the MVP requirement for simultaneous recording in 0006 and defers the joining workflow in 0007.
 
+[0009 - Farm verification settings](0009-farm-verification.md) was accepted on 21 December 2026. The owner can change the default per activity for everyone on the farm. Individual exceptions are deferred.
+
 Use the next number and include context, options, trade-offs, evidence, owner and status. Only record acceptance after Gerrit agrees. Keep accepted decisions immutable and supersede them with a linked record. Update the [overview](../architecture/overview.md) when a decision takes effect.

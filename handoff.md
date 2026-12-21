@@ -1,10 +1,12 @@
 # Continue StockMan
 
-**21 December 2026 | Prevent recording errors at the crush.** Work from [development](https://github.com/GerritSt/StockMan/tree/development). Check the branch and local edits first. [Working rules](AGENTS.md) | [Living documents](docs/README.md) | [Changes since main](https://github.com/GerritSt/StockMan/compare/main...development)
+**21 December 2026 | Verification by activity.** Work from [development](https://github.com/GerritSt/StockMan/tree/development). Check the branch and local edits first. [Working rules](AGENTS.md) | [Living documents](docs/README.md) | [Changes since main](https://github.com/GerritSt/StockMan/compare/main...development)
 
 ## Start here
 
-Resume the [architecture review](tasks/2026-12-18-architecture-review.md) with [prevention](docs/research/recording-errors.md). Work through 348 kg entered as 384 kg, a wrong tag, an accidental vaccination tap and a bottle change. Decide what to check on every entry and when to ask for a second reading. Scale photos are an idea to test. No camera requirement or threshold has been agreed.
+[Decision 0009](docs/adr/0009-farm-verification.md) gives each activity a default. The farm owner sets one level for everyone on that farm. [Per-user settings](docs/plans/nice-to-haves.md) are deferred. The [ranked reference](docs/features/verification.md) is on `docs/activity-verification`. This documents scope only.
+
+Resume the [architecture review](tasks/2026-12-18-architecture-review.md) by checking the proposed Standard defaults against a mistyped weight and a bottle change. Decide when [updated rules reach a prepared phone](docs/architecture/activities.md#verification-settings). The levels, estimates and handling of offline changes are proposals.
 
 Then review [corrections](docs/architecture/mvp-review.md#start-at-the-crush), recovery after phone loss and offline access duration. The prevention comparison is on `docs/recording-error-prevention`.
 
