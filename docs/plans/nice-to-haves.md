@@ -3,7 +3,7 @@ title: Nice-to-haves
 summary: Useful ideas to revisit once farmers can finish a cattle list without evening re-entry.
 status: draft
 share: true
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # Nice-to-haves
@@ -12,6 +12,7 @@ updated: 2026-12-20
 
 | Idea | What it might help a farmer do | Revisit when | First experiment |
 | --- | --- | --- | --- |
+| Multiple people recording in one activity session | Divide one job by animal or weigh and vaccinate at separate stations. The [MVP](../adr/0008-single-recorder.md) has one recorder at a time. | One recorder slows the team down at the crush | [Join two phones online](../features/activities.md#one-session-on-two-phones), record offline and reconnect in either order. Check attribution, duplicate ticks and a missing phone. |
 | Join a shared session offline | Let a late arrival join at a kraal without signal. The [initial design](../adr/0007-online-joining.md) covers continuing offline after joining online. | Farms regularly need someone to join after leaving coverage | Try joining a second phone with invented cattle. Verify farm access, the same confirmed list and no duplicate session after reconnecting. |
 | External owner login | Let an owner check their own cattle directly | Managers repeatedly need to send updated reports | Prove access stays limited to that owner's cattle in a mixed herd. |
 | Shared ownership | Record percentage interests in one animal | A pilot farm actually needs split ownership | Try one jointly owned bull and verify that herd totals count it once. |

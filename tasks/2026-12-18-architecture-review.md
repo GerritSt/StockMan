@@ -24,8 +24,10 @@ The [farm example](../docs/product/field-decisions.md), [application proposal](.
 
 **20 December 2026, joining and formats.** [Decision 0007](../docs/adr/0007-online-joining.md) confirms online joining, offline continuation and four starting input formats that can evolve during implementation. Moved [offline joining](../docs/plans/nice-to-haves.md) to later ideas. Added review cases for a failed join, a partial download and an offline restart.
 
+**21 December 2026.** Gerrit chose [one recorder at a time](../docs/adr/0008-single-recorder.md) across all jobs in a session. Moved simultaneous recording to [nice-to-haves](../docs/plans/nice-to-haves.md). The existing local journal already belongs to one user.
+
 ## Remaining review
 
-- Rehearse [two phones and one list](../docs/architecture/mvp-review.md#two-phones-one-list) and check the owner reports.
+- Rehearse [one recorder with two jobs](../docs/architecture/mvp-review.md#one-recorder-two-jobs) and check the owner reports.
 - Settle corrections, transfer visibility and offline access using the [four-animal example](../docs/architecture/mvp-review.md#start-at-the-crush). Trace one correction into totals and the forecast.
 - Record agreed outcomes and unresolved risks in the relevant designs. Check the [transition plan](../docs/architecture/transition.md) before proposing a separate migration task.

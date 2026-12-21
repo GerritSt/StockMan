@@ -1,9 +1,9 @@
 ---
 title: Activities at the kraal
-summary: Start or join a session, divide the work and check each animal before finishing.
+summary: One person records several jobs in one pass and checks what remains for each animal.
 status: draft
 share: true
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # Activities at the kraal
@@ -14,17 +14,16 @@ For what works in the current Flutter build, see [the MVP walkthrough](activity-
 
 [Try the sample on a phone or computer](../../design-lab/activities/stockman-activities.html). Download the file and open it in a browser. Use invented data only. This design trial is separate from the Flutter app and the mock-up under review. Its four cattle are a fixed example of a printed list. It does not import, edit or export an Excel workbook.
 
-## One session on two phones
+## One recorder, several jobs
 
-**Agreed for shared sessions.** Everyone joins while connected. Once prepared, each phone can keep recording without signal. The current app supports several jobs on one phone. Joining from a second phone is planned.
+**[One person at a time](../adr/0008-single-recorder.md) records the whole session.** Everyone helping at the crush can call out results to that person.
 
-1. **Start online.** At Ridge, choose Group 1, confirm 100 animals and select Weigh and Vaccinate. Enter the product and batch once. Leave Vaccinate off for a weighing-only day.
-2. **Join while connected.** A second member opens the farm's active sessions, checks the group, date and organiser, then taps **Join**. Both phones show the same confirmed list. The first recorder opens Weigh and the second opens Vaccinate. A solo recorder can keep both open.
-3. **Prepare for no signal.** Check that both phones show **Ready offline** before leaving coverage. If a download stops, reconnect and finish it first. Agree who records each job. If the team splits one job, divide the animals before going offline.
-4. **Record.** Each recorder checks the animal at their station. On phone A, save 348.5 kg for 0017. On phone B, confirm the vaccination for 0017 only after the work is done. Each sees their own save immediately. Show the last update time for the other phone. A blank on a disconnected phone cannot tell the team whether a dose was given.
-5. **Finish.** Each recorder finishes their part and syncs. The organiser checks missing entries, skips and conflicts before closing. Keep a waiting phone visible. Never mark the whole session complete from one phone's tally.
+1. **Set up.** Confirm the list at Ridge and choose Weigh and Vaccinate. Enter the product and batch once.
+2. **Record.** Select 0017 and save 348.5 kg. Confirm vaccination separately when it happens. Leave it outstanding if unsure.
+3. **Resume.** After an interruption, reopen the list on the same phone. Check what was saved before entering the next result.
+4. **Review.** Check each job for missing entries and reasons for skips. Export the results.
 
-### A separate four-animal practice list after both phones sync
+### Four-animal practice list
 
 | Tag | Weigh | Vaccinate | Next action |
 | --- | --- | --- | --- |
@@ -109,10 +108,13 @@ Only the first three and custom informational records are in the sample. Some fu
 
 ## Decisions to test with the recorder
 
-- Can each person tell when their phone is ready? Try to join without signal, reconnect and join, then reopen the prepared session offline. [Joining offline](../plans/nice-to-haves.md) is deferred.
-- Can the team identify which person is responsible for each job during a signal loss? Try a handover and check for duplicate entries.
+- Can one person switch between the two jobs and resume offline without missing or repeating a result?
 - Does every animal need every job? The demo assumes yes. In a real mixed group, confirm each job's eligible list before starting. Show excluded animals as outside that job, distinct from skips.
 - When a batch changes, is stopping for a second job too slow? Test a clearly confirmed change for the next animal, preserving the batch on existing records.
 - When the example workbook arrives, check its tag column, row order, dated columns versus event rows, exceptions and corrections. Keep the source untouched. Measure office retyping and incorrect links.
+
+## One session on two phones
+
+**[Nice-to-have](../plans/nice-to-haves.md).** If one recorder becomes a bottleneck, try two people joining online before they lose signal. They could divide a single job by animal or handle weighing and vaccination separately. The [earlier design](../adr/0007-online-joining.md) describes how to prepare.
 
 See the [research](../research/activity-templates.md), [field walkthrough](../product/field-decisions.md) and [technical design](../architecture/activities.md).

@@ -1,12 +1,12 @@
 ---
-title: Decisions before the first shared weighing
-summary: Work through camp moves, ownership, phone coordination and corrections before choosing a schema.
+title: Decisions before the first weighing
+summary: Work through camp moves, ownership, offline recovery and corrections before choosing a schema.
 status: draft
 share: false
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
-# Decide how the first shared weighing should work
+# Decide how the first weighing should work
 
 **For discussion.** The [business owns the account](../adr/0002-business-account.md). The next decisions concern what happens to the same animal across phones, sessions and farms. No schema change or activation is part of this review.
 
@@ -48,27 +48,28 @@ In a separate example, a manager looks after 100 animals in Group 1 at Ridge. Th
 | Operating business | 80 | 78 | 1 | 1 |
 | Neighbour | 20 | 19 | 1 | 0 |
 
-The manager should select the camp once and weigh in any order. The neighbour's report should include only their own animals. Check that a replacement manager can continue the work without changing the names attached to earlier entries. If one of the neighbour's animals sells to the operating business tomorrow and stays at Ridge, today's session still splits 80/20. Tomorrow's stock on hand splits 81/19.
+The manager should select the camp once and weigh in any order. The neighbour's report should include only their own animals. Check that a replacement manager can start a new session without changing the names attached to earlier entries. If one of the neighbour's animals sells to the operating business tomorrow and stays at Ridge, today's session still splits 80/20. Tomorrow's stock on hand splits 81/19.
 
 **Simple first release.** Record one owner per animal at a time. Default new cattle to the farming business. When taking in someone else's cattle, choose their owner once for the batch. Never ask about ownership at weighing. Leave uncertain imports for review.
 
 When the neighbour needs a report, the manager selects the owner and checks the 20 animals before exporting a separate file. Omit all other animals and farm-wide totals from that file. Sharing stays manual. The current app exports whole sessions, so keep mixed-herd exports internal until filtering is implemented and tested. External owner logins and percentage splits are [later ideas](../plans/nice-to-haves.md).
 
-## Two phones, one list
+## One recorder, two jobs
 
-Use the steps from the [shared session walkthrough](../features/activities.md#one-session-on-two-phones) with the 100 animals above. The weighing phone has 97 results, two skips and one outstanding animal (0018). The vaccination phone has 98 confirmations and two outstanding animals (0018 and 0019). Both jobs include all 100. After reconciliation, two distinct animals need entries. Show the two weighing skips separately. Filter each owner's report before calculating these totals.
+Use the [one-person walkthrough](../features/activities.md#one-recorder-several-jobs) with the 100 animals above. Weighing has 97 results, two skips and one outstanding animal (0018). Vaccination has 98 confirmations and two outstanding animals (0018 and 0019). Two distinct animals need entries. Show the skips separately. Filter each owner's report before calculating totals.
 
 | Rehearsal | Expected result |
 | --- | --- |
-| B tries to join without signal | Ask B to connect. No local participant or second session is created. |
-| B loses signal during download | Keep B unready. Reconnect, retry the same registration and finish downloading the confirmed list. |
-| B restarts offline after preparation | The same authorised recorder can resume the prepared session and see saved results without joining again. |
-| Weigh 0017 on A, confirm vaccination on B, reconnect in either order | Both entries survive with their original recorders. Each job counts 0017 once. |
-| Retry A after losing its receipt | The weight appears once. The vaccination is untouched. |
-| Both phones independently tick vaccination for 0017 | Flag conflicting entries, preserve both and ask what happened. No automatic second dose or duplicate credit. |
-| B is still offline when A finishes | Show A's saved or received work, the last refresh and B's pending reconciliation. Block final closure. |
-| A member loses farm access while offline | Recheck access on return. Protect unsent work for review. No upload under another member's identity. |
-| Another farm has Group 1 and tag 0017 | No cross-farm join, result or report access. |
+| Save a weight for 0017 and restart offline | The weight survives. Vaccination remains outstanding. |
+| Confirm vaccination and retry upload after a lost receipt | Both jobs count 0017 once and retain the recorder. |
+| Another authorised recorder tries to enter a result in this session | Keep the session with its active recorder. Permit a separate session. |
+| The office checks before upload | Show received results and the last refresh. Keep totals provisional. |
+| The recorder loses farm access offline | Recheck access on return. Protect unsent work. Never upload as another member. |
+| Another farm has Group 1 and tag 0017 | Keep results and reports within their farm. |
+
+## Two phones, one list
+
+**Deferred experiment for [simultaneous recording](../plans/nice-to-haves.md).** If revisited, join online, interrupt a download and retry. Split weighing and vaccination. Reconnect in both orders. Preserve both claims if both phones tick vaccination for 0017, flag the conflict and avoid double counting. Keep totals provisional if one phone is missing.
 
 ## Start at the crush
 
@@ -98,6 +99,6 @@ The [current register](../features/activity-mvp.md#look-up-an-animal) illustrate
 1. **Rehearse locally.** Keep the original project and the isolated sync lab separate. Inventory the existing schema and policies privately before choosing a migration path. Create a disposable local Supabase database from versioned migrations with synthetic data. No third hosted project is required for this step.
 2. **Prove the register and access rules.** Seed two businesses, farms with identical camp names and tags, and a worker limited to one farm. Test direct reads, writes, history and sync visibility separately. Include retagging, transfers and revoked access. Review [access](access.md) and [database constraints](data-model.md).
 3. **Connect one activity.** Flutter reads from a local store. A durable command records the weighing. An authenticated server transaction verifies scope and records a receipt, then PowerSync delivers accepted changes to authorised devices. Use one write path per activity. Keep the existing journal readable during transition and reconcile imported IDs before retiring it.
-4. **Prove the office result.** Reopen offline, reconnect, replay an upload, change one weight, and reconcile phone, office and export totals. Require a successful restore exercise before using actual farm records. Carry over the [sync experiments](sync.md) as tests, then run the [two-phone checks](#two-phones-one-list).
+4. **Prove the office result.** Reopen offline, reconnect, replay an upload, change one weight, and reconcile phone, office and export totals. Require a successful restore exercise before using actual farm records. Carry over the [sync experiments](sync.md) as tests, then run the [one-recorder checks](#one-recorder-two-jobs).
 
 Keep [application boundaries](overview.md) and the [transition checklist](transition.md) together. A shared report must say what is missing before it attempts a forecast.

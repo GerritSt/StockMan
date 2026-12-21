@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "project": {
   "name": "StockMan",
   "mark": "S",
@@ -105,17 +105,22 @@
  ],
  "next": [
   "Choose Johan in Demo and open Sample Farm / Ridge. Record a weight and skip a vaccination. Resume and export the results.",
+  "Decide who can correct a weight during a session and after it closes.",
   "Compare the output with a blank farm spreadsheet when available.",
   "Review page changes, then verify access, backup and shared records before using real data."
  ],
  "updates": [
+  {
+   "date": "2026-12-21",
+   "text": "One person at a time records the whole session. They can weigh and vaccinate in one pass, saving each result separately. Recording together on several phones is a nice-to-have for later."
+  },
   {
    "date": "2026-12-20",
    "text": "In StockMan Demo, choose Johan, Pieter or Thabo. Try the same herd with different responsibilities. Farm changes are shared locally and each person has their own activity history."
   },
   {
    "date": "2026-12-20",
-   "text": "The design uses numbered groups. Everyone joins while connected. Prepared phones can continue weighing and recording vaccinations offline. See Activities at the kraal for the example. The current app still records on one phone."
+   "text": "The design uses numbered groups. The initial proposal explored two people recording together after joining online. See Activities at the kraal for the example. The current app still records on one phone."
   },
   {
    "date": "2026-12-20",

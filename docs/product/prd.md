@@ -3,7 +3,7 @@ title: First field trial
 summary: Proposed user stories and pass criteria for a small offline trial.
 status: draft
 share: true
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # First field trial
@@ -38,11 +38,11 @@ The agreed product direction includes group movements and family trees. These ar
 - **Change an animal's group.** Transfer 0017 from Group 1 to Group 3 in River. Both group totals change. The camp total stays the same. An outstanding vaccination remains visible on the original job.
 - **Trace a family.** Find 0017 from its mother's list of calves after weaning. Follow the mother's own parents where known. Record an unknown sire later without changing the calf's history.
 
-## Shared activity requirement
+## One recorder per session
 
-A farmer starts a shared session for Group 1 while connected. Each additional member joins online from their own phone. Once prepared, each phone can continue recording without signal. They can record different activities for the same animal or divide one activity between them. A solo farmer can do the same work on one phone. See [the proposed workflow](../features/activities.md#one-session-on-two-phones).
+[One person at a time](../adr/0008-single-recorder.md) records all selected jobs in a session. They can [weigh and vaccinate in one pass](../features/activities.md#one-recorder-several-jobs). Farm members may work in separate sessions. Simultaneous recording in the same session is a [later idea](../plans/nice-to-haves.md).
 
-**Acceptance example.** Try joining the second phone without signal. It must prompt for a connection. Join online, finish preparing both phones, disconnect, save a weight and a vaccination for 0017 on different phones, then reconnect in either order. Both results must survive with the right recorder and count once in their respective jobs. A replay must leave totals unchanged. Two independent claims for one task require review. A missing phone keeps the final report provisional.
+**Acceptance example.** Save a weight for 0017, pause and reopen offline. Vaccination must still be outstanding. Confirm it once. When sync is available, retry the upload and check that each job counts once. Another authorised viewer can see received results but cannot enter a result while the recorder is working.
 
 ## Trial boundaries
 

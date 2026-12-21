@@ -3,7 +3,7 @@ title: Who can work on each farm?
 summary: Review the proposed roles against a two-farm business and a shared phone.
 status: draft
 share: true
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # Who can work on each farm?
@@ -28,9 +28,9 @@ Each farm assignment must belong to an active business membership. A manager can
 
 For the MVP, external owners receive a report from the manager without a StockMan login. A farm-wide reader role would expose other people's cattle. Test that each owner's file contains only their own animals, including when tags repeat. Until that filter exists, keep mixed-herd exports internal.
 
-## Joining an activity session
+## Recording an activity session
 
-Show active sessions only within the selected authorised farm. A member with recording permission joins while connected. A prepared phone can resume offline within its authorised period. A reader can review permitted results without becoming a recorder. Joining does not expand a person's farm access or give them permission to correct another person's work. Check each upload and any closure against current permissions. Keep the original recorder visible when another member takes over.
+[One member at a time](../adr/0008-single-recorder.md) records across all jobs in the session. A prepared phone can resume offline within its authorised period. Other members can review permitted results or record in separate sessions. Recheck the active recorder and current permissions on upload and closure. Keep unsent work under its original identity. Correction and recovery rights still need review.
 
 ## Groups and relatives
 

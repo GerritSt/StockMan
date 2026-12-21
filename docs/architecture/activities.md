@@ -1,14 +1,14 @@
 ---
 title: Extending cattle activities
-summary: Versioned forms, per-job outcomes and typed effects within a shared field session.
+summary: Versioned forms, per-job outcomes and typed effects for one recorder per session.
 status: draft
 share: false
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # Extending cattle activities
 
-The local MVP is in development. The [shared session requirement](../adr/0006-shared-activity-sessions.md) is agreed. The architecture remains a proposal. Read the [farmer walkthrough](../features/activities.md) first. The [sample](../../design-lab/activities/stockman-activities.html) is a disposable interaction test. Keep the production client in Flutter. No database migration or server behaviour is approved here.
+The local MVP is in development. [One person at a time](../adr/0008-single-recorder.md) records the session. The architecture remains a proposal. Read the [farmer walkthrough](../features/activities.md) first. The [sample](../../design-lab/activities/stockman-activities.html) is a disposable interaction test. Keep the production client in Flutter. No database migration or server behaviour is approved here.
 
 ## What the Flutter build does today
 
@@ -27,23 +27,23 @@ The local MVP is in development. The [shared session requirement](../adr/0006-sh
 3. **Field session** represents a pass through the kraal. Each selected activity creates a distinct **job**. Jobs may share a location, printed list and animal lookup. Each has its own version, eligible animals, setup values, progress and permissions.
 4. **Observation** is one recorded result for one job. A reasoned skip is a separate outcome. Neither identifies an action on a sibling job. Keep history even if a label, tag or template changes.
 
+## One active recorder
+
+Proposed workflow for a connected backend. Bind the session to its recorder and prepared phone. Check the farm and job permissions before accepting results. Another member may view permitted records or start a separate session. Never grant recording access from a report.
+
+The recorder can switch jobs and resume a prepared list offline within the authorised period. Preserve the roster, pinned templates, setup and local saves. On reconnect, verify access and upload under the original identity. A lost phone or change of recorder needs a recovery decision. Never infer a handover from silence.
+
+Before confirming closure on the server, account for commands through the last local sequence and review outstanding outcomes and skips. Retrying Finish must be safe. Keep incomplete uploads visible. The current local lock is independent of this proposed server step.
+
 ## Joining and finishing a shared session
 
-**[Agreed boundary](../adr/0007-online-joining.md).** Everyone joins online. Prepared participants can continue offline. The following workflow is proposed.
-
-Start one shared session under a farm while connected. The creator is the first participant. List open sessions only for permitted members. Show the group number, farm, date, jobs and organiser to disambiguate them. Joining rechecks the current farm grant and recording capability and attaches the member and device to the existing session ID. Retrying the same join after a lost response resumes the same registration. Opening a read-only report never registers a recording device.
-
-Before losing coverage, download the confirmed roster, pinned templates, setup and accepted results. Mark a phone ready only after verifying the full snapshot. Offline entry requires that prepared copy and valid cached authority. A first join, device change or incomplete download requires a connection. Show "Connect to join" or "Reconnect to finish download" as appropriate. Reopening a prepared session on the same phone under the same account uses the local copy without a new join. Keep the [access rules](access.md) separate from session participation.
-
-One person can capture several jobs. Two people can focus on different jobs or divide one list. Give each phone its own selected animal and job. A selection on one phone must never silently advance the other phone. Show the recorder and last sync time for each job. Connected phones receive accepted changes. When disconnected, distinguish local saves, last known results and unknown remote progress. Agree who covers which animals before splitting the work. Never assume an unseen result means the action did not happen.
-
-**Finishing is per device.** Stop local entry on that device, upload its remaining commands and confirm receipt through its final local sequence. A retry of Finish is safe. A participant can finish without closing another person's work. When the organiser starts review, stop new joins. Existing participants may still reconcile. Close the session in one server transaction only after all recording devices have checked in, all commands are accounted for and all required outcomes or reasoned skips are resolved. Preserve late submissions for review. A lost phone requires an explicit recovery decision and keeps totals provisional.
+**Deferred.** The [two-phone option](../plans/nice-to-haves.md) would require online joining, a verified list per device and separate receipts before closure. See [0007](../adr/0007-online-joining.md). The MVP needs no participant list or join command.
 
 ## Input formats and activity rules
 
 The four [initial input formats](../features/activities.md#ways-to-enter-a-result) describe fields. Adjust them as activities are built, retaining support for earlier template versions. The activity type defines what those answers mean. Keep session setup, per-animal answers and the resulting operation separate. Each template version declares which fields are shared, which apply per animal and which are required. A blank is outstanding. Skips and corrections have their own reason and author.
 
-| Field | Current Flutter example | Shared design |
+| Field | Current Flutter example | Proposed design |
 | --- | --- | --- |
 | Confirmation | `confirmation` and `vaccination` | The same tick can record a sighting or confirm a specific job. Only a validated vaccine job carries product and batch. |
 | Measurement | `weight` | Validate units, precision and limits for the specific activity. Preserve integer grams for weights. |
@@ -77,9 +77,8 @@ A numbered group selects animals. A tick list describes how the operator records
 | --- | --- |
 | activity_templates | Business, template ID, type key, current published revision, retired time. Authorise editing separately from recording. |
 | activity_template_versions | Template ID and integer revision, schema version, display name, ordered field definitions, actor, publish time. Immutable after publication. |
-| field_sessions | Business, farm, ID, creator, effective date, source list reference, state and last reconciliation. Distinct from an auth session. |
-| session_participants | One per session and business membership. Keep joining time and participation status. Recheck current access separately. |
-| session_devices | One per participant and recording device. Keep snapshot version, ready time, last receipt, final sequence and reconciliation status. |
+| field_sessions | Business, farm, ID, recorder membership, effective date, list reference, state and revision. One active recorder across all jobs. |
+| session_devices | One recording device per session in this proposal. Keep snapshot version, last receipt, final sequence and reconciliation status. |
 | jobs | Session, job ID, order, template ID and revision, typed setup snapshot, eligibility and state. Multiple jobs can use one template. |
 | roster_items | Unique job and animal, original row reference, original display tag. Never use the tag as a database key. Confirm duplicates before freezing membership. |
 | observations and outcomes | Job, animal, event ID, operator, session device, local sequence, time, source and revision. A correction points at the event it replaces. Store a reasoned skip independently of a domain measurement. |
@@ -92,7 +91,7 @@ Use scoped foreign keys across business, farm, job and animal. A typed weight ro
 - Confirm an animal before capture. Commit each job independently. If the phone dies after saving a weight, vaccination is still outstanding. Resuming should open the unfinished job with no action pre-confirmed.
 - Preserve the template revision, original job setup and event ID in the local command. Retry the same payload with the same ID. A real reweigh has a new ID. A correction has a new ID, a target revision and a reason. Keep the audit chain.
 - For each verified job list, partition eligible IDs into done, skipped, conflicting and outstanding. Unexpected IDs are separate. Pending counts are overlays on events. A rejected event cannot establish completion. The session's remaining headcount is the union of outstanding and conflicting IDs across jobs. Never sum job headcounts.
-- Allow a local pause with no loss of committed results. Display partial results while devices are outstanding. Permit shared closure only after reconciling devices, pending events, unresolved exceptions and permissions. Preserve skips for follow-up. Reopening or correcting a closed session needs an explicit authorised flow.
+- Allow a local pause with no loss of committed results. Display partial results while uploads are outstanding. Check pending events, unresolved exceptions and permissions before server closure. Preserve skips for follow-up. Reopening or correcting a closed session needs an explicit authorised flow.
 - The existing [KraalCheck](../../stockman/lib/src/herd/kraal_check.dart) assumes a single weighing per job scope. Extract a neutral per-job coverage calculation before reuse. Feed it resolved outcomes keyed by job ID, never a whole multi-job session. Preserve the existing replay and farm tests.
 - Cache approved definitions with the working set. Unknown or unsupported types must preserve data and explain why entry is unavailable. Enforce all required fields and domain invariants at the server even if a client is stale.
 

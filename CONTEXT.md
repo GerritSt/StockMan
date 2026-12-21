@@ -16,8 +16,8 @@
 | Input format | How someone answers. Start with a tick list, measurement with unit, choice or short text. Several activities can share the same format. |
 | Template | A named, editable setup for one activity. A job keeps the revision it started with. |
 | Job | One run of an activity with its own list, shared details, results and progress. |
-| Activity session (field session) | One pass with one or more independent jobs. Members [join online](docs/adr/0007-online-joining.md) and can keep recording offline once prepared. The current app works on one phone. |
-| Participant | An authorised member who joins a particular session. Each result retains its own recorder. |
+| Activity session (field session) | One pass with one or more independent jobs. [One person at a time](docs/adr/0008-single-recorder.md) records across all its jobs. |
+| Recorder | The authorised person entering results for the session. Viewing results does not grant recording access. |
 | Local save / acknowledgement | The Activities MVP saves on one device. An acknowledgement from the server is separate and still proposed. |
 
 The current app queries a person's farms directly. A location is scoped by user, farm and camp. Server-side grants in the [design lab](design-lab/README.md) have yet to replace the legacy link. Same-named camps can occur on different farms. Use IDs for every operation.

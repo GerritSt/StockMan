@@ -3,7 +3,7 @@ title: Database architecture
 summary: How permissions, animal history, job totals and forecasts fit together, with the legacy schema audit.
 status: draft
 share: false
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # Database architecture
@@ -48,9 +48,8 @@ erDiagram
   ANIMAL ||--o{ PARENT_LINK : offspring
   ANIMAL ||--o{ PARENT_LINK : parent
   FARM ||--o{ FIELD_SESSION : hosts
-  FIELD_SESSION ||--|{ SESSION_PARTICIPANT : admits
-  MEMBERSHIP ||--o{ SESSION_PARTICIPANT : joins
-  SESSION_PARTICIPANT ||--o{ SESSION_DEVICE : uses
+  MEMBERSHIP ||--o{ FIELD_SESSION : records
+  FIELD_SESSION ||--|| SESSION_DEVICE : uses
   SESSION_DEVICE o|--o{ OBSERVATION : submits
   FIELD_SESSION ||--|{ JOB : includes
   TEMPLATE_REVISION ||--o{ JOB : configures
@@ -77,9 +76,8 @@ Use UUIDs for stable IDs, including IDs created offline. Every tenant-owned row 
 | group_memberships | Animal, group, valid from and until, actor, change ID | One active group per active animal. No overlapping memberships for the same animal. |
 | group_placements | Group, camp, valid from and until, actor, change ID | One camp per active group. Many groups can occupy the same camp. No overlapping placements for a group. |
 | parent_links | Child ID, parent ID, role, source, recorder, recorded time, superseded link | One current known parent per child and role. Validate both ends and ancestry. Keep previous versions. |
-| field_sessions | Session ID, farm, creator, effective date, state, revision | One farm and one or more jobs. Check the creator's grant and register participation at creation. |
-| session_participants | Session, membership, joined time, state | Unique per session and member. Participation cannot grant farm access. |
-| session_devices | Participant, recording device, snapshot revision, last receipt, final sequence, state | Register each participant and device [online](../adr/0007-online-joining.md) once per session. A retry returns the same registration. Offline resume uses the prepared copy. Confirm every sequence through the declared finish before closure. |
+| field_sessions | Session ID, farm, recorder membership, effective date, state, revision | [One active recorder](../adr/0008-single-recorder.md) across all jobs. Verify farm access and retain each observation's author. |
+| session_devices | Session, device, snapshot revision, last receipt, final sequence, state | One recording phone per session in this proposal. Resume from the prepared copy. Check all sequences through finish before server closure. |
 | activity_templates, activity_template_versions | Template, revision, type, field schema | Retain the published revision for each job. Distinguish [input formats and activity rules](activities.md#input-formats-and-activity-rules). |
 | jobs, roster_items | Job ID, session, order, template revision, setup snapshot, type, farm, start, cutoff, state, list mode, target count, list source and time, animal, original tag, group and camp snapshot, skip reason | A confirmed list freezes unique same-farm IDs, even if empty. Count mode requires a nonnegative integer target. Open mode has neither. Only list mode permits roster rows. Validate the selected mode and membership atomically at start. Never reconstruct the list from current placement. |
 | observations | Event ID, animal, membership and group placement at observation, optional job, actor, effective and receipt times, source, type, supersedes, reason | Preserve the farm at occurrence. Validate the placement and job scope at the effective time. One accepted successor per revision. Keep the original. |
@@ -114,13 +112,13 @@ The cow in a [calving](../../stockman/lib/src/models/calving.dart) records who g
 5. For a group move, lock the group and validate its farm, destination, current placement and expected revision. Close the old placement and open the new one at the same instant. For a transfer, lock both groups in stable ID order and verify the selected memberships and both camps. Close and open the selected memberships together. Bump the affected group revisions on changes to either placement or membership. Commit the changes and receipt atomically. A retry uses the original command ID.
 6. On a stale revision, show the revised counts and locations before reconfirmation. Hold backdated changes that conflict with later history for review. Validate a late offline weight against historical membership and placement plus current permission. Never resolve competing moves by the latest phone clock.
 
-### Shared work and totals
+### Session results and totals
 
-Use the [session workflow](activities.md#joining-and-finishing-a-shared-session). Every job submission must reference a permitted participant and device in the same session, business and farm as the job. Bind the recorder to the authenticated member. Check the job's frozen eligible list when applicable. A device sequence is unique within its registration. A high sequence alone cannot prove that earlier entries arrived.
+Use the [session workflow](activities.md#one-active-recorder). Verify that the authenticated member is the active recorder and the device belongs to this session. Validate business, farm, job and frozen list where applicable. A device sequence is unique within a session. A high sequence alone cannot prove that earlier entries arrived.
 
 For a list job, derive a single effective status per job and animal from immutable attempts and their resolution history. Serialize updates to that pair. Keep distinct commands for competing answers, including an explicit conflict record when they cannot both stand. An authorised resolution references the competing IDs and reason. Replays do not create new attempts. Keep deliberate repeat observations outside the uniqueness rule for status.
 
-With complete job lists, the session's remaining animals are the union of outstanding and conflicting IDs across jobs. Apply access and owner filters before aggregating. Display skips separately. For count or open jobs, show partial progress without claiming a complete missing list. A pending phone keeps results provisional even when the received list looks complete. Review [both reconnect orders](mvp-review.md#two-phones-one-list).
+With complete job lists, the session's remaining animals are the union of outstanding and conflicting IDs across jobs. Apply access and owner filters before aggregating. Display skips separately. For count or open jobs, show partial progress without claiming a complete missing list. A pending phone keeps results provisional even when the received list looks complete. Review [restart and replay](mvp-review.md#one-recorder-two-jobs).
 
 ### Queries a farmer can check
 
@@ -152,7 +150,7 @@ A staff change updates membership or grants. A group move updates its camp place
 
 ### Decisions that change the schema
 
-Use the [four-animal example](mvp-review.md) to decide correction rights and offline recovery for a shared session. A phone's local sequence can order results within one journal only. Keep event time, correction time and server receipt separate across devices.
+Use the [four-animal example](mvp-review.md) to decide correction rights and offline recovery for an interrupted session. A phone's local sequence can order results within one journal only. Keep event time, correction time and server receipt separate across devices.
 
 Confirm the tag reuse and RFID uniqueness scope, how to handle temporary separation from a group, the right to correct, what transfers with a sale, the definition of a session roster and which weighing is representative. Approve the application flow and these rules before drafting migration SQL.
 
