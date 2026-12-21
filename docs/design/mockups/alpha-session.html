@@ -218,6 +218,10 @@ table{table-layout:fixed}
 .sheetPage p{font-size:13px;color:#333;margin:2px 0}
 .sheetPage table{table-layout:auto;font-size:12.5px;margin-top:10px;min-width:max(100%,var(--w))}
 .sheetPage td,.sheetPage th,.sheetPage tr:last-child td{border:1px solid #999;padding:6px}
+.three{display:grid;align-items:end;grid-template-columns:4fr 5fr 5fr;gap:8px}
+.three label{font-weight:400;font-size:13px}
+.three .field{margin:3px 0 8px;padding:10px 6px}
+.bottle .late{color:#8f1d12}
 .system{border:2px dashed #948567;background:#fff;border-radius:14px;padding:14px;display:grid;gap:10px}
 .file{font-weight:700;overflow-wrap:anywhere}
 #leave{margin-top:10px}
@@ -263,7 +267,7 @@ const builtins=[
  {id:'vaccine',kind:'vaccine',name:'Vaccinate'},
  {id:'tag',kind:'choice',name:'Check ear tags',choices:['Readable','Replace tag']}
 ];
-const descriptions={weight:'Weight in kg',vaccine:'Product, batch and dose',choice:'Choose one result',form:'Custom form'};
+const descriptions={weight:'Weight in kg',vaccine:'Product, batch, expiry and dose',choice:'Choose one result',form:'Custom form'};
 const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const customId=id=>/^custom-[1-9][0-9]*$/.test(id);
 let library=[],reuseId=null;
@@ -273,10 +277,30 @@ const sorted=js=>[...js].sort((a,b)=>rank(a)-rank(b));
 const catalogue=()=>sorted([...builtins,...library]);
 // Sessions saved by the earlier study used the fixed product Sample.
 const bottle=s=>esc(s.product||'Sample')+' · '+esc(s.batch);
+// Expiry is kept as printed: YYYY-MM, or YYYY-MM-DD when the bottle shows a day.
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const expiryText=e=>{if(!e)return 'Not recorded';const [y,m,d]=e.split('-').map(Number);return (d?d+' ':'')+months[m-1]+' '+y};
+const expired=(e,at=Date.now())=>{if(!e)return false;const [y,m,d]=e.split('-').map(Number);return at>=(d?new Date(y,m-1,d+1):new Date(y,m,1)).getTime()};
+const validExpiry=e=>{const x=/^(\d{4})-(\d\d)(?:-(\d\d))?$/.exec(e||'');if(!x)return false;const [y,m,d]=[+x[1],+x[2],+(x[3]||1)],k=new Date(y,m-1,d);return m>=1&&m<=12&&k.getMonth()===m-1&&k.getDate()===d};
+const lateNote=e=>`<div class="note unsaved" role="alert"><b>This bottle expired: ${expiryText(e)}.</b><br>Check with your vet before you use it. The record will show it was expired.</div>`;
+function bottleFields(x){
+ const [y,m,d]=(x.expiry||'').split('-'),year=new Date().getFullYear(),opt=(v,label,on)=>`<option value="${v}" ${v===on?'selected':''}>${label}</option>`,two=n=>String(n).padStart(2,'0');
+ const text=(id,label,max)=>`<label for="${id}">${label}, as printed</label><input id="${id}" class="field" value="${esc(x[id])}" maxlength="${max}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">`;
+ return text('product','Product',60)+text('batch','Batch',30)+`<label>Expiry date, as printed</label><div class="three">
+ <label>Day, if shown<select id="exDay" class="field">${opt('','–',d||'')}${Array.from({length:31},(_,i)=>opt(two(i+1),i+1,d)).join('')}</select></label>
+ <label>Month<select id="exMonth" class="field">${opt('','…',m||'')}${months.map((n,i)=>opt(two(i+1),n,m)).join('')}</select></label>
+ <label>Year<select id="exYear" class="field">${opt('','…',y||'')}${Array.from({length:12},(_,i)=>opt(String(year-2+i),year-2+i,y)).join('')}</select></label></div><div class="bad" id="exHint" role="alert"></div>`;
+}
+const bottleInputs=['product','batch','exDay','exMonth','exYear'];
+function readBottle(){
+ const v=id=>$(id).value.trim(),day=v('exDay'),e=v('exMonth')&&v('exYear')?v('exYear')+'-'+v('exMonth')+(day?'-'+day:''):'';
+ $('exHint').textContent=e&&!validExpiry(e)?'That date does not exist. Check the bottle.':'';
+ return {product:v('product'),batch:v('batch'),expiry:validExpiry(e)?e:''};
+}
 const clock=ms=>new Date(ms).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 const hasV=s=>s.jobs.some(j=>j.kind==='vaccine');
 const title=s=>active(s).map(j=>esc(j.name)).join(' · ');
-const fresh=()=>({camp:'Ridge',jobs:[],product:'',batch:'',bottle:false,tags:[]});
+const fresh=()=>({camp:'Ridge',jobs:[],product:'',batch:'',expiry:'',bottle:false,tags:[]});
 let failNext=false,lastButton=null;
 let draft=fresh(),records=[],data=null,lastClick=0,filter=false,query='',fault='',routeNow='home';
 const getResult=(s,t,j)=>s.results[t]?.[j.id];
@@ -314,7 +338,7 @@ function validResult(j,r){
 }
 function valid(s){
  return camps.includes(s.camp)&&Array.isArray(s.jobs)&&s.jobs.length&&s.jobs.every(validJob)&&
-  unique(s.jobs.map(j=>j.id))&&(!hasV(s)||isText(s.batch)&&isText(s.product??'Sample'))&&
+  unique(s.jobs.map(j=>j.id))&&(!hasV(s)||isText(s.batch)&&isText(s.product??'Sample')&&(!s.expiry||validExpiry(s.expiry)))&&
   Array.isArray(s.tags)&&s.tags.length&&new Set(s.tags).size===s.tags.length&&s.tags.every(t=>roster.includes(t))&&
   Number.isSafeInteger(s.id)&&Number.isSafeInteger(s.started)&&typeof s.closed==='boolean'&&
   (!s.last||s.tags.includes(s.last))&&s.results&&Object.entries(s.results).every(([t,row])=>
@@ -414,9 +438,9 @@ const saved=(s,j)=>s.tags.filter(t=>getResult(s,t,j)).length;
 let edit=null;
 const savedFor=j=>data.tags.filter(t=>getResult(data,t,j)).length;
 const everDosed=()=>data.tags.some(t=>{const r=data.results[t]?.vaccine;return r&&(r.value===true||r.was?.some(x=>x.value===true))});
-function startEdit(){edit={jobs:structuredClone(data.jobs),product:data.product||(hasV(data)?'Sample':''),batch:data.batch||'',bottle:false}}
+function startEdit(){edit={jobs:structuredClone(data.jobs),product:data.product||(hasV(data)?'Sample':''),batch:data.batch||'',expiry:data.expiry||'',bottle:false}}
 const editV=()=>edit.jobs.find(j=>j.kind==='vaccine'&&!j.stopped);
-const bottleChanged=()=>!!editV()&&(edit.batch!==(data.batch||'')||edit.product!==(data.product||(hasV(data)?'Sample':'')));
+const bottleChanged=()=>!!editV()&&(edit.expiry!==(data.expiry||'')||edit.batch!==(data.batch||'')||edit.product!==(data.product||(hasV(data)?'Sample':'')));
 function editChanges(){
  const out=[],was=id=>data.jobs.find(j=>j.id===id),plural=(n,w)=>n+' '+w+(n===1?'':'s');
  for(const j of edit.jobs){
@@ -428,7 +452,7 @@ function editChanges(){
   }
  }
  for(const j of data.jobs)if(!edit.jobs.some(x=>x.id===j.id))out.push('Removed '+j.name+'. Nothing was recorded for it.');
- if(bottleChanged()&&data.jobs.some(j=>j.kind==='vaccine'))out.push('Changed the vaccine from '+(data.product||'Sample')+' · '+data.batch+' to '+edit.product+' · '+edit.batch+'. No dose was recorded with the old one.');
+ if(bottleChanged()&&data.jobs.some(j=>j.kind==='vaccine'))out.push('Changed the vaccine from '+(data.product||'Sample')+' · '+data.batch+' · '+expiryText(data.expiry)+' to '+edit.product+' · '+edit.batch+' · '+expiryText(edit.expiry)+'. No dose was recorded with the old one.');
  return out;
 }
 function editor(){
@@ -442,25 +466,25 @@ function editor(){
  }).join('')}
  ${on.length?'':'<div class="note">Choose at least one activity.</div>'}
  <button class="create" data-to="custom">+ Create custom activity</button>
- ${editV()?everDosed()?`<div class="card"><h3>Vaccine bottle</h3>${line('Product',esc(edit.product))}${line('Batch',esc(edit.batch),'rule')}<small>Doses are saved with this batch, so it cannot change here. Start a separate session for another bottle.</small></div>`:
- `<div class="card"><h3>Vaccine bottle</h3><label for="product">Product, as printed</label><input id="product" class="field" value="${esc(edit.product)}" maxlength="60" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
- <label for="batch">Batch, as printed</label><input id="batch" class="field" value="${esc(edit.batch)}" maxlength="30" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+ ${editV()?everDosed()?`<div class="card"><h3>Vaccine bottle</h3>${line('Product',esc(edit.product))}${line('Batch',esc(edit.batch),'rule')}${line('Expiry',expiryText(edit.expiry),'rule')}<small>Doses are saved with this bottle, so it cannot change here. Start a separate session for another bottle.</small></div>`:
+ `<div class="card"><h3>Vaccine bottle</h3>${bottleFields(edit)}<div id="lateEdit"></div>
  <label class="checkline big" id="bottleRow"><input type="checkbox" id="editBottle" ${edit.bottle?'checked':''}>I compared this with the bottle</label></div>`:''}
  <div class="card" id="changes" aria-live="polite"></div>`;
 }
 function bindEdit(){
  const update=()=>{
   if($('product')){
-   const [p,b]=[$('product').value.trim(),$('batch').value.trim()];
-   if(p!==edit.product||b!==edit.batch){edit.bottle=false;$('editBottle').checked=false}
-   edit.product=p;edit.batch=b;edit.bottle=$('editBottle').checked;
+   const x=readBottle();
+   if(['product','batch','expiry'].some(k=>x[k]!==edit[k])){edit.bottle=false;$('editBottle').checked=false}
+   Object.assign(edit,x);edit.bottle=$('editBottle').checked;
+   $('lateEdit').innerHTML=expired(edit.expiry)?lateNote(edit.expiry):'';
    $('bottleRow').hidden=!bottleChanged();$('bottleRow').style.display=bottleChanged()?'':'none';
   }
-  const list=editChanges(),needs=!!editV()&&(!edit.product||!edit.batch||bottleChanged()&&!edit.bottle);
-  $('changes').innerHTML='<h3>What will change</h3>'+(list.map(x=>'<div class="mark-row"><span>'+esc(x)+'</span></div>').join('')||'<small>Nothing yet.</small>')+(needs?'<div class="mark-row skipped"><span>Enter the product and batch, then compare them with the bottle.</span></div>':'');
+  const list=editChanges(),needs=!!editV()&&(!edit.product||!edit.batch||bottleChanged()&&!(edit.expiry&&edit.bottle));
+  $('changes').innerHTML='<h3>What will change</h3>'+(list.map(x=>'<div class="mark-row"><span>'+esc(x)+'</span></div>').join('')||'<small>Nothing yet.</small>')+(needs?'<div class="mark-row skipped"><span>Enter the product, batch and expiry date, then compare them with the bottle.</span></div>':'');
   $('saveEdit').disabled=!list.length||needs||!edit.jobs.some(j=>!j.stopped);
  };
- for(const id of['product','batch','editBottle'])if($(id))$(id).oninput=update;
+ for(const id of[...bottleInputs,'editBottle'])if($(id))$(id).oninput=update;
  update();
 }
 function options(){
@@ -472,9 +496,7 @@ function options(){
  ${catalogue().map(j=>`<button class="job toggle ${picked(j)?'selected':'add'}" aria-pressed="${picked(j)}" data-to="${picked(j)?'remove':'add'}:${j.id}"><span class="seq">${picked(j)?'✓':'+'}</span><span><b>${esc(j.name)}</b><small>${j.kind==="form"?j.fields.length+" fields · Custom":descriptions[j.kind]}</small></span></button>`).join('')}
  <button class="create" data-to="custom">+ Create custom activity</button>
  ${hasV(draft)?`<div class="card"><h3>Vaccine bottle</h3>
- <label for="product">Product, as printed</label><input id="product" class="field" value="${esc(draft.product)}" maxlength="60" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
- <label for="batch">Batch, as printed</label><input id="batch" class="field" value="${esc(draft.batch)}" maxlength="30" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
- <small>Type both from the bottle in your hand. Keep any zeros at the front.</small></div>`:''}
+ ${bottleFields(draft)}<small>Copy all three from the bottle in your hand. Keep any zeros at the front.</small></div>`:''}
  <div id="match"></div>`;
 }
 const fieldTypes={choice:'Choice',number:'Number with unit',tick:'Confirmation',note:'Short note'};
@@ -559,7 +581,7 @@ function fieldSummary(j,values){
   (f.kind==='tick'?'Confirmed':esc(values[f.id]))+(f.kind==='number'?' '+esc(f.unit):'')).join('<br>');
 }
 function reuseMenu(){
- return '<div class="kicker">New session</div><h2>Reuse activities</h2><p>Copy only the activities. Choose your cattle and batch again.</p>'+
+ return '<div class="kicker">New session</div><h2>Reuse activities</h2><p>Copy only the activities. Choose your cattle and enter the bottle again.</p>'+
  records.map(s=>`<button class="pick" data-to="copy:${s.id}"><span><b>${title(s)}</b><small>${s.camp} · ${stamp(s)} · #${s.id}</small></span><span style="margin-left:auto">›</span></button>`).join('');
 }
 function rosterPick(){
@@ -603,7 +625,7 @@ function entryFields(j){
  return observationFields(j);
 }
 function doseCheck(s,t){
- return `<h3>Vaccinate</h3><div class="card">${line('Product',esc(s.product||'Sample'))}${line('Batch',esc(s.batch),'rule')}</div><p>Confirm only after the dose has been given to ${t}.</p>`;
+ return `<h3>Vaccinate</h3><div class="card">${line('Product',esc(s.product||'Sample'))}${line('Batch',esc(s.batch),'rule')}${line('Expiry',expiryText(s.expiry),'rule')}</div>${expired(s.expiry)?lateNote(s.expiry):''}<p>Confirm only after the dose has been given to ${t}.</p>`;
 }
 // Typed but unsaved entries for the animal on screen. They survive saving another job and never follow the next animal.
 let drafts={},draftTag='';
@@ -666,6 +688,7 @@ const ways={
  docx:{name:'Word',note:'The printed page as a document you can edit.',window:'save',done:'Word copy saved',past:'Saved',fail:'The Word copy was not saved.'}
 };
 const fileName=(s,ext,shift=0)=>{const d=new Date(s.started),two=n=>String(n).padStart(2,'0');return `StockMan-${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}-${s.camp}-${s.id}-copy${(s.copies??0)+1+shift}.${ext}`};
+const late=s=>s.tags.some(t=>{const r=s.results[t]?.vaccine;return r?.value===true&&expired(s.expiry,r.at||s.started)});
 function paper(s){
  const c=counts(s),cols=s.jobs,open=c.all-c.done-c.skipped;
  const cell=(t,j)=>{
@@ -675,13 +698,13 @@ function paper(s){
  };
  const changed=s.tags.some(t=>cols.some(j=>getResult(s,t,j)?.was));
  return `<div class="sheetPage" style="--w:${70+cols.length*85}px"><h3>Sample Farm · ${s.camp}</h3><p>${title(s)}</p><p>${new Date(s.started).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})} · Recorded by Johan · Session #${s.id}</p>
- ${cols.some(j=>j.kind==='vaccine')?`<p>Vaccine: ${bottle(s)}</p>`:''}<p>${s.tags.length} cattle · ${c.done} jobs done · ${c.skipped} skipped · ${open} outstanding</p>
+ ${cols.some(j=>j.kind==='vaccine')?`<p>Vaccine: ${bottle(s)} · Expiry ${expiryText(s.expiry)}${late(s)?' · <b>Expired when used</b>':''}</p>`:''}<p>${s.tags.length} cattle · ${c.done} jobs done · ${c.skipped} skipped · ${open} outstanding</p>
  <table><thead><tr><th>Tag</th>${cols.map(j=>'<th>'+esc(j.name)+(j.stopped?' (removed)':'')+'</th>').join('')}</tr></thead><tbody>${s.tags.map(t=>`<tr><td>${t}</td>${cols.map(j=>'<td>'+cell(t,j)+'</td>').join('')}</tr>`).join('')}</tbody></table>
  ${changed?'<p>* Corrected. The first entry is in the Excel copy.</p>':''}${s.closed?'':'<p><b>Not finished.</b> This session is still open.</p>'}</div>`;
 }
 const rowCount=s=>s.tags.reduce((n,t)=>n+shown(s,t).length,0);
 function sheet(s){
- const rows=s.tags.flatMap(t=>shown(s,t).map(j=>`<tr><td>${t}</td><td>${esc(j.name)}${customId(j.id)?'<br><small>Custom</small>':''}</td><td>${describe(s,t,j)}${getResult(s,t,j)?.was?'<br><small>Corrected · '+wasText(s,j,getResult(s,t,j))+'</small>':''}${j.stopped?'<br><small>Activity removed</small>':''}</td></tr>`));
+ const rows=s.tags.flatMap(t=>shown(s,t).map(j=>`<tr><td>${t}</td><td>${esc(j.name)}${customId(j.id)?'<br><small>Custom</small>':''}</td><td>${describe(s,t,j)}${j.kind==='vaccine'&&getResult(s,t,j)?.value?'<br><small>Expiry '+expiryText(s.expiry)+(expired(s.expiry,getResult(s,t,j).at||s.started)?' · Expired when used':'')+'</small>':''}${getResult(s,t,j)?.was?'<br><small>Corrected · '+wasText(s,j,getResult(s,t,j))+'</small>':''}${j.stopped?'<br><small>Activity removed</small>':''}</td></tr>`));
  return '<div class="card"><table><thead><tr><th style="width:23%">Tag</th><th>Activity</th><th>Result</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div><small>Study preview · No Excel file is created.</small>';
 }
 function show(route){
@@ -730,7 +753,7 @@ function show(route){
  }else if(page==='options'){
   html=intro(1,'Plan your session')+options();
   actions='<button id="choose" data-to="cattle">Choose cattle</button>';
-  hint='Choose Weigh and Vaccinate. Type product Sample and batch 007 for the rehearsal. Or create your own check.';
+  hint='Choose Weigh and Vaccinate. Type product Sample, batch 007 and an expiry date in the future. Or create your own check.';
  }else if(page==='reuse'){
   html=reuseMenu();actions=btn('Back to plan','options',true);
   hint='Reusing a session starts a fresh plan. Resume from Home to continue the original.';
@@ -743,7 +766,7 @@ function show(route){
   actions='<button id="chosen" data-to="check">Review selection</button>'+btn('Back','options',true);
   hint='For the rehearsal select 0017 and 17. Compare the colours before you continue.';
  }else if(page==='check'){
-  html=intro(3,'Check your list')+summary(draft)+(hasV(draft)?`<div class="bottle"><small>Product</small><b>${esc(draft.product)}</b><small>Batch</small><b>${esc(draft.batch)}</b></div><div class="card"><label class="checkline big"><input type="checkbox" id="bottleOk" ${draft.bottle?'checked':''}>I compared this with the bottle</label></div>`:'')+`<div class="card"><h3>${draft.tags.length} of 4 selected</h3>${draft.tags.map(x=>line(x,info[x],'rule')).join('')}</div>`;
+  html=intro(3,'Check your list')+summary(draft)+(hasV(draft)?`<div class="bottle"><small>Product</small><b>${esc(draft.product)}</b><small>Batch</small><b>${esc(draft.batch)}</b><small>Expiry</small><b class="${expired(draft.expiry)?'late':''}">${expiryText(draft.expiry)}</b></div>${expired(draft.expiry)?lateNote(draft.expiry):''}<div class="card"><label class="checkline big"><input type="checkbox" id="bottleOk" ${draft.bottle?'checked':''}>I compared this with the bottle</label></div>`:'')+`<div class="card"><h3>${draft.tags.length} of 4 selected</h3>${draft.tags.map(x=>line(x,info[x],'rule')).join('')}</div>`;
   const overlap=waiting.find(x=>x.camp===draft.camp&&x.tags.some(a=>draft.tags.includes(a)));
   if(overlap)html+='<div class="note">This list overlaps open session #'+overlap.id+'. Starting separately will keep both sets of records.'+link('Return to open sessions','sessions')+'</div>';
   actions=btn((overlap?'Start separately · ':'Start with ')+draft.tags.length+' cattle','start')+btn('Edit list','cattle',true);
@@ -842,17 +865,19 @@ function show(route){
 function bind(page){
  if(page==='options'){
   function update(){
-   if(draft.camp!==$('camp').value){draft.tags=[];if($('batch'))$('batch').value=$('product').value=''}
+   if(draft.camp!==$('camp').value){draft.tags=[];if($('batch'))for(const id of bottleInputs)$(id).value=''}
    draft.camp=$('camp').value;
-   const [product,batch]=[$('product')?.value.trim()||'',$('batch')?.value.trim()||''];
-   if(product!==draft.product||batch!==draft.batch)draft.bottle=false;
-   draft.product=product;draft.batch=batch;
-   $('choose').disabled=!draft.jobs.length||hasV(draft)&&!(draft.batch&&draft.product);
+   if($('product')){
+    const x=readBottle();
+    if(['product','batch','expiry'].some(k=>x[k]!==draft[k]))draft.bottle=false;
+    Object.assign(draft,x);
+   }
+   $('choose').disabled=!draft.jobs.length||hasV(draft)&&!(draft.batch&&draft.product&&draft.expiry);
    const similar=open().filter(s=>s.camp===draft.camp);
    $('match').innerHTML=similar.length?`<div class="note">${similar.length} already open in ${draft.camp}. ${link('See open sessions','sessions')}</div>`:'';
   }
   $('camp').onchange=update;
-  if($('batch'))$('batch').oninput=$('product').oninput=update;
+  if($('batch'))for(const id of bottleInputs)$(id).oninput=update;
   update();
  }
  if(page==='custom'){
@@ -931,7 +956,7 @@ $('screen').onclick=e=>{
   const j=catalogue().find(x=>x.id===t);
   if(action==='add'&&pos<0&&j)draft.jobs=sorted([...draft.jobs,j]);
   if(action==='remove'&&pos>=0)draft.jobs.splice(pos,1);
-  if(!hasV(draft)){draft.batch=draft.product='';draft.bottle=false}
+  if(!hasV(draft)){draft.batch=draft.product=draft.expiry='';draft.bottle=false}
   show('options');
  }else if(action==='copy'){
   const source=records.find(s=>s.id===Number(t));
@@ -957,7 +982,7 @@ $('screen').onclick=e=>{
  }else if(action==='selectAll'){
   draft.tags=draft.tags.length===roster.length?[]:roster.slice();show('cattle');
  }else if(action==='start'){
-  if(routeNow!=='check'||!draft.jobs.length||!draft.tags.length||hasV(draft)&&!(draft.batch&&draft.product&&draft.bottle))return;
+  if(routeNow!=='check'||!draft.jobs.length||!draft.tags.length||hasV(draft)&&!(draft.batch&&draft.product&&draft.expiry&&draft.bottle))return;
   lastClick=Date.now();
   enter({...structuredClone(draft),id:records.reduce((hi,s)=>Math.max(s.id,hi),0)+1,started:Date.now(),closed:false,results:{}});
  }else if(action==='resume'){
@@ -995,7 +1020,7 @@ $('screen').onclick=e=>{
   const y=scrollY;show('edit');window.scrollTo(0,y);
  }else if(action==='saveEdit'){
   const now=Date.now();
-  const next={...data,jobs:edit.jobs,product:edit.product,batch:edit.batch,changed:now,edits:[...(data.edits??[]),{at:now,text:editChanges().join(' ')}]};
+  const next={...data,jobs:edit.jobs,product:edit.product,batch:edit.batch,expiry:edit.expiry,changed:now,edits:[...(data.edits??[]),{at:now,text:editChanges().join(' ')}]};
   lastClick=now+350;
   if(use(next)){data=next;filter=false;query='';show('list')}
  }else if(action==='out'){

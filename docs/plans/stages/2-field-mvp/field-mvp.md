@@ -33,6 +33,7 @@ One commercial beef farm that has agreed to take part. The person at the crush r
 **Agreed by Gerrit on 22 December 2026**, from the [activity list](https://github.com/GerritSt/StockMan/blob/development/docs/research/livestock-activities.md). This sets the scope and does not approve building.
 
 - **From Alpha:** weigh and vaccinate. Record the vaccine's expiry date with the product and batch.
+- **Straight after Alpha:** print a finished session or save it as Word, next to Excel. The [design](../../../design/brief.md#when-something-goes-wrong-or-changes) is agreed.
 - **New:** check ear tags, inspect an animal (such as hooves, eyes or udder) and score body condition. These only add information, so custom forms can hold them.
 
 ## What it leaves out

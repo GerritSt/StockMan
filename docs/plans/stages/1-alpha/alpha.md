@@ -40,7 +40,7 @@ A new activity in Alpha changes the agreed checks, so it needs Gerrit's decision
 
 ## What it leaves out
 
-Real farm data, sign-up, a second phone, shared records, store upload, speed targets, broader herd management, movements and dashboards.
+Printing and Word, which follow straight after Alpha. The vaccine's expiry date, which comes with the field MVP. Real farm data, sign-up, a second phone, shared records, store upload, speed targets, broader herd management, movements and dashboards.
 
 ## Before it starts
 
