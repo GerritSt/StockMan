@@ -8,7 +8,7 @@ share: true
 
 # StockMan release stages and testing
 
-**First goal — Alpha v1.0.0.** Gerrit and Ignus will test one complete session in Demo with invented cattle. Alpha includes internal testing. A local install is enough for this rehearsal. No store upload, second phone, live register, sign-up, shared sync, performance target or wider feature is required for this stop. The [roadmap](roadmap.md) keeps those later requirements. The product remains in the factory Build stage while each release cycles through its own phases.
+**First goal — Alpha v1.0.0.** Gerrit and Ignus will test one complete session in Demo with invented cattle. Alpha includes internal testing. A local install is enough for this rehearsal. No store upload, second phone, live register, sign-up, shared sync, performance target or wider feature is required for this stop. The [roadmap](roadmap.md#what-each-stage-must-prove) explains what each audience should be able to do and which decisions follow. The product remains in the factory Build stage while each release cycles through its own phases.
 
 ## First rehearsal
 
