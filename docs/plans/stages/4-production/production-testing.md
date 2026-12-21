@@ -19,6 +19,8 @@ updated: 2026-12-22
 | 5 · Small first group | Release to a small share of customers. | Failures and support requests have been reviewed. |
 | 6 · Wider release | Open access in further steps. | Gerrit approves each one. |
 
+**Deaths and sales** need their own check in step 1. Record one death and one sale. Both animals must drop off the next session's list and keep their history. Loading the farm's spreadsheet again must not bring them back.
+
 **Pause immediately** for lost data, wrong animals, exposed records or false treatments.
 
 ## Store checklist

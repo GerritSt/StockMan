@@ -10,7 +10,7 @@ updated: 2026-12-22
 
 **Can a new customer start, finish and get help through the public product?** Production is the first version anyone can install and rely on.
 
-**Agreed.** Production follows Beta and needs Gerrit's separate approval for the exact build and platform. **Proposed.** Everything else on this page.
+**Agreed.** Production follows Beta and needs Gerrit's separate approval for the exact build and platform. Recording deaths and sales belongs in this stage, decided on 22 December 2026. **Proposed.** Everything else on this page.
 
 ## Who it is for
 
@@ -29,12 +29,14 @@ Everything Beta does, and the following.
 ## Activities
 
 - **Proposed now:** the activities proven in Beta.
+- **Decided by Gerrit on 22 December 2026:** record a death, and sell an animal, including sending it to slaughter. Animals that have left drop off the list, so a session shows fewer cattle as missing when they are not. This sets the scope and does not approve building.
 - **Others:** none chosen yet. Add one here when Gerrit assigns it to this stage.
-- **After the first public release:** [group movements](../../../adr/0004-group-movements.md) and [family trees](../../../adr/0005-cattle-parentage.md) are agreed for the product. The proposal is that they need not delay a focused launch.
+- **After the first public release, same decision:** births, purchases and moves. Until then new calves and moves still come from the spreadsheet.
+- **Already agreed for the product:** [group movements](../../../adr/0004-group-movements.md) follow with moves. [Family trees](../../../adr/0005-cattle-parentage.md) have no decided stage. The proposal is that they need not delay the launch.
 
 ## What it leaves out of the first release
 
-Wider livestock modules, forecasting and connections to scales or readers. They stay on the [later list](../../product-experience.md#nice-to-haves).
+Births, purchases and moves come after launch. Wider livestock modules, forecasting and connections to scales or readers stay on the [later list](../../product-experience.md#nice-to-haves).
 
 ## Before it starts
 
