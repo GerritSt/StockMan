@@ -2,7 +2,7 @@
 title: StockMan release stages and testing
 summary: Follow Alpha v1.0.0 from design through a two-person phone rehearsal and decide when to widen testing.
 status: agreed
-updated: 2026-12-21
+updated: 2026-12-22
 share: true
 ---
 
@@ -12,15 +12,7 @@ share: true
 
 ## First rehearsal
 
-Use the [Alpha screen flow and expected workbook](../design/brief.md). The [Home design](../design/brief.md#contextual-home) proposes a shorter route to the same setup and saved session. Use Activities in the current Flutter Demo. The study is separate from the app. The Demo build remains the subject of all eight checks.
-
-1. Note the exact Demo artifact, phone, OS and tester. Start with a confirmed list in Sample Farm. Use a disposable dataset. Check the two text tags 0017 and 17 side by side.
-2. Select 0017. Enter 348.5 kg. Check the exact tag and value on Save. Try a rapid second tap. Stay on 0017 with the saved kg, vaccination outstanding and Next animal available. Verify one weight and no dose.
-3. Leave vaccination outstanding. Close the app, disconnect and reopen. Find 0017 and the saved weight. Show the remaining job. Use Next animal. Enter 312 kg for 17 and skip vaccination with the reason Needs review.
-4. Return to 0017. Open vaccination and confirm one Sample dose with batch 007. Reopen and check the result. Export to a separate workbook, compare tag text, order, weight, dose, batch and skip against the known answers. Leave the original intact.
-5. Record A1–A8 in order from the live scorecard. Note friction and how long it took. Record failed steps and stop on lost or incorrect records. A reasonable improvement that does not fail a check goes in [future opportunities](product-experience.md#nice-to-haves).
-
-The two existing proposals cover weight confirmation and an automated restart/export regression. Writing a focused regression belongs to development. The device rehearsal belongs to testing. Both proposals await separate implementation approval. No new feature or background task is implied.
+The five steps are in [how Alpha is tested](stages/1-alpha/alpha-testing.md#first-rehearsal). This page covers the procedure that every stage follows.
 
 ## Release stages and stop rules
 
@@ -28,10 +20,10 @@ Use `node tools/team.mjs readiness` for the current integration branch. The boar
 
 | Stage | Audience and decision before widening access | Example candidate tag |
 | --- | --- | --- |
-| alpha | Internal testers complete the agreed rehearsal on sample data. | `v1.0.0-alpha.1` |
-| mvp | A supervised pilot proves the core job, safety, access and recovery. | `v1.0.0-mvp.1` |
-| beta | Independent invitees complete the job without assistance. Confirm upgrades and support. | `v1.0.0-beta.1` |
-| production | Public release after operational, privacy and distribution checks and separate approval. | `v1.0.0-rc.1`, then `v1.0.0` |
+| [alpha](stages/1-alpha/alpha.md) | Internal testers complete the agreed rehearsal on sample data. | `v1.0.0-alpha.1` |
+| [mvp](stages/2-field-mvp/field-mvp.md) | A supervised pilot proves the core job, safety, access and recovery. | `v1.0.0-mvp.1` |
+| [beta](stages/3-beta/beta.md) | Invited farms, then anyone through the store test channels, complete the job without assistance. Confirm privacy, recovery, upgrades and support before opening to the public. | `v1.0.0-beta.1` |
+| [production](stages/4-production/production.md) | Finished store release after operational, privacy and distribution checks and separate approval. | `v1.0.0-rc.1`, then `v1.0.0` |
 
 Each stage repeats the following cycle. Use an ordinary reviewed milestone change for the record. Only Gerrit can approve scope changes, phase transitions and promotion. Treat missing or stale evidence as unverified.
 
@@ -50,4 +42,4 @@ The first target is **Alpha v1.0.0**. The Flutter project currently declares `1.
 
 Use a fresh `test/<candidate>` branch at the approved SHA to run full CI before tagging, or run it on an authorised candidate tag. Check the exact revision and CI results. Never rebuild silently under a tested ID. Keep Demo and live data isolated. Test an update over the previous compatible install with an outstanding job, a fresh install and recovery from a failed upgrade using synthetic data. Reconcile tags, pending work and exports. If identities or signing differ, use a separate installation. Do not assume an in-place upgrade or uninstall a device with pending work.
 
-At the end of Alpha, review the failed checks, remaining risks and observations together. Gerrit approves a new scope for the field MVP before development resumes. The [seven pilot stories](../product/prd.md), [field scorecard](product-experience.md#when-the-mvp-is-ready) and [roadmap](roadmap.md) define the remaining evidence. Accepting an Alpha never grants access to live records.
+At the end of Alpha, review the failed checks, remaining risks and observations together. Gerrit approves a new scope for the field MVP before development resumes. The [seven pilot stories](../product/prd.md), [field scorecard](stages/2-field-mvp/field-mvp-testing.md#field-scorecard) and [roadmap](roadmap.md) define the remaining evidence. Accepting an Alpha never grants access to live records.
