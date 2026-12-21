@@ -10,7 +10,7 @@ updated: 2026-12-21
 
 **Agreed on 21 December 2026.** Gerrit chose the core recording experience for Alpha. After saving 348.5 kg, stay on **0017**. Show vaccination as **Outstanding** and offer **Next animal**. The operator decides whether to open vaccination or leave it outstanding. A later visit must preserve the saved weight.
 
-**For review.** The wording, layout, return to the same summary on reopening, second weight and skip example below are proposed details. The [clickable study](mockups/alpha-session.html) covers the Alpha recording flow. Open the file locally in a browser. It stores fictional entries in this browser, simulates restarting and previews workbook rows. Reset study clears only those entries. The Flutter app is the place to verify persistence and the real Excel file. The [existing preview](mockups/README.md) stays separate.
+**For review.** The return to the same summary on reopening, second weight and skip example below are proposed details. The [clickable study](mockups/alpha-session.html) covers the Alpha recording flow. Open the file locally in a browser. It stores fictional entries in this browser, simulates restarting and previews workbook rows. Reset study clears only those entries. The Flutter app is the place to verify persistence and the real Excel file. The [existing preview](mockups/README.md) stays separate.
 
 ## Contextual Home
 
@@ -78,6 +78,19 @@ Use StockMan's existing Herdbook colours, cream cards, bold tag numbers and larg
 | Finish | Return to **0017**. Open vaccination, check **Sample · 007** and explicitly confirm once. Reopen. Review the counts and export an Excel copy before locking anything. |
 
 **Why pause on the tag?** Opening the next confirmation automatically saves a tap but puts a different action in reach of a repeated tap. Returning straight to the list hides the remaining job. The chosen summary keeps both choices visible. Do not show “All activities accounted for” just because no form is open.
+
+### Recording screens agreed
+
+**Decided with Gerrit · 21 and 22 December 2026** after trying the revised study.
+
+- **Job list first.** Picking an animal shows its jobs. Selecting never records anything.
+- **Save above the keypad.** Keep the tag, value and Save in the upper half of the phone while weighing. The keypad height still needs a check on the test phone.
+- **Mark every job.** Show a green tick with Weighed or Vaccinated, an amber dash with the reason for a skip and an empty circle while outstanding. Use the words as well as the colours, in the cattle list and session review. The animal's own list numbers its outstanding jobs.
+- **Outstanding cattle first.** List finished cattle below. A search still puts the exact tag first. The workbook keeps the confirmed roster order.
+- **Three setup steps.** Keep the final check for a wrong batch or animal. Keep the button to continue in view.
+- **One name for closing.** Use Finish session throughout. Say Confirm 1 dose for 0017 and Record skip for 17.
+
+The Flutter app does not have these screens yet. This agreement covers the design and does not approve either build task.
 
 ## Known answers for one rehearsal
 
