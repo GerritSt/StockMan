@@ -9,12 +9,12 @@ Open [alpha-session.html](alpha-session.html) locally to try the [two-animal des
 ### Try a custom inspection
 
 1. Choose **Start new session**. Tap **Weigh** and **Vaccinate**, then type product Sample and batch 007.
-2. Choose **Create custom activity**. Name it **Inspect hooves**. Add a required choice for Condition (OK, Recheck), an optional choice for Which hoof? and an optional note for Observation. Move the activity above Vaccinate.
+2. Choose **Create custom activity**. Name it **Inspect hooves**. Add a required choice for Condition (OK, Recheck), an optional choice for Which hoof? and an optional note for Observation.
 3. Select 0017 and 17. On 0017 save 348.5 kg, fill in the inspection below it and save the form once. Return Home. Expect 2/6 jobs and no finished animal.
-4. Resume to check vaccination is still outstanding. Pause, start a new session and choose **Reuse activities**. Check the same order appears with no cattle selected, no results and no batch selected.
+4. Resume to check vaccination is still outstanding. Pause, start a new session and choose **Reuse activities**. Check the same activities appear with no cattle selected, no results and no batch selected.
 
 ### Try what can go wrong
 
-The bar below the phone has **Phone Back** and **Fail next save**. Save 9999 kg for 0017 and correct it to 348.5. Open **Edit** in the session, remove an activity that has a result and add another. Finish or discard the session from Review.
+The bar below the phone has **Phone Back** and **Fail next save**. Save 9999 kg for 0017 and correct it to 348.5. Open **Edit** in the session, remove an activity that has a result and add another. Finish the session from Review, then try Print, Excel and Word. Or discard it.
 
 For the original Alpha rehearsal select just Weigh and Vaccinate. See the [expected four rows](../brief.md#known-answers-for-one-rehearsal).

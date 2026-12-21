@@ -205,6 +205,19 @@ table{table-layout:fixed}
 .bottle b{font-size:25px;line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
 .bottle small{font-size:13px}
 .checkline.big{min-height:52px;font-size:16px;margin:0}
+.toggle:hover{background:#f7f5e4}
+.seq.wait{background:transparent;border:2px solid #8c8469}
+.way{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--paper);color:var(--ink);border:1px solid #82936c;border-radius:14px;padding:12px 14px;margin:0 0 9px;min-height:68px}
+.way:hover{background:#f7f5e4}
+.way b,.way small{display:block}
+.way small{font-weight:400;font-size:13px;line-height:1.35;margin-top:2px}
+.way span{flex:1;min-width:0}
+.way .was{color:#365820;font-weight:650}
+.sheetPage{background:#fff;border:1px solid #cfc5b0;box-shadow:0 3px 10px #40341822;padding:18px 14px;margin:0 0 12px;overflow-x:auto;color:#111}
+.sheetPage h3{font-size:18px;margin:0 0 2px}
+.sheetPage p{font-size:13px;color:#333;margin:2px 0}
+.sheetPage table{table-layout:auto;font-size:12.5px;margin-top:10px;min-width:max(100%,var(--w))}
+.sheetPage td,.sheetPage th,.sheetPage tr:last-child td{border:1px solid #999;padding:6px}
 .system{border:2px dashed #948567;background:#fff;border-radius:14px;padding:14px;display:grid;gap:10px}
 .file{font-weight:700;overflow-wrap:anywhere}
 #leave{margin-top:10px}
@@ -218,7 +231,7 @@ table{table-layout:fixed}
 <div class="word"><svg class="mark"><use href="#horns"/></svg>StockMan</div>
 <div class="kicker">Alpha v1.0.0 &nbsp; / &nbsp; Interaction study</div>
 <h1>One animal.<br>Several jobs.</h1>
-<p>Pick activities in the order you work. Add a custom form, then try recording each result independently.</p>
+<p>Pick the activities for today. Record each result on its own, then finish and print or export the session.</p>
 <ol id="steps"></ol>
 <small>Fictional cattle · This study runs on this device.<br>It does not change the Flutter app or a farm register.</small>
 </aside>
@@ -254,7 +267,10 @@ const descriptions={weight:'Weight in kg',vaccine:'Product, batch and dose',choi
 const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const customId=id=>/^custom-[1-9][0-9]*$/.test(id);
 let library=[],reuseId=null;
-const catalogue=()=>[...builtins,...library];
+// One fixed order everywhere: quick checks first, a dose last.
+const rank=j=>j.kind==='weight'?0:j.kind==='choice'?1:j.kind==='vaccine'?1e6:1+Number(j.id.slice(7));
+const sorted=js=>[...js].sort((a,b)=>rank(a)-rank(b));
+const catalogue=()=>sorted([...builtins,...library]);
 // Sessions saved by the earlier study used the fixed product Sample.
 const bottle=s=>esc(s.product||'Sample')+' · '+esc(s.batch);
 const clock=ms=>new Date(ms).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
@@ -368,7 +384,7 @@ const intro=(n,title)=>`<div class="headrow"><span class="kicker">New session ·
 function card(s,main=false){
  const count=left(s),size=s.tags.length,c=counts(s);
  const recent=s.last?'Last saved · '+s.last+' · '+lastEntry(s):'No results recorded';
- const action=s.closed?'View results':count?'Resume session':'Review results';
+ const action=s.closed?'View results':count?'Resume session':'Review and finish';
  return `<div class="card session ${main?'primary':''}">
  <div class="line"><h3>${s.camp}</h3><small>Started ${stamp(s)} · #${s.id}</small></div>
  <p><b>${title(s)}</b>${hasV(s)?' · '+bottle(s):''}</p>
@@ -413,20 +429,18 @@ function editChanges(){
  }
  for(const j of data.jobs)if(!edit.jobs.some(x=>x.id===j.id))out.push('Removed '+j.name+'. Nothing was recorded for it.');
  if(bottleChanged()&&data.jobs.some(j=>j.kind==='vaccine'))out.push('Changed the vaccine from '+(data.product||'Sample')+' · '+data.batch+' to '+edit.product+' · '+edit.batch+'. No dose was recorded with the old one.');
- const kept=xs=>xs.filter(j=>!j.stopped).map(j=>j.id),a=kept(data.jobs),b=kept(edit.jobs),both=x=>a.includes(x)&&b.includes(x);
- if(a.filter(both).join()!==b.filter(both).join())out.push('Changed the order.');
  return out;
 }
 function editor(){
- const on=edit.jobs.filter(j=>!j.stopped),off=edit.jobs.filter(j=>j.stopped),rest=catalogue().filter(j=>!edit.jobs.some(x=>x.id===j.id));
+ const on=edit.jobs.filter(j=>!j.stopped);
  const n=j=>savedFor(j)?savedFor(j)+' of '+data.tags.length+' recorded':'Nothing recorded yet';
  return `<div class="headrow"><span class="kicker">Session #${data.id} · ${data.camp}</span>${link('Cancel','list')}</div><h2>Edit activities</h2>
  <p>Changes apply to all ${data.tags.length} cattle. Results you saved stay in this session, even if you remove the activity.</p>
- ${on.map((j,i)=>`<div class="job selected"><span class="seq">${i+1}</span><div><b>${esc(j.name)}</b><small>${n(j)}</small></div>
- ${i?`<button class="control" aria-label="Move ${esc(j.name)} up" data-to="editUp:${j.id}">↑</button>`:''}
- <button class="control" aria-label="Remove ${esc(j.name)}" data-to="editOff:${j.id}">×</button></div>`).join('')||'<div class="note">Choose at least one activity.</div>'}
- ${off.map(j=>`<div class="job selected skipped"><span class="seq skipped">–</span><div><b>${esc(j.name)}</b><small>Removed · ${savedFor(j)} saved ${savedFor(j)===1?'result':'results'} kept</small></div><button class="link fix" data-to="editOn:${j.id}">Put back</button></div>`).join('')}
- ${rest.map(j=>`<button class="job add" data-to="editAdd:${j.id}"><span class="seq">+</span><span><b>${esc(j.name)}</b><small>${j.kind==='form'?j.fields.length+' fields · Custom':descriptions[j.kind]}</small></span></button>`).join('')}
+ ${catalogue().map(c=>{
+  const j=edit.jobs.find(x=>x.id===c.id),gone=j?.stopped,k=j?savedFor(j):0;
+  return `<button class="job toggle ${j?'selected':'add'} ${gone?'skipped':''}" aria-pressed="${!!j&&!gone}" data-to="${gone?'editOn':j?'editOff':'editAdd'}:${c.id}"><span class="seq ${gone?'skipped':''}">${gone?'–':j?'✓':'+'}</span><span><b>${esc(c.name)}</b><small>${gone?'Removed · '+count(k,'saved result')+' kept':j?n(j):c.kind==='form'?c.fields.length+' fields · Custom':descriptions[c.kind]}</small></span>${gone?'<span class="link">Put back</span>':''}</button>`;
+ }).join('')}
+ ${on.length?'':'<div class="note">Choose at least one activity.</div>'}
  <button class="create" data-to="custom">+ Create custom activity</button>
  ${editV()?everDosed()?`<div class="card"><h3>Vaccine bottle</h3>${line('Product',esc(edit.product))}${line('Batch',esc(edit.batch),'rule')}<small>Doses are saved with this batch, so it cannot change here. Start a separate session for another bottle.</small></div>`:
  `<div class="card"><h3>Vaccine bottle</h3><label for="product">Product, as printed</label><input id="product" class="field" value="${esc(edit.product)}" maxlength="60" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
@@ -450,17 +464,12 @@ function bindEdit(){
  update();
 }
 function options(){
- const order=draft.jobs;
- const rest=catalogue().filter(j=>!order.some(x=>x.id===j.id));
+ const picked=j=>draft.jobs.some(x=>x.id===j.id);
  return `<label for="camp">Sample Farm · Camp</label>
  <select class="field" id="camp">${camps.map(c=>`<option ${draft.camp===c?'selected':''}>${c}</option>`).join('')}</select>
- <div class="headrow"><h3>Activities · ${order.length}</h3>${records.length?link('Reuse activities','reuse'):'<small>Tap in work order</small>'}</div>
- ${reuseId?'<div class="note">Activities from #'+reuseId+'. Check the order and enter fresh details.</div>':''}
- ${order.map((j,i)=>`<div class="job selected">
- <span class="seq">${i+1}</span><div><b>${esc(j.name)}</b><small>${j.kind==="form"?j.fields.length+" fields · Custom":descriptions[j.kind]}</small></div>
- ${i>0?`<button class="control" title="Move up" aria-label="Move ${esc(j.name)} up" data-to="up:${j.id}">↑</button>`:''}
- <button class="control" aria-label="Remove ${esc(j.name)}" data-to="remove:${j.id}">×</button></div>`).join('')}
- ${rest.map(j=>`<button class="job add" data-to="add:${j.id}"><span class="seq">+</span><span><b>${esc(j.name)}</b><small>${j.kind==="form"?j.fields.length+" fields · Custom":descriptions[j.kind]}</small></span></button>`).join('')}
+ <div class="headrow"><h3>Activities · ${draft.jobs.length}</h3>${records.length?link('Reuse activities','reuse'):'<small>Tap to choose</small>'}</div>
+ ${reuseId?'<div class="note">Activities from #'+reuseId+'. Check them and enter fresh details.</div>':''}
+ ${catalogue().map(j=>`<button class="job toggle ${picked(j)?'selected':'add'}" aria-pressed="${picked(j)}" data-to="${picked(j)?'remove':'add'}:${j.id}"><span class="seq">${picked(j)?'✓':'+'}</span><span><b>${esc(j.name)}</b><small>${j.kind==="form"?j.fields.length+" fields · Custom":descriptions[j.kind]}</small></span></button>`).join('')}
  <button class="create" data-to="custom">+ Create custom activity</button>
  ${hasV(draft)?`<div class="card"><h3>Vaccine bottle</h3>
  <label for="product">Product, as printed</label><input id="product" class="field" value="${esc(draft.product)}" maxlength="60" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
@@ -550,7 +559,7 @@ function fieldSummary(j,values){
   (f.kind==='tick'?'Confirmed':esc(values[f.id]))+(f.kind==='number'?' '+esc(f.unit):'')).join('<br>');
 }
 function reuseMenu(){
- return '<div class="kicker">New session</div><h2>Reuse activities</h2><p>Copy only the activities and their order. Choose your cattle and batch again.</p>'+
+ return '<div class="kicker">New session</div><h2>Reuse activities</h2><p>Copy only the activities. Choose your cattle and batch again.</p>'+
  records.map(s=>`<button class="pick" data-to="copy:${s.id}"><span><b>${title(s)}</b><small>${s.camp} · ${stamp(s)} · #${s.id}</small></span><span style="margin-left:auto">›</span></button>`).join('');
 }
 function rosterPick(){
@@ -574,11 +583,11 @@ function activitySummary(s,t){
   const r=getResult(s,t,j);
   // Everything except a dose is ready to fill in. A dose needs its own deliberate step.
   if(!r&&!s.closed&&j.kind!=='vaccine')return `<div class="entryCard" data-job="${j.id}">
-   <div class="headrow"><span class="seq">${i+1}</span><b>${esc(j.name)}${j.kind==='weight'?' · kg':''}</b><button class="link" data-to="skip:${t}:${j.id}" aria-label="Skip ${esc(j.name)}">Skip</button></div>
+   <div class="headrow"><span class="seq wait" aria-hidden="true"></span><b>${esc(j.name)}${j.kind==='weight'?' · kg':''}</b><button class="link" data-to="skip:${t}:${j.id}" aria-label="Skip ${esc(j.name)}">Skip</button></div>
    ${entryFields(j)}<button class="saveJob" id="save-${j.id}" data-to="save:${t}:${j.id}"></button></div>`;
   const caption=(customId(j.id)?'<small>Custom observation</small>':'')+(j.stopped?'<small>Activity removed · result kept</small>':'');
   return `<div class="job ${r?'selected':''} ${r?.skip?'skipped':''} ${r&&held[j.id]?'held':''} ${j.kind==='form'?'long':''}" ${r&&held[j.id]?`style="min-height:${held[j.id]}px"`:''}>
-   <span class="seq ${r?.skip?'skipped':''}">${r?r.skip?'–':'✓':i+1}</span>
+   <span class="seq ${r?r.skip?'skipped':'':'wait'}" aria-hidden="true">${r?r.skip?'–':'✓':''}</span>
    <div><b>${esc(j.name)}</b>${caption}<small class="val">${describe(s,t,j)}</small>${r?`<small>${r.was?'Was '+wasText(s,j,r)+'<br>':''}Saved on this device${r.at?' · '+clock(r.at):''}</small>`:''}
    ${!r&&j.kind==='vaccine'?'<small>'+bottle(s)+'</small>':''}</div>
    ${r&&!s.closed&&!(r.skip&&j.stopped)?`<button class="link fix" data-to="${r.skip?j.kind==='vaccine'?'input':'correct':j.kind==='vaccine'?'skip':'correct'}:${t}:${j.id}" aria-label="${r.skip?'Do '+esc(j.name)+' now':'Correct '+esc(j.name)}">${r.skip?'Do now':'Correct'}</button>`:''}
@@ -651,10 +660,28 @@ function tally(s){
  }).join('')+line('Cattle needing work',left(s),'rule')+'</div>';
 }
 // Each export gets its own number, so an earlier copy is never replaced.
-const fileName=(s,shift=0)=>{const d=new Date(s.started),two=n=>String(n).padStart(2,'0');return `StockMan-${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}-${s.camp}-${s.id}-copy${(s.copies??0)+1+shift}.xlsx`};
+const ways={
+ print:{name:'Print',note:'One row per animal on paper.',window:'print',done:'Sent to the printer',past:'Printed',fail:'Nothing was printed.'},
+ xlsx:{name:'Excel',note:'One row per animal and activity, for your own workbook.',window:'save',done:'Excel copy saved',past:'Saved',fail:'The Excel copy was not saved.'},
+ docx:{name:'Word',note:'The printed page as a document you can edit.',window:'save',done:'Word copy saved',past:'Saved',fail:'The Word copy was not saved.'}
+};
+const fileName=(s,ext,shift=0)=>{const d=new Date(s.started),two=n=>String(n).padStart(2,'0');return `StockMan-${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}-${s.camp}-${s.id}-copy${(s.copies??0)+1+shift}.${ext}`};
+function paper(s){
+ const c=counts(s),cols=s.jobs,open=c.all-c.done-c.skipped;
+ const cell=(t,j)=>{
+  const r=getResult(s,t,j);
+  if(!r)return j.stopped?'':'Outstanding';
+  return (r.skip?'Skipped: '+esc(r.skip):j.kind==='vaccine'?'1 dose':describe(s,t,j))+(r.was?' *':'');
+ };
+ const changed=s.tags.some(t=>cols.some(j=>getResult(s,t,j)?.was));
+ return `<div class="sheetPage" style="--w:${70+cols.length*85}px"><h3>Sample Farm · ${s.camp}</h3><p>${title(s)}</p><p>${new Date(s.started).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})} · Recorded by Johan · Session #${s.id}</p>
+ ${cols.some(j=>j.kind==='vaccine')?`<p>Vaccine: ${bottle(s)}</p>`:''}<p>${s.tags.length} cattle · ${c.done} jobs done · ${c.skipped} skipped · ${open} outstanding</p>
+ <table><thead><tr><th>Tag</th>${cols.map(j=>'<th>'+esc(j.name)+(j.stopped?' (removed)':'')+'</th>').join('')}</tr></thead><tbody>${s.tags.map(t=>`<tr><td>${t}</td>${cols.map(j=>'<td>'+cell(t,j)+'</td>').join('')}</tr>`).join('')}</tbody></table>
+ ${changed?'<p>* Corrected. The first entry is in the Excel copy.</p>':''}${s.closed?'':'<p><b>Not finished.</b> This session is still open.</p>'}</div>`;
+}
 const rowCount=s=>s.tags.reduce((n,t)=>n+shown(s,t).length,0);
 function sheet(s){
- const rows=s.tags.flatMap(t=>shown(s,t).map(j=>`<tr><td>${t}</td><td>${esc(j.name)}${customId(j.id)?'<br><small>Custom</small>':''}</td><td>${describe(s,t,j)}${getResult(s,t,j)?.was?'<br><small>Corrected</small>':''}${j.stopped?'<br><small>Activity removed</small>':''}</td></tr>`));
+ const rows=s.tags.flatMap(t=>shown(s,t).map(j=>`<tr><td>${t}</td><td>${esc(j.name)}${customId(j.id)?'<br><small>Custom</small>':''}</td><td>${describe(s,t,j)}${getResult(s,t,j)?.was?'<br><small>Corrected · '+wasText(s,j,getResult(s,t,j))+'</small>':''}${j.stopped?'<br><small>Activity removed</small>':''}</td></tr>`));
  return '<div class="card"><table><thead><tr><th style="width:23%">Tag</th><th>Activity</th><th>Result</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div><small>Study preview · No Excel file is created.</small>';
 }
 function show(route){
@@ -703,7 +730,7 @@ function show(route){
  }else if(page==='options'){
   html=intro(1,'Plan your session')+options();
   actions='<button id="choose" data-to="cattle">Choose cattle</button>';
-  hint='Tap Weigh, then Vaccinate. Type product Sample and batch 007 for the rehearsal. Or create your own check.';
+  hint='Choose Weigh and Vaccinate. Type product Sample and batch 007 for the rehearsal. Or create your own check.';
  }else if(page==='reuse'){
   html=reuseMenu();actions=btn('Back to plan','options',true);
   hint='Reusing a session starts a fresh plan. Resume from Home to continue the original.';
@@ -726,7 +753,7 @@ function show(route){
   <div class="note">${left(s)} of ${s.tags.length} cattle need work · Saved here${s.last?'<br>Last saved · Tag '+s.last:''}</div>
   <label for="find">Find tag</label><input class="field" type="search" placeholder="Enter ear tag" id="find" autocomplete="off">
   <div class="headrow"><b class="mini">${filter?'Outstanding only':'All cattle'}</b>${link(filter?'Show all cattle':'Only outstanding','filter')}</div><div id="animals"></div>`;
-  actions=btn('Review session','review',left(s)>0);
+  actions=btn(left(s)?'Review session':'Review and finish','review',left(s)>0);
   hint=s.resumed?'Check the tag again. Nothing is recorded until you choose an animal and save.':'Search for 17. Choose 0017 by its blue tag.';
  }else if(page==='discardSession'){
   const n=s.tags.reduce((k,t)=>k+s.jobs.filter(j=>getResult(s,t,j)).length,0);
@@ -741,7 +768,7 @@ function show(route){
   if(num(s,t)){
    html+='<small>Save each job on its own. Moving on leaves the rest outstanding.</small>';
    actions=btn('Next animal','list',true);
-  }else actions=left(s)?btn('Next animal','list'):btn('Review session','review')+btn('Back to list','list',true);
+  }else actions=left(s)?btn('Next animal','list'):btn('Review and finish','review')+btn('Back to list','list',true);
   actions+=link('Pause and go Home','home');
   hint=s.results[t]?.weight&&num(s,t)?'Try Simulate restart. Other activities remain outstanding.':'Each Save records one job for this tag. A dose always needs its own step.';
  }else if(page==='input'||page==='skip'||page==='correct'){
@@ -763,31 +790,37 @@ function show(route){
    actions=`<button id="save" data-to="save:${t}:${jobId}">Confirm 1 dose for ${t}</button>`+'<div class="row">'+link('Skip with reason','skip:'+t+':'+jobId)+link('All jobs for '+t,'animal:'+t)+'</div>';
   }
   hint=prior?'The old result is kept with your reason.':'Check the tag. Saving will leave the other results unchanged.';
- }else if(['review','sheet','lock','export','saving','exported'].includes(page)){
-  html=caption(page==='review'?s.closed?'Finished session':'Review session':page==='lock'?'Finish session?':page==='sheet'?'Activities sheet':'Export Excel copy')+(page==='review'||page==='sheet'||page==='lock'?tally(s):'');
-  const c=counts(s),open=c.all-c.done-c.skipped,stale=s.exported&&s.changed>s.exported;
+ }else if(['review','sheet','paper','lock','export','saving','exported'].includes(page)){
+  html=caption(page==='review'?s.closed?'Finished session':'Review session':page==='lock'?'Finish session?':page==='sheet'?'Excel rows':page==='paper'?'Printed page':s.closed?'Session finished':'Export without finishing')+(page==='review'||page==='lock'?tally(s):'');
+  const c=counts(s),open=c.all-c.done-c.skipped,latest=Math.max(0,...Object.values(s.out??{})),stale=latest&&s.changed>latest,way=ways[t];
   if(page==='review'){
    if(s.edits?.length)html+='<div class="card"><h3>Changes to this session</h3>'+s.edits.map(x=>'<small>'+clock(x.at)+' · '+esc(x.text)+'</small>').join('<br>')+'</div>';
    if(!s.closed)html+=s.tags.map(tile).join('');
-   if(s.exported)html+='<div class="note">'+(stale?'Results changed after the last export at '+clock(s.exported)+'. Export again for a current copy.':'Exported at '+clock(s.exported)+' · Up to date')+'</div>';
-   actions=btn('Export Excel copy','export')+btn('Preview the sheet','sheet',true)+(!s.closed&&!left(s)?btn('Finish session','lock',true):'')+(!s.closed?link('Back to list','list')+link('Edit activities','edit')+link('Discard session','discardSession'):'')+link('Home','home');
+   if(stale)html+='<div class="note">Results changed after the last copy at '+clock(latest)+'. Make a new copy when you finish.</div>';
+   actions=s.closed?btn('Print or export','export')+link('Home','home'):
+    (left(s)?`<button data-to="outstanding">Continue · ${left(s)} cattle outstanding</button>`:btn('Finish session','lock'))+'<div class="row">'+link('Back to list','list')+link('Edit activities','edit')+'</div><div class="row">'+link('Export without finishing','export')+link('Discard session','discardSession')+'</div>'+link('Home','home');
   }else if(page==='lock'){
-   html+=removed(s).map(j=>`<div class="card"><h3>${esc(j.name)} was removed</h3><small>${count(saved(s,j),'result')} still saved: ${s.tags.filter(t=>getResult(s,t,j)).map(t=>t+' · '+describe(s,t,j)).join(', ')}</small><div class="choices"><label><input type="radio" name="end-${j.id}" value="keep">Keep. It really happened</label><label><input type="radio" name="end-${j.id}" value="drop">Discard. It was a mistake</label></div></div>`).join('')+'<p>Finishing makes these results read-only. You can still open and export them.</p>';
+   html+=removed(s).map(j=>`<div class="card"><h3>${esc(j.name)} was removed</h3><small>${count(saved(s,j),'result')} still saved: ${s.tags.filter(t=>getResult(s,t,j)).map(t=>t+' · '+describe(s,t,j)).join(', ')}</small><div class="choices"><label><input type="radio" name="end-${j.id}" value="keep">Keep. It really happened</label><label><input type="radio" name="end-${j.id}" value="drop">Discard. It was a mistake</label></div></div>`).join('')+'<p>Finishing makes these results read-only. You can print or export them next.</p>';
    actions='<button id="finish" data-to="finish">Finish session</button>'+btn('Keep open','review',true);
   }else if(page==='export'){
-   html+=`<div class="card"><small>File name</small><div class="file">${fileName(s)}</div>${line('Rows',rowCount(s),'rule')}${line('Done',c.done)}${line('Skipped',c.skipped)}${line('Outstanding',open)}</div>`+
-    (open?'<div class="note">'+open+' outstanding '+(open===1?'job':'jobs')+' will be marked Outstanding in the file.</div>':'')+'<p>This makes a new file. Your own workbook and any earlier exports stay as they are. Keep the file private.</p>';
-   actions=btn('Choose where to save','saving')+link('Back to review','review');
+   html+=(s.closed?'<div class="note"><b>✓ Finished and saved on this device.</b><br>'+c.done+' done · '+c.skipped+' skipped. Nothing can change now.</div>':open?'<div class="note">'+count(open,'job')+' will show as Outstanding. The session stays open.</div>':'')+
+    Object.entries(ways).map(([k,w])=>`<button class="way" data-to="saving:${k}"><span><b>${w.name}</b><small>${w.note}</small>${s.out?.[k]?`<small class="was">✓ ${w.past} ${clock(s.out[k])}${s.changed>s.out[k]?' · Results changed since':''}</small>`:''}</span><span style="flex:none">›</span></button>`).join('')+
+    '<div class="row">'+link('See the printed page','paper')+link('See the Excel rows','sheet')+'</div>';
+   actions=s.closed?btn('Home','home'):btn('Back to review','review');
   }else if(page==='saving'){
-   html+=`<div class="system"><b>Your phone's own save window opens here</b><small>StockMan does not control how it looks. Choose what happens next in this study.</small><div class="file">${fileName(s)}</div>${btn('Save','out:ok')}${btn('Cancel','out:cancel',true)}${btn('Storage is full','out:fail',true)}</div>`;
+   html+=`<div class="system"><b>Your phone's own ${way.window} window opens here</b><small>StockMan does not control how it looks. Choose what happens next in this study.</small>${t==='print'?'':`<div class="file">${fileName(s,t)}</div>`}${btn(t==='print'?'Print':'Save',`out:${t}:ok`)}${btn('Cancel',`out:${t}:cancel`,true)}${btn(t==='print'?'Printer not found':'Storage is full',`out:${t}:fail`,true)}</div>`;
   }else if(page==='exported'){
-   html+=t==='ok'?`<div class="card"><h3>✓ Excel copy saved</h3><div class="file">${fileName(s,-1)}</div><small>${clock(s.exported)} · ${rowCount(s)} rows</small></div><p>Open it from the folder you chose. The results are still on this phone too.</p>`:
-    t==='cancel'?'<div class="card"><h3>Nothing was exported</h3><p>You closed the save window. Your results are still on this phone.</p></div>':
-    '<div class="note unsaved" role="alert"><b>The Excel copy was not saved.</b><br>The phone could not write the file. Your results are still on this phone. Free some space or choose another folder.</div>';
-   actions=(t==='ok'?btn('Back to review','review'):btn('Try again','saving')+btn('Back to review','review',true));
+   const safe='The results are still on this phone.';
+   html+=jobId==='ok'?`<div class="card"><h3>✓ ${way.done}</h3>${t==='print'?'':`<div class="file">${fileName(s,t,-1)}</div>`}<small>${clock(s.out[t])}</small></div><p>${t==='print'?'Check the paper. StockMan cannot see whether the printer finished.':'Open it from the folder you chose.'} ${safe}</p>`:
+    jobId==='cancel'?`<div class="card"><h3>Nothing was ${t==='print'?'printed':'exported'}</h3><p>You closed the ${way.window} window. ${safe}</p></div>`:
+    `<div class="note unsaved" role="alert"><b>${way.fail}</b><br>${t==='print'?'Check that the printer is on and on the same network, or save a Word copy to print later.':'The phone could not write the file. Free some space or choose another folder.'} ${safe}</div>`;
+   actions=jobId==='ok'?btn('Done','export'):btn('Try again','saving:'+t)+btn('Choose another way','export',true);
+  }else if(page==='paper'){
+   html+=paper(s)+'<small>Print and Word use this page. Long lists continue with the headings repeated.</small>';
+   actions=btn('Back','export');
   }else{
    html+=sheet(s);
-   actions=btn('Back to review','review');
+   actions=btn('Back','export');
   }
   hint=s.closed?'Finished sessions remain available under Home.':'Review each job before closing the session.';
  }else if(page==='reset'){
@@ -878,7 +911,7 @@ function askFirst(route){
 }
 function parent(){
  const [page,t]=routeNow.split(':');
- return {animal:'list',input:'animal:'+t,skip:'animal:'+t,correct:'animal:'+t,list:'home',review:data?.closed?'history':'list',sheet:'review',lock:'review',discardSession:'review',export:'review',saving:'exported:cancel',exported:'review',cattle:'options',check:'cattle',custom:edit?'edit':'options',edit:'list',reuse:'options'}[page]??'home';
+ return {animal:'list',input:'animal:'+t,skip:'animal:'+t,correct:'animal:'+t,list:'home',review:data?.closed?'history':'list',sheet:'export',lock:'review',discardSession:'review',export:data?.closed?'home':'review',paper:'export',saving:'exported:'+t+':cancel',exported:'export',cattle:'options',check:'cattle',custom:edit?'edit':'options',edit:'list',reuse:'options'}[page]??'home';
 }
 $('back').onclick=()=>{if(routeNow==='home')return;const to=parent();if(!askFirst(to))show(to)};
 $('fail').onclick=()=>{failNext=!failNext;$('fail').textContent=failNext?'Next save will fail':'Fail next save'};
@@ -893,19 +926,18 @@ $('screen').onclick=e=>{
 
  if(action==='new'){
   reuseId=null;draft=fresh();if(t)draft.camp=t;show('options');
- }else if(action==='add'||action==='remove'||action==='up'){
+ }else if(action==='add'||action==='remove'){
   const pos=draft.jobs.findIndex(x=>x.id===t);
   const j=catalogue().find(x=>x.id===t);
-  if(action==='add'&&pos<0&&j)draft.jobs.push(j);
+  if(action==='add'&&pos<0&&j)draft.jobs=sorted([...draft.jobs,j]);
   if(action==='remove'&&pos>=0)draft.jobs.splice(pos,1);
-  if(action==='up'&&pos>0)[draft.jobs[pos-1],draft.jobs[pos]]=[draft.jobs[pos],draft.jobs[pos-1]];
   if(!hasV(draft)){draft.batch=draft.product='';draft.bottle=false}
   show('options');
  }else if(action==='copy'){
   const source=records.find(s=>s.id===Number(t));
   if(!source)return;
   reuseId=source.id;
-  draft={...fresh(),camp:draft.camp,jobs:active(source).map(j=>catalogue().find(x=>x.id===j.id)||j)};
+  draft={...fresh(),camp:draft.camp,jobs:sorted(active(source).map(j=>catalogue().find(x=>x.id===j.id)||j))};
   show('options');
  }else if(action==='custom'){
   form={name:'',fields:[blankField()]};show('custom');
@@ -921,7 +953,7 @@ $('screen').onclick=e=>{
   const j=customDraft();
   if(!j||!commit(records,[...library,j]))return;
   form=null;
-  if(edit){edit.jobs.push(j);show('edit')}else{draft.jobs.push(j);show('options')}
+  if(edit){edit.jobs=sorted([...edit.jobs,j]);show('edit')}else{draft.jobs=sorted([...draft.jobs,j]);show('options')}
  }else if(action==='selectAll'){
   draft.tags=draft.tags.length===roster.length?[]:roster.slice();show('cattle');
  }else if(action==='start'){
@@ -958,8 +990,8 @@ $('screen').onclick=e=>{
   const k=edit.jobs.findIndex(j=>j.id===t),j=edit.jobs[k];
   if(action==='editAdd')edit.jobs.push(structuredClone(catalogue().find(x=>x.id===t)));
   if(action==='editOff'){if(savedFor(j))j.stopped=true;else edit.jobs.splice(k,1)}
-  if(action==='editOn'){delete j.stopped;edit.jobs.push(...edit.jobs.splice(k,1))}
-  if(action==='editUp'){let i=k-1;while(i>0&&edit.jobs[i].stopped)i--;edit.jobs.splice(i,0,...edit.jobs.splice(k,1))}
+  if(action==='editOn')delete j.stopped;
+  edit.jobs=sorted(edit.jobs);
   const y=scrollY;show('edit');window.scrollTo(0,y);
  }else if(action==='saveEdit'){
   const now=Date.now();
@@ -967,8 +999,10 @@ $('screen').onclick=e=>{
   lastClick=now+350;
   if(use(next)){data=next;filter=false;query='';show('list')}
  }else if(action==='out'){
-  if(t!=='ok')show('exported:'+t);
-  else{const next={...data,exported:Date.now(),copies:(data.copies??0)+1};if(use(next)){data=next;show('exported:ok')}}
+  if(jobId!=='ok')show('exported:'+t+':'+jobId);
+  else{const next={...data,out:{...data.out,[t]:Date.now()},copies:(data.copies??0)+(t==='print'?0:1)};if(use(next)){data=next;show('exported:'+t+':ok')}}
+ }else if(action==='outstanding'){
+  filter=true;query='';show('list');
  }else if(action==='finish'){
   if(routeNow!=='lock'||left(data))return;
   const drop=removed(data).filter(j=>document.querySelector(`input[name="end-${j.id}"]:checked`)?.value==='drop');
@@ -976,7 +1010,9 @@ $('screen').onclick=e=>{
   const gone=new Set(drop.map(j=>j.id)),now=Date.now();
   const results=Object.fromEntries(Object.entries(data.results).map(([tag,row])=>[tag,Object.fromEntries(Object.entries(row).filter(([id])=>!gone.has(id)))]));
   const edits=[...(data.edits??[]),...drop.map(j=>({at:now,text:'Discarded '+count(saved(data,j),'result')+' for '+j.name+' when finishing.'}))];
-  if(use({...data,closed:true,changed:drop.length?now:data.changed,edits,results,jobs:data.jobs.filter(j=>!gone.has(j.id))}))show('home');
+  const done={...data,closed:true,changed:drop.length?now:data.changed,edits,results,jobs:data.jobs.filter(j=>!gone.has(j.id))};
+  lastClick=now+350;
+  if(use(done)){data=done;show('export')}
  }else if(action==='drop'){
   if(routeNow!=='discardSession'||!data||data.closed)return;
   if(commit(records.filter(x=>x.id!==data.id))){lastClick=Date.now()+350;data=null;show('home')}

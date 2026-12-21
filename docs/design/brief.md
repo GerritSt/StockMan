@@ -29,11 +29,11 @@ Show both cattle and job counts. After the first save for 0017, the two-animal s
 
 ### Choosing activities
 
-**Decided with Gerrit · 21 December 2026.** A session combines activities in the farmer's chosen order. The animal page adapts to that selection. Farmers can also create a custom activity with several fields on one form, then use it alone or alongside built-in activities. The controls, field types and example below are proposals in the [local study](mockups/alpha-session.html).
+**Decided with Gerrit · 21 December 2026.** A session combines the activities the farmer chooses. **Changed by Gerrit on 22 December 2026:** sorting is not necessary. The app uses one fixed order. The animal page adapts to that selection. Farmers can also create a custom activity with several fields on one form, then use it alone or alongside built-in activities. The controls, field types and example below are proposals in the [local study](mockups/alpha-session.html).
 
-**Plan once.** Tap activity cards in order. Move a card up or remove it before starting. **Create custom activity** adds a named form to this plan and makes it available for future plans. Give fields distinct labels, put them in work order and mark required answers. Try a choice, number with a unit, confirmation or note. Keep field setup out of the recording flow.
+**Plan once.** Tap a card to choose it and tap again to remove it. Cards never move. The proposed fixed order is Weigh, Check ear tags, custom activities, then Vaccinate, so the open checks sit together and a dose comes last. **Create custom activity** adds a named form to this plan and makes it available for future plans. Give fields distinct labels, put them in work order and mark required answers. Try a choice, number with a unit, confirmation or note. Keep field setup out of the recording flow.
 
-| Example order | What opens for 0017 | What one save records |
+| Example | What opens for 0017 | What one save records |
 | --- | --- | --- |
 | 1. Weigh | Weight entry and tag readback | 348.5 kg |
 | 2. Inspect hooves | Condition (required, OK or Recheck), Which hoof? (optional choice), Observation (optional note) | Recheck · Front left · Check again tomorrow |
@@ -43,11 +43,11 @@ Show both cattle and job counts. After the first save for 0017, the two-animal s
 
 **Count each activity once per animal.** Two cattle with these three activities have six jobs. After the first two saves on 0017 the list shows **2/6 jobs** and **0 of 2 cattle finished**. Vaccination remains outstanding. The workbook preview shows one row per animal and activity with the labelled answers together. A skip counts as handled and remains distinguishable from a completed observation or dose.
 
-**Reuse** starts a fresh plan in the chosen camp. Copy the activity order, clear cattle and results, and require a fresh batch selection for vaccination. **Resume** keeps the original forms, order, cattle, batch and results. A later change to a form must leave past sessions readable as recorded.
+**Reuse** starts a fresh plan in the chosen camp. Copy the activities, clear cattle and results, and require a fresh batch selection for vaccination. **Resume** keeps the original forms, order, cattle, batch and results. A later change to a form must leave past sessions readable as recorded.
 
 ### Starting a new session
 
-1. **Plan your session.** Choose the farm context and camp. Pick activities in work order. For the A1–A8 rehearsal select Ridge, tap Weigh then Vaccinate and choose Sample 007. Leave custom checks out of that rehearsal. Require an explicit batch choice whenever vaccination is included. A camp change clears the cattle selection and batch. Keep current Flutter activity templates and custom jobs available.
+1. **Plan your session.** Choose the farm context and camp. Choose activities. For the A1–A8 rehearsal select Ridge, Weigh and Vaccinate, and type product Sample and batch 007. Leave custom checks out of that rehearsal. Require an explicit batch choice whenever vaccination is included. A camp change clears the cattle selection and batch. Keep current Flutter activity templates and custom jobs available.
 2. **Choose cattle.** Show the loaded count, colour, full tag and stable ID. The operator chooses the animals. Offer Select all with the count visible. A failed load offers retry. A verified empty camp cannot start a session.
 3. **Check your list.** Confirm camp, activities, product and batch, exact tags and count. If any selected animal is already in an open session in this camp, offer to return to the open list or start separately. Compare stable IDs, never just tag text. Only the final Start creates a session. Disable it during the write. A failed write keeps the draft for retry. Back allows edits. Cancel discards only the unsaved setup.
 
@@ -85,7 +85,7 @@ Use StockMan's existing Herdbook colours, cream cards, bold tag numbers and larg
 
 - **Job list first.** Picking an animal shows its jobs. Selecting never records anything.
 - **Save above the keypad.** Keep the tag, value and Save in the upper half of the phone while weighing. The keypad height still needs a check on the test phone.
-- **Mark every job.** Show a green tick with Weighed or Vaccinated, an amber dash with the reason for a skip and an empty circle while outstanding. Use the words as well as the colours, in the cattle list and session review. The animal's own list numbers its outstanding jobs.
+- **Mark every job.** Show a green tick with Weighed or Vaccinated, an amber dash with the reason for a skip and an empty circle while outstanding. Use the words as well as the colours, in the cattle list and session review. The animal's own list uses the same marks.
 - **Outstanding cattle first.** List finished cattle below. A search still puts the exact tag first. The workbook keeps the confirmed roster order.
 - **Three setup steps.** Keep the final check for a wrong batch or animal. Keep the button to continue in view.
 - **One name for closing.** Use Finish session throughout. Say Confirm 1 dose for 0017 and Record skip for 17.
@@ -109,16 +109,16 @@ Use StockMan's existing Herdbook colours, cream cards, bold tag numbers and larg
 | A save fails | Stay on the page with the entry intact. Say **Not saved** beside the button. Opening saved work never depends on a new save. |
 | Skipped jobs | Keep them apart from finished cattle in the list, the progress bar and the counts. |
 | Product and batch | Type both from the bottle. Read them back in large type before Start and require one tick that they were compared. Any change clears the tick. |
-| Export | Show the file name and counts, then open the phone's save window. Say clearly whether the copy was saved, cancelled or failed. Number each copy. Say when results changed after the last export. |
+| Print or export | **Gerrit asked for this on 22 December 2026.** Finishing leads, with printing, Excel and Word offered right after it. Print and Word share one page with a row per animal. Excel has a row per animal and activity. Open the phone's own print or save window and say clearly whether it worked, was cancelled or failed. Number each file. A small **Export without finishing** stays for a backup and for the two-snapshot rehearsal. |
 | Saved | Show **Saved on this device** and the time on every saved job. |
 | Phone Back | Go up one step. Ask first when something typed is not saved. |
-| Edit activities | Add, remove or reorder activities in an open session and see what will change before saving. A new activity applies to every animal, including finished ones. Removing one keeps its results in the session. **Put back** restores it. The batch can change only while no dose has been recorded. |
-| Finish | **Decided by Gerrit, 22 December 2026.** When a removed activity still has results, show them and ask for each activity whether to keep or discard them. He wants to protect a farmer who removes an activity and later finds it was important. |
+| Edit activities | Add or remove activities in an open session and see what will change before saving. A new activity applies to every animal, including finished ones. Removing one keeps its results in the session. **Put back** restores it. The batch can change only while no dose has been recorded. |
+| Finish | The main button once nothing is outstanding. Until then the main button leads back to the outstanding cattle. **Decided by Gerrit, 22 December 2026.** When a removed activity still has results, show them and ask for each activity whether to keep or discard them. He wants to protect a farmer who removes an activity and later finds it was important. |
 | Discard session | Show how many results will be deleted, offer an export first and make keeping the session the main button. |
 
 **Not designed here.** Changing the cattle or camp of an open session, and a second bottle after the first dose.
 
-**Gap in the app.** Flutter already keeps a correction with its reason and exports through the phone's save window. It fixes a session's activities at the start and has no way to edit or discard a session.
+**Gap in the app.** Flutter already keeps a correction with its reason and exports through the phone's save window. It fixes a session's activities at the start in the order they were tapped and has no way to edit or discard a session. It exports Excel only. Printing and Word would be new work, outside the two tasks and check A8. Whether they belong in Alpha is still open.
 
 The Flutter app does not have these screens yet. This agreement covers the design and does not approve either build task.
 
