@@ -8,67 +8,100 @@ updated: 2026-12-22
 
 # Estimating an animal's weight
 
-**22 December 2026 · Proposal for Gerrit.** Could StockMan estimate an animal's weight from what it already knows, use that to catch wrong entries, and give farmers something they enjoy? Nothing here is approved for building. It is outside the [Alpha release](../plans/release-stages.md).
+**22 December 2026 · Proposal.** Could StockMan estimate an animal's weight from what it already knows, use that to catch wrong entries, and give farmers something they enjoy?
 
-**Short answer.** Yes, if the animal was weighed in the last month or two. Take its last weight and apply the change its group mates show today. Breed, age and sex alone are too rough to check an entry beyond a slipped decimal. The feature farmers may enjoy most uses the same sum: weigh ten animals and see an estimate for the rest of the camp.
+**Gerrit's direction, 22 December 2026.** Start with **ahead or behind**. Build the estimate from a combination of type of cattle, age, how the weight has been moving and similar information. This settles the direction of the design. It does not approve building, and it is outside the [Alpha release](../plans/release-stages.md).
 
-## What each kind of information gives
+**Short answer.** Combining works best. In a mixed camp of invented cattle it was as close as, or closer than, any single source. A weight from the last month or two is still what makes an estimate sharp.
 
-| Known about the animal | How close | Good for |
+## How the pieces combine
+
+Each step corrects the one before it. The numbers for 0017 are invented.
+
+| Step | What it uses | 0017, a Bonsmara heifer of 12 months |
 | --- | --- | --- |
-| Breed, age and sex | Animals of the same herd, year and season still differ by about 11% (one standard deviation). About one in three misses by more. | A starting curve for a new farm. Catching 3480 typed for 348. |
-| The average of its group today | About the same, with no breed table needed | An animal with no history |
-| Its own last weight | Good after a month. Drifts as the whole group gains or loses. | A dated reminder on the screen |
-| Its own trend over three weighings | Better than the last weight. Wrong when the season turns. | A target date |
-| **Its last weight, moved by today's group change** | **Best in every case tried** | Checking entries, estimating animals not weighed |
-| Chest girth with a tape | 95% of animals within about 20% in one East African study | A farm without a scale |
-| A photo or video | About 6% average error in an Australian trial with fixed cameras | Later, if at all |
+| 1. Typical weight | Type, sex and age | 248 kg |
+| 2. This farm, today | How far the other animals are from their own typical weight. This picks up a dry month, better veld or an empty stomach. | Others are 4% under, so 238 kg |
+| 3. This animal | How it compared with similar animals at earlier weighings. Recent weighings count more, and old ones fade. | Usually 6% heavier, so about 250 kg |
 
-**Why the group matters.** Suppose 0017 weighed 332 kg two months ago after gaining 16 kg a month. The animals weighed before it today are typically 4% lighter than last time, because the veld is dry. The estimate for 0017 is 332 × 0.96, about 319 kg. Its own upward trend would have said 364 kg and stopped a correct entry. The same step allows for a day when every animal is empty or full.
+If a step has no data, skip it and widen the range. An animal with no birth date can still use its last weight and the group. A new animal with a birth date can use steps 1 and 2. The app already has optional fields for breed, sex and birth date. How complete they are on a real farm is unknown.
 
-If the whole group jumps by 15%, suspect the scale, the units or the list before the animals. That warning needs no extra data.
+## Two questions need two comparisons
+
+This matters most for the first feature.
+
+- **Is this entry believable?** Compare with step 3, the full estimate for this animal.
+- **Is this animal ahead or behind?** Compare with step 2, similar animals today. Leave its own history out of the benchmark. Otherwise an animal that has always done poorly is "as expected" and never shows up.
+
+In the trial, step 2 put about 8 of the 10 lightest animals for their type and age in its bottom ten. The full estimate put 2 to 5 there. That is by design, since it already expects them to be light.
+
+The animal's trajectory then belongs next to the result, as the change since last time.
+
+> **0017 · 241 kg**
+> 3 kg above similar animals today. Last time it was 13 kg above.
+
+That reads as "still fine, but slipping". "Similar" means the same type and sex, adjusted for age. Show how many animals that rests on, and say "not enough similar animals" when there are too few. The smallest useful number is not settled.
+
+## How close is it?
+
+No farm records were used. [The combined trial](../../design-lab/weight-estimates/combined.py) invents 150 camps of 100 cattle for each case. The mixed camps hold three types, both sexes and two age groups. Each invented farm differs from the published averages, and the estimate is not told how. The ranges cover steady and erratic growers.
+
+| Typical miss in a mixed camp | 30 days since last weighing | 60 days | 120 days |
+| --- | --- | --- | --- |
+| Type, sex and age only | 11% | 13% | 13–14% |
+| Type, sex, age and today's group | 8% | 8% | 8% |
+| Own trajectory only | 6–7% | 7–9% | 10–11% |
+| Last weight and today's group | 2.6–4.2% | 4.3–5.8% | 7.7–8.3% |
+| Everything except today's group | 4.5–5.3% | 5.9–7.1% | 8.4–8.6% |
+| **Everything combined** | **2.5–4.1%** | **3.5–5.3%** | **5.5–6.4%** |
+
+- **Type and age earn their place** when the camp is mixed or the last weighing is old. After a month they add almost nothing, because the last weight already holds that information.
+- **The group matters as much as the animal's own record.** Leaving it out made the estimate clearly worse in every case.
+- **A longer trajectory adds little beyond the last weight,** at most 0.3 points here. It helps steady growers and does nothing for erratic ones. Extending a straight line on its own was poor, because it misses the change of season.
+
+In camps of similar animals, last weight plus today's group did about as well up to 60 days.
 
 ## How well would it catch mistakes?
 
-No farm records were used. [A small trial](../../design-lab/weight-estimates/trial.py) invents 200 herds of 100 growing cattle, using published South African Bonsmara averages and spread. It then plants typing mistakes. The range in each cell covers steady and erratic growers. Each limit is set so that 3 of every 100 correct weights are interrupted.
+Each limit is set so that 3 of every 100 correct weights are interrupted. Mixed camp, everything combined.
 
-| Estimate from last weight and group change | 30 days | 60 days | 120 days |
+| | 30 days | 60 days | 120 days |
 | --- | --- | --- | --- |
-| Typical miss | 2.5–4% | 4–5% | 6–7% |
-| Limit needed | 8–14% | 12–18% | 21–24% |
-| Swapped digits caught, such as 384 for 348 | 68–80% | 60–70% | 49–52% |
-| One wrong digit caught | 47–55% | 42–48% | 34–36% |
+| Limit needed | 8–13% | 11–17% | 18–21% |
+| Swapped digits caught, such as 384 for 348 | 72–83% | 63–74% | 53–57% |
+| One wrong digit caught | 50–57% | 44–51% | 37–40% |
 | Missing digit, extra digit or slipped decimal caught | All | All | All |
-| Another animal's weight caught | 40–61% | 26–44% | 14–20% |
+| Another animal's weight caught, mixed camp | 74–83% | 63–75% | 46–54% |
+| Another animal's weight caught, similar animals | 41–63% | 29–48% | 13–20% |
 
-- **The check helps and never proves a weight.** Most misses are small, such as 345 for 354. A weight from the wrong animal often looks normal, so confirming the tag still matters more.
-- **One fixed limit will not do.** The 5% and 12% bands in the [weight recheck proposal](https://github.com/GerritSt/StockMan/blob/docs/design-weight-recheck/docs/research/recording-errors.md#testing-a-weight-prediction) interrupted 24–37% of correct entries at 60 days when used with the animal's own trend, and 10–21% with the group change. The limit has to widen with the time since the last weighing.
-- **Without history,** the group average needs a limit near 25%. It catches slipped decimals and about half of swapped digits.
+- **The check helps and never proves a weight.** Confirming the tag still matters more, above all when the animals look alike.
+- **One fixed limit will not do.** The limit has to widen with the time since the last weighing. In [an earlier trial](../../design-lab/weight-estimates/trial.py) on similar animals, the 5% and 12% bands in the [weight recheck proposal](https://github.com/GerritSt/StockMan/blob/docs/design-weight-recheck/docs/research/recording-errors.md#testing-a-weight-prediction) interrupted 24–37% of correct entries at 60 days when used with the animal's own trend.
+- **If the whole group jumps by 15%,** suspect the scale, the units or the list before the animals.
 
-These results follow from the assumptions. They rank the methods and say little about one farm. The trial assumes one group of similar age, correct earlier weights and no calving, illness or change of feed. A mixed camp would do worse.
+**Limits of these trials.** The results follow from the assumptions, so they rank the methods and say little about one farm. Adult weights, sex differences and how far a farm departs from the averages are guesses. The group step used all the other animals weighed that day. Early in a session there are only a few, so the first animals get a wider range. Earlier weights are assumed correct. Pregnancy, calving, illness and a change of camp are left out. A cow's weight depends heavily on the first two, so start with growing animals.
 
 ## What a farmer would see
 
 **While weighing.** Nothing, when the entry looks right. When it does not, use the agreed [hidden re-entry](https://github.com/GerritSt/StockMan/blob/docs/design-weight-recheck/docs/adr/0010-weight-recheck.md). Never show the estimate before the weight is saved. A recorder who sees 348 may type 348.
 
-**After saving.** "0017 · 348.5 kg · 9 kg ahead of its group." This is the everyday reward for recording.
+**After saving · first to design.** Ahead or behind, as shown above. This is the everyday reward for recording. Refresh it at the end of the session, when every similar animal has been weighed.
 
-**Weigh ten, know the camp.** Pick ten animals at random, weigh them, and see an estimate for the other ninety and a total for the camp. In the trial at 60 days a single animal was typically 4–6% out, while the total for the ninety was typically 1–2% out and missed by more than 4–5% one time in ten. The ten must be a fair mix. The first ten through the gate may not be.
+**Weigh ten, know the camp.** Pick ten animals at random, weigh them, and see an estimate for the other ninety and a total for the camp. In the earlier trial at 60 days a single animal was typically 4–6% out, while the total for the ninety was typically 1–2% out and missed by more than 4–5% one time in ten. The ten must be a fair mix. The first ten through the gate may not be.
 
 **Guess the weight.** The farmer guesses, the scale answers, then StockMan shows its own guess. Keep a score over the day. It is fun, and it measures how good the estimates are on that farm. Keep it optional and separate from the entry field so a guess can never be saved as a weight.
 
-**Falling behind.** List the animals that gained less than their group since last time. It uses the same sum and may be the most useful of all, because it points at an animal to look at. One weighing can mislead when an animal is empty or full, so show the dates and suggest a second look.
+**Falling behind.** List the animals that gained less than their group since last time. It uses the same comparison and may be the most useful of all, because it points at an animal to look at. One weighing can mislead when an animal is empty or full, so show the dates and suggest a second look.
 
 ## Rules to keep
 
 - Mark every estimate with "about", its date and what it is based on. Never store it as a weight, export it as one, or use it in a later estimate.
 - Never use an estimate for a medicine dose, a sale weight or a withdrawal decision.
-- Say "not enough to go on" when the last weight is old, the group changed, or the animal calved. In the trial, a 120-day-old weight was only slightly better than the group average.
+- Say "not enough to go on" when the last weight is old, the group changed, or the animal calved. In the trials, a 120-day-old weight added only a little to the group comparison.
 - Work offline from weights already on the phone.
 
 ## Suggested order
 
-1. **Show the change against the group after saving.** It is useful straight away and interrupts nobody.
+1. **Ahead or behind after saving,** agreed as the starting point. It is useful straight away and interrupts nobody.
 2. **Record silently how far each estimate was from the scale,** for at least two weighings of a real group. This sets honest limits.
 3. **Switch on the check** with limits that widen over time.
 4. **Weigh ten, know the camp,** then the guessing game.
@@ -79,10 +112,11 @@ AgriWebb already projects weights from the last weight and a daily gain. Its hel
 
 ## What we need to know from the farm
 
-How often are the same animals weighed, and do they stay in the same group between weighings? If it is once or twice a year, the check catches only gross mistakes, and weighing ten becomes the stronger idea. One past list with two weighings of the same animals would test all of this. Keep that list private and out of this repository.
+How often are the same animals weighed, and do they stay in the same group between weighings? If it is once or twice a year, the check catches only gross mistakes, and weighing ten becomes the stronger idea. One past list with two weighings of the same animals, with type, sex and birth month, would test all of this. Keep that list private and out of this repository.
 
 ## Sources read on 22 December 2026
 
+- [FAO, quoting Scholtz and others, 2000](https://www.fao.org/4/y3970e/y3970e05.htm). Average weights by breed at 205, 365 and 540 days. Bonsmara 214, 248 and 325 kg. Nguni 155, 178 and 239 kg. Angus 215, 263 and 353 kg. These are old averages. Newer figures or the farm's own would be better.
 - [Hadebe, 2018, North-West University](https://repository.nwu.ac.za/bitstreams/4f607563-2068-446a-b310-91d26f9dc142/download). South African Bonsmara records. Mean 219 kg at weaning, 250 kg at a year and 341.5 kg at 18 months. Within herd, year and season the spread is about 25, 29 and 37 kg, calculated from its variances. One weight predicts the next only loosely, with a correlation of 0.46 from weaning to a year and 0.53 from a year to 18 months. The table was read from extracted PDF text and should be checked against the original.
 - [Lesosky and others, 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3552367/). Chest girth in East African shorthorn zebu. The breed and size differ from South African beef cattle.
 - [Goopy and others, 2017](https://www.publish.csiro.au/AN/fulltext/AN16577). Girth is not sensitive enough to follow seasonal changes in weight.

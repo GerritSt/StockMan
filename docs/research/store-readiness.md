@@ -3,7 +3,7 @@ title: What stands between the demo and the app stores
 summary: Current packaging gaps, test channels and release requirements for Android and iPhone.
 status: draft
 share: false
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # What stands between the demo and the app stores
@@ -27,6 +27,19 @@ updated: 2026-12-21
 Check the [minimum toolchain](https://developer.apple.com/support/upcoming-requirements/) before archiving. The published minimum checked was Xcode 26 or later and iOS 26 SDK or later for iOS uploads. This is a build requirement, separate from the oldest phone OS supported. Start with [internal TestFlight](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/). Plan for review of the first external beta build. An App Store submission needs its own review.
 
 Report data practices including [third-party SDKs](https://developer.apple.com/app-store/app-privacy-details/). Check the [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) for reviewer access, privacy policy in the app and listing, sign-in options, in-app account deletion and any proposed purchase flow.
+
+## Public beta rules
+
+**Question, 22 December 2026.** Gerrit wants Beta to be where people start using the app through the stores. What do the stores allow? Official help pages checked on 21 December 2026.
+
+| | Google Play | Apple |
+| --- | --- | --- |
+| Public beta | Yes. Anyone can join an [open test](https://support.google.com/googleplay/android-developer/answer/9845334?hl=en) and find it on Google Play. | Not on the App Store. [Guideline 2.2](https://developer.apple.com/app-store/review/guidelines/) sends betas to TestFlight, which can use a public link. |
+| Number of people | Unlimited, or a limit of at least 1,000 | [Up to 10,000 external testers](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/) |
+| Before opening | Newer personal accounts must finish the [closed test](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en) and gain production access before open testing is available. | App Review checks the first external build. |
+| Limits | Private feedback only, no public reviews. Testers pay for a paid app. | A build works for up to 90 days. Testers may not be given access in exchange for payment of any kind. |
+
+**Consequence.** Privacy, account deletion, signing and support are due before the public Beta. A small invited test comes first, and Google may require it. Business accounts were not mentioned on the Google page, so check the rule for the account StockMan will use. Country choice was not checked.
 
 ## Open evidence
 

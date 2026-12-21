@@ -10,7 +10,7 @@ Two additional users share the West animal. The [Linux pair test](sync/test/pair
 
 ## Weight estimates
 
-Run `python3 design-lab/weight-estimates/trial.py` from the root. It needs numpy. It compares [ways to estimate a weight](../docs/research/weight-estimates.md) on invented herds and plants typing mistakes. It takes about 15 seconds and writes no files.
+Run `python3 design-lab/weight-estimates/trial.py` from the root. It needs numpy. It compares [ways to estimate a weight](../docs/research/weight-estimates.md) on invented herds and plants typing mistakes. [combined.py](weight-estimates/combined.py) does the same for type, age, own growth and the group together. Each takes about 20 seconds and writes no files.
 
 ## Farm access
 

@@ -30,6 +30,34 @@ Keep invalid values, unresolved identities and accidental duplicate saves out of
 
 For a simple custom check, use the same pattern. Basic requires an explicit answer, Standard also flags an unexpected response and Strict asks for a second deliberate check. Keep a custom “Vaccinated” tick separate from the dedicated vaccine record.
 
+## Balancing speed and correctness
+
+**Agreed with Gerrit on 22 December 2026.** He asked for a measure that weighs ease and speed against prevention and verification. The two rules are agreed. The numbers in the example are assumptions. Use it to decide whether a tap, warning or second reading earns its place.
+
+**1. Some mistakes are never traded for speed.** A design fails if it silently records a result on the wrong animal, records a dose nobody confirmed or loses a saved result. No time saving makes up for that.
+
+**2. Among the designs that pass, choose the lowest total time per 100 animals.**
+
+> Total minutes = minutes spent recording 100 animals + (mistakes that get through × minutes to put one right)
+
+| Part | How to measure it |
+| --- | --- |
+| Recording time | Seconds from picking an animal to being ready for the next, including typing, checks and false warnings. Count taps as an early estimate in a study. |
+| Mistakes that get through | Plant known errors in an invented list. Count those still in the workbook at the end. |
+| Minutes to put one right | Time to notice, find the animal or bottle and correct the record. Count every animal affected by a wrong batch. |
+
+**Example with assumed numbers.** One extra tap takes about 1 second, or 1.7 minutes per 100 animals. If a wrong weight takes 10 minutes to put right, that tap must prevent at least one wrong weight in every 600 animals to be worth keeping. A check at setup happens once, so it is cheap however large the list.
+
+**Applied to the animal page.** Taps counted in the study from picking an animal to returning to the list, excluding typing.
+
+| Jobs in the session | Open each job first | Checks already open |
+| --- | --- | --- |
+| Weigh, Check ear tags, Vaccinate | 9 | 7 |
+| Weigh, Check ear tags | 7 | 5 |
+| Weigh, Vaccinate | 6 | 5 |
+
+The Open tap gives no new information before a weight or an ear tag check, so it goes. The separate step for a dose stays because it shows the product, batch and tag before confirming and protects rule 1. Taps say nothing about mistakes. Seconds and error rates still need the [trial with planted errors](#what-would-change-the-order).
+
 ## Development order
 
 Read from the top down. The ranking estimates mistakes avoided, animals affected and time saved at the crush against engineering effort, field friction and dependence on equipment. It assumes a phone, a manual scale display and intermittent signal. It is a judgement to test. No farm error rates or build times have been measured.

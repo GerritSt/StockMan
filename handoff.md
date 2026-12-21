@@ -1,6 +1,6 @@
 # Continue StockMan
 
-**21 December 2026 | One complete cattle session.** Work from [development](https://github.com/GerritSt/StockMan/tree/development). Check the branch and local edits first. [Working rules](AGENTS.md) | [Living documents](docs/README.md) | [Changes since main](https://github.com/GerritSt/StockMan/compare/main...development)
+**22 December 2026 | One complete cattle session.** Work from [development](https://github.com/GerritSt/StockMan/tree/development). Check the branch and local edits first. [Working rules](AGENTS.md) | [Living documents](docs/README.md) | [Changes since main](https://github.com/GerritSt/StockMan/compare/main...development)
 
 ## Start here
 
@@ -10,7 +10,9 @@
 
 **Contextual Home.** [Read the design](docs/design/brief.md#contextual-home) and [open the local study](docs/design/mockups/alpha-session.html). Gerrit chose a farm overview when idle and a short list showing camp, activity and progress, most recently used first, when work is open. Try Ridge and Valley, pause and reopen. Review the three setup steps and decide whether to include the [deferred Home proposal](tasks/2026-12-21-home-session-entry.md) under A1 and A5. It does not change the two pending tasks in the release. Current Flutter entry remains through Activities.
 
-**Roadmap agreed · Alpha screen review.** Gerrit chose the [core recording experience](docs/plans/roadmap.md) for Alpha. [Open the study locally](docs/design/mockups/alpha-session.html) and read the [screen brief and expected workbook](docs/design/brief.md). After saving the weight, stay on 0017 with vaccination outstanding and Next animal available. [Recording screens](docs/design/brief.md#recording-screens-agreed) are agreed, including job marks and the job list first. Flutter does not have them yet. The browser study handles fictional entries only. It does not prove the Flutter build. Pilot sizes and numeric targets for later stages remain proposals.
+**Roadmap agreed · Alpha screen review.** Gerrit chose the [core recording experience](docs/plans/roadmap.md) for Alpha. [Open the study locally](docs/design/mockups/alpha-session.html) and read the [screen brief and expected workbook](docs/design/brief.md). After saving the weight, stay on 0017 with vaccination outstanding and Next animal available. [Recording screens](docs/design/brief.md#recording-screens-agreed) are agreed, including job marks and the job list first. So are [corrections, failed saves, session editing and finishing](docs/design/brief.md#when-something-goes-wrong-or-changes). Alpha is tested with Excel. Printing and Word follow straight after. Flutter does not have these screens yet. The browser study handles fictional entries only. It does not prove the Flutter build. Pilot sizes and numeric targets for later stages remain proposals.
+
+**Stage folders · on development.** [Alpha, field MVP, Beta and production](docs/plans/stages/README.md) each have a definition and a testing page. On 22 December 2026 Gerrit agreed the activities for each stage, moved public store access to Beta and wants deaths and sales ready before it. The store checklist, backup, account deletion and support are due there too. Other later-stage details are still proposals. No build approval, check or phase changed.
 
 **Any agent platform.** Read [Continue StockMan](docs/development/parallel-agents.md). Run `node tools/team.mjs board` to see published work and `node tools/team.mjs brief` for the goal. Only in the development phase, claim one available task from an isolated checkout. An ordinary worker finishes in its own task. The shared handoff changes with design and milestones.
 
@@ -18,7 +20,7 @@
 
 [Product experience](docs/plans/product-experience.md) on docs/product-experience replaces the optional list. Gerrit agreed to perfect one experience first. Rehearse Alpha against one synthetic case during testing. Find 0017 beside 17, record 348.5 kg, restart offline with vaccination outstanding and check the final workbook. Start with the tag and exact value on Save. Keep each job independent.
 
-[Performance review](docs/research/mobile-stack.md#what-makes-the-phone-feel-fast) identifies search, journal replay and export to profile on hardware during testing. The [store roadmap](docs/plans/roadmap.md) still needs signing, SDK, privacy and recovery checks. No store upload, release or new backend work was approved.
+[Performance review](docs/research/mobile-stack.md#what-makes-the-phone-feel-fast) identifies search, journal replay and export to profile on hardware during testing. The [store checklist](docs/plans/stages/3-beta/beta-testing.md#store-checklist) still needs signing, SDK, privacy and recovery checks. No store upload, release or new backend work was approved.
 
 [Decision 0009](docs/adr/0009-farm-verification.md) gives each activity a default. The farm owner sets one level for everyone on that farm. [Per-user settings](docs/plans/product-experience.md#nice-to-haves) are deferred. The [ranked reference](docs/features/verification.md) is on `docs/activity-verification`. This documents scope only.
 
