@@ -8,7 +8,7 @@ updated: 2026-12-21
 
 # Verification at the crush
 
-**Agreed on 21 December 2026.** StockMan supplies a default for each activity. The farm owner can change it for everyone recording that activity on that farm, including the owner. In a combined session, weighing and vaccination can have different rules. [Individual settings](../plans/nice-to-haves.md) can wait.
+**Agreed on 21 December 2026.** StockMan supplies a default for each activity. The farm owner can change it for everyone recording that activity on that farm, including the owner. In a combined session, weighing and vaccination can have different rules. [Individual settings](../plans/product-experience.md#nice-to-haves) can wait.
 
 **Recommendation.** Start with the animal, the bottle and the action being confirmed. These checks work on an ordinary phone and can catch errors before the animal leaves. A photo of the right weight still leaves a bad record if it belongs to the wrong animal.
 
@@ -80,7 +80,7 @@ Try one confirmation gesture at a time. Combining hold, swipe and a pop-up adds 
 | 26. Recognise ordinary tag numbers with the camera | Medium. Suggest a match on farms without scannable codes. Show close alternatives. | Very large. Test moving animals, damaged tags and similar digits. Never assign silently. |
 | 27. Retain photos for later review | Low for prevention alone. May help resolve a disputed weight or batch later. | Large. Agree who can see images, how long to keep them and how to handle offline storage. |
 | 28. Pair the reader and scale automatically | High at equipped kraals. Match one confirmed tag with one fresh stable reading and reset between animals. | Very large. Prove safe recovery from missed tags, stale weights and disconnects first. |
-| 29. Allow different settings by person | Limited for an initial small team. Revisit when farms demonstrate a need for different checks on the same job. | Large. Requires clear precedence, staff changes and offline enforcement. [Deferred](../plans/nice-to-haves.md). |
+| 29. Allow different settings by person | Limited for an initial small team. Revisit when farms demonstrate a need for different checks on the same job. | Large. Requires clear precedence, staff changes and offline enforcement. [Deferred](../plans/product-experience.md#nice-to-haves). |
 
 ## What would change the order?
 

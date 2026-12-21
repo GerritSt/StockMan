@@ -10,6 +10,8 @@ updated: 2026-12-21
 
 | Question | Evidence and implications | Next check |
 | --- | --- | --- |
+| What makes the phone feel fast? | [Flutter, storage and performance](mobile-stack.md#what-makes-the-phone-feel-fast) | Profile lookup, local saves, journal replay and Excel export on hardware. |
+| What blocks store testing? | [Android and iOS release evidence](store-readiness.md) | Verify SDK, signing, account type and the update path before upload. |
 | What happens from the office to the kraal and back? | [Cattle lists, weighing and vaccination](kraal-workflows.md) | Rehearse the printed list and evening Excel update with synthetic records. |
 | Which mistakes can be caught at the crush? | [Recording errors](recording-errors.md) and [ranked checks](../features/verification.md) | Compare manual checks with scale photos, including time per animal and errors missed. |
 | How can farmers change activities safely? | [Activity templates](activity-templates.md) | Try a combined session, edit a template and verify the old records. |

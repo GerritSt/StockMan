@@ -8,6 +8,8 @@ updated: 2026-12-21
 
 # First field trial
 
+Use the [product experience](../plans/product-experience.md) for priorities and the [store roadmap](../plans/roadmap.md) for release evidence. These stories define the farm trial.
+
 **Scope.** The [local Activities MVP](../features/activity-mvp.md) starts with a confirmed list, independent jobs, corrections and Excel export. These pilot criteria go beyond this build. P3 and P6 still require a shared backend and physical-device testing.
 
 | Story | As a farmer I want to… | Pass condition |
@@ -40,13 +42,13 @@ The agreed product direction includes group movements and family trees. These ar
 
 ## One recorder per session
 
-[One person at a time](../adr/0008-single-recorder.md) records all selected jobs in a session. They can [weigh and vaccinate in one pass](../features/activities.md#one-recorder-several-jobs). Farm members may work in separate sessions. Simultaneous recording in the same session is a [later idea](../plans/nice-to-haves.md).
+[One person at a time](../adr/0008-single-recorder.md) records all selected jobs in a session. They can [weigh and vaccinate in one pass](../features/activities.md#one-recorder-several-jobs). Farm members may work in separate sessions. Simultaneous recording in the same session is a [later idea](../plans/product-experience.md#nice-to-haves).
 
 **Acceptance example.** Save a weight for 0017, pause and reopen offline. Vaccination must still be outstanding. Confirm it once. When sync is available, retry the upload and check that each job counts once. Another authorised viewer can see received results but cannot enter a result while the recorder is working.
 
 ## Verification for everyone on the farm
 
-Each activity starts with a default verification level. The farm owner can change it for all recorders, including themselves. [Individual settings](../plans/nice-to-haves.md) are deferred. The [methods and development order](../features/verification.md) are proposals.
+Each activity starts with a default verification level. The farm owner can change it for all recorders, including themselves. [Individual settings](../plans/product-experience.md#nice-to-haves) are deferred. The [methods and development order](../features/verification.md) are proposals.
 
 **Acceptance example.** The owner changes Weigh at North Farm. In separate sessions the owner and a recorder must see the same new check. Vaccinate and South Farm keep their previous settings. Restore the default and check both users again.
 

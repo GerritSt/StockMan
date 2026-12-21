@@ -11,6 +11,6 @@
 | How do we prevent recording errors? | [Verification at the crush](features/verification.md) ranks methods by farmer value and development effort. [Decision 0009](adr/0009-farm-verification.md) sets the scope. |
 | What can I try? | [Flutter Activities](features/activity-mvp.md) and [phone setup](development/phone.md). Keep the [browser exercise](features/activities.md) and [sync lab results](architecture/sync.md) separate from product behaviour. |
 | What evidence supports it? | [Research by topic](research/README.md). Add sources, dates, uncertainties and what changed. Keep private records in the private KB. |
-| What is in scope? | [Roadmap](plans/roadmap.md) for milestones, [tasks](../tasks/) for work and verification, [later ideas](plans/nice-to-haves.md) for deferred features. |
+| What is in scope? | [Product experience](plans/product-experience.md) for current capabilities, MVP, production and nice-to-haves. [Roadmap](plans/roadmap.md) for release checks and [tasks](../tasks/) for evidence. |
 
 Keep each answer in one place and link to it. Check current behaviour against code and tests. If evidence conflicts with the design, record the gap. A working prototype does not establish approval or deployment. See [how to resume and finish work](../AGENTS.md).

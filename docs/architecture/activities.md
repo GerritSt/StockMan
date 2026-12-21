@@ -45,7 +45,7 @@ Before confirming closure on the server, account for commands through the last l
 
 ## Joining and finishing a shared session
 
-**Deferred.** The [two-phone option](../plans/nice-to-haves.md) would require online joining, a verified list per device and separate receipts before closure. See [0007](../adr/0007-online-joining.md). The MVP needs no participant list or join command.
+**Deferred.** The [two-phone option](../plans/product-experience.md#nice-to-haves) would require online joining, a verified list per device and separate receipts before closure. See [0007](../adr/0007-online-joining.md). The MVP needs no participant list or join command.
 
 ## Input formats and activity rules
 

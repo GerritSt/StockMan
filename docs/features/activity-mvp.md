@@ -8,7 +8,7 @@ updated: 2026-12-19
 
 # Try the Flutter Activities MVP
 
-The first build answers one question. Can the person at the crush leave with a completed list that saves typing that evening? The screen design can change after review. See the [original interaction study](activities.md) and the [deferred ideas](../plans/nice-to-haves.md).
+The first build answers one question. Can the person at the crush leave with a completed list that saves typing that evening? The screen design can change after review. See the [original interaction study](activities.md) and the [deferred ideas](../plans/product-experience.md#nice-to-haves).
 
 **Test with invented records first.** This build keeps activities on one device. It does not post them to the shared herd, populate the existing animal history or synchronise them with another phone. Keep the normal register and paper backup. Export before clearing data, replacing a device or removing the app.
 

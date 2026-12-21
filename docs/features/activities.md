@@ -119,6 +119,6 @@ The farm owner can set [one level per activity](verification.md) for everyone on
 
 ## One session on two phones
 
-**[Nice-to-have](../plans/nice-to-haves.md).** If one recorder becomes a bottleneck, try two people joining online before they lose signal. They could divide a single job by animal or handle weighing and vaccination separately. The [earlier design](../adr/0007-online-joining.md) describes how to prepare.
+**[Nice-to-have](../plans/product-experience.md#nice-to-haves).** If one recorder becomes a bottleneck, try two people joining online before they lose signal. They could divide a single job by animal or handle weighing and vaccination separately. The [earlier design](../adr/0007-online-joining.md) describes how to prepare.
 
 See the [research](../research/activity-templates.md), [field walkthrough](../product/field-decisions.md) and [technical design](../architecture/activities.md).

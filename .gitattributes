@@ -1,0 +1,2 @@
+# The hub recognises Markdown front matter with LF delimiters on every platform.
+docs/**/*.md text eol=lf
