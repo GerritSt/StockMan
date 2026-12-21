@@ -90,6 +90,12 @@ Use StockMan's existing Herdbook colours, cream cards, bold tag numbers and larg
 - **Three setup steps.** Keep the final check for a wrong batch or animal. Keep the button to continue in view.
 - **One name for closing.** Use Finish session throughout. Say Confirm 1 dose for 0017 and Record skip for 17.
 
+**For review · checks already open.** Gerrit asked on 22 December 2026 to cut the taps. In the study, picking an animal shows its job list with weighing, choices and custom forms ready to fill in, each with its own Save. A dose keeps its separate step. See [the tap counts and the proposed measure](../features/verification.md#balancing-speed-and-correctness).
+
+- A typed value stays while another job is saved. It never follows the next animal. Leaving with an unsaved value asks first.
+- A saved job keeps its place on the page and shows the result in large type. The next Save cannot slide under the same finger.
+- Weighing is ready to type on a first visit when it is the first job.
+
 The Flutter app does not have these screens yet. This agreement covers the design and does not approve either build task.
 
 ## Known answers for one rehearsal

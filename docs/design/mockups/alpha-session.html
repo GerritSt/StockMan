@@ -181,6 +181,23 @@ table{table-layout:fixed}
 .seq.skipped{background:var(--amber)}
 .job.selected.skipped{background:#fff4d7;border-color:#c79a55}
 .animal>span:nth-child(2){flex:1}
+/* Quick checks are open on the animal, each with its own Save */
+.entryCard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px;margin:0 0 8px}
+.entryCard .headrow{margin:0 0 6px}
+.entryCard .headrow b{flex:1}
+.entryCard .choices{margin:6px 0 10px;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+.entryCard .choices label{padding:12px;background:#fff}
+.entryCard .bad{min-height:0;font-size:13px}
+.entryCard .bad:not(:empty){padding-bottom:6px}
+.entryCard #kg{margin:0 0 8px;min-height:58px}
+.entryCard .saveJob{width:100%}
+/* Just saved: the empty height carries a large readback */
+.job.held b{font-size:18px}
+.job.held small{font-size:15px}
+.job.held small:last-child{font-size:24px;font-weight:700;color:var(--ink);line-height:1.2;margin-top:6px}
+.job.held.long small:last-child{font-size:17px}
+#leave{margin-top:10px}
+.entryCard .link{min-height:44px;padding:6px 4px}
 /* Setup: the next step stays in reach while a long list scrolls */
 #screen.setup .actions{position:sticky;bottom:0;background:var(--ground);padding:10px 0;margin-bottom:-10px}
 @media(max-width:775px){.phone{overflow:visible}}
@@ -412,28 +429,28 @@ function validField(f){
 }
 function observationFields(j){
  return j.fields.map((f,i)=>{
-  const id='value'+i;
+  const id=j.id+'-'+i;
   const label=esc(f.name)+(f.kind==='number'?' ('+esc(f.unit)+')':'')+(f.required?'':' · Optional');
   if(f.kind==='tick')return `<label class="checkline"><input type="checkbox" id="${id}">${label}</label>`;
   const input=f.kind==='choice'?`<select id="${id}" class="field"><option value="">Choose…</option>${f.choices.map((c,k)=>`<option value="${k}">${esc(c)}</option>`).join('')}</select>`:
     f.kind==='note'?`<textarea class="field" id="${id}" maxlength="180" rows="2"></textarea>`:
     `<input class="field" id="${id}" inputmode="decimal" maxlength="15" placeholder="Enter a number">`;
   return `<label for="${id}">${label}</label>${input}`;
- }).join('')+'<div class="bad" id="formHint" aria-live="polite"></div>';
+ }).join('')+'<div class="bad" id="'+j.id+'-hint" aria-live="polite"></div>';
 }
 function observation(j){
  const values={};
+ $(j.id+'-hint').textContent='';
  for(const [i,f] of j.fields.entries()){
-  const input=$('value'+i);
+  const input=$(j.id+'-'+i);
   const raw=f.kind==='tick'?input.checked:input.value.trim();
   if(!raw){
-   if(f.required){$('formHint').textContent='Complete '+f.name+'.';return null}
+   if(f.required)return null;
    continue;
   }
-  if(f.kind==='number'&&!/^-?\d+([.,]\d+)?$/.test(raw)){$('formHint').textContent='Check '+f.name+'.';return null}
+  if(f.kind==='number'&&!/^-?\d+([.,]\d+)?$/.test(raw)){$(j.id+'-hint').textContent='Check '+f.name+'.';return null}
   values[f.id]=f.kind==='choice'?f.choices[Number(raw)]:f.kind==='number'?Number(raw.replace(',','.')):raw;
  }
- $('formHint').textContent='';
  return values;
 }
 function fieldSummary(j,values){
@@ -463,8 +480,12 @@ function weight(){const x=$('kg').value.trim().replace(',','.');return /^\d{1,6}
 function activitySummary(s,t){
  return s.jobs.map((j,i)=>{
   const r=getResult(s,t,j);
+  // Everything except a dose is ready to fill in. A dose needs its own deliberate step.
+  if(!r&&!s.closed&&j.kind!=='vaccine')return `<div class="entryCard" data-job="${j.id}">
+   <div class="headrow"><span class="seq">${i+1}</span><b>${esc(j.name)}${j.kind==='weight'?' · kg':''}</b><button class="link" data-to="skip:${t}:${j.id}" aria-label="Skip ${esc(j.name)}">Skip</button></div>
+   ${entryFields(j)}<button class="saveJob" id="save-${j.id}" data-to="save:${t}:${j.id}"></button></div>`;
   const caption=customId(j.id)?'<small>Custom observation</small>':'';
-  return `<div class="job ${r?'selected':''} ${r?.skip?'skipped':''}">
+  return `<div class="job ${r?'selected':''} ${r?.skip?'skipped':''} ${r&&held[j.id]?'held':''} ${j.kind==='form'?'long':''}" ${r&&held[j.id]?`style="min-height:${held[j.id]}px"`:''}>
    <span class="seq ${r?.skip?'skipped':''}">${r?r.skip?'–':'✓':i+1}</span>
    <div><b>${esc(j.name)}</b>${caption}<small>${describe(s,t,j)}</small>
    ${!r&&j.kind==='vaccine'?'<small>Sample · Batch '+s.batch+'</small>':''}</div>
@@ -472,15 +493,39 @@ function activitySummary(s,t){
    </div>`;
  }).join('');
 }
-function editor(s,t,j){
- const name=esc(j.name);
- let body='<h3>'+name+(j.kind==='weight'?' · kg':'')+'</h3>';
- if(j.kind==='weight')body+='<input aria-label="Weight in kg" inputmode="decimal" id="kg" class="field" autocomplete="off" placeholder="0.0"><div class="bad" id="error" role="alert"></div>';
- if(j.kind==='vaccine')body+=`<div class="card">${line('Product','Sample')}${line('Batch',s.batch,'rule')}</div><p>Confirm only after the dose has been given to ${t}.</p>`;
- if(j.kind==='choice')body+='<div class="choices">'+j.choices.map((c,i)=>`<label><input type="radio" name="outcome" value="${i}">${esc(c)}</label>`).join('')+'</div>';
- if(j.kind==='form')body+=observationFields(j);
- if(customId(j.id))body+='<small>Custom observation only · no treatment or herd changes</small>';
- return body;
+function entryFields(j){
+ if(j.kind==='weight')return '<input aria-label="Weight in kg" inputmode="decimal" id="kg" class="field" autocomplete="off" placeholder="0.0"><div class="bad" id="error" role="alert"></div>';
+ if(j.kind==='choice')return '<div class="choices">'+j.choices.map((c,i)=>`<label><input type="radio" name="outcome" id="outcome-${i}" value="${i}">${esc(c)}</label>`).join('')+'</div>';
+ return observationFields(j);
+}
+function doseCheck(s,t){
+ return `<h3>Vaccinate</h3><div class="card">${line('Product','Sample')}${line('Batch',s.batch,'rule')}</div><p>Confirm only after the dose has been given to ${t}.</p>`;
+}
+// Typed but unsaved entries for the animal on screen. They survive saving another job and never follow the next animal.
+let drafts={},draftTag='';
+// A job saved on this visit keeps its form's height, so the next Save never slides under the same finger.
+let held={};
+const unsaved=()=>Object.keys(drafts).filter(id=>Object.values(drafts[id]).some(Boolean));
+function saveLabel(j,value,t){
+ if(!value)return j.kind==='weight'?'Enter weight for '+t:j.kind==='choice'?'Choose a result for '+t:'Complete the form for '+t;
+ return 'Save '+(j.kind==='weight'?value+' kg':j.kind==='choice'?value:j.name)+' for '+t;
+}
+function bindEntries(t){
+ for(const box of document.querySelectorAll('.entryCard')){
+  const j=data.jobs.find(x=>x.id===box.dataset.job);
+  const inputs=[...box.querySelectorAll('input,select,textarea')];
+  const toggle=el=>el.type==='radio'||el.type==='checkbox';
+  for(const el of inputs){const v=drafts[j.id]?.[el.id];if(v!==undefined){if(toggle(el))el.checked=v;else el.value=v}}
+  const update=()=>{
+   const value=answer(j),b=$('save-'+j.id);
+   b.disabled=!value;b.textContent=saveLabel(j,value,t);
+   if(j.kind==='weight')$('error').textContent=$('kg').value&&!value?'Enter positive kg with up to three decimals.':'';
+  };
+  box.oninput=()=>{drafts[j.id]=Object.fromEntries(inputs.map(el=>[el.id,toggle(el)?el.checked:el.value]));$('leave')?.remove();update()};
+  update();
+ }
+ // First visit with weighing first: ready to type. Later visits leave the keypad closed.
+ if($('kg')&&data.jobs[0].kind==='weight'&&!Object.keys(data.results[t]??{}).length&&!unsaved().length)$('kg').focus({preventScroll:true});
 }
 function answer(j){
  if(j.kind==='weight')return weight();
@@ -505,6 +550,7 @@ function sheet(s){
 }
 function show(route){
  const [page,t,jobId]=route.split(':');routeNow=route;
+ if(!['animal','input','skip'].includes(page)||draftTag!==t){drafts={};held={};draftTag=t??''}
  const s=data,waiting=open(),pending=waiting.filter(x=>left(x)),closed=records.filter(x=>x.closed);
  const last=s??records[0];
  const labels=['Start from the farm overview','Choose the work and cattle','Confirm the session','Pause or restart after a save','Resume the right list'];
@@ -575,23 +621,22 @@ function show(route){
  }else if(page==='animal'){
   html=identity+activitySummary(s,t);
   if(num(s,t)){
-   html+='<small>Open any activity. Moving on leaves unfinished jobs outstanding.</small>';
+   html+='<small>Save each job on its own. Moving on leaves the rest outstanding.</small>';
    actions=btn('Next animal','list',true);
   }else actions=left(s)?btn('Next animal','list'):btn('Review session','review')+btn('Back to list','list',true);
   actions+=link('Pause and go Home','home');
-  hint=s.results[t]?.weight&&num(s,t)?'Try Simulate restart. Other activities remain outstanding.':'Only the selected activity is saved. Use Open to record another result.';
+  hint=s.results[t]?.weight&&num(s,t)?'Try Simulate restart. Other activities remain outstanding.':'Each Save records one job for this tag. A dose always needs its own step.';
  }else if(page==='input'||page==='skip'){
   const job=s.jobs.find(j=>j.id===jobId);
   html=identity;
   if(page==='skip'){
    html+='<h3>Skip '+esc(job.name)+'</h3><label for="why">Reason</label><select id="why" class="field"><option value="">Choose a reason</option><option>Needs review</option><option>Animal absent</option></select><p>Skip only this activity. A skip never counts as a completed result.</p>';
-   actions=`<button id="skip" disabled data-to="reason:${t}:${jobId}">Record skip for ${t}</button>`+link('Back','input:'+t+':'+jobId);
+   actions=`<button id="skip" disabled data-to="reason:${t}:${jobId}">Record skip for ${t}</button>`+link('Back','animal:'+t);
   }else{
-   html+=editor(s,t,job);
-   const label=job.kind==='weight'?'Enter weight for '+t:job.kind==='vaccine'?'Confirm 1 dose for '+t:'Save result for '+t;
-   actions=`<button id="save" data-to="save:${t}:${jobId}">${label}</button>`+'<div class="row">'+link('Skip with reason','skip:'+t+':'+jobId)+link('All jobs for '+t,'animal:'+t)+'</div>';
+   html+=doseCheck(s,t);
+   actions=`<button id="save" data-to="save:${t}:${jobId}">Confirm 1 dose for ${t}</button>`+'<div class="row">'+link('Skip with reason','skip:'+t+':'+jobId)+link('All jobs for '+t,'animal:'+t)+'</div>';
   }
-  hint=job.kind==='weight'&&t==='0017'?'Enter 348.5 kg. Check the full tag on Save.':'Check the tag. Saving will leave the other results unchanged.';
+  hint='Check the tag. Saving will leave the other results unchanged.';
  }else if(page==='review'||page==='sheet'||page==='lock'){
   html=caption(page==='review'?s.closed?'Finished session':'Review session':page==='lock'?'Finish session?':'Activities sheet')+tally(s);
   if(page==='review'){
@@ -610,7 +655,7 @@ function show(route){
   actions=btn('Reset sample records','clear')+btn('Keep records','home',true);
  }
  const screen=$('screen');
- screen.className=page==='input'||page==='skip'?'entry':page==='options'||page==='cattle'?'setup':'';
+ screen.className=page==='input'||page==='skip'||page==='animal'?'entry':page==='options'||page==='cattle'?'setup':'';
  screen.innerHTML=html+'<div class="spacer"></div><div class="actions">'+actions+'</div>';
  $('restart').disabled=records.length===0||!!fault;
  $('seed').disabled=page!=='home'||records.length>0||!!fault;
@@ -641,21 +686,7 @@ function bind(page){
   }
   customDraft();
  }
- if(page==='input'){
-  const [,t,id]=routeNow.split(':');
-  const j=data.jobs.find(job=>job.id===id);
-  function update(){
-   const value=answer(j);
-   $('save').disabled=!value;
-   if(j.kind==='weight'){
-    $('save').textContent=value?'Save '+value+' kg for '+t:'Enter weight for '+t;
-    $('error').textContent=$('kg').value&&!value?'Enter positive kg with up to three decimals.':'';
-   }
-  }
-  for(const input of document.querySelectorAll('#screen input,#screen textarea,#screen select'))input.oninput=update;
-  update();
-  if($('kg'))$('kg').focus({preventScroll:true});
- }
+ if(page==='animal')bindEntries(routeNow.split(':')[1]);
  if(page==='cattle'){
   const fields=[...document.querySelectorAll('.pick input')];
   function count(){
@@ -680,6 +711,14 @@ $('screen').onclick=e=>{
  const b=e.target.closest('[data-to]');if(!b||b.disabled)return;
  const route=b.dataset.to,[action,t,jobId]=route.split(':');
  if(Date.now()-lastClick<350)return;
+ if(action==='save'||action==='skip'){const box=b.closest('.entryCard');if(box)held[jobId]=box.offsetHeight}
+ if(action==='discard'){drafts={};show(b.dataset.next);return}
+ if(routeNow.startsWith('animal:')&&['list','home','review'].includes(action)&&unsaved().length){
+  $('leave')?.remove();
+  const names=unsaved().map(id=>esc(data.jobs.find(j=>j.id===id).name)).join(' and ');
+  document.querySelector('#screen .actions').insertAdjacentHTML('beforebegin',`<div class="note" id="leave" role="alert"><b>${names} not saved for ${draftTag}.</b> Save above, or leave without it.<br><button class="link" data-to="discard" data-next="${route}">Discard and continue</button></div>`);
+  $('leave').scrollIntoView({block:'nearest'});return;
+ }
  if(action==='new'){
   reuseId=null;draft=fresh();if(t)draft.camp=t;show('options');
  }else if(action==='add'||action==='remove'||action==='up'){
@@ -731,8 +770,8 @@ $('screen').onclick=e=>{
   if(!validResult(j,r))return;
   const row={...data.results[t],[jobId]:r};
   const next={...data,last:t,results:{...data.results,[t]:row}};
-  lastClick=Date.now();
-  if(use(next)){data=next;show('animal:'+t)}
+  lastClick=Date.now()+350; // ignore repeated taps for 0.7 s after a record
+  if(use(next)){data=next;delete drafts[jobId];show('animal:'+t)}
  }else if(action==='finish'){
   if(routeNow==='lock'&&!left(data)&&use({...data,closed:true}))show('home');
  }else if(action==='retry'){restore();show('home')}
