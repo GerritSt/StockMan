@@ -124,7 +124,7 @@ Use StockMan's existing Herdbook colours, cream cards, bold tag numbers and larg
 
 **Gap in the app.** Flutter already keeps a correction with its reason and exports through the phone's save window. It fixes a session's activities at the start in the order they were tapped and has no way to edit or discard a session. It exports Excel only and has no expiry date. **Agreed on 22 December 2026:** test Alpha with Excel, and add printing and Word straight after it. The expiry date belongs to the [field MVP](../plans/stages/2-field-mvp/field-mvp.md), so checks A7 and A8 stay as they are.
 
-The Flutter app does not have these screens yet. This agreement covers the design and does not approve either build task.
+The Flutter app has the animal page with its job list, open checks, separate dose step and exact weight on Save. The other screens are on the [build list](../plans/stages/1-alpha/build-list.md).
 
 ## Known answers for one rehearsal
 

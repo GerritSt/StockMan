@@ -30,7 +30,7 @@ Use the [Alpha screen flow and expected workbook](../../../design/brief.md). The
 
 ## Before the phone comes out
 
-Run the full automated suite on the exact build, as the [release procedure](../../release-stages.md#release-stages-and-stop-rules) requires. The proposed tasks cover the animal page, the exact weight on Save and an automated restart and export test. Writing that test belongs to the build phase. The phone rehearsal belongs to the test phase. They wait for Gerrit's approval of the plan.
+Run the full automated suite on the exact build, as the [release procedure](../../release-stages.md#release-stages-and-stop-rules) requires. The proposed tasks cover the animal page, the exact weight on Save and an automated restart and export test. Writing that test belongs to the build phase. The phone rehearsal belongs to the test phase. All three are built.
 
 ## If a step fails
 

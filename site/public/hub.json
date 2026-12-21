@@ -83,9 +83,9 @@
   },
   {
    "name": "Design",
-   "when": "Now",
-   "detail": "Agree the eight Alpha checks and review the two proposals",
-   "status": "now",
+   "when": "Agreed on 22 December",
+   "detail": "Alpha checks, code design and tasks agreed",
+   "status": "done",
    "items": [
     "Review the full tag and weight before Save",
     "Agree what must survive a restart and appear in Excel"
@@ -93,9 +93,9 @@
   },
   {
    "name": "Build",
-   "when": "After approval",
-   "detail": "Develop only the agreed Alpha work",
-   "status": "next",
+   "when": "Now",
+   "detail": "The three Alpha tasks are built",
+   "status": "now",
    "items": [
     "Confirm the list and record independent results",
     "Check a correction and resume on one device",
@@ -104,9 +104,9 @@
   },
   {
    "name": "Testing",
-   "when": "After the agreed build",
+   "when": "Next",
    "detail": "Alpha v1.0.0 internal rehearsal",
-   "status": "later",
+   "status": "next",
    "items": [
     "Check all eight steps on one Demo build",
     "Gerrit and Ignus review the results before a field trial"

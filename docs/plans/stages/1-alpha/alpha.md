@@ -10,7 +10,7 @@ updated: 2026-12-22
 
 **Can Gerrit and Ignus finish the job on one phone?** Alpha proves one complete cattle session, from a confirmed list to a checked workbook, with no signal and invented cattle.
 
-**Agreed on 21 December 2026.** The audience, the core job and what stays outside. **Agreed on 22 December 2026.** The eight checks stay as written, and the animal page is built first. He approved the code design and task plan the same day. Alpha is in its build phase.
+**Agreed on 21 December 2026.** The audience, the core job and what stays outside. **Agreed on 22 December 2026.** The eight checks stay as written, and the animal page is built first. He approved the code design and task plan the same day. The three tasks are built. The phone test is next.
 
 ## Who it is for
 
