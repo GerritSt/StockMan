@@ -10,7 +10,7 @@ updated: 2026-12-22
 
 **Can Gerrit and Ignus finish the job on one phone?** Alpha proves one complete cattle session, from a confirmed list to a checked workbook, with no signal and invented cattle.
 
-**Agreed on 21 December 2026.** The audience, the core job and what stays outside. **Still open.** The final review of the eight checks and approval of the two build tasks. Alpha is in its design phase.
+**Agreed on 21 December 2026.** The audience, the core job and what stays outside. **Agreed on 22 December 2026.** The eight checks stay as written, and the animal page is built first. **Still open.** Gerrit's “Build it” for the code design and task plan. Alpha is in its design phase.
 
 ## Who it is for
 
@@ -44,8 +44,10 @@ Printing and Word, which follow straight after Alpha. The vaccine's expiry date,
 
 ## Before it starts
 
-1. Gerrit agrees the eight checks.
-2. Gerrit approves or drops the two proposed tasks, [weight confirmation](../../../../tasks/2026-12-21-weight-confirmation.md) and the [restart and export test](../../../../tasks/2026-12-21-restart-export-proof.md). The [build list](build-list.md) compares the app with the design and recommends both.
+1. **Done.** Gerrit kept the eight checks and chose the animal page first. The [build list](build-list.md) shows what waits.
+2. **For approval.** The [code design](alpha-code-design.md) settles how the app will be built for them.
+3. **For approval.** Three tasks: the [animal page](../../../../tasks/2026-12-22-animal-page.md), the [exact weight on Save](../../../../tasks/2026-12-21-weight-confirmation.md) and the [restart and export test](../../../../tasks/2026-12-21-restart-export-proof.md).
+4. Gerrit says “Build it” once for all three.
 
 ## Done when
 

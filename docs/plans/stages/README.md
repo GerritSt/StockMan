@@ -48,7 +48,7 @@ Agreed by Gerrit on 22 December 2026. Each stage keeps the activities of the one
 ## Rules for every stage
 
 - **Checks add up.** A later stage repeats the earlier checks on its own build. A pass never carries over to a new build.
-- **Three steps inside each stage.** Design, development and testing, each with a stop. See the [release procedure](../release-stages.md).
+- **Four phases inside each stage.** Design, Build, Test and Review. Gerrit approves the design, code design and task plan together, and later the tested build. See the [release procedure](../release-stages.md).
 - **Gerrit decides the next step.** He chooses advance, repeat or pause after reviewing the evidence with Ignus. See [how each stage ends](../roadmap.md#how-each-stage-ends).
 - **One live scorecard.** The [release record](../release.json) holds the checks and results of the active stage. These folders explain a stage. They do not approve work or change its phase.
 

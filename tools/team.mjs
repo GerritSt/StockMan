@@ -10,10 +10,20 @@ import {fileURLToPath} from 'node:url';
 const read = path => readFileSync(path, 'utf8').replaceAll('\r', '');
 const git = (...args) => execFileSync('git', args, {encoding: 'utf8'}).replaceAll('\r', '').trimEnd();
 const paths = (...args) => git(...args).split('\0').filter(Boolean);
+const configPath = 'tools/team.json';
+const config = JSON.parse(readFileSync(new URL('./team.json',import.meta.url),'utf8'));
 const reference = 'refs/remotes/origin/development';
 const taskFile = id => 'tasks/' + id + '.md';
 const words = value => value === 'none' ? [] : value.split(/\s+/);
-const reserved = /^(?:AGENTS\.md|CLAUDE\.md|CONTRIBUTING\.md|CONTEXT\.md|README\.md|handoff\.md|tools\/team(?:\.test)?\.mjs|tools\/check-project\.mjs|docs\/README\.md|docs\/development\/parallel-agents\.md|docs\/(?:adr|product|plans|architecture)\/.*|docs\/research\/README\.md|site\/.*|tasks\/.*|\.github\/.*|.*\/(?:pubspec\.(?:yaml|lock)|package(?:-lock)?\.json))$/i;
+const reserved = /^(?:AGENTS\.md|CLAUDE\.md|CONTRIBUTING\.md|CONTEXT\.md|README\.md|handoff\.md|tools\/team(?:\.test)?\.mjs|tools\/team\.json|tools\/check-project\.mjs|docs\/README\.md|docs\/development\/(?:parallel-agents|code-design-template)\.md|docs\/(?:adr|product|plans|architecture)\/.*|docs\/research\/README\.md|site\/.*|tasks\/.*|\.github\/.*)$/i;
+const listed = (list = []) => p => list.some(x => x.endsWith('/') ? p.toLowerCase().startsWith(x.toLowerCase()) : p.toLowerCase() === x.toLowerCase());
+// Living docs change with the code, so a task may own the listed architecture pages.
+const living = listed(config.living);
+const shared = p => reserved.test(p) && !(living(p) && /^docs\/architecture\//i.test(p));
+// Dependencies, schema and migrations: a task may own one only when the code design names it.
+const listedProtected = listed(config.protected);
+const guarded = p => listedProtected(p) || /(?:^|\/)(?:package(?:-lock)?\.json|pnpm-lock\.yaml|yarn\.lock|pubspec\.(?:lock|yaml)|pyproject\.toml|uv\.lock|poetry\.lock|requirements[\w.-]*\.txt|Cargo\.(?:toml|lock)|go\.(?:mod|sum))$/i.test(p);
+const mentions = (doc,path) => !!doc && doc.split(/[\s`'"()<>\[\],;|]+/).some(w => w.replace(/[.:]+$/,'') === path);
 
 function parse(id, text) {
   const [, header, body] = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) ?? [];
@@ -61,29 +71,29 @@ function plan(rev) {
   const files = rev ? git('ls-tree','--name-only',rev + ':tasks').split('\n') : readdirSync('tasks');
   const names = files.filter(f => /^\d{4}-\d\d-\d\d-.*\.md$/.test(f));
   const tasks = readTasks(rev,names).map((text,i) => parse(names[i].slice(0,-3),text));
-  const milestone = release(tasks,rev);
+  const milestone = release(tasks,rev,config,parse);
   const active = [], owners = new Map(), branches = new Set(), criteria = stories(rev);
+  const designs = new Set([...tasks.map(t => t.design),milestone.codeDesign].map(p => p?.toLowerCase()));
   assert(criteria.size, 'No trial stories found in the PRD');
   for (const t of tasks.filter(isTeam)) {
     assert(/^(feature|fix|docs)\/team-[a-z0-9]+(-[a-z0-9]+)*$/.test(t.branch), 'Invalid team branch for ' + t.id);
     assert(!branches.has(t.branch), 'Reused team branch ' + t.branch);
     branches.add(t.branch);
     if (completed(t)) continue;
-    for (const key of ['who','story','owns','contract','depends','outcome','design','acceptance','approval']) assert(t[key], t.id + ' needs ' + key);
+    for (const key of ['who','story','owns','contract','depends','outcome','design','acceptance']) assert(t[key], t.id + ' needs ' + key);
     assert(criteria.has(t.story), t.id + ' needs a valid PRD story');
-    assert(['pending','approved'].includes(t.approval), 'Invalid approval for ' + t.id);
     assert(/^docs\/[\w/-]+\.md$/.test(t.design),'Use a repository design path');
     if (rev) at(rev,t.design); else read(t.design);
     assert(['todo','blocked'].includes(t.status),'Use todo or blocked for open work: ' + t.id);
-    if (t.approval === 'approved') assert(t.decision?.trim(), 'Cite explicit implementation approval for ' + t.id);
     for (const dep of words(t.depends)) assert(tasks.some(d => d.id === dep), 'Unknown dependency ' + dep);
     const files = words(t.owns);
     assert(files.length, 'No files assigned to ' + t.id);
     for (const path of files) {
       assert(/^[\w-][\w./-]*$/.test(path) && path.split('/').every(part => part && !part.startsWith('.') && !part.endsWith('.')),
         'Use exact repository paths for ' + t.id + ': ' + path);
-      assert(!releaseFile(path) && !reserved.test(path), 'Shared file requires separate design work: ' + path);
-      if (milestone.gate(t) === 'DEFERRED' || t.approval !== 'approved' || pending(t,tasks).length) continue;
+      assert(!releaseFile(path) && !shared(path) && !designs.has(path.toLowerCase()), 'Shared file requires separate design work: ' + path);
+      if (guarded(path) && milestone.gate(t) !== 'DEFERRED') assert(mentions(milestone.code,path),'Name this protected file in the code design first: ' + path);
+      if (milestone.gate(t) === 'DEFERRED' || pending(t,tasks).length) continue;
       const key = path.toLowerCase();
       assert(!owners.has(key), path + ' claimed by ' + owners.get(key) + ' and ' + t.id);
       owners.set(key,t.id);
@@ -107,15 +117,16 @@ function snapshot() {
   const patterns = ['development','feature/team-*','fix/team-*','docs/team-*','docs/design-*'];
   git('fetch','--no-tags','--quiet','origin', ...patterns.map(p => 'refs/heads/' + p + ':refs/remotes/origin/' + p));
   const rev = git('rev-parse',reference);
+  assert.equal(at(rev,configPath).trim(),read(configPath).trim(),'Refresh the project configuration from development.');
   const {tasks,active,milestone} = plan(rev);
   const refs = new Map(git('for-each-ref','--format=%(refname:strip=3) %(objectname)','refs/remotes/origin')
     .split('\n').map(line => line.split(' ')));
   const rows = active.map(t => {
     const tip = refs.get(t.branch);
     const waiting = pending(t,tasks);
-    let state = milestone.gate(t) || (t.status === 'blocked' ? 'BLOCKED' : t.approval !== 'approved' ? 'DESIGN' :
+    let state = milestone.gate(t) || (t.status === 'blocked' ? 'BLOCKED' :
       waiting.length ? 'WAITING' : tip ? 'BUSY' : 'AVAILABLE');
-    let detail = waiting.join(' ');
+    let detail = state === 'STALE' ? 'Task or design differs from the approved plan. Needs a change request.' : waiting.join(' ');
     if (tip) {
       const entry = at(tip,taskFile(t.id));
       const update = entry.split('\n').filter(s => /^(Progress|Blocked|Next|Evidence): .+/.test(s)).at(-1);
@@ -194,12 +205,13 @@ export function brief(id) {
     vision.split('## Who owns the record?')[0].split('\n# StockMan on the farm\n').at(-1).trim(),
     goal, demo, '## Current handoff', start, read('docs/adr/README.md').trim(),
     '## Plans in this checkout. Run node tools/team.mjs board for current claims.',
-    ...active.map(t => [t.id,t.status,t.approval,t.branch,t.owns].join(' | '))
+    ...active.map(t => [t.id,milestone.gate(t) || t.status,t.branch,t.owns].join(' | '))
   ];
   lines.splice(1,0,milestone.lines.join('\n'));
   if (!active.length) lines.push('None. Existing tasks without a team assignment do not grant parallel ownership.');
   if (task) lines.push('## Your story', stories().get(task.story), read(taskFile(task.id)).trim());
-  lines.push('Read CONTEXT.md, the full vision and product experience, relevant decisions, architecture and code. Explain the farm outcome, a failure to prevent, scope and proof before editing. Claim only approved work. Verify the combined result before integrating to development.');
+  if (task && milestone.code) lines.push('## Code design to build to (' + milestone.codeDesign + ')',milestone.code);
+  lines.push('Read CONTEXT.md, the full vision and product experience, relevant decisions, architecture and code. Explain the farm outcome, a failure to prevent, scope and proof before editing. Build to the code design. Claim only approved work. Verify the combined result before integrating to development.');
   // Point readers to the pinned sources instead of broken relative links.
   return lines.join('\n\n').replace(/\[([^\]]+)\]\((?!https?:)[^)]+\)/g, '$1');
 }
@@ -210,14 +222,14 @@ export function verify(branch, ready = false) {
   const rev = git('rev-parse',reference);
   const {active,tasks,milestone} = plan(rev);
   const t = active.find(t => t.branch === branch);
-  assert(t && !milestone.gate(t) && t.status === 'todo' && t.approval === 'approved' && !pending(t,tasks).length,
+  assert(t && !milestone.gate(t) && t.status === 'todo' && !pending(t,tasks).length,
     'No approved available plan for ' + branch);
   const base = git('merge-base',rev,'HEAD');
   const file = taskFile(t.id);
   const allowed = new Set([...words(t.owns),file]);
   const diff = (from,to) => paths('diff','--name-only','--no-renames','-z',from,to,'--');
   for (const path of diff(base,rev)) {
-    if (releaseFile(path) || allowed.has(path) || path === t.design || (reserved.test(path) && !path.startsWith('tasks/'))) {
+    if (releaseFile(path) || allowed.has(path) || path === t.design || path === milestone.codeDesign || (shared(path) && !path.startsWith('tasks/'))) {
       throw Error('Development changed ' + path + '. Re-read the brief and merge development before continuing.');
     }
   }

@@ -8,9 +8,9 @@ updated: 2026-12-22
 
 # What to build for Alpha
 
-**Proposal for Gerrit. Nothing here is approved to build.** It compares the Flutter app with the [agreed Alpha design](../../../design/brief.md) at [cf6632b](https://github.com/GerritSt/StockMan/tree/cf6632b).
+**Chosen by Gerrit on 22 December 2026:** group 1 first, with the eight checks as written. Building starts after he approves the [code design](alpha-code-design.md) and tasks together. This page compares the Flutter app with the [agreed Alpha design](../../../design/brief.md) at [cf6632b](https://github.com/GerritSt/StockMan/tree/cf6632b).
 
-**Recommendation.** Build group 1, then put the app on the phone. The app fails one of the eight checks today, and one screen repairs it.
+**Order.** Build group 1, then put the app on the phone. The app fails one of the eight checks today, and one screen repairs it.
 
 ## Where the app stands
 
@@ -31,10 +31,11 @@ updated: 2026-12-22
 
 | Work | What changes for the tester | Difficulty |
 | --- | --- | --- |
-| [Animal page](../../../../tasks/2026-12-21-weight-confirmation.md) | Picking an animal shows its jobs, with weighing ready to type. Save reads **Save 348.5 kg for 0017**. The page stays on 0017, and a dose has its own step. Leaving with an unsaved entry asks first. | Medium |
+| [Animal page](../../../../tasks/2026-12-22-animal-page.md) | Picking an animal shows its jobs, with weighing ready to type. The page stays on 0017, and a dose has its own step. Leaving with an unsaved entry asks first. | Medium |
+| [Exact weight on Save](../../../../tasks/2026-12-21-weight-confirmation.md) | The button reads **Save 348.5 kg for 0017**. | Small |
 | [Restart and export test](../../../../tasks/2026-12-21-restart-export-proof.md) | Nothing visible. It checks both workbooks of the rehearsal after a restart. | Small |
 
-The animal page task was written before the job list and open checks were agreed. It now follows them, so the screen is built once. The saved record format does not change.
+The tasks follow the job list and open checks agreed on 22 December 2026, so the screen is built once. The saved record format does not change.
 
 ## 2 · Agreed screens the checks do not need
 

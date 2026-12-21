@@ -4,14 +4,19 @@
   "phase": "design",
   "goal": "Gerrit and Ignus rehearse one complete cattle session offline on an internal Demo phone with invented records.",
   "decision": null,
+  "approved": null,
+  "codeDesign": "docs/plans/stages/1-alpha/alpha-code-design.md",
+  "questions": [],
   "checks": [
     {
       "id": "A1",
-      "check": "Open the identified Demo build and prepare a confirmed Sample Farm list without touching live data."
+      "check": "Open the identified Demo build and prepare a confirmed Sample Farm list without touching live data.",
+      "existing": "Demo seeds Sample Farm / Ridge apart from live data, and setup confirms the chosen cattle."
     },
     {
       "id": "A2",
-      "check": "Select 0017 beside 17. Keep both text tags distinct on screen and in the workbook."
+      "check": "Select 0017 beside 17. Keep both text tags distinct on screen and in the workbook.",
+      "existing": "Full text tags, colour, group and ID show in the list. Search puts the exact tag first and the workbook keeps tags as text."
     },
     {
       "id": "A3",
@@ -23,15 +28,18 @@
     },
     {
       "id": "A5",
-      "check": "Close the app and reopen offline. Resume the same list with the saved weight intact."
+      "check": "Close the app and reopen offline. Resume the same list with the saved weight intact.",
+      "existing": "The journal on the phone reopens saved sessions without a connection."
     },
     {
       "id": "A6",
-      "check": "Find the outstanding vaccination for 0017. Keep a reasoned skip for 17 distinct from a dose."
+      "check": "Find the outstanding vaccination for 0017. Keep a reasoned skip for 17 distinct from a dose.",
+      "existing": "The list filters outstanding cattle, and a skip keeps its reason apart from a dose."
     },
     {
       "id": "A7",
-      "check": "Confirm one dose with the intended product and batch 007. Reopen and verify exactly one dose."
+      "check": "Confirm one dose with the intended product and batch 007. Reopen and verify exactly one dose.",
+      "existing": "Product and batch show before an explicit confirmation, and a second record needs a correction."
     },
     {
       "id": "A8",
@@ -39,6 +47,10 @@
     }
   ],
   "work": [
+    {
+      "task": "2026-12-22-animal-page",
+      "check": "A4"
+    },
     {
       "task": "2026-12-21-weight-confirmation",
       "check": "A3"
