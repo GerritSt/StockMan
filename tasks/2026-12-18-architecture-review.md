@@ -26,7 +26,11 @@ The [farm example](../docs/product/field-decisions.md), [application proposal](.
 
 **21 December 2026.** Gerrit chose [one recorder at a time](../docs/adr/0008-single-recorder.md) across all jobs in a session. Moved simultaneous recording to [nice-to-haves](../docs/plans/nice-to-haves.md). The existing local journal already belongs to one user.
 
+**21 December 2026, error prevention.** Review [prevention options](../docs/research/recording-errors.md) before deciding correction rights. The photo idea is a candidate. No image requirement, threshold or implementation has been approved.
+
 ## Remaining review
+
+- Walk through a wrong tag, a plausible mistyped weight, an accidental confirmation and a batch change. Decide which should stop entry, warn or allow a pending record.
 
 - Rehearse [one recorder with two jobs](../docs/architecture/mvp-review.md#one-recorder-two-jobs) and check the owner reports.
 - Settle corrections, transfer visibility and offline access using the [four-animal example](../docs/architecture/mvp-review.md#start-at-the-crush). Trace one correction into totals and the forecast.

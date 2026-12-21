@@ -1,10 +1,12 @@
 # Continue StockMan
 
-**21 December 2026 | One recorder per activity session.** Work from [development](https://github.com/GerritSt/StockMan/tree/development). Check the branch and local edits first. [Working rules](AGENTS.md) | [Living documents](docs/README.md) | [Changes since main](https://github.com/GerritSt/StockMan/compare/main...development)
+**21 December 2026 | Prevent recording errors at the crush.** Work from [development](https://github.com/GerritSt/StockMan/tree/development). Check the branch and local edits first. [Working rules](AGENTS.md) | [Living documents](docs/README.md) | [Changes since main](https://github.com/GerritSt/StockMan/compare/main...development)
 
 ## Start here
 
-Resume the [architecture review](tasks/2026-12-18-architecture-review.md) with [corrections](docs/architecture/mvp-review.md#start-at-the-crush). If the first weight for 0017 changes from 348.5 to 348.7 kg after a later weighing of 350 kg, the latest weight should stay 350 kg. Decide who can correct an open session and who may amend a closed one. Then review recovery after phone loss and offline access duration.
+Resume the [architecture review](tasks/2026-12-18-architecture-review.md) with [prevention](docs/research/recording-errors.md). Work through 348 kg entered as 384 kg, a wrong tag, an accidental vaccination tap and a bottle change. Decide what to check on every entry and when to ask for a second reading. Scale photos are an idea to test. No camera requirement or threshold has been agreed.
+
+Then review [corrections](docs/architecture/mvp-review.md#start-at-the-crush), recovery after phone loss and offline access duration. The prevention comparison is on `docs/recording-error-prevention`.
 
 ## Phone checks
 

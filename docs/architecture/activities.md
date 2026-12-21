@@ -87,6 +87,8 @@ Use scoped foreign keys across business, farm, job and animal. A typed weight ro
 
 ## Failure and replay rules
 
+Check [preventable recording mistakes](../research/recording-errors.md) before committing a result. Retrying an upload protects the stored value but cannot detect a typo at the crush. Camera checks remain a proposal.
+
 - Reconcile against the same session, job and animal. Results for different jobs coexist. A replay of one command returns its receipt. If two independent commands claim the same unanswered item, retain both as evidence and mark the item conflicting. Do the same for a tick competing with a skip or two corrections to one predecessor. Count no disputed result as complete until authorised resolution. Never use upload order to choose the winner or infer two treatments. A deliberate repeat measurement remains a separate observation.
 - Confirm an animal before capture. Commit each job independently. If the phone dies after saving a weight, vaccination is still outstanding. Resuming should open the unfinished job with no action pre-confirmed.
 - Preserve the template revision, original job setup and event ID in the local command. Retry the same payload with the same ID. A real reweigh has a new ID. A correction has a new ID, a target revision and a reason. Keep the audit chain.

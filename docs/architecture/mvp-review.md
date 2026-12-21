@@ -71,6 +71,10 @@ Use the [one-person walkthrough](../features/activities.md#one-recorder-several-
 
 **Deferred experiment for [simultaneous recording](../plans/nice-to-haves.md).** If revisited, join online, interrupt a download and retry. Split weighing and vaccination. Reconnect in both orders. Preserve both claims if both phones tick vaccination for 0017, flag the conflict and avoid double counting. Keep totals provisional if one phone is missing.
 
+## Prevent mistakes first
+
+Use [the prevention comparison](../research/recording-errors.md) before discussing corrections. If the scale shows 348 kg and the recorder enters 384 kg for 0017, both numbers could be plausible. Decide when to recheck against the display, request independent entry or leave the result pending. Repeat with a wrong tag, accidental vaccination tap and incorrect batch. Keep photo capture optional during design.
+
 ## Start at the crush
 
 A farmer selects four animals in Ridge. A worker saves 348.5 kg for 0017, leaves vaccination outstanding and loses signal. A second person checks the list at the office. The next day the same animal weighs 350 kg. A supervisor then corrects the first weight to 348.7 kg.
