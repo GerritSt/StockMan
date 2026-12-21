@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StockMan · Alpha session study</title>
+<title>StockMan · Contextual Home</title>
 <style>
 :root{--deep:#354422;--leaf:#4d6332;--paper:#fffaf1;--ink:#1d2414;--dim:#5d6650;--line:#d9c9ad;--ground:#efe1cb;--amber:#834a00}
 *{box-sizing:border-box}
@@ -73,13 +73,62 @@ tr:last-child td{border:none}
 #wall{display:flex;gap:6px;align-items:center}
 @media(max-width:775px){main{display:block;padding:0;min-height:0}aside{display:none}.phone{max-width:480px;margin:auto;border:0;border-radius:0;min-height:100dvh;display:flex;flex-direction:column}.top{padding:12px 18px}#screen{min-height:0;flex:1;padding:18px}.hero{margin:-18px -18px 16px}#guide{padding:8px 18px}.actions{margin-top:8px}}
 @media(max-width:369px){#screen{padding:13px}.hero{margin:-13px -13px 14px}.card,.animal{padding:12px}.top small{font-size:11px}td,th{font-size:12px}button{font-size:15px}}
+/* Home states */
+
+h2{font-size:26px}
+#screen{min-height:575px}
+.headrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.headrow h2,.headrow h3{margin:0}
+.mini{font-size:13px;font-weight:600;color:var(--dim)}
+.hero h2{font-size:29px}
+.metric{font:600 23px/1.2 Georgia,serif;letter-spacing:-.6px}
+.counts{display:flex;justify-content:space-between;gap:14px;margin:0 0 16px}
+.counts div{flex:1;border-right:1px solid var(--line);display:grid;gap:3px}
+.counts div:last-child{border:none}
+.chip{display:inline-block;letter-spacing:.2px;font-size:12px;background:#e6edd8;color:#354422;border-radius:18px;padding:5px 10px;font-weight:700}
+.pick{display:flex;align-items:center;background:var(--paper);border:1px solid var(--line);color:var(--ink);gap:12px;padding:12px;border-radius:14px;cursor:pointer;min-height:58px;width:100%;text-align:left;font-size:16px;margin-bottom:8px}
+.pick:hover{background:#fcf9ed}
+.pick:has(:checked){border-color:var(--leaf);box-shadow:inset 0 0 0 1px var(--leaf);background:#f4f7e9}
+.pick input{margin:0 0 0 auto;flex:0 0 auto;accent-color:var(--deep);width:21px;height:21px}
+.pick small{display:block;font-weight:400}
+.dots{height:6px;overflow:hidden;background:#e4dbc6;border-radius:8px;display:flex;margin:10px 0}
+.dots i{display:block;border-radius:8px;background:#647d39}
+.short{display:block;width:100%;font-size:14px;min-height:44px;padding:9px 12px;margin-top:12px}
+.session{padding:14px 16px}
+.session h3{font-size:20px;line-height:1.15;margin:0}
+.session .line{gap:5px}
+.session small{font-size:13px}
+.session p{font-size:14px;margin:6px 0}
+.session .rule{padding-top:8px;margin-top:10px}
+.session.primary{border-color:#99a37c;box-shadow:0 2px 0 #4d633219}
+.center{text-align:center}
+.steps{display:flex;gap:6px;margin-bottom:20px}
+.steps i{flex:1;height:4px;background:var(--line);border-radius:8px}
+.steps i.active{background:var(--leaf)}
+.link{font-size:14px;color:var(--deep);background:none;padding:8px 4px;min-height:40px;border-radius:5px}
+.link:hover{background:#35442210}
+#screen .tag{min-width:62px}
+strong{overflow-wrap:anywhere}
+button:disabled{opacity:.6}
+.pair{display:flex;gap:10px;align-items:center}
+#bar{flex-wrap:wrap;gap:6px;padding:4px 16px}
+#bar button{min-height:38px}
+#bar button:disabled{display:none}
+.asideNote{font-size:14px;max-width:44ch}
+#extras{margin-top:13px}
+#screen .plain{min-height:44px}
+.preview{display:flex;justify-content:center;margin:13px 0 0}
+.preview button{font-size:14px}
+#screen .spacer{min-height:0}
+@media(max-width:775px){#screen{min-height:0}.phone{min-height:100dvh}.hero h2{font-size:27px}#guide{font-size:13px}}
+@media(max-width:370px){.hero h2{font-size:24px}.session{padding:12px}.counts{gap:7px}.metric{font-size:20px}.mini{font-size:12px}.card strong{font-size:14px}#bar button{font-size:12px}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="horns" viewBox="0 0 40 40"><path d="M3 5Q4 13 14 12L20 10 26 12Q36 13 37 5M12 14Q2 11 4 17L12 20 15 32Q20 37 25 32L28 20 36 17Q38 11 28 14M15 29Q20 26 25 29M14 20L16 21M26 20L24 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <main><aside>
 <div class="word"><svg class="mark"><use href="#horns"/></svg>StockMan</div>
 <div class="kicker">Alpha v1.0.0 &nbsp; / &nbsp; Interaction study</div>
-<h1>One pass at<br>the crush.</h1>
-<p>Try the session from the recorder’s side. Can you leave a job unfinished and find it again without guessing?</p>
+<h1>Back to<br>the herd.</h1>
+<p>Start a new session, or try returning to two open sessions. Can you find the right camp at a glance?</p>
 <ol id="steps"></ol>
 <small>Fictional cattle · This study runs on this device.<br>It does not change the Flutter app or a farm register.</small>
 </aside>
@@ -87,7 +136,7 @@ tr:last-child td{border:none}
 <div class="top"><div class="word"><svg class="mark"><use href="#horns"/></svg>StockMan</div><small>Alpha design · Sample data</small></div>
 <section id="screen" aria-label="Phone preview"></section>
 <div id="guide" aria-live="polite"></div>
-<div id="bar"><button class="plain" id="restart">Simulate restart</button><button class="plain" id="reset">Reset study</button></div>
+<div id="bar"><button class="plain" id="seed">Try two open sessions</button><button class="plain" id="restart">Simulate restart</button><button class="plain" id="reset">Reset study</button></div>
 </div></main>
 <script>
 'use strict';
@@ -101,120 +150,296 @@ const landscape=`<div class="hero"><svg viewBox="0 0 400 132" aria-hidden="true"
 <g stroke="#354422" stroke-width="3" fill="none"><path d="M301 100V65L278 52M301 77L332 50M301 68L303 45M299 80L291 63"/></g>
 <path fill="#354422" d="M263 54C243 49 255 42 270 41Q276 32 293 38Q298 27 312 35Q325 29 330 41C347 40 353 54 328 53Q315 62 292 54Q280 61 263 54"/>
 <path stroke="#354422" fill="none" stroke-width="2" d="M9 111L142 96M12 117L145 102M26 126V104M62 120V98M101 114V95M137 114V90"/>
-</svg><div><span class="kicker">Sample Farm</span><h2>Ridge</h2></div></div>`;
-const key='stockman.alpha.study.1';
-const fresh=()=>({started:false,w:{},v:{},resumed:false});
-let data=fresh(),local=true,lastClick=0;
-try{
- const stored=JSON.parse(localStorage.getItem(key));
- if(stored&&stored.started===true){
-  data.started=true;data.resumed=stored.resumed===true;
-  for(const t of ['0017','17']){
-   if(Number.isFinite(stored.w?.[t])&&stored.w[t]>0)data.w[t]=stored.w[t];
-   if(data.w[t]&&['dose','Needs review','Animal absent'].includes(stored.v?.[t]))data.v[t]=stored.v[t];
-  }
- }
-}catch{local=false}
-const tags=['0017','17'],info={'0017':'Blue · Bonsmara cow','17':'Yellow · Angus heifer'};
-const w=t=>data.w[t],v=t=>data.v[t],done=t=>!!w(t)&&!!v(t);
-const left=()=>tags.filter(t=>!done(t)).length;
-const badge=t=>`<span class="tag ${t==='17'?'gold':''}">${t}</span>`;
-const btn=(text,to,alt=false)=>`<button data-to="${to}" class="${alt?'alt':''}">${text}</button>`;
-const caption=t=>`<div class="kicker">Sample Farm · Ridge</div><h2>${t}</h2>`;
+</svg><div><span class="kicker">Johan · Home</span><h2>Sample Farm</h2></div></div>`;
+const key='stockman.alpha.contextual.v2';
+const roster=['0017','17','B-04','A-27'];
+const info={'0017':'Blue · Bonsmara cow','17':'Yellow · Angus heifer','B-04':'Blue · Bonsmara bull','A-27':'Green · Angus steer'};
+const camps=['Ridge','Valley'];
+const modes=['Weigh','Vaccinate','Weigh & vaccinate'];
+const hasW=s=>s.job!==1,hasV=s=>s.job!==0;
+// One immutable roster per started session. Drafts never enter the saved list.
+const fresh=()=>({camp:'Ridge',job:2,batch:'',tags:[]});
+let draft=fresh(),records=[],data=null,lastClick=0,filter=false,query='',fault='',routeNow='home';
+const num=(s,t)=>(hasW(s)&&!s.w[t]?1:0)+(hasV(s)&&!s.v[t]?1:0);
+const left=s=>s.tags.filter(t=>num(s,t)>0).length;
+const open=()=>records.filter(s=>!s.closed);
+const stamp=s=>new Date(s.started).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});
+const status=(s,t)=>s.v[t]==='dose'?'Confirmed':s.v[t]?'Skipped':'Outstanding';
+const badge=t=>`<span class="tag ${t==='17'?'gold':''}" ${t==='A-27'?'style="background:#c5d9aa"':''}>${t}</span>`;
+const btn=(label,to,alt=false)=>`<button data-to="${to}" class="${alt?'alt':''}">${label}</button>`;
+const link=(label,to)=>`<button class="link" data-to="${to}">${label}</button>`;
 const line=(a,b,c='')=>`<div class="line ${c}"><span>${a}</span><strong>${b}</strong></div>`;
-const status=t=>v(t)==='dose'?'Confirmed':v(t)||'Outstanding';
-const tile=t=>`<button class="animal" data-to="animal:${t}">${badge(t)}<span><b>${info[t]}</b><br><small>${w(t)?w(t)+' kg':'No weight'} · ${v(t)?(v(t)==='dose'?'1 dose':'Skipped'):'No dose'}</small></span><span style="margin-left:auto">›</span></button>`;
-function persist(){try{localStorage.setItem(key,JSON.stringify(data))}catch{local=false}}
-function hint(){
- if(!data.started)return 'Check both tag colours, then start the session.';
- if(!w('0017'))return 'Find 0017, the blue tag. Enter 348.5 kg and check the Save button.';
- if(v('0017')&&!data.resumed)return 'The dose was already resolved. Reset the study to try restarting with it still open.';
- if(!data.resumed)return 'Leave vaccination outstanding. Try Simulate restart below.';
- if(!done('17'))return 'For 17, enter 312 kg. Skip vaccination with “Needs review”.';
- if(v('17')!=='Needs review'||(v('0017')&&v('0017')!=='dose')||w('0017')!==348.5||w('17')!==312)return 'Results differ from the rehearsal. Review the workbook or reset the study.';
- if(!v('0017'))return 'Return to 0017. Check Sample and batch 007, then confirm once.';
- return 'Review the four rows. Can you tell which animal received a dose?';
+const caption=(t,c=data?.camp)=>`<div class="kicker">Sample Farm${c?' · '+c:''}</div><h2>${t}</h2>`;
+const intro=(n,title)=>`<div class="headrow"><span class="kicker">New session · ${n} of 3</span>${link('Cancel','home')}</div><div class="steps">${[1,2,3].map(i=>'<i class="'+(i<=n?'active':'')+'"></i>').join('')}</div><h2>${title}</h2>`;
+function valid(s){
+ return camps.includes(s.camp)&&[0,1,2].includes(s.job)&&(!hasV(s)||['007','008'].includes(s.batch))&&
+  Array.isArray(s.tags)&&s.tags.length&&new Set(s.tags).size===s.tags.length&&s.tags.every(t=>roster.includes(t))&&
+  Number.isSafeInteger(s.id)&&Number.isSafeInteger(s.started)&&typeof s.closed==='boolean'&&
+  (!s.last||s.tags.includes(s.last))&&s.tags.every(t=>
+  (s.w[t]===undefined||Number.isFinite(s.w[t])&&s.w[t]>0)&&
+  (s.v[t]===undefined||['dose','Needs review','Animal absent'].includes(s.v[t])));
 }
+function restore(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(key)??'[]');
+  if(!Array.isArray(saved)||!saved.every(valid)||new Set(saved.map(s=>s.id)).size!==saved.length)throw Error();
+  records=saved;fault='';
+ }catch{fault='Saved sessions could not be read. Check browser storage and retry. No records have been replaced.'}
+}
+function commit(next){
+ try{
+  localStorage.setItem(key,JSON.stringify(next));
+  records=next;return true;
+ }catch{fault='This device could not save the change. Previous entries are unchanged. Check storage and retry.';show('home');return false}
+}
+// Only starting, explicitly reopening or recording moves a session to the front.
+function use(s){
+ return commit([s,...records.filter(x=>x.id!==s.id)]);
+}
+function example(camp,job,id){
+ return {camp,job,id,started:Date.now()-(3-id)*3600000,batch:job===0?'':'007',tags:['0017','17'],w:{'0017':348.5},v:{},last:'0017',closed:false};
+}
+function card(s,main=false){
+ const count=left(s),size=s.tags.length,all=size*(hasW(s)+hasV(s)),resolved=all-s.tags.reduce((sum,t)=>sum+num(s,t),0);
+ const recent=s.last?('Last saved · '+s.last+' · '+[s.w[s.last]?s.w[s.last]+' kg':'',hasV(s)?s.v[s.last]?status(s,s.last):'Vaccination open':''].filter(Boolean).join(' · ')):'No results recorded';
+ const action=s.closed?'View results':count?'Resume session':'Review results';
+ return `<div class="card session ${main?'primary':''}">
+ <div class="line"><h3>${s.camp}</h3><small>Started ${stamp(s)} · #${s.id}</small></div>
+ <p><b>${modes[s.job]}</b>${hasV(s)?' · Sample '+s.batch:''}</p>
+ <div class="line mini"><span>${size-count} of ${size} cattle finished</span><span>${resolved}/${all} jobs</span></div>
+ <div class="dots"><i style="width:${resolved/all*100}%"></i></div>
+ <small>${s.closed?'Finished · View only':count?recent:'All cattle accounted for'}</small>
+ <button class="short ${main?'':'alt'}" data-to="resume:${s.id}">${action} · ${s.camp}</button></div>`;
+}
+function farm(){
+ return `<div class="counts"><div><b class="metric">8</b><span class="mini">Cattle</span></div><div><b class="metric">2</b><span class="mini">Camps</span></div><div><b class="metric">${open().length}</b><span class="mini">Open sessions</span></div></div>
+ <div class="headrow"><h3>My herd</h3><small>Johan · Demo</small></div>
+ ${camps.map((c,i)=>`<button class="pick" data-to="camp:${c}"><span>${c}<small>Group ${i+1} · 4 cattle</small></span><span style="margin-left:auto">›</span></button>`).join('')}`;
+}
+function tile(t){
+ const s=data;
+ const summary=[hasW(s)?s.w[t]?s.w[t]+' kg':'No weight':'',hasV(s)?s.v[t]==='dose'?'1 dose':s.v[t]?'Skipped':'Vaccine open':''].filter(Boolean).join(' · ');
+ return `<button class="animal" data-to="animal:${t}">${badge(t)}<span><b>${info[t]}</b><br><small>${summary}</small></span><span style="margin-left:auto">›</span></button>`;
+}
+function options(){
+ return `<label for="camp">Sample Farm · Camp</label><select id="camp" class="field">${camps.map(c=>`<option ${draft.camp===c?'selected':''}>${c}</option>`).join('')}</select>
+ <label for="job">Activities</label><select id="job" class="field">${[2,0,1].map(i=>`<option value="${i}" ${draft.job===i?'selected':''}>${modes[i]}</option>`).join('')}</select>
+ <div id="vaccine" class="card" ${hasV(draft)?'':'hidden'}><h3>Vaccination</h3><label for="batch">Product and batch</label><select id="batch" class="field"><option value="">Check the sample bottle</option>${['007','008'].map(x=>`<option value="${x}" ${draft.batch===x?'selected':''}>Sample · ${x}</option>`).join('')}</select><small>Confirm the batch for this session.</small></div>
+ <div id="match"></div>`;
+}
+function rosterPick(){
+ return `<div class="headrow"><h3>${draft.camp} · ${roster.length} loaded</h3>${link(draft.tags.length===4?'Clear all':'Select all','selectAll')}</div>
+ ${roster.map(t=>`<label class="pick">${badge(t)}<span>${info[t].split(' · ')[1]}<small>${draft.camp}-${'abcd'[roster.indexOf(t)]} · ${info[t].split(' · ')[0]}</small></span><input type="checkbox" aria-label="Tag ${t}" value="${t}" ${draft.tags.includes(t)?'checked':''}></label>`).join('')}`;
+}
+function summary(s){
+ return `<div class="card">${line('Camp',s.camp)}${line('Activities',modes[s.job],'rule')}${hasV(s)?line('Product · Batch','Sample · '+s.batch,'rule'):''}</div>`;
+}
+function currentRows(){
+ const q=query.trim().toLowerCase();
+ const rows=data.tags.filter(t=>(!filter||num(data,t))&&t.toLowerCase().includes(q)).sort((a,b)=>Number(b.toLowerCase()===q)-Number(a.toLowerCase()===q));
+ $('animals').innerHTML=rows.map(tile).join('')||'<p>No matches. Check the tag or choose All cattle.</p>';
+}
+function weight(){const x=$('kg').value.trim().replace(',','.');return /^\d{1,6}(\.\d{1,3})?$/.test(x)&&Number(x)>0?Number(x):null}
 function show(route){
- const [page,t]=route.split(':');
- const identity=t?`<div class="line"><div>${caption('Tag '+t)}</div>${badge(t)}</div><div style="margin:-7px 0 17px">${info[t]}</div>`:'';
+ const [page,t]=route.split(':');routeNow=route;
+ const s=data,waiting=open(),pending=waiting.filter(x=>left(x)),closed=records.filter(x=>x.closed);
+ const last=s??records[0];
+ const labels=['Start from the farm overview','Choose the work and cattle','Confirm the session','Pause or restart after a save','Resume the right list'];
 
- const labels=['Confirm two tags in Ridge','Save the weight for 0017','Resume with the dose still open','Record a reasoned skip for 17','Check the dose and workbook'];
- const complete=[data.started,w('0017')===348.5,data.resumed,v('17')==='Needs review'&&w('17')===312,v('0017')==='dose'&&page==='sheet'];
- $('steps').innerHTML=labels.map((x,i)=>`<li class="${complete[i]?'done':i===complete.findIndex(v=>!v)?'now':''}"><span>${complete[i]?'✓':i+1}</span>${x}</li>`).join('');
- let html='',actions='';
- if(page==='setup'){
-  html=landscape+`<div class="line"><h2>Start a session</h2></div>
-  <div class="card">${line('01 &nbsp; Weigh','kg')}${line('02 &nbsp; Vaccinate','Sample · 007','rule')}</div>
-  <div class="line" style="margin:6px 0 10px"><h3>Confirmed list</h3><small>2 of 4 selected</small></div>
-  <div class="card">${tags.map((x,i)=>`<div class="line ${i?'rule':''}" style="justify-content:flex-start">${badge(x)}<div><b>${info[x]}</b><br><small>Group 1 · Ridge-${i?'b':'a'}</small></div></div>`).join('')}</div>
-  <small>Johan · Demo on this device only</small>`;
-  actions=btn('Start with 2 cattle','start');
- }else if(page==='resume'){
-  html=landscape+caption('Resume session')+`<div class="note">Simulated restart · Offline</div><div class="card"><h3>Weigh &amp; vaccinate</h3>${line('Animals still needing work',left()+' of 2','rule')}${tags.map(x=>line('Tag '+x,w(x)?w(x)+' kg':'No weight','rule')+`<small>Vaccination · ${status(x)}</small>`).join('')}</div><p>Only saved results remain after reopening.</p>`;
-  actions=btn('Resume offline','resumeNow');
- }else if(page==='list'){
-  html=caption('Record activities')+`<div class="note">${left()} of 2 cattle need work · ${data.resumed?'Offline':'Local only'}</div>
-  <label for="find">Find tag</label><input class="field" type="search" placeholder="Enter ear tag" id="find" autocomplete="off">
-  <div id="animals"></div><small>Check tag and colour before choosing.</small>`;
-  actions=btn('Review session','review',left()>0);
- }else if(page==='animal'){
-  html=identity+`<div class="card">${line('Weight',w(t)?w(t)+' kg':'Outstanding')}<small>${w(t)?'Saved on this device':'Enter a weight below'}</small></div>`;
-  if(!w(t)){
-   html+=`<label for="kg">Weight (kg)</label><input inputmode="decimal" id="kg" class="field" autocomplete="off" placeholder="0.0"><div class="bad" id="error" role="alert"></div><small>Vaccination remains separate.</small>`;
-   actions=`<button id="save" data-to="save:${t}" disabled>Enter weight for ${t}</button>`+btn('Back to list','list',true);
+ $('steps').innerHTML=labels.map((x,i)=>{
+  const stage=page==='options'?1:page==='cattle'||page==='check'?2:!last?0:last.resumed?5:last.last?4:3;
+  return `<li class="${i<stage?'done':i===stage?'now':''}"><span>${i<stage?'✓':i+1}</span>${x}</li>`;
+ }).join('');
+ let html='',actions='',hint='Try the two-tag rehearsal on the sample farm.';
+ const identity=t&&s?.tags.includes(t)?`<div class="line"><div>${caption('Tag '+t)}</div>${badge(t)}</div><div style="margin:-7px 0 17px">${info[t]}</div>`:'';
+ if(page==='home'&&fault){
+  html=caption('Check saved sessions')+'<p role="alert">'+fault+'</p>';
+  actions=btn('Retry','retry');
+  hint='Starting new work is paused until the saved list is available.';
+ }else if(page==='home'){
+  data=null;
+  html=landscape;
+  if(waiting.length){
+   html+=`<div class="headrow"><h2>${pending.length?'Open sessions':'Ready to review'}</h2><span class="chip">${waiting.length} saved</span></div>`;
+   if(waiting.length>1)html+='<div class="mini" style="margin-bottom:9px">Most recently used first</div>';
+   html+=waiting.slice(0,3).map((x,i)=>card(x,i===0)).join('');
+   if(waiting.length>3)html+=link('View all '+waiting.length+' open sessions','sessions');
+   actions=btn('Start new session','new',true)+link('My herd · 8 cattle','herd');
+   hint='Check the camp and activity. Resume opens the saved list, even offline.';
   }else{
-   html+=`<div class="card">${line('Vaccination','<span class="status">'+status(t)+'</span>')}<p>${v(t)&&v(t)!=='dose'?'Skipped · No dose recorded':'Sample · Batch 007'}</p></div>`;
-   if(!v(t))html+='<p>Move on now or open the vaccination when you are ready. Leaving this animal keeps the job open.</p>';
-   if(!v(t))actions=btn('Open vaccination','dose:'+t)+btn('Next animal','list',true);
-   else actions=left()?btn('Next animal','list'):btn('Review session','review')+btn('Back to list','list',true);
+   html+=farm()+'<div class="rule"><h3>Ready for the next job?</h3><small>Choose a camp, select activities and confirm your cattle before recording.</small></div>';
+   actions=btn('Start new session','new');
+   hint=closed.length?'Completed work is under Finished sessions.':'Try Ridge with Weigh & vaccinate. Or load an example of a return visit.';
+  }
+  if(closed.length)actions+=link('Finished sessions · '+closed.length,'history');
+ }else if(page==='herd'){
+  html=landscape+farm();actions=btn('Back to Home','home');
+ }else if(page==='camp'){
+  html=caption(t,'')+roster.map((tag,i)=>`<div class="pick">${badge(tag)}<span>${info[tag]}<small>${t}-${'abcd'[i]}</small></span></div>`).join('');
+  actions=btn('Start in '+t,'new:'+t)+btn('Back to Home','home',true);
+  hint='These are the four animals loaded for '+t+'. Confirm the session list separately.';
+ }else if(page==='sessions'||page==='history'){
+  html=caption(page==='sessions'?'Open sessions':'Finished sessions','')+(page==='sessions'?waiting:closed).map(x=>card(x)).join('');
+  actions=btn('Back to Home','home');hint='Use the camp, start time and session number to distinguish similar jobs.';
+ }else if(page==='options'){
+  html=intro(1,'Plan your session')+options();
+  actions='<button id="choose" data-to="cattle">Choose cattle</button>';
+  hint='For the rehearsal choose Ridge, Weigh & vaccinate, then Sample · 007.';
+ }else if(page==='cattle'){
+  html=intro(2,'Choose cattle')+rosterPick();
+  actions='<button id="chosen" data-to="check">Review selection</button>'+btn('Back','options',true);
+  hint='For the rehearsal select 0017 and 17. Compare the colours before you continue.';
+ }else if(page==='check'){
+  html=intro(3,'Check your list')+summary(draft)+`<div class="card"><h3>${draft.tags.length} of 4 selected</h3>${draft.tags.map(x=>line(x,info[x],'rule')).join('')}</div>`;
+  const overlap=waiting.find(x=>x.camp===draft.camp&&x.tags.some(a=>draft.tags.includes(a)));
+  if(overlap)html+='<div class="note">This list overlaps open session #'+overlap.id+'. Starting separately will keep both sets of records.'+link('Return to open sessions','sessions')+'</div>';
+  actions=btn((overlap?'Start separately · ':'Start with ')+draft.tags.length+' cattle','start')+btn('Edit list','cattle',true);
+  hint='Starting creates a new record. No weight or vaccination is carried over.';
+ }else if(page==='list'){
+  html=`<div class="headrow"><span class="kicker">Sample Farm · ${s.camp} · #${s.id}</span>${link('Pause','home')}</div><h2>${modes[s.job]}</h2>
+  <div class="note">${left(s)} of ${s.tags.length} cattle need work · Saved here${s.last?'<br>Last entry · '+s.last+' · '+lastEntry(s):''}</div>
+  <label for="find">Find tag</label><input class="field" type="search" placeholder="Enter ear tag" id="find" autocomplete="off">
+  <div class="headrow"><b class="mini">${filter?'Outstanding':'All cattle'}</b>${link(filter?'Show all cattle':'Only outstanding','filter')}</div><div id="animals"></div>`;
+  actions=btn('Review session','review',left(s)>0);
+  hint=s.resumed?'Check the tag again. Nothing is recorded until you choose an animal and save.':'Search for 17. Choose 0017 by its blue tag.';
+ }else if(page==='animal'){
+  html=identity;
+  if(hasW(s))html+=`<div class="card">${line('Weight',s.w[t]?s.w[t]+' kg':'Outstanding')}<small>${s.w[t]?'Saved on this device':'Enter a weight below'}</small></div>`;
+  if(hasW(s)&&!s.w[t]){
+   html+='<label for="kg">Weight (kg)</label><input inputmode="decimal" id="kg" class="field" autocomplete="off" placeholder="0.0"><div class="bad" id="error" role="alert"></div>';
+   actions=`<button id="save" data-to="save:${t}" disabled>Enter weight for ${t}</button>`+btn('Back to list','list',true);
+   hint=t==='0017'?'Enter 348.5 kg. Check the full tag on Save.':t==='17'?'For the rehearsal enter 312 kg.':'Try a fictional weight.';
+  }else{
+   if(hasV(s))html+=`<div class="card">${line('Vaccination','<span class="status">'+status(s,t)+'</span>')}<p>${s.v[t]&&s.v[t]!=='dose'?'Skipped · '+s.v[t]:'Sample · Batch '+s.batch}</p></div>`;
+   if(num(s,t)){
+    html+='<p>Moving on leaves vaccination outstanding.</p>';
+    actions=btn('Open vaccination','dose:'+t)+btn('Next animal','list',true);
+   }else actions=left(s)?btn('Next animal','list'):btn('Review session','review')+btn('Back to list','list',true);
+   actions+=link('Pause and go Home','home');
+   hint=t==='0017'&&!s.resumed&&num(s,t)?'Try Simulate restart with the dose outstanding.':t==='17'&&num(s,t)?'Try Skip with reason → Needs review.':'Check the animal and remaining work.';
   }
  }else if(page==='dose'){
-  html=identity+`<div class="card"><h3>Vaccinate</h3>${line('Product','Sample','rule')}${line('Batch','007','rule')}</div><p>Confirm only after the dose has been given to ${t}.</p>`;
+  html=identity+`<div class="card"><h3>Vaccinate</h3>${line('Product','Sample','rule')}${line('Batch',s.batch,'rule')}</div><p>Confirm only after the dose has been given to ${t}.</p>`;
   actions=btn('Confirm dose · '+t,'confirm:'+t)+btn('Skip with reason','skip:'+t,true)+btn('Back to animal','animal:'+t,true);
+  hint='A weight, a skip and an open screen never count as a dose.';
  }else if(page==='skip'){
-  html=identity+`<h3>Skip vaccination</h3><label for="why">Reason</label><select id="why" class="field"><option value="">Choose a reason</option><option>Needs review</option><option>Animal absent</option></select><p>A skip records the reason and leaves the dose count unchanged.</p>`;
+  html=identity+'<h3>Skip vaccination</h3><label for="why">Reason</label><select id="why" class="field"><option value="">Choose a reason</option><option>Needs review</option><option>Animal absent</option></select><p>A skip records a reason and leaves the dose count unchanged.</p>';
   actions=`<button id="skip" disabled data-to="reason:${t}">Record skip · ${t}</button>`+btn('Back to animal','animal:'+t,true);
- }else if(page==='review'||page==='sheet'){
-  const count=f=>tags.filter(f).length;
-  html=caption(page==='review'?'Review session':'Activities sheet')+`<div class="card">${line('Weights',count(w))}${line('Confirmed doses',count(x=>v(x)==='dose'),'rule')}${line('Skipped vaccinations',count(x=>v(x)&&v(x)!=='dose'),'rule')}${line('Cattle needing work',left(),'rule')}</div>`;
-  if(page==='review') html+=tags.map(tile).join('');
-  else html+=`<div class="card"><table><thead><tr><th>Tag</th><th>Job</th><th>Result</th></tr></thead><tbody>${tags.map(x=>`<tr><td>${x}</td><td>Weigh</td><td>${w(x)?w(x)+' kg':'Outstanding'}</td></tr><tr><td>${x}</td><td>Vaccinate</td><td>${v(x)==='dose'?'Done · Sample<br>Batch 007':v(x)?'Skipped<br>'+v(x):'Outstanding'}</td></tr>`).join('')}</tbody></table></div><small>Study preview · The Flutter app exports a separate Excel file.</small>`;
-  actions=page==='review'?btn('Preview workbook','sheet')+btn('Back to list','list',true):btn('Back to review','review');
+ }else if(page==='review'||page==='sheet'||page==='lock'){
+  const count=f=>s.tags.filter(f).length;
+  html=caption(page==='review'?s.closed?'Finished session':'Review session':page==='lock'?'Lock results?':'Activities sheet')+`<div class="card">${hasW(s)?line('Weights',count(x=>s.w[x])):''}${hasV(s)?line('Confirmed doses',count(x=>s.v[x]==='dose'),'rule')+line('Skipped vaccinations',count(x=>s.v[x]&&s.v[x]!=='dose'),'rule'):''}${line('Cattle needing work',left(s),'rule')}</div>`;
+  if(page==='review'){
+   if(!s.closed)html+=s.tags.map(tile).join('');
+   actions=btn('Preview workbook','sheet')+(!s.closed&&!left(s)?btn('Finish session','lock',true):'')+(!s.closed?link('Back to list','list'):'')+link('Home','home');
+  }else if(page==='lock'){
+   html+='<p>Finished sessions are read-only. You can still review the workbook.</p>';
+   actions=btn('Lock results','finish')+btn('Cancel','review',true);
+  }else{
+   html+=`<div class="card"><table><thead><tr><th>Tag</th><th>Job</th><th>Result</th></tr></thead><tbody>${s.tags.map(x=>(hasW(s)?`<tr><td>${x}</td><td>Weigh</td><td>${s.w[x]?s.w[x]+' kg':'Outstanding'}</td></tr>`:'')+(hasV(s)?`<tr><td>${x}</td><td>Vaccinate</td><td>${s.v[x]==='dose'?'Done · Sample<br>Batch '+s.batch:s.v[x]?'Skipped<br>'+s.v[x]:'Outstanding'}</td></tr>`:'')).join('')}</tbody></table></div><small>Study preview · No Excel file is created.</small>`;
+   actions=btn('Back to review','review');
+  }
+  hint=s.closed?'Finished sessions remain available under Home.':'A preview does not close the session. Review each result first.';
  }else if(page==='reset'){
-  html=caption('Reset study?')+'<p>This removes the fictional entries in this study only.</p>';
-  actions=btn('Reset sample records','clear')+btn('Keep records','list',true);
+  html=caption('Reset study?','')+'<p>Clear the fictional sessions in this browser? This does not change the app or a farm register.</p>';
+  actions=btn('Reset sample records','clear')+btn('Keep records','home',true);
  }
  const screen=$('screen');
  screen.innerHTML=html+'<div class="spacer"></div><div class="actions">'+actions+'</div>';
- $('restart').disabled=!data.started;
- $('guide').textContent=(!local?'Storage unavailable. Session lives in memory only. ':'')+(page==='resume'?'Check the saved weight and the outstanding job before resuming.':hint());
+ $('restart').disabled=records.length===0||!!fault;
+ $('seed').disabled=page!=='home'||records.length>0||!!fault;
+ $('reset').disabled=page==='reset';
+ $('guide').textContent=hint;
+ bind(page);
+ window.scrollTo(0,0);
+}
+function bind(page){
+ if(page==='options'){
+  function update(){
+   if(draft.camp!==$('camp').value){draft.tags=[];$('batch').value=''}
+   draft.camp=$('camp').value;
+   draft.job=Number($('job').value);
+   if(!hasV(draft))$('batch').value='';
+   draft.batch=$('batch').value;
+   $('vaccine').hidden=!hasV(draft);
+   $('choose').disabled=hasV(draft)&&!draft.batch;
+   const similar=open().filter(s=>s.camp===draft.camp);
+   $('match').innerHTML=similar.length?`<div class="note">${similar.length} already open in ${draft.camp}. ${link('See open sessions','sessions')}</div>`:'';
+  }
+  for(const id of ['camp','job','batch'])$(id).onchange=update;
+  update();
+ }
+ if(page==='cattle'){
+  const fields=[...document.querySelectorAll('.pick input')];
+  function count(){
+   draft.tags=fields.filter(i=>i.checked).map(i=>i.value);
+   $('chosen').disabled=!draft.tags.length;
+   $('chosen').textContent=draft.tags.length?'Review '+draft.tags.length+' cattle':'Choose at least one animal';
+   document.querySelector('[data-to="selectAll"]').textContent=draft.tags.length===4?'Clear all':'Select all';
+  }
+  for(const input of fields)input.onchange=count;
+  count();
+ }
  if($('find')){
-  const find=$('find');
-  find.oninput=()=>{const q=find.value.trim();$('animals').innerHTML=tags.filter(x=>x.includes(q)).sort((a,b)=>Number(b===q)-Number(a===q)).map(tile).join('')||'<p>No matching tag on this list.</p>'};
-  find.oninput();
+  $('find').value=query;
+  $('find').oninput=()=>{query=$('find').value;currentRows()};currentRows();
  }
  if($('kg'))$('kg').oninput=()=>{
-  const kg=weight();$('save').disabled=!kg;$('save').textContent=kg?'Save '+kg+' kg for '+t:'Enter weight for '+t;
+  const kg=weight();$('save').disabled=!kg;$('save').textContent=kg?'Save '+kg+' kg for '+dataTag():'Enter weight for '+dataTag();
   $('error').textContent=$('kg').value&&!kg?'Enter positive kg with up to three decimals.':'';
  };
  if($('why'))$('why').onchange=()=>$('skip').disabled=!$('why').value;
- window.scrollTo(0,0);
 }
-function weight(){const x=$('kg').value.trim().replace(',','.');return /^\d{1,6}(\.\d{1,3})?$/.test(x)&&Number(x)>0?Number(x):null}
+const dataTag=()=>routeNow.split(':')[1];
+function lastEntry(s){
+ const t=s.last;
+ return [s.w[t]?s.w[t]+' kg':'',hasV(s)?s.v[t]?status(s,t):'Vaccination open':''].filter(Boolean).join(' · ');
+}
+function enter(s){
+ if(use(s)){data=s;filter=false;query='';show(left(s)?'list':'review')}
+}
 $('screen').onclick=e=>{
  const b=e.target.closest('[data-to]');if(!b||b.disabled)return;
  const route=b.dataset.to,[action,t]=route.split(':');
  if(Date.now()-lastClick<350)return;
- if(action==='start'){data.started=true;persist();show('list')}
- else if(action==='save'&&weight()&&!w(t)){data.w[t]=weight();lastClick=Date.now();persist();show('animal:'+t)}
- else if(action==='confirm'&&!v(t)){data.v[t]='dose';lastClick=Date.now();persist();show('animal:'+t)}
- else if(action==='reason'&&$('why').value&&!v(t)){data.v[t]=$('why').value;lastClick=Date.now();persist();show('animal:'+t)}
- else if(action==='resumeNow'){data.resumed=!!w('0017')&&!v('0017')||data.resumed;persist();show('list')}
- else if(action==='clear'){data=fresh();persist();show('setup')}
- else show(route);
+ if(action==='new'){
+  draft=fresh();if(t)draft.camp=t;show('options');
+ }else if(action==='selectAll'){
+  draft.tags=draft.tags.length===roster.length?[]:roster.slice();show('cattle');
+ }else if(action==='start'){
+  if(routeNow!=='check'||!draft.tags.length||hasV(draft)&&!draft.batch)return;
+  lastClick=Date.now();
+  enter({...draft,id:records.reduce((hi,s)=>Math.max(s.id,hi),0)+1,started:Date.now(),closed:false,w:{},v:{}});
+ }else if(action==='resume'){
+  const saved=records.find(x=>x.id===Number(t));
+  if(!saved)return show('home');
+  if(saved.closed){data=saved;show('review')}
+  else enter({...saved,resumed:true});
+ }else if(action==='filter'){
+  filter=!filter;query='';show('list');
+ }else if(['save','confirm','reason'].includes(action)){
+  if(!data||data.closed||!data.tags.includes(t))return;
+  const next={...data,w:{...data.w},v:{...data.v},last:t};
+  if(action==='save'&&hasW(data)&&weight()&&!data.w[t])next.w[t]=weight();
+  else if(action==='confirm'&&hasV(data)&&!data.v[t])next.v[t]='dose';
+  else if(action==='reason'&&hasV(data)&&$('why').value&&!data.v[t])next.v[t]=$('why').value;
+  else return;
+  lastClick=Date.now();
+  if(use(next)){data=next;show('animal:'+t)}
+ }else if(action==='finish'){
+  if(routeNow==='lock'&&!left(data)&&use({...data,closed:true}))show('home');
+ }else if(action==='retry'){restore();show('home')}
+ else if(action==='clear'){
+  if(commit([])){fault='';draft=fresh();show('home')}
+ }else{
+  if(action==='list'){filter=false;query=''}
+  show(route);
+ }
 };
-$('restart').onclick=()=>{if(local){location.reload()}else show('resume')};
-$('reset').onclick=()=>show(data.started?'reset':'setup');
-show(data.started?'resume':'setup');
+$('seed').onclick=()=>{
+ if(!records.length&&commit([example('Ridge',2,2),example('Valley',0,1)]))show('home');
+};
+$('restart').onclick=()=>location.reload();
+$('reset').onclick=()=>show('reset');
+restore();
+show('home');
 </script></html>

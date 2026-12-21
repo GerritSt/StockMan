@@ -4,4 +4,4 @@ The [clickable preview](https://gerritst.github.io/StockMan/) is maintained on [
 
 ## Alpha study
 
-Open [alpha-session.html](alpha-session.html) locally to try the [two-animal design](../brief.md) without signing in. Simulate restart reloads the study. Use Reset study to start over. It has its own browser data and no link to a registered farm. It does not publish to the preview or create an Excel file.
+Open [alpha-session.html](alpha-session.html) locally to try the [two-animal design](../brief.md) without signing in. Start new session walks through the camp, jobs and cattle. On a fresh Home screen choose **Try two open sessions** to compare Ridge and Valley. Resume Valley, pause and check the order. Simulate restart reloads the study. Use Reset study to start over. It has its own browser data and no link to a registered farm. It does not publish to the preview or create an Excel file.

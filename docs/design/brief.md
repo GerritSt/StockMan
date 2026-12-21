@@ -12,13 +12,46 @@ updated: 2026-12-21
 
 **For review.** The wording, layout, return to the same summary on reopening, second weight and skip example below are proposed details. The [clickable study](mockups/alpha-session.html) covers the Alpha recording flow. Open the file locally in a browser. It stores fictional entries in this browser, simulates restarting and previews workbook rows. Reset study clears only those entries. The Flutter app is the place to verify persistence and the real Excel file. The [existing preview](mockups/README.md) stays separate.
 
+## Contextual Home
+
+**Decisions · 21 December 2026.** Gerrit chose a farm overview when nothing is open and priority for saved sessions when work is in progress. If several are open, show a short list with camp, activity and progress, most recently used first. The farmer chooses which session to enter. Keep **Start new session** available. The details below are proposals to try in the [local study](mockups/alpha-session.html).
+
+| On opening Home | What the farmer sees | Primary action |
+| --- | --- | --- |
+| No open work | Farm, cattle count, camps and access to the herd. Show finished sessions separately when available. | **Start new session** or choose a camp to preselect it. |
+| One open session | Camp, activities, start time, short session reference, progress and last saved result. | **Resume session** goes straight to its saved list. |
+| Several open | Up to three cards ordered by last use, with **View all** for the remainder. Show the farm identity even if camps share a name. | Tap Resume on the intended card. Never open the newest automatically. |
+| All jobs resolved, session unlocked | **Review results** remains on Home until the operator explicitly finishes. | Preview the workbook, handle any issues and confirm locking separately. |
+| Finished | Read-only results under **Finished sessions**. | Inspect or export again. Finished work never receives new entries. |
+| Still loading or a read failed | Show a loading state or **Retry**. Never infer an empty herd or no sessions from a failed read. | Keep verified local work accessible when only the live herd lookup fails. |
+
+Show both cattle and job counts. After the first save for 0017, the two-animal session reads **0 of 2 cattle finished · 1/4 jobs**. Both animals still have something to do. Counts describe progress, never the number of vaccinations. A reasoned skip resolves one job without increasing the dose count. Show skips separately in review.
+
+### Starting a new session
+
+1. **Plan your session.** Choose the farm context and camp. Pick activities in work order. In the study select Ridge, Weigh & vaccinate and Sample 007. Require an explicit batch choice whenever vaccination is included. A camp change clears the cattle selection and batch. Keep current Flutter activity templates and custom jobs available.
+2. **Choose cattle.** Show the loaded count, colour, full tag and stable ID. The operator chooses the animals. Offer Select all with the count visible. A failed load offers retry. A verified empty camp cannot start a session.
+3. **Check your list.** Confirm camp, activities, product and batch, exact tags and count. If any selected animal is already in an open session in this camp, offer to return to the open list or start separately. Compare stable IDs, never just tag text. Only the final Start creates a session. Disable it during the write. A failed write keeps the draft for retry. Back allows edits. Cancel discards only the unsaved setup.
+
+### Continuing a session
+
+**Pause** returns Home with every confirmed save intact. **Resume** loads the same session ID, roster, job definitions, product and batch directly from this user's local journal. Never reload the current camp as a substitute, even when online. Return to the saved list with the last saved tag visible, search and an **Only outstanding** filter. Selecting the animal again is deliberate. Livestock may have moved while the operator was away. Never assume the next animal or pre-confirm a treatment. On 0017 show the saved weight, outstanding vaccination and Next animal.
+
+**Most recently used** means successfully started, resumed or saved. Viewing Home, searching the herd or a failed write must not reorder sessions. The displayed start time stays fixed. Persist the order on this device per user and farm. Fall back to latest saved activity, then start time and stable ID if recency metadata is unavailable. A session switch must not copy results. Closing or changing users clears the previous user's visible context before loading another journal.
+
+### Design boundary and implementation gap
+
+The existing [first tab](../../stockman/lib/src/Pages/main_page.dart) opens [My herd](../../stockman/lib/src/herd/herd_workspace.dart). Keep that entry point and the existing Activities tab. The [Activities screen](../../stockman/lib/src/Pages/Activities/activities_page.dart) currently opens the journal, starts sessions and resumes them. [ActivityBook](../../stockman/lib/src/features/activities/activity_book.dart) exposes reverse creation order. That differs from last use. Give both tabs one user-scoped owner for the book, routing and recency. Keep recency separate from cattle events. Reuse [setup](../../stockman/lib/src/features/activities/setup.dart) and the existing recorder. Avoid a second journal reader with independent state or a new backend dependency.
+
+The HTML study models one fictional farm and two camps. It uses prepared local lists, limited job choices and sample batches. Its restart button reloads browser storage. **Try two open sessions** seeds a clean study only. Resume Valley, pause, then restart. Valley should precede Ridge and both lists should retain their own entries. Reset the study to rehearse a fresh start. Before any Flutter work, decide whether to include the [Home implementation proposal](../../tasks/2026-12-21-home-session-entry.md) under the existing A1 and A5 checks. It is outside the current work list.
+
 ## What the operator sees
 
 Use StockMan's existing Herdbook colours, cream cards, bold tag numbers and large, thumb-reachable actions. Keep one animal in focus. Use text alongside colour. Keep the weight, unit and full tag readable when the keypad is visible. Use the existing Activities navigation and local journal. Gerrit chose contextual Home on 21 December 2026. Show the farm overview when there is no open session, and give saved work priority when there is. Keep sign-in unchanged.
 
 | Moment | What should happen |
 | --- | --- |
-| Prepare | Open StockMan Demo as Johan. In Activities choose Weigh, then Vaccinate. Use fictional product **Sample** and text batch **007**. Load Sample Farm / Ridge. Select only **0017** and **17** from the four cattle. Verify the list before starting. |
+| Prepare | Open StockMan Demo as Johan. In the proposed Home flow choose Start new session. In the existing Flutter Demo use Activities. Choose Weigh, then Vaccinate. Use fictional product **Sample** and text batch **007**. Load Sample Farm / Ridge. Select only **0017** and **17** from the four cattle. Verify the list before starting. |
 | Identify | Search for **17**. The exact match comes first. Deliberately choose **0017**, the blue-tagged Bonsmara cow. **17** is a yellow-tagged Angus heifer. Display the group or animal ID when needed to distinguish matches. Selecting a row writes nothing. |
 | Weigh | Accept 348,5 or 348.5. For a valid value show **Save 348.5 kg for 0017**. Blank, zero or invalid input removes the previous readback and prevents saving. Keep the keyboard and input usable on failure. |
 | Save | Disable duplicate writes while saving. After the local write succeeds show **348.5 kg · Saved on this device** and **Vaccination · Outstanding**. Offer **Open vaccination** and **Next animal**. Neither action records a treatment. A second tap at the Save position must never confirm a dose. |
@@ -51,6 +84,6 @@ The findings below come from reading the Flutter source and existing tests at [8
 | A3–A4 · safe weight entry | [The form](../../stockman/lib/src/features/activities/session_view.dart) includes the tag but omits the kg on Save. After writing it calls `choose(next())`, opening the next available job. [The model](../../stockman/lib/src/features/activities/activity_book.dart) already parses decimal commas and points. | [Pending UI task](../../tasks/2026-12-21-weight-confirmation.md). Reuse the parser. Show the exact value and keep the operator on the same animal with both choices. Test rapid taps, busy and failed writes. |
 | A5–A8 · restart through export | The [journal](../../stockman/lib/src/features/activities/journal.dart), [job records](../../stockman/lib/src/features/activities/activity_book.dart) and [workbook](../../stockman/lib/src/features/activities/workbook.dart) exist. The [older export test](../../stockman/test/activity_export_test.dart) uses a correction and reverses which animal gets the dose. | [Pending regression test](../../tasks/2026-12-21-restart-export-proof.md). Verify both snapshots of this exact case without replacing the older test. Report a reproducible failure before proposing a repair. |
 
-**Design exit.** Review this study, A1–A8 and the two task scopes with Gerrit. Implementation needs his explicit approval. Preserve project prerequisites. Leave automated suspicious-weight thresholds, farm accounts, sync and broader herd features outside these tasks. The two proposals have separate file ownership and can proceed in parallel after approval.
+**Design exit.** Review this study, A1–A8, the two in-scope proposals and the separate Home scope decision with Gerrit. Implementation needs his explicit approval. Preserve project prerequisites. Leave automated suspicious-weight thresholds, farm accounts, sync and broader herd features outside these tasks. The two in-scope proposals have separate file ownership and can proceed in parallel after approval.
 
 **Development exit.** Integrate only authorised work with focused tests. Stop at READY FOR TESTING. Hand over one Demo commit, build identity, installation steps and known limitations. **Testing exit.** Run the [release rehearsal](../plans/release-stages.md) on that candidate and record each result in the [scorecard](../plans/release.json). Stop for Gerrit and Ignus to review. Do not expand the checklist to absorb new ideas.
