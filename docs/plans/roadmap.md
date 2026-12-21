@@ -10,6 +10,19 @@ updated: 2026-12-21
 
 **First target — Alpha v1.0.0 for Gerrit and Ignus.** Combine the local rehearsal and internal testing into a single stage. Start with a local Demo install. Check the [version and test procedure](release-stages.md) and run `node tools/team.mjs readiness` to see the current phase, unverified checks and blockers. The [product experience](product-experience.md) owns the broader field requirements.
 
+## What each stage must prove
+
+**One job stays constant.** A commercial beef farmer selects the right animal, weighs and vaccinates in one pass without signal, sees what still needs attention and finishes the spreadsheet without typing the same results again. Each stage asks who can now rely on that result.
+
+| Stage | Question | End result to review |
+| --- | --- | --- |
+| 1 · Alpha v1.0.0 · internal | Can Gerrit and Ignus finish the job on one phone? | One tested Demo build, an exact workbook and eight recorded checks. |
+| 2 · Field MVP | Does the result match a real working day on one farm? | A reconciled farm session, a measured comparison with the usual method and a decision about using it again. |
+| 3 · Beta | Will other farmers come back and do it without us? | Repeat use across invited farms, with reliable upgrades, recovery and a record of support needed. |
+| 4 · Production | Can a new customer start, finish and get help through the public product? | A supported release on an approved platform with a proven way to recover if an update goes wrong. |
+
+Alpha is the current goal. The later outcomes are proposals for review. They add no work to [the active release](release.json). A stage ends with a decision by Gerrit after reviewing the evidence with Ignus. No change of audience is automatic.
+
 ## Milestones
 
 | Stage | Who can try it | Evidence needed to move on |
