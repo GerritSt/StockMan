@@ -40,7 +40,7 @@ Everything the [field MVP](../2-field-mvp/field-mvp.md) does, and the following.
 ## Activities
 
 - **Proposed now:** the field MVP's activities.
-- **To confirm:** deaths and sales. Gerrit placed them [before launch](../4-production/production.md#activities) when launch meant production. The public now arrives at Beta.
+- **Decided by Gerrit on 22 December 2026, ready before the public step:** record a death, and sell an animal, including sending it to slaughter. Animals that have left drop off the list, so they no longer show as missing. The invited farms can start without it. This sets the scope and does not approve building.
 - **Others:** none chosen yet. Add one here when Gerrit assigns it to this stage. Prefer a job that a field MVP farmer asked for.
 
 ## What it leaves out
@@ -58,9 +58,10 @@ The App Store listing, charging without a separate decision, new modules, foreca
 **Before the public step**
 
 4. The invited farms pass [their checks](beta-testing.md#checks).
-5. The full store checklist is complete, and a bad update can be undone.
-6. Someone is named to answer farmers, with hours they can keep.
-7. Gerrit approves the exact build for each store.
+5. Deaths and sales work and are tested.
+6. The full store checklist is complete, and a bad update can be undone.
+7. Someone is named to answer farmers, with hours they can keep.
+8. Gerrit approves the exact build for each store.
 
 ## Done when
 

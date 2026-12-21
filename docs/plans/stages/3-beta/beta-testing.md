@@ -29,6 +29,7 @@ updated: 2026-12-22
 | Recovery | A farm gets its records back on a replacement phone using only the app and the normal support route. |
 | Privacy | A new sign-up sees no other farm. A report for one owner contains only that owner's cattle, also when tags repeat. |
 | Leaving | A farm exports its records and has its account deleted. |
+| Deaths and sales, before the public step | Record one death and one sale. Both animals drop off the next session's list and keep their history. Loading the farm's spreadsheet again does not bring them back. |
 | Support | Requests for help were resolved through the ordinary route. |
 | Return, public step | New farms come back for a second session. Set the target before opening. |
 

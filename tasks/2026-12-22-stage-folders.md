@@ -12,4 +12,4 @@ Give Alpha, field MVP, Beta and production [a folder each](../docs/plans/stages/
 
 Next: Gerrit reviews the pages and answers the open questions for the stage he wants to settle first. Livestock activities are added per stage once he has chosen them.
 
-22 December 2026: Gerrit moved the first public store access to Beta. The store checklist, privacy, recovery, deletion and support moved with it. Whether deaths and sales move too is his open decision.
+22 December 2026: Gerrit moved the first public store access to Beta. The store checklist, privacy, recovery, deletion and support moved with it. He then chose to have deaths and sales ready before the public Beta.
