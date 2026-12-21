@@ -22,8 +22,8 @@ Use `node tools/team.mjs readiness` for the current integration branch. The boar
 | --- | --- | --- |
 | [alpha](stages/1-alpha/alpha.md) | Internal testers complete the agreed rehearsal on sample data. | `v1.0.0-alpha.1` |
 | [mvp](stages/2-field-mvp/field-mvp.md) | A supervised pilot proves the core job, safety, access and recovery. | `v1.0.0-mvp.1` |
-| [beta](stages/3-beta/beta.md) | Independent invitees complete the job without assistance. Confirm upgrades and support. | `v1.0.0-beta.1` |
-| [production](stages/4-production/production.md) | Public release after operational, privacy and distribution checks and separate approval. | `v1.0.0-rc.1`, then `v1.0.0` |
+| [beta](stages/3-beta/beta.md) | Invited farms, then anyone through the store test channels, complete the job without assistance. Confirm privacy, recovery, upgrades and support before opening to the public. | `v1.0.0-beta.1` |
+| [production](stages/4-production/production.md) | Finished store release after operational, privacy and distribution checks and separate approval. | `v1.0.0-rc.1`, then `v1.0.0` |
 
 Each stage repeats the following cycle. Use an ordinary reviewed milestone change for the record. Only Gerrit can approve scope changes, phase transitions and promotion. Treat missing or stale evidence as unverified.
 

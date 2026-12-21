@@ -16,10 +16,10 @@ updated: 2026-12-22
 | --- | --- | --- |
 | 1 · Alpha v1.0.0 · internal | Can Gerrit and Ignus finish the job on one phone? | One tested Demo build, a workbook that matches the known results and eight recorded checks. |
 | 2 · Field MVP | Does the result match a real working day on one farm? | A reconciled farm session, a measured comparison with the usual method and a decision about using it again. |
-| 3 · Beta | Will other farmers come back and do it without us? | Farmers complete a second session unaided. Their records survive upgrades and interruptions. |
-| 4 · Production | Can a new customer start, finish and get help through the public product? | A supported release on an approved platform with a proven way to recover if an update goes wrong. |
+| 3 · Beta | Will farmers start on their own through the stores and come back? | New farms complete a second session unaided. Their records survive updates and interruptions. |
+| 4 · Production | Can a farm rely on StockMan as its register? | A finished, supported release on both stores, with Beta farms moved over intact. |
 
-**Direction agreed on 21 December 2026.** Gerrit chose the core recording experience for Alpha v1.0.0. It includes internal testing. Keep broader herd management, movements, dashboards and a full product demonstration outside [the active release](release.json). The four stages define the direction. Pilot sizes and numerical targets remain proposals until the relevant design review. A stage ends with a decision by Gerrit after reviewing the evidence with Ignus. No change of audience is automatic.
+**Direction agreed on 21 December 2026.** Gerrit chose the core recording experience for Alpha v1.0.0. It includes internal testing. Keep broader herd management, movements, dashboards and a full product demonstration outside [the active release](release.json). On 22 December 2026 he moved the first public store access to Beta. The four stages define the direction. Pilot sizes and numerical targets remain proposals until the relevant design review. A stage ends with a decision by Gerrit after reviewing the evidence with Ignus. No change of audience is automatic.
 
 For the current phase and outstanding checks, see the [version and test procedure](release-stages.md) and run `node tools/team.mjs readiness` on development. The [product experience](product-experience.md) lists the broader field requirements.
 
@@ -31,7 +31,7 @@ Each stage has its own folder with who it is for, what it should do, what it lea
 | --- | --- | --- |
 | Alpha · prove the flow | [What Alpha is](stages/1-alpha/alpha.md) | [Rehearsal on one phone](stages/1-alpha/alpha-testing.md) |
 | Field MVP · prove the working day | [What the field MVP is](stages/2-field-mvp/field-mvp.md) | [Safety, practice and one real day](stages/2-field-mvp/field-mvp-testing.md) |
-| Beta · prove repeat use | [What Beta is](stages/3-beta/beta.md) | [Two sessions per farm](stages/3-beta/beta-testing.md) |
+| Beta · prove repeat use | [What Beta is](stages/3-beta/beta.md) | [Invited farms, then the public](stages/3-beta/beta-testing.md) |
 | Production · prove a supported public release | [What production is](stages/4-production/production.md) | [Release in steps](stages/4-production/production-testing.md) |
 
 ## How each stage ends

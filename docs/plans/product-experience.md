@@ -42,7 +42,7 @@ The [field scorecard](stages/2-field-mvp/field-mvp-testing.md#field-scorecard) h
 
 ## Production · a product farmers can rely on
 
-**Required before general availability.** Carry forward every MVP check. The following are additional public launch requirements. The [store checklist](stages/4-production/production-testing.md#store-checklist) separates Android and iOS.
+**Required before strangers use it.** Since 22 December 2026 the public arrives in [Beta](stages/3-beta/beta.md), so everything here except billing is due before the public Beta. Carry forward every MVP check. The following are additional public launch requirements. The [store checklist](stages/3-beta/beta-testing.md#store-checklist) separates Android and iOS.
 
 | Priority | Current gap | Public release outcome |
 | --- | --- | --- |

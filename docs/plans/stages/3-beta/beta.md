@@ -1,6 +1,6 @@
 ---
 title: Stage 3 · What Beta is
-summary: A few invited farms come back and do the job without the founders.
+summary: The app goes on Google Play and Apple's TestFlight so anyone can start using it.
 status: draft
 share: true
 updated: 2026-12-22
@@ -8,49 +8,70 @@ updated: 2026-12-22
 
 # Stage 3 · Beta
 
-**Will other farmers come back and do it without us?** Beta takes StockMan from one supervised farm to a few farms that work on their own.
+**Will farmers find it, start on their own and come back?** Beta puts StockMan in the stores as a test version that anyone can join.
 
-**Agreed.** Beta follows the field MVP. **Proposed.** Everything else on this page, including the number of farms.
+**Decided by Gerrit on 22 December 2026.** Beta is where the app goes on the Play Store and the App Store for people to start using it. **Proposed.** Everything else on this page, including a short step with invited farms first.
 
 ## Who it is for
 
-Three invited farms, each using its own phones and its own way of working. Three farms guard against designing for one farm's habits. They cannot show how large the market is.
+Any commercial beef farmer who wants to try it, on Android or iPhone. They know it is a test version.
+
+## How it opens
+
+| Step | Who can join | Google | Apple |
+| --- | --- | --- | --- |
+| 1 · Invited | Three farms, plus extra testers if Google requires them | Closed test | TestFlight by invitation |
+| 2 · Public | Anyone | Open test, which people can find on Google Play | TestFlight with a public link |
+
+**Apple does not allow a beta on the App Store itself.** iPhone users install Apple's TestFlight app and open our link. The App Store listing comes with [production](../4-production/production.md). Google may also require the invited step first. See [the store rules](../../../research/store-readiness.md#public-beta-rules).
 
 ## What it should do
 
-Everything the [field MVP](../2-field-mvp/field-mvp.md) does, and the following.
+Everything the [field MVP](../2-field-mvp/field-mvp.md) does, and the following. Strangers will put real records in, so these must work before the public step.
 
-1. **Start without a founder.** A farm can install the app, set up its account and prepare its first list.
+1. **Start without a founder.** A farm can install the app, sign up, set up its account and prepare its first list.
 2. **Repeat easily.** A second session on another day needs no new explanation.
-3. **Survive updates.** Unsent work and history are intact after a new version is installed.
-4. **Keep owners apart.** A manager can give each cattle owner a report of only their own animals.
-5. **Offer help.** A farmer who is stuck knows where to ask, and the answer does not depend on a founder standing there.
+3. **Keep records safe.** Unsent work and history survive an update, a lost phone and a restore from backup.
+4. **Control access.** A farm can recover its account, assign a manager and remove a worker. Another farm sees nothing.
+5. **Keep owners apart.** A manager can give each cattle owner a report of only their own animals.
+6. **Let people leave.** A farm can export its records and ask for its account to be deleted.
+7. **Offer help.** Clear errors and a support route that does not need a founder standing there.
 
 ## Activities
 
 - **Proposed now:** the field MVP's activities.
+- **To confirm:** deaths and sales. Gerrit placed them [before launch](../4-production/production.md#activities) when launch meant production. The public now arrives at Beta.
 - **Others:** none chosen yet. Add one here when Gerrit assigns it to this stage. Prefer a job that a field MVP farmer asked for.
 
 ## What it leaves out
 
-Open sign-up, public listing and charging without a separate decision. New modules, forecasts and equipment stay on the [later list](../../product-experience.md#nice-to-haves).
+The App Store listing, charging without a separate decision, new modules, forecasts and equipment. See the [later list](../../product-experience.md#nice-to-haves).
 
 ## Before it starts
 
+**Before the invited step**
+
 1. The field MVP is accepted and that farmer wants to use StockMan again.
 2. The problems found there are repaired and tested on a new build.
-3. A closed test channel is ready, with signing, privacy answers and account deletion in place where the [platform requires them](../../../research/store-readiness.md).
-4. Someone is named to answer farmers, with hours they can keep.
+3. Store accounts, signing and the [checklist items](beta-testing.md#store-checklist) that the test channels need are ready.
+
+**Before the public step**
+
+4. The invited farms pass [their checks](beta-testing.md#checks).
+5. The full store checklist is complete, and a bad update can be undone.
+6. Someone is named to answer farmers, with hours they can keep.
+7. Gerrit approves the exact build for each store.
 
 ## Done when
 
-All three farms repeat the job on their own, the results reconcile and no critical failure is unresolved. If the same problem keeps coming back, fix that before opening access further.
+New farms sign up, finish a session and come back for a second one without private help. Their records reconcile and no critical failure is unresolved. Set the number of farms and the period before the public step opens.
 
 ## To decide
 
-- Which three farms, and should they differ in size or in how they work?
-- Is StockMan still a trial beside the farm's own register, or may a farm rely on it?
-- Is Beta free?
-- Android only, or iPhone too?
+- Which three farms go first, and should they differ in size or in how they work?
+- May a farm rely on Beta, or must it keep its own register beside it? Suggested: keep the register, and say so when people join.
+- Which countries can join first? Suggested: South Africa only.
+- Is Beta free? Suggested: yes.
+- Which business owns the store accounts?
 
 Next: [how Beta is tested](beta-testing.md).

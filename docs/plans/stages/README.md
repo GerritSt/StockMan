@@ -17,20 +17,20 @@ Each stage has its own folder with two pages. The first defines the stage. The s
 | 3 · Beta | [What Beta is](3-beta/beta.md) | [How Beta is tested](3-beta/beta-testing.md) |
 | 4 · Production | [What production is](4-production/production.md) | [How production is tested](4-production/production-testing.md) |
 
-**What is agreed.** On 21 December 2026 Gerrit agreed the four stages, their order and the core job for Alpha. Everything else about the later stages is a proposal until he decides. Each page says which is which.
+**What is agreed.** On 21 December 2026 Gerrit agreed the four stages, their order and the core job for Alpha. On 22 December 2026 he decided that Beta is where the app goes on the stores for people to start using it. Everything else about the later stages is a proposal until he decides. Each page says which is which.
 
 ## What changes from stage to stage
 
 | | Alpha | Field MVP | Beta | Production |
 | --- | --- | --- | --- | --- |
-| Who uses it | Gerrit and Ignus | One farm that has agreed to try it | Three invited farms (proposed) | Any new customer |
+| Who uses it | Gerrit and Ignus | One farm that has agreed to try it | Anyone who joins the test, after three invited farms (proposed) | Any customer |
 | Cattle | Invented | Real, after the safety checks pass | Real | Real |
 | Phones | One | A second phone can read received results. One person records at a time. | Each farm's own phones | Any supported phone |
-| Where records live | On the phone | On the phone and in the farm's account | The same, and they survive updates | The same, with tested backup and recovery |
-| How they get the app | Local install | Not decided | Closed test channel (proposed) | Public store |
-| Help from the founders | They are the testers | Present on the day | Support on request only | Normal support route |
-| The farm's own register | Not involved | Stays the official record | Not decided | The farmer decides |
-| Question it answers | Does the job work? | Does it match a real working day? | Do farmers come back without us? | Can a stranger rely on it? |
+| Where records live | On the phone | On the phone and in the farm's account | The same, with tested backup and recovery | The same |
+| How they get the app | Local install | Not decided | Google Play test version, and Apple's TestFlight | Google Play and the App Store |
+| Help from the founders | They are the testers | Present on the day | Normal support route | The same |
+| The farm's own register | Not involved | Stays the official record | Kept beside StockMan (proposed) | StockMan can replace it |
+| Question it answers | Does the job work? | Does it match a real working day? | Do farmers start and come back without us? | Can a farm rely on it? |
 
 ## Rules for every stage
 
