@@ -12,6 +12,8 @@ updated: 2026-12-21
 
 The [local Activities build](../features/activity-mvp.md) is the starting point. **MVP** means a complete experience for invited farmers. **Production** means a supported public release and the wider product that follows. **Nice-to-haves** need evidence before they get development time. The proposed order and targets below are open for review. [Accepted decisions](../adr/README.md) still apply. The [release roadmap](roadmap.md) tracks distribution and checks.
 
+**First release target.** [Alpha v1.0.0](release-stages.md) combines the phone rehearsal and internal testing. Stop after its eight checks for review by Gerrit and Ignus. The broader field scorecard below belongs to the next stage.
+
 ## What to build first
 
 **Next demo.** In Sample Farm, pick a confirmed list. Find 0017 beside 17, save 348.5 kg and leave vaccination open. Restart offline. Show the operator the right animal, its saved weight and the one job left to do. Confirm vaccination once and check both results in the export.

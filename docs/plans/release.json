@@ -1,0 +1,54 @@
+{
+  "stage": "alpha",
+  "version": "1.0.0",
+  "phase": "design",
+  "goal": "Gerrit and Ignus rehearse one complete cattle session offline on an internal Demo phone with invented records.",
+  "decision": null,
+  "checks": [
+    {
+      "id": "A1",
+      "check": "Open the identified Demo build and prepare a confirmed Sample Farm list without touching live data."
+    },
+    {
+      "id": "A2",
+      "check": "Select 0017 beside 17. Keep both text tags distinct on screen and in the workbook."
+    },
+    {
+      "id": "A3",
+      "check": "Show 348.5 kg and tag 0017 before saving. Record that weight once."
+    },
+    {
+      "id": "A4",
+      "check": "Leave vaccination outstanding. A weight, repeated tap or row selection never records a dose."
+    },
+    {
+      "id": "A5",
+      "check": "Close the app and reopen offline. Resume the same list with the saved weight intact."
+    },
+    {
+      "id": "A6",
+      "check": "Find the outstanding vaccination for 0017. Keep a reasoned skip for 17 distinct from a dose."
+    },
+    {
+      "id": "A7",
+      "check": "Confirm one dose with the intended product and batch 007. Reopen and verify exactly one dose."
+    },
+    {
+      "id": "A8",
+      "check": "Export a separate workbook. Match tags, order, weight, dose and skip to known answers. Preserve the original."
+    }
+  ],
+  "work": [
+    {
+      "task": "2026-12-21-weight-confirmation",
+      "check": "A3"
+    },
+    {
+      "task": "2026-12-21-restart-export-proof",
+      "check": "A8"
+    }
+  ],
+  "blockers": [],
+  "candidate": null,
+  "results": []
+}

@@ -38,6 +38,13 @@ function setup(t) {
   for (const p of ['tools/team.mjs','handoff.md','docs/product','docs/plans','docs/adr/README.md']) {
     cpSync(join(root,p),join(repo,p),{recursive:true});
   }
+  cpSync(join(import.meta.dirname,'release.mjs'),join(repo,'tools/release.mjs'));
+  mkdirSync(join(repo,'docs/plans'),{recursive:true});
+  writeFileSync(join(repo,'docs/plans/release.json'), JSON.stringify({
+    stage:'alpha',version:'1.0.0',phase:'development',goal:'Test capture',decision:'Fixture only',
+    checks:[{id:'A',check:'Match records'}],candidate:null,results:[],blockers:[],
+    work:['capture','export'].map(name => ({task:id(name),check:'A'}))
+  }));
   git(repo,'init','-b','development');
   git(repo,'config','user.name','Test');
   git(repo,'config','user.email','test@example.invalid');
@@ -177,4 +184,60 @@ test('worker cannot expand scope or ignore new decisions and revoked work', t =>
   git(repo,'push','origin','development');
   git(work,'fetch','origin');
   assert.throws(() => node(work,'verify'),/No approved/);
+});
+
+function manifest(repo,edit) {
+  const file = join(repo,'docs/plans/release.json');
+  const data = JSON.parse(readFileSync(file,'utf8'));
+  edit(data);
+  writeFileSync(file,JSON.stringify(data));
+}
+
+test('design and scope lock override individual approvals and stale worker claims', t => {
+  const {repo,agents:[a]} = clones(t,dir => manifest(dir,r => {
+    r.phase = 'design';
+    r.work.pop();
+  }));
+  const publish = () => { commit(repo); git(repo,'push','origin','HEAD'); };
+  assert.match(node(a,'board'),/DESIGN .*capture[\s\S]*DEFERRED .*export/);
+  assert.throws(() => node(a,'claim','dev'),/No matching/);
+  manifest(repo,r => r.phase = 'development');
+  publish();
+  assert.throws(() => node(a,'claim','dev',id('export')),/No matching/);
+  node(a,'claim','dev',id('capture'));
+  git(a,'fetch','origin');
+  git(a,'switch','--track','origin/'+branch('capture'));
+  manifest(repo,r => r.phase = 'design');
+  publish();
+  git(a,'fetch','origin');
+  assert.throws(() => node(a,'verify'),/No approved/);
+});
+
+test('finishing development stops claims, proof must match the frozen candidate', t => {
+  const {repo,agents:[a]} = clones(t,dir => manifest(dir,r => r.work = []));
+  const publish = () => { commit(repo); git(repo,'push','origin','HEAD'); };
+  assert.match(node(a,'readiness'),/READY FOR TESTING/);
+  const candidate = {commit:git(repo,'rev-parse','HEAD'),build:'demo-7'};
+  manifest(repo,r => { r.phase = 'testing'; r.candidate = candidate; });
+  publish();
+  assert.match(node(a,'readiness'),/TESTING[\s\S]*0\/1 passed/);
+  assert.throws(() => node(a,'claim','dev'),/No matching/);
+  const result = {...candidate,check:'A',status:'pass',evidence:'Test fixture'};
+  manifest(repo,r => r.results = [{...result,build:'old'}]);
+  assert.throws(() => node(repo,'check'),/Evidence/);
+  manifest(repo,r => r.results = [{...result,status:'fail'}]);
+  publish();
+  assert.match(node(a,'readiness'),/BLOCKED/);
+  manifest(repo,r => { r.results = [result]; r.blockers = [{check:'A',issue:'test problem'}]; });
+  publish();
+  assert.match(node(a,'readiness'),/BLOCKED/);
+  manifest(repo,r => r.blockers = []);
+  publish();
+  assert.match(node(a,'readiness'),/READY FOR REVIEW/);
+  manifest(repo,r => r.checks[0].check = 'Changed');
+  assert.throws(() => node(repo,'check'),/Scope changed/);
+  manifest(repo,r => r.checks[0].check = 'Match records');
+  writeFileSync(join(repo,file('capture')),'different code');
+  publish();
+  assert.throws(() => node(a,'readiness'),/Candidate changed/);
 });

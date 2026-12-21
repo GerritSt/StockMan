@@ -1,4 +1,5 @@
 // Only "claim" publishes a new remote branch. Board reads Git, never chat history.
+import {release,releaseFile} from './release.mjs';
 import {randomUUID} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
@@ -60,6 +61,7 @@ function plan(rev) {
   const files = rev ? git('ls-tree','--name-only',rev + ':tasks').split('\n') : readdirSync('tasks');
   const names = files.filter(f => /^\d{4}-\d\d-\d\d-.*\.md$/.test(f));
   const tasks = readTasks(rev,names).map((text,i) => parse(names[i].slice(0,-3),text));
+  const milestone = release(tasks,rev);
   const active = [], owners = new Map(), branches = new Set(), criteria = stories(rev);
   assert(criteria.size, 'No trial stories found in the PRD');
   for (const t of tasks.filter(isTeam)) {
@@ -80,8 +82,8 @@ function plan(rev) {
     for (const path of files) {
       assert(/^[\w-][\w./-]*$/.test(path) && path.split('/').every(part => part && !part.startsWith('.') && !part.endsWith('.')),
         'Use exact repository paths for ' + t.id + ': ' + path);
-      assert(!reserved.test(path), 'Shared file requires separate design work: ' + path);
-      if (t.approval !== 'approved' || pending(t,tasks).length) continue;
+      assert(!releaseFile(path) && !reserved.test(path), 'Shared file requires separate design work: ' + path);
+      if (milestone.gate(t) === 'DEFERRED' || t.approval !== 'approved' || pending(t,tasks).length) continue;
       const key = path.toLowerCase();
       assert(!owners.has(key), path + ' claimed by ' + owners.get(key) + ' and ' + t.id);
       owners.set(key,t.id);
@@ -96,7 +98,7 @@ function plan(rev) {
     seen.add(t.id);
   }
   for (const t of active) visit(t,[]);
-  return {tasks,active:active.sort((a,b) => (Number(a.order)||999)-(Number(b.order)||999) || a.id.localeCompare(b.id))};
+  return {tasks,milestone,active:active.sort((a,b) => (Number(a.order)||999)-(Number(b.order)||999) || a.id.localeCompare(b.id))};
 }
 
 export function assignments() { return plan().active; }
@@ -105,14 +107,14 @@ function snapshot() {
   const patterns = ['development','feature/team-*','fix/team-*','docs/team-*','docs/design-*'];
   git('fetch','--no-tags','--quiet','origin', ...patterns.map(p => 'refs/heads/' + p + ':refs/remotes/origin/' + p));
   const rev = git('rev-parse',reference);
-  const {tasks,active} = plan(rev);
+  const {tasks,active,milestone} = plan(rev);
   const refs = new Map(git('for-each-ref','--format=%(refname:strip=3) %(objectname)','refs/remotes/origin')
     .split('\n').map(line => line.split(' ')));
   const rows = active.map(t => {
     const tip = refs.get(t.branch);
     const waiting = pending(t,tasks);
-    let state = t.status === 'blocked' ? 'BLOCKED' : t.approval !== 'approved' ? 'DESIGN' :
-      waiting.length ? 'WAITING' : tip ? 'BUSY' : 'AVAILABLE';
+    let state = milestone.gate(t) || (t.status === 'blocked' ? 'BLOCKED' : t.approval !== 'approved' ? 'DESIGN' :
+      waiting.length ? 'WAITING' : tip ? 'BUSY' : 'AVAILABLE');
     let detail = waiting.join(' ');
     if (tip) {
       const entry = at(tip,taskFile(t.id));
@@ -124,19 +126,20 @@ function snapshot() {
     }
     return {t,state,detail};
   });
-  return {rev,refs,tasks,rows};
+  return {rev,refs,tasks,rows,milestone};
 }
 
 export function board() {
-  const {rev,tasks,refs,rows} = snapshot();
+  const {rev,tasks,refs,rows,milestone} = snapshot();
   const lines = ['Development ' + rev + ' | pushed checkpoints only'];
+  lines.push(...milestone.lines);
   for (const {state,t,detail} of rows)
     lines.push([state,t.id,t.story,t.title,t.branch,detail].filter(Boolean).join(' | '));
   for (const [branch,tip] of refs) {
     if (branch.startsWith('docs/design-') && git('rev-list','-1',tip,'--not',rev))
       lines.push('DESIGN BRANCH | ' + branch + ' | ' + git('log','-1','--format=%h %cI %s',tip));
   }
-  if (!rows.some(row => row.state === 'AVAILABLE')) lines.push('No approved unclaimed task. Review pending designs and blockers.');
+  if (!rows.some(row => row.state === 'AVAILABLE')) lines.push('No approved unclaimed task. Follow the release stop rule.');
   const legacy = tasks.filter(t => !isTeam(t) && ['blocked','in_progress'].includes(t.status));
   if (legacy.length) lines.push('Other open records (check for overlap, no live claim implied):',
     ...legacy.map(t => [t.status,t.id,t.title].join(' | ')));
@@ -169,7 +172,7 @@ export function claim(label,id) {
 }
 
 export function brief(id) {
-  const active = assignments();
+  const {active,milestone} = plan();
   const task = active.find(t => t.id === id);
   if (id) assert(task, 'No active assignment for ' + id);
   const vision = read('docs/product/vision.md');
@@ -193,6 +196,7 @@ export function brief(id) {
     '## Plans in this checkout. Run node tools/team.mjs board for current claims.',
     ...active.map(t => [t.id,t.status,t.approval,t.branch,t.owns].join(' | '))
   ];
+  lines.splice(1,0,milestone.lines.join('\n'));
   if (!active.length) lines.push('None. Existing tasks without a team assignment do not grant parallel ownership.');
   if (task) lines.push('## Your story', stories().get(task.story), read(taskFile(task.id)).trim());
   lines.push('Read CONTEXT.md, the full vision and product experience, relevant decisions, architecture and code. Explain the farm outcome, a failure to prevent, scope and proof before editing. Claim only approved work. Verify the combined result before integrating to development.');
@@ -204,16 +208,16 @@ export function brief(id) {
 export function verify(branch, ready = false) {
   assert(!git('status','--porcelain','--untracked-files=all'), 'Commit or isolate local changes before verification');
   const rev = git('rev-parse',reference);
-  const {active,tasks} = plan(rev);
+  const {active,tasks,milestone} = plan(rev);
   const t = active.find(t => t.branch === branch);
-  assert(t && t.status === 'todo' && t.approval === 'approved' && !pending(t,tasks).length,
+  assert(t && !milestone.gate(t) && t.status === 'todo' && t.approval === 'approved' && !pending(t,tasks).length,
     'No approved available plan for ' + branch);
   const base = git('merge-base',rev,'HEAD');
   const file = taskFile(t.id);
   const allowed = new Set([...words(t.owns),file]);
   const diff = (from,to) => paths('diff','--name-only','--no-renames','-z',from,to,'--');
   for (const path of diff(base,rev)) {
-    if (allowed.has(path) || path === t.design || (reserved.test(path) && !path.startsWith('tasks/'))) {
+    if (releaseFile(path) || allowed.has(path) || path === t.design || (reserved.test(path) && !path.startsWith('tasks/'))) {
       throw Error('Development changed ' + path + '. Re-read the brief and merge development before continuing.');
     }
   }
@@ -247,6 +251,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const [command = 'brief', id, requested] = process.argv.slice(2);
   try {
     if (command === 'brief') console.log(brief(id));
+    else if (command === 'readiness') {
+      const {rev,milestone} = snapshot();
+      console.log(['Remote '+rev,...milestone.lines].join('\n'));
+    }
     else if (command === 'board') console.log(board());
     else if (command === 'claim') console.log(claim(id,requested));
     else if (command === 'check') console.log(assignments().length + ' open team plans checked.');
@@ -254,7 +262,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       const branch = git('branch','--show-current');
       assert(branch, 'Check out your assigned branch before verification.');
       console.log('Scope verified for ' + verify(branch, command === 'ready'));
-    } else throw Error('Usage: node tools/team.mjs [board | claim label [task-id] | brief [task-id] | check | verify | ready]');
+    } else throw Error('Usage: node tools/team.mjs [board | readiness | claim label [task-id] | brief [task-id] | check | verify | ready]');
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

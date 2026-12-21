@@ -8,17 +8,18 @@ updated: 2026-12-21
 
 # From phone demo to store release
 
-**Today we can rehearse with invented cattle.** The [product experience](product-experience.md) owns feature priorities and completion tests. This page owns release order. An internal install can happen before the field MVP is complete. A successful upload alone cannot prove readiness for live records.
+**First target — Alpha v1.0.0 for Gerrit and Ignus.** Combine the local rehearsal and internal testing into a single stage. Start with a local Demo install. Check the [version and test procedure](release-stages.md) and run `node tools/team.mjs readiness` to see the current phase, unverified checks and blockers. The [product experience](product-experience.md) owns the broader field requirements.
 
 ## Milestones
 
 | Stage | Who can try it | Evidence needed to move on |
 | --- | --- | --- |
-| 1 · Local rehearsal, current | Project team using the [Activities build](../features/activity-mvp.md) and synthetic cattle. | Complete the two-job demonstration, compare a corrected export with the known answers and record a performance baseline. Stay on one phone. |
-| 2 · Internal build | Invited testers using synthetic records on Google Play internal testing, then TestFlight when iOS is ready. Android first is a proposal. | Verify app identity, signing and test backend isolation. Install and update through the intended channel. Check login, permissions, interruption, slow storage, no signal and rollback with pending work. |
-| 3 · Field MVP | A supervised, consenting farm. Keep its normal register and a fallback. | Before real data, pass [access](../architecture/access.md), correction, backup, restore and sync checks. Confirm the farm-wide [verification rules](../features/verification.md). Try one real layout and reconcile every row. Complete all [trial stories](../product/prd.md) and the MVP scorecard before widening access. |
-| 4 · Wider invited test | Independent farmers in a closed Play test or an external TestFlight group. | A farmer completes the next job unaided. Check upgraded phones, reports for different owners, failure recovery, actual support requests and the applicable platform testing requirement. Document failures and repeat the affected checks. |
-| 5 · Public production | Only after separate approval for each platform and release build. | Pass the public requirements in the product guide and all applicable store checks below. Confirm the support contact, staged rollout, monitoring and a tested recovery plan. Stop expansion on data loss, exposure or false treatments. |
+| 1 · Alpha v1.0.0 | Gerrit and Ignus on one Demo phone with invented cattle. | Complete [A1–A8](release.json) on one candidate. Review the workbook and offline restart together. Record observed friction and decide whether to repeat or widen access. |
+| 2 · Field MVP | A supervised, consenting farm. Keep its normal register and a fallback. | Before real data, pass [access](../architecture/access.md), correction, backup, restore and sync checks. Confirm the farm-wide [verification rules](../features/verification.md). Try one real layout and reconcile every row. Complete all [trial stories](../product/prd.md) and the MVP scorecard before widening access. |
+| 3 · Beta | Independent farmers in a closed Play test or an external TestFlight group. | A farmer completes the next job unaided. Check upgraded phones, reports for different owners, failure recovery, actual support requests and the applicable platform testing requirement. Document failures and repeat the affected checks. |
+| 4 · Public production | Only after separate approval for each platform and release build. | Pass the public requirements in the product guide and all applicable store checks below. Confirm the support contact, staged rollout, monitoring and a tested recovery plan. Stop expansion on data loss, exposure or false treatments. |
+
+Before using an internal store channel, verify package identity, signing, backend isolation, installation and update with pending work. Check login, permission changes, interruption, slow storage, no signal and recovery. Keep real data out until field safeguards pass.
 
 Before backend work, review the [business account](../adr/0002-business-account.md), [design](../architecture/overview.md) and [data model](../architecture/data-model.md). Connect one job first, then prove independent weights and vaccinations. An authorised second phone reads received results. Only one recorder can work in the same active session. Test revocation, a lost reply and rejected writes. Keep the [mock-up](../design/mockups/README.md) separate.
 

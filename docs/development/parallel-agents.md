@@ -2,6 +2,10 @@
 
 Use [development](https://github.com/GerritSt/StockMan/tree/development) for live work. A pinned checkout, the deployed hub and the default branch may be older. Every chat can discover work and deliver one approved change. The shared record is Git. No permanent lead session, vendor memory or private chat log is needed.
 
+## Check the release before choosing work
+
+Read [release stages](../plans/release-stages.md) and run `node tools/team.mjs readiness`. Follow the phase and stop message even when a task has prior approval. DEFERRED sits outside this release. PAUSED requires a changed gate. Only Gerrit can widen scope or advance the phase. Design work proposes a finite checklist. Development delivers the approved Build tasks. Testing verifies a pinned candidate. If testing or review is due, report the version, SHA, checks and next reviewer, then stop. Keep other ideas in [future opportunities](../plans/product-experience.md#nice-to-haves).
+
 ## What to say
 
 | Request | Behaviour |
@@ -23,7 +27,7 @@ An agent does not gain better reasoning by being called smart. Choose a model th
 1. Read [handoff](../../handoff.md), [instructions](../../AGENTS.md), [vision](../product/vision.md), [first experience](../plans/product-experience.md), [vocabulary](../../CONTEXT.md), [trial stories](../product/prd.md), [decision index](../adr/README.md) and [architecture](../architecture/overview.md). Review the actual design, code and tests for your task. Decision 0008 supersedes simultaneous farm recording even though developers can work concurrently.
 2. Check the Git root, origin and local changes. From the StockMan root with Node 24 run `node tools/team.mjs board`. This fetches the published development and team refs without changing the working tree. Read the latest remote handoff. Use `node tools/team.mjs brief` from a clean checkout of the intended revision for a shareable summary with pinned sources.
 3. Check new work against older open records and active design branches. A task title or an old “in progress” flag cannot establish a live claim. If the same chat is already the known owner, resume its existing checkout. Another chat leaves that work alone.
-4. If nothing is available, identify the highest-value unresolved decision and show a concrete example and recommendation. If every eligible item is busy, report the owners' latest checkpoints and any safe independent review. Never silently start an unapproved design, take over a quiet branch or dispatch another agent.
+4. If nothing is available, follow the release stop rule. In design, identify the next decision within the agreed goal. If every eligible item is busy, report the owners' latest checkpoints and any safe independent review. Never silently start an unapproved design, take over a quiet branch or dispatch another agent.
 
 ### What the board can see
 
@@ -64,7 +68,7 @@ If direction changes, first mark affected plans blocked on development, record t
 2. Fetch origin and use a fresh worktree or clone at that exact claim commit. For example, substitute the printed branch in `git worktree add --no-track -b feature/team-example "$HOME/StockMan-example" origin/feature/team-example`. Keep worktrees outside the personal KB. Check `git rev-parse HEAD` against the claim. Read `node tools/team.mjs brief TASK_ID` in that checkout. Recheck the task, decision and contract before editing. Never switch another session's checkout.
 3. Append `Understanding: …` to the task body before coding. Explain the farmer outcome, failure to prevent, boundaries and proof. Preserve the published task header and original body. Include your public claim label. Work only in owned files. Append `Progress: …` at meaningful checkpoints or `Blocked: …` with the exact unresolved choice. Push updates so the next chat sees them. A design gap goes back to a design conversation.
 4. Commit and fetch origin. Run `node tools/team.mjs verify` on the clean worker branch before pushing. Use `git push -u origin HEAD` from that assigned branch. If the design or authorised scope changed, stop and reassess. Never merge away a conflict without understanding it.
-5. Run the [relevant checks](../../CONTRIBUTING.md) and the cross-feature rehearsal. Append `Evidence: …` with results, actual time if known and gaps, then `Next: …`. For the final candidate only, change status to done and add a separate `done: YYYY-MM-DD` header line. Commit and run `node tools/team.mjs ready`. Push the task branch and verify CI on that SHA. A done marker on the topic is provisional.
+5. Run the [relevant checks](../../CONTRIBUTING.md) for the changed behaviour. Reserve the cross-feature rehearsal for release testing or high-risk changes. Append `Evidence: …` with results, actual time if known and gaps, then `Next: …`. For the final candidate only, change status to done and add a separate `done: YYYY-MM-DD` header line. Commit and run `node tools/team.mjs ready`. Push the task branch and verify CI on that SHA. A done marker on the topic is provisional.
 6. Integrate your own verified change. Fetch again. If development moved, merge it into your topic, reread affected decisions, rerun tests and ready, push and verify the new SHA. Push the checked revision with `git push origin HEAD:refs/heads/development`. A competing push can reject it. Repeat the checks on the combined result. Leave unresolved conflicts on the topic. Verify development CI and report the SHA, comparison and remaining risks. Never force-push. Do not change main, deploy, spend or open a PR without the applicable authorisation.
 
 A worker finishes in its task. Update the shared handoff and hub only in a separate checked design or milestone change. Use the board and task evidence for everyday progress.

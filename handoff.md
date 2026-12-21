@@ -4,17 +4,19 @@
 
 ## Start here
 
-**Any agent platform.** Read [Continue StockMan](docs/development/parallel-agents.md). Run `node tools/team.mjs board` to see published work and `node tools/team.mjs brief` for the goal. Claim one available task from an isolated checkout. An ordinary worker finishes in its own task. The shared handoff changes with design and milestones.
+**Alpha v1.0.0 · Design.** The internal test for Gerrit and Ignus is the [first stop](docs/plans/release-stages.md). Run `node tools/team.mjs readiness` for the authoritative scorecard on development. Review the eight checks, then decide whether to approve the proposed work. During development only listed approved tasks may be claimed. At READY FOR TESTING hand over the SHA and stop. In testing record one candidate's evidence. At READY FOR REVIEW stop for Gerrit. No tag, store upload or real farm data is needed now.
 
-**First design review.** If the board shows no eligible work, inspect [weight confirmation](tasks/2026-12-21-weight-confirmation.md) and the independent [restart and export test](tasks/2026-12-21-restart-export-proof.md). Review the proposed kg and tag confirmation and test evidence with Gerrit. They start pending. Publish approval only for the scope he explicitly chooses. The self-service workflow on docs/self-service-work was exercised on a disposable remote, without a live product claim.
+**Any agent platform.** Read [Continue StockMan](docs/development/parallel-agents.md). Run `node tools/team.mjs board` to see published work and `node tools/team.mjs brief` for the goal. Only in the development phase, claim one available task from an isolated checkout. An ordinary worker finishes in its own task. The shared handoff changes with design and milestones.
 
-[Product experience](docs/plans/product-experience.md) on docs/product-experience replaces the optional list. Gerrit agreed to perfect one experience first. Review the proposed MVP against one synthetic case. Find 0017 beside 17, record 348.5 kg, restart offline with vaccination outstanding and check the final workbook. Start with the tag and exact value on Save. Keep each job independent.
+**First design review.** While in design, inspect [weight confirmation](tasks/2026-12-21-weight-confirmation.md) and the independent [restart and export test](tasks/2026-12-21-restart-export-proof.md). Review the proposed kg and tag confirmation and test evidence with Gerrit. They start pending. Publish approval only for the scope he explicitly chooses. The self-service workflow on docs/self-service-work was exercised on a disposable remote, without a live product claim.
+
+[Product experience](docs/plans/product-experience.md) on docs/product-experience replaces the optional list. Gerrit agreed to perfect one experience first. Rehearse Alpha against one synthetic case during testing. Find 0017 beside 17, record 348.5 kg, restart offline with vaccination outstanding and check the final workbook. Start with the tag and exact value on Save. Keep each job independent.
 
 [Performance review](docs/research/mobile-stack.md#what-makes-the-phone-feel-fast) identifies search, journal replay and export to profile on hardware during testing. The [store roadmap](docs/plans/roadmap.md) still needs signing, SDK, privacy and recovery checks. All 12 shared documents rendered locally and 20 hub tests passed. No store upload, release or new backend work was approved.
 
 [Decision 0009](docs/adr/0009-farm-verification.md) gives each activity a default. The farm owner sets one level for everyone on that farm. [Per-user settings](docs/plans/product-experience.md#nice-to-haves) are deferred. The [ranked reference](docs/features/verification.md) is on `docs/activity-verification`. This documents scope only.
 
-Resume the [architecture review](tasks/2026-12-18-architecture-review.md) by checking the proposed Standard defaults against a mistyped weight and a bottle change. Decide when [updated rules reach a prepared phone](docs/architecture/activities.md#verification-settings). The levels, estimates and handling of offline changes are proposals.
+After the agreed Alpha work, revisit the [architecture review](tasks/2026-12-18-architecture-review.md) by checking the proposed Standard defaults against a mistyped weight and a bottle change. Decide when [updated rules reach a prepared phone](docs/architecture/activities.md#verification-settings). The levels, estimates and handling of offline changes are proposals.
 
 Then review [corrections](docs/architecture/mvp-review.md#start-at-the-crush), recovery after phone loss and offline access duration. The prevention comparison is on `docs/recording-error-prevention`.
 

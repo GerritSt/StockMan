@@ -3,35 +3,74 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, development, 'feature/**', 'fix/**', 'docs/**']
+    branches: [main, development, 'feature/**', 'fix/**', 'docs/**', 'test/**']
+    tags: ['v*']
 permissions:
   contents: read
 jobs:
   hub:
+    outputs:
+      full: ${{ steps.scope.outputs.full }}
+      mobile: ${{ steps.scope.outputs.mobile }}
+      contracts: ${{ steps.scope.outputs.contracts }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: ${{ contains(github.ref_name, '/team-') && '0' || '1' }}
+          fetch-depth: 0
+      - name: Select focused or full verification
+        id: scope
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -eu
+          full=false
+          case "$GITHUB_REF" in
+            refs/tags/v*|refs/heads/test/*|refs/heads/main|refs/pull/*) full=true ;;
+          esac
+          if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            BEFORE=$(git merge-base origin/development HEAD) || full=true
+          fi
+          changed="$RUNNER_TEMP/paths"
+          if [ "$full" = false ]; then
+            git diff --no-renames --name-only "$BEFORE" HEAD > "$changed"
+            if grep -Eq '^(\.github/|stockman/pubspec\.|stockman/lib/.*(auth|sync|storage|migration)|supabase/)' "$changed"; then full=true; fi
+          fi
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+          select_check() {
+            if [ "$full" = true ] || grep -Eq "$2" "$changed"; then
+              echo "$1=true" >> "$GITHUB_OUTPUT"
+            fi
+          }
+          select_check mobile '^stockman/'
+          select_check contracts '^(design-lab/|supabase/)'
+          select_check tooling '^tools/(team|release|check-project)'
+          select_check rehearsal '^(tools/check-activities|docs/design/mockups/|design-lab/activities/)'
+          select_check hub '^site/'
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - run: node tools/check-project.mjs
       - run: node --test tools/team.test.mjs
+        if: steps.scope.outputs.tooling == 'true'
       - name: Check assigned worker scope against development
         if: startsWith(github.ref_name, 'feature/team-') || startsWith(github.ref_name, 'fix/team-') || startsWith(github.ref_name, 'docs/team-')
         run: node tools/team.mjs verify
       - name: Rehearse cattle activities on phone and desktop layouts
+        if: steps.scope.outputs.rehearsal == 'true'
         run: node tools/check-activities.mjs
       - name: Build the collaboration hub and test it
+        if: steps.scope.outputs.hub == 'true'
         working-directory: site
         run: |
           npm ci
           npm run build
           npm test
   flutter:
+    needs: hub
+    if: needs.hub.outputs.mobile == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
@@ -48,10 +87,20 @@ jobs:
       - run: cp .env.example .env
       - run: flutter pub get --enforce-lockfile
       - run: flutter analyze --no-fatal-infos
+      - name: Development smoke tests and release regressions
+        if: needs.hub.outputs.full != 'true'
+        run: |
+          tests=(test/activity_book_test.dart test/activity_export_test.dart)
+          for spec in test/weight_confirmation_test.dart test/restart_export_test.dart; do
+            if [ -f "$spec" ]; then tests+=("$spec"); fi
+          done
+          flutter test "${tests[@]}"
       - run: flutter test
+        if: needs.hub.outputs.full == 'true'
         env:
           STOCKMAN_SAMPLE_OUTPUT: '1'
       - name: Read back the sample export with an independent spreadsheet reader
+        if: needs.hub.outputs.full == 'true'
         run: |
           python3 -m venv "$RUNNER_TEMP/sheet"
           "$RUNNER_TEMP/sheet/bin/pip" install --disable-pip-version-check openpyxl==3.1.5 et-xmlfile==2.0.0
@@ -68,13 +117,17 @@ jobs:
           print("Verified tag text, numeric weights, correction, skips and outstanding rows")
           PY
       - uses: actions/upload-artifact@v4
+        if: needs.hub.outputs.full == 'true'
         with:
           name: stockman-example-workbook
           path: stockman/stockman-example.xlsx
           retention-days: 14
           if-no-files-found: error
       - run: flutter build bundle --debug
+        if: needs.hub.outputs.full == 'true'
   design-contract:
+    needs: hub
+    if: needs.hub.outputs.contracts == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
