@@ -8,6 +8,10 @@ The [weighing experiment](sync/README.md) uses a temporary local Supabase CLI st
 
 Two additional users share the West animal. The [Linux pair test](sync/test/pair_test.dart) stages separate and simultaneous reconnects. The [Android driver](phones/pair.py) uses two emulators with separate app data. The shared [weighing screen](phones/main.dart) and [field procedure](field/README.md) are isolated from the app under review.
 
+## Weight estimates
+
+Run `python3 design-lab/weight-estimates/trial.py` from the root. It needs numpy. It compares [ways to estimate a weight](../docs/research/weight-estimates.md) on invented herds and plants typing mistakes. It takes about 15 seconds and writes no files.
+
 ## Farm access
 
 Run `bash design-lab/postgres/run.sh` from the repo root with Python 3.10+ and Docker on Linux. It starts an isolated PostgreSQL 16 container with no published ports, runs [the test script](postgres/verify.sql) as a transaction and discards the container. No host database URL is read. The job fails if any expected denial unexpectedly succeeds.
