@@ -8,7 +8,7 @@ updated: 2026-12-22
 
 # What to build for Alpha
 
-**Chosen by Gerrit on 22 December 2026:** group 1 first, with the eight checks as written. Building starts after he approves the [code design](alpha-code-design.md) and tasks together. This page compares the Flutter app with the [agreed Alpha design](../../../design/brief.md) at [cf6632b](https://github.com/GerritSt/StockMan/tree/cf6632b).
+**Chosen by Gerrit on 22 December 2026:** group 1 first, with the eight checks as written. He approved the [code design](alpha-code-design.md) and tasks the same day. This page compares the Flutter app with the [agreed Alpha design](../../../design/brief.md) at [cf6632b](https://github.com/GerritSt/StockMan/tree/cf6632b).
 
 **Order.** Build group 1, then put the app on the phone. The app fails one of the eight checks today, and one screen repairs it.
 

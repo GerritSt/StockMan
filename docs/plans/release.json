@@ -1,10 +1,10 @@
 {
   "stage": "alpha",
   "version": "1.0.0",
-  "phase": "design",
+  "phase": "build",
   "goal": "Gerrit and Ignus rehearse one complete cattle session offline on an internal Demo phone with invented records.",
-  "decision": null,
-  "approved": null,
+  "decision": "Gerrit, 22 December 2026, chose \"Build it\" for the design, the Alpha code design and its three tasks: animal page, exact weight on Save, restart and export test.",
+  "approved": "b45d11330879b57eacac402c4fbbeeb54e3c567d",
   "codeDesign": "docs/plans/stages/1-alpha/alpha-code-design.md",
   "questions": [],
   "checks": [
