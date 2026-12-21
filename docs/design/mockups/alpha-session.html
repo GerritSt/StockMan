@@ -159,6 +159,21 @@ table{table-layout:fixed}
 #screen .job.add{min-height:58px}
 #screen .job.selected{padding:7px 10px}
 #screen .job small{line-height:1.35}
+/* Recording: tag, value and Save stay above an open keypad */
+.who{display:flex;align-items:center;gap:13px;margin:0 0 10px}
+.who h2{font-size:24px;margin:0 0 2px}
+.who small{display:block}
+#screen.entry h3{font-size:18px;margin:4px 0 6px}
+#screen.entry .spacer{display:none}
+#screen.entry .bad{min-height:20px}
+#screen.entry #kg{margin:4px 0 2px;min-height:60px}
+#screen.entry .actions{margin-top:8px}
+.row{display:flex;justify-content:space-between;gap:10px}
+.row .link{min-height:48px;padding:8px 6px}
+.group{margin:14px 0 8px}
+/* Setup: the next step stays in reach while a long list scrolls */
+#screen.setup .actions{position:sticky;bottom:0;background:var(--ground);padding:10px 0;margin-bottom:-10px}
+@media(max-width:775px){.phone{overflow:visible}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="horns" viewBox="0 0 40 40"><path d="M3 5Q4 13 14 12L20 10 26 12Q36 13 37 5M12 14Q2 11 4 17L12 20 15 32Q20 37 25 32L28 20 36 17Q38 11 28 14M15 29Q20 26 25 29M14 20L16 21M26 20L24 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <main><aside>
@@ -425,7 +440,10 @@ function summary(s){
 function currentRows(){
  const q=query.trim().toLowerCase();
  const rows=data.tags.filter(t=>(!filter||num(data,t))&&t.toLowerCase().includes(q)).sort((a,b)=>Number(b.toLowerCase()===q)-Number(a.toLowerCase()===q));
- $('animals').innerHTML=rows.map(tile).join('')||'<p>No matches. Check the tag or choose All cattle.</p>';
+ const todo=rows.filter(t=>num(data,t)),done=rows.filter(t=>!num(data,t));
+ const group=(name,xs)=>xs.length?'<div class="group mini">'+name+' · '+xs.length+'</div>'+xs.map(tile).join(''):'';
+ // A search keeps the exact match first. Otherwise unfinished cattle lead, in list order.
+ $('animals').innerHTML=(q?rows.map(tile).join(''):group('Outstanding',todo)+group('Finished',done))||'<p>No matches. Check the tag or choose All cattle.</p>';
 }
 function weight(){const x=$('kg').value.trim().replace(',','.');return /^\d{1,6}(\.\d{1,3})?$/.test(x)&&Number(x)>0?Number(x):null}
 function activitySummary(s,t){
@@ -442,8 +460,8 @@ function activitySummary(s,t){
 }
 function editor(s,t,j){
  const name=esc(j.name);
- let body='<h2>'+name+'</h2>';
- if(j.kind==='weight')body+='<label for="kg">Weight (kg)</label><input inputmode="decimal" id="kg" class="field" autocomplete="off" placeholder="0.0"><div class="bad" id="error" role="alert"></div>';
+ let body='<h3>'+name+(j.kind==='weight'?' · kg':'')+'</h3>';
+ if(j.kind==='weight')body+='<input aria-label="Weight in kg" inputmode="decimal" id="kg" class="field" autocomplete="off" placeholder="0.0"><div class="bad" id="error" role="alert"></div>';
  if(j.kind==='vaccine')body+=`<div class="card">${line('Product','Sample')}${line('Batch',s.batch,'rule')}</div><p>Confirm only after the dose has been given to ${t}.</p>`;
  if(j.kind==='choice')body+='<div class="choices">'+j.choices.map((c,i)=>`<label><input type="radio" name="outcome" value="${i}">${esc(c)}</label>`).join('')+'</div>';
  if(j.kind==='form')body+=observationFields(j);
@@ -482,7 +500,7 @@ function show(route){
   return `<li class="${i<stage?'done':i===stage?'now':''}"><span>${i<stage?'✓':i+1}</span>${x}</li>`;
  }).join('');
  let html='',actions='',hint='Try the two-tag rehearsal on the sample farm.';
- const identity=t&&s?.tags.includes(t)?`<div class="line"><div>${caption('Tag '+t)}</div>${badge(t)}</div><div style="margin:-7px 0 17px">${info[t]}</div>`:'';
+ const identity=t&&s?.tags.includes(t)?`<div class="who">${badge(t)}<div><h2>Tag ${t}</h2><small>${info[t]} · ${s.camp}</small></div></div>`:'';
  if(page==='home'&&fault){
   html=caption('Check saved sessions')+'<p role="alert">'+fault+'</p>';
   actions=btn('Retry','retry');
@@ -535,9 +553,9 @@ function show(route){
   hint='Starting creates a new record. No weight or vaccination is carried over.';
  }else if(page==='list'){
   html=`<div class="headrow"><span class="kicker">Sample Farm · ${s.camp} · #${s.id}</span>${link('Pause','home')}</div><h2>${title(s)}</h2>
-  <div class="note">${left(s)} of ${s.tags.length} cattle need work · Saved here${s.last?'<br>Last entry · '+s.last+' · '+lastEntry(s):''}</div>
+  <div class="note">${left(s)} of ${s.tags.length} cattle need work · Saved here${s.last?'<br>Last saved · Tag '+s.last:''}</div>
   <label for="find">Find tag</label><input class="field" type="search" placeholder="Enter ear tag" id="find" autocomplete="off">
-  <div class="headrow"><b class="mini">${filter?'Outstanding':'All cattle'}</b>${link(filter?'Show all cattle':'Only outstanding','filter')}</div><div id="animals"></div>`;
+  <div class="headrow"><b class="mini">${filter?'Outstanding only':'All cattle'}</b>${link(filter?'Show all cattle':'Only outstanding','filter')}</div><div id="animals"></div>`;
   actions=btn('Review session','review',left(s)>0);
   hint=s.resumed?'Check the tag again. Nothing is recorded until you choose an animal and save.':'Search for 17. Choose 0017 by its blue tag.';
  }else if(page==='animal'){
@@ -553,21 +571,21 @@ function show(route){
   html=identity;
   if(page==='skip'){
    html+='<h3>Skip '+esc(job.name)+'</h3><label for="why">Reason</label><select id="why" class="field"><option value="">Choose a reason</option><option>Needs review</option><option>Animal absent</option></select><p>Skip only this activity. A skip never counts as a completed result.</p>';
-   actions=`<button id="skip" disabled data-to="reason:${t}:${jobId}">Record skip · ${t}</button>`+btn('Back to activity','input:'+t+':'+jobId,true);
+   actions=`<button id="skip" disabled data-to="reason:${t}:${jobId}">Record skip for ${t}</button>`+link('Back','input:'+t+':'+jobId);
   }else{
    html+=editor(s,t,job);
-   const label=job.kind==='weight'?'Enter weight for '+t:job.kind==='vaccine'?'Confirm dose · '+t:'Save result · '+t;
-   actions=`<button id="save" data-to="save:${t}:${jobId}">${label}</button>`+btn('Skip with reason','skip:'+t+':'+jobId,true)+link('Back to animal','animal:'+t);
+   const label=job.kind==='weight'?'Enter weight for '+t:job.kind==='vaccine'?'Confirm 1 dose for '+t:'Save result for '+t;
+   actions=`<button id="save" data-to="save:${t}:${jobId}">${label}</button>`+'<div class="row">'+link('Skip with reason','skip:'+t+':'+jobId)+link('All jobs for '+t,'animal:'+t)+'</div>';
   }
   hint=job.kind==='weight'&&t==='0017'?'Enter 348.5 kg. Check the full tag on Save.':'Check the tag. Saving will leave the other results unchanged.';
  }else if(page==='review'||page==='sheet'||page==='lock'){
-  html=caption(page==='review'?s.closed?'Finished session':'Review session':page==='lock'?'Lock results?':'Activities sheet')+tally(s);
+  html=caption(page==='review'?s.closed?'Finished session':'Review session':page==='lock'?'Finish session?':'Activities sheet')+tally(s);
   if(page==='review'){
    if(!s.closed)html+=s.tags.map(tile).join('');
    actions=btn('Preview workbook','sheet')+(!s.closed&&!left(s)?btn('Finish session','lock',true):'')+(!s.closed?link('Back to list','list'):'')+link('Home','home');
   }else if(page==='lock'){
-   html+='<p>Finished sessions are read-only. You can still review the workbook.</p>';
-   actions=btn('Lock results','finish')+btn('Cancel','review',true);
+   html+='<p>Finishing makes these results read-only. You can still open and export them.</p>';
+   actions=btn('Finish session','finish')+btn('Keep open','review',true);
   }else{
    html+=sheet(s);
    actions=btn('Back to review','review');
@@ -578,6 +596,7 @@ function show(route){
   actions=btn('Reset sample records','clear')+btn('Keep records','home',true);
  }
  const screen=$('screen');
+ screen.className=page==='input'||page==='skip'?'entry':page==='options'||page==='cattle'?'setup':'';
  screen.innerHTML=html+'<div class="spacer"></div><div class="actions">'+actions+'</div>';
  $('restart').disabled=records.length===0||!!fault;
  $('seed').disabled=page!=='home'||records.length>0||!!fault;
@@ -621,6 +640,7 @@ function bind(page){
   }
   for(const input of document.querySelectorAll('#screen input,#screen textarea,#screen select'))input.oninput=update;
   update();
+  if($('kg'))$('kg').focus({preventScroll:true});
  }
  if(page==='cattle'){
   const fields=[...document.querySelectorAll('.pick input')];
@@ -706,7 +726,9 @@ $('screen').onclick=e=>{
   if(commit([],[])){fault='';draft=fresh();show('home')}
  }else{
   if(action==='list'){filter=false;query=''}
-  show(route);
+  // An untouched animal opens its first job. A dose never opens by itself. Any saved result shows the job summary.
+  if(action==='animal'&&routeNow==='list'&&!data.closed&&data.jobs[0].kind!=='vaccine'&&!Object.keys(data.results[t]??{}).length)show('input:'+t+':'+data.jobs[0].id);
+  else show(route);
  }
 };
 $('seed').onclick=()=>{
