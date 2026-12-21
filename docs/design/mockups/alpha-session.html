@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockMan · Alpha session study</title>
+<style>
+:root{--deep:#354422;--leaf:#4d6332;--paper:#fffaf1;--ink:#1d2414;--dim:#5d6650;--line:#d9c9ad;--ground:#efe1cb;--amber:#834a00}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 79% 30%,#fffaf1 3%,#f4ecdc 62%,#eadcc4);color:var(--ink);font:16px/1.45 Roboto,"Segoe UI",Arial,sans-serif}
+main{min-height:100dvh;display:grid;grid-template-columns:minmax(300px,425px) minmax(360px,414px);align-items:center;justify-content:center;gap:clamp(32px,8vw,135px);padding:36px}
+aside{padding:10px 0}
+.word{display:flex;align-items:center;font:bold 25px/1 "Roboto Slab",Georgia,serif;gap:10px;color:var(--deep)}
+.mark{width:35px;height:35px;display:block}
+.kicker{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.65px;color:var(--leaf)}
+h1{font:normal clamp(44px,5vw,64px)/1.06 Georgia,serif;letter-spacing:-2.4px;margin:16px 0}
+p{margin:7px 0;color:var(--dim)}
+aside p{max-width:38ch;font-size:17px;line-height:1.55}
+aside .kicker{margin:50px 0 0}
+ol{list-style:none;margin:27px 0 22px;padding:0;border-bottom:1px solid var(--line)}
+li{display:flex;gap:13px;align-items:center;border-top:1px solid var(--line);padding:13px 0;color:var(--dim);font-size:15px}
+li span{width:26px;height:26px;border-radius:50%;border:1px solid #afa88e;display:grid;place-items:center;font-size:13px;flex-shrink:0}
+li.done span{background:#d2dfbb;border-color:#d2dfbb}
+li.now{font-weight:700;color:var(--deep)}
+li.now span{background:var(--deep);color:white;border-color:var(--deep)}
+button,input,select{font:inherit}
+button{cursor:pointer;touch-action:manipulation;border:none;padding:13px 17px;background:var(--deep);color:white;border-radius:28px;font-size:16px;font-weight:650;min-height:50px;transition:background .13s}
+button:hover{background:var(--leaf)}
+button:disabled{cursor:default;opacity:.48}
+button:active:not(:disabled){transform:translateY(1px)}
+:focus-visible{outline:3px solid #c77700;outline-offset:2px}
+.plain,.plain:hover{background:transparent;color:var(--deep);font-weight:650;text-decoration:underline;text-underline-offset:4px;padding:4px 0;font-size:14px;min-height:40px}
+.phone{border:7px solid #25301b;box-shadow:0 25px 55px #4034182b,0 4px 9px #40341820;border-radius:36px;background:var(--ground);overflow:hidden;position:relative}
+.top{background:var(--deep);color:white;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:18px 20px 15px}
+.top .word{font-size:22px;color:#fffaf1}
+.top .mark{width:29px;height:29px}
+.top small{color:#e2eac5;font-size:12px}
+#screen{display:flex;flex-direction:column;min-height:600px;padding:20px;animation:in .14s ease-out}
+@keyframes in{from{opacity:.75;transform:translateX(7px)}}
+@media(prefers-reduced-motion:reduce){#screen{animation:none}}
+#guide{padding:11px 19px;background:#fff4d7;color:#56411c;font-size:14px;border-top:1px solid var(--line)}
+#bar{display:flex;justify-content:space-between;align-items:center;padding:3px 19px 7px;background:var(--paper);gap:12px}
+#bar button{font-size:13px}
+h2{font-size:28px;letter-spacing:-.9px;line-height:1.14;margin:7px 0 15px}
+h3{font-size:16px;margin:0 0 5px}
+small,.muted{color:var(--dim);font-size:14px}
+.card,.animal{background:var(--paper);padding:15px;border-radius:15px;margin:0 0 12px;border:1px solid var(--line)}
+.animal{width:100%;color:var(--ink);text-align:left;display:flex;gap:13px;align-items:center;font-weight:400}
+.animal:hover{background:#fffefb}
+.animal strong{font-size:22px}
+.tag{position:relative;background:#c1d8e3;border:1px solid #80acbf;clip-path:polygon(0 22%,28% 0,72% 0,100% 22%,100% 100%,0 100%);border-radius:6px;padding:18px 4px 5px;width:63px;flex-shrink:0;text-align:center;font-size:20px;font-weight:800;color:#163440}
+.tag.gold{background:#f9df84;border-color:#dfbf68;color:#44300f}
+.tag:before{content:"";position:absolute;top:7px;left:calc(50% - 3px);width:6px;height:6px;background:var(--paper);border-radius:50%}
+.line{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.rule{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.hero{margin:-20px -20px 18px;position:relative;background:#ead6b3}
+.hero svg{display:block;width:100%;height:auto}
+.hero div{position:absolute;left:20px;top:16px}
+.hero h2{font:normal 30px Georgia,serif;margin:3px 0}
+.status{color:var(--amber);font-size:14px;font-weight:700}
+.ok{color:#365820}
+.spacer{flex:1;min-height:10px}
+.alt,.alt:hover{background:#fffaf1;color:var(--deep);border:1px solid #82936c}
+.actions{display:grid;gap:10px;margin-top:14px}
+.field{background:white;width:100%;min-height:52px;border:1px solid #948567;border-radius:12px;padding:10px 12px;margin:6px 0 12px;color:var(--ink)}
+#kg{font-size:36px;font-weight:600;letter-spacing:1px;text-align:center}
+label{font-size:14px;font-weight:650}
+.note{background:#e5eccf;border-radius:14px;color:var(--deep);padding:12px 15px;font-size:14px;margin-bottom:14px}
+.bad{color:#b3261e;min-height:22px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+td,th{border-bottom:1px solid var(--line);padding:11px 5px;vertical-align:top}
+td:first-child{font-weight:700}
+tr:last-child td{border:none}
+#wall{display:flex;gap:6px;align-items:center}
+@media(max-width:775px){main{display:block;padding:0;min-height:0}aside{display:none}.phone{max-width:480px;margin:auto;border:0;border-radius:0;min-height:100dvh;display:flex;flex-direction:column}.top{padding:12px 18px}#screen{min-height:0;flex:1;padding:18px}.hero{margin:-18px -18px 16px}#guide{padding:8px 18px}.actions{margin-top:8px}}
+@media(max-width:369px){#screen{padding:13px}.hero{margin:-13px -13px 14px}.card,.animal{padding:12px}.top small{font-size:11px}td,th{font-size:12px}button{font-size:15px}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="horns" viewBox="0 0 40 40"><path d="M3 5Q4 13 14 12L20 10 26 12Q36 13 37 5M12 14Q2 11 4 17L12 20 15 32Q20 37 25 32L28 20 36 17Q38 11 28 14M15 29Q20 26 25 29M14 20L16 21M26 20L24 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<main><aside>
+<div class="word"><svg class="mark"><use href="#horns"/></svg>StockMan</div>
+<div class="kicker">Alpha v1.0.0 &nbsp; / &nbsp; Interaction study</div>
+<h1>One pass at<br>the crush.</h1>
+<p>Try the session from the recorder’s side. Can you leave a job unfinished and find it again without guessing?</p>
+<ol id="steps"></ol>
+<small>Fictional cattle · This study runs on this device.<br>It does not change the Flutter app or a farm register.</small>
+</aside>
+<div class="phone">
+<div class="top"><div class="word"><svg class="mark"><use href="#horns"/></svg>StockMan</div><small>Alpha design · Sample data</small></div>
+<section id="screen" aria-label="Phone preview"></section>
+<div id="guide" aria-live="polite"></div>
+<div id="bar"><button class="plain" id="restart">Simulate restart</button><button class="plain" id="reset">Reset study</button></div>
+</div></main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s);
+const landscape=`<div class="hero"><svg viewBox="0 0 400 132" aria-hidden="true">
+<path fill="#f5e7c9" d="M0 0H400V132H0Z"/><circle cx="313" cy="47" r="29" fill="#edbc6d"/>
+<path fill="#bcc18b" d="M0 100Q62 75 120 81T215 66Q285 25 400 56V132H0"/>
+<path fill="#88975e" d="M0 91Q112 77 201 98Q266 113 400 63V132H0"/>
+<path fill="#657947" d="M0 108Q81 109 174 92T400 98V132H0"/>
+<path fill="#354422" d="M0 115Q92 86 190 112T400 99V132H0"/>
+<g stroke="#354422" stroke-width="3" fill="none"><path d="M301 100V65L278 52M301 77L332 50M301 68L303 45M299 80L291 63"/></g>
+<path fill="#354422" d="M263 54C243 49 255 42 270 41Q276 32 293 38Q298 27 312 35Q325 29 330 41C347 40 353 54 328 53Q315 62 292 54Q280 61 263 54"/>
+<path stroke="#354422" fill="none" stroke-width="2" d="M9 111L142 96M12 117L145 102M26 126V104M62 120V98M101 114V95M137 114V90"/>
+</svg><div><span class="kicker">Sample Farm</span><h2>Ridge</h2></div></div>`;
+const key='stockman.alpha.study.1';
+const fresh=()=>({started:false,w:{},v:{},resumed:false});
+let data=fresh(),local=true,lastClick=0;
+try{
+ const stored=JSON.parse(localStorage.getItem(key));
+ if(stored&&stored.started===true){
+  data.started=true;data.resumed=stored.resumed===true;
+  for(const t of ['0017','17']){
+   if(Number.isFinite(stored.w?.[t])&&stored.w[t]>0)data.w[t]=stored.w[t];
+   if(data.w[t]&&['dose','Needs review','Animal absent'].includes(stored.v?.[t]))data.v[t]=stored.v[t];
+  }
+ }
+}catch{local=false}
+const tags=['0017','17'],info={'0017':'Blue · Bonsmara cow','17':'Yellow · Angus heifer'};
+const w=t=>data.w[t],v=t=>data.v[t],done=t=>!!w(t)&&!!v(t);
+const left=()=>tags.filter(t=>!done(t)).length;
+const badge=t=>`<span class="tag ${t==='17'?'gold':''}">${t}</span>`;
+const btn=(text,to,alt=false)=>`<button data-to="${to}" class="${alt?'alt':''}">${text}</button>`;
+const caption=t=>`<div class="kicker">Sample Farm · Ridge</div><h2>${t}</h2>`;
+const line=(a,b,c='')=>`<div class="line ${c}"><span>${a}</span><strong>${b}</strong></div>`;
+const status=t=>v(t)==='dose'?'Confirmed':v(t)||'Outstanding';
+const tile=t=>`<button class="animal" data-to="animal:${t}">${badge(t)}<span><b>${info[t]}</b><br><small>${w(t)?w(t)+' kg':'No weight'} · ${v(t)?(v(t)==='dose'?'1 dose':'Skipped'):'No dose'}</small></span><span style="margin-left:auto">›</span></button>`;
+function persist(){try{localStorage.setItem(key,JSON.stringify(data))}catch{local=false}}
+function hint(){
+ if(!data.started)return 'Check both tag colours, then start the session.';
+ if(!w('0017'))return 'Find 0017, the blue tag. Enter 348.5 kg and check the Save button.';
+ if(v('0017')&&!data.resumed)return 'The dose was already resolved. Reset the study to try restarting with it still open.';
+ if(!data.resumed)return 'Leave vaccination outstanding. Try Simulate restart below.';
+ if(!done('17'))return 'For 17, enter 312 kg. Skip vaccination with “Needs review”.';
+ if(v('17')!=='Needs review'||(v('0017')&&v('0017')!=='dose')||w('0017')!==348.5||w('17')!==312)return 'Results differ from the rehearsal. Review the workbook or reset the study.';
+ if(!v('0017'))return 'Return to 0017. Check Sample and batch 007, then confirm once.';
+ return 'Review the four rows. Can you tell which animal received a dose?';
+}
+function show(route){
+ const [page,t]=route.split(':');
+ const identity=t?`<div class="line"><div>${caption('Tag '+t)}</div>${badge(t)}</div><div style="margin:-7px 0 17px">${info[t]}</div>`:'';
+
+ const labels=['Confirm two tags in Ridge','Save the weight for 0017','Resume with the dose still open','Record a reasoned skip for 17','Check the dose and workbook'];
+ const complete=[data.started,w('0017')===348.5,data.resumed,v('17')==='Needs review'&&w('17')===312,v('0017')==='dose'&&page==='sheet'];
+ $('steps').innerHTML=labels.map((x,i)=>`<li class="${complete[i]?'done':i===complete.findIndex(v=>!v)?'now':''}"><span>${complete[i]?'✓':i+1}</span>${x}</li>`).join('');
+ let html='',actions='';
+ if(page==='setup'){
+  html=landscape+`<div class="line"><h2>Start a session</h2></div>
+  <div class="card">${line('01 &nbsp; Weigh','kg')}${line('02 &nbsp; Vaccinate','Sample · 007','rule')}</div>
+  <div class="line" style="margin:6px 0 10px"><h3>Confirmed list</h3><small>2 of 4 selected</small></div>
+  <div class="card">${tags.map((x,i)=>`<div class="line ${i?'rule':''}" style="justify-content:flex-start">${badge(x)}<div><b>${info[x]}</b><br><small>Group 1 · Ridge-${i?'b':'a'}</small></div></div>`).join('')}</div>
+  <small>Johan · Demo on this device only</small>`;
+  actions=btn('Start with 2 cattle','start');
+ }else if(page==='resume'){
+  html=landscape+caption('Resume session')+`<div class="note">Simulated restart · Offline</div><div class="card"><h3>Weigh &amp; vaccinate</h3>${line('Animals still needing work',left()+' of 2','rule')}${tags.map(x=>line('Tag '+x,w(x)?w(x)+' kg':'No weight','rule')+`<small>Vaccination · ${status(x)}</small>`).join('')}</div><p>Only saved results remain after reopening.</p>`;
+  actions=btn('Resume offline','resumeNow');
+ }else if(page==='list'){
+  html=caption('Record activities')+`<div class="note">${left()} of 2 cattle need work · ${data.resumed?'Offline':'Local only'}</div>
+  <label for="find">Find tag</label><input class="field" type="search" placeholder="Enter ear tag" id="find" autocomplete="off">
+  <div id="animals"></div><small>Check tag and colour before choosing.</small>`;
+  actions=btn('Review session','review',left()>0);
+ }else if(page==='animal'){
+  html=identity+`<div class="card">${line('Weight',w(t)?w(t)+' kg':'Outstanding')}<small>${w(t)?'Saved on this device':'Enter a weight below'}</small></div>`;
+  if(!w(t)){
+   html+=`<label for="kg">Weight (kg)</label><input inputmode="decimal" id="kg" class="field" autocomplete="off" placeholder="0.0"><div class="bad" id="error" role="alert"></div><small>Vaccination remains separate.</small>`;
+   actions=`<button id="save" data-to="save:${t}" disabled>Enter weight for ${t}</button>`+btn('Back to list','list',true);
+  }else{
+   html+=`<div class="card">${line('Vaccination','<span class="status">'+status(t)+'</span>')}<p>${v(t)&&v(t)!=='dose'?'Skipped · No dose recorded':'Sample · Batch 007'}</p></div>`;
+   if(!v(t))html+='<p>Move on now or open the vaccination when you are ready. Leaving this animal keeps the job open.</p>';
+   if(!v(t))actions=btn('Open vaccination','dose:'+t)+btn('Next animal','list',true);
+   else actions=left()?btn('Next animal','list'):btn('Review session','review')+btn('Back to list','list',true);
+  }
+ }else if(page==='dose'){
+  html=identity+`<div class="card"><h3>Vaccinate</h3>${line('Product','Sample','rule')}${line('Batch','007','rule')}</div><p>Confirm only after the dose has been given to ${t}.</p>`;
+  actions=btn('Confirm dose · '+t,'confirm:'+t)+btn('Skip with reason','skip:'+t,true)+btn('Back to animal','animal:'+t,true);
+ }else if(page==='skip'){
+  html=identity+`<h3>Skip vaccination</h3><label for="why">Reason</label><select id="why" class="field"><option value="">Choose a reason</option><option>Needs review</option><option>Animal absent</option></select><p>A skip records the reason and leaves the dose count unchanged.</p>`;
+  actions=`<button id="skip" disabled data-to="reason:${t}">Record skip · ${t}</button>`+btn('Back to animal','animal:'+t,true);
+ }else if(page==='review'||page==='sheet'){
+  const count=f=>tags.filter(f).length;
+  html=caption(page==='review'?'Review session':'Activities sheet')+`<div class="card">${line('Weights',count(w))}${line('Confirmed doses',count(x=>v(x)==='dose'),'rule')}${line('Skipped vaccinations',count(x=>v(x)&&v(x)!=='dose'),'rule')}${line('Cattle needing work',left(),'rule')}</div>`;
+  if(page==='review') html+=tags.map(tile).join('');
+  else html+=`<div class="card"><table><thead><tr><th>Tag</th><th>Job</th><th>Result</th></tr></thead><tbody>${tags.map(x=>`<tr><td>${x}</td><td>Weigh</td><td>${w(x)?w(x)+' kg':'Outstanding'}</td></tr><tr><td>${x}</td><td>Vaccinate</td><td>${v(x)==='dose'?'Done · Sample<br>Batch 007':v(x)?'Skipped<br>'+v(x):'Outstanding'}</td></tr>`).join('')}</tbody></table></div><small>Study preview · The Flutter app exports a separate Excel file.</small>`;
+  actions=page==='review'?btn('Preview workbook','sheet')+btn('Back to list','list',true):btn('Back to review','review');
+ }else if(page==='reset'){
+  html=caption('Reset study?')+'<p>This removes the fictional entries in this study only.</p>';
+  actions=btn('Reset sample records','clear')+btn('Keep records','list',true);
+ }
+ const screen=$('screen');
+ screen.innerHTML=html+'<div class="spacer"></div><div class="actions">'+actions+'</div>';
+ $('restart').disabled=!data.started;
+ $('guide').textContent=(!local?'Storage unavailable. Session lives in memory only. ':'')+(page==='resume'?'Check the saved weight and the outstanding job before resuming.':hint());
+ if($('find')){
+  const find=$('find');
+  find.oninput=()=>{const q=find.value.trim();$('animals').innerHTML=tags.filter(x=>x.includes(q)).sort((a,b)=>Number(b===q)-Number(a===q)).map(tile).join('')||'<p>No matching tag on this list.</p>'};
+  find.oninput();
+ }
+ if($('kg'))$('kg').oninput=()=>{
+  const kg=weight();$('save').disabled=!kg;$('save').textContent=kg?'Save '+kg+' kg for '+t:'Enter weight for '+t;
+  $('error').textContent=$('kg').value&&!kg?'Enter positive kg with up to three decimals.':'';
+ };
+ if($('why'))$('why').onchange=()=>$('skip').disabled=!$('why').value;
+ window.scrollTo(0,0);
+}
+function weight(){const x=$('kg').value.trim().replace(',','.');return /^\d{1,6}(\.\d{1,3})?$/.test(x)&&Number(x)>0?Number(x):null}
+$('screen').onclick=e=>{
+ const b=e.target.closest('[data-to]');if(!b||b.disabled)return;
+ const route=b.dataset.to,[action,t]=route.split(':');
+ if(Date.now()-lastClick<350)return;
+ if(action==='start'){data.started=true;persist();show('list')}
+ else if(action==='save'&&weight()&&!w(t)){data.w[t]=weight();lastClick=Date.now();persist();show('animal:'+t)}
+ else if(action==='confirm'&&!v(t)){data.v[t]='dose';lastClick=Date.now();persist();show('animal:'+t)}
+ else if(action==='reason'&&$('why').value&&!v(t)){data.v[t]=$('why').value;lastClick=Date.now();persist();show('animal:'+t)}
+ else if(action==='resumeNow'){data.resumed=!!w('0017')&&!v('0017')||data.resumed;persist();show('list')}
+ else if(action==='clear'){data=fresh();persist();show('setup')}
+ else show(route);
+};
+$('restart').onclick=()=>{if(local){location.reload()}else show('resume')};
+$('reset').onclick=()=>show(data.started?'reset':'setup');
+show(data.started?'resume':'setup');
+</script></html>

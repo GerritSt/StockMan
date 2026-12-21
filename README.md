@@ -18,7 +18,7 @@ A phone-first herd register for commercial beef farmers. The aim is to capture w
 | [Activity trial](docs/features/activities.md) · [Downloadable sample](design-lab/activities/stockman-activities.html) | Download the HTML and open it locally. Combine jobs, change a template and review a sample worksheet. |
 | [Preview](https://gerritst.github.io/StockMan/) · [Review sheet](docs/design/feedback/field-review.md) | Try the mock-up with synthetic data and report a specific change. |
 | [Vision](docs/product/vision.md) · [Business requirements](docs/product/brd.md) · [Pilot stories](docs/product/prd.md) | Understand the customer, proposed trial and pass criteria. |
-| [Product experience](docs/plans/product-experience.md) · [Release goals](docs/plans/roadmap.md) · [Tasks](tasks/) · [Handoff](handoff.md) | Find the current work, owners and open decisions. |
+| [Product experience](docs/plans/product-experience.md) · [Release goals](docs/plans/roadmap.md) · [Alpha design](docs/design/brief.md) · [Tasks](tasks/) · [Handoff](handoff.md) | Find the current work, owners and open decisions. |
 | [Contributing](CONTRIBUTING.md) · [Agent instructions](AGENTS.md) · [Vocabulary](CONTEXT.md) | Set up a clean checkout and work together. |
 | [Architecture](docs/architecture/overview.md) · [Data](docs/architecture/data-model.md) · [Sync](docs/architecture/sync.md) · [Decisions](docs/adr/README.md) | Trace existing code and check proposed changes. |
 

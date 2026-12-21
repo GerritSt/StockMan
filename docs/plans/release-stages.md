@@ -12,10 +12,12 @@ share: true
 
 ## First rehearsal
 
+Use the [Alpha screen flow and expected workbook](../design/brief.md). The study is separate from the app. The Demo build remains the subject of all eight checks.
+
 1. Note the exact Demo artifact, phone, OS and tester. Start with a confirmed list in Sample Farm. Use a disposable dataset. Check the two text tags 0017 and 17 side by side.
-2. Select 0017. Enter 348.5 kg. Check the exact tag and value on Save. Try a rapid second tap. Verify one weight and no dose.
-3. Leave vaccination outstanding. Close the app, disconnect and reopen. Find 0017 and the saved weight. Show the remaining job. Record a skip with a reason for 17.
-4. Confirm one vaccination on 0017 with batch 007. Reopen and check the result. Export to a separate workbook, compare tag text, order, weight, dose, batch and skip against the known answers. Leave the original intact.
+2. Select 0017. Enter 348.5 kg. Check the exact tag and value on Save. Try a rapid second tap. Stay on 0017 with the saved kg, vaccination outstanding and Next animal available. Verify one weight and no dose.
+3. Leave vaccination outstanding. Close the app, disconnect and reopen. Find 0017 and the saved weight. Show the remaining job. Use Next animal. Enter 312 kg for 17 and skip vaccination with the reason Needs review.
+4. Return to 0017. Open vaccination and confirm one Sample dose with batch 007. Reopen and check the result. Export to a separate workbook, compare tag text, order, weight, dose, batch and skip against the known answers. Leave the original intact.
 5. Record A1–A8 in order from the live scorecard. Note friction and how long it took. Record failed steps and stop on lost or incorrect records. A reasonable improvement that does not fail a check goes in [future opportunities](product-experience.md#nice-to-haves).
 
 The two existing proposals cover weight confirmation and an automated restart/export regression. Writing a focused regression belongs to development. The device rehearsal belongs to testing. Both proposals await separate implementation approval. No new feature or background task is implied.

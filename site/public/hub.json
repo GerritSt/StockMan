@@ -114,7 +114,7 @@
   }
  ],
  "next": [
-  "Review StockMan release stages and testing in Documents. Check the live scorecard on development before starting work.",
+  "Review Alpha v1.0.0 on one phone in Documents. After saving 348.5 kg for 0017, check the choices to open vaccination or move to the next animal.",
   "Read StockMan product experience in Documents. Rehearse one weight and an unfinished vaccination offline, then reconcile both results in Excel.",
   "Review the default checks for weighing and vaccination in Verification at the crush.",
   "Decide who can correct a weight during a session and after it closes.",
@@ -122,6 +122,10 @@
   "Review page changes, then verify access, backup and shared records before using real data."
  ],
  "updates": [
+  {
+   "date": "2026-12-21",
+   "text": "We chose one recording session for Alpha. Keep 0017 on screen after saving its weight. Vaccination stays outstanding until explicitly confirmed or skipped. The new design is for review."
+  },
   {
    "date": "2026-12-21",
    "text": "Alpha v1.0.0 combines the rehearsal and internal testing. Design, development and testing have separate stopping points. No candidate has been tested yet."
