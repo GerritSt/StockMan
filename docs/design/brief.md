@@ -118,7 +118,7 @@ Use StockMan's existing Herdbook colours, cream cards, bold tag numbers and larg
 
 **Expiry date.** Gerrit agreed on 22 December 2026 to record it with the product and batch. South Africa's July 2026 foot-and-mouth rules count it as part of a vaccination history, as the [activity list](../research/livestock-activities.md) explains. Enter month and year, and the day only when the bottle prints one. Show the date before each dose and in every export. An older session without a date says **Not recorded**.
 
-**Proposed detail for an expired bottle.** A date without a day lasts to the end of that month. After it, warn before Start and before each dose, and suggest checking with the vet. Do not block, because the record must show what was really given. Exports then say **Expired when used**.
+**Expired bottle.** Agreed with Gerrit on 22 December 2026: warn and still allow the dose. A date without a day lasts to the end of that month. After it, warn before Start and before each dose, and suggest checking with the vet. Do not block, because the record must show what was really given. Exports then say **Expired when used**.
 
 **Not designed here.** Changing the cattle or camp of an open session, and a second bottle after the first dose.
 
