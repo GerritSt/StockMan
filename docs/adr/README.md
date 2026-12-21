@@ -16,4 +16,6 @@
 
 [0009 - Farm verification settings](0009-farm-verification.md) was accepted on 21 December 2026. The owner can change the default per activity for everyone on the farm. Individual exceptions are deferred.
 
+[0010 - Hidden weight re-entry](0010-weight-recheck.md) was accepted on 21 December 2026 for suspicious manual weights. Trigger rules remain open.
+
 Use the next number and include context, options, trade-offs, evidence, owner and status. Only record acceptance after Gerrit agrees. Keep accepted decisions immutable and supersede them with a linked record. Update the [overview](../architecture/overview.md) when a decision takes effect.
