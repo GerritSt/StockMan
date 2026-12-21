@@ -1,7 +1,7 @@
 ---
 title: From phone demo to store release
 summary: What Alpha, field MVP, Beta and production must prove, and when to stop for review.
-status: draft
+status: agreed
 share: true
 updated: 2026-12-21
 ---
@@ -19,7 +19,7 @@ updated: 2026-12-21
 | 3 · Beta | Will other farmers come back and do it without us? | Farmers complete a second session unaided. Their records survive upgrades and interruptions. |
 | 4 · Production | Can a new customer start, finish and get help through the public product? | A supported release on an approved platform with a proven way to recover if an update goes wrong. |
 
-Alpha is the current goal. The later outcomes are proposals for review. They add no work to [the active release](release.json). A stage ends with a decision by Gerrit after reviewing the evidence with Ignus. No change of audience is automatic.
+**Direction agreed on 21 December 2026.** Gerrit chose the core recording experience for Alpha v1.0.0. It includes internal testing. Keep broader herd management, movements, dashboards and a full product demonstration outside [the active release](release.json). The four stages define the direction. Pilot sizes and numerical targets remain proposals until the relevant design review. A stage ends with a decision by Gerrit after reviewing the evidence with Ignus. No change of audience is automatic.
 
 For the current phase and outstanding checks, see the [version and test procedure](release-stages.md) and run `node tools/team.mjs readiness` on development. The [product experience](product-experience.md) lists the broader field requirements.
 
@@ -43,7 +43,7 @@ Before handling real records, prove [farm access](../architecture/access.md), sa
 
 **Proposed small cohort.** Invite three farms using a closed test channel. Ask each to complete two real sessions on different days. The second session must happen without either founder guiding the operator. Three farms give a practical check against designing for one farm's habits. Two sessions distinguish a first demonstration from a return visit. Use this small sample to find problems. It cannot establish market demand.
 
-**Finish when** all three farms repeat the job independently, the results reconcile and there are no unresolved critical failures. Verify an upgrade with pending work, recovery after interruption, reports separated by owner and the applicable platform testing requirements. Record where help was needed and whether the ordinary support route resolved it. If the same problem recurs, address that specific failure before opening access.
+**Proposed finish condition.** All three farms repeat the job independently, the results reconcile and there are no unresolved critical failures. Verify an upgrade with pending work, recovery after interruption, reports separated by owner and the applicable platform testing requirements. Record where help was needed and whether the ordinary support route resolved it. If the same problem recurs, address that specific failure before opening access.
 
 ### Production · prove a supported public release
 
