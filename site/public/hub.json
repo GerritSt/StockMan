@@ -9,7 +9,7 @@
   "docsIntro": "Research, plans and decisions for StockMan. They grow as we go; each one shows when it last changed."
  },
  "hero": {
-  "kicker": "Alpha v1.0.0 · Build",
+  "kicker": "Alpha v1.0.0 · Test",
   "heading": "StockMan for commercial beef farmers",
   "text": "Our first internal test is one offline cattle session from a confirmed list to a checked workbook. Gerrit and Ignus will rehearse it with invented records."
  },
@@ -93,9 +93,9 @@
   },
   {
    "name": "Build",
-   "when": "Now",
+   "when": "Done on 22 December",
    "detail": "The three Alpha tasks are built",
-   "status": "now",
+   "status": "done",
    "items": [
     "Confirm the list and record independent results",
     "Check a correction and resume on one device",
@@ -104,9 +104,9 @@
   },
   {
    "name": "Testing",
-   "when": "Next",
-   "detail": "Alpha v1.0.0 internal rehearsal",
-   "status": "next",
+   "when": "Now",
+   "detail": "Computer checks passed. The phone rehearsal is open.",
+   "status": "now",
    "items": [
     "Check all eight steps on one Demo build",
     "Gerrit and Ignus review the results before a field trial"
