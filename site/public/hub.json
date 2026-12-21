@@ -132,7 +132,7 @@
   },
   {
    "date": "2026-12-21",
-   "text": "Alpha v1.0.0 combines the rehearsal and internal testing. Design, development and testing have separate stopping points. No candidate has been tested yet."
+   "text": "Alpha v1.0.0 combines the rehearsal and internal testing. Each release runs Design, Build, Test and Review, and Gerrit approves the plan and the tested build. No candidate has been tested yet."
   },
   {
    "date": "2026-12-21",
