@@ -27,6 +27,10 @@ updated: 2026-12-21
 
 Show both cattle and job counts. After the first save for 0017, the two-animal session reads **0 of 2 cattle finished · 1/4 jobs**. Both animals still have something to do. Counts describe progress, never the number of vaccinations. A reasoned skip resolves one job without increasing the dose count. Show skips separately in review.
 
+### Choosing activities
+
+Gerrit chose manual selection and reuse on 21 December 2026. A session is one ordered combination of activities for a confirmed list of cattle. A custom activity adds another kind of observation to that selection. The recording page follows the chosen activities. Reuse copies the work order into a fresh setup. Resume returns to the original records.
+
 ### Starting a new session
 
 1. **Plan your session.** Choose the farm context and camp. Pick activities in work order. In the study select Ridge, Weigh & vaccinate and Sample 007. Require an explicit batch choice whenever vaccination is included. A camp change clears the cattle selection and batch. Keep current Flutter activity templates and custom jobs available.
