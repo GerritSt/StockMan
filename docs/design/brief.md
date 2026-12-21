@@ -113,10 +113,10 @@ Use StockMan's existing Herdbook colours, cream cards, bold tag numbers and larg
 | Saved | Show **Saved on this device** and the time on every saved job. |
 | Phone Back | Go up one step. Ask first when something typed is not saved. |
 | Edit activities | Add, remove or reorder activities in an open session and see what will change before saving. A new activity applies to every animal, including finished ones. Removing one keeps its results in the session. **Put back** restores it. The batch can change only while no dose has been recorded. |
-| Finish | When a removed activity still has results, ask for each whether to keep or discard them. |
+| Finish | **Decided by Gerrit, 22 December 2026.** When a removed activity still has results, show them and ask for each activity whether to keep or discard them. He wants to protect a farmer who removes an activity and later finds it was important. |
 | Discard session | Show how many results will be deleted, offer an export first and make keeping the session the main button. |
 
-**Open.** Gerrit still has to choose what finishing does with the results of a removed activity. The study asks each time. Changing the cattle or camp of an open session, and a second bottle after the first dose, are not designed here.
+**Not designed here.** Changing the cattle or camp of an open session, and a second bottle after the first dose.
 
 **Gap in the app.** Flutter already keeps a correction with its reason and exports through the phone's save window. It fixes a session's activities at the start and has no way to edit or discard a session.
 
