@@ -8,10 +8,10 @@ created: 2026-12-21
 from: Gerrit chose to keep refining the Alpha design on 21 December 2026
 ---
 
-Proposal for review in the [local study](../docs/design/mockups/alpha-session.html). The design brief changes only after Gerrit decides. No Flutter work, release check or approval changes.
+Proposal for review in the [local study](../docs/design/mockups/alpha-session.html). The design brief records only what Gerrit has decided. No Flutter work, release check or approval changes.
 
 - Weighing keeps the tag, value and Save in the top 330 of 640 pixels, so an open keypad does not cover Save. It was at 435.
-- Picking an animal with nothing recorded opens its first job. A dose never opens by itself. An animal with a saved result still shows the job summary.
+- **Decided by Gerrit, 21 December 2026.** Picking an animal shows its job list first. Opening the weight form directly was tried and removed. The Flutter recorder currently opens the first unfinished job, so this is a gap for later approval.
 - The list puts outstanding cattle first and finished cattle below. Search still puts the exact tag first.
 - In setup, Choose cattle and Review selection stay in reach while the page scrolls.
 - One name for closing a session, **Finish session**, in place of Lock results. Confirm and skip name the tag the way Save does.

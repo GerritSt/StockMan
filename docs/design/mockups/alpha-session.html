@@ -726,9 +726,7 @@ $('screen').onclick=e=>{
   if(commit([],[])){fault='';draft=fresh();show('home')}
  }else{
   if(action==='list'){filter=false;query=''}
-  // An untouched animal opens its first job. A dose never opens by itself. Any saved result shows the job summary.
-  if(action==='animal'&&routeNow==='list'&&!data.closed&&data.jobs[0].kind!=='vaccine'&&!Object.keys(data.results[t]??{}).length)show('input:'+t+':'+data.jobs[0].id);
-  else show(route);
+  show(route);
  }
 };
 $('seed').onclick=()=>{
