@@ -10,6 +10,8 @@ updated: 2026-12-21
 
 For what works in the current Flutter build, see [the MVP walkthrough](activity-mvp.md). The original browser study below remains available for comparison. Its extra fields and optional notes illustrate ideas for review.
 
+In the [Alpha session design](../design/brief.md#choosing-activities), the farmer picks activities in order and can create a form with several fields. For example, condition, affected hoof and observation belong to a single inspection. Saving it leaves the vaccine decision open. Multi-field recording is available in the local study only.
+
 **One pass through the crush can cover several jobs.** Select Weigh and Vaccinate together. When 0017 arrives, find her once. Save 348.5 kg. Now decide whether vaccination was done, skipped or still needs attention. A weight tells us nothing about vaccination.
 
 [Try the sample on a phone or computer](../../design-lab/activities/stockman-activities.html). Download the file and open it in a browser. Use invented data only. This design trial is separate from the Flutter app and the mock-up under review. Its four cattle are a fixed example of a printed list. It does not import, edit or export an Excel workbook.

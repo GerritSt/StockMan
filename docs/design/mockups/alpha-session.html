@@ -122,13 +122,50 @@ button:disabled{opacity:.6}
 #screen .spacer{min-height:0}
 @media(max-width:775px){#screen{min-height:0}.phone{min-height:100dvh}.hero h2{font-size:27px}#guide{font-size:13px}}
 @media(max-width:370px){.hero h2{font-size:24px}.session{padding:12px}.counts{gap:7px}.metric{font-size:20px}.mini{font-size:12px}.card strong{font-size:14px}#bar button{font-size:12px}}
+
+.job{display:flex;align-items:center;gap:10px;text-align:left;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px;margin:0 0 8px;color:var(--ink);line-height:1.23}
+.job b,.job small{display:block;overflow-wrap:anywhere}
+.job small{font-weight:400;font-size:13px;margin-top:4px}
+.job>:nth-child(2){flex:1;min-width:0}
+.job.selected{background:#f4f7e9;border-color:#788f56}
+button.job:hover{background:#f7f5e4}
+.seq{flex:none;display:grid;place-items:center;min-width:32px;height:32px;color:white;background:var(--leaf);font-weight:700;border-radius:50%}
+.add .seq{background:#e6ead7;color:var(--deep);font-size:21px}
+.control{padding:0;background:transparent;color:var(--deep);border-radius:12px;font-size:21px;min-width:38px;min-height:44px}
+.control:hover,.create:hover{background:#e3eacd}
+.create{width:100%;margin:2px 0 12px;border:1px dashed var(--leaf);background:transparent;color:var(--deep);border-radius:14px}
+.job .openJob{font-size:14px;padding:9px 13px;min-height:42px}
+#screen{overflow-wrap:anywhere}
+#screen .field{min-width:0}
+#screen .card .line>*{min-width:0}
+#screen .card .line>strong{text-align:right}
+table{table-layout:fixed}
+.choices{display:grid;gap:5px;margin:14px 0}
+.choices label{cursor:pointer;padding:13px 15px;font-size:16px;display:flex;gap:12px;align-items:center;border:1px solid #9e9578;border-radius:14px;background:var(--paper)}
+.choices label:has(:checked){border-color:var(--deep);background:#e6edd8}
+.choices input{width:20px;height:20px;flex:none;accent-color:var(--deep)}
+#sample h3{margin-top:8px}
+
+.checkline{display:flex;gap:9px;align-items:center;min-height:40px;margin-bottom:8px}
+.checkline input{width:20px;height:20px;accent-color:var(--deep);flex:none}
+.builder .headrow{margin-bottom:6px}
+.builder .field{margin:3px 0 9px;min-height:46px;padding:9px 11px}
+.builder h3{margin:0}
+.builder .link{min-height:36px}
+#screen h2{overflow-wrap:anywhere}
+#screen textarea{resize:vertical}
+#screen select.field{max-width:100%}
+#screen .animal>span:nth-child(2){min-width:0}
+#screen .job.add{min-height:58px}
+#screen .job.selected{padding:7px 10px}
+#screen .job small{line-height:1.35}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="horns" viewBox="0 0 40 40"><path d="M3 5Q4 13 14 12L20 10 26 12Q36 13 37 5M12 14Q2 11 4 17L12 20 15 32Q20 37 25 32L28 20 36 17Q38 11 28 14M15 29Q20 26 25 29M14 20L16 21M26 20L24 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <main><aside>
 <div class="word"><svg class="mark"><use href="#horns"/></svg>StockMan</div>
 <div class="kicker">Alpha v1.0.0 &nbsp; / &nbsp; Interaction study</div>
-<h1>Back to<br>the herd.</h1>
-<p>Start a new session, or try returning to two open sessions. Can you find the right camp at a glance?</p>
+<h1>One animal.<br>Several jobs.</h1>
+<p>Pick activities in the order you work. Add a custom form, then try recording each result independently.</p>
 <ol id="steps"></ol>
 <small>Fictional cattle · This study runs on this device.<br>It does not change the Flutter app or a farm register.</small>
 </aside>
@@ -151,61 +188,117 @@ const landscape=`<div class="hero"><svg viewBox="0 0 400 132" aria-hidden="true"
 <path fill="#354422" d="M263 54C243 49 255 42 270 41Q276 32 293 38Q298 27 312 35Q325 29 330 41C347 40 353 54 328 53Q315 62 292 54Q280 61 263 54"/>
 <path stroke="#354422" fill="none" stroke-width="2" d="M9 111L142 96M12 117L145 102M26 126V104M62 120V98M101 114V95M137 114V90"/>
 </svg><div><span class="kicker">Johan · Home</span><h2>Sample Farm</h2></div></div>`;
-const key='stockman.alpha.contextual.v2';
+const key='stockman.alpha.jobs.v3';
 const roster=['0017','17','B-04','A-27'];
 const info={'0017':'Blue · Bonsmara cow','17':'Yellow · Angus heifer','B-04':'Blue · Bonsmara bull','A-27':'Green · Angus steer'};
 const camps=['Ridge','Valley'];
-const modes=['Weigh','Vaccinate','Weigh & vaccinate'];
-const hasW=s=>s.job!==1,hasV=s=>s.job!==0;
-// One immutable roster per started session. Drafts never enter the saved list.
-const fresh=()=>({camp:'Ridge',job:2,batch:'',tags:[]});
+const builtins=[
+ {id:'weight',kind:'weight',name:'Weigh'},
+ {id:'vaccine',kind:'vaccine',name:'Vaccinate'},
+ {id:'tag',kind:'choice',name:'Check ear tags',choices:['Readable','Replace tag']}
+];
+const descriptions={weight:'Weight in kg',vaccine:'Product, batch and dose',choice:'Choose one result',form:'Custom form'};
+const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const customId=id=>/^custom-[1-9][0-9]*$/.test(id);
+let library=[],reuseId=null;
+const catalogue=()=>[...builtins,...library];
+const hasV=s=>s.jobs.some(j=>j.kind==='vaccine');
+const title=s=>s.jobs.map(j=>esc(j.name)).join(' · ');
+const fresh=()=>({camp:'Ridge',jobs:[],batch:'',tags:[]});
 let draft=fresh(),records=[],data=null,lastClick=0,filter=false,query='',fault='',routeNow='home';
-const num=(s,t)=>(hasW(s)&&!s.w[t]?1:0)+(hasV(s)&&!s.v[t]?1:0);
+const getResult=(s,t,j)=>s.results[t]?.[j.id];
+const num=(s,t)=>s.jobs.filter(j=>!getResult(s,t,j)).length;
 const left=s=>s.tags.filter(t=>num(s,t)>0).length;
 const open=()=>records.filter(s=>!s.closed);
 const stamp=s=>new Date(s.started).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});
-const status=(s,t)=>s.v[t]==='dose'?'Confirmed':s.v[t]?'Skipped':'Outstanding';
+const isText=x=>typeof x==='string'&&x.trim().length>0;
+const unique=xs=>new Set(xs.map(x=>x.trim().toLowerCase())).size===xs.length;
+function validJob(j){
+ if(!isText(j.name)||j.name.length>60)return false;
+ const builtin=builtins.find(x=>x.id===j.id);
+ if(builtin)return JSON.stringify(builtin)===JSON.stringify(j);
+ return customId(j.id)&&j.kind==='form'&&Array.isArray(j.fields)&&j.fields.some(f=>f.required)&&
+  j.fields.every((f,i)=>f.id==='f'+i&&validField(f))&&unique(j.fields.map(f=>f.name));
+}
+function validResult(j,r){
+ if(r.skip)return isText(r.skip)&&r.value===undefined;
+ if(j.kind==='weight')return typeof r.value==='number'&&r.value>0&&Number.isFinite(r.value);
+ if(j.kind==='vaccine')return r.value===true;
+ if(j.kind==='choice')return j.choices.includes(r.value);
+ return j.kind==='form'&&r.value&&j.fields.every(f=>{
+  if(!Object.hasOwn(r.value,f.id))return !f.required;
+  const x=r.value[f.id];
+  return f.kind==='number'?Number.isFinite(x):f.kind==='choice'?f.choices.includes(x):f.kind==='tick'?x===true:isText(x);
+ });
+}
+function valid(s){
+ return camps.includes(s.camp)&&Array.isArray(s.jobs)&&s.jobs.length&&s.jobs.every(validJob)&&
+  unique(s.jobs.map(j=>j.id))&&(!hasV(s)||['007','008'].includes(s.batch))&&
+  Array.isArray(s.tags)&&s.tags.length&&new Set(s.tags).size===s.tags.length&&s.tags.every(t=>roster.includes(t))&&
+  Number.isSafeInteger(s.id)&&Number.isSafeInteger(s.started)&&typeof s.closed==='boolean'&&
+  (!s.last||s.tags.includes(s.last))&&s.results&&Object.entries(s.results).every(([t,row])=>
+   s.tags.includes(t)&&Object.entries(row).every(([id,r])=>{
+    const j=s.jobs.find(x=>x.id===id);
+    return j&&validResult(j,r);
+   }));
+}
+// Preserve fictional sessions created by the earlier two-job study.
+function previous(s){
+ if(![0,1,2].includes(s.job))throw Error();
+ const jobs=s.job===2?builtins.slice(0,2):[builtins[s.job]],results={};
+ for(const t of s.tags){
+  if(!roster.includes(t))throw Error();
+  const row=results[t]={};
+  if(s.w[t])row.weight={value:s.w[t]};
+  if(s.v[t])row.vaccine=s.v[t]==='dose'?{value:true}:{skip:s.v[t]};
+ }
+ return {id:s.id,started:s.started,camp:s.camp,tags:s.tags,batch:s.batch,closed:s.closed,last:s.last,jobs,results};
+}
+function restore(){
+ try{
+  const json=localStorage.getItem(key);
+  const db=json===null?{library:[],records:JSON.parse(localStorage.getItem('stockman.alpha.contextual.v2')??'[]').map(previous)}:JSON.parse(json);
+  if(!db.library.every(j=>customId(j.id)&&validJob(j))||!unique(db.library.map(j=>j.id))||
+     !db.records.every(valid)||new Set(db.records.map(s=>s.id)).size!==db.records.length)throw Error();
+  records=db.records;library=db.library;fault='';
+ }catch{fault='Saved sessions could not be read. Check browser storage and retry. No records have been replaced.'}
+}
+function commit(next,custom=library){
+ try{
+  localStorage.setItem(key,JSON.stringify({library:custom,records:next}));
+  records=next;library=custom;return true;
+ }catch{fault='This device could not save the change. Previous entries are unchanged. Check storage and retry.';show('home');return false}
+}
+function use(s){return commit([s,...records.filter(x=>x.id!==s.id)])}
+function example(camp,job,id){
+ return {camp,jobs:builtins.slice(0,job===2?2:1),id,started:Date.now()-(3-id)*3600000,batch:job===0?'':'007',tags:['0017','17'],results:{'0017':{weight:{value:348.5}}},last:'0017',closed:false};
+}
+function describe(s,t,j){
+ const r=getResult(s,t,j);
+ if(!r)return 'Outstanding';
+ if(r.skip)return 'Skipped · '+esc(r.skip);
+ if(j.kind==='weight')return r.value+' kg';
+ if(j.kind==='vaccine')return '1 dose · Sample '+s.batch;
+ if(j.kind==='form')return fieldSummary(j,r.value);
+ return esc(r.value);
+}
+function lastEntry(s){
+ const t=s.last;
+ return s.jobs.map(j=>esc(j.name)+' · '+describe(s,t,j)).join(' / ');
+}
 const badge=t=>`<span class="tag ${t==='17'?'gold':''}" ${t==='A-27'?'style="background:#c5d9aa"':''}>${t}</span>`;
 const btn=(label,to,alt=false)=>`<button data-to="${to}" class="${alt?'alt':''}">${label}</button>`;
 const link=(label,to)=>`<button class="link" data-to="${to}">${label}</button>`;
 const line=(a,b,c='')=>`<div class="line ${c}"><span>${a}</span><strong>${b}</strong></div>`;
 const caption=(t,c=data?.camp)=>`<div class="kicker">Sample Farm${c?' · '+c:''}</div><h2>${t}</h2>`;
 const intro=(n,title)=>`<div class="headrow"><span class="kicker">New session · ${n} of 3</span>${link('Cancel','home')}</div><div class="steps">${[1,2,3].map(i=>'<i class="'+(i<=n?'active':'')+'"></i>').join('')}</div><h2>${title}</h2>`;
-function valid(s){
- return camps.includes(s.camp)&&[0,1,2].includes(s.job)&&(!hasV(s)||['007','008'].includes(s.batch))&&
-  Array.isArray(s.tags)&&s.tags.length&&new Set(s.tags).size===s.tags.length&&s.tags.every(t=>roster.includes(t))&&
-  Number.isSafeInteger(s.id)&&Number.isSafeInteger(s.started)&&typeof s.closed==='boolean'&&
-  (!s.last||s.tags.includes(s.last))&&s.tags.every(t=>
-  (s.w[t]===undefined||Number.isFinite(s.w[t])&&s.w[t]>0)&&
-  (s.v[t]===undefined||['dose','Needs review','Animal absent'].includes(s.v[t])));
-}
-function restore(){
- try{
-  const saved=JSON.parse(localStorage.getItem(key)??'[]');
-  if(!Array.isArray(saved)||!saved.every(valid)||new Set(saved.map(s=>s.id)).size!==saved.length)throw Error();
-  records=saved;fault='';
- }catch{fault='Saved sessions could not be read. Check browser storage and retry. No records have been replaced.'}
-}
-function commit(next){
- try{
-  localStorage.setItem(key,JSON.stringify(next));
-  records=next;return true;
- }catch{fault='This device could not save the change. Previous entries are unchanged. Check storage and retry.';show('home');return false}
-}
-// Only starting, explicitly reopening or recording moves a session to the front.
-function use(s){
- return commit([s,...records.filter(x=>x.id!==s.id)]);
-}
-function example(camp,job,id){
- return {camp,job,id,started:Date.now()-(3-id)*3600000,batch:job===0?'':'007',tags:['0017','17'],w:{'0017':348.5},v:{},last:'0017',closed:false};
-}
 function card(s,main=false){
- const count=left(s),size=s.tags.length,all=size*(hasW(s)+hasV(s)),resolved=all-s.tags.reduce((sum,t)=>sum+num(s,t),0);
- const recent=s.last?('Last saved · '+s.last+' · '+[s.w[s.last]?s.w[s.last]+' kg':'',hasV(s)?s.v[s.last]?status(s,s.last):'Vaccination open':''].filter(Boolean).join(' · ')):'No results recorded';
+ const count=left(s),size=s.tags.length,all=size*s.jobs.length,resolved=all-s.tags.reduce((sum,t)=>sum+num(s,t),0);
+ const recent=s.last?'Last saved · '+s.last+' · '+lastEntry(s):'No results recorded';
  const action=s.closed?'View results':count?'Resume session':'Review results';
  return `<div class="card session ${main?'primary':''}">
  <div class="line"><h3>${s.camp}</h3><small>Started ${stamp(s)} · #${s.id}</small></div>
- <p><b>${modes[s.job]}</b>${hasV(s)?' · Sample '+s.batch:''}</p>
+ <p><b>${title(s)}</b>${hasV(s)?' · Sample '+s.batch:''}</p>
  <div class="line mini"><span>${size-count} of ${size} cattle finished</span><span>${resolved}/${all} jobs</span></div>
  <div class="dots"><i style="width:${resolved/all*100}%"></i></div>
  <small>${s.closed?'Finished · View only':count?recent:'All cattle accounted for'}</small>
@@ -218,21 +311,116 @@ function farm(){
 }
 function tile(t){
  const s=data;
- const summary=[hasW(s)?s.w[t]?s.w[t]+' kg':'No weight':'',hasV(s)?s.v[t]==='dose'?'1 dose':s.v[t]?'Skipped':'Vaccine open':''].filter(Boolean).join(' · ');
+ const summary=s.jobs.map(j=>esc(j.name)+' · '+describe(s,t,j)).join('<br>');
  return `<button class="animal" data-to="animal:${t}">${badge(t)}<span><b>${info[t]}</b><br><small>${summary}</small></span><span style="margin-left:auto">›</span></button>`;
 }
 function options(){
- return `<label for="camp">Sample Farm · Camp</label><select id="camp" class="field">${camps.map(c=>`<option ${draft.camp===c?'selected':''}>${c}</option>`).join('')}</select>
- <label for="job">Activities</label><select id="job" class="field">${[2,0,1].map(i=>`<option value="${i}" ${draft.job===i?'selected':''}>${modes[i]}</option>`).join('')}</select>
- <div id="vaccine" class="card" ${hasV(draft)?'':'hidden'}><h3>Vaccination</h3><label for="batch">Product and batch</label><select id="batch" class="field"><option value="">Check the sample bottle</option>${['007','008'].map(x=>`<option value="${x}" ${draft.batch===x?'selected':''}>Sample · ${x}</option>`).join('')}</select><small>Confirm the batch for this session.</small></div>
+ const order=draft.jobs;
+ const rest=catalogue().filter(j=>!order.some(x=>x.id===j.id));
+ return `<label for="camp">Sample Farm · Camp</label>
+ <select class="field" id="camp">${camps.map(c=>`<option ${draft.camp===c?'selected':''}>${c}</option>`).join('')}</select>
+ <div class="headrow"><h3>Activities · ${order.length}</h3>${records.length?link('Reuse activities','reuse'):'<small>Tap in work order</small>'}</div>
+ ${reuseId?'<div class="note">Activities from #'+reuseId+'. Check the order and enter fresh details.</div>':''}
+ ${order.map((j,i)=>`<div class="job selected">
+ <span class="seq">${i+1}</span><div><b>${esc(j.name)}</b><small>${j.kind==="form"?j.fields.length+" fields · Custom":descriptions[j.kind]}</small></div>
+ ${i>0?`<button class="control" title="Move up" aria-label="Move ${esc(j.name)} up" data-to="up:${j.id}">↑</button>`:''}
+ <button class="control" aria-label="Remove ${esc(j.name)}" data-to="remove:${j.id}">×</button></div>`).join('')}
+ ${rest.map(j=>`<button class="job add" data-to="add:${j.id}"><span class="seq">+</span><span><b>${esc(j.name)}</b><small>${j.kind==="form"?j.fields.length+" fields · Custom":descriptions[j.kind]}</small></span></button>`).join('')}
+ <button class="create" data-to="custom">+ Create custom activity</button>
+ ${hasV(draft)?`<div class="card"><label for="batch">Vaccination · Product and batch</label><select id="batch" class="field"><option value="">Check the sample bottle</option>${['007','008'].map(x=>`<option value="${x}" ${draft.batch===x?'selected':''}>Sample · ${x}</option>`).join('')}</select><small>Confirm a fresh batch for this session.</small></div>`:''}
  <div id="match"></div>`;
+}
+const fieldTypes={choice:'Choice',number:'Number with unit',tick:'Confirmation',note:'Short note'};
+const blankField=()=>({name:'',kind:'choice',choices:'',unit:'',required:true});
+let form=null;
+function readForm(){
+ form.name=$('name').value;
+ form.fields.forEach((f,i)=>{
+  f.name=$('field'+i).value;f.required=$('required'+i).checked;f.kind=$('kind'+i).value;
+  if($('choices'+i))f.choices=$('choices'+i).value;
+  if($('unit'+i))f.unit=$('unit'+i).value;
+ });
+}
+function creator(){
+ return `<div class="headrow"><span class="kicker">Activity library</span>${link('Cancel','options')}</div><h2>New activity</h2>
+ <label for="name">Activity name</label>
+ <input class="field" id="name" value="${esc(form.name)}" maxlength="60" placeholder="e.g. Inspect hooves" autocomplete="off">
+ ${form.fields.map((f,i)=>`<div class="card builder">
+ <div class="headrow"><b>Field ${i+1}</b><span>${i?link('Move up','fieldUp:'+i):''} ${form.fields.length>1?link('Remove','dropField:'+i):''}</span></div>
+ <label for="field${i}">Label</label><input id="field${i}" class="field" value="${esc(f.name)}" placeholder="e.g. Condition" maxlength="50">
+ <label for="kind${i}">Answer type</label>
+ <select id="kind${i}" class="field">${Object.entries(fieldTypes).map(([k,label])=>`<option value="${k}" ${f.kind===k?'selected':''}>${label}</option>`).join('')}</select>
+ ${f.kind==='choice'?`<label for="choices${i}">Options, separated by commas</label><input id="choices${i}" class="field" value="${esc(f.choices)}" placeholder="OK, Recheck" maxlength="240">`:''}
+ ${f.kind==='number'?`<label for="unit${i}">Unit</label><input id="unit${i}" class="field" value="${esc(f.unit)}" placeholder="cm" maxlength="15">`:''}
+ <label class="checkline"><input id="required${i}" type="checkbox" ${f.required?'checked':''}>Required</label></div>`).join('')}
+ <button class="create" data-to="field">+ Add field</button>
+ <small>Only observations. This form cannot record a dose or change the herd register.</small>
+ <div class="bad" id="problem" role="alert"></div>`;
+}
+function customDraft(){
+ readForm();
+ const name=form.name.trim();
+ const fields=form.fields.map((f,i)=>{
+  const out={id:'f'+i,name:f.name.trim(),kind:f.kind,required:f.required};
+  if(f.kind==='choice')out.choices=f.choices.split(',').map(c=>c.trim());
+  if(f.kind==='number')out.unit=f.unit.trim();
+  return out;
+ });
+ let issue='';
+ if(!name)issue='Name this activity.';
+ else if(catalogue().some(j=>j.name.toLowerCase()===name.toLowerCase()))issue='That activity already exists. Use a different name.';
+ else if(!fields.every(f=>isText(f.name))||!unique(fields.map(f=>f.name)))issue='Give each field a distinct label.';
+ else if(!fields.some(f=>f.required))issue='Choose at least one required field.';
+ else if(!fields.every(validField))issue='Give each choice at least two distinct options and each number a unit.';
+ $('problem').textContent=issue;
+ $('createJob').disabled=!!issue;
+ return issue?null:{id:'custom-'+(library.length+1),kind:'form',name,fields};
+}
+function validField(f){
+ return isText(f.name)&&Object.hasOwn(fieldTypes,f.kind)&&typeof f.required==='boolean'&&
+   (f.kind!=='choice'||Array.isArray(f.choices)&&f.choices.length>=2&&f.choices.every(isText)&&unique(f.choices))&&
+   (f.kind!=='number'||isText(f.unit));
+}
+function observationFields(j){
+ return j.fields.map((f,i)=>{
+  const id='value'+i;
+  const label=esc(f.name)+(f.kind==='number'?' ('+esc(f.unit)+')':'')+(f.required?'':' · Optional');
+  if(f.kind==='tick')return `<label class="checkline"><input type="checkbox" id="${id}">${label}</label>`;
+  const input=f.kind==='choice'?`<select id="${id}" class="field"><option value="">Choose…</option>${f.choices.map((c,k)=>`<option value="${k}">${esc(c)}</option>`).join('')}</select>`:
+    f.kind==='note'?`<textarea class="field" id="${id}" maxlength="180" rows="2"></textarea>`:
+    `<input class="field" id="${id}" inputmode="decimal" maxlength="15" placeholder="Enter a number">`;
+  return `<label for="${id}">${label}</label>${input}`;
+ }).join('')+'<div class="bad" id="formHint" aria-live="polite"></div>';
+}
+function observation(j){
+ const values={};
+ for(const [i,f] of j.fields.entries()){
+  const input=$('value'+i);
+  const raw=f.kind==='tick'?input.checked:input.value.trim();
+  if(!raw){
+   if(f.required){$('formHint').textContent='Complete '+f.name+'.';return null}
+   continue;
+  }
+  if(f.kind==='number'&&!/^-?\d+([.,]\d+)?$/.test(raw)){$('formHint').textContent='Check '+f.name+'.';return null}
+  values[f.id]=f.kind==='choice'?f.choices[Number(raw)]:f.kind==='number'?Number(raw.replace(',','.')):raw;
+ }
+ $('formHint').textContent='';
+ return values;
+}
+function fieldSummary(j,values){
+ return j.fields.filter(f=>Object.hasOwn(values,f.id)).map(f=>esc(f.name)+': '+
+  (f.kind==='tick'?'Confirmed':esc(values[f.id]))+(f.kind==='number'?' '+esc(f.unit):'')).join('<br>');
+}
+function reuseMenu(){
+ return '<div class="kicker">New session</div><h2>Reuse activities</h2><p>Copy only the activities and their order. Choose your cattle and batch again.</p>'+
+ records.map(s=>`<button class="pick" data-to="copy:${s.id}"><span><b>${title(s)}</b><small>${s.camp} · ${stamp(s)} · #${s.id}</small></span><span style="margin-left:auto">›</span></button>`).join('');
 }
 function rosterPick(){
  return `<div class="headrow"><h3>${draft.camp} · ${roster.length} loaded</h3>${link(draft.tags.length===4?'Clear all':'Select all','selectAll')}</div>
  ${roster.map(t=>`<label class="pick">${badge(t)}<span>${info[t].split(' · ')[1]}<small>${draft.camp}-${'abcd'[roster.indexOf(t)]} · ${info[t].split(' · ')[0]}</small></span><input type="checkbox" aria-label="Tag ${t}" value="${t}" ${draft.tags.includes(t)?'checked':''}></label>`).join('')}`;
 }
 function summary(s){
- return `<div class="card">${line('Camp',s.camp)}${line('Activities',modes[s.job],'rule')}${hasV(s)?line('Product · Batch','Sample · '+s.batch,'rule'):''}</div>`;
+ return `<div class="card">${line('Camp',s.camp)}${line('Activities',title(s),'rule')}${hasV(s)?line('Product · Batch','Sample · '+s.batch,'rule'):''}</div>`;
 }
 function currentRows(){
  const q=query.trim().toLowerCase();
@@ -240,8 +428,51 @@ function currentRows(){
  $('animals').innerHTML=rows.map(tile).join('')||'<p>No matches. Check the tag or choose All cattle.</p>';
 }
 function weight(){const x=$('kg').value.trim().replace(',','.');return /^\d{1,6}(\.\d{1,3})?$/.test(x)&&Number(x)>0?Number(x):null}
+function activitySummary(s,t){
+ return s.jobs.map((j,i)=>{
+  const r=getResult(s,t,j);
+  const caption=customId(j.id)?'<small>Custom observation</small>':'';
+  return `<div class="job ${r?'selected':''}">
+   <span class="seq">${r?r.skip?'–':'✓':i+1}</span>
+   <div><b>${esc(j.name)}</b>${caption}<small>${describe(s,t,j)}</small>
+   ${!r&&j.kind==='vaccine'?'<small>Sample · Batch '+s.batch+'</small>':''}</div>
+   ${r?'':`<button class="openJob" data-to="input:${t}:${j.id}" aria-label="Open ${esc(j.name)}">Open</button>`}
+   </div>`;
+ }).join('');
+}
+function editor(s,t,j){
+ const name=esc(j.name);
+ let body='<h2>'+name+'</h2>';
+ if(j.kind==='weight')body+='<label for="kg">Weight (kg)</label><input inputmode="decimal" id="kg" class="field" autocomplete="off" placeholder="0.0"><div class="bad" id="error" role="alert"></div>';
+ if(j.kind==='vaccine')body+=`<div class="card">${line('Product','Sample')}${line('Batch',s.batch,'rule')}</div><p>Confirm only after the dose has been given to ${t}.</p>`;
+ if(j.kind==='choice')body+='<div class="choices">'+j.choices.map((c,i)=>`<label><input type="radio" name="outcome" value="${i}">${esc(c)}</label>`).join('')+'</div>';
+ if(j.kind==='form')body+=observationFields(j);
+ if(customId(j.id))body+='<small>Custom observation only · no treatment or herd changes</small>';
+ return body;
+}
+function answer(j){
+ if(j.kind==='weight')return weight();
+ if(j.kind==='form')return observation(j);
+ if(j.kind==='choice'){
+  const checked=document.querySelector('input[name=outcome]:checked');
+  return checked?j.choices[Number(checked.value)]:null;
+ }
+ return true;
+}
+function tally(s){
+ return '<div class="card">'+s.jobs.map((j,i)=>{
+  const entries=s.tags.map(t=>getResult(s,t,j)).filter(Boolean);
+  const skips=entries.filter(r=>r.skip).length;
+  const label=j.kind==='vaccine'?'Confirmed doses':j.kind==='weight'?'Weights':esc(j.name);
+  return `<div class="${i?'rule':''}">${line(label,entries.length-skips)}<small>${skips} skipped · ${s.tags.length-entries.length} outstanding</small></div>`;
+ }).join('')+line('Cattle needing work',left(s),'rule')+'</div>';
+}
+function sheet(s){
+ const rows=s.tags.flatMap(t=>s.jobs.map(j=>`<tr><td>${t}</td><td>${esc(j.name)}${customId(j.id)?'<br><small>Custom</small>':''}</td><td>${describe(s,t,j)}</td></tr>`));
+ return '<div class="card"><table><thead><tr><th style="width:23%">Tag</th><th>Activity</th><th>Result</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div><small>Study preview · No Excel file is created.</small>';
+}
 function show(route){
- const [page,t]=route.split(':');routeNow=route;
+ const [page,t,jobId]=route.split(':');routeNow=route;
  const s=data,waiting=open(),pending=waiting.filter(x=>left(x)),closed=records.filter(x=>x.closed);
  const last=s??records[0];
  const labels=['Start from the farm overview','Choose the work and cattle','Confirm the session','Pause or restart after a save','Resume the right list'];
@@ -284,7 +515,14 @@ function show(route){
  }else if(page==='options'){
   html=intro(1,'Plan your session')+options();
   actions='<button id="choose" data-to="cattle">Choose cattle</button>';
-  hint='For the rehearsal choose Ridge, Weigh & vaccinate, then Sample · 007.';
+  hint='Tap Weigh, then Vaccinate. Choose batch 007 for the rehearsal. Or create your own check.';
+ }else if(page==='reuse'){
+  html=reuseMenu();actions=btn('Back to plan','options',true);
+  hint='Reusing a session starts a fresh plan. Resume from Home to continue the original.';
+ }else if(page==='custom'){
+  html=creator();
+  actions='<button id="createJob" data-to="createJob">Save activity and add</button>';
+  hint='For example, create Inspect hooves with a choice of OK or Recheck and an optional note.';
  }else if(page==='cattle'){
   html=intro(2,'Choose cattle')+rosterPick();
   actions='<button id="chosen" data-to="check">Review selection</button>'+btn('Back','options',true);
@@ -296,38 +534,34 @@ function show(route){
   actions=btn((overlap?'Start separately · ':'Start with ')+draft.tags.length+' cattle','start')+btn('Edit list','cattle',true);
   hint='Starting creates a new record. No weight or vaccination is carried over.';
  }else if(page==='list'){
-  html=`<div class="headrow"><span class="kicker">Sample Farm · ${s.camp} · #${s.id}</span>${link('Pause','home')}</div><h2>${modes[s.job]}</h2>
+  html=`<div class="headrow"><span class="kicker">Sample Farm · ${s.camp} · #${s.id}</span>${link('Pause','home')}</div><h2>${title(s)}</h2>
   <div class="note">${left(s)} of ${s.tags.length} cattle need work · Saved here${s.last?'<br>Last entry · '+s.last+' · '+lastEntry(s):''}</div>
   <label for="find">Find tag</label><input class="field" type="search" placeholder="Enter ear tag" id="find" autocomplete="off">
   <div class="headrow"><b class="mini">${filter?'Outstanding':'All cattle'}</b>${link(filter?'Show all cattle':'Only outstanding','filter')}</div><div id="animals"></div>`;
   actions=btn('Review session','review',left(s)>0);
   hint=s.resumed?'Check the tag again. Nothing is recorded until you choose an animal and save.':'Search for 17. Choose 0017 by its blue tag.';
  }else if(page==='animal'){
+  html=identity+activitySummary(s,t);
+  if(num(s,t)){
+   html+='<small>Open any activity. Moving on leaves unfinished jobs outstanding.</small>';
+   actions=btn('Next animal','list',true);
+  }else actions=left(s)?btn('Next animal','list'):btn('Review session','review')+btn('Back to list','list',true);
+  actions+=link('Pause and go Home','home');
+  hint=s.results[t]?.weight&&num(s,t)?'Try Simulate restart. Other activities remain outstanding.':'Only the selected activity is saved. Use Open to record another result.';
+ }else if(page==='input'||page==='skip'){
+  const job=s.jobs.find(j=>j.id===jobId);
   html=identity;
-  if(hasW(s))html+=`<div class="card">${line('Weight',s.w[t]?s.w[t]+' kg':'Outstanding')}<small>${s.w[t]?'Saved on this device':'Enter a weight below'}</small></div>`;
-  if(hasW(s)&&!s.w[t]){
-   html+='<label for="kg">Weight (kg)</label><input inputmode="decimal" id="kg" class="field" autocomplete="off" placeholder="0.0"><div class="bad" id="error" role="alert"></div>';
-   actions=`<button id="save" data-to="save:${t}" disabled>Enter weight for ${t}</button>`+btn('Back to list','list',true);
-   hint=t==='0017'?'Enter 348.5 kg. Check the full tag on Save.':t==='17'?'For the rehearsal enter 312 kg.':'Try a fictional weight.';
+  if(page==='skip'){
+   html+='<h3>Skip '+esc(job.name)+'</h3><label for="why">Reason</label><select id="why" class="field"><option value="">Choose a reason</option><option>Needs review</option><option>Animal absent</option></select><p>Skip only this activity. A skip never counts as a completed result.</p>';
+   actions=`<button id="skip" disabled data-to="reason:${t}:${jobId}">Record skip · ${t}</button>`+btn('Back to activity','input:'+t+':'+jobId,true);
   }else{
-   if(hasV(s))html+=`<div class="card">${line('Vaccination','<span class="status">'+status(s,t)+'</span>')}<p>${s.v[t]&&s.v[t]!=='dose'?'Skipped · '+s.v[t]:'Sample · Batch '+s.batch}</p></div>`;
-   if(num(s,t)){
-    html+='<p>Moving on leaves vaccination outstanding.</p>';
-    actions=btn('Open vaccination','dose:'+t)+btn('Next animal','list',true);
-   }else actions=left(s)?btn('Next animal','list'):btn('Review session','review')+btn('Back to list','list',true);
-   actions+=link('Pause and go Home','home');
-   hint=t==='0017'&&!s.resumed&&num(s,t)?'Try Simulate restart with the dose outstanding.':t==='17'&&num(s,t)?'Try Skip with reason → Needs review.':'Check the animal and remaining work.';
+   html+=editor(s,t,job);
+   const label=job.kind==='weight'?'Enter weight for '+t:job.kind==='vaccine'?'Confirm dose · '+t:'Save result · '+t;
+   actions=`<button id="save" data-to="save:${t}:${jobId}">${label}</button>`+btn('Skip with reason','skip:'+t+':'+jobId,true)+link('Back to animal','animal:'+t);
   }
- }else if(page==='dose'){
-  html=identity+`<div class="card"><h3>Vaccinate</h3>${line('Product','Sample','rule')}${line('Batch',s.batch,'rule')}</div><p>Confirm only after the dose has been given to ${t}.</p>`;
-  actions=btn('Confirm dose · '+t,'confirm:'+t)+btn('Skip with reason','skip:'+t,true)+btn('Back to animal','animal:'+t,true);
-  hint='A weight, a skip and an open screen never count as a dose.';
- }else if(page==='skip'){
-  html=identity+'<h3>Skip vaccination</h3><label for="why">Reason</label><select id="why" class="field"><option value="">Choose a reason</option><option>Needs review</option><option>Animal absent</option></select><p>A skip records a reason and leaves the dose count unchanged.</p>';
-  actions=`<button id="skip" disabled data-to="reason:${t}">Record skip · ${t}</button>`+btn('Back to animal','animal:'+t,true);
+  hint=job.kind==='weight'&&t==='0017'?'Enter 348.5 kg. Check the full tag on Save.':'Check the tag. Saving will leave the other results unchanged.';
  }else if(page==='review'||page==='sheet'||page==='lock'){
-  const count=f=>s.tags.filter(f).length;
-  html=caption(page==='review'?s.closed?'Finished session':'Review session':page==='lock'?'Lock results?':'Activities sheet')+`<div class="card">${hasW(s)?line('Weights',count(x=>s.w[x])):''}${hasV(s)?line('Confirmed doses',count(x=>s.v[x]==='dose'),'rule')+line('Skipped vaccinations',count(x=>s.v[x]&&s.v[x]!=='dose'),'rule'):''}${line('Cattle needing work',left(s),'rule')}</div>`;
+  html=caption(page==='review'?s.closed?'Finished session':'Review session':page==='lock'?'Lock results?':'Activities sheet')+tally(s);
   if(page==='review'){
    if(!s.closed)html+=s.tags.map(tile).join('');
    actions=btn('Preview workbook','sheet')+(!s.closed&&!left(s)?btn('Finish session','lock',true):'')+(!s.closed?link('Back to list','list'):'')+link('Home','home');
@@ -335,12 +569,12 @@ function show(route){
    html+='<p>Finished sessions are read-only. You can still review the workbook.</p>';
    actions=btn('Lock results','finish')+btn('Cancel','review',true);
   }else{
-   html+=`<div class="card"><table><thead><tr><th>Tag</th><th>Job</th><th>Result</th></tr></thead><tbody>${s.tags.map(x=>(hasW(s)?`<tr><td>${x}</td><td>Weigh</td><td>${s.w[x]?s.w[x]+' kg':'Outstanding'}</td></tr>`:'')+(hasV(s)?`<tr><td>${x}</td><td>Vaccinate</td><td>${s.v[x]==='dose'?'Done · Sample<br>Batch '+s.batch:s.v[x]?'Skipped<br>'+s.v[x]:'Outstanding'}</td></tr>`:'')).join('')}</tbody></table></div><small>Study preview · No Excel file is created.</small>`;
+   html+=sheet(s);
    actions=btn('Back to review','review');
   }
-  hint=s.closed?'Finished sessions remain available under Home.':'A preview does not close the session. Review each result first.';
+  hint=s.closed?'Finished sessions remain available under Home.':'Review each job before closing the session.';
  }else if(page==='reset'){
-  html=caption('Reset study?','')+'<p>Clear the fictional sessions in this browser? This does not change the app or a farm register.</p>';
+  html=caption('Reset study?','')+'<p>Clear the fictional sessions and custom activities in this study? This does not change the app or a farm register.</p>';
   actions=btn('Reset sample records','clear')+btn('Keep records','home',true);
  }
  const screen=$('screen');
@@ -355,17 +589,37 @@ function show(route){
 function bind(page){
  if(page==='options'){
   function update(){
-   if(draft.camp!==$('camp').value){draft.tags=[];$('batch').value=''}
+   if(draft.camp!==$('camp').value){draft.tags=[];if($('batch'))$('batch').value=''}
    draft.camp=$('camp').value;
-   draft.job=Number($('job').value);
-   if(!hasV(draft))$('batch').value='';
-   draft.batch=$('batch').value;
-   $('vaccine').hidden=!hasV(draft);
-   $('choose').disabled=hasV(draft)&&!draft.batch;
+   draft.batch=$('batch')?.value||'';
+   $('choose').disabled=!draft.jobs.length||hasV(draft)&&!draft.batch;
    const similar=open().filter(s=>s.camp===draft.camp);
    $('match').innerHTML=similar.length?`<div class="note">${similar.length} already open in ${draft.camp}. ${link('See open sessions','sessions')}</div>`:'';
   }
-  for(const id of ['camp','job','batch'])$(id).onchange=update;
+  $('camp').onchange=update;
+  if($('batch'))$('batch').onchange=update;
+  update();
+ }
+ if(page==='custom'){
+  const controls=document.querySelectorAll('#screen input,#screen select');
+  for(const el of controls){
+   if(el.id.startsWith('kind'))el.onchange=()=>{readForm();show('custom');$(el.id).focus()};
+   else el.oninput=customDraft;
+  }
+  customDraft();
+ }
+ if(page==='input'){
+  const [,t,id]=routeNow.split(':');
+  const j=data.jobs.find(job=>job.id===id);
+  function update(){
+   const value=answer(j);
+   $('save').disabled=!value;
+   if(j.kind==='weight'){
+    $('save').textContent=value?'Save '+value+' kg for '+t:'Enter weight for '+t;
+    $('error').textContent=$('kg').value&&!value?'Enter positive kg with up to three decimals.':'';
+   }
+  }
+  for(const input of document.querySelectorAll('#screen input,#screen textarea,#screen select'))input.oninput=update;
   update();
  }
  if(page==='cattle'){
@@ -383,32 +637,51 @@ function bind(page){
   $('find').value=query;
   $('find').oninput=()=>{query=$('find').value;currentRows()};currentRows();
  }
- if($('kg'))$('kg').oninput=()=>{
-  const kg=weight();$('save').disabled=!kg;$('save').textContent=kg?'Save '+kg+' kg for '+dataTag():'Enter weight for '+dataTag();
-  $('error').textContent=$('kg').value&&!kg?'Enter positive kg with up to three decimals.':'';
- };
  if($('why'))$('why').onchange=()=>$('skip').disabled=!$('why').value;
-}
-const dataTag=()=>routeNow.split(':')[1];
-function lastEntry(s){
- const t=s.last;
- return [s.w[t]?s.w[t]+' kg':'',hasV(s)?s.v[t]?status(s,t):'Vaccination open':''].filter(Boolean).join(' · ');
 }
 function enter(s){
  if(use(s)){data=s;filter=false;query='';show(left(s)?'list':'review')}
 }
 $('screen').onclick=e=>{
  const b=e.target.closest('[data-to]');if(!b||b.disabled)return;
- const route=b.dataset.to,[action,t]=route.split(':');
+ const route=b.dataset.to,[action,t,jobId]=route.split(':');
  if(Date.now()-lastClick<350)return;
  if(action==='new'){
-  draft=fresh();if(t)draft.camp=t;show('options');
+  reuseId=null;draft=fresh();if(t)draft.camp=t;show('options');
+ }else if(action==='add'||action==='remove'||action==='up'){
+  const pos=draft.jobs.findIndex(x=>x.id===t);
+  const j=catalogue().find(x=>x.id===t);
+  if(action==='add'&&pos<0&&j)draft.jobs.push(j);
+  if(action==='remove'&&pos>=0)draft.jobs.splice(pos,1);
+  if(action==='up'&&pos>0)[draft.jobs[pos-1],draft.jobs[pos]]=[draft.jobs[pos],draft.jobs[pos-1]];
+  if(!hasV(draft))draft.batch='';
+  show('options');
+ }else if(action==='copy'){
+  const source=records.find(s=>s.id===Number(t));
+  if(!source)return;
+  reuseId=source.id;
+  draft={...fresh(),camp:draft.camp,jobs:source.jobs.map(j=>catalogue().find(x=>x.id===j.id)||j)};
+  show('options');
+ }else if(action==='custom'){
+  form={name:'',fields:[blankField()]};show('custom');
+ }else if(['field','dropField','fieldUp'].includes(action)){
+  readForm();
+  const i=Number(t);
+  if(action==='field')form.fields.push(blankField());
+  if(action==='dropField'&&form.fields.length>1)form.fields.splice(i,1);
+  if(action==='fieldUp'&&i>0)[form.fields[i],form.fields[i-1]]=[form.fields[i-1],form.fields[i]];
+  show('custom');
+  $('field'+(action==='field'?form.fields.length-1:Math.max(0,i-1))).focus();
+ }else if(action==='createJob'){
+  const j=customDraft();
+  if(!j||!commit(records,[...library,j]))return;
+  draft.jobs.push(j);form=null;show('options');
  }else if(action==='selectAll'){
   draft.tags=draft.tags.length===roster.length?[]:roster.slice();show('cattle');
  }else if(action==='start'){
-  if(routeNow!=='check'||!draft.tags.length||hasV(draft)&&!draft.batch)return;
+  if(routeNow!=='check'||!draft.jobs.length||!draft.tags.length||hasV(draft)&&!draft.batch)return;
   lastClick=Date.now();
-  enter({...draft,id:records.reduce((hi,s)=>Math.max(s.id,hi),0)+1,started:Date.now(),closed:false,w:{},v:{}});
+  enter({...structuredClone(draft),id:records.reduce((hi,s)=>Math.max(s.id,hi),0)+1,started:Date.now(),closed:false,results:{}});
  }else if(action==='resume'){
   const saved=records.find(x=>x.id===Number(t));
   if(!saved)return show('home');
@@ -416,20 +689,21 @@ $('screen').onclick=e=>{
   else enter({...saved,resumed:true});
  }else if(action==='filter'){
   filter=!filter;query='';show('list');
- }else if(['save','confirm','reason'].includes(action)){
+ }else if(action==='save'||action==='reason'){
   if(!data||data.closed||!data.tags.includes(t))return;
-  const next={...data,w:{...data.w},v:{...data.v},last:t};
-  if(action==='save'&&hasW(data)&&weight()&&!data.w[t])next.w[t]=weight();
-  else if(action==='confirm'&&hasV(data)&&!data.v[t])next.v[t]='dose';
-  else if(action==='reason'&&hasV(data)&&$('why').value&&!data.v[t])next.v[t]=$('why').value;
-  else return;
+  const j=data.jobs.find(x=>x.id===jobId);
+  if(!j||getResult(data,t,j))return;
+  const r=action==='reason'?{skip:$('why').value}:{value:answer(j)};
+  if(!validResult(j,r))return;
+  const row={...data.results[t],[jobId]:r};
+  const next={...data,last:t,results:{...data.results,[t]:row}};
   lastClick=Date.now();
   if(use(next)){data=next;show('animal:'+t)}
  }else if(action==='finish'){
   if(routeNow==='lock'&&!left(data)&&use({...data,closed:true}))show('home');
  }else if(action==='retry'){restore();show('home')}
  else if(action==='clear'){
-  if(commit([])){fault='';draft=fresh();show('home')}
+  if(commit([],[])){fault='';draft=fresh();show('home')}
  }else{
   if(action==='list'){filter=false;query=''}
   show(route);

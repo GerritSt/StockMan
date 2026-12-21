@@ -20,6 +20,12 @@ The local MVP is in development. [One person at a time](../adr/0008-single-recor
 
 [Workbook export](../../stockman/lib/src/features/activities/workbook.dart) creates a new XLSX with inline text for tags and a numeric weight cell. Results reflect the latest effective entry. The local history preserves earlier values. The export is a report, not a restorable database backup.
 
+## Multi-field custom activities under review
+
+Flutter already supports ordered activities, reuse and single custom answers (confirmation, choice or text). The [Alpha design](../design/brief.md#choosing-activities) adds a form with several answers, including numbers with units, in the HTML study. Keep one effective result per session, animal ID and activity ID. Snapshot the form revision and stable field IDs, labels, order, options, units and required flags. Validate the entire answer set before writing one journal event. Preserve blanks and skip reasons. Keep built-in weight and vaccination rules separate. A custom numeric field cannot update a weight history or stock ledger.
+
+Before implementation, settle the Excel layout for individual fields. Verify old journal commands still replay, revised forms preserve earlier answers, corrections replace a whole result with a reason, and a restart reproduces the same progress and export. These are design considerations outside the current release work list.
+
 ## Four separate concepts
 
 1. **Activity type** defines what a result means. The app owns stable keys such as `weight`, validation, units, authorisation, history and effects. A label never selects a handler.

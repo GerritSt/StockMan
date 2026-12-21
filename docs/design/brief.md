@@ -29,11 +29,25 @@ Show both cattle and job counts. After the first save for 0017, the two-animal s
 
 ### Choosing activities
 
-Gerrit chose manual selection and reuse on 21 December 2026. A session is one ordered combination of activities for a confirmed list of cattle. A custom activity adds another kind of observation to that selection. The recording page follows the chosen activities. Reuse copies the work order into a fresh setup. Resume returns to the original records.
+**Decided with Gerrit · 21 December 2026.** A session combines activities in the farmer's chosen order. The animal page adapts to that selection. Farmers can also create a custom activity with several fields on one form, then use it alone or alongside built-in activities. The controls, field types and example below are proposals in the [local study](mockups/alpha-session.html).
+
+**Plan once.** Tap activity cards in order. Move a card up or remove it before starting. **Create custom activity** adds a named form to this plan and makes it available for future plans. Give fields distinct labels, put them in work order and mark required answers. Try a choice, number with a unit, confirmation or note. Keep field setup out of the recording flow.
+
+| Example order | What opens for 0017 | What one save records |
+| --- | --- | --- |
+| 1. Weigh | Weight entry and tag readback | 348.5 kg |
+| 2. Inspect hooves | Condition (required, OK or Recheck), Which hoof? (optional choice), Observation (optional note) | Recheck · Front left · Check again tomorrow |
+| 3. Vaccinate | Product and batch from setup, explicit confirmation for this animal | One dose of Sample, batch 007 |
+
+**Record on one animal.** Show only the chosen activities, in order, each with its own status. Open any outstanding activity. Check required fields before enabling Save. Save the whole form together and return to the same tag. Leave optional blanks empty. A reasoned skip applies to the whole activity. Never infer a dose from a form, its name or a previous animal. **Next animal** leaves open work outstanding.
+
+**Count each activity once per animal.** Two cattle with these three activities have six jobs. After the first two saves on 0017 the list shows **2/6 jobs** and **0 of 2 cattle finished**. Vaccination remains outstanding. The workbook preview shows one row per animal and activity with the labelled answers together. A skip counts as handled and remains distinguishable from a completed observation or dose.
+
+**Reuse** starts a fresh plan in the chosen camp. Copy the activity order, clear cattle and results, and require a fresh batch selection for vaccination. **Resume** keeps the original forms, order, cattle, batch and results. A later change to a form must leave past sessions readable as recorded.
 
 ### Starting a new session
 
-1. **Plan your session.** Choose the farm context and camp. Pick activities in work order. In the study select Ridge, Weigh & vaccinate and Sample 007. Require an explicit batch choice whenever vaccination is included. A camp change clears the cattle selection and batch. Keep current Flutter activity templates and custom jobs available.
+1. **Plan your session.** Choose the farm context and camp. Pick activities in work order. For the A1–A8 rehearsal select Ridge, tap Weigh then Vaccinate and choose Sample 007. Leave custom checks out of that rehearsal. Require an explicit batch choice whenever vaccination is included. A camp change clears the cattle selection and batch. Keep current Flutter activity templates and custom jobs available.
 2. **Choose cattle.** Show the loaded count, colour, full tag and stable ID. The operator chooses the animals. Offer Select all with the count visible. A failed load offers retry. A verified empty camp cannot start a session.
 3. **Check your list.** Confirm camp, activities, product and batch, exact tags and count. If any selected animal is already in an open session in this camp, offer to return to the open list or start separately. Compare stable IDs, never just tag text. Only the final Start creates a session. Disable it during the write. A failed write keeps the draft for retry. Back allows edits. Cancel discards only the unsaved setup.
 
@@ -47,7 +61,7 @@ Gerrit chose manual selection and reuse on 21 December 2026. A session is one or
 
 The existing [first tab](../../stockman/lib/src/Pages/main_page.dart) opens [My herd](../../stockman/lib/src/herd/herd_workspace.dart). Keep that entry point and the existing Activities tab. The [Activities screen](../../stockman/lib/src/Pages/Activities/activities_page.dart) currently opens the journal, starts sessions and resumes them. [ActivityBook](../../stockman/lib/src/features/activities/activity_book.dart) exposes reverse creation order. That differs from last use. Give both tabs one user-scoped owner for the book, routing and recency. Keep recency separate from cattle events. Reuse [setup](../../stockman/lib/src/features/activities/setup.dart) and the existing recorder. Avoid a second journal reader with independent state or a new backend dependency.
 
-The HTML study models one fictional farm and two camps. It uses prepared local lists, limited job choices and sample batches. Its restart button reloads browser storage. **Try two open sessions** seeds a clean study only. Resume Valley, pause, then restart. Valley should precede Ridge and both lists should retain their own entries. Reset the study to rehearse a fresh start. Before any Flutter work, decide whether to include the [Home implementation proposal](../../tasks/2026-12-21-home-session-entry.md) under the existing A1 and A5 checks. It is outside the current work list.
+The HTML study models one fictional farm and two camps. It uses prepared local lists, a local form library and sample batches. Its restart button reloads browser storage. **Try two open sessions** seeds a clean study only. Resume Valley, pause, then restart. Valley should precede Ridge and both lists should retain their own entries. Reset the study to rehearse a fresh start. Before any Flutter work, decide whether to include the [Home implementation proposal](../../tasks/2026-12-21-home-session-entry.md) under the existing A1 and A5 checks. It is outside the current work list.
 
 ## What the operator sees
 
@@ -57,7 +71,7 @@ Use StockMan's existing Herdbook colours, cream cards, bold tag numbers and larg
 | --- | --- |
 | Prepare | Open StockMan Demo as Johan. In the proposed Home flow choose Start new session. In the existing Flutter Demo use Activities. Choose Weigh, then Vaccinate. Use fictional product **Sample** and text batch **007**. Load Sample Farm / Ridge. Select only **0017** and **17** from the four cattle. Verify the list before starting. |
 | Identify | Search for **17**. The exact match comes first. Deliberately choose **0017**, the blue-tagged Bonsmara cow. **17** is a yellow-tagged Angus heifer. Display the group or animal ID when needed to distinguish matches. Selecting a row writes nothing. |
-| Weigh | Accept 348,5 or 348.5. For a valid value show **Save 348.5 kg for 0017**. Blank, zero or invalid input removes the previous readback and prevents saving. Keep the keyboard and input usable on failure. |
+| Weigh | Open Weigh on 0017. Accept 348,5 or 348.5. For a valid value show **Save 348.5 kg for 0017**. Blank, zero or invalid input removes the previous readback and prevents saving. Keep the keyboard and input usable on failure. |
 | Save | Disable duplicate writes while saving. After the local write succeeds show **348.5 kg · Saved on this device** and **Vaccination · Outstanding**. Offer **Open vaccination** and **Next animal**. Neither action records a treatment. A second tap at the Save position must never confirm a dose. |
 | Interrupt | Close the app after the weight and reopen offline as the same Demo user. Resume the saved session. Find **0017** again and check the saved kg and open vaccination. Do not start a fresh session. |
 | Move on | Choose **Next animal** to return to the list. Select **17**, weigh it at **312 kg** and skip vaccination with reason **Needs review**. The skip must remain distinct from a dose. |
