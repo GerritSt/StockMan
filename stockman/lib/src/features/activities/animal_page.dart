@@ -350,6 +350,7 @@ class _AnimalPageState extends State<AnimalPage> {
         )
       else
         FilledButton(
+          key: ValueKey('save-${job.id}'),
           style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
           onPressed: saving != null ? null : () => save(job),
           child: Text(

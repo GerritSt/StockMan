@@ -42,6 +42,7 @@ void main() {
   });
 
   Finder job(String id) => find.byKey(ValueKey('job-$id'));
+  Finder save(String id) => find.byKey(ValueKey('save-$id'));
   Finder field(String id) => find.byKey(ValueKey('answer-$id'));
 
   Future<void> show(WidgetTester tester, String id) async {
@@ -113,14 +114,15 @@ void main() {
   }
 
   /// Taps where the button is now, then again at the same points of the screen.
-  Future<void> tapAgain(WidgetTester tester, String label) async {
-    final target = find.ancestor(
-      of: find.text(label),
-      matching: find.bySubtype<ButtonStyleButton>(),
-    );
+  Future<void> tapAgain(WidgetTester tester, Finder target) async {
     await tester.ensureVisible(target);
     await tester.pumpAndSettle();
-    final box = tester.getRect(target);
+    final button = find.ancestor(
+      of: target,
+      matching: find.bySubtype<ButtonStyleButton>(),
+      matchRoot: true,
+    );
+    final box = tester.getRect(button);
     await tester.tapAt(box.center);
     for (final part in [0.05, 0.5, 0.95]) {
       await tester.pump(const Duration(milliseconds: 100));
@@ -137,10 +139,10 @@ void main() {
         await open(tester, width: width, scale: scale);
         await tester.enterText(field('weight'), '348,5');
         await tester.pumpAndSettle();
-        await tester.ensureVisible(find.text('Save weight · 0017'));
+        await tester.ensureVisible(save('weight'));
         await tester.pumpAndSettle();
         final below = tester.getTopLeft(job('vaccine'));
-        await tapAgain(tester, 'Save weight · 0017');
+        await tapAgain(tester, save('weight'));
         expect(s.result('a', 'weight')!.value, 348500);
         expect(s.history.length, 1);
         expect(tester.getTopLeft(job('vaccine')), below);
@@ -148,10 +150,10 @@ void main() {
         expect(find.text('Weighed'), findsOneWidget);
         expect(find.textContaining('Saved on this device'), findsOneWidget);
 
-        await tapAgain(tester, 'Open vaccination');
+        await tapAgain(tester, find.text('Open vaccination'));
         expect(s.result('a', 'vaccine'), isNull);
         expect(find.text('Batch 007'), findsOneWidget);
-        await tapAgain(tester, 'Confirm 1 dose for 0017');
+        await tapAgain(tester, find.text('Confirm 1 dose for 0017'));
         expect(s.history.length, 2);
         expect(find.text('Vaccinated'), findsOneWidget);
         expect(tester.takeException(), isNull);
@@ -169,12 +171,12 @@ void main() {
     tester.view.viewInsets = const FakeViewPadding(bottom: 300);
     await tester.pumpAndSettle();
     await tester.enterText(field('weight'), '312');
-    final save = find.text('Save weight · 0017');
-    await tester.ensureVisible(save);
+    final button = save('weight');
+    await tester.ensureVisible(button);
     await tester.pumpAndSettle();
     final scroll = tester.state<ScrollableState>(find.byType(Scrollable).first);
     expect(scroll.position.pixels, greaterThan(0));
-    final at = tester.getCenter(save);
+    final at = tester.getCenter(button);
     await tester.tapAt(at);
     await tester.pump();
     tester.view.viewInsets = FakeViewPadding.zero;
@@ -196,7 +198,7 @@ void main() {
     final remark = s.jobs.keys.elementAt(1);
     await tester.enterText(field(remark), 'Limps');
     await tester.pumpAndSettle();
-    await tapAgain(tester, 'Save weight · 0017');
+    await tapAgain(tester, save('weight'));
     expect(find.text('Limps'), findsOneWidget);
     await tester.tap(find.text('Next animal'));
     await tester.pumpAndSettle();
@@ -224,13 +226,13 @@ void main() {
     await open(tester);
     await tester.enterText(field('weight'), '348.5');
     journal.fail = true;
-    await tapAgain(tester, 'Save weight · 0017');
+    await tapAgain(tester, save('weight'));
     expect(find.textContaining('Could not confirm the save'), findsOneWidget);
     expect(find.text('348.5'), findsOneWidget);
     expect(find.text('Weighed'), findsNothing);
     expect(s.history, isEmpty);
     journal.fail = false;
-    await tapAgain(tester, 'Save weight · 0017');
+    await tapAgain(tester, save('weight'));
     expect(s.history.length, 1);
   });
 
@@ -240,28 +242,28 @@ void main() {
     await open(tester);
     await tester.tap(find.text('Skip this activity').last);
     await tester.pumpAndSettle();
-    await tapAgain(tester, 'Record skip for 0017');
+    await tapAgain(tester, find.text('Record skip for 0017'));
     expect(find.text('Give a reason for skipping.'), findsOneWidget);
     expect(s.history, isEmpty);
     await tester.enterText(
       find.byKey(const ValueKey('skip-vaccine')),
       'Needs review',
     );
-    await tapAgain(tester, 'Record skip for 0017');
+    await tapAgain(tester, find.text('Record skip for 0017'));
     expect(find.text('Skipped'), findsOneWidget);
     expect(find.text('Needs review'), findsOneWidget);
 
     await tester.tap(find.text('Correct'));
     await tester.pumpAndSettle();
-    await tapAgain(tester, 'Open vaccination');
-    await tapAgain(tester, 'Confirm 1 dose for 0017');
+    await tapAgain(tester, find.text('Open vaccination'));
+    await tapAgain(tester, find.text('Confirm 1 dose for 0017'));
     expect(find.textContaining('correction reason'), findsOneWidget);
     expect(s.history.length, 1);
     await tester.enterText(
       find.byKey(const ValueKey('reason-vaccine')),
       'Checked',
     );
-    await tapAgain(tester, 'Confirm 1 dose for 0017');
+    await tapAgain(tester, find.text('Confirm 1 dose for 0017'));
     expect(s.history.length, 2);
     expect(s.result('a', 'vaccine')!.value, isTrue);
     expect(find.text('Vaccinated'), findsOneWidget);
