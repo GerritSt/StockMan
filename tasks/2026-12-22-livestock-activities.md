@@ -10,4 +10,6 @@ from: Gerrit asked for a researched list of all livestock activities on 22 Decem
 
 [The list](../docs/research/livestock-activities.md) covers cattle in full and marks jobs that only other livestock need. The stages are proposals. No release check, approval or feature changes.
 
-Next: Gerrit decides the stages, starting with when StockMan tracks births, deaths, sales and moves. Then update the activity plan and the stage documents.
+Decided by Gerrit on 22 December 2026: deaths and sales before public launch, in Production. Births, purchases and moves after launch. No building is approved.
+
+Next: Gerrit confirms or changes the other proposed stages. Then update the activity plan and the stage documents.

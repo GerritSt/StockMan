@@ -10,7 +10,7 @@ updated: 2026-12-22
 
 **Question.** Which jobs do livestock farmers do, and at which product stage should StockMan support each one?
 
-**The stages in this list are proposals. Gerrit decides.** Nothing here changes the [active release](../plans/release.json) or approves building. The list covers cattle in full, because the first customer is a commercial beef farmer in South Africa. Jobs that only other livestock need are in [their own table](#sheep-goats-pigs-and-dairy).
+**Decided by Gerrit on 22 December 2026.** Recording deaths and sales comes before public launch, in Production. Births, purchases and moves come after launch. **Every other stage below is still a proposal**, apart from weighing and vaccinating in Alpha. Nothing here changes the [active release](../plans/release.json) or approves building. The list covers cattle in full, because the first customer is a commercial beef farmer in South Africa. Jobs that only other livestock need are in [their own table](#sheep-goats-pigs-and-dairy).
 
 ## The short version
 
@@ -19,11 +19,12 @@ updated: 2026-12-22
 | **Alpha** | Weigh, vaccinate | Already agreed. |
 | **Field MVP** | Check ear tags, inspect an animal, score body condition | They only add information, so the custom forms already designed can hold them. |
 | **Beta** | Deworm, dip, count the herd | They give a farmer a reason to come back between weighings. |
-| **Production** | Treat a sick animal, check pregnancy | Each needs a follow-up date the farmer can rely on. |
-| **After launch, first** | Birth, death, sale, purchase, theft or loss, tag or brand, move, wean | They change which animals the farmer has, or where. The farmer's own spreadsheet stays the register until then. |
+| **Production** | Record a death, sell or send to slaughter | Decided. Animals that left the farm drop off the list. |
+| **Production** | Treat a sick animal, check pregnancy | Proposed. Each needs a follow-up date the farmer can rely on. |
+| **After launch, first** | Birth, purchase, theft or loss, tag or brand, move, wean | They change which animals the farmer has, or where. The farmer's own spreadsheet stays the register for these until then. |
 | **After launch, later** | Mating, artificial insemination, bull tests, castration, dehorning, disease tests, feed, water, grazing and more | Useful, but each needs a farmer who asks for it. |
 
-**The main choice is when StockMan starts to track births, deaths, sales and moves.** Waiting keeps the first launch small. It also means the cattle list in the app goes out of date unless the farmer reloads it from the spreadsheet.
+**What the decision means.** A sold or dead animal no longer shows up as missing at the end of a session. New calves, bought animals and moves still come from the farmer's spreadsheet, so the farmer keeps reloading the list. That reload must not bring back an animal already recorded as sold or dead.
 
 **One gap affects vaccination in the Field MVP.** South Africa's July 2026 foot-and-mouth rules define a vaccination history as a digital record with the date, product, batch number **and expiry date** [1]. The current design asks for product and batch only. Add the expiry date before real farm records are used.
 
@@ -52,7 +53,7 @@ A dagger (†) marks a job or timing taken from general farming knowledge, witho
 | Treat a sick or injured animal | When needed | Reason, product, dose, date, end of the withdrawal period (the wait before slaughter), next check | Extended with a follow-up | Production |
 | Test for brucellosis or tuberculosis | When buying cattle or with the vet [3] | Sample number, result, date | Extended, the result comes later | After launch, later |
 | Isolate new or sick animals | On arrival or suspected disease [3] | Animals, start, release | Own page | After launch, later |
-| Find the cause of a death | When an animal dies unexpectedly † | Cause and vet's finding | Part of the death page | After launch, first |
+| Find the cause of a death | When an animal dies unexpectedly † | Cause and vet's finding | Part of the death page | Production |
 
 ### Breeding and calves
 
@@ -91,9 +92,9 @@ A dagger (†) marks a job or timing taken from general farming knowledge, witho
 | Activity | When | What the farmer records | Screens | Proposed stage |
 | --- | --- | --- | --- | --- |
 | Buy or receive animals | When needed | Seller, animals, date, health papers | Own page | After launch, first |
-| Sell or send to slaughter | After weaning or finishing | Buyer, animals, date, weight, price | Own page, checks the withdrawal period | After launch, first |
+| Sell or send to slaughter | After weaning or finishing | Buyer, animals, date, weight, price | Own page, checks the withdrawal period | Production, decided |
 | Write the sale and transport papers | At every sale, and when someone else moves the stock on a public road [12] [13] | Seller, buyer, animals, route, vehicle | Made from the sale or move | After launch, later |
-| Record a death | When it happens | Animal, date, cause | Own page | After launch, first |
+| Record a death | When it happens | Animal, date, cause | Own page | Production, decided |
 | Report theft or a missing animal | When a count is short | Animal, last seen, police case number | Own page | After launch, first |
 
 ### Camps, feed and water
@@ -137,7 +138,7 @@ Other species are [a later idea](../plans/product-experience.md#nice-to-haves), 
 - **Timing varies.** Dates depend on region, rainfall and breeding season. Some sources are from 2008 and 2010.
 - **Not known.** No farmer has said how often each job happens or which one hurts most. The stages come from the agreed roadmap and from how much each job needs beyond the current screens.
 
-**Next test.** Show Ignus the six rows of the short version. Ask which three jobs his family did most in the past year, and which one they would drop paper for next. Move jobs between stages on his answer.
+**Next test.** Show Ignus the short version. Ask which three jobs his family did most in the past year, and which one they would drop paper for next. Move jobs between stages on his answer.
 
 ## Sources
 
