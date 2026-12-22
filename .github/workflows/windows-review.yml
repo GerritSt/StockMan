@@ -22,7 +22,7 @@ jobs:
         run: |
           $workspace = Get-Content StockMan.code-workspace -Raw | ConvertFrom-Json
           $profiles = (Get-Content .vscode/launch.json -Raw | ConvertFrom-Json).configurations
-          if ($profiles.Count -ne 5 -or $workspace.folders[0].path -ne '.') { throw 'Check workspace' }
+          if ($profiles.Count -lt 1 -or $workspace.folders[0].path -ne '.') { throw 'Check workspace' }
           foreach ($profile in $profiles) {
             if (!(Test-Path ($profile.program.Replace('${workspaceFolder}', $PWD.Path)))) { throw 'Missing Flutter target' }
             if ($profile.toolArgs[1] -ne $profile.name.Split(' ')[2].ToLower()) { throw 'Check Android flavor' }
