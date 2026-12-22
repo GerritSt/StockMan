@@ -1,7 +1,7 @@
 name: StockMan sample APK
 on:
   push:
-    branches: [feature/activity-mvp, development]
+    branches: [claude/project-thread-357lg5, feature/activity-mvp, development]
     paths:
       - '.github/workflows/activity-sample.yml'
       - 'tools/build-activity-sample.sh'
