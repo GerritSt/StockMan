@@ -12,6 +12,47 @@ updated: 2026-12-22
 
 **For review.** The return to the same summary on reopening, second weight and skip example below are proposed details. The [clickable study](mockups/alpha-session.html) covers the Alpha recording flow. Open the file locally in a browser. It stores fictional entries in this browser, simulates restarting and previews workbook rows. Reset study clears only those entries. The Flutter app is the place to verify persistence and the real Excel file. The [existing preview](mockups/README.md) stays separate.
 
+## Simple look
+
+**Asked for by Gerrit on 22 December 2026.** He wants the plain header he coded in the original app and far less wording, so that a farmer can follow the screens without hint text. **The screens in the [study](mockups/alpha-session.html) are for his review.** They change how the agreed flow looks, not what it records. Where wording or a control elsewhere in this brief differs, the study shows the newer proposal. The app keeps the earlier look until he approves a build.
+
+**Header.** The reference is `home_page.dart` with `app_theme.dart` and `text_theme.dart` on the old `dev` branch.
+
+- The header has the page's own cream colour (#EFE1CB), no band, logo or line. The title sits left in the phone's plain font, 25 px bold in dark green (#354422).
+- Home says **StockMan**. Every other page has a back arrow and says where you are, such as Ridge, 0017 or Finish. An animal's title also shows its tag colour and kind.
+- The right side holds at most two actions. Use icons people know, such as search, more and a pencil. Use one word where no icon is obvious, such as All or Reuse.
+
+The app's green bar with five icons at the bottom stays as it is. The study does not draw it.
+
+**Rules for every screen.**
+
+1. **Start without hint text.** If a step needs explaining, change its order, name or button first. No introductions, "tap to choose" or descriptions under names.
+2. **Say each thing once.** The header names the place, so nothing below repeats it. A tick with **348.5 kg** needs no "Weighed" beside it.
+3. **One main button, at the bottom.** The back arrow replaces Back, Cancel and Pause. Rare actions such as editing, exporting early or discarding go under More.
+4. **The button names the exact record.** Examples are **Save 348.5 kg for 0017** and **1 dose given to 0017**. Until it can be used it says only Save.
+5. **Make the whole row the button.** A row that opens something needs no separate Open or Resume button.
+6. **Symbols carry the state.** A green tick is done, an amber dash is skipped and an empty circle is still to do. Keep the value or activity name beside it, so colour never stands alone. Give every icon a spoken label for screen readers.
+7. **Speak up only when something is wrong.** Not saved, expired, a wrong date or a result about to be deleted appears when it happens, in one or two short sentences.
+8. **Keep touch targets at least 48 px high** and let empty space stay empty.
+
+**Words that stay, because they prevent mistakes.** The exact value and tag on Save. Product, batch and expiry date in large type before Start and before each dose. The tick that they match the bottle. A dose's own step. Reasons for skips and corrections. Not saved. What discarding deletes. That results cannot change after finishing.
+
+**What moved.**
+
+| Before | Now |
+| --- | --- |
+| Find tag field and Only outstanding | A search icon opens the field with the keypad. The list already puts cattle still to do first. |
+| Review page, then Finish page | The list shows every result. **Finish** appears once nothing is left and opens one page. |
+| Edit, Export without finishing, Discard | Under More on the list. |
+| Session card with start time, number, bottle, last result and Resume | Camp, activities, progress. The start time appears only when two open sessions share a camp. |
+| Open button and bottle details on Vaccinate | Tap the row. The dose step shows the bottle in large type. |
+| Saved on this device · 18:20 | Saved 18:20 |
+| Reason dropdowns | Two buttons side by side, one tap fewer. |
+| What will change card in Edit activities | A short note on the row it affects, such as "1 finished animal to do again". |
+| A result page after each export | A tick and time on the Print, Excel or Word row. A failure shows above the rows. |
+
+Across 15 matching screens the words fell from about 790 to 300, leaving out the study's own label. This was counted in the study with sample data. Whether a farmer finds it easier still needs a phone and a farmer.
+
 ## Contextual Home
 
 **Decisions · 21 December 2026.** Gerrit chose a farm overview when nothing is open and priority for saved sessions when work is in progress. If several are open, show a short list with camp, activity and progress, most recently used first. The farmer chooses which session to enter. Keep **Start new session** available. The details below are proposals to try in the [local study](mockups/alpha-session.html).
