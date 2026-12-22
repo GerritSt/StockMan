@@ -13,6 +13,7 @@
 | What can I try? | [Flutter Activities](features/activity-mvp.md) and [phone setup](development/phone.md). Keep the [browser exercise](features/activities.md) and [sync lab results](architecture/sync.md) separate from product behaviour. |
 | What evidence supports it? | [Research by topic](research/README.md). Add sources, dates, uncertainties and what changed. Keep private records in the private KB. |
 | How should Alpha feel? | [Contextual Home, recording flow and expected results](design/brief.md) · [Open the local HTML study](design/mockups/alpha-session.html) |
+| How could the other farm jobs work? | [Common farm jobs](design/common-activities.md), a draft with a [study to try](design/mockups/common-activities.html) |
 | What is each stage for? | [Stages side by side](plans/stages/README.md), with a folder for Alpha, field MVP, Beta and production. Each defines the audience, scope, activities and testing. |
 | What is in scope? | [Product experience](plans/product-experience.md) for current capabilities, MVP, production and nice-to-haves. [Roadmap](plans/roadmap.md) for stage outcomes and exit decisions, [release procedure](plans/release-stages.md) for phases and testing and [tasks](../tasks/) for evidence. |
 
