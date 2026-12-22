@@ -1,7 +1,7 @@
 {
   "stage": "alpha",
   "version": "1.0.0",
-  "phase": "build",
+  "phase": "test",
   "goal": "Gerrit and Ignus rehearse one complete cattle session offline on an internal Demo phone with invented records.",
   "decision": "Gerrit, 22 December 2026, after asking why Alpha does not look like the design, said \"yes\" to building the agreed look and the missing screens before the phone test. That covers the look, list marks, bottle read-back, clearer corrections, fixed job order and finish first. The updated code design and three tasks carry this out. He had approved the first three tasks with \"Build it\" the same day.",
   "approved": "be4b240e175ad53c82f1e1a8525f040e27a64dec",
@@ -73,6 +73,10 @@
     }
   ],
   "blockers": [],
-  "candidate": null,
+  "candidate": {
+    "commit": "928d59a679b0d6130b6ddbd94a789dfd57f3edce",
+    "build": "demo-1.0.0-alpha.2-3",
+    "structure": "Matches the code design. No difference breaks a check. See docs/releases/v1.0.0-alpha.2.md."
+  },
   "results": []
 }
