@@ -152,14 +152,14 @@ void main() {
       await tap('Open');
       await tap('Confirm 1 dose for 0017');
       await tap('Next animal');
-      await tap('Review and export');
+      await tap('Review and finish');
       await tap('Finish session');
-      await tap('Lock results');
+      await tap('Finish session');
       expect(
         (await ActivityBook.open('u', journal)).sessions.single.closed,
         isTrue,
       );
-      expect(find.text('Session results'), findsOneWidget);
+      expect(find.text('Session finished'), findsOneWidget);
     },
   );
 }

@@ -4,6 +4,7 @@ import '../../features/activities/activity_book.dart';
 import '../../features/activities/cattle_register.dart';
 import '../../features/activities/journal.dart';
 import '../../features/activities/look.dart';
+import '../../features/activities/session_review.dart';
 import '../../features/activities/session_view.dart';
 import '../../features/activities/setup.dart';
 
@@ -129,7 +130,9 @@ class _HomeState extends State<_Home> {
   Future<void> showSession(FieldSession session) async {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => SessionView(book: book, session: session),
+        builder: (_) => session.closed
+            ? SessionReview(book: book, session: session)
+            : SessionView(book: book, session: session),
       ),
     );
     if (mounted) setState(() {});
