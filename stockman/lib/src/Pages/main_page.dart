@@ -1,5 +1,4 @@
 import '../providers/stock_data.dart';
-import '../config/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:stockman/src/Pages/Activities/activities_page.dart';
 import 'package:stockman/src/Pages/Changeslog/changeslog_page.dart';
@@ -7,6 +6,7 @@ import 'package:stockman/src/Pages/Profile/profile_page.dart';
 import 'package:stockman/src/Pages/Statistics/statistics_page.dart';
 import 'package:stockman/src/widgets/navigation_bar.dart';
 import '../features/activities/activity_book.dart';
+import '../features/activities/look.dart';
 import '../herd/herd_repository.dart';
 import '../herd/herd_workspace.dart';
 
@@ -63,24 +63,18 @@ class _MainPageState extends State<MainPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: widget.identity == null
-          ? null
-          : AppBar(
-              backgroundColor: darkGreen,
-              foregroundColor: baige,
-              toolbarHeight: 44,
-              title: Text(
-                'Demo · ${widget.identity}',
-                style: const TextStyle(fontSize: 15),
+      appBar: StockHeader(
+        note: widget.identity == null
+            ? ''
+            : 'Demo · ${widget.identity!.split(' · ').first}',
+        action: widget.identity == null
+            ? null
+            : IconButton(
+                tooltip: 'Switch user',
+                icon: const Icon(Icons.switch_account_outlined),
+                onPressed: StockScope.demo(context)!.switchUser,
               ),
-              actions: [
-                IconButton(
-                  tooltip: 'Switch user',
-                  icon: const Icon(Icons.switch_account_outlined),
-                  onPressed: StockScope.demo(context)!.switchUser,
-                ),
-              ],
-            ),
+      ),
       body: PageView(
         controller: _pageController,
         onPageChanged: _onPageChanged,
@@ -93,6 +87,7 @@ class _MainPageState extends State<MainPage> {
           ActivitiesPage(
             userId: widget.farmerUID,
             active: _selectedIndex == 1,
+            header: false,
             openBook: widget.openBook,
             sample: widget.openBook != null,
             camps: () async {

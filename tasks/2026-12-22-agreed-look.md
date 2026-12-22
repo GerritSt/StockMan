@@ -1,6 +1,7 @@
 ---
 title: Give Activities the agreed look and clearer corrections
-status: todo
+status: done
+done: 2026-12-22
 phase: Build
 who: Unclaimed
 estimate: 2
@@ -24,3 +25,11 @@ Follow the [code design](../docs/plans/stages/1-alpha/alpha-code-design.md) and 
 - **Correct** shows the saved value, takes the new one and asks why. The saved card then shows both. **Not done at all** turns a result into a skip.
 - **Do now** records a skipped job.
 - Skip offers Needs review, Animal absent and a reason of your own.
+
+Understanding: The farmer must recognise the design that was agreed, and still never record a dose by tapping twice. New colours and words must not move a button under a finger. The proof is the same repeated taps, now inside the header and tabs of the full app, and a side-by-side look at the study.
+
+Evidence: The animal page, header and activities page match the study at 360 pixels with real letter widths. Repeated taps record one weight and one deliberate dose at 320, 360, 390 and 412 pixels, normal and 1.3 times text. The earlier protection against a closing keypad did not work inside the full app, because the app around the page takes the keypad height away first. The page now measures its own room, and the test runs inside an outer screen. Removing the kept card height, the kept room or the resting dose makes tests fail. A list saved without sex and breed opens and takes a result. Not covered: a real phone, its keypad and gloves.
+
+The dose, correction and skip open inside their card. The study shows them as separate screens.
+
+Next: Mark every job in the cattle list and lead with Finish.

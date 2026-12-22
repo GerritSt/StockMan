@@ -47,6 +47,40 @@ void main() {
     );
   });
 
+  test(
+    'a new list keeps sex and breed, and an older list still opens',
+    () async {
+      final bull = Cattle(
+        id: 'c',
+        tagNumber: 'B-04',
+        tagColour: 'Blue',
+        sex: 'Bull',
+        breed: {'Bonsmara': 100.0},
+        farmId: 'north',
+        campId: 'ridge',
+      );
+      final s = await book.start(camp, [cow, bull], [weigh]);
+      final saved = (await reopen()).sessions.single.animals;
+      expect(saved['c']!.sex, 'Bull');
+      expect(saved['c']!.breed, {'Bonsmara': 100.0});
+      expect(saved['a']!.sex, isNull);
+
+      final line = (await file.readAsLines()).single;
+      final older = jsonDecode(line) as Map<String, dynamic>;
+      for (final animal in older['animals'] as List) {
+        (animal as Map)
+          ..remove('sex')
+          ..remove('breed');
+      }
+      await file.writeAsString('${jsonEncode(older)}\n');
+      final copy = await reopen();
+      await copy.record(s.id, 'c', 'weight', raw: '640');
+      final list = (await reopen()).sessions.single;
+      expect(list.animals['c']!.breed, isNull);
+      expect(list.result('c', 'weight')!.value, 640000);
+    },
+  );
+
   test('restart, skip, correction, close and immutable history', () async {
     final s = await book.start(camp, [cow], [weigh, vaccinate]);
     await book.record(s.id, 'a', 'weight', raw: '348,5');

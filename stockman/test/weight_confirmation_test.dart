@@ -121,14 +121,15 @@ void main() {
 
     await tester.tap(find.text('Correct'));
     await tester.pumpAndSettle();
-    await tester.enterText(
-      find.byKey(const ValueKey('reason-weight')),
-      'Misread',
-    );
     await type(tester, '321,25');
-    expect(find.text('Correcting 312 kg'), findsOneWidget);
-    await tester.ensureVisible(find.text('Save 321.25 kg for 0017'));
-    await tester.tap(find.text('Save 321.25 kg for 0017'));
+    expect(find.text('Saved now'), findsOneWidget);
+    await tester.ensureVisible(find.text('Choose a reason').first);
+    await tester.tap(find.text('Choose a reason').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Checked again').last);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Change to 321.25 kg for 0017'));
+    await tester.tap(find.text('Change to 321.25 kg for 0017'));
     await tester.pumpAndSettle();
     expect(find.text('321.25 kg'), findsOneWidget);
     await tester.ensureVisible(find.text('Entry history'));

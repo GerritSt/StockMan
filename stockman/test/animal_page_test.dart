@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/src/features/activities/activity_book.dart';
 import 'package:stockman/src/features/activities/animal_page.dart';
 import 'package:stockman/src/features/activities/journal.dart';
+import 'package:stockman/src/features/activities/look.dart';
 import 'package:stockman/src/models/cattle_profile.dart';
 
 class _Journal implements ActivityJournal {
@@ -83,28 +84,35 @@ void main() {
     );
     await tester.pumpWidget(
       MaterialApp(
-        theme: ThemeData(colorSchemeSeed: const Color(0xff164c3a)),
+        theme: herdbookTheme(),
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(
             context,
           ).copyWith(textScaler: TextScaler.linear(scale)),
           child: child!,
         ),
-        home: Builder(
-          builder: (context) => Scaffold(
-            body: Column(
-              children: [
-                for (final a in list)
-                  TextButton(
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) =>
-                            AnimalPage(book: book, session: s, animal: a),
+        // As in the app, where a header and tabs surround every page.
+        home: Scaffold(
+          appBar: AppBar(toolbarHeight: 52),
+          bottomNavigationBar: const SizedBox(height: 80),
+          body: Navigator(
+            onGenerateRoute: (_) => MaterialPageRoute<void>(
+              builder: (context) => Scaffold(
+                body: Column(
+                  children: [
+                    for (final a in list)
+                      TextButton(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) =>
+                                AnimalPage(book: book, session: s, animal: a),
+                          ),
+                        ),
+                        child: Text('Go ${a.tagNumber}'),
                       ),
-                    ),
-                    child: Text('Go ${a.tagNumber}'),
-                  ),
-              ],
+                  ],
+                ),
+              ),
             ),
           ),
         ),
@@ -147,15 +155,15 @@ void main() {
         expect(s.history.length, 1);
         expect(tester.getTopLeft(job('vaccine')), below);
         expect(find.text('348.5 kg'), findsOneWidget);
-        expect(find.text('Weighed'), findsOneWidget);
+        expect(find.text('Weigh · kg'), findsNothing);
         expect(find.textContaining('Saved on this device'), findsOneWidget);
 
-        await tapAgain(tester, find.text('Open vaccination'));
+        await tapAgain(tester, find.text('Open'));
         expect(s.result('a', 'vaccine'), isNull);
-        expect(find.text('Batch 007'), findsOneWidget);
+        expect(find.text('007'), findsOneWidget);
         await tapAgain(tester, find.text('Confirm 1 dose for 0017'));
         expect(s.history.length, 2);
-        expect(find.text('Vaccinated'), findsOneWidget);
+        expect(find.text('1 dose · Sample · 007'), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     }
@@ -165,7 +173,7 @@ void main() {
     tester,
   ) async {
     await open(tester, jobs: ['vaccine', 'Dip', 'weight']);
-    await tester.tap(find.text('Open vaccination'));
+    await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
     await tester.showKeyboard(field('weight'));
     tester.view.viewInsets = const FakeViewPadding(bottom: 300);
@@ -174,7 +182,9 @@ void main() {
     final button = save('weight');
     await tester.ensureVisible(button);
     await tester.pumpAndSettle();
-    final scroll = tester.state<ScrollableState>(find.byType(Scrollable).first);
+    final scroll = tester.state<ScrollableState>(
+      find.ancestor(of: button, matching: find.byType(Scrollable)).first,
+    );
     expect(scroll.position.pixels, greaterThan(0));
     final at = tester.getCenter(button);
     await tester.tapAt(at);
@@ -186,7 +196,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(s.history.length, 1);
     // Another save closes the dose, so it needs its own step again.
-    expect(find.text('Open vaccination'), findsOneWidget);
+    expect(find.text('Open'), findsOneWidget);
     expect(find.textContaining('Confirm 1 dose'), findsNothing);
   });
 
@@ -200,23 +210,27 @@ void main() {
     await tester.pumpAndSettle();
     await tapAgain(tester, save('weight'));
     expect(find.text('Limps'), findsOneWidget);
+    await tester.ensureVisible(find.text('Next animal'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Next animal'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Stay'));
     await tester.pumpAndSettle();
     expect(find.text('Limps'), findsOneWidget);
-    await tester.binding.handlePopRoute();
+    await tester.state<NavigatorState>(find.byType(Navigator).last).maybePop();
     await tester.pumpAndSettle();
     await tester.tap(find.text('Leave without saving'));
     await tester.pumpAndSettle();
     await show(tester, 'b');
     expect(find.text('Limps'), findsNothing);
     expect(find.text('Tag 17'), findsOneWidget);
+    await tester.ensureVisible(find.text('Next animal'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Next animal'));
     await tester.pumpAndSettle();
     await show(tester, 'a');
     expect(find.text('348.5 kg'), findsOneWidget);
-    expect(find.text('Open vaccination'), findsOneWidget);
+    expect(find.text('Open'), findsOneWidget);
     expect(s.history.length, 1);
   });
 
@@ -229,44 +243,100 @@ void main() {
     await tapAgain(tester, save('weight'));
     expect(find.textContaining('Could not confirm the save'), findsOneWidget);
     expect(find.text('348.5'), findsOneWidget);
-    expect(find.text('Weighed'), findsNothing);
+    expect(find.text('Correct'), findsNothing);
     expect(s.history, isEmpty);
     journal.fail = false;
     await tapAgain(tester, save('weight'));
     expect(s.history.length, 1);
   });
 
-  testWidgets('a skip needs a reason and a correction keeps both entries', (
+  Future<void> choose(WidgetTester tester, String from, String reason) async {
+    await tester.ensureVisible(find.text(from).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(from).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(reason).last);
+    await tester.pumpAndSettle();
+  }
+
+  bool enabled(WidgetTester tester, String id) =>
+      tester.widget<FilledButton>(save(id)).onPressed != null;
+
+  testWidgets('a skip needs a reason and Do now keeps it in the history', (
     tester,
   ) async {
     await open(tester);
-    await tester.tap(find.text('Skip this activity').last);
+    await tapAgain(tester, find.text('Open'));
+    await tester.tap(find.text('Skip with reason'));
     await tester.pumpAndSettle();
+    expect(enabled(tester, 'vaccine'), isFalse);
+    await choose(tester, 'Choose a reason', 'Needs review');
     await tapAgain(tester, find.text('Record skip for 0017'));
-    expect(find.text('Give a reason for skipping.'), findsOneWidget);
-    expect(s.history, isEmpty);
-    await tester.enterText(
-      find.byKey(const ValueKey('skip-vaccine')),
-      'Needs review',
-    );
-    await tapAgain(tester, find.text('Record skip for 0017'));
-    expect(find.text('Skipped'), findsOneWidget);
-    expect(find.text('Needs review'), findsOneWidget);
-
-    await tester.tap(find.text('Correct'));
-    await tester.pumpAndSettle();
-    await tapAgain(tester, find.text('Open vaccination'));
-    await tapAgain(tester, find.text('Confirm 1 dose for 0017'));
-    expect(find.textContaining('correction reason'), findsOneWidget);
+    expect(find.text('Skipped · Needs review'), findsOneWidget);
     expect(s.history.length, 1);
-    await tester.enterText(
-      find.byKey(const ValueKey('reason-vaccine')),
-      'Checked',
-    );
+
+    await tapAgain(tester, find.text('Do now'));
+    expect(s.history.length, 1);
     await tapAgain(tester, find.text('Confirm 1 dose for 0017'));
     expect(s.history.length, 2);
     expect(s.result('a', 'vaccine')!.value, isTrue);
-    expect(find.text('Vaccinated'), findsOneWidget);
+    expect(s.result('a', 'vaccine')!.reason, 'Done later');
+    expect(find.textContaining('Was Skipped · Needs review'), findsOneWidget);
+  });
+
+  testWidgets('a reason of your own is saved in your words', (tester) async {
+    await open(tester);
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+    await choose(tester, 'Choose a reason', 'Another reason');
+    expect(enabled(tester, 'weight'), isFalse);
+    await tester.enterText(
+      find.byKey(const ValueKey('note-weight')),
+      'Scale broken',
+    );
+    await tester.pumpAndSettle();
+    await tapAgain(tester, save('weight'));
+    expect(s.result('a', 'weight')!.skip, 'Scale broken');
+    expect(s.history.length, 1);
+  });
+
+  testWidgets('a correction shows both values and can take a dose back', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.enterText(field('weight'), '9999');
+    await tester.pumpAndSettle();
+    await tapAgain(tester, save('weight'));
+    await tester.tap(find.text('Correct'));
+    await tester.pumpAndSettle();
+    expect(find.text('Saved now'), findsOneWidget);
+    expect(find.text('9999 kg'), findsOneWidget);
+    await tester.enterText(field('weight'), '9999');
+    await tester.pumpAndSettle();
+    expect(find.text('Same as the saved result'), findsOneWidget);
+    await tester.enterText(field('weight'), '348,5');
+    await tester.pumpAndSettle();
+    expect(enabled(tester, 'weight'), isFalse);
+    await choose(tester, 'Choose a reason', 'Entered wrongly');
+    expect(find.text('Change to 348.5 kg for 0017'), findsOneWidget);
+    await tapAgain(tester, save('weight'));
+    expect(find.text('348.5 kg'), findsOneWidget);
+    expect(find.text('Was 9999 kg · Entered wrongly'), findsOneWidget);
+    expect(s.history.length, 2);
+
+    await tapAgain(tester, find.text('Open'));
+    await tapAgain(tester, save('vaccine'));
+    expect(s.result('a', 'vaccine')!.value, isTrue);
+    await tester.ensureVisible(find.text('Correct').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Correct').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Was no dose given?'), findsOneWidget);
+    await choose(tester, 'Choose a reason', 'Wrong animal');
+    await tapAgain(tester, find.text('Record no dose for 0017'));
+    expect(s.result('a', 'vaccine')!.skip, 'Wrong animal');
+    expect(s.history.length, 4);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('a finished session is read only', (tester) async {
@@ -275,12 +345,14 @@ void main() {
       await book.record(s.id, id, 'weight', raw: '300');
     }
     await book.finish(s.id);
+    await tester.ensureVisible(find.text('Next animal'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Next animal'));
     await tester.pumpAndSettle();
     await show(tester, 'a');
     expect(find.text('Locked results'), findsOneWidget);
     expect(find.text('Back to results'), findsOneWidget);
-    for (final gone in ['Correct', 'Skip this activity', 'Next animal']) {
+    for (final gone in ['Correct', 'Skip', 'Next animal']) {
       expect(find.text(gone), findsNothing);
     }
     expect(find.byType(TextField), findsNothing);

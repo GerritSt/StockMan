@@ -316,6 +316,8 @@ class ActivityBook {
             'tag_number': a.tagNumber,
             'tag_colour': a.tagColour,
             'group_name': a.groupName,
+            if (a.sex != null) 'sex': a.sex,
+            if (a.breed != null) 'breed': a.breed,
             'farm_id': a.farmId,
             'camp_id': a.campId,
           },

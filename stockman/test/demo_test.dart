@@ -229,7 +229,7 @@ void main() {
       // Give the real journal file a chance to open outside fake time.
       for (
         var i = 0;
-        i < 50 && find.text('Start a session').evaluate().isEmpty;
+        i < 50 && find.text('Start new session').evaluate().isEmpty;
         i++
       ) {
         await tester.runAsync(
@@ -238,7 +238,7 @@ void main() {
         await tester.pump();
       }
       await tester.pumpAndSettle();
-      expect(find.text('Start a session'), findsOneWidget);
+      expect(find.text('Start new session'), findsOneWidget);
       await tap(find.byIcon(Icons.list_alt));
       expect(find.textContaining('No changes yet'), findsOneWidget);
       await tap(find.byIcon(Icons.query_stats));
