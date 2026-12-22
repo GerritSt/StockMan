@@ -4,6 +4,7 @@ import '../../herd/tag_lookup.dart';
 import '../../models/cattle_profile.dart';
 import 'activity_book.dart';
 import 'animal_history.dart';
+import 'look.dart';
 import 'setup.dart' show animalDetail;
 
 String _time(DateTime value) => value.toLocal().toString().substring(0, 16);
@@ -56,11 +57,13 @@ class _CattleRegisterState extends State<CattleRegister> {
               return Column(
                 children: [
                   for (final camp in snapshot.requireData)
-                    ListTile(
-                      leading: const Icon(Icons.location_on_outlined),
-                      title: Text(camp.label),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () => open(camp),
+                    Card(
+                      child: ListTile(
+                        leading: const Icon(Icons.location_on_outlined),
+                        title: Text(camp.label),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => open(camp),
+                      ),
                     ),
                 ],
               );
@@ -199,20 +202,29 @@ class _CampListState extends State<_CampList> {
                     itemCount: found.matches.length,
                     itemBuilder: (_, i) {
                       final animal = found.matches[i];
-                      return ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: Text(
-                          animal.tagNumber.isEmpty
-                              ? 'Untagged'
-                              : animal.tagNumber,
-                        ),
-                        subtitle: Text(animalDetail(animal)),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () => showAnimalHistory(
-                          context,
-                          widget.book,
-                          animal,
-                          widget.camp.label,
+                      return Card(
+                        child: ListTile(
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
+                          leading: TagBadge(animal),
+                          title: Text(
+                            animalTitle(animal).isEmpty
+                                ? animalDetail(animal)
+                                : animalTitle(animal),
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          subtitle: animalTitle(animal).isEmpty
+                              ? null
+                              : Text(animalDetail(animal)),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => showAnimalHistory(
+                            context,
+                            widget.book,
+                            animal,
+                            widget.camp.label,
+                          ),
                         ),
                       );
                     },
@@ -249,6 +261,8 @@ void showAnimalHistory(
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  TagBadge(animal),
+                  const SizedBox(height: 10),
                   Text('Selected list · $listLabel'),
                   if (animal.tagColour != null ||
                       animal.groupName != null ||
@@ -266,7 +280,7 @@ void showAnimalHistory(
                   ),
                   const SizedBox(height: 16),
                   Card(
-                    color: Theme.of(context).colorScheme.primaryContainer,
+                    color: Herdbook.done,
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Column(

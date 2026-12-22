@@ -36,34 +36,43 @@ void main() {
     }, OfflinePractice());
   });
 
-  testWidgets('offline practice stays labelled and uses a local journal',
-      (tester) async {
+  testWidgets('offline practice stays labelled and uses a local journal', (
+    tester,
+  ) async {
     final journal = MemoryJournal();
-    await tester.pumpWidget(MaterialApp(
-      home: ActivitiesPage(
-        userId: 'practice',
-        camps: () async => [camp],
-        sample: true,
-        offlinePractice: true,
-        openBook: () => ActivityBook.open('practice', journal),
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ActivitiesPage(
+          userId: 'practice',
+          camps: () async => [camp],
+          sample: true,
+          offlinePractice: true,
+          openBook: () => ActivityBook.open('practice', journal),
+        ),
       ),
-    ));
+    );
     await tester.pumpAndSettle();
     expect(find.text('Offline practice'), findsOneWidget);
-    expect(find.text('Practice herd only. Changes stay on this device.'),
-        findsOneWidget);
+    expect(
+      find.text('Practice herd only. Changes stay on this device.'),
+      findsOneWidget,
+    );
     expect(journal.rows, isEmpty);
   });
 
-  testWidgets('adding a custom check leaves the built-in jobs intact', (tester) async {
+  testWidgets('adding a custom check leaves the built-in jobs intact', (
+    tester,
+  ) async {
     final journal = MemoryJournal();
-    await tester.pumpWidget(MaterialApp(
-      home: ActivitiesPage(
-        userId: 'u',
-        camps: () async => [camp],
-        openBook: () => ActivityBook.open('u', journal),
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ActivitiesPage(
+          userId: 'u',
+          camps: () async => [camp],
+          openBook: () => ActivityBook.open('u', journal),
+        ),
       ),
-    ));
+    );
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('Add activity'), 200);
     await tester.pumpAndSettle();
@@ -110,17 +119,25 @@ void main() {
       expect(find.text('Weigh'), findsOneWidget);
       expect(find.text('Vaccinate'), findsOneWidget);
       await tap('Start new session');
-      await tap('Weigh');
-      await tap('Vaccinate');
-      await tester.enterText(find.byType(TextFormField).first, 'Sample');
-      await tester.enterText(find.byType(TextFormField).last, 'Batch A');
-      final picker = find.byType(DropdownButton<CampOption>);
-      await tester.ensureVisible(picker);
-      await tester.pumpAndSettle();
+      final picker = find.byType(DropdownButtonFormField<CampOption>);
       await tester.tap(picker);
       await tester.pumpAndSettle();
       await tap('North / Ridge');
-      await tap('Select loaded tags');
+      await tap('Vaccinate');
+      await tap('Weigh');
+      for (final (field, value) in [
+        ('product', 'Sample'),
+        ('batch', 'Batch A'),
+      ]) {
+        final f = find.byKey(ValueKey(field));
+        await tester.ensureVisible(f);
+        await tester.enterText(f, value);
+        await tester.pumpAndSettle();
+      }
+      await tap('Choose cattle');
+      await tap('Select all');
+      await tap('Review 1 animal');
+      await tap('I compared this with the bottle');
       await tap('Start with 1 animal');
       await tap('0017');
       await tester.enterText(find.byType(TextField).last, '348,5');
