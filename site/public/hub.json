@@ -105,7 +105,7 @@
   {
    "name": "Testing",
    "when": "Now",
-   "detail": "Computer checks passed. The phone rehearsal is open.",
+   "detail": "The phone rehearsal waits for the agreed look and missing screens.",
    "status": "now",
    "items": [
     "Check all eight steps on one Demo build",
