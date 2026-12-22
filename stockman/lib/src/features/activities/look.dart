@@ -524,3 +524,22 @@ class FactRow extends StatelessWidget {
     ),
   );
 }
+
+/// Buttons that stay in reach below a long page.
+class ActionBar extends StatelessWidget {
+  const ActionBar({super.key, required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
+    top: false,
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 10,
+        children: children,
+      ),
+    ),
+  );
+}
