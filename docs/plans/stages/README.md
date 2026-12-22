@@ -23,9 +23,9 @@ Each stage has its own folder with two pages. The first defines the stage. The s
 
 | | Alpha | Field MVP | Beta | Production |
 | --- | --- | --- | --- | --- |
-| Who uses it | Gerrit and Ignus | One farm that has agreed to try it | Anyone who joins the test, after three invited farms (proposed) | Any customer |
+| Who uses it | Gerrit and Ignus | Two people on Ignus's family farm, once they agree | Anyone who joins the test, after three invited farms (proposed) | Any customer |
 | Cattle | Invented | Real, after the safety checks pass | Real | Real |
-| Phones | One | A second phone can read received results. One person records at a time. | Each farm's own phones | Any supported phone |
+| Phones | One | Two, one for each person. Both see the same herd. One person records in a session at a time (proposed). | Each farm's own phones | Any supported phone |
 | Where records live | On the phone | On the phone and in the farm's account | The same, with tested backup and recovery | The same |
 | How they get the app | Local install | Not decided | Google Play test version, and Apple's TestFlight | Google Play and the App Store |
 | Help from the founders | They are the testers | Present on the day | Normal support route | The same |

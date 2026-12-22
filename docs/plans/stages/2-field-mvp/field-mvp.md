@@ -10,11 +10,11 @@ updated: 2026-12-22
 
 **Does the result match a real working day on one farm?** The field MVP is the first time a farmer uses StockMan on real cattle. The founders are there and the farm's normal register stays the official record.
 
-**Agreed.** This stage follows Alpha, one person records at a time, and the activities below. **Proposed.** Everything else on this page, including the pilot itself.
+**Agreed.** This stage follows Alpha, one person records at a time in a session, and the activities below. On 22 December 2026 Gerrit named Ignus's family farm as the first one and asked that two people there can work together in the app. **Proposed.** Everything else on this page, including the pilot itself.
 
 ## Who it is for
 
-One commercial beef farm that has agreed to take part. The person at the crush records. The farmer checks the result that evening.
+Ignus's family farm, once the family has agreed to take part. Two people use the app, each on their own phone and with their own sign-in. Either can record at the crush and either can check the result that evening. A list of up to 100 cattle covers it.
 
 ## What it should do
 
@@ -22,11 +22,41 @@ One commercial beef farm that has agreed to take part. The person at the crush r
 2. **Record once**, with weighing and vaccination kept separate.
 3. **Catch costly mistakes** before saving, and correct them with a reason afterwards.
 4. **Keep working** through lost signal, a restart and a slow phone.
-5. **Keep records private to the farm**, and let a second authorised phone read what was received.
+5. **Share one herd between two people**, and keep it private to the farm. See [two people, one herd](#two-people-one-herd).
 6. **Show what is left to do** before the cattle leave.
 7. **Finish the spreadsheet** in one agreed layout, with nothing typed twice.
 
 [Product experience](../../product-experience.md#mvp--one-complete-working-day) tracks each of these against what the app does today.
+
+## Two people, one herd
+
+**Proposed.** Both people see the same cattle and results, and either can run a session. One person records in a session at a time. They can take over from each other between animals or run separate sessions in different camps.
+
+| Moment | What happens |
+| --- | --- |
+| Joining | One person sets up the farm and invites the other, who signs in with their own account. |
+| Before leaving signal | Each phone downloads the herd and shows **Ready without signal** with the time of the last update. |
+| Recording without signal | Every result is saved on that phone under the name of the person signed in. The other phone cannot see it yet and says how old its information is. |
+| Back in signal | Both phones send and receive by themselves. Each result shows who recorded it. |
+| Taking over a session | The first person taps **Hand over** while both phones have signal. Everything saved is sent first, then the other phone continues with what is left. Without signal, the session stays on the phone that started it. |
+| Same cattle in two sessions | With signal, the app warns before a second open session with the same animals and activity. Without signal it cannot know, so agree who does which camp before leaving. |
+| Two results for one animal | Keep both and ask a person to check. Never drop one or count two doses as one without asking. |
+| Correcting | Each person can correct a result with a reason. The original and both names stay visible. |
+
+**Poor signal is the hard part.** Two phones without signal cannot warn each other. Both could show 0017 as not yet vaccinated and the animal could get two doses. No app can prevent that without a connection between the phones, so one recorder per session is the safe start.
+
+**If both want to record in the same session.** The next step would be one activity per person, for example one weighs and the other vaccinates. Two phones then never record the same job for the same animal. That needs both to join in signal first. Anyone recording anything on either phone is the riskiest option and stays on the [later list](../../product-experience.md#nice-to-haves). Either change needs a new decision to replace [decision 0008](../../../adr/0008-single-recorder.md).
+
+### What the app does today
+
+| Needed | Today |
+| --- | --- |
+| Two sign-ins on one farm | Not possible. Each farm belongs to one sign-in. |
+| Results on both phones | Not possible. Activity results stay on the phone that recorded them. |
+| Two phones without signal that match afterwards | Proven only in a [separate experiment](../../../architecture/sync.md) with two simulated phones and invented results. The app does not use it yet. |
+| Passing a session on | Not possible. |
+
+This is the largest piece of building in the field MVP. The [business account](../../../adr/0002-business-account.md) already allows for it, so the agreed design does not have to change.
 
 ## Activities
 
@@ -38,7 +68,7 @@ One commercial beef farm that has agreed to take part. The person at the crush r
 
 ## What it leaves out
 
-Several people recording in the same session, store release, billing, full breeding management, forecasts, scales and readers, and moving the farm's whole register into StockMan. See the [trial boundaries](../../../product/prd.md#trial-boundaries).
+Two people recording in the same session at the same moment, store release, billing, full breeding management, forecasts, scales and readers, and moving the farm's whole register into StockMan. See the [trial boundaries](../../../product/prd.md#trial-boundaries).
 
 ## Before it starts
 
@@ -54,8 +84,11 @@ Every row reconciles, nothing was retyped, the seven trial stories and the [fiel
 
 ## To decide
 
-- Which farm, which working day and which spreadsheet layout?
-- How does the app get onto the farm's phone?
+- Do both people ever write results down at the same moment, or does one always write?
+- Who sets up the farm and may remove the other person? Suggested: the farm's owner, with equal rights for both in everything else.
+- Which phones do they have, and where on the farm is there signal?
+- Which working day and which spreadsheet layout?
+- How does the app get onto the two phones?
 - Who may correct a weight during a session and after it closes?
 - How long may a phone work without signal before it must check access again?
 

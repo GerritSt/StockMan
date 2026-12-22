@@ -13,8 +13,8 @@ updated: 2026-12-22
 | Step | Who and where | Cattle | What it proves |
 | --- | --- | --- | --- |
 | 1 · Safety | Founders, at a desk with two phones | Invented | No record is lost, duplicated, wrong or visible to another farm. |
-| 2 · Practice | The farmer, with a founder watching | Invented | The farmer can do the whole job before it matters. |
-| 3 · Real day | The farmer at the crush, with a founder present | Real | The result matches the farm's own register. |
+| 2 · Practice | Both people from the farm, with Gerrit watching | Invented | They can do the whole job together before it matters. |
+| 3 · Real day | Both people at the crush, with Gerrit present | Real | The result matches the farm's own register. |
 
 ## Step 1 · Safety with invented cattle
 
@@ -23,12 +23,20 @@ Run the [seven trial stories](../../../product/prd.md) and the first three rows 
 - **Access.** Log in, change a permission, remove a person and check that they lose access.
 - **Interruption.** No signal, slow storage, a lost server reply and a rejected upload.
 - **Vaccine expiry.** The date is recorded with product and batch and appears in the workbook.
-- **Second phone.** An authorised phone reads received results. It cannot record in the same active session.
+- **Two people, one herd.** Use two phones with two sign-ins on one farm.
+  - Record on both without signal, in different camps. Restart both. Reconnect one, then the other. Both phones and the server show every result once, with the right name.
+  - Hand over a half-finished session in signal. The other phone shows the same work left and the first can no longer record in it. Try the same without signal and check that it is refused with a clear reason.
+  - Put 0017 in two sessions without signal and confirm a dose on both. After reconnecting, both doses are kept and someone is asked to check.
+  - Remove one person. Their phone loses the herd once it connects, and their earlier results keep their name.
 - **Installation.** Verify the package identity, signing and separate backend. Install, then update while work is still waiting to upload.
 
 ## Step 2 · Practice with the farmer
 
-Use the [worked session](../../../product/field-decisions.md). Let the farmer go from list to workbook without prompting. Note every place they stop. Set the timing targets with them now.
+Use the [worked session](../../../product/field-decisions.md). Let the farmer go from list to workbook without prompting. Note every place they stop. Set the timing targets with them now. Then let the second person take over halfway and check the result on their own phone.
+
+Watch who writes and when. If both need to record at the same moment, stop here and decide on one activity per person before the real day.
+
+**Ignus knows the app.** He helped design it, so success in his hands says little about a new farmer. Judge how easy it is by the other person, who has not worked on it.
 
 ## Step 3 · One real day
 
