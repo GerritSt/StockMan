@@ -1,10 +1,10 @@
 {
   "stage": "alpha",
   "version": "1.0.0",
-  "phase": "design",
+  "phase": "build",
   "goal": "Gerrit and Ignus rehearse one complete cattle session offline on an internal Demo phone with invented records.",
-  "decision": "Changed design being recorded. Gerrit asked for the agreed look and the missing Alpha screens before the phone test on 22 December 2026.",
-  "approved": null,
+  "decision": "Gerrit, 22 December 2026, after asking why Alpha does not look like the design, said \"yes\" to building the agreed look and the missing screens before the phone test. That covers the look, list marks, bottle read-back, clearer corrections, fixed job order and finish first. The updated code design and three tasks carry this out. He had approved the first three tasks with \"Build it\" the same day.",
+  "approved": "be4b240e175ad53c82f1e1a8525f040e27a64dec",
   "codeDesign": "docs/plans/stages/1-alpha/alpha-code-design.md",
   "questions": [],
   "checks": [
