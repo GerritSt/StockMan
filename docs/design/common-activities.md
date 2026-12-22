@@ -65,9 +65,9 @@ Seven jobs happen animal by animal in a session. Ten open straight from Activiti
 
 ## The look
 
-The header, icon bar and colours come from Gerrit's original home page on the `dev` branch: StockMan in bold green on cream and one search icon. They follow the proposed [Simple look](https://github.com/GerritSt/StockMan/blob/claude/project-thread-czaa7z/docs/design/brief.md#simple-look), with one correction.
+The header, icon bar and colours come from Gerrit's original home page on the `dev` branch: StockMan in bold green on cream and one search icon. They follow the proposed [Simple look](https://github.com/GerritSt/StockMan/blob/claude/project-thread-czaa7z/docs/design/brief.md#simple-look).
 
-**Changed after Gerrit's comment on 22 December 2026.** He said it was no longer evident what was happening on the screens. Now the title says what the page does, every group of choices has its question above it, every number says what it counts and each history entry starts with the job. A Save that cannot be used yet lists what is still needed. The five icons at the bottom have their names. Gerrit has not reviewed this version.
+**Changed after Gerrit's comment on 22 December 2026.** He said it was no longer evident what was happening on the screens. Now the title names the task, a small line gives place and progress, every group and number has a heading, and each history entry starts with the job. A button that cannot be used yet names what is missing. Skipped work is never counted as done. The five icons at the bottom have their names, which the simple look does not ask for. Gerrit has not reviewed this version.
 
 ## Not settled
 
@@ -80,4 +80,4 @@ The header, icon bar and colours come from Gerrit's original home page on the `d
 
 ## Checked
 
-65 checks in Chromium at 360 by 740 pixels on 22 December 2026 passed. They covered every job in the study, twins, a duplicate and a similar tag, an abattoir sale with an active date, a short count, undo and an expired bottle. Nothing was tested on a phone or by a farmer.
+69 checks in Chromium at 360 by 740 pixels on 22 December 2026 passed. They covered every job in the study, twins, a duplicate and a similar tag, an abattoir sale with an active date, a short count, undo and an expired bottle. Nothing was tested on a phone or by a farmer.
