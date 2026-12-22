@@ -8,9 +8,11 @@ updated: 2026-12-22
 
 # What to build for Alpha
 
-**Chosen by Gerrit on 22 December 2026:** group 1 first, with the eight checks as written. He approved the [code design](alpha-code-design.md) and tasks the same day. **Group 1 was built the same day** and is waiting for the phone test. The tables below show the app before that work. They compare it with the [agreed Alpha design](../../../design/brief.md) at [cf6632b](https://github.com/GerritSt/StockMan/tree/cf6632b).
+**Chosen by Gerrit on 22 December 2026:** group 1 first, with the eight checks as written. He approved the [code design](alpha-code-design.md) and tasks the same day. **Group 1 was built the same day.**
 
-**Order.** Build group 1, then put the app on the phone. The app fails one of the eight checks today, and one screen repairs it.
+**Changed by Gerrit later that day.** He saw that the app did not look like the agreed design. He said yes to building the look and the first six rows of group 2 before the phone test. This list had compared behaviour and missed the look. Home, session editing and custom activities with several fields still wait. The tables below show the app before that work. They compare it with the [agreed Alpha design](../../../design/brief.md) at [cf6632b](https://github.com/GerritSt/StockMan/tree/cf6632b).
+
+**First order.** Build group 1, then put the app on the phone. The app failed one of the eight checks then, and one screen repaired it.
 
 ## Where the app stands
 
@@ -43,6 +45,7 @@ Farmer value is a judgement. No farmer has tried these yet.
 
 | Work | Farmer value | Difficulty |
 | --- | --- | --- |
+| The look: colours, StockMan header, ear tags and a large weight box | High. It is what was agreed, and the tag is easier to recognise. | Medium |
 | Read the bottle back in large type before Start, with a tick | High. One typing mistake reaches every animal. | Small |
 | Marks and words for every job in the list, outstanding cattle first, skipped cattle counted apart | High with a long list | Small |
 | Correct shows the old and new value, and Do now on a skipped job | Medium. The app can already correct both, with a reason. | Small |
@@ -52,7 +55,7 @@ Farmer value is a judgement. No farmer has tried these yet.
 | Edit or discard an open session | Medium | Large. Needs new kinds of saved record and tests that older sessions still open. |
 | Custom activity with several fields | Medium | Large. Changes the form and result formats. |
 
-The first five fit in one follow-up. They touch the same screen as the animal page, so they come after it.
+The first six are now in the build, in three tasks: [look and animal page](../../../../tasks/2026-12-22-agreed-look.md), [cattle list and finish](../../../../tasks/2026-12-22-cattle-list-finish.md) and [three setup steps](../../../../tasks/2026-12-22-three-step-setup.md).
 
 ## 3 · After Alpha
 
@@ -60,6 +63,6 @@ Printing and Word come straight after. The expiry date and its warning come with
 
 ## The trade-off
 
-A changed app needs all eight checks again. Building the follow-up first saves one repeat of the rehearsal but delays the first one. Testing first shows which of these screens Gerrit and Ignus really miss.
+A changed app needs all eight checks again. Building the follow-up first saves one repeat of the rehearsal but delays the first one. Gerrit chose this.
 
 Back to [what Alpha is](alpha.md) or [how it is tested](alpha-testing.md).

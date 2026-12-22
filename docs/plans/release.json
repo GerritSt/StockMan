@@ -1,10 +1,10 @@
 {
   "stage": "alpha",
   "version": "1.0.0",
-  "phase": "test",
+  "phase": "design",
   "goal": "Gerrit and Ignus rehearse one complete cattle session offline on an internal Demo phone with invented records.",
-  "decision": "Gerrit, 22 December 2026, chose \"Build it\" for the design, the Alpha code design and its three tasks: animal page, exact weight on Save, restart and export test.",
-  "approved": "b45d11330879b57eacac402c4fbbeeb54e3c567d",
+  "decision": "Changed design being recorded. Gerrit asked for the agreed look and the missing Alpha screens before the phone test on 22 December 2026.",
+  "approved": null,
   "codeDesign": "docs/plans/stages/1-alpha/alpha-code-design.md",
   "questions": [],
   "checks": [
@@ -58,13 +58,21 @@
     {
       "task": "2026-12-21-restart-export-proof",
       "check": "A8"
+    },
+    {
+      "task": "2026-12-22-agreed-look",
+      "check": "A3"
+    },
+    {
+      "task": "2026-12-22-cattle-list-finish",
+      "check": "A6"
+    },
+    {
+      "task": "2026-12-22-three-step-setup",
+      "check": "A1"
     }
   ],
   "blockers": [],
-  "candidate": {
-    "commit": "e8b129ed6b294074d144917c24673d55109f550b",
-    "build": "demo-1.0.0-alpha.1-2",
-    "structure": "Matches the code design. No difference breaks a check. See docs/releases/v1.0.0-alpha.1.md."
-  },
+  "candidate": null,
   "results": []
 }
