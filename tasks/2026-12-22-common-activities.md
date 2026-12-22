@@ -13,3 +13,5 @@ from: Gerrit asked for all the common activities to be ready on 22 December 2026
 Evidence: 63 browser checks at phone size passed. Not tried on a phone or by a farmer.
 
 Next: Gerrit chooses which jobs the first farm version has. Then update the stage pages.
+
+**Do not merge yet.** While Alpha is in Test, `node tools/check-project.mjs` stops on any change outside the release record, handoff and hub. It therefore fails on this branch, as intended. Merge after the Alpha test ends or Gerrit reopens the build.
