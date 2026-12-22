@@ -65,17 +65,17 @@ Seven jobs happen animal by animal in a session. Ten open straight from Activiti
 
 ## The look
 
-The header, icon bar and colours come from Gerrit's original home page on the `dev` branch: StockMan in bold green on cream, one search icon and five icons without labels. Other pages have a back arrow and one word. There are no hint texts. The rules in the [design brief](brief.md) decide wherever this study differs.
+The header, icon bar and colours come from Gerrit's original home page on the `dev` branch: StockMan in bold green on cream, one search icon and five icons without labels. The pages follow the proposed [Simple look](https://github.com/GerritSt/StockMan/blob/claude/project-thread-czaa7z/docs/design/brief.md#simple-look), which Gerrit still has to review. One sentence stays on the sale page, because it says what the slaughter dates cannot know.
 
 ## Not settled
 
 - **Two people without signal.** Both could sell, move or tag the same animal. The two-phone plan covers results in a session. It needs a rule for changes to the herd before these jobs are built.
 - **Loading the spreadsheet again** must not bring back sold or dead cattle, or remove births and purchases recorded in the app.
 - **Correcting later.** Undo works only right after saving. A later correction should follow the agreed Correct with a reason. It is not drawn for these pages.
-- **Interruptions.** The study forgets everything on reload and does not draw a failed save. Its session leaves out the Alpha warning for unsaved values. The [Alpha design](brief.md) still decides both.
+- **Interruptions.** The study forgets everything on reload and does not draw a failed save. The [Alpha design](brief.md) still decides both.
 - **Groups.** The study treats Cows, Bulls and Young stock as groups under [decision 0004](../adr/0004-group-movements.md). The farm's real groups are unknown.
 - **Slaughter dates and medicine records** need checking with a vet before real use.
 
 ## Checked
 
-58 checks in Chromium at 360 by 740 pixels on 22 December 2026 passed. They covered every job in the study, twins, a duplicate and a similar tag, an abattoir sale with an active date, a short count, undo and an expired bottle. Nothing was tested on a phone or by a farmer.
+63 checks in Chromium at 360 by 740 pixels on 22 December 2026 passed. They covered every job in the study, twins, a duplicate and a similar tag, an abattoir sale with an active date, a short count, undo and an expired bottle. Nothing was tested on a phone or by a farmer.

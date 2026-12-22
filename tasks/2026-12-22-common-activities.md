@@ -10,6 +10,6 @@ from: Gerrit asked for all the common activities to be ready on 22 December 2026
 
 [The design](../docs/design/common-activities.md) proposes 17 jobs for the first farm version. The [study](../docs/design/mockups/common-activities.html) shows each one. Design only. No app code, release check or agreed stage changes.
 
-Evidence: 58 browser checks at phone size passed. Not tried on a phone or by a farmer.
+Evidence: 63 browser checks at phone size passed. Not tried on a phone or by a farmer.
 
-Next: Gerrit chooses which jobs the first farm version has. Then update the stage pages and match the study to the simpler look in the design brief.
+Next: Gerrit chooses which jobs the first farm version has. Then update the stage pages.

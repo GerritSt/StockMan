@@ -25,7 +25,9 @@ aside p{color:var(--dim);font-size:14px;margin:22px 0 0}
 #bar{display:flex;align-items:center;gap:6px;min-height:58px;padding:6px 8px 6px 18px}
 #bar h1{flex:1;font-size:25px;font-weight:700;color:var(--deep);margin:0;letter-spacing:-.3px}
 #bar.sub{padding-left:6px}
-#bar.sub h1{font-size:20px}
+#bar.sub h1{flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar .push{flex:1}#bar .kind{font-size:14px;color:var(--dim);padding-right:12px;text-align:right}
+#bar .hue{width:18px;height:22px;margin-left:5px;flex:none;background:#80acbf;clip-path:polygon(0 26%,28% 0,72% 0,100% 26%,100% 100%,0 100%)}#bar .yellow{background:#e2b93d}#bar .green{background:#8fae67}
 .ic{width:48px;height:48px;display:grid;place-items:center;color:var(--deep);border-radius:50%}
 .ic:hover{background:#35442212}
 #view{flex:1;overflow-y:auto;padding:4px 16px 20px}
@@ -63,6 +65,7 @@ small{color:var(--dim);font-size:14px}
 h2.h{font-size:16px;margin:18px 0 8px;color:var(--deep)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
 .chips button{min-height:50px;padding:8px 17px;border-radius:25px;background:var(--paper);border:1.5px solid #b9ad8d;font-weight:600;text-align:center;flex:0 0 auto}
+.chips.why{display:grid;grid-template-columns:1fr 1fr}
 .chips [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
 .f{display:block;margin:14px 0 0;font-weight:650;color:var(--deep)}
 .f input,.f select,.big{display:block;width:100%;min-height:54px;border:1.5px solid #b9ad8d;border-radius:14px;background:#fff;padding:8px 14px;margin-top:6px;font-weight:400;color:var(--ink);font-size:18px}
@@ -94,6 +97,7 @@ h2.h{font-size:16px;margin:18px 0 8px;color:var(--deep)}
 .tap:active{background:var(--leaf)}
 .read{background:#fff;border:2px solid var(--leaf);border-radius:16px;padding:14px 16px;margin:0 0 14px}
 .read b{display:block;font-size:25px;line-height:1.25;margin-bottom:6px;overflow-wrap:anywhere}
+.pairs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;align-items:baseline}.pairs b{margin:0;font-size:23px}
 .tick{display:flex;align-items:center;gap:14px;min-height:60px;width:100%;font-weight:650;font-size:17px}
 .box{width:30px;height:30px;border-radius:9px;border:2px solid #8c8469;display:grid;place-items:center;flex:none;color:transparent}
 [aria-pressed=true]>.box{background:var(--deep);border-color:var(--deep);color:#fff}
@@ -172,6 +176,7 @@ const n2=x=>{const v=String(x??'').trim().replace(',','.');return /^\d{1,6}(\.\d
 const some=(n,w)=>n+' '+w+(n===1||w==='cattle'?'':'s');
 // ---- pieces
 const badge=a=>`<span class="tag ${a.tag?a.colour:'none'}">${esc(a.tag||'–')}</span>`;
+const hue=a=>`<span class="hue ${a.colour}" role="img" aria-label="${a.colour} tag"></span><span class="push"></span><span class="kind">${esc(a.kind)}</span>`;
 const place=a=>a.group+' · '+st.groups[a.group];
 const flags=a=>[a.left&&`${a.left[0]} ${nice(a.left[1])}`,a.missing&&'Missing since '+nice(a.missing).toLowerCase().replace(/ [a-z]/,x=>x.toUpperCase()),held(a)&&'No slaughter until '+nice(a.hold),a.due&&'In calf'+(a.due==='unknown'?'':' · due '+a.due)].filter(Boolean);
 const row=(a,end='',to='animal:'+a.id,extra='')=>`<button class="item ${a.left?'gone':''}" data-to="${to}" ${extra}>${badge(a)}<span><b>${esc(a.kind)}</b>${flags(a).length?`<small class="${a.left?'':'warn'}">${flags(a)[0]}</small>`:`<small>${esc(place(a))}</small>`}</span>${end}</button>`;
@@ -213,9 +218,9 @@ const pages={
   ${st.due.length?head('Due')+`<div class="list">${st.due.map((d,i)=>row(by(d.id),`<small>${esc(d.what)}<br>${nice(d.on)}</small>`,'follow:'+i)).join('')}</div>`:''}`}},
  log:{tab:2,body:()=>st.log.length?`<div class="list">${st.log.map(l=>`<div class="item ${l.undone?'undone':''}">${ic(l.icon)}<span><b>${esc(l.tag)}</b><small>${esc(l.text)}</small></span><small>${nice(l.date)}</small></div>`).join('')}</div>`:'<div class="done1"><p>Nothing recorded yet</p></div>'},
  stats:{tab:3,body:()=>'<div class="done1"><p>Not part of this study</p></div>'},me:{tab:4,body:()=>'<div class="done1"><p>Not part of this study</p></div>'},
- animal:{title:()=>'',right:()=>by(+arg()).left?'':`<button class="ic" data-to="more:${arg()}" aria-label="Record">${ic('plus')}</button>`,body(){
+ animal:{of:1,title:()=>name(by(+arg())),right:()=>by(+arg()).left?'':`<button class="ic" data-to="more:${arg()}" aria-label="Record">${ic('plus')}</button>`,body(){
   const a=by(+arg());
-  return `<div class="who">${badge(a)}<span><b>${esc(a.kind)}</b><small>${esc(place(a))}</small></span></div>
+  return `<h2 class="h" style="margin-top:4px">${esc(place(a))}</h2>
   ${flags(a).length?`<div class="list">${flags(a).map(x=>`<div class="warn">${esc(x)}</div>`).join('')}</div>`:''}
   ${a.missing&&!a.left?`<button class="go soft" data-do="found" style="margin-bottom:16px">Found</button>`:''}
   <div class="list">${a.log.map(l=>`<div class="item">${ic(l[0])}<span><b>${esc(l[1])}</b></span><small>${nice(l[2])}</small></div>`).join('')||'<div><small>No records</small></div>'}</div>`}},
@@ -254,11 +259,11 @@ const pages={
   save(){const ok=F.jobs.length&&F.group,dose=F.jobs.some(k=>['deworm','vaccinate'].includes(k));return ['Next',ok,()=>{if(dose)push('bottles');else begin()}]}},
  bottles:{title:()=>'Bottles',keep:1,body:()=>[['vaccinate','v'],['deworm','d']].filter(([k])=>F.jobs.includes(k)).map(([k,p])=>`<div class="card"><header><b>${label(k)}</b></header>${field(p+'product','Product')}<div class="two">${field(p+'batch','Batch')}<label class="f">Expiry<input type="month" id="f-${p}exp" data-f="${p}exp" value="${esc(F[p+'exp'])}"></label></div>${k==='deworm'?`<div class="two">${field('dml','Dose (ml)','number')}${field('ddays','No slaughter for (days)','number')}</div>`:''}</div>`).join(''),
   save(){const has=p=>['product','batch','exp'].every(x=>F[p+x]?.trim()),ok=(!F.jobs.includes('vaccinate')||has('v'))&&(!F.jobs.includes('deworm')||has('d')&&n2(F.dml)>0&&Number.isInteger(n2(F.ddays)));return ['Next',ok,()=>push('compare')]}},
- compare:{title:()=>'Same as the bottle?',keep:1,body:()=>[['vaccinate','v'],['deworm','d']].filter(([k])=>F.jobs.includes(k)).map(([k,p])=>`<div class="read"><small>${label(k)}</small><b>${esc(F[p+'product'])}</b><small>Batch</small><b>${esc(F[p+'batch'])}</b><small>Expiry</small><b>${esc(exp(F[p+'exp']))}</b>${late(F[p+'exp'])?'<span class="warn">Expired. Check with your vet.</span><br>':''}${k==='deworm'?`<small>Dose</small><b>${n2(F.dml)} ml</b><small>No slaughter for</small><b>${some(n2(F.ddays),'day')}</b>`:''}<button class="tick" data-toggle="ok${p}" aria-pressed="${!!F['ok'+p]}">${box}Same</button></div>`).join(''),
+ compare:{title:()=>'Same as the bottle?',keep:1,body:()=>[['vaccinate','v'],['deworm','d']].filter(([k])=>F.jobs.includes(k)).map(([k,p])=>`<div class="read"><h2 class="h" style="margin-top:0">${label(k)}</h2><div class="pairs"><small>Product</small><b>${esc(F[p+'product'])}</b><small>Batch</small><b>${esc(F[p+'batch'])}</b><small>Expiry</small><b>${esc(exp(F[p+'exp']))}</b>${k==='deworm'?`<small>Dose</small><b>${n2(F.dml)} ml</b><small>No slaughter</small><b>${some(n2(F.ddays),'day')}</b>`:''}</div>${late(F[p+'exp'])?'<div class="note"><b>Expired. Check with your vet.</b></div>':''}<button class="tick" data-toggle="ok${p}" aria-pressed="${!!F['ok'+p]}">${box}Same</button></div>`).join(''),
   save(){return [`Start with ${active(F.group).length} cattle`,(!F.jobs.includes('vaccinate')||F.okv)&&(!F.jobs.includes('deworm')||F.okd),begin]}},
  slist:{title:()=>st.session.group,body(){const s=st.session,o=open(s),d=s.ids.filter(i=>!o.includes(i)),r=i=>{const a=by(i),k=todo(s,a).length;return row(a,k?`<b>${k}</b>`:`<span class="dot">${ic('check')}</span>`,'sanimal:'+i)};return (o.length?`<div class="list">${o.map(r).join('')}</div>`:'')+(d.length?`<div class="list">${d.map(r).join('')}</div>`:'')},
   save(){const o=open(st.session);return o.length?null:['Finish session',true,()=>{const s=st.session;st.session=null;undo=null;stack=[['activities'],['done','Session finished',some(s.ids.length,'cattle')]];draw()}]}},
- sanimal:{title:()=>'',body(){const s=st.session,a=by(+arg());return `<div class="who">${badge(a)}<span><b>${esc(a.kind)}</b><small>${esc(place(a))}</small></span></div>`+jobsFor(s,a).map(k=>{
+ sanimal:{of:1,title:()=>name(by(+arg())),body(){const s=st.session,a=by(+arg());return jobsFor(s,a).map(k=>{
    const r=s.r[a.id]?.[k];
    if(r)return `<div class="card done"><span class="dot ${r.skip?'skip':''}">${ic(r.skip?'minus':'check')}</span><span class="grow"><b>${label(k)}</b><br><small>${esc(r.skip?'Skipped · '+r.skip:r.text)}</small></span>${k==='tag'&&!r.skip&&r.text!=='Tag readable'?`<button class="text" data-new="newtag" data-id="${a.id}">New tag</button>`:''}</div>`;
    const top=`<header><b>${label(k)}</b><button class="text" data-to="skip:${a.id}:${k}" aria-label="Skip ${label(k)}">Skip</button></header>`,sv=saveJob(k,a);
@@ -266,9 +271,9 @@ const pages={
    const inner=k==='weigh'?`<input class="big kg" id="f-kg" data-f="kg" aria-label="Weight in kg" inputmode="decimal" placeholder="kg" value="${esc(F.kg)}" autocomplete="off">`:k==='condition'?`<div class="score">${[1,2,3,4,5].map(n=>`<button data-set="condition" data-v="${n}" aria-pressed="${F.condition===String(n)}">${n}</button>`).join('')}</div><div class="ends"><small>Thin</small><small>Fat</small></div>`:k==='tag'?chips('tagstate',['Readable','Damaged','Missing']):k==='pregnancy'?chips('preg',['Pregnant','Not pregnant','Unsure'])+(F.preg==='Pregnant'?`<label class="f">Due, if known<select id="f-calving" data-f="calving"><option value=""></option>${Array.from({length:10},(_,i)=>`<option ${F.calving===month(i)?'selected':''}>${month(i)}</option>`).join('')}</select></label>`:''):chips('part',['Hooves','Eyes','Udder','Skin','Other'])+chips('look',['OK','Check again'])+field('inote','Note, if any');
    return `<div class="card">${top}${inner}<button class="go" data-savejob="${k}" ${sv?'':'disabled'}>${sv?'Save '+esc(sv.say)+' for '+esc(name(a)):'Save'}</button></div>`}).join('')},
   foot(){return `<button class="go ${todo(st.session,by(+arg())).length?'soft':''}" data-to="slist">Next animal</button>`}},
- dose:{title:()=>label(arg(2)),body(){const a=by(+arg()),b=st.session.b,p=arg(2)==='deworm'?'d':'v';return `<div class="who">${badge(a)}<span><b>${esc(a.kind)}</b><small>${esc(place(a))}</small></span></div><div class="read"><b>${esc(b[p+'product'])}</b><small>Batch ${esc(b[p+'batch'])} · Expiry ${esc(exp(b[p+'exp']))}</small>${late(b[p+'exp'])?'<br><span class="warn">Expired</span>':''}</div>${p==='d'?field('ml','Dose (ml)','number'):''}<button class="text mid" data-to="skip:${a.id}:${arg(2)}">Skip</button>`},init:()=>({ml:st.session.b.dml}),
-  save(){const a=by(+arg()),k=arg(2),b=st.session.b,ml=n2(F.ml),ok=k!=='deworm'||ml>0;return [ok?`Confirm ${k==='deworm'?ml+' ml':'1 dose'} for ${name(a)}`:'Confirm',ok,()=>keepJob(a,k,k==='deworm'?{text:b.dproduct+' '+ml+' ml'}:{text:b.vproduct+' · '+b.vbatch},()=>{if(k==='deworm')setHold(a,day(0),n2(b.ddays))})]}},
- skip:{title:()=>'Skip '+label(arg(2)).toLowerCase(),body:()=>chips('reason',['Needs review','Animal absent']),save(){const a=by(+arg());return [F.reason?'Save skip for '+name(a):'Save',!!F.reason,()=>keepJob(a,arg(2),{skip:F.reason})]}}
+ dose:{of:1,title:()=>name(by(+arg())),body(){const a=by(+arg()),b=st.session.b,p=arg(2)==='deworm'?'d':'v';return `<h2 class="h" style="margin-top:4px">${label(arg(2))}</h2><div class="read pairs"><small>Product</small><b>${esc(b[p+'product'])}</b><small>Batch</small><b>${esc(b[p+'batch'])}</b><small>Expiry</small><b>${esc(exp(b[p+'exp']))}</b></div>${late(b[p+'exp'])?'<div class="note" style="margin:0"><b>Expired. Check with your vet.</b></div>':''}${p==='d'?field('ml','Dose (ml)','number'):''}<button class="text mid" data-to="skip:${a.id}:${arg(2)}">Skip</button>`},init:()=>({ml:st.session.b.dml}),
+  save(){const a=by(+arg()),k=arg(2),b=st.session.b,ml=n2(F.ml),ok=k!=='deworm'||ml>0;return [ok?`${k==='deworm'?ml+' ml':'1 dose'} given to ${name(a)}`:'Save',ok,()=>keepJob(a,k,k==='deworm'?{text:b.dproduct+' '+ml+' ml'}:{text:b.vproduct+' · '+b.vbatch},()=>{if(k==='deworm')setHold(a,day(0),n2(b.ddays))})]}},
+ skip:{of:1,title:()=>name(by(+arg())),body:()=>`<h2 class="h" style="margin-top:4px">Skip ${label(arg(2)).toLowerCase()}</h2>`+chips('reason',['Needs review','Animal absent']).replace('chips','chips why'),save(){const a=by(+arg());return [F.reason?'Skip '+label(arg(2)).toLowerCase()+' for '+name(a):'Save',!!F.reason,()=>keepJob(a,arg(2),{skip:F.reason})]}}
 };
 const exp=m=>m?new Date(m+'-02').toLocaleDateString('en-GB',{month:'short',year:'numeric'}):'';
 const late=m=>m&&m<day(0).slice(0,7);
@@ -283,6 +288,7 @@ function saveJob(k,a){
  if(k==='pregnancy')return F.preg?{say:F.preg.toLowerCase(),text:F.preg+(F.preg==='Pregnant'&&F.calving?' · due '+F.calving:''),keys:['preg','calving'],also:()=>{a.due=F.preg==='Pregnant'?F.calving||'unknown':null}}:null;
  return F.part&&F.look?{say:F.part.toLowerCase()+' '+(F.look==='OK'?'OK':'check'),text:F.part+' · '+F.look+(F.inote?' · '+F.inote:''),keys:['part','look','inote']}:null;
 }
+const typed=()=>[['weigh','kg'],['tag','tagstate'],['condition','condition'],['pregnancy','preg'],['inspect','part'],['inspect','look'],['inspect','inote']].filter(x=>F[x[1]]).map(x=>x[0]).filter((x,i,a)=>a.indexOf(x)===i);
 function keepJob(a,k,r,also){
  const s=st.session;if(!s||s.r[a.id]?.[k])return;
  (s.r[a.id]??={})[k]=r;also?.();
@@ -305,7 +311,7 @@ function tab(t){stack=[[t]];kept=[];F={};query='';draw()}
 function draw(scroll=0){
  const [p]=stack.at(-1),d=pages[p],isTab=d.tab!==undefined;
  $('bar').className=isTab?'':'sub';
- $('bar').innerHTML=isTab?`<h1>StockMan</h1><button class="ic" data-do="find" aria-label="Find an animal">${ic('search')}</button>`:p==='done'?'<h1></h1>':`<button class="ic" data-do="back" aria-label="Back">${ic('back')}</button><h1>${esc(d.title())}</h1>${d.right?.()??''}`;
+ $('bar').innerHTML=isTab?`<h1>StockMan</h1><button class="ic" data-do="find" aria-label="Find an animal">${ic('search')}</button>`:p==='done'?'<h1></h1>':`<button class="ic" data-do="back" aria-label="Back">${ic('back')}</button><h1>${esc(d.title())}</h1>${d.of?hue(by(+arg())):'<span class="push"></span>'}${d.right?.()??''}`;
  $('view').innerHTML=d.body();$('view').scrollTop=scroll;
  $('nav').innerHTML=['home:herd:My herd','list:activities:Activities','log:log:Change log','stats:stats:Stats','me:me:Profile'].map((x,i)=>{const [icn,to,l]=x.split(':');return `<button data-tab="${to}" aria-label="${l}" ${(d.tab??pages[stack[0][0]].tab)===i?'aria-current="page"':''}>${ic(icn)}</button>`}).join('');
  $('nav').hidden=!isTab;$('nav').style.display=isTab?'':'none';
@@ -324,6 +330,8 @@ $('phone').onclick=e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const x=b.dataset,y=$('view').scrollTop,again=()=>draw(y);
  if(b.id==='save'){if(Date.now()-lastTap<400)return;lastTap=Date.now();pages[stack.at(-1)[0]].save()[2]();return}
+ if((x.do==='back'||x.to==='slist')&&stack.at(-1)[0]==='sanimal'&&typed().length&&!$('leave')){
+  $('foot').insertAdjacentHTML('afterbegin',`<div class="note" id="leave" role="alert" style="margin:0 0 10px"><b>${typed().map(label).join(' and ')} not saved</b><br><button class="text" data-do="leave">Leave without saving</button></div>`);return}
  if(x.tab)return tab(x.tab);
  if(x.set){F[x.set]=F[x.set]===x.v?'':x.v;
   if(x.set==='group'&&stack.at(-1)[0]==='dip'){F.group=x.v;F.ids=active(x.v).map(a=>a.id)}
@@ -340,7 +348,7 @@ $('phone').onclick=e=>{
  if(x.savejob){if(Date.now()-lastTap<400)return;const a=by(+arg()),r=saveJob(x.savejob,a);if(!r)return;lastTap=Date.now();const s=st.session;r.also?.();for(const k of r.keys)delete F[k];(s.r[a.id]??={})[x.savejob]={text:r.text};a.log.unshift([x.savejob,r.text,day(0)]);st.log.unshift({icon:x.savejob,tag:name(a),text:r.text,date:day(0)});return again()}
  if(x.new){const id=+x.id||null;push(x.new);if(id){F.id=id;F.ids=x.new==='sell'?[id]:F.ids}if(x.camp)F.camp=x.camp;return draw()}
  if(x.to){if(x.to==='activities')return tab('activities');if(x.to==='slist'&&stack.some(s=>s[0]==='slist')){while(stack.at(-1)[0]!=='slist')back(true);return draw()}return push(x.to)}
- ({back,find(){stack=[['herd','find']];kept=[];F={};query='';draw();$('find').focus()},twin(){F.calves.push({sex:'',tag:'',dead:false});again()},
+ ({back,leave(){F={};while(stack.at(-1)[0]!=='slist')back(true);draw()},find(){stack=[['herd','find']];kept=[];F={};query='';draw();$('find').focus()},twin(){F.calves.push({sex:'',tag:'',dead:false});again()},
   tap(){F.n++;b.textContent=F.n;foot()},less(){F.n=Math.max(0,F.n-1);again()},
   add(){F.add.push({tag:F.tag.trim(),kind:F.kind});F.tag='';again();$('f-tag').focus()},
   found(){const a=by(+arg());a.missing=null;a.log.unshift(['check','Found',day(0)]);st.log.unshift({icon:'check',tag:name(a),text:'Found',date:day(0)});draw()},
