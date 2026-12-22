@@ -65,7 +65,9 @@ Seven jobs happen animal by animal in a session. Ten open straight from Activiti
 
 ## The look
 
-The header, icon bar and colours come from Gerrit's original home page on the `dev` branch: StockMan in bold green on cream, one search icon and five icons without labels. The pages follow the proposed [Simple look](https://github.com/GerritSt/StockMan/blob/claude/project-thread-czaa7z/docs/design/brief.md#simple-look), which Gerrit still has to review. One sentence stays on the sale page, because it says what the slaughter dates cannot know.
+The header, icon bar and colours come from Gerrit's original home page on the `dev` branch: StockMan in bold green on cream and one search icon. They follow the proposed [Simple look](https://github.com/GerritSt/StockMan/blob/claude/project-thread-czaa7z/docs/design/brief.md#simple-look), with one correction.
+
+**Changed after Gerrit's comment on 22 December 2026.** He said it was no longer evident what was happening on the screens. Now the title says what the page does, every group of choices has its question above it, every number says what it counts and each history entry starts with the job. A Save that cannot be used yet lists what is still needed. The five icons at the bottom have their names. Gerrit has not reviewed this version.
 
 ## Not settled
 
@@ -78,4 +80,4 @@ The header, icon bar and colours come from Gerrit's original home page on the `d
 
 ## Checked
 
-63 checks in Chromium at 360 by 740 pixels on 22 December 2026 passed. They covered every job in the study, twins, a duplicate and a similar tag, an abattoir sale with an active date, a short count, undo and an expired bottle. Nothing was tested on a phone or by a farmer.
+65 checks in Chromium at 360 by 740 pixels on 22 December 2026 passed. They covered every job in the study, twins, a duplicate and a similar tag, an abattoir sale with an active date, a short count, undo and an expired bottle. Nothing was tested on a phone or by a farmer.
