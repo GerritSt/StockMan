@@ -10,7 +10,7 @@ updated: 2026-12-22
 
 **Chosen by Gerrit on 22 December 2026:** group 1 first, with the eight checks as written. He approved the [code design](alpha-code-design.md) and tasks the same day. **Group 1 was built the same day.**
 
-**Changed by Gerrit later that day.** He saw that the app did not look like the agreed design. He said yes to building the look and the first six rows of group 2 before the phone test. This list had compared behaviour and missed the look. Home, session editing and custom activities with several fields still wait. The tables below show the app before that work. They compare it with the [agreed Alpha design](../../../design/brief.md) at [cf6632b](https://github.com/GerritSt/StockMan/tree/cf6632b).
+**Changed by Gerrit later that day.** He saw that the app did not look like the agreed design. He said yes to building the look and the first six rows of group 2 before the phone test. This list had compared behaviour and missed the look. That is built too, and the new version is ready to be tested. Home, session editing and custom activities with several fields still wait. The tables below show the app before that work. They compare it with the [agreed Alpha design](../../../design/brief.md) at [cf6632b](https://github.com/GerritSt/StockMan/tree/cf6632b).
 
 **First order.** Build group 1, then put the app on the phone. The app failed one of the eight checks then, and one screen repaired it.
 
@@ -55,7 +55,7 @@ Farmer value is a judgement. No farmer has tried these yet.
 | Edit or discard an open session | Medium | Large. Needs new kinds of saved record and tests that older sessions still open. |
 | Custom activity with several fields | Medium | Large. Changes the form and result formats. |
 
-The first six are now in the build, in three tasks: [look and animal page](../../../../tasks/2026-12-22-agreed-look.md), [cattle list and finish](../../../../tasks/2026-12-22-cattle-list-finish.md) and [three setup steps](../../../../tasks/2026-12-22-three-step-setup.md).
+**The first six are built**, in three tasks: [look and animal page](../../../../tasks/2026-12-22-agreed-look.md), [cattle list and finish](../../../../tasks/2026-12-22-cattle-list-finish.md) and [three setup steps](../../../../tasks/2026-12-22-three-step-setup.md).
 
 ## 3 · After Alpha
 

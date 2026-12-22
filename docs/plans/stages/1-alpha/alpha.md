@@ -10,7 +10,7 @@ updated: 2026-12-22
 
 **Can Gerrit and Ignus finish the job on one phone?** Alpha proves one complete cattle session, from a confirmed list to a checked workbook, with no signal and invented cattle.
 
-**Agreed on 21 December 2026.** The audience, the core job and what stays outside. **Agreed on 22 December 2026.** The eight checks stay as written, and the animal page is built first. He approved the code design and task plan the same day. The three tasks are built. Later that day he asked for the agreed look and the missing screens before the phone test.
+**Agreed on 21 December 2026.** The audience, the core job and what stays outside. **Agreed on 22 December 2026.** The eight checks stay as written, and the animal page is built first. He approved the code design and task plan the same day. The three tasks are built. Later that day he asked for the agreed look and the missing screens before the phone test. Those are built too. Testing the new version is next.
 
 ## Who it is for
 
@@ -48,7 +48,7 @@ Printing and Word, which follow straight after Alpha. The vaccine's expiry date,
 2. **Approved.** The [code design](alpha-code-design.md) settles how the app will be built for them.
 3. **Approved.** Three tasks: the [animal page](../../../../tasks/2026-12-22-animal-page.md), the [exact weight on Save](../../../../tasks/2026-12-21-weight-confirmation.md) and the [restart and export test](../../../../tasks/2026-12-21-restart-export-proof.md).
 4. **Done.** Gerrit said “Build it” for all three on 22 December 2026.
-5. **Added the same day.** The [agreed look](../../../../tasks/2026-12-22-agreed-look.md), the [cattle list and finish](../../../../tasks/2026-12-22-cattle-list-finish.md) and [three setup steps](../../../../tasks/2026-12-22-three-step-setup.md).
+5. **Done.** Added the same day: the [agreed look](../../../../tasks/2026-12-22-agreed-look.md), the [cattle list and finish](../../../../tasks/2026-12-22-cattle-list-finish.md) and [three setup steps](../../../../tasks/2026-12-22-three-step-setup.md).
 
 ## Done when
 
