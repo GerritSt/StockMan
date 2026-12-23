@@ -33,7 +33,7 @@ Ignus's family farm, once the family has agreed to take part. Two people use the
 | 1 | **Nothing is ever lost.** Every record is saved on the phone first, survives a restart and reaches the farm's account later. The account is backed up. | One lost record ends the trust. |
 | 2 | **[Quick and easy start](#quick-and-easy-start).** The farm's cattle go in from the records it already keeps. | If the start is slow, nobody gets to the first job. |
 | 3 | **One herd on two phones.** Two sign-ins, the same cattle and results, [one records and then hands over](#two-people-one-herd). | They work together. |
-| 4 | **Works without signal,** and shows what has not been sent yet. | Camps have poor signal. |
+| 4 | **Works without signal,** and shows what has not been sent yet. Back in signal, it says what the other person changed and asks when two records differ. | Camps have poor signal. |
 | 5 | **The herd list and animal card.** Find a tag and see its history. | Every job starts with the right animal. |
 | 6 | **[Groups that move between camps](#groups-and-camps).** Every animal is in a numbered group, and the whole group moves. | This is how the farm works. |
 | 7 | **Sessions in the new design.** Started from one or more groups. List and popup, several jobs, a dose confirmed on its own, corrections with a reason. | This is the work at the crush. |
@@ -147,7 +147,7 @@ Cattle without a group are still in the herd and its total. They have no camp un
 | Joining | One person sets up the farm and invites the other, who signs in with their own account. |
 | Before leaving signal | Each phone downloads the herd and shows **Ready without signal** with the time of the last update. |
 | Recording without signal | Every result is saved on that phone under the name of the person signed in. The other phone cannot see it yet and says how old its information is. |
-| Back in signal | Both phones send and receive by themselves. Each result shows who recorded it. |
+| Back in signal | Both phones send and receive by themselves. Each result shows who recorded it. A line says how many things the other person changed and whether one needs an answer. Gerrit [asked for this](../../../design/mockups/2026-12-23-no-signal-two-phones/README.md#result) on 23 December 2026. |
 | Taking over a session | The first person taps **Hand over** while both phones have signal. Everything saved is sent first, then the other phone continues with what is left. Without signal, the session stays on the phone that started it. |
 | Same cattle in two sessions | With signal, the app warns before a second open session with the same animals and activity. Without signal it cannot know, so agree who does which group before leaving. |
 | Two results for one animal | Keep both and ask a person to check. Never drop one or count two doses as one without asking. |
@@ -155,11 +155,11 @@ Cattle without a group are still in the herd and its total. They have no camp un
 
 **Poor signal is the hard part.** Two phones without signal cannot warn each other. Both could show 0017 as not yet vaccinated and the animal could get two doses. No app can prevent that without a connection between the phones, so one recorder per session is the safe start.
 
-**If both want to record in the same session.** The next step would be one activity per person, for example one weighs and the other vaccinates. Two phones then never record the same job for the same animal. That needs both to join in signal first. Anyone recording anything on either phone is the riskiest option and stays on the [later list](../../product-experience.md#nice-to-haves). Either change needs a new decision.
+**If both want to record in the same session.** On 23 December 2026 Gerrit [leaned to no](../../../design/mockups/2026-12-23-no-signal-two-phones/README.md#result), for now, because most farms have a single chute. He still has to confirm it. Later he wants a session that several people can join live, for example for inspections. The next step would be one activity per person, for example one weighs and the other vaccinates. Two phones then never record the same job for the same animal. That needs both to join in signal first. Anyone recording anything on either phone is the riskiest option and stays on the [later list](../../product-experience.md#nice-to-haves). Either change needs a new decision.
 
 ### When two phones change the herd
 
-**Proposed.** Births, purchases, sales, deaths, moves and new tags change which animals the farm has, or where they are. Without signal, both people could change the same animal. The rule is to keep both records and ask a person to choose. Never drop one silently and never let the last phone to connect win.
+**Proposed.** Gerrit tried it in a design round on 23 December 2026 and called it “quite good for this”. Births, purchases, sales, deaths, moves and new tags change which animals the farm has, or where they are. Without signal, both people could change the same animal. The rule is to keep both records and ask a person to choose. Never drop one silently and never let the last phone to connect win.
 
 | Both phones recorded | What the app does once they connect |
 | --- | --- |
@@ -229,7 +229,7 @@ The first farm's week meets [the goal](#the-goal), the repairs are out, and the 
 
 Gerrit takes the questions for Ignus to him in the new year, around 4 January 2027. Until then the assumptions above stand.
 
-- Do both people ever write results down at the same moment, or does one always write?
+- Does the farm have one chute, or do both people ever write results down at the same moment?
 - Who sets up the farm and may remove the other person? Suggested: the farm's owner, with equal rights for both in everything else.
 - Which phones do they have, and where on the farm is there signal?
 - Which week has a day when the cattle come through the crush?
