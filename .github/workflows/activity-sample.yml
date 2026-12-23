@@ -8,6 +8,7 @@ on:
       - 'stockman/lib/activity_sample.dart'
       - 'stockman/lib/src/features/activities/**'
       - 'stockman/lib/src/Pages/Activities/**'
+      - 'stockman/lib/src/config/app_theme.dart'
       - 'stockman/lib/src/herd/tag_lookup.dart'
       - 'stockman/lib/src/models/cattle_profile.dart'
 permissions:

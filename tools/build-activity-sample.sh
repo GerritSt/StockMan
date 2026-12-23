@@ -5,12 +5,10 @@ root="$(pwd)/stockman"
 trial="$(mktemp -d)"
 flutter create --org za.co.stockman.trial --platforms=android --project-name stockman --no-pub "$trial"
 cd "$trial"
-mkdir -p lib/src/{herd,models,features,Pages/Activities}
 cp "$root/lib/activity_sample.dart" lib/main.dart
-cp "$root/lib/src/Pages/Activities/activities_page.dart" lib/src/Pages/Activities/
-cp "$root/lib/src/herd/tag_lookup.dart" lib/src/herd/
-cp "$root/lib/src/models/cattle_profile.dart" lib/src/models/
-cp -r "$root/lib/src/features/activities" lib/src/features/
+# Copy every source file so a new import can't break this build. Only files that
+# main.dart reaches are compiled, so the packages below stay a short list.
+cp -r "$root/lib/src" lib/src
 sed -i 's/android:label="stockman"/android:label="StockMan Sample"/' android/app/src/main/AndroidManifest.xml
 # Match the version requested by file_picker and path_provider in this SDK.
 sed -i 's/ndkVersion = flutter.ndkVersion/ndkVersion = "27.0.12077973"/' android/app/build.gradle.kts
