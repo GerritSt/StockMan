@@ -8,7 +8,7 @@ updated: 2026-12-23
 
 # One animal at any time
 
-**Built and corrected on 23 December 2026. Waiting for Gerrit's view.** The first version mixed up groups and kinds of cattle, see [below](#groups-and-camps-corrected). The second of the [capture screens](../stockman-design/README.md#capture-screens-in-order) in the order he agreed. Design only, no build approval.
+**Built, corrected and reviewed on 23 December 2026. Gerrit picked Jobs on the card to work with and for farmers, neither for looks, and calls it close.** The first version mixed up groups and kinds of cattle, see [below](#groups-and-camps-corrected). The second of the [capture screens](../stockman-design/README.md#capture-screens-in-order) in the order he agreed. Design only, no build approval.
 
 Open [index.html](index.html) in a browser. All cattle and medicines are made up. The nine steps beside the phone tick themselves when they match.
 
@@ -29,7 +29,14 @@ Ignus asked for groups because they split their cattle this way. [Decision 0004]
 
 **The rules drawn here:** every animal is in one group. A group is in one camp, and two groups may share one. An animal's camp always comes from its group, so nobody types it. A missing animal stays in its group and is not counted in a move.
 
-**To ask Ignus:** Can two groups stand in the same camp? Is there ever an animal without a group, such as a sick one kept near the house? Do groups also have names?
+**Gerrit's answers, 23 December 2026.** The first is his choice. The other three are what he expects, and Ignus has not confirmed them.
+
+| Question | His answer |
+| --- | --- |
+| Do groups have names? | “I do not know, but enable a farmer to change a group name” |
+| Can two groups stand in the same camp? | “lets assume yes” |
+| Is there ever an animal without a group? | “lets assume no, if the farmer wants to do this he can simply make another group” |
+| Does the farm's cattle list show the groups? | “I don't think so” |
 
 ## What his review of the whole session changed
 
@@ -89,7 +96,21 @@ Days without slaughter come from what the farmer types. The rules for medicine r
 
 ## Result
 
-No view yet.
+| Question | His pick |
+| --- | --- |
+| Which card would you rather work with? | 1 · Jobs on the card |
+| Which one looks best? | Neither. He did not say why. |
+| Which one is best for farmers? | 1 · Jobs on the card |
+| An animal from another group turns up in a session. What should happen? | Let me choose |
+| How close is this to what you have in mind? | Close |
+
+**His own taste:** “Viewing my herd view should not be mainly split in groups but rather some other way to do filtering of the entire group.”
+
+**For farmers:** “Showing what needs attention I think is really important and could help a farmer remember things. This should also be done in such a way that when the farmer does not deem something as needing attention, it should easily change the need attention from the cattle.”
+
+He did all nine steps in version 1, and eight matched. The second step, the weight and ear tag of 17, was recorded differently. The page did not keep what was different.
+
+**What came of it:** [cattle in and out](../2026-12-23-cattle-in-and-out/README.md) has one herd list with filters, a Clear button for whatever needs attention, and groups that can get a name. The button that adds an animal without moving it stays.
 
 ## What was checked
 

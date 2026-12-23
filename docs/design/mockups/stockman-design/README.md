@@ -75,7 +75,7 @@ Read from the Flutter code at [928d59a](https://github.com/GerritSt/StockMan/tre
 
 | Screen now | In this design |
 | --- | --- |
-| My herd | The same ruled list with tag, animal and last weight, by group. A group's tab shows its camp and can move the group. Tapping an animal opens its card. |
+| My herd | The same ruled list with tag, animal and last weight. One list for the whole herd with filters, not split by group. Groups have their own page, where a farmer can name, move and make them. Tapping an animal opens its card. |
 | Cattle information | The card shows the essentials. **Open** leads to the full page with details, weight and treatment history, documents and notes. |
 | Add cattle | A full page in the same colours |
 | Activities | Open and finished sessions as ruled rows |
@@ -111,9 +111,9 @@ Deworm, treat, dip, sell and death end with the bottom sheet, like a dose.
 | Step | What he can try | Jobs it covers |
 | --- | --- | --- |
 | 1 · A whole session | [Reviewed, close](../2026-12-23-whole-session/README.md#result): choose groups and jobs on one page, check the bottle, record and finish | Weigh, vaccinate, ear tags, condition, pregnancy, inspect, deworm |
-| 2 · One animal, any time | [Ready to try](../2026-12-23-one-animal/README.md): find an animal in the herd list, see its card and record something outside a session | Treat, death, missing, new tag |
-| 3 · Cattle in and out | Add, buy and sell without changing the wrong animal | Birth, buy, sell |
-| 4 · Whole groups | Move a group to another camp, move some cattle to another group, and record many at once, with the numbers before saving | Move, dip, count |
+| 2 · One animal, any time | [Reviewed, close](../2026-12-23-one-animal/README.md#result): find an animal in the herd list, see its card and record something outside a session | Treat, death, missing, new tag |
+| 3 · Cattle in and out | [Ready to try](../2026-12-23-cattle-in-and-out/README.md): add, buy and sell without changing the wrong animal | Birth, buy, sell |
+| 4 · Whole groups | Move a group to another camp, sort many cattle into groups at once, and record many at once, with the numbers before saving | Move, dip, count |
 | 5 · No signal and two phones | What is saved, what is not sent yet, handing over a session, and two records that disagree | All 17 |
 
 Statistics come after step 5 and use only what these screens record.
@@ -150,7 +150,7 @@ Here the study differs from something already agreed. The agreed rule stands unt
 | Cattle still to do come first | Tag order, with To do and sorting | Take the new one |
 | Cream background from the original app | White | Try both on the phone in sunlight |
 
-**Groups and camps:** a group is a lasting, numbered set of cattle. The whole group moves from camp to camp, and an animal's camp follows from its group. The saved page here still names a session after a camp. The corrected version is in [round 9](../2026-12-23-one-animal/README.md#groups-and-camps-corrected).
+**Groups and camps:** a group is a lasting, numbered set of cattle. The whole group moves from camp to camp, and an animal's camp follows from its group. A farmer can give a group a name. Gerrit assumes that two groups can share a camp and that every animal has a group. The saved page here still names a session after a camp. The corrected version is in [round 9](../2026-12-23-one-animal/README.md#groups-and-camps-corrected).
 
 **Settled on 23 December 2026:** a column heading reorders the list and hides nothing (“I agree with only reorder for now”). **To do** hides.
 
