@@ -3,28 +3,26 @@ title: What livestock farmers do
 summary: Every regular livestock job, what the farmer records for it and the product stage Gerrit agreed for it.
 status: agreed
 share: true
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # What livestock farmers do
 
 **Question.** Which jobs do livestock farmers do, and at which product stage should StockMan support each one?
 
-**Gerrit agreed the stage for every activity on 22 December 2026.** Beta is when the public gets the app through the stores. Recording deaths and sales must be ready before that public step. Births, purchases and moves come after Production launches, which is what "after launch" means in this list. Nothing here changes the [active release](../plans/release.json) or approves building. The list covers cattle in full, because the first customer is a commercial beef farmer in South Africa. Jobs that only other livestock need are in [their own table](#sheep-goats-pigs-and-dairy).
+**Gerrit agreed the stage for every activity on 22 December 2026. On 23 December he moved 12 jobs forward**, so the field MVP has all [17 common jobs](../design/common-activities.md) before the first farm starts. "After launch" means after Production launches. Nothing here changes the [active release](../plans/release.json) or approves building. The list covers cattle in full, because the first customer is a commercial beef farmer in South Africa. Jobs that only other livestock need are in [their own table](#sheep-goats-pigs-and-dairy).
 
 ## The short version
 
 | Stage | Activities | Why here |
 | --- | --- | --- |
 | **Alpha** | Weigh, vaccinate | Already agreed. |
-| **Field MVP** | Check ear tags, inspect an animal, score body condition | They only add information, so the custom forms already designed can hold them. |
-| **Beta, before the public joins** | Record a death, sell or send to slaughter | Animals that left the farm drop off the list. |
-| **Beta** | Deworm, dip, count the herd | They give a farmer a reason to come back between weighings. The public step need not wait for them. |
-| **Production** | Treat a sick animal, check pregnancy | Each needs a follow-up date the farmer can rely on. |
-| **After launch, first** | Birth, purchase, theft or loss, tag or brand, move, wean | They change which animals the farmer has, or where. The farmer's own spreadsheet stays the register for these until then. |
+| **Field MVP** | Check ear tags, inspect, body condition, deworm, dip, treat, pregnancy check, birth, death, buy, sell, move, sort into groups, count, new tag, theft or loss | Nobody knows yet which jobs the first farm does most, so all the common ones are ready. |
+| **Beta and Production** | No new job | Deaths and sales must still pass their checks before the public joins. |
+| **After launch, first** | Wean, brand | A weighing and a move cover weaning until then. |
 | **After launch, later** | Mating, artificial insemination, bull tests, castration, dehorning, disease tests, feed, water, grazing and more | Useful, but each needs a farmer who asks for it. |
 
-**What the decision means.** A sold or dead animal no longer shows up as missing at the end of a session. New calves, bought animals and moves still come from the farmer's spreadsheet, so the farmer keeps reloading the list. That reload must not bring back an animal already recorded as sold or dead. Treating a sick animal comes in Production, so in Beta the sale page must say that it only knows about treatments recorded in StockMan. It must never call an animal safe to slaughter.
+**What the decision means.** The list in StockMan follows births, purchases, sales, deaths and moves. The farm's own register stays the official record during the field MVP. Loading the spreadsheet again must not bring back an animal recorded as sold or dead, or remove one added in the app. The sale page only knows about treatments recorded in StockMan. It must never call an animal safe to slaughter.
 
 **Vaccination also records the expiry date.** Gerrit agreed this on 22 December 2026. South Africa's July 2026 foot-and-mouth rules define a vaccination history as a digital record with the date, product, batch number and expiry date [1].
 
@@ -47,13 +45,13 @@ A dagger (†) marks a job or timing taken from general farming knowledge, witho
 | --- | --- | --- | --- | --- |
 | Vaccinate | On a yearly plan made with the vet. Calves from about three months [2] | Animal, date, product, batch, expiry | Already designed, plus expiry | Alpha |
 | Vaccinate heifers against brucellosis | Required by law. The S19 vaccine is given once, at 4 to 8 months [3] | As above, with the heifer's age | Extended with an age check | After launch, later |
-| Deworm | Around weaning and before mating, or when parasites build up [2] [4] | Product, dose, date, days before slaughter is allowed | Same as vaccination, plus dose | Beta |
-| Dip or spray for ticks, lice and flies | Often weekly in spring and on new pasture [4] | Animals or group, product, date | Same, or once for the group | Beta |
+| Deworm | Around weaning and before mating, or when parasites build up [2] [4] | Product, dose, date, days before slaughter is allowed | Same as vaccination, plus dose | Field MVP |
+| Dip or spray for ticks, lice and flies | Often weekly in spring and on new pasture [4] | Animals or group, product, date | Same, or once for the group | Field MVP |
 | Inspect an animal, such as hooves, eyes or udder † | When something looks wrong | The finding and a note | Same, custom form | Field MVP |
-| Treat a sick or injured animal | When needed | Reason, product, dose, date, end of the withdrawal period (the wait before slaughter), next check | Extended with a follow-up | Production |
+| Treat a sick or injured animal | When needed | Reason, product, dose, date, end of the withdrawal period (the wait before slaughter), next check | Extended with a follow-up | Field MVP |
 | Test for brucellosis or tuberculosis | When buying cattle or with the vet [3] | Sample number, result, date | Extended, the result comes later | After launch, later |
 | Isolate new or sick animals | On arrival or suspected disease [3] | Animals, start, release | Own page | After launch, later |
-| Find the cause of a death | When an animal dies unexpectedly † | Cause and vet's finding | Part of the death page, optional | Beta |
+| Find the cause of a death | When an animal dies unexpectedly † | Cause and vet's finding | Part of the death page, optional | Field MVP |
 
 ### Breeding and calves
 
@@ -62,9 +60,9 @@ A dagger (†) marks a job or timing taken from general farming knowledge, witho
 | Test bulls for fertility | 30 to 60 days before mating [5] | Bull, result, date | Same, custom form | After launch, later |
 | Put bulls with cows, and take them out | A season of about 42 days for heifers and 63 for cows [5] | Bulls, group, dates | Own page | After launch, later |
 | Artificial insemination | In the breeding season | Cow, semen, date | Own page | After launch, later |
-| Check pregnancy | 30 to 60 days after the season [5] | Pregnant, not pregnant or unsure, expected date | Extended with a follow-up | Production |
+| Check pregnancy | 30 to 60 days after the season [5] | Pregnant, not pregnant or unsure, expected date | Extended with a follow-up | Field MVP |
 | Watch cows close to calving | Daily in the season [2] | Cows to watch, problems | Extended with a due list | After launch, later |
-| Record a birth | At birth. One source weighs calves within three days [5] | Mother, date, sex, one or more calves, problems | Own page | After launch, first |
+| Record a birth | At birth. One source weighs calves within three days [5] | Mother, date, sex, one or more calves, problems | Own page | Field MVP |
 | Castrate | Best before two months [6] | Calf, method, date | Same, custom form | After launch, later |
 | Dehorn | Hot iron at three to six weeks [7] | Calf, method, date | Same, custom form | After launch, later |
 | Wean | At six to nine months [5] | Calf, mother, date, weight | Own page | After launch, first |
@@ -75,10 +73,10 @@ A dagger (†) marks a job or timing taken from general farming knowledge, witho
 | Activity | When | What the farmer records | Screens | Stage |
 | --- | --- | --- | --- | --- |
 | Check ear tags | Whenever cattle are handled † | Readable, damaged or missing | Same, custom form | Field MVP |
-| Tag, or replace a tag | Early in life or when lost | Old tag, new tag, date | Own page | After launch, first |
+| Tag, or replace a tag | Early in life or when lost | Old tag, new tag, date | Own page | Field MVP |
 | Brand or tattoo | Cattle must be marked by six months, and bought animals within 14 days [8] [9] | Mark, date | Same as tagging | After launch, first |
-| Count the herd | At least monthly [10] | Number or tags seen, difference, camp | Small own page | Beta |
-| Sort animals into groups † | After weighing or weaning | Animals, new group | Own page | After launch, first |
+| Count the herd | At least monthly [10] | Number or tags seen, difference, camp | Small own page | Field MVP |
+| Sort animals into groups † | After weighing or weaning | Animals, new group | Own page | Field MVP |
 
 ### Growth and condition
 
@@ -91,17 +89,17 @@ A dagger (†) marks a job or timing taken from general farming knowledge, witho
 
 | Activity | When | What the farmer records | Screens | Stage |
 | --- | --- | --- | --- | --- |
-| Buy or receive animals | When needed | Seller, animals, date, health papers | Own page | After launch, first |
-| Sell or send to slaughter | After weaning or finishing | Buyer, animals, date, weight, price | Own page, checks the withdrawal period | Beta, before the public joins |
+| Buy or receive animals | When needed | Seller, animals, date, health papers | Own page | Field MVP |
+| Sell or send to slaughter | After weaning or finishing | Buyer, animals, date, weight, price | Own page, checks the withdrawal period | Field MVP |
 | Write the sale and transport papers | At every sale, and when someone else moves the stock on a public road [12] [13] | Seller, buyer, animals, route, vehicle | Made from the sale or move | After launch, later |
-| Record a death | When it happens | Animal, date, cause | Own page | Beta, before the public joins |
-| Report theft or a missing animal | When a count is short | Animal, last seen, police case number | Own page | After launch, first |
+| Record a death | When it happens | Animal, date, cause | Own page | Field MVP |
+| Report theft or a missing animal | When a count is short | Animal, last seen, police case number | Own page | Field MVP |
 
 ### Camps, feed and water
 
 | Activity | When | What the farmer records | Screens | Stage |
 | --- | --- | --- | --- | --- |
-| Move a group to another camp | As grazing requires | Group, from, to, date, headcount | Own page that shows both totals | After launch, first |
+| Move a group to another camp | As grazing requires | Group, from, to, date, headcount | Own page that shows both totals | Field MVP |
 | Put out licks and feed | A summer lick from November to April and a winter lick from May to October in one North West plan [5] | Camp or group, product, amount | Not at the crush | After launch, later |
 | Check water, fences and pumps † | Daily or weekly | Camp, problem, fixed or not | Not at the crush | After launch, later |
 | Judge the grazing and rest a camp | Through the growing season [11] | Camp, days grazed, animals | Not at the crush | After launch, later |
@@ -129,7 +127,7 @@ Other species are [a later idea](../plans/product-experience.md#nice-to-haves), 
 ## What the law adds
 
 - **In force.** The [July 2026 foot-and-mouth measures](https://www.gov.za/sites/default/files/gcis_document/202607/54969gon7668.pdf) require individually identified animals and an up-to-date register on farms that are vaccinated, infected or suspected. Movements need a permit or an equivalent system. A correction notice is reported to replace this gazette with number 54972. We have not read that version.
-- **Draft.** The [October 2026 identification rules](https://www.gov.za/sites/default/files/gcis_document/202610/55507reg12056gon7993.pdf) propose tagging calves before six months and recording births, deaths, arrivals, departures and treatments. They were published for 90 days of comment. If they pass, the "after launch, first" group becomes more urgent.
+- **Draft.** The [October 2026 identification rules](https://www.gov.za/sites/default/files/gcis_document/202610/55507reg12056gon7993.pdf) propose tagging calves before six months and recording births, deaths, arrivals, departures and treatments. They were published for 90 days of comment. If they pass, the jobs that change the herd become more urgent.
 - **Check first.** This is product research. Confirm the rules with a vet or adviser before StockMan claims to meet any of them.
 
 ## How sure is this?
@@ -138,7 +136,7 @@ Other species are [a later idea](../plans/product-experience.md#nice-to-haves), 
 - **Timing varies.** Dates depend on region, rainfall and breeding season. Some sources are from 2008 and 2010.
 - **Not known.** No farmer has said how often each job happens or which one hurts most. The stages follow the agreed roadmap and from how much each job needs beyond the current screens.
 
-**Next test.** Show Ignus the short version. Ask which three jobs his family did most in the past year, and which one they would drop paper for next. Bring any change of stage to Gerrit.
+**Next test.** Show Ignus the [17 jobs](../design/common-activities.md). Ask which his family does most and which are missing. Bring any change of stage to Gerrit.
 
 ## Sources
 

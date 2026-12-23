@@ -2,7 +2,7 @@
 title: StockMan release stages and testing
 summary: Follow Alpha v1.0.0 from design through a two-person phone rehearsal and decide when to widen testing.
 status: agreed
-updated: 2026-12-22
+updated: 2026-12-23
 share: true
 ---
 
@@ -21,8 +21,8 @@ Use `node tools/team.mjs readiness` for the current integration branch. The boar
 | Stage | Audience and decision before widening access | Example candidate tag |
 | --- | --- | --- |
 | [alpha](stages/1-alpha/alpha.md) | Internal testers complete the agreed rehearsal on sample data. | `v1.0.0-alpha.1` |
-| [mvp](stages/2-field-mvp/field-mvp.md) | A supervised pilot proves the core job, safety, access and recovery. | `v1.0.0-mvp.1` |
-| [beta](stages/3-beta/beta.md) | Invited farms, then anyone through the store test channels, complete the job without assistance. Confirm privacy, recovery, upgrades and support before opening to the public. | `v1.0.0-beta.1` |
+| [mvp](stages/2-field-mvp/field-mvp.md) | One farm uses it for a week, it is adjusted, and invited testers follow. Proves the core job, safety, access and recovery. | `v1.0.0-mvp.1` |
+| [beta](stages/3-beta/beta.md) | Anyone can join through the store test channels and complete the job without assistance. Confirm privacy, recovery, upgrades and support before opening to the public. | `v1.0.0-beta.1` |
 | [production](stages/4-production/production.md) | Finished store release after operational, privacy and distribution checks and separate approval. | `v1.0.0-rc.1`, then `v1.0.0` |
 
 Every release runs Design, Build, Test and Review. Gerrit approves twice: Gate 1 "Build it" and Gate 2 "Accept". Tagging, distribution and deployment are a separate yes each time.

@@ -1,38 +1,88 @@
 ---
 title: Stage 2 · How the field MVP is tested
-summary: Prove safety with invented cattle first, then watch one real session on one farm.
+summary: Invented cattle first, then one week on the first farm, repairs, and other testers.
 status: draft
 share: true
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # How the field MVP is tested
 
-**Proposed.** Test in three steps. Each must pass before the next, because the third uses real cattle.
+**The order was set by Gerrit on 23 December 2026:** a week on the first farm, adjustments, then other testers. **Proposed.** The details. Each step must pass before the next.
 
 | Step | Who and where | Cattle | What it proves |
 | --- | --- | --- | --- |
 | 1 · Safety | Founders, at a desk with two phones | Invented | No record is lost, duplicated, wrong or visible to another farm. |
-| 2 · Practice | The farmer, with a founder watching | Invented | The farmer can do the whole job before it matters. |
-| 3 · Real day | The farmer at the crush, with a founder present | Real | The result matches the farm's own register. |
+| 2 · Practice | Both people from the farm, with Gerrit watching | Invented | They can do the whole job together before it matters. |
+| 3 · One week | The family on their farm. Gerrit is there on the first crush day only. | Real | A week of work matches the farm's own register. |
+| 4 · Other testers | Two or three more farms, without us | Real | It works for people who did not help design it. |
 
 ## Step 1 · Safety with invented cattle
 
-Run the [seven trial stories](../../../product/prd.md) and the first three rows of the scorecard. Also test the following.
+Run the [seven trial stories](../../../product/prd.md) and the first four rows of the scorecard. Also test the following.
 
 - **Access.** Log in, change a permission, remove a person and check that they lose access.
 - **Interruption.** No signal, slow storage, a lost server reply and a rejected upload.
 - **Vaccine expiry.** The date is recorded with product and batch and appears in the workbook.
-- **Second phone.** An authorised phone reads received results. It cannot record in the same active session.
+- **Two people, one herd.** Use two phones with two sign-ins on one farm.
+  - Record on both without signal, with different groups. Restart both. Reconnect one, then the other. Both phones and the server show every result once, with the right name.
+  - Hand over a half-finished session in signal. The other phone shows the same work left and the first can no longer record in it. Try the same without signal and check that it is refused with a clear reason.
+  - Put 0017 in two sessions without signal and confirm a dose on both. After reconnecting, both doses are kept and someone is asked to check.
+  - Without signal, sell 0017 on one phone and give it another group on the other. Move Group 1 to two different camps. Put 17 in two different groups. Record the same birth on both. After reconnecting in either order, nothing is dropped, each case asks a person and the herd count matches the answers.
+  - Remove one person. Their phone loses the herd once it connects, and their earlier results keep their name.
 - **Installation.** Verify the package identity, signing and separate backend. Install, then update while work is still waiting to upload.
+- **All 17 jobs.** Record each once. Every number of cattle matches a list kept on paper.
+- **Cattle that come and go.** One birth, purchase, sale and death. Sold and dead animals leave the next list and keep their history. Loading the spreadsheet again neither brings them back nor removes the calf or the purchase.
+- **Groups and camps.** Move Group 1 to another camp. Every animal in it shows the new camp, the other groups do not change and earlier weighings keep the old camp. Leave three behind by giving them another group first. Put two groups in one camp and check that the camp's total is their sum. Rename a group and check that its cattle, camp and history stay.
+- **First sorting.** Load 100 invented cattle without groups and sort them. Time it. Until the last one is sorted, the groups and **No group yet** add up to 100.
+- **Statistics, when they are added.** With a small list whose answers are worked out by hand, every number matches, also after a correction, a sale and a missing weight. Tapping a number shows exactly those cattle.
+- **Slaughter date.** A sale to an abattoir warns while a treatment's date is still running.
 
 ## Step 2 · Practice with the farmer
 
-Use the [worked session](../../../product/field-decisions.md). Let the farmer go from list to workbook without prompting. Note every place they stop. Set the timing targets with them now.
+Use the [worked session](../../../product/field-decisions.md). Let the farmer go from list to workbook without prompting. Note every place they stop. Set the timing targets with them now. Then let the second person take over halfway and check the result on their own phone.
 
-## Step 3 · One real day
+Watch who writes and when. If both need to record at the same moment, stop here and decide on one activity per person before the farm's week.
 
-Observe one complete session, from preparing the list to reconciling that evening. Keep the normal register going alongside it. Compare time at the crush, office minutes, omissions and corrections with the usual method. Ask the farmer to name the next job they would choose StockMan for. Record a refusal and its reason just as carefully.
+**Ignus knows the app.** He helped design it, so success in his hands says little about a new farmer. Judge how easy it is by the other person, who has not worked on it.
+
+## Step 3 · One week on the farm
+
+Choose a week with at least one day when the cattle come through the crush. Without one, the week says little, so move it.
+
+| When | What happens |
+| --- | --- |
+| Before | Load the cattle list, [put the cattle into groups](field-mvp.md#putting-the-herd-into-groups-the-first-time), set the camp each group is in, and compare the count per group with the register. Agree who writes in the register. |
+| Crush day | Record one full session. Gerrit watches and stays silent unless a record is at risk. |
+| The other days | They use it for whatever happens. Each evening one of them sends a note, also when nothing went wrong. |
+| Halfway | One update is sent while records wait to upload. |
+| Last day | Compare every animal and result with the register, together. Ask what they still wrote on paper, and why. |
+
+**A week will not contain all 17 jobs.** Nobody can plan a birth or a death. Practise the missing ones in the sample farm and do not count them as proven on real cattle.
+
+| Check | Proposed pass condition |
+| --- | --- |
+| Nothing lost or wrong | No lost record, wrong animal or dose that nobody confirmed. |
+| Matches the register | Same number of cattle, and every difference is explained. |
+| Both used it | Each person recorded, and they handed over a session at least once. |
+| Without signal | At least one session was recorded without signal and arrived later. |
+| Nothing typed twice | The register was updated from StockMan's export. |
+| They keep it | They choose to go on without being asked to do us a favour. |
+
+**Then adjust.** Sort every note into three groups: repair before anyone else gets it, repair before Beta, or later. Send the repairs as an update to the same phones. The first farm keeps using the app.
+
+## Step 4 · Other testers
+
+Choose farms that differ from the first, for example in size or in who does the writing. Each does two sessions on different days, the second without help.
+
+| Check | Proposed pass condition |
+| --- | --- |
+| Start alone | Each farm installs, signs up and loads its cattle. Every request for help is noted. |
+| Return | Every farm finishes a second session without a founder. |
+| Accuracy | Both sessions match each farm's register. |
+| Privacy | No farm can find, count or export another farm's cattle. |
+| Updates | An update with waiting records loses nothing. |
+| Leaving | One tester exports everything and deletes the account. |
 
 ## Field scorecard
 
@@ -44,9 +94,7 @@ Record each result against the build, phone and test date. All checks below are 
 | Lose signal and restart | Force a stop after a confirmed save. Reopen offline, change a bottle, correct a weight, then retry a lost upload acknowledgement. All accepted events match exactly once, the old batch stays intact and a genuine repeat remains separate. |
 | Lose a phone or change users | Restore acknowledged results on a replacement device. A different business sees nothing. Demonstrate what remains at risk before upload and how to use the fallback. |
 | Feel fast | On the agreed test phone, aim for a returning launch under 2 seconds, page changes under 200 ms and local lookup and durable save each under 100 ms. Rehearse seven days offline under an agreed access policy. See [how to measure](../../../research/mobile-stack.md#what-makes-the-phone-feel-fast). |
-| Finish without help | A farmer repeats the job unaided, with zero critical errors or retyping. Compare setup through evening corrections with the previous method. Aim for 30% less administrative time without slowing cattle handling. |
-
-**To decide.** The last row asks for a farmer working unaided, while this stage is supervised and Beta is where farmers work without us. Suggested reading: here a founder is present and stays silent. In Beta no founder is there.
+| Finish without help, steps 3 and 4 | A farmer repeats the job unaided, with zero critical errors or retyping. Compare setup through evening corrections with the previous method. Aim for 30% less administrative time without slowing cattle handling. |
 
 ## Stop the trial if
 

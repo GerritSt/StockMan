@@ -1,6 +1,6 @@
 # 0004 - Move cattle between groups and groups between camps
 
-**Product direction agreed by Gerrit on 20 December 2026.** The constraints and storage design below are proposed.
+**Product direction agreed by Gerrit on 20 December 2026.** On 23 December 2026 he confirmed that groups are usually numbered from 1 to 6 and that the whole group moves between camps, as Ignus had asked. The farmer can change a group's name. An animal kept apart gets a group of its own. The constraints and storage design below are proposed.
 
 ## Decision
 

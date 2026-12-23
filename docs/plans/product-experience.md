@@ -3,7 +3,7 @@ title: StockMan product experience
 summary: What works on the phone, what a farmer must finish in the MVP and what comes after public release.
 status: draft
 share: true
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # StockMan product experience
@@ -11,6 +11,8 @@ updated: 2026-12-22
 **First goal agreed on 21 December 2026. Perfect one experience.** A commercial beef farmer prepares a list on the phone, weighs and vaccinates in one pass with no signal, knows exactly what still needs attention and finishes the usual spreadsheet without typing the results again.
 
 The [local Activities build](../features/activity-mvp.md) is the starting point. **MVP** means a complete experience for invited farmers. **Production** means a supported public release and the wider product that follows. **Nice-to-haves** need evidence before they get development time. The proposed order and targets below are open for review. [Accepted decisions](../adr/README.md) still apply. The [release roadmap](roadmap.md) tracks distribution and checks.
+
+**Goal of the MVP, proposed on 23 December 2026.** One family runs its cattle work on StockMan for a week and wants to keep it. See the [goal, features and path to the stores](stages/2-field-mvp/field-mvp.md#the-goal).
 
 **First release target.** [Alpha v1.0.0](release-stages.md) combines the phone rehearsal and internal testing. Stop after its eight checks for review by Gerrit and Ignus. The broader field scorecard belongs to the next stage. Each stage is defined in [its own folder](stages/README.md).
 
@@ -62,6 +64,7 @@ Keep these outside the MVP. Revisit an idea when the stated problem appears. Rec
 
 | Idea | What it might help a farmer do | Revisit when | First experiment |
 | --- | --- | --- | --- |
+| Farm map | See the farm, its camps and which cattle are in each one. Gerrit's idea on 23 December 2026. The place follows from [the camp each group is in](stages/2-field-mvp/field-mvp.md#groups-and-camps), not from GPS on the animals. | Groups and their camps have stayed correct through the first farm's week | Draw the camps by hand over a simple outline, without signal. Move Group 1 and check that its cattle appear in the new camp. Compare how fast someone finds a group with the plain list. |
 | Different verification levels by user | Tailor checks for a particular user and activity. The [initial design](../features/verification.md) uses the same level for everyone on that farm. | A farm can show where the common rule costs time or misses errors | Test an owner-defined exception, removal and return to the farm rule after an offline restart. |
 | Multiple people recording in one activity session | Divide one job by animal or weigh and vaccinate at separate stations. The [MVP](../adr/0008-single-recorder.md) has one recorder at a time. | One recorder slows the team down at the crush | [Join two phones online](../features/activities.md#one-session-on-two-phones), record offline and reconnect in either order. Check attribution, duplicate ticks and a missing phone. |
 | Join a shared session offline | Let a late arrival join at a kraal without signal. The [initial design](../adr/0007-online-joining.md) covers continuing offline after joining online. | Farms regularly need someone to join after leaving coverage | Try joining a second phone with invented cattle. Verify farm access, the same confirmed list and no duplicate session after reconnecting. |

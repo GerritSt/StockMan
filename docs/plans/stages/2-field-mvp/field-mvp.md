@@ -1,44 +1,173 @@
 ---
 title: Stage 2 · What the field MVP is
-summary: One farm completes a real working day while its normal register stays in charge.
+summary: Two people run one farm's cattle work on StockMan for a week, then more testers join.
 status: draft
 share: true
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Stage 2 · Field MVP
 
-**Does the result match a real working day on one farm?** The field MVP is the first time a farmer uses StockMan on real cattle. The founders are there and the farm's normal register stays the official record.
+**Can a family run its cattle work on StockMan for a week?** The field MVP is the first time farmers use StockMan on real cattle. The farm's normal register stays the official record.
 
-**Agreed.** This stage follows Alpha, one person records at a time, and the activities below. **Proposed.** Everything else on this page, including the pilot itself.
+## The goal
+
+> For one week, two people on one farm record all their cattle work in StockMan, with or without signal. At the end the cattle and results match the farm's own register, nothing was typed twice, and they want to keep using it.
+
+**Proposed** on 23 December 2026. The week also has to teach us what to repair before other testers join. The end goal is a [Beta on the app stores](mvp-to-stores.md).
+
+**Agreed.** This stage follows Alpha, one person records at a time in a session, and the activities below. On 22 December 2026 Gerrit named Ignus's family farm as the first one and asked that two people there can work together in the app. On 23 December he chose [how](#two-people-one-herd), and set the path: a week on this farm, adjustments, other testers, then the store Beta. **Proposed.** Everything else on this page, including the pilot itself.
 
 ## Who it is for
 
-One commercial beef farm that has agreed to take part. The person at the crush records. The farmer checks the result that evening.
+Ignus's family farm, once the family has agreed to take part. Two people use the app, each on their own phone and with their own sign-in. Either can record at the crush and either can check the result that evening. A list of up to 100 cattle covers it. After the week and its repairs, two or three other farms join.
 
-## What it should do
+## Features
 
-1. **Find the right animal** from a list prepared for that farm and camp.
-2. **Record once**, with weighing and vaccination kept separate.
-3. **Catch costly mistakes** before saving, and correct them with a reason afterwards.
-4. **Keep working** through lost signal, a restart and a slow phone.
-5. **Keep records private to the farm**, and let a second authorised phone read what was received.
-6. **Show what is left to do** before the cattle leave.
-7. **Finish the spreadsheet** in one agreed layout, with nothing typed twice.
+**Proposed,** except where a link shows the decision. In order of importance.
 
-[Product experience](../../product-experience.md#mvp--one-complete-working-day) tracks each of these against what the app does today.
+### Ready before the first farm's week
+
+| | Feature | Why the week fails without it |
+| --- | --- | --- |
+| 1 | **Nothing is ever lost.** Every record is saved on the phone first, survives a restart and reaches the farm's account later. The account is backed up. | One lost record ends the trust. |
+| 2 | **One herd on two phones.** Two sign-ins, the same cattle and results, [one records and then hands over](#two-people-one-herd). | They work together. |
+| 3 | **Works without signal,** and shows what has not been sent yet. | Camps have poor signal. |
+| 4 | **The herd list and animal card.** Load the farm's spreadsheet once, find a tag, see its history. | Every job starts with the right animal. |
+| 5 | **[Groups that move between camps](#groups-and-camps).** Every animal is in a numbered group, and the whole group moves. | This is how the farm works. |
+| 6 | **Sessions in the new design.** Started from one or more groups. List and popup, several jobs, a dose confirmed on its own, corrections with a reason. | This is the work at the crush. |
+| 7 | **[All 17 jobs](#activities).** | Gerrit decided this. Otherwise they go back to paper for part of the week. |
+| 8 | **Finish and share.** Excel, Word or print. | The farm's register is still updated from it. |
+| 9 | **Send a problem.** One button that sends a short note with the app version, never the cattle records. | A week of small annoyances is forgotten by the weekend. |
+
+### Statistics, once recording is right
+
+**Decided by Gerrit on 23 December 2026:** the MVP also gets statistics, but recording comes first. **Proposed:** these five, because the farm's own records can answer them without any extra typing.
+
+| | What the farmer sees | Useful in the first week? |
+| --- | --- | --- |
+| 1 | **How many cattle, and where.** Total per group with the camp it is in, and what came in or left. A camp's total is the sum of the groups in it. | Yes |
+| 2 | **What is still to do.** Cattle not yet weighed or vaccinated in the last round. | Yes |
+| 3 | **What is coming up.** Slaughter dates still running, animals to check again, cows due to calve. | Yes |
+| 4 | **The last weighing.** Average, lightest and heaviest per group. | Yes, after one weighing |
+| 5 | **Gain since the weighing before.** Per animal and per group, in kg a day. | Only if earlier weights are loaded from their spreadsheet. Otherwise after the second weighing. |
+
+- **Every number opens the cattle behind it.**
+- **Every average says how many cattle it covers,** such as 62 of 80 weighed. A missing weight is never counted as zero.
+- **A group's numbers follow the cattle in it today.** An animal that changes group takes its own weights along.
+- **A correction changes the number.** Without signal, the page shows how old it is.
+- **Not yet:** calving rates, comparisons between years, forecasts and estimated weights. They need more than a few weeks of records.
+
+They are built last and must not hold up the farm's week. If recording is ready first, statistics arrive as an update.
+
+### Ready before other testers
+
+| | Feature | Why |
+| --- | --- | --- |
+| 10 | **Start without us.** Sign up, set up a farm, invite someone and load cattle. | We are not on their farm. |
+| 11 | **Farms never see each other,** and a removed person loses access. | More than one farm is now in the system. |
+| 12 | **Leave.** Export everything and delete the account. | The stores require deletion, and it is fair. |
+| 13 | **Privacy policy and a way to ask for help.** | Needed for the wider test channels. |
+
+### Can wait
+
+- **For Beta:** animal photos, separate reports for each cattle owner, help pages.
+- **After that:** estimated weights, forecasts, weaning and branding pages, a farm map that shows which cattle are in which camp, reminders sent to the phone, scales and tag readers. See the [later list](../../product-experience.md#nice-to-haves).
+
+[Product experience](../../product-experience.md#mvp--one-complete-working-day) compares the core job with what the app does today.
+
+## Groups and camps
+
+**A group is not a camp.** On 23 December 2026 Gerrit explained that cattle are split into groups, usually numbered 1 to 6, and that the whole group moves between camps. Ignus had asked for this, because his family's farm works this way. It confirms [decision 0004](../../../adr/0004-group-movements.md). He answered the first questions the same day. The other rules below are **proposed**.
+
+- **A group starts as Group 1, Group 2 and so on, and the farmer can change its name.** Decided by Gerrit. A new name keeps the same cattle, camp and history.
+- **Every animal is in one group.** Its camp is wherever its group is. Nobody types a camp on an animal.
+- **Each group is in one camp at a time.** Two groups can share a camp. Gerrit assumes this until Ignus confirms it.
+- **Moving a group** changes one thing, the group's camp. The cattle stay in their group.
+- **Moving an animal** means giving it another group. If a few stay behind when a group moves, they first go to another group.
+- **No animal stands apart from its group.** To keep a sick one separate, the farmer makes another group for it. Gerrit assumes this too until Ignus confirms it.
+- **A calf** joins its mother's group. A bought animal gets a group when it is added.
+- **Counting** is done per group. The app says how many should be there.
+- **Sessions start from groups.** Several can be chosen, and the camp is only shown.
+- **History keeps both.** An old weighing still shows the group and camp of that day.
+
+### Putting the herd into groups the first time
+
+Gerrit doesn't think the farm's cattle list shows groups, so 60 to 100 cattle must be sorted once. **Proposed:**
+
+1. **Load the list.** All cattle arrive under **No group yet**, which the herd list shows with its number. If a list does have a group column, use it.
+2. **Make the groups** and set the camp each one is in.
+3. **Fill a group.** Open it, then tick cattle or type one tag after another. Save them together after seeing the number.
+4. **Finish at the crush.** The rest can be done on the first crush day. Searching a tag that has no group yet offers to add it to the group being worked.
+
+Cattle without a group are still in the herd and its total. They have no camp until they get a group. Nothing is guessed from breed, age or sex.
+
+**The app cannot do this yet.** It keeps a camp and a group name on each animal, side by side, so the two can disagree. A group is only a word and has no camp of its own. No screen moves a group, and a session covers one camp. The Alpha test runs that way. The [planned data model](../../../architecture/data-model.md#group-and-camp-history) already keeps groups, who is in them and where they stand as separate records, so building it is part of the first piece of work.
+
+## Two people, one herd
+
+**Agreed by Gerrit on 23 December 2026.** Both people see the same cattle and results, and either can run a session. One person records in a session at a time and can hand it over to the other. They can also run separate sessions with different groups. See [decision 0010](../../../adr/0010-shared-herd-handover.md). The details in the table are proposals.
+
+| Moment | What happens |
+| --- | --- |
+| Joining | One person sets up the farm and invites the other, who signs in with their own account. |
+| Before leaving signal | Each phone downloads the herd and shows **Ready without signal** with the time of the last update. |
+| Recording without signal | Every result is saved on that phone under the name of the person signed in. The other phone cannot see it yet and says how old its information is. |
+| Back in signal | Both phones send and receive by themselves. Each result shows who recorded it. |
+| Taking over a session | The first person taps **Hand over** while both phones have signal. Everything saved is sent first, then the other phone continues with what is left. Without signal, the session stays on the phone that started it. |
+| Same cattle in two sessions | With signal, the app warns before a second open session with the same animals and activity. Without signal it cannot know, so agree who does which group before leaving. |
+| Two results for one animal | Keep both and ask a person to check. Never drop one or count two doses as one without asking. |
+| Correcting | Each person can correct a result with a reason. The original and both names stay visible. |
+
+**Poor signal is the hard part.** Two phones without signal cannot warn each other. Both could show 0017 as not yet vaccinated and the animal could get two doses. No app can prevent that without a connection between the phones, so one recorder per session is the safe start.
+
+**If both want to record in the same session.** The next step would be one activity per person, for example one weighs and the other vaccinates. Two phones then never record the same job for the same animal. That needs both to join in signal first. Anyone recording anything on either phone is the riskiest option and stays on the [later list](../../product-experience.md#nice-to-haves). Either change needs a new decision.
+
+### When two phones change the herd
+
+**Proposed.** Births, purchases, sales, deaths, moves and new tags change which animals the farm has, or where they are. Without signal, both people could change the same animal. The rule is to keep both records and ask a person to choose. Never drop one silently and never let the last phone to connect win.
+
+| Both phones recorded | What the app does once they connect |
+| --- | --- |
+| Sold on one, given another group on the other | Ask which is true. The animal stays in the herd, marked **To check**, until someone answers. |
+| One group moved to two different camps | Ask where the group is now. Do not guess from the phones' clocks. |
+| One animal put in two different groups | Ask which group it is in now. |
+| The group moved on one, an animal taken out of it on the other | Keep both. They do not contradict each other. |
+| Sold or dead on one, weighed or vaccinated on the other | Keep the result in the animal's history. Ask only if the result is dated after the animal left. |
+| The same birth or purchase twice | Ask if it is one animal or two. Twins are possible. |
+| One tag number given to two animals, or two new tags to one | Keep both animals apart by their own ID and ask for the right tag. |
+
+- **Either person can answer.** The choice, the name and both original records stay in the history.
+- **The rest of the work carries on.** Only the animals in question wait. Herd counts show how many are to check.
+- **An open session keeps its list.** An animal that was sold or died stays on it, marked as gone, and no longer counts as missing.
+- **Before a sale, death or move without signal**, show when the phone last heard from the farm.
+
+### What the app does today
+
+| Needed | Today |
+| --- | --- |
+| Two sign-ins on one farm | Not possible. Each farm belongs to one sign-in. |
+| Results on both phones | Not possible. Activity results stay on the phone that recorded them. |
+| Two phones without signal that match afterwards | Proven only in a [separate experiment](../../../architecture/sync.md) with two simulated phones and invented results. The app does not use it yet. |
+| Passing a session on | Not possible. |
+| Groups that move between camps | Not possible. See [groups and camps](#groups-and-camps). |
+
+This is the largest piece of building in the field MVP. The [business account](../../../adr/0002-business-account.md) already allows for it, so the agreed design does not have to change.
 
 ## Activities
 
-**Agreed by Gerrit on 22 December 2026**, from the [activity list](https://github.com/GerritSt/StockMan/blob/development/docs/research/livestock-activities.md). This sets the scope and does not approve building.
+**Agreed by Gerrit on 22 December 2026 and widened by him on 23 December**, from the [activity list](https://github.com/GerritSt/StockMan/blob/development/docs/research/livestock-activities.md). This sets the scope and does not approve building.
 
 - **From Alpha:** weigh and vaccinate. Record the vaccine's expiry date with the product and batch.
 - **Straight after Alpha:** print a finished session or save it as Word, next to Excel. The [design](../../../design/brief.md#when-something-goes-wrong-or-changes) is agreed.
-- **New:** check ear tags, inspect an animal (such as hooves, eyes or udder) and score body condition. These only add information, so custom forms can hold them.
+- **New, animal by animal:** check ear tags, inspect an animal (such as hooves, eyes or udder), score body condition, deworm and check pregnancy.
+- **New, on their own page:** treat, dip, birth, death, buy, sell, move, count, new tag and missing.
+
+Gerrit chose to have all 17 jobs ready before the farm starts, knowing that it starts later. The [draft design](../../../design/common-activities.md) shows how each works and what is not settled. Births, purchases, sales and deaths change StockMan's own list. The farm's register stays the official record, and simple birth and pregnancy records are not full breeding management.
 
 ## What it leaves out
 
-Several people recording in the same session, store release, billing, full breeding management, forecasts, scales and readers, and moving the farm's whole register into StockMan. See the [trial boundaries](../../../product/prd.md#trial-boundaries).
+Two people recording in the same session at the same moment, a public store release, billing, full breeding management, forecasts, scales and readers, and moving the farm's whole register into StockMan. See the [trial boundaries](../../../product/prd.md#trial-boundaries).
 
 ## Before it starts
 
@@ -46,17 +175,25 @@ Several people recording in the same session, store release, billing, full breed
 2. The [business account](../../../adr/0002-business-account.md), [design](../../../architecture/overview.md) and [data model](../../../architecture/data-model.md) have been reviewed before any backend work. Connect one job first, then prove independent weights and vaccinations.
 3. [Farm access](../../../architecture/access.md), corrections, offline recovery, sync, backup and restore work with invented data. The [farm-wide checks](../../../features/verification.md) are confirmed.
 4. The farm has consented and knows its own register stays in charge.
-5. One named contact for farm support and one for technical problems, kept in private notes.
+5. The app reaches both phones through the [store test channels](mvp-to-stores.md#the-path).
+6. The farm's cattle list is loaded and checked against the register together with the family.
+7. One named contact for farm support and one for technical problems, kept in private notes.
 
 ## Done when
 
-Every row reconciles, nothing was retyped, the seven trial stories and the [field scorecard](field-mvp-testing.md#field-scorecard) pass, and the farmer wants to use it again. If the spreadsheet is right but the farmer would go back to paper, find out why before adding farms.
+The first farm's week meets [the goal](#the-goal), the repairs are out, and the other testers pass [their checks](field-mvp-testing.md#step-4--other-testers). If the records are right but the family would go back to paper, find out why before adding farms. Gerrit then decides whether to open the [Beta](../3-beta/beta.md).
 
 ## To decide
 
-- Which farm, which working day and which spreadsheet layout?
-- How does the app get onto the farm's phone?
+- Do both people ever write results down at the same moment, or does one always write?
+- Who sets up the farm and may remove the other person? Suggested: the farm's owner, with equal rights for both in everything else.
+- Which phones do they have, and where on the farm is there signal?
+- Which week has a day when the cattle come through the crush?
+- How many groups does the farm have? Do two groups ever share a camp, and is an animal ever kept apart from its group for a while?
+- Which spreadsheet or book do they use now? Loading a spreadsheet is new work, because the app cannot do it yet. Gerrit doesn't think it shows groups. Can the family write down who is in which group before the week?
+- Which business [publishes the app](mvp-to-stores.md#business-account)?
+- Who are the other testers?
 - Who may correct a weight during a session and after it closes?
 - How long may a phone work without signal before it must check access again?
 
-Next: [how the field MVP is tested](field-mvp-testing.md).
+Next: [how the field MVP is tested](field-mvp-testing.md) and [from the first farm to the app stores](mvp-to-stores.md).

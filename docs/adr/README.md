@@ -16,4 +16,6 @@
 
 [0009 - Farm verification settings](0009-farm-verification.md) was accepted on 21 December 2026. The owner can change the default per activity for everyone on the farm. Individual exceptions are deferred.
 
+[0010 - Two people share one herd](0010-shared-herd-handover.md) was accepted on 23 December 2026 for the field MVP. It keeps one recorder per session and adds handing a session over.
+
 Use the next number and include context, options, trade-offs, evidence, owner and status. Only record acceptance after Gerrit agrees. Keep accepted decisions immutable and supersede them with a linked record. Update the [overview](../architecture/overview.md) when a decision takes effect.

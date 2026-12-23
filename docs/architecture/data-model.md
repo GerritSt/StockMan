@@ -3,7 +3,7 @@ title: Database architecture
 summary: How permissions, animal history, job totals and forecasts fit together, with the legacy schema audit.
 status: draft
 share: false
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 
 # Database architecture
@@ -72,7 +72,7 @@ Use UUIDs for stable IDs, including IDs created offline. Every tenant-owned row 
 | cattle_owners | Business, owner ID, person or organisation, display name, optional reference to the operating business | Owner records are scoped to the register. No sign-in or permission follows from this link. |
 | ownership_periods | Business, animal, owner, effective start and optional end, recorder, recorded time | Proposed single owner at a time. Enforce non-overlapping half-open intervals per animal and same-business references. Keep unresolved imports visibly unassigned. |
 | identifiers | Animal ID, kind, display value, normalised lookup value, valid interval | Store tags as text. Confirm whether different owners use the same tag on one farm. Until the scope is agreed, preserve leading zeros, show all matches and require explicit animal selection. Enforce non-overlapping assignments within the agreed scope. |
-| cattle_groups | Group ID, farm, number, status, revision | Propose a positive number unique among active groups on the farm. Display Group 1, Group 2 and so on. Keep a stable ID and snapshot the number on rosters. Retire only after moving all members. |
+| cattle_groups | Group ID, farm, number, optional name, status, revision | Propose a positive number unique among active groups on the farm. Display Group 1, Group 2 and so on, or the farmer's own name. Keep a stable ID and snapshot the number on rosters. Retire only after moving all members. |
 | group_memberships | Animal, group, valid from and until, actor, change ID | One active group per active animal. No overlapping memberships for the same animal. |
 | group_placements | Group, camp, valid from and until, actor, change ID | One camp per active group. Many groups can occupy the same camp. No overlapping placements for a group. |
 | parent_links | Child ID, parent ID, role, source, recorder, recorded time, superseded link | One current known parent per child and role. Validate both ends and ancestry. Keep previous versions. |
