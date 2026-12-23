@@ -16,6 +16,7 @@ Gerrit's general rules for how an app looks, works and flows, in every project. 
 - **The build must look like the agreed design.** Matching behaviour alone is not enough.
 - **Real choices.** For a new screen or flow, show working versions with the same features and completely different designs.
 - **Show him the plan first.** Run a new design or design process by him before building it.
+- **His taste and what suits the users are two things.** Ask about both and record them apart. A choice made for the users steers the project and goes in the [brief](brief.md). It is not a rule about his taste.
 
 The person using the app comes before these rules. If real users finish faster or make fewer mistakes another way, show him the result and let him decide.
 

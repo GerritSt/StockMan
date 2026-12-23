@@ -13,13 +13,14 @@ For a new screen or flow Gerrit tries three working versions with the same featu
 | Round | Job | Result |
 | --- | --- | --- |
 | [22 December 2026](2026-12-22-weigh-and-vaccinate/README.md) | Weigh and vaccinate two cattle | None to work with, the one sheet looks best. Next version left for now |
+| [23 December 2026](2026-12-23-record-a-session/README.md) | Open a session, record two cattle and finish | Waiting for his picks |
 
 ## Save a round
 
 1. Make a folder `YYYY-MM-DD-<job>/` as soon as the versions are ready to try, before he picks.
 2. Put in the working page or pages exactly as he tried them, one or two phone screenshots per version and a `README.md` with the job, the versions and the result.
 3. If one version breaks his [design rules](../rules.md) on purpose, say which only after he has picked.
-4. When he picks, fill in the result in his own words the same day, then what came of it with a link to the agreed design. Never record a pick he did not make.
+4. Ask for his own taste and for what would work best for farmers as separate questions, and record them apart. When he picks, fill in the result in his own words the same day, then what came of it with a link to the agreed design. Never record a pick he did not make.
 5. Later changes to a version go in a new folder. Leave the tried version as it was.
 
 This repository is public. Use invented data. Leave out keys, private links, client details and personal remarks.

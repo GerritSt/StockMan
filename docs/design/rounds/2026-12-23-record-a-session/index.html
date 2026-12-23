@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StockMan design round 2</title>
+<meta name="claude:search" content="Three working phone designs for the same cattle job of weighing and vaccinating: a ruled herd book, one animal at a time with a number pad, and scrolling animal cards with pictures. A person tries the same short job in each, writes what feels right or wrong, and picks which works best and which looks best. A design comparison or preference test for a farm app.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=Roboto+Slab:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151715);--ink:light-dark(#151a12,#f1f3ee);--soft:light-dark(#565e50,#aab1a3);--line:light-dark(#d3d8cc,#3b4137);--pick:light-dark(#354422,#c5dba4);--pickink:light-dark(#fff,#1a2210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #2f7df6;outline-offset:-3px}
+.page{max-width:1240px;margin:auto;padding:20px 16px}
+h1{font-size:32px;line-height:1.05;margin:0 0 8px}.page>p{margin:0 0 10px;max-width:66ch}
+.job{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:2px 24px;font-weight:600}
+#tabs{position:sticky;top:0;z-index:9;background:var(--bg);display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-block:1px solid var(--line)}
+#tabs button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:15px}
+#tabs button[aria-pressed=true],.opts button[aria-pressed=true]{background:var(--pick);color:var(--pickink)}
+#tabs p{flex:1 0 100%;margin:0;font-size:13.500px;font-weight:600;text-align:center}
+#phones{display:flex;justify-content:center}.slot{width:100%;max-width:440px}.slot>h2{display:none}
+.phone{height:min(780px,calc(100svh - 92px));min-height:560px;overflow:hidden;position:relative;display:flex;flex-direction:column;color:#1D2414;color-scheme:light;font-size:16px;line-height:1.35;user-select:none;-webkit-user-select:none}
+.fb{padding:16px}.fb label{font-weight:700;display:block}.fb small{display:block;min-height:22px;color:var(--soft);font-size:14px}
+.fb textarea{width:100%;min-height:92px;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:none;resize:vertical;font-size:16px}
+@media(max-width:1179px){.slot:not(.on){display:none}}
+@media(min-width:1180px){#tabs{display:none}#phones{gap:34px;padding:10px 16px}.slot{width:374px}.slot>h2{display:block;font-size:20px;margin:0 0 10px}.phone{height:760px;border:1px solid var(--line);border-radius:26px}.fb{padding:14px 0}}
+fieldset{border:0;padding:0;margin:0 0 22px}.page h2{font-size:26px;line-height:1.1;margin:26px 0 12px}legend{font-weight:600;font-size:17px;padding:0 0 8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.opts button{min-height:52px;border:1px solid var(--line);border-radius:10px;font-weight:600;padding:6px 10px}
+#msg{margin:0;font-weight:600;min-height:24px}
+/* shared inside the phones */
+.phone h3,.phone h4,.phone p{margin:0}.phone svg{display:block;flex:none}
+.hd{display:flex;align-items:center;gap:4px;height:62px;flex:none;padding:0 6px 0 18px;color:#354422}.hd.bk{padding-left:6px}.hd h3{flex:1;font-size:24px;line-height:1.1;white-space:nowrap}
+.ib{width:48px;height:48px;display:grid;place-items:center;border-radius:50%}
+.hd input{flex:1;height:44px;border:0;border-bottom:2px solid #354422;background:none;font-size:20px;outline:0;border-radius:0}
+.scr{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.toast{position:absolute;left:18px;right:18px;bottom:88px;background:#1D2414;color:#fff;padding:13px 16px;border-radius:10px;z-index:8;font-size:15px}
+.veil{position:absolute;inset:0;background:#1d241466;z-index:5}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:6;padding:20px 18px 18px}
+.sum{width:100%;border-collapse:collapse;margin:12px 0}.sum td{padding:11px 0;border-bottom:1px solid #DDE3D5}.sum td:last-child{text-align:right;font-weight:600}
+.p{background:#354422;color:#fff;font-weight:600;width:100%;min-height:54px;font-size:17px;display:block}.p:disabled{background:#E3E7DC;color:#59624f}
+.s{color:#354422;font-weight:600;min-height:48px;padding:0 10px}.sk{color:#8A4B00}
+.why{display:grid;gap:8px;margin-top:4px}.why button{min-height:52px;border:1px solid #AEB9A0;font-weight:600;text-align:left;padding:0 16px;color:#1D2414;background:#fff}
+.bot{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;align-items:baseline}.bot span{color:#5d6650;font-size:14px}.bot b{font-size:19px}
+.mt{color:#5d6650}
+@media(prefers-reduced-motion:no-preference){.up{animation:up .26s cubic-bezier(.2,.8,.3,1)}.in{animation:in .24s ease-out}.st{animation:st .3s ease-out}@keyframes up{from{transform:translateY(100%)}}@keyframes in{from{transform:translateX(46px);opacity:0}}@keyframes st{from{transform:scale(1.9) rotate(20deg);opacity:0}}}
+/* 1 herd book */
+#a{background:#fff;font-family:"IBM Plex Sans",system-ui,sans-serif;--c:6px}#a h3,#a h4,#a .tg{font-family:"Roboto Slab",Georgia,serif;font-weight:700}
+#a .p,#a .why button{border-radius:var(--c)}
+#a .tt{display:flex;justify-content:space-between;align-items:baseline;padding:2px 18px 12px;border-bottom:3px double #354422;flex:none}#a h4{font-size:19px}#a .tt span{color:#5d6650;font-size:15px}
+#a .bk2{position:relative}#a .bk2:before{content:"";position:absolute;left:86px;top:0;bottom:0;width:1px;background:#CF8F80;z-index:1}
+#a .r{display:grid;grid-template-columns:86px 1fr 62px 66px;align-items:center;min-height:55px;width:100%;text-align:left;border-bottom:1px solid #D7DED0;padding-right:16px}
+#a .r>:first-child{padding-left:18px}#a .tg{font-size:19px}#a .br{padding-left:14px;color:#5d6650;font-size:15px}#a .n{text-align:right;font-size:18px;font-weight:500;font-variant-numeric:tabular-nums;justify-self:end}
+#a .r.h{min-height:34px;color:#5d6650;font-size:14px}#a .r.h .n{font-size:14px;font-weight:400}
+.ok{display:inline-grid;place-items:center;width:28px;height:28px;border:2px solid #4D6332;border-radius:50%;color:#4D6332;transform:rotate(-8deg)}#a .no{font-size:14px;color:#8A4B00;font-weight:600}
+#a .op{background:#F4F7EE;outline:1px solid #354422;position:relative}#a .op .r{border:0;min-height:62px;grid-template-columns:86px 1fr 66px 66px}#a .op .tg{font-size:23px}
+#a .ed{padding:0 16px 16px 100px}#a .ed label{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid #354422;margin-bottom:12px}#a .ed input{flex:1;width:100%;border:0;background:none;outline:0;font-size:32px;font-weight:600;height:52px;font-variant-numeric:tabular-nums}#a .ed .row{display:flex;gap:4px;align-items:center}#a .ed .p{flex:1;font-size:16px;padding:0 4px}#a .bot{margin:2px 0 14px}
+#a .ft{flex:none;height:70px;border-top:3px double #354422;display:flex;justify-content:space-between;align-items:center;padding:0 8px 0 18px;font-size:17px}#a .ft .p{width:auto;padding:0 20px;min-height:50px;margin-right:8px}
+#a .hm{display:block;width:100%;text-align:left;padding:18px 18px 18px 100px;border-bottom:1px solid #D7DED0;position:relative}#a .hm b{font:700 22px "Roboto Slab",serif;display:block}#a .hm i{position:absolute;left:18px;top:20px;font:700 19px "Roboto Slab",serif;color:#354422}
+/* 2 next in line */
+#b{background:#F3F2ED;font-family:"Public Sans",system-ui,sans-serif}#b h3{font-weight:700}#b .p{min-height:72px;font-size:19px;font-weight:700;flex:none;border-radius:0}
+#b .q{display:flex;align-items:center;gap:10px;padding:2px 18px 14px;overflow-x:auto;flex:none;border-bottom:1px solid #DAD8CE;scrollbar-width:none;height:84px}#b .q button{position:relative;flex:none;min-width:44px;min-height:44px;display:grid;place-items:center}
+#b .q .cur:after{content:"";position:absolute;left:3px;right:3px;bottom:-9px;height:4px;border-radius:3px;background:#354422}#b .q i{position:absolute;right:-4px;top:-3px;width:19px;height:19px;border-radius:50%;background:#4D6332;color:#fff;display:grid;place-items:center}#b .q i.k{background:#8A4B00}
+#b .wh{display:flex;align-items:flex-end;padding:0 18px 0 14px;height:118px;flex:none;overflow:hidden}#b .cw{height:108px}#b .rd{flex:1;text-align:right;padding-bottom:10px}#b .rd p{color:#5d6650}#b .rd b{font-size:52px;font-weight:600;line-height:1.1;letter-spacing:-1px;font-variant-numeric:tabular-nums}#b .rd em{font:500 21px "Public Sans";margin-left:6px;color:#5d6650}
+#b .sp{display:flex;background:#fff;border-block:1px solid #DAD8CE;flex:none}#b .sp button{flex:1;min-height:54px;display:flex;align-items:center;justify-content:center;gap:8px;color:#5d6650}#b .sp i{font-style:normal;font-size:13px;font-weight:600;width:24px;height:24px;border-radius:50%;border:1.500px solid #8c937f;display:grid;place-items:center}#b .sp .on{color:#1D2414;font-weight:700}#b .sp .on i,#b .sp .dn i{background:#354422;color:#fff;border-color:#354422}
+#b .kp{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#DAD8CE;min-height:200px}#b .kp button{background:#FBFAF7;font-size:28px;font-weight:500;display:grid;place-items:center}#b .kp button:active{background:#E4E9DA}
+#b .bd{flex:1;padding:20px 18px;overflow-y:auto}#b .bot b{font-size:26px}#b .bot{gap:6px 18px}#b .sb{text-align:center;flex:none;min-height:52px;border-top:1px solid #DAD8CE;width:100%}#b .why button{border-radius:8px;min-height:62px;font-size:18px}
+#b .li{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:9px 18px;border-bottom:1px solid #DAD8CE;background:#FBFAF7;min-height:64px}#b .li span{flex:1}#b .li b{font-weight:600;font-size:15px}
+#b .mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px;gap:6px}#b .mid h4{font-size:36px;line-height:1.05;letter-spacing:-1px}
+#b .bar,#c .bar{height:6px;background:#E1E3D8;border-radius:4px;overflow:hidden}#b .bar i,#c .bar i{display:block;height:6px;background:#4D6332;border-radius:4px}
+/* 3 herd cards */
+#c{background:#fff;font-family:Figtree,system-ui,sans-serif}#c .p,#c .why button{border-radius:12px}
+#c .pr{display:flex;align-items:center;gap:14px;padding:0 18px 14px;font-size:15px;color:#5d6650;flex:none}#c .pr .bar{flex:1}
+#c .cd{border-top:1px solid #E6E9E0}#c .pic{height:196px;position:relative;overflow:hidden}#c .pic>svg:first-child{width:100%;height:100%}#c .cc{position:absolute;left:50%;margin-left:-84px;bottom:-14px}
+#c .inn{padding:14px 18px 18px}#c .aa{display:flex;align-items:center;gap:14px}#c .aa>div:first-child{flex:1}#c h4{font-size:25px;line-height:1.1}#c small{display:block;color:#5d6650;font-size:14.500px}#c .wt{text-align:right}#c .wt b{font-size:19px}
+#c .jb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}#c .jb button{min-height:50px;border-radius:12px;font-weight:600;font-size:16.500px;background:#354422;color:#fff}#c .jb .dn{background:#EEF3E5;color:#354422;display:flex;align-items:center;justify-content:center;gap:7px}#c .jb .dn.k{background:#FBEFDF;color:#8A4B00}
+#c .sheet{border-radius:22px 22px 0 0}#c .sh{display:flex;align-items:center;gap:12px;margin-bottom:8px}#c .sh div{flex:1}
+#c .big{display:flex;justify-content:center;align-items:baseline;gap:8px;margin-top:6px}#c .big input{width:4.200ch;border:0;outline:0;background:none;text-align:right;font-size:58px;font-weight:700;letter-spacing:-1.500px;height:70px;font-variant-numeric:tabular-nums}#c .big input::placeholder{color:#B9C0AE;opacity:1}#c .big span{font-size:22px;color:#5d6650}
+#c .ru{position:relative;margin:4px -18px 16px}#c .ru:after{content:"";position:absolute;left:50%;top:0;height:46px;width:3px;margin-left:-1.500px;border-radius:2px;background:#354422;pointer-events:none}
+#c .rs{container-type:inline-size;overflow-x:auto;scrollbar-width:none;height:74px;cursor:grab;touch-action:pan-x}#c .rs::-webkit-scrollbar,#b .q::-webkit-scrollbar{display:none}#c .rt{position:relative;height:74px}
+#c .rt i{position:absolute;top:0;height:40px;background:repeating-linear-gradient(90deg,#B4BDA8 0 1.500px,transparent 1.500px 8px) 0 0/100% 20px no-repeat,repeating-linear-gradient(90deg,#6F7A60 0 2px,transparent 2px 80px) 0 0/100% 36px no-repeat}#c .rt span{position:absolute;top:44px;width:60px;margin-left:-30px;text-align:center;font-size:15px;color:#5d6650}
+#c nav{flex:none;height:64px;border-top:1px solid #E6E9E0;display:flex;justify-content:space-around;align-items:center;color:#7a816f}#c nav .on{color:#354422}#c .fin{padding:12px 18px;flex:none;border-top:1px solid #E6E9E0}
+#c .mini{display:flex;align-items:center;gap:12px;padding:8px 18px;border-top:1px solid #E6E9E0;width:100%;text-align:left}#c .mini>div{flex:1}#c .gp{padding:18px 18px 10px;font-weight:700;font-size:18px}
+</style></head><body>
+<div class="page"><h1>Same job, three designs</h1>
+<p>Do this short job in each one, then write what feels right or wrong below it. All cattle are made up.</p>
+<ul class="job"><li>Open Ridge and find 0017</li><li>0017 weighs 348.5 kg and gets its dose</li><li>17 weighs 312 kg, skip its dose</li><li>Finish the session</li></ul></div>
+<div id="tabs" role="group" aria-label="Designs"></div>
+<main id="phones">
+<section class="slot on"><h2>1. Herd book</h2><div class="phone" id="a"></div><div class="fb"><label for="n-a">What feels right or wrong in the herd book?</label><small id="t-a"></small><textarea id="n-a" maxlength="1500"></textarea></div></section>
+<section class="slot"><h2>2. Next in line</h2><div class="phone" id="b"></div><div class="fb"><label for="n-b">What feels right or wrong in next in line?</label><small id="t-b"></small><textarea id="n-b" maxlength="1500"></textarea></div></section>
+<section class="slot"><h2>3. Herd cards</h2><div class="phone" id="c"></div><div class="fb"><label for="n-c">What feels right or wrong in herd cards?</label><small id="t-c"></small><textarea id="n-c" maxlength="1500"></textarea></div></section>
+</main>
+<div class="page">
+<h2>Your own taste</h2>
+<fieldset><legend>Which would you rather work with?</legend><div class="opts" id="use"></div></fieldset>
+<fieldset><legend>Which one looks best to you?</legend><div class="opts" id="look"></div></fieldset>
+<h2>For the farmers</h2>
+<fieldset><legend>Which would work best for a farmer at the crush?</legend><div class="opts" id="farm"></div></fieldset>
+<fieldset class="fb" style="padding:0"><label for="n-farm">Why would it suit them, or not?</label><textarea id="n-farm" maxlength="1500"></textarea></fieldset>
+<p id="msg" role="status">Your feedback saves by itself.</p></div>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const names={a:'1. Herd book',b:'2. Next in line',c:'3. Herd cards'};
+/* drawings */
+const ic=(p,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const BK=ic('<path d="M20 12H4m7-7-7 7 7 7"/>'),SE=ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',23),XX=ic('<path d="M5 5l14 14M19 5 5 19"/>'),ck=s=>ic('<path d="m5 12 5 5 9-10"/>',s),mi=s=>ic('<path d="M6 12h12"/>',s),DL=ic('<path d="M9 5h11v14H9l-6-7zM12 9.500l5 5m0-5-5 5"/>',27);
+const COL={b:['#BFD6E4','#7FA6BC','#17303F'],y:['#F6DA7C','#CFA93A','#40300A'],g:['#C2D9A4','#8DAF66','#23360F']};
+const tag=(t,w)=>{const[f,s,i]=COL[H[t].c];return`<svg width="${w}" height="${Math.round(w*.92)}" viewBox="0 0 60 55" aria-hidden="true"><path d="M17 2h26l15 13v34a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V15z" fill="${f}" stroke="${s}" stroke-width="1.500"/><circle cx="30" cy="10" r="3.200" fill="#fff" stroke="${s}"/><text x="30" y="40" text-anchor="middle" font-size="${t.length>3?19:22}" font-weight="700" fill="${i}">${t}</text></svg>`};
+const COAT={bon:['#A5532E','#7E3B1F','#D8A48C'],ang:['#33302E','#1F1D1C','#6E625C']};
+const cow=(t,w)=>{const a=H[t],[c,d,m]=COAT[a.k],[f,s,i]=COL[a.c];return`<svg width="${w}" height="${Math.round(w*.95)}" viewBox="0 0 200 190" aria-hidden="true"><path d="M38 190c2-40 20-62 62-62s60 22 62 62z" fill="${d}"/>${a.horn?'<path d="M72 44C54 40 48 26 52 12c5 12 12 18 26 20zM128 44c18-4 24-18 20-32-5 12-12 18-26 20z" fill="#E9DFC8"/>':''}<path d="M66 58C46 44 20 46 8 62c10 18 36 24 58 14z" fill="${c}"/><path d="M58 62C44 54 28 54 20 62c10 8 26 12 38 8z" fill="${d}"/><path d="M134 58c20-14 46-12 58 4-10 18-36 24-58 14z" fill="${c}"/><path d="M142 62c14-8 30-8 38 0-10 8-26 12-38 8z" fill="${d}"/><path d="M100 28c26 0 40 14 40 38 0 16-6 30-9 48-3 22-12 40-31 40s-28-18-31-40c-3-18-9-32-9-48 0-24 14-38 40-38z" fill="${c}"/><path d="M100 26c12 0 22 5 24 14-7 9-15 13-24 13s-17-4-24-13c2-9 12-14 24-14z" fill="${d}"/><path d="M100 112c18 0 28 8 28 22s-11 26-28 26-28-12-28-26 10-22 28-22z" fill="${m}"/><ellipse cx="89" cy="134" rx="4.500" ry="6" fill="#2b1d18"/><ellipse cx="111" cy="134" rx="4.500" ry="6" fill="#2b1d18"/><ellipse cx="76" cy="80" rx="5.500" ry="6.500" fill="#1b1310"/><ellipse cx="124" cy="80" rx="5.500" ry="6.500" fill="#1b1310"/><circle cx="78" cy="78" r="1.600" fill="#fff"/><circle cx="126" cy="78" r="1.600" fill="#fff"/><g transform="translate(150 62)"><path d="M9 0h20l11 9v23a3 3 0 0 1-3 3H2a3 3 0 0 1-3-3V9z" fill="${f}" stroke="${s}"/><text x="19.500" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="${i}">${t}</text></g></svg>`};
+const LAND=[['#DDE8E6','#B9CBA0','#94AE74'],['#EFE6CF','#CFC58F','#A9AF6C']];
+const land=n=>{const c=LAND[n];return`<svg viewBox="0 0 358 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="358" height="190" fill="${c[0]}"/><path d="M0 92c60-34 120-30 180-8s120 10 178-16v122H0z" fill="${c[1]}"/><path d="M0 134c70-20 150-22 210-6s110 4 148-8v70H0z" fill="${c[2]}"/></svg>`};
+const line=a=>{const p=[...a],lo=Math.min(...p),hi=Math.max(...p)||1,x=i=>4+i*76/(p.length-1),y=v=>35-(v-lo)*28/((hi-lo)||1);return`<svg width="84" height="40" viewBox="0 0 84 40" aria-hidden="true"><polyline points="${p.map((v,i)=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="#6B8F3E" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="${y(p.at(-1))}" r="4" fill="#354422"/></svg>`};
+/* made-up herd */
+const H={'0042':{n:'Bonsmara cow',k:'bon',c:'b',horn:1,p:[262,270,281]},'B-04':{n:'Bonsmara bull',k:'bon',c:'b',horn:1,p:[655,672,690]},'0017':{n:'Bonsmara cow',k:'bon',c:'b',horn:1,p:[306,312,311,325,334]},'A-27':{n:'Angus steer',k:'ang',c:'g',p:[350,371,385]},'17':{n:'Angus heifer',k:'ang',c:'y',p:[262,274,290,305]},'0051':{n:'Angus cow',k:'ang',c:'y',p:[441,446,449]},'0063':{n:'Bonsmara cow',k:'bon',c:'b',p:[420,428,431]},'C-11':{n:'Bonsmara calf',k:'bon',c:'g',p:[96,121,140]}};
+const ALL=['0042','B-04','0017','A-27','17','0051','0063','C-11'],fresh=()=>({'0042':{w:296,d:'given'},'B-04':{w:712,d:'given'},'0017':{},'A-27':{w:402,d:'given'},'17':{},'0051':{w:455,d:'given'},'0063':{w:438,d:'given'},'C-11':{w:164,d:'Needs review'}});
+const goal={'0017':{w:348.5,d:'given'},'17':{w:312,d:'skip'}};
+const done=r=>r.w!=null&&r.d!=null,skipped=v=>typeof v=='string'&&v!='given',JOB={w:'Weigh',d:'Vaccinate'};
+const num=s=>{s=String(s).trim().replace(',','.');return/^\d{1,4}(\.\d)?$/.test(s)&&+s>0?+s:null};
+const saveTxt=(S)=>num(S.s)==null?'Enter the weight':`Save ${num(S.s)} kg for ${S.tag}`;
+const bottle='<div class="bot"><span>Vaccine</span><b>Sample</b><span>Batch</span><b>007</b><span>Expiry</span><b>May 2028</b></div>';
+const reasons=()=>`<div class="why">${['Needs review','Animal absent'].map(x=>`<button data-do="why" data-v="${x}">${x}</button>`).join('')}</div>`;
+const tally=r=>{const c=(f)=>{const v=ALL.map(t=>r[t][f]);const s=v.filter(skipped).length,o=v.filter(x=>x==null).length;return`${8-s-o} done${s?`, <span class="sk">${s} skipped</span>`:''}${o?`, <span class="sk">${o} not done</span>`:''}`};return`<table class="sum"><tr><td>Weigh</td><td>${c('w')}</td></tr><tr><td>Vaccinate</td><td>${c('d')}</td></tr></table>`};
+const finSheet=S=>S.fin?`<div class="veil" data-do="nofin"></div><div class="sheet ${S.anim}"><h4 style="font-size:23px">Check and finish</h4>${tally(S.r)}<p class="mt" style="margin-bottom:14px">You cannot change results after finishing.</p><button class="p" data-do="finish">Finish session</button><button class="s" style="width:100%" data-do="nofin">Keep recording</button></div>`:'';
+const endList='<button class="p" data-do="nope">Excel file</button><div style="display:grid;grid-template-columns:1fr 1fr"><button class="s" data-do="nope">Print</button><button class="s" data-do="nope">Word document</button></div>';
+const search=(S,ttl,back)=>S.find!=null?`<div class="hd"><input data-find inputmode="search" aria-label="Find a tag number" placeholder="Tag number" value="${esc(S.find)}" autocomplete="off"><button class="ib" data-do="nofind" aria-label="Close search">${XX}</button></div>`:`<div class="hd ${back?'bk':''}">${back?`<button class="ib" data-do="${back}" aria-label="Back">${BK}</button>`:''}<h3>${ttl}</h3><button class="ib" data-do="find" aria-label="Find a tag number">${SE}</button></div>`;
+const hit=S=>ALL.filter(t=>S.find==null||t.toLowerCase().includes(S.find.trim().toLowerCase()));
+/* one engine, three designs */
+const P={};let active='a',ans={use:'',look:'',farm:'',why:{a:'',b:'',c:'',farm:''},runs:{a:[],b:[],c:[]}},touched=false;
+function proto(id,view,cfg){const el=$(id);let S,t0,taps,lock=0,tm;
+ const reset=()=>{S={pg:'home',r:fresh(),tag:null,job:null,s:'',find:null};t0=0;taps=0;paint()};
+ const paint=()=>{S.anim=S.fin&&!S.wasFin?'up':'';S.wasFin=S.fin;const sc=el.querySelector('[data-keep]'),y=sc?sc.scrollTop:0,k=sc?.dataset.keep;lock=Date.now();
+  el.innerHTML=view(S)+finSheet(S)+(S.toast?`<div class="toast" role="status">${S.toast}</div>`:'');
+  const n=el.querySelector('[data-keep]');if(n&&n.dataset.keep==k)n.scrollTop=y;cfg.after?.(el,S,paint)};
+ const setJob=(t,j)=>{S.tag=t;S.job=j;S.skip=false;S.s=j=='w'&&typeof S.r[t].w=='number'?String(S.r[t].w):'';S.fresh=t+j};
+ const nextJob=t=>S.r[t].w==null?'w':S.r[t].d==null?'d':null;
+ const saved=()=>{S.skip=false;cfg.saved(S,setJob,nextJob);paint()};
+ const doIt={
+  open(){S.pg='list';cfg.enter?.(S,setJob,nextJob)},home(){S.pg='home';S.tag=S.job=null;S.find=null},
+  tag(d){if(S.tag==d.t&&cfg.toggle){S.tag=S.job=null;return}setJob(d.t,d.j||nextJob(d.t)||cfg.redo||null);S.find=null},
+  job(d){setJob(d.t||S.tag,d.j)},shut(){S.tag=S.job=null},
+  save(){const v=num(S.s);if(v==null)return;S.r[S.tag].w=v;saved();return 1},dose(){S.r[S.tag].d='given';saved();return 1},
+  skip(){S.skip=true},noskip(){S.skip=false},why(d){S.r[S.tag][S.job]=d.v;saved();return 1},
+  find(){S.find='';if(cfg.toggle)S.tag=S.job=null},nofind(){S.find=null},
+  fin(){S.fin=true},nofin(){S.fin=false},
+  nope(){S.toast='This part is not in the try-out.';clearTimeout(tm);tm=setTimeout(()=>{S.toast='';el.querySelector('.toast')?.remove()},2200)},
+  finish(){S.fin=false;S.tag=S.job=null;S.pg='end';let wrong=0;for(const t in goal)for(const f in goal[t]){const v=S.r[t][f];if(goal[t][f]=='skip'?!skipped(v):v!==goal[t][f])wrong++}const f0=fresh();for(const t of ALL)if(!goal[t])for(const f of['w','d'])if(S.r[t][f]!==f0[t][f])wrong++;ans.runs[id]=[...(ans.runs[id]||[]),{sec:Math.round((Date.now()-t0)/1000),taps,wrong}].slice(-10);result();keep()},
+  again(){reset();return 1}};
+ el.addEventListener('pointerdown',()=>{active=id});
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-k],[data-do]');if(!b||b.disabled)return;if(!t0)t0=Date.now();taps++;
+  if(b.dataset.k)return key(b.dataset.k);if(Date.now()-lock<300)return;if(!doIt[b.dataset.do](b.dataset))paint()});
+ const sync=()=>{const p=el.querySelector('[data-do=save]');if(p){p.disabled=num(S.s)==null;p.textContent=saveTxt(S)}const v=el.querySelector('[data-val]');if(v)v.textContent=S.s||'0'};
+ const key=k=>{S.s=k=='del'?S.s.slice(0,-1):k=='.'?(S.s&&!S.s.includes('.')?S.s+'.':S.s):/\.\d$/.test(S.s)||S.s.replace(/\..*/,'').length>3&&!S.s.includes('.')?S.s:S.s+k;sync()};
+ el.addEventListener('input',e=>{const i=e.target;if('find'in i.dataset){S.find=i.value;const p=i.selectionStart;paint();const n=el.querySelector('[data-find]');n.focus();try{n.setSelectionRange(p,p)}catch{}}else if('kg'in i.dataset){S.s=i.value;sync();cfg.typed?.(el,S)}});
+ el.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches('[data-kg]')){e.preventDefault();el.querySelector('[data-do=save]')?.click()}});
+ P[id]={key:e=>{if(!cfg.pad||S.job!='w'||S.skip||S.pg!='list'||S.find!=null||S.fin)return;const k=e.key=='Backspace'?'del':e.key==','?'.':e.key;if(/^(\d|\.|del)$/.test(k)){key(k);e.preventDefault()}else if(e.key=='Enter'&&e.target.tagName!='BUTTON')el.querySelector('[data-do=save]')?.click()},set:(v)=>{S.s=v;sync()}};
+ reset()}
+document.addEventListener('keydown',e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName)&&!e.ctrlKey&&!e.metaKey)P[active]?.key(e)});
+const count=S=>ALL.filter(t=>done(S.r[t])).length,focusFind=(el,S)=>{if(S.find===''){el.querySelector('[data-find]')?.focus({preventScroll:true})}};
+const res=(v,u='')=>v==null?'':skipped(v)?'Skipped':v+u;
+/* 1. Herd book */
+proto('a',S=>{const n=count(S);
+ if(S.pg=='home')return`<div class="hd"><h3>StockMan</h3></div><div class="tt"><h4>Sample Farm</h4><span>8 cattle</span></div><div class="scr bk2"><div class="r h"><span>Camp</span><span></span><span></span><span></span></div><button class="hm" data-do="open"><i>${n}/8</i><b>Ridge</b><span class="mt">Weigh and vaccinate</span><br><span style="color:#354422;font-weight:600">Continue</span></button></div><div class="ft"><span></span><button class="s" data-do="nope">Start new session</button></div>`;
+ if(S.pg=='end')return`<div class="hd"><h3>Session finished</h3></div><div class="tt"><h4>Ridge</h4><span>8 cattle</span></div><div class="scr" style="padding:6px 18px">${tally(S.r)}${endList}</div><div class="ft"><span></span><button class="s" data-do="again">Try it again</button></div>`;
+ const cell=(t,f)=>{const v=S.r[t][f];return f=='w'?(skipped(v)?'<span class="n no">Skipped</span>':`<span class="n">${v??''}</span>`):v=='given'?`<span class="n"><i class="ok ${S.just==t+'d'?'st':''}">${ck(17)}</i></span>`:`<span class="n no">${v?'Skipped':''}</span>`};
+ const rows=hit(S).map(t=>{if(S.tag!=t)return`<button class="r" data-do="tag" data-t="${t}"><span class="tg">${t}</span><span class="br">${H[t].n}</span>${cell(t,'w')}${cell(t,'d')}</button>`;
+  const j=S.job,r=S.r[t];return`<div class="op"><button class="r" data-do="tag" data-t="${t}"><span class="tg">${t}</span><span class="br">${H[t].n}</span>${j=='w'?'<span></span>':cell(t,'w')}${j=='d'?'<span></span>':cell(t,'d')}</button><div class="ed">${S.skip?`<p style="font-weight:600;margin-bottom:8px">Why skip ${j=='w'?'weighing':'the dose'}?</p>${reasons()}<button class="s" data-do="noskip">Back</button>`:j=='w'?`<label><input data-kg inputmode="decimal" aria-label="Weight in kg for ${t}" placeholder="Weight" autocomplete="off" value="${esc(S.s)}"><span class="mt">kg</span></label><div class="row"><button class="p" data-do="save" ${num(S.s)==null?'disabled':''}>${saveTxt(S)}</button><button class="s" data-do="skip">Skip</button></div>`:j=='d'?`${bottle}<div class="row"><button class="p" data-do="dose">1 dose given to ${t}</button><button class="s" data-do="skip">Skip</button></div>`:`<div class="row"><button class="s" style="padding:0 18px 0 0" data-do="job" data-j="w">Change weight</button><button class="s" data-do="job" data-j="d">Change dose</button></div>`}</div></div>`}).join('');
+ return search(S,'Ridge','home')+`<div class="tt"><h4>Weigh and vaccinate</h4><span>23 December</span></div><div class="scr bk2" data-keep="l"><div class="r h"><span>Tag</span><span></span><span class="n">kg</span><span class="n">Dose</span></div>${rows||'<p style="padding:18px 18px 18px 100px" class="mt">No such tag</p>'}</div><div class="ft"><span><b>${n}</b> of 8 done</span>${n==8?'<button class="p" data-do="fin">Finish session</button>':'<button class="s" data-do="fin">Finish session</button>'}</div>`},
+ {toggle:1,saved(S,set,nx){const t=S.tag,j=S.job,n=nx(t);S.just=t+j;if(n)set(t,n);else S.tag=S.job=null},
+ after(el,S){focusFind(el,S);const i=el.querySelector('[data-kg]');if(i&&S.fresh){i.focus({preventScroll:true});i.select()}if(S.fresh){const o=el.querySelector('.op'),s=el.querySelector('.scr');if(o&&s){const b=o.offsetTop+o.offsetHeight-s.scrollTop-s.clientHeight;if(b>0)s.scrollTop+=b+8}}S.fresh='';S.just=''}});
+/* 2. Next in line */
+const ORD=['0042','B-04','A-27','0051','0063','C-11','0017','17'];
+proto('b',S=>{const n=count(S),left=ORD.filter(t=>!done(S.r[t]));
+ if(S.pg=='home')return`<div class="hd"><h3>StockMan</h3></div><div class="mid"><p class="mt">Open session</p><h4>Ridge</h4><p>Weigh and vaccinate</p><div style="display:flex;gap:10px;margin:22px 0 14px">${left.map(t=>tag(t,64)).join('')}</div><div class="bar"><i style="width:${n/8*100}%"></i></div><p class="mt" style="margin-top:8px">${8-n} cattle left of 8</p></div><button class="s sb" data-do="nope">Start new session</button><button class="p" data-do="open">Continue Ridge</button>`;
+ if(S.pg=='end')return`<div class="hd"><h3>Session finished</h3></div><div class="bd">${tally(S.r)}<p class="mt">Ridge, 8 cattle</p></div><div style="flex:none">${endList}</div><button class="s sb" data-do="again">Try it again</button>`;
+ if(S.find!=null)return search(S)+`<div class="scr">${hit(S).map(t=>{const r=S.r[t];return`<button class="li" data-do="tag" data-t="${t}">${tag(t,50)}<span>${H[t].n}</span><b class="${done(r)?'mt':''}">${done(r)?'Done':r.w!=null?'Vaccinate':'Weigh'}</b></button>`}).join('')||'<p class="mt" style="padding:18px">No such tag</p>'}</div>`;
+ const q=`<div class="q">${ORD.map(t=>{const r=S.r[t],c=S.tag==t;return`<button data-do="tag" data-t="${t}" class="${c?'cur':''}" aria-label="${t}${done(r)?', done':''}">${tag(t,c?62:46)}${done(r)?`<i class="${skipped(r.w)||skipped(r.d)?'k':''}">${skipped(r.w)||skipped(r.d)?mi(13):ck(13)}</i>`:''}</button>`}).join('')}</div>`;
+ const t=S.tag;if(!t)return search(S,'Ridge','home')+q+`<div class="mid"><h4>All 8 cattle are done</h4><p class="mt">Tap a tag to change its result.</p></div><button class="p" data-do="fin">Next: check and finish</button>`;
+ const r=S.r[t],j=S.job,an=S.fresh?'in':'',f=(k,i)=>`<button data-do="job" data-j="${k}" class="${j==k?'on':r[k]!=null?'dn':''}"><i>${r[k]!=null&&j!=k?(skipped(r[k])?mi(14):ck(14)):i}</i>${JOB[k]}</button>`;
+ const top=`<div class="wh ${S.fresh==t+'w'?'in':''}"><div class="cw">${cow(t,112)}</div><div class="rd"><p>${H[t].n}</p>${j=='w'&&!S.skip?`<b data-val>${S.s||'0'}</b><em>kg</em>`:`<b style="font-size:34px">${res(r.w,' kg')||'No weight'}</b>`}</div></div><div class="sp">${f('w',1)}${f('d',2)}</div>`;
+ const body=S.skip?`<div class="bd ${an}"><h4 style="font-size:21px;margin-bottom:12px">Why skip ${j=='w'?'weighing':'the dose for'} ${t}?</h4>${reasons()}</div><button class="s sb" data-do="noskip">Back</button>`:j=='w'?`<div class="kp">${[1,2,3,4,5,6,7,8,9,'.',0,'del'].map(k=>`<button data-k="${k}" ${k=='del'?'aria-label="Delete"':''}>${k=='del'?DL:k}</button>`).join('')}</div><button class="s sb" data-do="skip">Skip weighing</button><button class="p" data-do="save" ${num(S.s)==null?'disabled':''}>${saveTxt(S)}</button>`:`<div class="bd ${an}">${r.d!=null?`<p style="margin-bottom:14px;font-weight:600">${skipped(r.d)?'Skipped. '+r.d:'Dose given'}</p>`:''}${bottle}</div><button class="s sb" data-do="skip">Skip this dose</button><button class="p" data-do="dose">1 dose given to ${t}</button>`;
+ return search(S,(S.skip?'Skip ':JOB[j]+' ')+t,'home')+q+top+body},
+ {pad:1,redo:'w',enter(S,set,nx){const t=ORD.find(t=>!done(S.r[t]));if(t)set(t,nx(t))},saved(S,set,nx){let t=S.tag,n=nx(t);if(!n){t=ORD.find(t=>!done(S.r[t]));n=t&&nx(t)}if(n)set(t,n);else S.tag=S.job=null},
+ after(el,S){focusFind(el,S);const c=el.querySelector('.q .cur'),q=el.querySelector('.q');if(q)q.scrollLeft=c?c.offsetLeft-q.clientWidth/2+31:9999;S.fresh=''}});
+/* 3. Herd cards */
+const PX=16,LO=20,HI=1000;
+proto('c',S=>{const n=count(S),nav=`<nav><button class="ib ${S.pg=='home'?'on':''}" data-do="home" aria-label="Home">${ic('<path d="M4 11 12 4l8 7v9H4z"/>')}</button><button class="ib ${S.pg=='list'?'on':''}" data-do="open" aria-label="Session">${ic('<path d="M6 4h12v17H6zM9 4V2.500h6V4M9 10h6M9 14h6"/>')}</button><button class="ib" data-do="nope" aria-label="Herd">${ic('<path d="M7 7C4 5 2 6 1.500 8c2 2 4 2 5.500 1M17 7c3-2 5-1 5.500 1-2 2-4 2-5.500 1M12 4c4 0 6 2 6 6 0 3-1 4-1.500 7-.5 2-2 3-4.500 3s-4-1-4.500-3C7 14 6 13 6 10c0-4 2-6 6-6z"/>',26)}</button></nav>`;
+ if(S.pg=='home')return`<div class="hd"><h3>StockMan</h3></div><div class="scr"><div class="pic" style="height:250px">${land(0)}<div class="cc" style="margin-left:-150px">${cow('0017',150)}</div><div class="cc" style="margin-left:6px">${cow('17',150)}</div></div><div class="inn"><h4>Ridge</h4><small style="font-size:16px;margin-bottom:14px">Weigh and vaccinate</small><div class="bar"><i style="width:${n/8*100}%"></i></div><small style="margin:7px 0 16px">${n} of 8 done</small><button class="p" data-do="open">Continue</button><button class="s" style="width:100%;margin-top:6px" data-do="nope">Start new session</button></div></div>${nav}`;
+ if(S.pg=='end')return`<div class="hd"><h3>Session finished</h3></div><div class="scr"><div class="pic" style="height:150px">${land(1)}</div><div class="inn"><h4>Ridge</h4>${tally(S.r)}${endList}<button class="s" style="width:100%" data-do="again">Try it again</button></div></div>`;
+ const btn=(t,f)=>{const v=S.r[t][f];return v==null?`<button data-do="job" data-t="${t}" data-j="${f}">${JOB[f]}</button>`:`<button class="dn ${skipped(v)?'k':''}" data-do="job" data-t="${t}" data-j="${f}">${skipped(v)?mi(18):ck(18)}${f=='w'?res(v,' kg'):skipped(v)?'Skipped':'Vaccinated'}</button>`};
+ const card=(t,i)=>{const a=H[t],r=S.r[t],w=typeof r.w=='number',old=a.p.at(-1),g=w?Math.round((r.w-old)*10)/10:0;return`<div class="cd"><div class="pic">${land(a.k=='bon'?0:1)}<div class="cc">${cow(t,168)}</div></div><div class="inn"><div class="aa"><div><h4>${t}</h4><small>${a.n}</small></div><div class="wt"><b>${w?r.w:old} kg</b><small>${w?`${g>=0?'+':'−'}${Math.abs(g)} kg since 12 Nov`:'12 November'}</small></div>${line(w?[...a.p,r.w]:a.p)}</div><div class="jb">${btn(t,'w')}${btn(t,'d')}</div></div></div>`};
+ const l=hit(S),o=l.filter(t=>S.hold==t||!done(S.r[t])),d=l.filter(t=>!o.includes(t));
+ const t=S.tag,j=S.job,sh=t&&j?`<div class="veil" data-do="shut"></div><div class="sheet ${S.fresh?'up':''}"><div class="sh">${tag(t,54)}<div><h4 style="font-size:23px">${S.skip?'Skip ':JOB[j]+' '}${t}</h4><small>${H[t].n}</small></div><button class="ib" data-do="shut" aria-label="Close">${XX}</button></div>${S.skip?reasons()+'<button class="s" style="width:100%" data-do="noskip">Back</button>':j=='w'?`<div class="big"><input data-kg inputmode="decimal" aria-label="Weight in kg for ${t}" placeholder="${H[t].p.at(-1)}" autocomplete="off" value="${esc(S.s)}"><span>kg</span></div><div class="ru"><div class="rs" data-ruler><div class="rt" style="width:calc(100% + ${(HI-LO)*PX}px)"><i style="left:50cqw;width:${(HI-LO)*PX+2}px"></i>${Array.from({length:(HI-LO)/5+1},(_,i)=>`<span style="left:calc(50cqw + ${i*5*PX}px)">${LO+i*5}</span>`).join('')}</div></div></div><button class="p" data-do="save" ${num(S.s)==null?'disabled':''}>${saveTxt(S)}</button><button class="s" style="width:100%" data-do="skip">Skip weighing</button>`:`<div style="padding:6px 0 18px">${bottle}</div><button class="p" data-do="dose">1 dose given to ${t}</button><button class="s" style="width:100%" data-do="skip">Skip this dose</button>`}</div>`:'';
+ return search(S,'Ridge','')+`<div class="pr"><span>${n} of 8 done</span><div class="bar"><i style="width:${n/8*100}%"></i></div></div><div class="scr" data-keep="l">${o.map(card).join('')}${d.length?`<div class="gp">Done</div>${d.map(t=>`<button class="mini" data-do="job" data-t="${t}" data-j="w">${tag(t,46)}<div>${H[t].n}<small>${skipped(S.r[t].d)?'<span class="sk">Dose skipped</span>':'Vaccinated'}</small></div><b>${res(S.r[t].w,' kg')}</b></button>`).join('')}`:''}${l.length?'':'<p class="mt" style="padding:18px">No such tag</p>'}</div><div class="fin">${n==8?'<button class="p" data-do="fin">Finish session</button>':'<button class="s" style="width:100%" data-do="fin">Finish session</button>'}</div>${nav}${sh}`},
+ {saved(S){S.hold=S.tag;S.tag=S.job=null},
+ typed(el,S){const r=el.querySelector('[data-ruler]'),v=num(S.s);if(r&&v){r.dataset.mute=Date.now();r.scrollLeft=(Math.min(HI,Math.max(LO,v))-LO)*PX}},
+ after(el,S){focusFind(el,S);S.fresh='';const r=el.querySelector('[data-ruler]');if(!r||r.on)return;r.on=1;r.scrollLeft=((num(S.s)||Math.round(H[S.tag].p.at(-1)))-LO)*PX;let moved=false,down=null;
+  r.addEventListener('pointerdown',e=>{moved=true;delete r.dataset.mute;if(e.pointerType=='mouse'){down=[e.clientX,r.scrollLeft];r.setPointerCapture(e.pointerId)}});
+  r.addEventListener('pointermove',e=>{if(down)r.scrollLeft=down[1]-(e.clientX-down[0])});r.addEventListener('pointerup',()=>down=null);r.addEventListener('wheel',()=>{moved=true;delete r.dataset.mute},{passive:true});
+  r.addEventListener('scroll',()=>{if(!moved||Date.now()-(r.dataset.mute||0)<400)return;const v=Math.round((r.scrollLeft/PX+LO)*2)/2,i=el.querySelector('[data-kg]');if(i){i.value=v;P.c.set(String(v))}})}});
+/* feedback */
+const pickRow=k=>{$(k).innerHTML=[...Object.entries(names),['none','None of them']].map(([v,n])=>`<button id="${k}-${v}" data-v="${v}" aria-pressed="${ans[k]==v}">${n}</button>`).join('')};
+function result(){for(const k in names){const r=(ans.runs[k]||[]).at(-1);$('t-'+k).textContent=r?`Finished in ${r.sec} seconds. ${r.wrong?r.wrong+(r.wrong==1?' entry differs':' entries differ')+' from the job.':'Everything matches the job.'}`:''}}
+const show=()=>{pickRow('use');pickRow('look');pickRow('farm');for(const k in ans.why){const e=$('n-'+k);if(document.activeElement!=e)e.value=ans.why[k]||''}result()};
+const load=d=>{if(!d||!d.why)return;for(const k of['use','look','farm'])ans[k]=ans[k]||d[k]||'';for(const k in ans.why)ans.why[k]=ans.why[k]||d.why[k]||'';for(const k in names){ans.runs[k]=[...(d.runs?.[k]||[]),...(ans.runs[k]||[])].filter((x,i,a)=>a.findIndex(y=>JSON.stringify(y)==JSON.stringify(x))==i).slice(-10)}show()};
+let timer,busy=false,again=false,loaded=false;const msg=t=>$('msg').textContent=t;
+const dbp=(async()=>{try{return await claude.use('db')}catch{return null}})();
+const firstLoad=dbp.then(async db=>{if(!db)return;const s=await db.doc('rounds/r2').get();if(s.exists)load(s.data());loaded=true}).catch(()=>{});
+async function push(){if(busy){again=true;return}busy=true;msg('Saving...');try{const db=await Promise.race([dbp,new Promise(r=>setTimeout(r,12000))]);if(!db)throw 0;await firstLoad;if(!loaded)throw 0;await db.doc('rounds/r2').set({...JSON.parse(JSON.stringify(ans)),at:new Date().toISOString()});msg('Saved. Tell Claude when you are done.')}catch{msg('Not saved to Claude. It stays in this browser, so tell Claude your picks in the chat.')}busy=false;if(again){again=false;push()}}
+function keep(){touched=true;try{localStorage.setItem('stockman-r2',JSON.stringify(ans))}catch{}clearTimeout(timer);timer=setTimeout(push,900)}
+for(const k of['use','look','farm'])$(k).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ans[k]=b.dataset.v;for(const x of $(k).children)x.setAttribute('aria-pressed',x==b);keep()});
+for(const k in ans.why)$('n-'+k).addEventListener('input',e=>{ans.why[k]=e.target.value;keep()});
+const slots=[...document.querySelectorAll('.slot')],go=i=>{slots.forEach((s,j)=>{s.classList.toggle('on',i==j);$('tab'+j).setAttribute('aria-pressed',i==j)});active='abc'[i]};
+$('tabs').innerHTML=Object.values(names).map((n,i)=>`<button id="tab${i}" aria-pressed="${!i}">${n}</button>`).join('')+'<p>0017: 348.5 kg, dose. 17: 312 kg, skip dose. Finish.</p>';
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;go(+b.id.slice(3));$('tabs').scrollIntoView({block:'start'})});
+try{load(JSON.parse(localStorage.getItem('stockman-r2')))}catch{}
+show();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>ans);hot?.ready?.(d=>load(d));
+}</script></body></html>
