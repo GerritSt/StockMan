@@ -85,9 +85,17 @@ Read from the Flutter code at [928d59a](https://github.com/GerritSt/StockMan/tre
 | Change log | A ruled list. A row opens what changed, by whom and why. |
 | Stats | Rows and numbers per group and per camp. Opens the list behind a number. |
 | Farms, camps, profile, sign-in | Full pages in the same colours |
-| The five buttons at the bottom | Stay on the main pages and make way inside an open session. The study does not draw them. |
+| The five buttons at the bottom | Become four: Farm, Work, Herd and Groups, see [the home page](#the-home-page). They make way inside an open session. |
 
 Change log and Stats have sample content in the Demo app only. In the normal app they still say coming soon.
+
+### The home page
+
+**Picked by Gerrit on 23 December 2026:** the [farm page](../2026-12-23-home-and-groups/3-farm-page.png). It replaces the opening page above. The farmer lands on his own farm: a large photo, the herd in numbers, groups with their camps, and photos of the cattle. It should give “that proud feeling of a King watching over his land”.
+
+- **Four pages at the bottom:** Farm, Work, Herd and Groups. Work holds sessions, all jobs and what needs attention. He left open whether other pages such as statistics join them.
+- **Not perfected now.** A map of the farm with its camps and cattle is a nice-to-have for later.
+- **Groups and camps are optional.** They must not trip up a farmer who does not work with strict groups.
 
 ### The 17 jobs of the first farm version
 
@@ -113,8 +121,8 @@ Deworm, treat, dip, sell and death end with the bottom sheet, like a dose.
 | 1 · A whole session | [Reviewed, close](../2026-12-23-whole-session/README.md#result): choose groups and jobs on one page, check the bottle, record and finish | Weigh, vaccinate, ear tags, condition, pregnancy, inspect, deworm |
 | 2 · One animal, any time | [Reviewed, close](../2026-12-23-one-animal/README.md#result): find an animal in the herd list, see its card and record something outside a session | Treat, death, missing, new tag |
 | 3 · Cattle in and out | [Reviewed, close](../2026-12-23-cattle-in-and-out/README.md#result): add, buy and sell without changing the wrong animal | Birth, buy, sell |
-| 4 · Whole groups | [Ready to try](../2026-12-23-home-and-groups/README.md), with three home pages: move a group to another camp, sort many cattle into groups at once, and record many at once, with the numbers before saving | Move, dip, count |
-| 5 · No signal and two phones | What is saved, what is not sent yet, handing over a session, and two records that disagree | All 17 |
+| 4 · Whole groups | [Reviewed, close](../2026-12-23-home-and-groups/README.md#result): move a group to another camp, sort many cattle into groups at once, and record many at once, with the numbers before saving | Move, dip, count |
+| 5 · No signal and two phones | [Ready to try](../2026-12-23-no-signal-two-phones/README.md): what is saved, what is not sent yet, handing over a session, and two records that disagree | All 17 |
 
 Statistics come after step 5 and use only what these screens record.
 
@@ -127,7 +135,7 @@ Nothing has to be dropped. These work in the app today and are not drawn in this
 | **More than two jobs in a session** | Two columns fit beside the name. With three or four jobs, leave out the breed. Beyond that, show 2 of 5 done. The 17 jobs depend on this. He picked the columns in [round 6](../2026-12-23-four-jobs/README.md), and in [round 7](../2026-12-23-many-jobs/README.md) the table that slides sideways under a fixed tag column. The saved page here still shows two jobs. |
 | Custom activities | A short label as the column heading, and their fields on the card |
 | Choosing a farm or camp | Tap the farm name on the opening page |
-| Reaching My herd once the opening page comes first | Tap the farm photo, or keep My herd as a button at the bottom |
+| Reaching My herd once the opening page comes first | Settled: **Herd** is a page at the bottom |
 | Two animals with the same tag | Colour, group and ID on the card, as now |
 | White, red, orange and pink tags | Same tag shape, more colours |
 | First entry and every correction | A line under the result shows the last change. The full history opens from it. |
