@@ -37,4 +37,6 @@ node_modules/
 *.pdf
 *.jpg
 *.png
+# Screenshots of design rounds are kept
+!docs/design/mockups/**/*.png
 GUIs/

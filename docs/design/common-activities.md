@@ -65,13 +65,13 @@ Seven jobs happen animal by animal in a session. Ten open straight from Activiti
 
 ## The look
 
-The header, icon bar and colours come from Gerrit's original home page on the `dev` branch: StockMan in bold green on cream and one search icon. They follow the proposed [Simple look](https://github.com/GerritSt/StockMan/blob/claude/project-thread-czaa7z/docs/design/brief.md#simple-look).
+The header, icon bar and colours come from Gerrit's original home page on the `dev` branch: StockMan in bold green on cream and one search icon. They follow the proposed [Simple look](brief.md#simple-look).
 
 **Changed after Gerrit's comment on 22 December 2026.** He said it was no longer evident what was happening on the screens. Now the title names the task, a small line gives place and progress, every group and number has a heading, and each history entry starts with the job. A button that cannot be used yet names what is missing. Skipped work is never counted as done. The five icons at the bottom have their names, which the simple look does not ask for. Gerrit has not reviewed this version.
 
 ## Not settled
 
-- **Two people without signal.** Both could sell, move or tag the same animal. The [proposed rule](https://github.com/GerritSt/StockMan/blob/claude/project-thread-iu7rkw/docs/plans/stages/2-field-mvp/field-mvp.md) keeps both records and asks a person. When these screens are redrawn, they need a **To check** mark on the animal, the number to check beside each herd count, and the time the phone last heard from the farm on a sale, death or move without signal.
+- **Two people without signal.** Both could sell, move or tag the same animal. The [proposed rule](../plans/stages/2-field-mvp/field-mvp.md) keeps both records and asks a person. When these screens are redrawn, they need a **To check** mark on the animal, the number to check beside each herd count, and the time the phone last heard from the farm on a sale, death or move without signal.
 - **Loading the spreadsheet again** must not bring back sold or dead cattle, or remove births and purchases recorded in the app.
 - **Correcting later.** Undo works only right after saving. A later correction should follow the agreed Correct with a reason. It is not drawn for these pages.
 - **Interruptions.** The study forgets everything on reload and does not draw a failed save. The [Alpha design](brief.md) still decides both.

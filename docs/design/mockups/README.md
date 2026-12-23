@@ -1,21 +1,58 @@
-# Preview ownership
+# Mockups and feedback
+
+Every design Gerrit has tried for StockMan is here, with what he said about it. `git pull` brings them to a computer. Open an `index.html` by double-clicking it. It works without signing in. A mark or comment typed in a local copy stays in that browser, so review on the shared page or tell Claude.
+
+- **[The StockMan design](stockman-design/README.md)** is the version he saved. [Open the page](stockman-design/index.html).
+- **[Alpha study](#alpha-study)** is the design the Alpha was built from. [Open the page](alpha-session.html).
+- **Design rounds** are the sets of versions he compared, below.
+
+## Design rounds
+
+For a new screen or flow Gerrit tries working versions with the same features and different designs, then picks. All are kept, the ones he turned down included.
+
+| Round | Job | Result |
+| --- | --- | --- |
+| [22 December 2026](2026-12-22-weigh-and-vaccinate/README.md) | Weigh and vaccinate two cattle | None to work with, the one sheet looks best. Next version left for now |
+| [23 December 2026](2026-12-23-record-a-session/README.md) | Open a session, record two cattle and finish | He would rather work with next in line, likes the look of herd cards and finds the herd book best for farmers |
+| [23 December 2026, round 3](2026-12-23-herd-book-joined/README.md) | The same job in one design that joins the picks | Not yet. The herd book and finishing are good. An animal should open without leaving the list, and the drawn cattle feel fake |
+| [23 December 2026, round 4](2026-12-23-opens-in-the-list/README.md) | The same job, with the animal opening in the list or as a popup | Close. He picked the popup and the opening page with a photo. The weight and dose need small changes |
+| [23 December 2026, round 5](2026-12-23-one-popup/README.md) | The same job with a dose confirmation, reasons for skipping and changing, and smoother movement | “Pretty good for my taste and feel.” Tweaked and saved as [the StockMan design](stockman-design/README.md) |
+| [23 December 2026, round 6](2026-12-23-four-jobs/README.md) | A session with four jobs: weigh, ear tags, condition and vaccinate | Columns to work with and for farmers, What is left for looks. He asked for another iteration. |
+| [23 December 2026, round 7](2026-12-23-many-jobs/README.md) | The columns with a job filter, for 4 and 7 jobs | Slide sideways on all three questions, with smaller columns and headings that filter at once and together |
+| [23 December 2026, round 8](2026-12-23-whole-session/README.md) | A whole session, from choosing the camp to finishing | Close. One page to start on all three questions, but from groups instead of camps, and straight into the herd list |
+| [23 December 2026, round 9](2026-12-23-one-animal/README.md) | One animal at any time: treat, death, missing and new tag | Close. Jobs on the card to work with and for farmers, neither for looks. Groups corrected to numbered sets that move from camp to camp |
+| [23 December 2026, round 10](2026-12-23-cattle-in-and-out/README.md) | Cattle in and out: birth, buy and sell, and one herd list with filters | Close. Filter buttons on all three questions, in a calmer look. “In or out” is unclear, and attention should only be cleared from the animal's card |
+| [23 December 2026, round 11](2026-12-23-home-and-groups/README.md) | The home page in three versions, and whole groups: move, dip, count and sort | Waiting for his view |
+
+## Save a design and its feedback
+
+1. Make a folder `docs/design/mockups/YYYY-MM-DD-<job>/` as soon as the versions are ready to try, before he picks, and add it to the table above.
+2. Put in the working page exactly as he tried it, as `index.html`, one or two phone screenshots per version and a `README.md` with the job, the versions and the result.
+3. If one version breaks his [design rules](../rules.md) on purpose, say which only after he has picked.
+4. Copy his feedback into that `README.md` the same day, in his own words: marks, comments and picks. The shared page is only where he types it. Ask for his own taste and for what would work best for farmers as separate questions, and record them apart. Never record a pick he did not make.
+5. Say what came of it, with a link. Later changes go in a new folder. Leave the tried version as it was.
+6. A design he agrees to gets its own folder without a date, such as `stockman-design/`, and is updated in place.
+
+Feedback on something other than a mockup, such as the built app or a visit, goes in [feedback](../feedback/). This repository is public. Use invented data. Leave out keys, private links, client details and personal remarks.
+
+## Preview ownership
 
 The [clickable preview](https://gerritst.github.io/StockMan/) is maintained on [gh-pages](https://github.com/GerritSt/StockMan/tree/gh-pages). It contains synthetic data. Keep that branch separate from the Flutter product and the development hub. Ignus is reviewing the flow. Record the revision shown and return findings through the [review sheet](../feedback/field-review.md). Do not silently update the version under review.
 
 ## Alpha study
 
-Open [alpha-session.html](alpha-session.html) locally to try the [two-animal design](../brief.md) without signing in. Start new session walks through the camp, jobs and cattle. On a fresh Home screen choose **Try two open sessions** to compare Ridge and Valley. Resume Valley, pause and check the order. Simulate restart reloads the study. Use Reset study to start over. It has its own browser data and no link to a registered farm. It does not publish to the preview or create an Excel file.
+Open [alpha-session.html](alpha-session.html) locally to try the [two-animal design](../brief.md) without signing in. Start new session walks through the camp, jobs and cattle. On a fresh Home screen choose **Try two open sessions** to compare Ridge and Valley. Resume Valley, pause and check the order. These controls are under **Study tools** below the phone. Simulate restart reloads the study. Use Reset study to start over. It has its own browser data and no link to a registered farm. It does not publish to the preview or create an Excel file.
 
 ### Try a custom inspection
 
 1. Choose **Start new session**. Tap **Weigh** and **Vaccinate**, then type product Sample and batch 007 and choose a future expiry date.
-2. Choose **Create custom activity**. Name it **Inspect hooves**. Add a required choice for Condition (OK, Recheck), an optional choice for Which hoof? and an optional note for Observation.
-3. Select 0017 and 17. On 0017 save 348.5 kg, fill in the inspection below it and save the form once. Return Home. Expect 2/6 jobs and no finished animal.
-4. Resume to check vaccination is still outstanding. Pause, start a new session and choose **Reuse activities**. Check the same activities appear with no cattle selected, no results and empty bottle details.
+2. Choose **Create an activity**. Name it **Inspect hooves**. Add a required choice for Condition (OK, Recheck), an optional choice for Which hoof? and an optional note for Observation.
+3. Select 0017 and 17. On 0017 save 348.5 kg, fill in the inspection below it and save the form once. Return Home. Expect 0 of 2 cattle done and a bar one third full.
+4. Tap the session to check vaccination is still to do. Go back, start a new session and choose **Reuse**. Check the same activities appear with no cattle selected, no results and empty bottle details.
 
 ### Try what can go wrong
 
-The bar below the phone has **Phone Back** and **Fail next save**. Save 9999 kg for 0017 and correct it to 348.5. Open **Edit** in the session, remove an activity that has a result and add another. Finish the session from Review, then try Print, Excel and Word. Or discard it. Start another session with last month as the expiry date to see the expired bottle warning.
+**Study tools** below the phone has **Phone Back** and **Fail next save**. Save 9999 kg for 0017 and correct it to 348.5. Open **Edit activities** under the three dots in the list, remove an activity that has a result and add another. Finish the session, then try Print, Excel and Word. Or discard it. Start another session with last month as the expiry date to see the expired bottle warning.
 
 For the original Alpha rehearsal select just Weigh and Vaccinate. See the [expected four rows](../brief.md#known-answers-for-one-rehearsal).
 

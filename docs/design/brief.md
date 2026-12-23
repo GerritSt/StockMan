@@ -12,6 +12,52 @@ updated: 2026-12-22
 
 **For review.** The return to the same summary on reopening, second weight and skip example below are proposed details. The [clickable study](mockups/alpha-session.html) covers the Alpha recording flow. Open the file locally in a browser. It stores fictional entries in this browser, simulates restarting and previews workbook rows. Reset study clears only those entries. The Flutter app is the place to verify persistence and the real Excel file. The [existing preview](mockups/README.md) stays separate.
 
+## Simple look
+
+**Newer direction.** On 23 December 2026 Gerrit saved [the StockMan design](mockups/stockman-design/README.md) after five rounds. It replaces the look in this section. The agreed behaviour in the rest of this brief still counts, and the design page lists where the two differ.
+
+**Asked for by Gerrit on 22 December 2026.** He wants the plain header he coded in the original app and less wording, placed so that a farmer can follow the screens without hint text. A first version removed too much. His words: "now it is not at all evident as to what is happening on the screens". **The second version in the [study](mockups/alpha-session.html) is for his review.** It changes how the agreed flow looks, not what it records. Where wording or a control elsewhere in this brief differs, the study shows the newer proposal. The app keeps the earlier look until he approves a build.
+
+**The test for every screen.** Someone who sees one screen on its own can say what to do, where they are, how far they are and what happens next. Cut a word only if the screen still passes.
+
+| Question | Where the answer sits | Example |
+| --- | --- | --- |
+| What am I doing? | Title | **Choose cattle**, **Record 0017**, **Check and finish** |
+| Where, and how far? | One small line under the title | Ridge · Step 2 of 3, or Bonsmara cow · 1 of 2 jobs done |
+| What is this part? | A short heading above each group | Activities, Vaccine bottle, Still to do · 2 |
+| What happens next? | The main button | **Next: check 2 cattle**, **Save 348.5 kg for 0017** |
+
+**Header.** The reference is `home_page.dart` with `app_theme.dart` and `text_theme.dart` on the old `dev` branch. It has the page's own cream colour (#EFE1CB), with no band, logo or line. The title sits left in the phone's plain font, 25 px bold in dark green (#354422). Home says **StockMan**. Every other page has a back arrow, a title that names the task and the small line under it. An animal's page also shows its tag colour. The right side holds at most one action, in words such as **Select all**, or three dots for More. The app's green bar with five icons at the bottom stays as it is. The study does not draw it.
+
+**Rules for every screen.**
+
+1. **Name the task, never only the place.** "Ridge" alone does not say whether to choose, check or record.
+2. **Head every group of items** with one to three words. A list, bar or number never stands without a label.
+3. **Leave out sentences that explain how to use the screen.** Change the order, name or button instead.
+4. **One main button.** It names the exact record or the next step. While it cannot be used, it names what is missing, such as **Enter the weight** or **Choose a reason**.
+5. **The whole row is the button.** An arrow shows that it opens. An open session also says **Continue**.
+6. **Symbols go with words.** A green tick is done, an amber dash is skipped and an empty circle is still to do, always beside the value or activity name. A skipped animal is never counted as done. Give every icon a spoken label for screen readers.
+7. **Keep the tag search in view** on the cattle list, because that is the first thing to do there.
+8. **Rare actions go under More:** edit activities, export without finishing and discard.
+9. **Warnings appear only when something is wrong,** in one or two short sentences.
+10. **Keep touch targets at least 48 px high** and let empty space stay empty.
+
+**Words that stay, because they prevent mistakes.** The exact value and tag on Save. Product, batch and expiry date in large type before Start and before each dose. The tick that they match the bottle. A dose's own step. Reasons for skips and corrections. Not saved. What discarding deletes. That results cannot change after finishing.
+
+**What moved.**
+
+| Before | Now |
+| --- | --- |
+| Only outstanding filter | The list already puts cattle still to do first, under their own heading. |
+| Review page, then Finish page | The list shows every result. **Next: check and finish** appears once nothing is left and opens one page. |
+| Session card with start time, number, bottle and last result | Camp, activities, progress and Continue. The start time appears only when two open sessions share a camp. |
+| Bottle details on the Vaccinate row | The dose step shows the bottle in large type. |
+| Reason dropdowns | Two buttons side by side, one tap fewer. |
+| What will change card in Edit activities | A short note on the row it affects, such as "1 finished animal to do again". |
+| A result page after each export | A tick and time on the Print, Excel or Word row. A failure shows above the rows. |
+
+Across 15 matching screens the words went from about 790 to 300 in the first version and 420 in this one. This was counted in the study with sample data. Fewer words is not the goal. Whether a farmer understands each screen still needs a farmer: show one screen at a time and ask what it is for.
+
 ## Contextual Home
 
 **Decisions · 21 December 2026.** Gerrit chose a farm overview when nothing is open and priority for saved sessions when work is in progress. If several are open, show a short list with camp, activity and progress, most recently used first. The farmer chooses which session to enter. Keep **Start new session** available. The details below are proposals to try in the [local study](mockups/alpha-session.html).

@@ -2,26 +2,17 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StockMan · Contextual Home</title>
+<title>StockMan · Alpha study</title>
 <style>
 :root{--deep:#354422;--leaf:#4d6332;--paper:#fffaf1;--ink:#1d2414;--dim:#5d6650;--line:#d9c9ad;--ground:#efe1cb;--amber:#834a00}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 79% 30%,#fffaf1 3%,#f4ecdc 62%,#eadcc4);color:var(--ink);font:16px/1.45 Roboto,"Segoe UI",Arial,sans-serif}
 main{min-height:100dvh;display:grid;grid-template-columns:minmax(300px,425px) minmax(360px,414px);align-items:center;justify-content:center;gap:clamp(32px,8vw,135px);padding:36px}
 aside{padding:10px 0}
-.word{display:flex;align-items:center;font:bold 25px/1 "Roboto Slab",Georgia,serif;gap:10px;color:var(--deep)}
-.mark{width:35px;height:35px;display:block}
 .kicker{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.65px;color:var(--leaf)}
 h1{font:normal clamp(44px,5vw,64px)/1.06 Georgia,serif;letter-spacing:-2.4px;margin:16px 0}
 p{margin:7px 0;color:var(--dim)}
 aside p{max-width:38ch;font-size:17px;line-height:1.55}
-aside .kicker{margin:50px 0 0}
-ol{list-style:none;margin:27px 0 22px;padding:0;border-bottom:1px solid var(--line)}
-li{display:flex;gap:13px;align-items:center;border-top:1px solid var(--line);padding:13px 0;color:var(--dim);font-size:15px}
-li span{width:26px;height:26px;border-radius:50%;border:1px solid #afa88e;display:grid;place-items:center;font-size:13px;flex-shrink:0}
-li.done span{background:#d2dfbb;border-color:#d2dfbb}
-li.now{font-weight:700;color:var(--deep)}
-li.now span{background:var(--deep);color:white;border-color:var(--deep)}
 button,input,select{font:inherit}
 button{cursor:pointer;touch-action:manipulation;border:none;padding:13px 17px;background:var(--deep);color:white;border-radius:28px;font-size:16px;font-weight:650;min-height:50px;transition:background .13s}
 button:hover{background:var(--leaf)}
@@ -30,15 +21,9 @@ button:active:not(:disabled){transform:translateY(1px)}
 :focus-visible{outline:3px solid #c77700;outline-offset:2px}
 .plain,.plain:hover{background:transparent;color:var(--deep);font-weight:650;text-decoration:underline;text-underline-offset:4px;padding:4px 0;font-size:14px;min-height:40px}
 .phone{border:7px solid #25301b;box-shadow:0 25px 55px #4034182b,0 4px 9px #40341820;border-radius:36px;background:var(--ground);overflow:hidden;position:relative}
-.top{background:var(--deep);color:white;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:18px 20px 15px}
-.top .word{font-size:22px;color:#fffaf1}
-.top .mark{width:29px;height:29px}
-.top small{color:#e2eac5;font-size:12px}
 #screen{display:flex;flex-direction:column;min-height:600px;padding:20px;animation:in .14s ease-out}
 @keyframes in{from{opacity:.75;transform:translateX(7px)}}
 @media(prefers-reduced-motion:reduce){#screen{animation:none}}
-#guide{padding:11px 19px;background:#fff4d7;color:#56411c;font-size:14px;border-top:1px solid var(--line)}
-#bar{display:flex;justify-content:space-between;align-items:center;padding:3px 19px 7px;background:var(--paper);gap:12px}
 #bar button{font-size:13px}
 h2{font-size:28px;letter-spacing:-.9px;line-height:1.14;margin:7px 0 15px}
 h3{font-size:16px;margin:0 0 5px}
@@ -55,7 +40,6 @@ small,.muted{color:var(--dim);font-size:14px}
 .hero{margin:-20px -20px 18px;position:relative;background:#ead6b3}
 .hero svg{display:block;width:100%;height:auto}
 .hero div{position:absolute;left:20px;top:16px}
-.hero h2{font:normal 30px Georgia,serif;margin:3px 0}
 .status{color:var(--amber);font-size:14px;font-weight:700}
 .ok{color:#365820}
 .spacer{flex:1;min-height:10px}
@@ -71,21 +55,12 @@ td,th{border-bottom:1px solid var(--line);padding:11px 5px;vertical-align:top}
 td:first-child{font-weight:700}
 tr:last-child td{border:none}
 #wall{display:flex;gap:6px;align-items:center}
-@media(max-width:775px){main{display:block;padding:0;min-height:0}aside{display:none}.phone{max-width:480px;margin:auto;border:0;border-radius:0;min-height:100dvh;display:flex;flex-direction:column}.top{padding:12px 18px}#screen{min-height:0;flex:1;padding:18px}.hero{margin:-18px -18px 16px}#guide{padding:8px 18px}.actions{margin-top:8px}}
-@media(max-width:369px){#screen{padding:13px}.hero{margin:-13px -13px 14px}.card,.animal{padding:12px}.top small{font-size:11px}td,th{font-size:12px}button{font-size:15px}}
-/* Home states */
-
+@media(max-width:775px){main{display:block;padding:0;min-height:0}aside{display:none}.phone{max-width:480px;margin:auto;border:0;border-radius:0;min-height:100dvh;display:flex;flex-direction:column}#screen{min-height:0;flex:1;padding:18px}.hero{margin:-18px -18px 16px}.actions{margin-top:8px}}
+@media(max-width:369px){#screen{padding:13px}.hero{margin:-13px -13px 14px}.card,.animal{padding:12px}td,th{font-size:12px}button{font-size:15px}}
 h2{font-size:26px}
 #screen{min-height:575px}
 .headrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .headrow h2,.headrow h3{margin:0}
-.mini{font-size:13px;font-weight:600;color:var(--dim)}
-.hero h2{font-size:29px}
-.metric{font:600 23px/1.2 Georgia,serif;letter-spacing:-.6px}
-.counts{display:flex;justify-content:space-between;gap:14px;margin:0 0 16px}
-.counts div{flex:1;border-right:1px solid var(--line);display:grid;gap:3px}
-.counts div:last-child{border:none}
-.chip{display:inline-block;letter-spacing:.2px;font-size:12px;background:#e6edd8;color:#354422;border-radius:18px;padding:5px 10px;font-weight:700}
 .pick{display:flex;align-items:center;background:var(--paper);border:1px solid var(--line);color:var(--ink);gap:12px;padding:12px;border-radius:14px;cursor:pointer;min-height:58px;width:100%;text-align:left;font-size:16px;margin-bottom:8px}
 .pick:hover{background:#fcf9ed}
 .pick:has(:checked){border-color:var(--leaf);box-shadow:inset 0 0 0 1px var(--leaf);background:#f4f7e9}
@@ -93,18 +68,7 @@ h2{font-size:26px}
 .pick small{display:block;font-weight:400}
 .dots{height:6px;overflow:hidden;background:#e4dbc6;border-radius:8px;display:flex;margin:10px 0}
 .dots i{display:block;border-radius:8px;background:#647d39}
-.short{display:block;width:100%;font-size:14px;min-height:44px;padding:9px 12px;margin-top:12px}
-.session{padding:14px 16px}
-.session h3{font-size:20px;line-height:1.15;margin:0}
-.session .line{gap:5px}
-.session small{font-size:13px}
-.session p{font-size:14px;margin:6px 0}
-.session .rule{padding-top:8px;margin-top:10px}
-.session.primary{border-color:#99a37c;box-shadow:0 2px 0 #4d633219}
 .center{text-align:center}
-.steps{display:flex;gap:6px;margin-bottom:20px}
-.steps i{flex:1;height:4px;background:var(--line);border-radius:8px}
-.steps i.active{background:var(--leaf)}
 .link{font-size:14px;color:var(--deep);background:none;padding:8px 4px;min-height:40px;border-radius:5px}
 .link:hover{background:#35442210}
 #screen .tag{min-width:62px}
@@ -114,14 +78,10 @@ button:disabled{opacity:.6}
 #bar{flex-wrap:wrap;gap:6px;padding:4px 16px}
 #bar button{min-height:38px}
 #bar button:disabled{display:none}
-.asideNote{font-size:14px;max-width:44ch}
-#extras{margin-top:13px}
 #screen .plain{min-height:44px}
-.preview{display:flex;justify-content:center;margin:13px 0 0}
-.preview button{font-size:14px}
 #screen .spacer{min-height:0}
-@media(max-width:775px){#screen{min-height:0}.phone{min-height:100dvh}.hero h2{font-size:27px}#guide{font-size:13px}}
-@media(max-width:370px){.hero h2{font-size:24px}.session{padding:12px}.counts{gap:7px}.metric{font-size:20px}.mini{font-size:12px}.card strong{font-size:14px}#bar button{font-size:12px}}
+@media(max-width:775px){#screen{min-height:0}.phone{min-height:100dvh}}
+@media(max-width:370px){.card strong{font-size:14px}#bar button{font-size:12px}}
 
 .job{display:flex;align-items:center;gap:10px;text-align:left;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px;margin:0 0 8px;color:var(--ink);line-height:1.23}
 .job b,.job small{display:block;overflow-wrap:anywhere}
@@ -131,10 +91,8 @@ button:disabled{opacity:.6}
 button.job:hover{background:#f7f5e4}
 .seq{flex:none;display:grid;place-items:center;min-width:32px;height:32px;color:white;background:var(--leaf);font-weight:700;border-radius:50%}
 .add .seq{background:#e6ead7;color:var(--deep);font-size:21px}
-.control{padding:0;background:transparent;color:var(--deep);border-radius:12px;font-size:21px;min-width:38px;min-height:44px}
-.control:hover,.create:hover{background:#e3eacd}
+.create:hover{background:#e3eacd}
 .create{width:100%;margin:2px 0 12px;border:1px dashed var(--leaf);background:transparent;color:var(--deep);border-radius:14px}
-.job .openJob{font-size:14px;padding:9px 13px;min-height:42px}
 #screen{overflow-wrap:anywhere}
 #screen .field{min-width:0}
 #screen .card .line>*{min-width:0}
@@ -160,9 +118,6 @@ table{table-layout:fixed}
 #screen .job.selected{padding:7px 10px}
 #screen .job small{line-height:1.35}
 /* Recording: tag, value and Save stay above an open keypad */
-.who{display:flex;align-items:center;gap:13px;margin:0 0 10px}
-.who h2{font-size:24px;margin:0 0 2px}
-.who small{display:block}
 #screen.entry h3{font-size:18px;margin:4px 0 6px}
 #screen.entry .spacer{display:none}
 #screen.entry .bad{min-height:20px}
@@ -196,14 +151,10 @@ table{table-layout:fixed}
 .job.held .val{font-size:24px;font-weight:700;color:var(--ink);line-height:1.2;margin-top:6px}
 .job.held.long .val{font-size:17px}
 .job .fix{align-self:center;text-decoration:underline;text-underline-offset:4px;min-height:48px;min-width:48px;flex:none}
-.job .openJob{min-height:48px}
 .dots .skips{background:#b06f1c}
 .dots{gap:2px}
 .danger,.danger:hover{color:#8f1d12;border-color:#b3261e}
 .unsaved{background:#fbe3de;color:#7a1b12;border:1px solid #d79a90}
-.bottle{display:grid;gap:2px;background:#fff;border:2px solid var(--leaf);border-radius:14px;padding:12px 14px;margin:10px 0}
-.bottle b{font-size:25px;line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
-.bottle small{font-size:13px}
 .checkline.big{min-height:52px;font-size:16px;margin:0}
 .toggle:hover{background:#f7f5e4}
 .seq.wait{background:transparent;border:2px solid #8c8469}
@@ -211,40 +162,95 @@ table{table-layout:fixed}
 .way:hover{background:#f7f5e4}
 .way b,.way small{display:block}
 .way small{font-weight:400;font-size:13px;line-height:1.35;margin-top:2px}
-.way span{flex:1;min-width:0}
+.way span:first-child{flex:1;min-width:0}
 .way .was{color:#365820;font-weight:650}
 .sheetPage{background:#fff;border:1px solid #cfc5b0;box-shadow:0 3px 10px #40341822;padding:18px 14px;margin:0 0 12px;overflow-x:auto;color:#111}
 .sheetPage h3{font-size:18px;margin:0 0 2px}
 .sheetPage p{font-size:13px;color:#333;margin:2px 0}
 .sheetPage table{table-layout:auto;font-size:12.5px;margin-top:10px;min-width:max(100%,var(--w))}
 .sheetPage td,.sheetPage th,.sheetPage tr:last-child td{border:1px solid #999;padding:6px}
-.three{display:grid;align-items:end;grid-template-columns:4fr 5fr 5fr;gap:8px}
-.three label{font-weight:400;font-size:13px}
-.three .field{margin:3px 0 8px;padding:10px 6px}
-.bottle .late{color:#8f1d12}
 .system{border:2px dashed #948567;background:#fff;border-radius:14px;padding:14px;display:grid;gap:10px}
 .file{font-weight:700;overflow-wrap:anywhere}
 #leave{margin-top:10px}
+.actions .link{min-height:48px}
 .entryCard .link{min-height:48px;min-width:48px;padding:6px 4px}
-/* Setup: the next step stays in reach while a long list scrolls */
-#screen.setup .actions{position:sticky;bottom:0;background:var(--ground);padding:10px 0;margin-bottom:-10px}
 @media(max-width:775px){.phone{overflow:visible}}
+/* The original StockMan header: page colour, one bold title on the left, icons on the right */
+.phone{background:var(--ground)}
+.head{display:flex;align-items:center;gap:2px;min-height:56px;margin:-20px -20px 8px;padding:0 6px 0 20px;background:var(--ground);position:sticky;top:0;z-index:3}
+.head.sub{padding-left:4px}
+.head h1{font:700 25px/1.15 Roboto,"Segoe UI",Arial,sans-serif;letter-spacing:0;color:var(--deep);margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.head .push{flex:1}
+.head>div{min-width:0;padding:6px 0}
+.head small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.head .link{white-space:nowrap;font-weight:650;padding:8px 14px;min-height:48px}
+.icon,.icon:hover{background:none;color:var(--deep);padding:0;width:48px;min-height:48px;display:grid;place-items:center;border-radius:50%;flex:none}
+.icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.dot{flex:none;width:18px;height:22px;margin-left:9px;clip-path:polygon(0 26%,28% 0,72% 0,100% 26%,100% 100%,0 100%);background:#80acbf;display:inline-block;vertical-align:-2px}
+.dot.gold{background:#e2b93d}.dot.green{background:#8fae67}
+.part{font-size:16px;margin:14px 0 8px}
+.head+.part{margin-top:4px}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero{margin:0 -20px 16px}
+.hero h2{font:700 21px/1.2 Roboto,"Segoe UI",Arial,sans-serif;letter-spacing:0}
+#screen{min-height:640px}
+#screen .actions{position:sticky;bottom:0;background:var(--ground);padding:10px 0;margin:4px 0 -10px}
+#screen.entry .actions{position:static;padding:0;margin:4px 0 0}
+.session{display:block;width:100%;text-align:left;color:var(--ink);font-weight:400;border-radius:15px}
+.session:hover{background:#fffefb}
+.session b{font-size:20px}
+.session .dots{margin:10px 0 2px}
+.next{font-size:15px;font-weight:650;color:var(--deep);white-space:nowrap}
+.marks{display:flex;flex-wrap:wrap;gap:4px 14px}
+.marks .mark-row{margin-top:5px}
+.animal small{display:block}
+.group{font-size:16px;font-weight:700}
+.progress{font-size:14px;margin:0}
+.progress+.dots{margin:6px 0 12px}
+.animal>.arrow{margin-left:auto;font-size:18px}
+.job.go small{margin-top:3px}
+.kgBox{position:relative}
+.kgBox span{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--dim);pointer-events:none}
+.kgBox:has(+*) #kg{padding:6px 46px}
+.go{cursor:pointer;min-height:58px;padding:10px 14px;justify-content:space-between;font-weight:650;font-size:16px}
+.job.go>:nth-child(1){flex:1}.job.go>:nth-child(2){flex:none;font-size:18px}
+.fields{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}
+.fields .field{margin:0}
+.three{display:grid;grid-template-columns:4fr 5fr 5fr;gap:6px}
+.three .field{padding:10px 6px}
+.fields .bad{grid-column:2;min-height:0}
+.read{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;align-items:baseline}
+.read span{color:var(--dim);font-size:14px}
+.read b{font-size:23px;line-height:1.2;overflow-wrap:anywhere}
+.read .late{color:#8f1d12}
+.read+.checkline{border-top:1px solid var(--line);margin-top:12px;padding-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.choices.why{grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}
+.why label{position:relative;justify-content:center;text-align:center;padding:10px 6px;min-height:52px;font-size:15px}
+.why input{position:absolute;opacity:0}
+.why label:has(:checked){background:var(--leaf);border-color:var(--leaf);color:#fff}
+.why label:has(:focus-visible){outline:3px solid #c77700;outline-offset:2px}
+.shade{position:fixed;inset:0;background:#1d241466;z-index:5;display:flex;flex-direction:column;justify-content:flex-end}
+.menu{background:var(--paper);border-radius:20px 20px 0 0;padding:10px 12px 18px;width:100%;max-width:480px;margin:0 auto}
+.menu button{display:block;width:100%;text-align:left;background:none;color:var(--ink);border-radius:12px;min-height:54px;font-size:17px}
+.menu button:hover{background:#efe8d6}
+.menu .danger{color:#8f1d12}
+.study{max-width:414px;margin:10px auto 0;font-size:13px;color:var(--dim)}
+.study summary{cursor:pointer;padding:10px 4px;min-height:40px}
+#bar{display:flex;gap:6px 16px}
+@media(min-width:776px){.phone{overflow:auto;height:min(740px,calc(100dvh - 120px))}#screen{min-height:100%}main{align-items:start}aside{padding-top:18vh}}
+@media(max-width:775px){.study{padding:0 16px 12px;margin:0 auto}.head{margin:-18px -18px 8px}.hero{margin:0 -18px 14px}#screen{min-height:0}}
+@media(max-width:369px){.head{margin:-13px -13px 6px}.hero{margin:0 -13px 12px}.head h1{font-size:23px}}
 </style>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="horns" viewBox="0 0 40 40"><path d="M3 5Q4 13 14 12L20 10 26 12Q36 13 37 5M12 14Q2 11 4 17L12 20 15 32Q20 37 25 32L28 20 36 17Q38 11 28 14M15 29Q20 26 25 29M14 20L16 21M26 20L24 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <main><aside>
-<div class="word"><svg class="mark"><use href="#horns"/></svg>StockMan</div>
 <div class="kicker">Alpha v1.0.0 &nbsp; / &nbsp; Interaction study</div>
 <h1>One animal.<br>Several jobs.</h1>
-<p>Pick the activities for today. Record each result on its own, then finish and print or export the session.</p>
-<ol id="steps"></ol>
-<small>Fictional cattle · This study runs on this device.<br>It does not change the Flutter app or a farm register.</small>
-</aside>
+<p>Fictional cattle. Nothing here changes the app or a farm register.</p>
+</aside><div>
 <div class="phone">
-<div class="top"><div class="word"><svg class="mark"><use href="#horns"/></svg>StockMan</div><small>Alpha design · Sample data</small></div>
 <section id="screen" aria-label="Phone preview"></section>
-<div id="guide" aria-live="polite"></div>
-<div id="bar"><button class="plain" id="seed">Try two open sessions</button><button class="plain" id="back">Phone Back</button><button class="plain" id="fail">Fail next save</button><button class="plain" id="restart">Simulate restart</button><button class="plain" id="reset">Reset study</button></div>
-</div></main>
+</div>
+<details class="study"><summary>Study tools</summary><div id="bar"><button class="plain" id="seed">Try two open sessions</button><button class="plain" id="back">Phone Back</button><button class="plain" id="fail">Fail next save</button><button class="plain" id="restart">Simulate restart</button><button class="plain" id="reset">Reset study</button></div></details></div></main>
 <script>
 'use strict';
 const $=s=>document.getElementById(s);
@@ -257,7 +263,7 @@ const landscape=`<div class="hero"><svg viewBox="0 0 400 132" aria-hidden="true"
 <g stroke="#354422" stroke-width="3" fill="none"><path d="M301 100V65L278 52M301 77L332 50M301 68L303 45M299 80L291 63"/></g>
 <path fill="#354422" d="M263 54C243 49 255 42 270 41Q276 32 293 38Q298 27 312 35Q325 29 330 41C347 40 353 54 328 53Q315 62 292 54Q280 61 263 54"/>
 <path stroke="#354422" fill="none" stroke-width="2" d="M9 111L142 96M12 117L145 102M26 126V104M62 120V98M101 114V95M137 114V90"/>
-</svg><div><span class="kicker">Johan · Home</span><h2>Sample Farm</h2></div></div>`;
+</svg><div><h2>Sample Farm</h2></div></div>`;
 const key='stockman.alpha.jobs.v3';
 const roster=['0017','17','B-04','A-27'];
 const info={'0017':'Blue · Bonsmara cow','17':'Yellow · Angus heifer','B-04':'Blue · Bonsmara bull','A-27':'Green · Angus steer'};
@@ -267,10 +273,9 @@ const builtins=[
  {id:'vaccine',kind:'vaccine',name:'Vaccinate'},
  {id:'tag',kind:'choice',name:'Check ear tags',choices:['Readable','Replace tag']}
 ];
-const descriptions={weight:'Weight in kg',vaccine:'Product, batch, expiry and dose',choice:'Choose one result',form:'Custom form'};
 const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const customId=id=>/^custom-[1-9][0-9]*$/.test(id);
-let library=[],reuseId=null;
+let library=[];
 // One fixed order everywhere: quick checks first, a dose last.
 const rank=j=>j.kind==='weight'?0:j.kind==='choice'?1:j.kind==='vaccine'?1e6:1+Number(j.id.slice(7));
 const sorted=js=>[...js].sort((a,b)=>rank(a)-rank(b));
@@ -282,19 +287,20 @@ const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov',
 const expiryText=e=>{if(!e)return 'Not recorded';const [y,m,d]=e.split('-').map(Number);return (d?d+' ':'')+months[m-1]+' '+y};
 const expired=(e,at=Date.now())=>{if(!e)return false;const [y,m,d]=e.split('-').map(Number);return at>=(d?new Date(y,m-1,d+1):new Date(y,m,1)).getTime()};
 const validExpiry=e=>{const x=/^(\d{4})-(\d\d)(?:-(\d\d))?$/.exec(e||'');if(!x)return false;const [y,m,d]=[+x[1],+x[2],+(x[3]||1)],k=new Date(y,m-1,d);return m>=1&&m<=12&&k.getMonth()===m-1&&k.getDate()===d};
-const lateNote=e=>`<div class="note unsaved" role="alert"><b>This bottle expired: ${expiryText(e)}.</b><br>Check with your vet before you use it. The record will show it was expired.</div>`;
+const lateNote=e=>`<div class="note unsaved" role="alert"><b>Expired ${expiryText(e)}.</b> Check with your vet.</div>`;
 function bottleFields(x){
  const [y,m,d]=(x.expiry||'').split('-'),year=new Date().getFullYear(),opt=(v,label,on)=>`<option value="${v}" ${v===on?'selected':''}>${label}</option>`,two=n=>String(n).padStart(2,'0');
- const text=(id,label,max)=>`<label for="${id}">${label}, as printed</label><input id="${id}" class="field" value="${esc(x[id])}" maxlength="${max}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">`;
- return text('product','Product',60)+text('batch','Batch',30)+`<label>Expiry date, as printed</label><div class="three">
- <label>Day, if shown<select id="exDay" class="field">${opt('','–',d||'')}${Array.from({length:31},(_,i)=>opt(two(i+1),i+1,d)).join('')}</select></label>
- <label>Month<select id="exMonth" class="field">${opt('','…',m||'')}${months.map((n,i)=>opt(two(i+1),n,m)).join('')}</select></label>
- <label>Year<select id="exYear" class="field">${opt('','…',y||'')}${Array.from({length:12},(_,i)=>opt(String(year-2+i),year-2+i,y)).join('')}</select></label></div><div class="bad" id="exHint" role="alert"></div>`;
+ const text=(id,label,max)=>`<label for="${id}">${label}</label><input id="${id}" class="field" value="${esc(x[id])}" maxlength="${max}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">`;
+ return `<div class="fields">${text('product','Product',60)}${text('batch','Batch',30)}<label for="exMonth">Expiry</label><div class="three">
+ <select id="exDay" class="field" aria-label="Expiry day, if the bottle shows one">${opt('','Day',d||'')}${Array.from({length:31},(_,i)=>opt(two(i+1),i+1,d)).join('')}</select>
+ <select id="exMonth" class="field" aria-label="Expiry month">${opt('','Month',m||'')}${months.map((n,i)=>opt(two(i+1),n,m)).join('')}</select>
+ <select id="exYear" class="field" aria-label="Expiry year">${opt('','Year',y||'')}${Array.from({length:12},(_,i)=>opt(String(year-2+i),year-2+i,y)).join('')}</select></div><div class="bad" id="exHint" role="alert"></div></div>`;
 }
+const readBack=x=>`<div class="read"><span>Product</span><b>${esc(x.product||'Sample')}</b><span>Batch</span><b>${esc(x.batch)}</b><span>Expiry</span><b class="${expired(x.expiry)?'late':''}">${expiryText(x.expiry)}</b></div>`;
 const bottleInputs=['product','batch','exDay','exMonth','exYear'];
 function readBottle(){
  const v=id=>$(id).value.trim(),day=v('exDay'),e=v('exMonth')&&v('exYear')?v('exYear')+'-'+v('exMonth')+(day?'-'+day:''):'';
- $('exHint').textContent=e&&!validExpiry(e)?'That date does not exist. Check the bottle.':'';
+ $('exHint').textContent=e&&!validExpiry(e)?'No such date.':'';
  return {product:v('product'),batch:v('batch'),expiry:validExpiry(e)?e:''};
 }
 const clock=ms=>new Date(ms).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
@@ -302,7 +308,7 @@ const hasV=s=>s.jobs.some(j=>j.kind==='vaccine');
 const title=s=>active(s).map(j=>esc(j.name)).join(' · ');
 const fresh=()=>({camp:'Ridge',jobs:[],product:'',batch:'',expiry:'',bottle:false,tags:[]});
 let failNext=false,lastButton=null;
-let draft=fresh(),records=[],data=null,lastClick=0,filter=false,query='',fault='',routeNow='home';
+let draft=fresh(),records=[],data=null,lastClick=0,query='',fault='',routeNow='home';
 const getResult=(s,t,j)=>s.results[t]?.[j.id];
 // A removed activity (stopped) keeps its saved results. Animals without one no longer need it.
 const num=(s,t)=>s.jobs.filter(j=>!j.stopped&&!getResult(s,t,j)).length;
@@ -312,7 +318,7 @@ const left=s=>s.tags.filter(t=>num(s,t)>0).length;
 const skips=(s,t)=>active(s).filter(j=>getResult(s,t,j)?.skip).length;
 const counts=s=>{
  const all=s.tags.reduce((n,t)=>n+s.jobs.filter(j=>!j.stopped||getResult(s,t,j)?.value!==undefined).length,0),skipped=s.tags.reduce((n,t)=>n+skips(s,t),0),todo=s.tags.reduce((n,t)=>n+num(s,t),0);
- return {all,skipped,done:all-skipped-todo,cattleSkipped:s.tags.filter(t=>!num(s,t)&&skips(s,t)).length,cattleDone:s.tags.filter(t=>!num(s,t)&&!skips(s,t)).length};
+ return {all,skipped,done:all-skipped-todo};
 };
 const open=()=>records.filter(s=>!s.closed);
 const stamp=s=>new Date(s.started).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});
@@ -376,7 +382,7 @@ function commit(next,custom=library){
  }catch{
   $('notSaved')?.remove();
   const box=[...document.querySelectorAll('.entryCard')].find(x=>x.contains(lastButton))??document.querySelector('#screen .actions');
-  box.insertAdjacentHTML(box.className==='entryCard'?'beforeend':'afterbegin','<div class="note unsaved" id="notSaved" role="alert" style="margin:10px 0 0"><b>Not saved.</b> Nothing was recorded. What you entered is still here. Try again, or write it down.</div>');
+  box.insertAdjacentHTML(box.className==='entryCard'?'beforeend':'afterbegin','<div class="note unsaved" id="notSaved" role="alert" style="margin:10px 0 0"><b>Not saved.</b> Try again, or write it down.</div>');
   $('fail').textContent='Fail next save';
   $('notSaved').scrollIntoView({block:'nearest'});
   return false;
@@ -395,41 +401,37 @@ function describe(s,t,j){
  if(j.kind==='form')return fieldSummary(j,r.value);
  return esc(r.value);
 }
-function lastEntry(s){
- const t=s.last;
- return shown(s,t).map(j=>esc(j.name)+' · '+describe(s,t,j)).join(' / ');
-}
 const badge=t=>`<span class="tag ${t==='17'?'gold':''}" ${t==='A-27'?'style="background:#c5d9aa"':''}>${t}</span>`;
 const btn=(label,to,alt=false)=>`<button data-to="${to}" class="${alt?'alt':''}">${label}</button>`;
 const link=(label,to)=>`<button class="link" data-to="${to}">${label}</button>`;
 const line=(a,b,c='')=>`<div class="line ${c}"><span>${a}</span><strong>${b}</strong></div>`;
-const caption=(t,c=data?.camp)=>`<div class="kicker">Sample Farm${c?' · '+c:''}</div><h2>${t}</h2>`;
-const intro=(n,title)=>`<div class="headrow"><span class="kicker">New session · ${n} of 3</span>${link('Cancel','home')}</div><div class="steps">${[1,2,3].map(i=>'<i class="'+(i<=n?'active':'')+'"></i>').join('')}</div><h2>${title}</h2>`;
-function card(s,main=false){
- const count=left(s),size=s.tags.length,c=counts(s);
- const recent=s.last?'Last saved · '+s.last+' · '+lastEntry(s):'No results recorded';
- const action=s.closed?'View results':count?'Resume session':'Review and finish';
- return `<div class="card session ${main?'primary':''}">
- <div class="line"><h3>${s.camp}</h3><small>Started ${stamp(s)} · #${s.id}</small></div>
- <p><b>${title(s)}</b>${hasV(s)?' · '+bottle(s):''}</p>
- <div class="line mini"><span>${c.cattleDone} of ${size} cattle finished</span><span>${c.done}/${c.all} jobs done${c.skipped?' · '+c.skipped+' skipped':''}</span></div>
- <div class="dots"><i style="width:${c.done/c.all*100}%"></i><i class="skips" style="width:${c.skipped/c.all*100}%"></i></div>
- <small>${s.closed?'Finished · View only':count?recent:c.skipped?'Nothing outstanding · '+c.cattleSkipped+' cattle with skipped jobs':'Everything recorded'}</small>
- <button class="short ${main?'':'alt'}" data-to="resume:${s.id}">${action} · ${s.camp}</button></div>`;
+const icons={back:'<path d="M20 12H4M11 5l-7 7 7 7"/>',more:'<path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="3.6"/>',edit:'<path d="M4 20l1-4L16.5 4.500a2 2 0 0 1 3 3L8 19z"/>'};
+const icon=(name,label,to,c='')=>`<button class="icon ${c}" data-to="${to}" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg></button>`;
+// Every page has the same header: the task, then where and how far, and at most one action on the right.
+const head=(title,under='',right='',beside='')=>`<header class="head sub">${icon('back','Back','up')}<div><h1>${title}${beside}</h1>${under?'<small>'+under+'</small>':''}</div><span class="push"></span>${right}</header>`;
+const jobsLine=s=>active(s).length>2?active(s).length+' activities':title(s);
+const part=name=>`<h3 class="part">${name}</h3>`;
+const colour=t=>info[t].split(' · ')[0],kindOf=t=>info[t].split(' · ')[1];
+const dot=t=>`<span class="dot ${{Yellow:'gold',Green:'green'}[colour(t)]??''}" role="img" aria-label="${colour(t)} tag"></span>`;
+// A skipped animal is handled but never counted as done.
+const doneLine=s=>{const n=s.tags.length,skipped=s.tags.filter(t=>!num(s,t)&&skips(s,t)).length;return n-left(s)-skipped+' of '+n+' cattle done'+(skipped?' · '+skipped+' skipped':'')};
+function card(s){
+ const c=counts(s);
+ const go=s.closed?'View':left(s)?'Continue':'Finish',twin=open().some(x=>x!==s&&x.camp===s.camp);
+ return `<button class="card session" data-to="resume:${s.id}"><span class="line"><b>${s.camp}</b><span class="next">${go} ›</span></span>
+ <small>${title(s)}${s.closed||twin?' · '+stamp(s):''}</small>${s.closed?'':`<span class="dots"><i style="width:${c.done/c.all*100}%"></i><i class="skips" style="width:${c.skipped/c.all*100}%"></i></span><small>${doneLine(s)}</small>`}</button>`;
 }
 function farm(){
- return `<div class="counts"><div><b class="metric">8</b><span class="mini">Cattle</span></div><div><b class="metric">2</b><span class="mini">Camps</span></div><div><b class="metric">${open().length}</b><span class="mini">Open sessions</span></div></div>
- <div class="headrow"><h3>My herd</h3><small>Johan · Demo</small></div>
- ${camps.map((c,i)=>`<button class="pick" data-to="camp:${c}"><span>${c}<small>Group ${i+1} · 4 cattle</small></span><span style="margin-left:auto">›</span></button>`).join('')}`;
+ return camps.map(c=>`<button class="pick" data-to="camp:${c}"><b>${c}</b><small style="margin-left:auto">4 cattle</small><span aria-hidden="true">›</span></button>`).join('');
 }
 function tile(t){
  const s=data;
  const summary=shown(s,t).map(j=>{
-  const r=getResult(s,t,j),state=!r?'todo':r.skip?'skipped':'done';
-  const words=j.kind==='weight'&&state==='done'?'Weighed · '+describe(s,t,j):j.kind==='vaccine'&&state==='done'?'Vaccinated · '+bottle(s):esc(j.name)+(state==='done'?' · Done':' · '+describe(s,t,j));
+  const r=getResult(s,t,j),state=!r?'todo':r.skip?'skipped':'done',name=esc(j.name);
+  const words=state==='todo'?name+'<span class="unseen"> to do</span>':state==='skipped'?name+' skipped':j.kind==='weight'?describe(s,t,j):j.kind==='vaccine'?'Vaccinated':j.kind==='choice'?esc(r.value):name;
   return `<span class="mark-row ${state}"><i aria-hidden="true">${{todo:'',done:'✓',skipped:'–'}[state]}</i><span>${words}</span></span>`;
  }).join('');
- return `<button class="animal" data-to="animal:${t}">${badge(t)}<span><b>${info[t]}</b>${summary}</span><span style="margin-left:auto">›</span></button>`;
+ return `<button class="animal" data-to="animal:${t}">${badge(t)}<span><small>${kindOf(t)}</small><span class="marks">${summary}</span></span><span class="arrow" aria-hidden="true">›</span></button>`;
 }
 const removed=s=>s.jobs.filter(j=>j.stopped);
 const count=(n,w)=>n+' '+w+(n===1?'':'s');
@@ -456,20 +458,16 @@ function editChanges(){
  return out;
 }
 function editor(){
- const on=edit.jobs.filter(j=>!j.stopped);
- const n=j=>savedFor(j)?savedFor(j)+' of '+data.tags.length+' recorded':'Nothing recorded yet';
- return `<div class="headrow"><span class="kicker">Session #${data.id} · ${data.camp}</span>${link('Cancel','list')}</div><h2>Edit activities</h2>
- <p>Changes apply to all ${data.tags.length} cattle. Results you saved stay in this session, even if you remove the activity.</p>
- ${catalogue().map(c=>{
-  const j=edit.jobs.find(x=>x.id===c.id),gone=j?.stopped,k=j?savedFor(j):0;
-  return `<button class="job toggle ${j?'selected':'add'} ${gone?'skipped':''}" aria-pressed="${!!j&&!gone}" data-to="${gone?'editOn':j?'editOff':'editAdd'}:${c.id}"><span class="seq ${gone?'skipped':''}">${gone?'–':j?'✓':'+'}</span><span><b>${esc(c.name)}</b><small>${gone?'Removed · '+count(k,'saved result')+' kept':j?n(j):c.kind==='form'?c.fields.length+' fields · Custom':descriptions[c.kind]}</small></span>${gone?'<span class="link">Put back</span>':''}</button>`;
- }).join('')}
- ${on.length?'':'<div class="note">Choose at least one activity.</div>'}
- <button class="create" data-to="custom">+ Create custom activity</button>
- ${editV()?everDosed()?`<div class="card"><h3>Vaccine bottle</h3>${line('Product',esc(edit.product))}${line('Batch',esc(edit.batch),'rule')}${line('Expiry',expiryText(edit.expiry),'rule')}<small>Doses are saved with this bottle, so it cannot change here. Start a separate session for another bottle.</small></div>`:
- `<div class="card"><h3>Vaccine bottle</h3>${bottleFields(edit)}<div id="lateEdit"></div>
- <label class="checkline big" id="bottleRow"><input type="checkbox" id="editBottle" ${edit.bottle?'checked':''}>I compared this with the bottle</label></div>`:''}
- <div class="card" id="changes" aria-live="polite"></div>`;
+ return head('Edit activities',data.camp+' · '+data.tags.length+' cattle')+catalogue().map(c=>{
+  const j=edit.jobs.find(x=>x.id===c.id),gone=j?.stopped,old=data.jobs.find(x=>x.id===c.id);
+  // Finished cattle that this change would put back on the list.
+  const again=j&&!gone&&(!old||old.stopped)?data.tags.filter(t=>!num(data,t)&&!getResult(data,t,j)).length:0;
+  const note=gone?count(savedFor(j),'result')+' kept':again?count(again,'finished animal')+' to do again':'';
+  return `<button class="job toggle ${j?'selected':'add'} ${gone?'skipped':''}" aria-pressed="${!!j&&!gone}" data-to="${gone?'editOn':j?'editOff':'editAdd'}:${c.id}"><span class="seq ${gone?'skipped':''}">${gone?'–':j?'✓':'+'}</span><span><b>${esc(c.name)}</b>${note?'<small>'+note+'</small>':''}</span>${gone?'<span class="link">Put back</span>':''}</button>`;
+ }).join('')+'<button class="create" data-to="custom">+ Create an activity</button>'+
+ (editV()?part('Vaccine bottle')+(everDosed()?`<div class="card">${readBack(edit)}<small class="rule" style="display:block">For another bottle, start a new session.</small></div>`:
+ `<div class="card">${bottleFields(edit)}<div id="lateEdit"></div>
+ <label class="checkline big" id="bottleRow"><input type="checkbox" id="editBottle" ${edit.bottle?'checked':''}>This matches my bottle</label></div>`):'');
 }
 function bindEdit(){
  const update=()=>{
@@ -481,7 +479,6 @@ function bindEdit(){
    $('bottleRow').hidden=!bottleChanged();$('bottleRow').style.display=bottleChanged()?'':'none';
   }
   const list=editChanges(),needs=!!editV()&&(!edit.product||!edit.batch||bottleChanged()&&!(edit.expiry&&edit.bottle));
-  $('changes').innerHTML='<h3>What will change</h3>'+(list.map(x=>'<div class="mark-row"><span>'+esc(x)+'</span></div>').join('')||'<small>Nothing yet.</small>')+(needs?'<div class="mark-row skipped"><span>Enter the product, batch and expiry date, then compare them with the bottle.</span></div>':'');
   $('saveEdit').disabled=!list.length||needs||!edit.jobs.some(j=>!j.stopped);
  };
  for(const id of[...bottleInputs,'editBottle'])if($(id))$(id).oninput=update;
@@ -489,17 +486,14 @@ function bindEdit(){
 }
 function options(){
  const picked=j=>draft.jobs.some(x=>x.id===j.id);
- return `<label for="camp">Sample Farm · Camp</label>
+ return head('New session','Step 1 of 3',records.length?link('Reuse','reuse'):'')+`${part('<label for="camp">Camp</label>')}
  <select class="field" id="camp">${camps.map(c=>`<option ${draft.camp===c?'selected':''}>${c}</option>`).join('')}</select>
- <div class="headrow"><h3>Activities · ${draft.jobs.length}</h3>${records.length?link('Reuse activities','reuse'):'<small>Tap to choose</small>'}</div>
- ${reuseId?'<div class="note">Activities from #'+reuseId+'. Check them and enter fresh details.</div>':''}
- ${catalogue().map(j=>`<button class="job toggle ${picked(j)?'selected':'add'}" aria-pressed="${picked(j)}" data-to="${picked(j)?'remove':'add'}:${j.id}"><span class="seq">${picked(j)?'✓':'+'}</span><span><b>${esc(j.name)}</b><small>${j.kind==="form"?j.fields.length+" fields · Custom":descriptions[j.kind]}</small></span></button>`).join('')}
- <button class="create" data-to="custom">+ Create custom activity</button>
- ${hasV(draft)?`<div class="card"><h3>Vaccine bottle</h3>
- ${bottleFields(draft)}<small>Copy all three from the bottle in your hand. Keep any zeros at the front.</small></div>`:''}
- <div id="match"></div>`;
+ ${part('Activities')}
+ ${catalogue().map(j=>`<button class="job toggle ${picked(j)?'selected':'add'}" aria-pressed="${picked(j)}" data-to="${picked(j)?'remove':'add'}:${j.id}"><span class="seq">${picked(j)?'✓':'+'}</span><b>${esc(j.name)}</b></button>`).join('')}
+ <button class="create" data-to="custom">+ Create an activity</button>
+ ${hasV(draft)?`${part('Vaccine bottle')}<div class="card">${bottleFields(draft)}</div>`:''}`;
 }
-const fieldTypes={choice:'Choice',number:'Number with unit',tick:'Confirmation',note:'Short note'};
+const fieldTypes={choice:'Choice',number:'Number',tick:'Tick',note:'Note'};
 const blankField=()=>({name:'',kind:'choice',choices:'',unit:'',required:true});
 let form=null;
 function readForm(){
@@ -511,19 +505,15 @@ function readForm(){
  });
 }
 function creator(){
- return `<div class="headrow"><span class="kicker">Activity library</span>${link('Cancel',edit?'edit':'options')}</div><h2>New activity</h2>
- <label for="name">Activity name</label>
- <input class="field" id="name" value="${esc(form.name)}" maxlength="60" placeholder="e.g. Inspect hooves" autocomplete="off">
- ${form.fields.map((f,i)=>`<div class="card builder">
- <div class="headrow"><b>Field ${i+1}</b><span>${i?link('Move up','fieldUp:'+i):''} ${form.fields.length>1?link('Remove','dropField:'+i):''}</span></div>
- <label for="field${i}">Label</label><input id="field${i}" class="field" value="${esc(f.name)}" placeholder="e.g. Condition" maxlength="50">
- <label for="kind${i}">Answer type</label>
- <select id="kind${i}" class="field">${Object.entries(fieldTypes).map(([k,label])=>`<option value="${k}" ${f.kind===k?'selected':''}>${label}</option>`).join('')}</select>
- ${f.kind==='choice'?`<label for="choices${i}">Options, separated by commas</label><input id="choices${i}" class="field" value="${esc(f.choices)}" placeholder="OK, Recheck" maxlength="240">`:''}
- ${f.kind==='number'?`<label for="unit${i}">Unit</label><input id="unit${i}" class="field" value="${esc(f.unit)}" placeholder="cm" maxlength="15">`:''}
+ return head('Create an activity')+`${part('<label for="name">Activity name</label>')}<input class="field" id="name" value="${esc(form.name)}" maxlength="60" placeholder="Inspect hooves" autocomplete="off">
+ ${form.fields.map((f,i)=>`${part('Question '+(i+1))}<div class="card builder">
+ ${form.fields.length>1?`<div class="row">${i?link('Move up','fieldUp:'+i):'<span></span>'}${link('Remove','dropField:'+i)}</div>`:''}
+ <div class="fields"><label for="field${i}">Name</label><input id="field${i}" class="field" value="${esc(f.name)}" placeholder="Condition" maxlength="50">
+ <label for="kind${i}">Answer</label><select id="kind${i}" class="field">${Object.entries(fieldTypes).map(([k,label])=>`<option value="${k}" ${f.kind===k?'selected':''}>${label}</option>`).join('')}</select>
+ ${f.kind==='choice'?`<label for="choices${i}">Choices</label><input id="choices${i}" class="field" value="${esc(f.choices)}" placeholder="OK, Recheck" maxlength="240">`:''}
+ ${f.kind==='number'?`<label for="unit${i}">Unit</label><input id="unit${i}" class="field" value="${esc(f.unit)}" placeholder="cm" maxlength="15">`:''}</div>
  <label class="checkline"><input id="required${i}" type="checkbox" ${f.required?'checked':''}>Required</label></div>`).join('')}
- <button class="create" data-to="field">+ Add field</button>
- <small>Only observations. This form cannot record a dose or change the herd register.</small>
+ <button class="create" data-to="field">+ Add a question</button>
  <div class="bad" id="problem" role="alert"></div>`;
 }
 function customDraft(){
@@ -541,7 +531,9 @@ function customDraft(){
  else if(!fields.every(f=>isText(f.name))||!unique(fields.map(f=>f.name)))issue='Give each field a distinct label.';
  else if(!fields.some(f=>f.required))issue='Choose at least one required field.';
  else if(!fields.every(validField))issue='Give each choice at least two distinct options and each number a unit.';
- $('problem').textContent=issue;
+ // Speak up only about something already typed. Empty fields speak for themselves.
+ const typed=name&&form.fields.every(f=>f.name.trim()&&(f.kind!=='choice'||f.choices.includes(','))&&(f.kind!=='number'||f.unit.trim()));
+ $('problem').textContent=/vaccin|\bdose|inject|entstof/i.test(name)?'This will not count as a vaccination.':typed||issue.startsWith('That')?issue:'';
  $('createJob').disabled=!!issue;
  return issue?null:{id:'custom-'+(library.length+1),kind:'form',name,fields};
 }
@@ -553,11 +545,11 @@ function validField(f){
 function observationFields(j){
  return j.fields.map((f,i)=>{
   const id=j.id+'-'+i;
-  const label=esc(f.name)+(f.kind==='number'?' ('+esc(f.unit)+')':'')+(f.required?'':' · Optional');
+  const label=esc(f.name)+(f.kind==='number'?' ('+esc(f.unit)+')':'')+(f.required?'':' (optional)');
   if(f.kind==='tick')return `<label class="checkline"><input type="checkbox" id="${id}">${label}</label>`;
   const input=f.kind==='choice'?`<select id="${id}" class="field"><option value="">Choose…</option>${f.choices.map((c,k)=>`<option value="${k}">${esc(c)}</option>`).join('')}</select>`:
     f.kind==='note'?`<textarea class="field" id="${id}" maxlength="180" rows="2"></textarea>`:
-    `<input class="field" id="${id}" inputmode="decimal" maxlength="15" placeholder="Enter a number">`;
+    `<input class="field" id="${id}" inputmode="decimal" maxlength="15">`;
   return `<label for="${id}">${label}</label>${input}`;
  }).join('')+'<div class="bad" id="'+j.id+'-hint" aria-live="polite"></div>';
 }
@@ -581,23 +573,19 @@ function fieldSummary(j,values){
   (f.kind==='tick'?'Confirmed':esc(values[f.id]))+(f.kind==='number'?' '+esc(f.unit):'')).join('<br>');
 }
 function reuseMenu(){
- return '<div class="kicker">New session</div><h2>Reuse activities</h2><p>Copy only the activities. Choose your cattle and enter the bottle again.</p>'+
- records.map(s=>`<button class="pick" data-to="copy:${s.id}"><span><b>${title(s)}</b><small>${s.camp} · ${stamp(s)} · #${s.id}</small></span><span style="margin-left:auto">›</span></button>`).join('');
+ return head('Reuse activities','From an earlier session')+records.map(s=>`<button class="pick" data-to="copy:${s.id}"><span><b>${title(s)}</b><small>${s.camp} · ${stamp(s)}</small></span></button>`).join('');
 }
 function rosterPick(){
- return `<div class="headrow"><h3>${draft.camp} · ${roster.length} loaded</h3>${link(draft.tags.length===4?'Clear all':'Select all','selectAll')}</div>
- ${roster.map(t=>`<label class="pick">${badge(t)}<span>${info[t].split(' · ')[1]}<small>${draft.camp}-${'abcd'[roster.indexOf(t)]} · ${info[t].split(' · ')[0]}</small></span><input type="checkbox" aria-label="Tag ${t}" value="${t}" ${draft.tags.includes(t)?'checked':''}></label>`).join('')}`;
-}
-function summary(s){
- return `<div class="card">${line('Camp',s.camp)}${line('Activities',title(s),'rule')}${hasV(s)?'':''}</div>`;
+ return head('Choose cattle',draft.camp+' · Step 2 of 3',link(draft.tags.length===roster.length?'Clear all':'Select all','selectAll'))+
+ roster.map(t=>`<label class="pick">${badge(t)}<span>${kindOf(t)}</span><input type="checkbox" aria-label="Tag ${t}, ${info[t]}" value="${t}" ${draft.tags.includes(t)?'checked':''}></label>`).join('');
 }
 function currentRows(){
  const q=query.trim().toLowerCase();
- const rows=data.tags.filter(t=>(!filter||num(data,t))&&t.toLowerCase().includes(q)).sort((a,b)=>Number(b.toLowerCase()===q)-Number(a.toLowerCase()===q));
+ const rows=data.tags.filter(t=>t.toLowerCase().includes(q)).sort((a,b)=>Number(b.toLowerCase()===q)-Number(a.toLowerCase()===q));
  const todo=rows.filter(t=>num(data,t)),skipped=rows.filter(t=>!num(data,t)&&skips(data,t)),done=rows.filter(t=>!num(data,t)&&!skips(data,t));
  const group=(name,xs)=>xs.length?'<div class="group mini">'+name+' · '+xs.length+'</div>'+xs.map(tile).join(''):'';
  // A search keeps the exact match first. Otherwise unfinished cattle lead, in list order.
- $('animals').innerHTML=(q?rows.map(tile).join(''):group('Outstanding',todo)+group('Skipped jobs',skipped)+group('Finished',done))||'<p>No matches. Check the tag or choose All cattle.</p>';
+ $('animals').innerHTML=(q?rows.map(tile).join(''):group('Still to do',todo)+group('Skipped',skipped)+group('Done',done))||'<p>No tag '+esc(query.trim())+' in this session.</p>';
 }
 function weight(){const x=$('kg').value.trim().replace(',','.');return /^\d{1,6}(\.\d{1,3})?$/.test(x)&&Number(x)>0?Number(x):null}
 function activitySummary(s,t){
@@ -605,44 +593,45 @@ function activitySummary(s,t){
   const r=getResult(s,t,j);
   // Everything except a dose is ready to fill in. A dose needs its own deliberate step.
   if(!r&&!s.closed&&j.kind!=='vaccine')return `<div class="entryCard" data-job="${j.id}">
-   <div class="headrow"><span class="seq wait" aria-hidden="true"></span><b>${esc(j.name)}${j.kind==='weight'?' · kg':''}</b><button class="link" data-to="skip:${t}:${j.id}" aria-label="Skip ${esc(j.name)}">Skip</button></div>
+   <div class="headrow"><b>${esc(j.name)}</b><button class="link" data-to="skip:${t}:${j.id}" aria-label="Skip ${esc(j.name)}">Skip</button></div>
    ${entryFields(j)}<button class="saveJob" id="save-${j.id}" data-to="save:${t}:${j.id}"></button></div>`;
-  const caption=(customId(j.id)?'<small>Custom observation</small>':'')+(j.stopped?'<small>Activity removed · result kept</small>':'');
-  return `<div class="job ${r?'selected':''} ${r?.skip?'skipped':''} ${r&&held[j.id]?'held':''} ${j.kind==='form'?'long':''}" ${r&&held[j.id]?`style="min-height:${held[j.id]}px"`:''}>
-   <span class="seq ${r?r.skip?'skipped':'':'wait'}" aria-hidden="true">${r?r.skip?'–':'✓':''}</span>
-   <div><b>${esc(j.name)}</b>${caption}<small class="val">${describe(s,t,j)}</small>${r?`<small>${r.was?'Was '+wasText(s,j,r)+'<br>':''}Saved on this device${r.at?' · '+clock(r.at):''}</small>`:''}
-   ${!r&&j.kind==='vaccine'?'<small>'+bottle(s)+'</small>':''}</div>
-   ${r&&!s.closed&&!(r.skip&&j.stopped)?`<button class="link fix" data-to="${r.skip?j.kind==='vaccine'?'input':'correct':j.kind==='vaccine'?'skip':'correct'}:${t}:${j.id}" aria-label="${r.skip?'Do '+esc(j.name)+' now':'Correct '+esc(j.name)}">${r.skip?'Do now':'Correct'}</button>`:''}
-   ${r?'':`<button class="openJob" data-to="input:${t}:${j.id}" aria-label="Open ${esc(j.name)}">Open</button>`}
+  if(!r)return s.closed?`<div class="job"><span class="seq wait" aria-hidden="true"></span><b>${esc(j.name)}</b></div>`:`<button class="job go" data-to="input:${t}:${j.id}"><span><b>${esc(j.name)}</b><small>Not given yet</small></span><span aria-hidden="true">›</span></button>`;
+  const to=r.skip?j.kind==='vaccine'?'input':'correct':j.kind==='vaccine'?'skip':'correct';
+  return `<div class="job selected ${r.skip?'skipped':''} ${held[j.id]?'held':''} ${j.kind==='form'?'long':''}" ${held[j.id]?`style="min-height:${held[j.id]}px"`:''}>
+   <span class="seq ${r.skip?'skipped':''}" aria-hidden="true">${r.skip?'–':'✓'}</span>
+   <div><b>${esc(j.name)}</b><small class="val">${r.skip||j.kind!=='vaccine'?describe(s,t,j):'1 dose'}</small><small>${r.was?'Was '+wasText(s,j,r)+'<br>':''}${j.stopped?'Removed from session<br>':''}Saved${r.at?' '+clock(r.at):''}</small></div>
+   ${s.closed||r.skip&&j.stopped?'':r.skip?`<button class="link fix" data-to="${to}:${t}:${j.id}" aria-label="Do ${esc(j.name)} now">Do now</button>`:icon('edit','Correct '+esc(j.name),to+':'+t+':'+j.id)}
    </div>`;
  }).join('');
 }
 const said=(s,j,x)=>x.skip?'skipped, '+esc(x.skip):j.kind==='weight'?x.value+' kg':j.kind==='vaccine'?'1 dose':j.kind==='form'?fieldSummary(j,x.value).replaceAll('<br>',', '):esc(x.value);
 const wasText=(s,j,r)=>said(s,j,r.was.at(-1))+' · '+esc(r.was.at(-1).why);
 function entryFields(j){
- if(j.kind==='weight')return '<input aria-label="Weight in kg" inputmode="decimal" id="kg" class="field" autocomplete="off" placeholder="0.0"><div class="bad" id="error" role="alert"></div>';
+ if(j.kind==='weight')return '<div class="kgBox"><input aria-label="Weight in kg" inputmode="decimal" id="kg" class="field" autocomplete="off"><span aria-hidden="true">kg</span></div><div class="bad" id="error" role="alert"></div>';
  if(j.kind==='choice')return '<div class="choices">'+j.choices.map((c,i)=>`<label><input type="radio" name="outcome" id="outcome-${i}" value="${i}">${esc(c)}</label>`).join('')+'</div>';
  return observationFields(j);
 }
 function doseCheck(s,t){
- return `<h3>Vaccinate</h3><div class="card">${line('Product',esc(s.product||'Sample'))}${line('Batch',esc(s.batch),'rule')}${line('Expiry',expiryText(s.expiry),'rule')}</div>${expired(s.expiry)?lateNote(s.expiry):''}<p>Confirm only after the dose has been given to ${t}.</p>`;
+ return `${part('Vaccine bottle')}<div class="card">${readBack(s)}</div>${expired(s.expiry)?lateNote(s.expiry):''}`;
 }
+const whyValue=()=>document.querySelector('input[name=why]:checked')?.value||'';
+const reasons=xs=>'<div class="choices why" role="radiogroup" aria-label="Reason">'+xs.map(x=>`<label><input type="radio" name="why" value="${x}">${x}</label>`).join('')+'</div>';
 // Typed but unsaved entries for the animal on screen. They survive saving another job and never follow the next animal.
 let drafts={},draftTag='';
 // A job saved on this visit keeps its form's height, so the next Save never slides under the same finger.
 let held={};
 const unsaved=()=>Object.keys(drafts).filter(id=>Object.values(drafts[id]).some(Boolean));
 function saveLabel(j,value,t){
- if(!value)return j.kind==='weight'?'Enter weight for '+t:j.kind==='choice'?'Choose a result for '+t:'Complete the form for '+t;
+ if(!value)return j.kind==='weight'?'Enter the weight':j.kind==='choice'?'Choose a result':'Fill in the form';
  return 'Save '+(j.kind==='weight'?value+' kg':j.kind==='choice'?value:j.name)+' for '+t;
 }
 function bindCorrect(t,id){
- const j=data.jobs.find(x=>x.id===id),old=getResult(data,t,j),why=$('why');
+ const j=data.jobs.find(x=>x.id===id),old=getResult(data,t,j);
  const update=()=>{
   const value=answer(j),same=!old.skip&&JSON.stringify(value)===JSON.stringify(old.value),b=$('change');
-  b.disabled=!value||same||!!why&&!why.value;
-  b.textContent=!value?saveLabel(j,null,t):same?'Same as the saved result':why&&!why.value?'Choose a reason':old.skip?saveLabel(j,value,t):'Change to '+(j.kind==='weight'?value+' kg':j.kind==='choice'?value:'this result')+' for '+t;
-  if(j.kind==='weight')$('error').textContent=$('kg').value&&!value?'Enter positive kg with up to three decimals.':'';
+  b.disabled=!value||same||!old.skip&&!whyValue();
+  b.textContent=!value?saveLabel(j,null,t):same?'No change yet':!old.skip&&!whyValue()?'Choose a reason':old.skip?saveLabel(j,value,t):'Change to '+(j.kind==='weight'?value+' kg':j.kind==='choice'?value:'this')+' for '+t;
+  if(j.kind==='weight')$('error').textContent=$('kg').value&&!value?'Check the weight.':'';
  };
  for(const el of document.querySelectorAll('#screen input,#screen select,#screen textarea'))el.oninput=update;
  update();$('kg')?.focus({preventScroll:true});
@@ -656,7 +645,7 @@ function bindEntries(t){
   const update=()=>{
    const value=answer(j),b=$('save-'+j.id);
    b.disabled=!value;b.textContent=saveLabel(j,value,t);
-   if(j.kind==='weight')$('error').textContent=$('kg').value&&!value?'Enter positive kg with up to three decimals.':'';
+   if(j.kind==='weight')$('error').textContent=$('kg').value&&!value?'Check the weight.':'';
   };
   box.oninput=()=>{drafts[j.id]=Object.fromEntries(inputs.map(el=>[el.id,toggle(el)?el.checked:el.value]));$('leave')?.remove();update()};
   update();
@@ -675,17 +664,16 @@ function answer(j){
 }
 function tally(s){
  return '<div class="card">'+s.jobs.map((j,i)=>{
-  const entries=s.tags.map(t=>getResult(s,t,j)).filter(Boolean);
-  const skips=entries.filter(r=>r.skip).length;
-  const label=j.kind==='vaccine'?'Confirmed doses':j.kind==='weight'?'Weights':esc(j.name);
-  return `<div class="${i?'rule':''}">${line(label+(j.stopped?' · Removed':''),entries.length-skips)}<small>${skips} skipped · ${j.stopped?'No more needed':s.tags.length-entries.length+' outstanding'}</small></div>`;
- }).join('')+line('Cattle needing work',left(s),'rule')+'</div>';
+  const entries=s.tags.map(t=>getResult(s,t,j)).filter(Boolean),skips=entries.filter(r=>r.skip).length;
+  const mark=(state,sign,n,word)=>`<span class="mark-row ${state}"><i aria-hidden="true">${sign}</i><span>${n} ${word}</span></span>`;
+  return `<div class="line ${i?'rule':''}"><span>${esc(j.name)}${j.stopped?' (removed)':''}</span><span class="marks">${mark('done','✓',entries.length-skips,'done')}${skips?mark('skipped','–',skips,'skipped'):''}</span></div>`;
+ }).join('')+'</div>';
 }
 // Each export gets its own number, so an earlier copy is never replaced.
 const ways={
- print:{name:'Print',note:'One row per animal on paper.',window:'print',done:'Sent to the printer',past:'Printed',fail:'Nothing was printed.'},
- xlsx:{name:'Excel',note:'One row per animal and activity, for your own workbook.',window:'save',done:'Excel copy saved',past:'Saved',fail:'The Excel copy was not saved.'},
- docx:{name:'Word',note:'The printed page as a document you can edit.',window:'save',done:'Word copy saved',past:'Saved',fail:'The Word copy was not saved.'}
+ print:{name:'Print',window:'print',past:'Sent to printer',fail:'Not printed. Check the printer.'},
+ xlsx:{name:'Excel file',window:'save',past:'Saved',fail:'Excel copy not saved. The phone may be full.'},
+ docx:{name:'Word document',window:'save',past:'Saved',fail:'Word copy not saved. The phone may be full.'}
 };
 const fileName=(s,ext,shift=0)=>{const d=new Date(s.started),two=n=>String(n).padStart(2,'0');return `StockMan-${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}-${s.camp}-${s.id}-copy${(s.copies??0)+1+shift}.${ext}`};
 const late=s=>s.tags.some(t=>{const r=s.results[t]?.vaccine;return r?.value===true&&expired(s.expiry,r.at||s.started)});
@@ -705,162 +693,115 @@ function paper(s){
 const rowCount=s=>s.tags.reduce((n,t)=>n+shown(s,t).length,0);
 function sheet(s){
  const rows=s.tags.flatMap(t=>shown(s,t).map(j=>`<tr><td>${t}</td><td>${esc(j.name)}${customId(j.id)?'<br><small>Custom</small>':''}</td><td>${describe(s,t,j)}${j.kind==='vaccine'&&getResult(s,t,j)?.value?'<br><small>Expiry '+expiryText(s.expiry)+(expired(s.expiry,getResult(s,t,j).at||s.started)?' · Expired when used':'')+'</small>':''}${getResult(s,t,j)?.was?'<br><small>Corrected · '+wasText(s,j,getResult(s,t,j))+'</small>':''}${j.stopped?'<br><small>Activity removed</small>':''}</td></tr>`));
- return '<div class="card"><table><thead><tr><th style="width:23%">Tag</th><th>Activity</th><th>Result</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div><small>Study preview · No Excel file is created.</small>';
+ return '<div class="sheetPage"><table><thead><tr><th style="width:23%">Tag</th><th>Activity</th><th>Result</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
 }
+// On a wide window the phone frame scrolls. On a phone the page does.
+const frame=document.querySelector('.phone');
+const scrolled=()=>scrollY+frame.scrollTop,scrollBack=y=>{window.scrollTo(0,y);frame.scrollTop=y};
 function show(route){
  const [page,t,jobId]=route.split(':');routeNow=route;
  if(!['edit','custom'].includes(page))edit=null;
  if(!['animal','input','skip','correct'].includes(page)||draftTag!==t){drafts={};held={};draftTag=t??''}
- const s=data,waiting=open(),pending=waiting.filter(x=>left(x)),closed=records.filter(x=>x.closed);
- const last=s??records[0];
- const labels=['Start from the farm overview','Choose the work and cattle','Confirm the session','Pause or restart after a save','Resume the right list'];
-
- $('steps').innerHTML=labels.map((x,i)=>{
-  const stage=page==='options'?1:page==='cattle'||page==='check'?2:!last?0:last.resumed?5:last.last?4:3;
-  return `<li class="${i<stage?'done':i===stage?'now':''}"><span>${i<stage?'✓':i+1}</span>${x}</li>`;
- }).join('');
- let html='',actions='',hint='Try the two-tag rehearsal on the sample farm.';
- const identity=t&&s?.tags.includes(t)?`<div class="who">${badge(t)}<div><h2>Tag ${t}</h2><small>${info[t]} · ${s.camp}</small></div></div>`:'';
+ const s=data,waiting=open(),closed=records.filter(x=>x.closed);
+ let html='',actions='';
+ const onList=t&&s?.tags.includes(t),here=(task,under)=>onList?head(task+t,under??kindOf(t),'',dot(t)):'';
  if(page==='home'&&fault){
-  html=caption('Check saved sessions')+'<p role="alert">'+fault+'</p>';
+  html='<header class="head"><h1>StockMan</h1></header><p role="alert">'+fault+'</p>';
   actions=btn('Retry','retry');
-  hint='Starting new work is paused until the saved list is available.';
  }else if(page==='home'){
   data=null;
-  html=landscape;
+  html='<header class="head"><h1>StockMan</h1></header>'+landscape;
+  const finished=closed.length?link('Finished sessions','history'):'';
   if(waiting.length){
-   html+=`<div class="headrow"><h2>${pending.length?'Open sessions':'Ready to review'}</h2><span class="chip">${waiting.length} saved</span></div>`;
-   if(waiting.length>1)html+='<div class="mini" style="margin-bottom:9px">Most recently used first</div>';
-   html+=waiting.slice(0,3).map((x,i)=>card(x,i===0)).join('');
-   if(waiting.length>3)html+=link('View all '+waiting.length+' open sessions','sessions');
-   actions=btn('Start new session','new',true)+link('My herd · 8 cattle','herd');
-   hint='Check the camp and activity. Resume opens the saved list, even offline.';
+   html+=part('Open sessions')+waiting.slice(0,3).map(card).join('');
+   if(waiting.length>3)html+=link('All '+waiting.length+' open sessions','sessions');
+   actions=btn('Start new session','new',true)+'<div class="row">'+link('My herd','herd')+finished+'</div>';
   }else{
-   html+=farm()+'<div class="rule"><h3>Ready for the next job?</h3><small>Choose a camp, select activities and confirm your cattle before recording.</small></div>';
-   actions=btn('Start new session','new');
-   hint=closed.length?'Completed work is under Finished sessions.':'Try Ridge with Weigh & vaccinate. Or load an example of a return visit.';
+   html+=part('Camps')+farm();
+   actions=btn('Start new session','new')+finished;
   }
-  if(closed.length)actions+=link('Finished sessions · '+closed.length,'history');
  }else if(page==='herd'){
-  html=landscape+farm();actions=btn('Back to Home','home');
+  html=head('My herd','8 cattle in 2 camps')+farm();
  }else if(page==='camp'){
-  html=caption(t,'')+roster.map((tag,i)=>`<div class="pick">${badge(tag)}<span>${info[tag]}<small>${t}-${'abcd'[i]}</small></span></div>`).join('');
-  actions=btn('Start in '+t,'new:'+t)+btn('Back to Home','home',true);
-  hint='These are the four animals loaded for '+t+'. Confirm the session list separately.';
+  html=head(t,'4 cattle')+roster.map(tag=>`<div class="pick" style="cursor:default">${badge(tag)}<span>${kindOf(tag)}</span></div>`).join('');
+  actions=btn('Start session in '+t,'new:'+t);
  }else if(page==='sessions'||page==='history'){
-  html=caption(page==='sessions'?'Open sessions':'Finished sessions','')+(page==='sessions'?waiting:closed).map(x=>card(x)).join('');
-  actions=btn('Back to Home','home');hint='Use the camp, start time and session number to distinguish similar jobs.';
+  html=head(page==='sessions'?'Open sessions':'Finished sessions')+(page==='sessions'?waiting:closed).map(card).join('');
  }else if(page==='options'){
-  html=intro(1,'Plan your session')+options();
-  actions='<button id="choose" data-to="cattle">Choose cattle</button>';
-  hint='Choose Weigh and Vaccinate. Type product Sample, batch 007 and an expiry date in the future. Or create your own check.';
+  html=options();
+  actions='<button id="choose" data-to="cattle">Next: choose cattle</button>';
  }else if(page==='reuse'){
-  html=reuseMenu();actions=btn('Back to plan','options',true);
-  hint='Reusing a session starts a fresh plan. Resume from Home to continue the original.';
+  html=reuseMenu();
  }else if(page==='custom'){
   html=creator();
-  actions='<button id="createJob" data-to="createJob">Save activity and add</button>';
-  hint='For example, create Inspect hooves with a choice of OK or Recheck and an optional note.';
+  actions='<button id="createJob" data-to="createJob">Save activity</button>';
  }else if(page==='cattle'){
-  html=intro(2,'Choose cattle')+rosterPick();
-  actions='<button id="chosen" data-to="check">Review selection</button>'+btn('Back','options',true);
-  hint='For the rehearsal select 0017 and 17. Compare the colours before you continue.';
+  html=rosterPick();
+  actions='<button id="chosen" data-to="check">Next</button>';
  }else if(page==='check'){
-  html=intro(3,'Check your list')+summary(draft)+(hasV(draft)?`<div class="bottle"><small>Product</small><b>${esc(draft.product)}</b><small>Batch</small><b>${esc(draft.batch)}</b><small>Expiry</small><b class="${expired(draft.expiry)?'late':''}">${expiryText(draft.expiry)}</b></div>${expired(draft.expiry)?lateNote(draft.expiry):''}<div class="card"><label class="checkline big"><input type="checkbox" id="bottleOk" ${draft.bottle?'checked':''}>I compared this with the bottle</label></div>`:'')+`<div class="card"><h3>${draft.tags.length} of 4 selected</h3>${draft.tags.map(x=>line(x,info[x],'rule')).join('')}</div>`;
+  html=head('Check and start',draft.camp+' · Step 3 of 3')+part('Activities')+`<div class="card"><b>${title(draft)}</b></div>`+(hasV(draft)?`${part('Vaccine bottle')}<div class="card">${readBack(draft)}<label class="checkline big"><input type="checkbox" id="bottleOk" ${draft.bottle?'checked':''}>This matches my bottle</label></div>${expired(draft.expiry)?lateNote(draft.expiry):''}`:'')+part(draft.tags.length+' cattle')+`<div class="card tags">${draft.tags.map(badge).join('')}</div>`;
   const overlap=waiting.find(x=>x.camp===draft.camp&&x.tags.some(a=>draft.tags.includes(a)));
-  if(overlap)html+='<div class="note">This list overlaps open session #'+overlap.id+'. Starting separately will keep both sets of records.'+link('Return to open sessions','sessions')+'</div>';
-  actions=btn((overlap?'Start separately · ':'Start with ')+draft.tags.length+' cattle','start')+btn('Edit list','cattle',true);
-  hint='Starting creates a new record. No weight or vaccination is carried over.';
+  if(overlap)html+=`<div class="note">${overlap.tags.filter(a=>draft.tags.includes(a)).join(', ')} already in an open session. ${link('Open it','resume:'+overlap.id)}</div>`;
+  actions=btn('Start session','start');
  }else if(page==='list'){
-  html=`<div class="headrow"><span class="kicker">Sample Farm · ${s.camp} · #${s.id}</span>${link('Pause','home')}</div><div class="headrow"><h2>${title(s)}</h2>${link('Edit','edit')}</div>
-  <div class="note">${left(s)} of ${s.tags.length} cattle need work · Saved here${s.last?'<br>Last saved · Tag '+s.last:''}</div>
-  <label for="find">Find tag</label><input class="field" type="search" placeholder="Enter ear tag" id="find" autocomplete="off">
-  <div class="headrow"><b class="mini">${filter?'Outstanding only':'All cattle'}</b>${link(filter?'Show all cattle':'Only outstanding','filter')}</div><div id="animals"></div>`;
-  actions=btn(left(s)?'Review session':'Review and finish','review',left(s)>0);
-  hint=s.resumed?'Check the tag again. Nothing is recorded until you choose an animal and save.':'Search for 17. Choose 0017 by its blue tag.';
+  const c=counts(s);
+  html=head(left(s)?'Choose an animal':'Ready to finish',s.camp+' · '+jobsLine(s),icon('more','More','menu'))+
+   `<p class="progress">${doneLine(s)}</p><div class="dots" aria-hidden="true"><i style="width:${c.done/c.all*100}%"></i><i class="skips" style="width:${c.skipped/c.all*100}%"></i></div>
+   <input class="field" type="search" placeholder="Find tag number" aria-label="Find tag number" id="find" autocomplete="off"><div id="animals"></div>`;
+  if(!left(s))actions=btn('Next: check and finish','lock');
  }else if(page==='discardSession'){
   const n=s.tags.reduce((k,t)=>k+s.jobs.filter(j=>getResult(s,t,j)).length,0);
-  html=caption('Discard session?')+`<div class="card"><h3>#${s.id} · ${title(s)}</h3>${line('Saved results',n)}${line('Cattle on the list',s.tags.length)}</div><div class="note unsaved"><b>${n?count(n,'saved result')+' will be deleted from this phone.':'Nothing has been recorded yet.'}</b><br>This cannot be undone.${n?' Exported copies stay where you saved them.':''}</div>`;
-  actions=btn('Keep this session','review')+(n?btn('Export a copy first','export',true):'')+`<button class="alt danger" data-to="drop">${n?'Discard '+count(n,'result'):'Discard session'}</button>`;
-  hint='Finish keeps the results. Discard removes the whole session.';
+  html=head('Discard session?',s.camp+' · '+jobsLine(s))+`<div class="note unsaved"><b>${n?count(n,'result')+' will be deleted.':'Nothing recorded yet.'}</b> This cannot be undone.</div>`;
+  actions=btn('Keep session','list')+(n?btn('Export a copy first','export',true):'')+`<button class="alt danger" data-to="drop">Discard${n?' '+count(n,'result'):''}</button>`;
  }else if(page==='edit'){
   html=editor();actions='<button id="saveEdit" data-to="saveEdit">Save changes</button>';
-  hint='Try swapping an activity that already has a result.';
  }else if(page==='animal'){
-  html=identity+activitySummary(s,t);
-  if(num(s,t)){
-   html+='<small>Save each job on its own. Moving on leaves the rest outstanding.</small>';
-   actions=btn('Next animal','list',true);
-  }else actions=left(s)?btn('Next animal','list'):btn('Review and finish','review')+btn('Back to list','list',true);
-  actions+=link('Pause and go Home','home');
-  hint=s.results[t]?.weight&&num(s,t)?'Try Simulate restart. Other activities remain outstanding.':'Each Save records one job for this tag. A dose always needs its own step.';
+  const jobs=onList?shown(s,t):[];
+  html=here(s.closed||!num(s,t)?'':'Record ',kindOf(t)+' · '+(num(s,t)?jobs.length-num(s,t)+' of '+count(jobs.length,'job')+' done':'All done'))+activitySummary(s,t);
+  actions=s.closed?'':num(s,t)?btn('Next animal','list',true):left(s)?btn('Next animal','list'):btn('Next: check and finish','lock');
  }else if(page==='input'||page==='skip'||page==='correct'){
   const job=s.jobs.find(j=>j.id===jobId);
-  html=identity;
   const prior=getResult(s,t,job);
   if(page==='skip'){
-   const reasons=prior?job.kind==='vaccine'?['Confirmed by mistake','Wrong animal']:['Entered by mistake','Wrong animal']:['Needs review','Animal absent'];
-   html+='<h3>'+(prior?job.kind==='vaccine'?'Was no dose given?':'Was this job not done?':'Skip '+esc(job.name))+'</h3>'+(prior?'<div class="card">'+line('Saved now',describe(s,t,job))+'</div>':'')+
-    '<label for="why">Reason</label><select id="why" class="field"><option value="">Choose a reason</option>'+reasons.map(x=>'<option>'+x+'</option>').join('')+'</select><p>'+(prior?'The first entry stays in the history. You can still do this job later.':'Skip only this activity. A skip never counts as a completed result.')+'</p>';
-   actions=`<button id="skip" disabled data-to="reason:${t}:${jobId}">${prior?job.kind==='vaccine'?'Record no dose for '+t:'Record not done for '+t:'Record skip for '+t}</button>`+link(prior?'Keep the saved result':'Back','animal:'+t);
+   const list=prior?job.kind==='vaccine'?['Confirmed by mistake','Wrong animal']:['Entered by mistake','Wrong animal']:['Needs review','Animal absent'];
+   html=here(prior?'Correct ':'Skip ',esc(job.name)+(prior?' · Saved: '+(job.kind==='vaccine'?'1 dose':describe(s,t,job)):''))+part(prior?job.kind==='vaccine'?'Why was no dose given?':'Why was it not done?':'Why skip?')+reasons(list);
+   actions=`<button id="skip" disabled data-to="reason:${t}:${jobId}">${prior?job.kind==='vaccine'?'Record no dose for '+t:'Record not done for '+t:'Skip '+esc(job.name)+' for '+t}</button>`;
   }else if(page==='correct'){
    const old=!prior.skip;
-   html+=`<h3>${old?'Correct ':''}${esc(job.name)}${old?'':' after all'}${job.kind==='weight'?' · kg':''}</h3><div class="card">${line('Saved now',describe(s,t,job))}</div>${entryFields(job)}`+
-    (old?'<label for="why">Why is it changing?</label><select id="why" class="field"><option value="">Choose a reason</option><option>Entered wrongly</option><option>Checked again</option></select>':'');
-   actions=`<button id="change" disabled data-to="change:${t}:${jobId}"></button><div class="row">`+link('Keep the saved result','animal:'+t)+(old?link('Not done at all','skip:'+t+':'+jobId):'')+'</div>';
+   html=here(old?'Correct ':'Record ',esc(job.name))+`<div class="card">${line('Saved',describe(s,t,job))}</div>${part(job.kind==='weight'?old?'Correct weight':'Weight':old?'Correct result':'Result')}${entryFields(job)}`+(old?part('Why is it changing?')+reasons(['Entered wrongly','Checked again']):'');
+   actions=`<button id="change" disabled data-to="change:${t}:${jobId}"></button>`+(old?link('It was not done at all','skip:'+t+':'+jobId):'');
   }else{
-   html+=doseCheck(s,t);
-   actions=`<button id="save" data-to="save:${t}:${jobId}">Confirm 1 dose for ${t}</button>`+'<div class="row">'+link('Skip with reason','skip:'+t+':'+jobId)+link('All jobs for '+t,'animal:'+t)+'</div>';
+   html=here('Vaccinate ')+doseCheck(s,t);
+   actions=`<button id="save" data-to="save:${t}:${jobId}">1 dose given to ${t}</button>`+(prior?'':link('Skip this dose','skip:'+t+':'+jobId));
   }
-  hint=prior?'The old result is kept with your reason.':'Check the tag. Saving will leave the other results unchanged.';
- }else if(['review','sheet','paper','lock','export','saving','exported'].includes(page)){
-  html=caption(page==='review'?s.closed?'Finished session':'Review session':page==='lock'?'Finish session?':page==='sheet'?'Excel rows':page==='paper'?'Printed page':s.closed?'Session finished':'Export without finishing')+(page==='review'||page==='lock'?tally(s):'');
-  const c=counts(s),open=c.all-c.done-c.skipped,latest=Math.max(0,...Object.values(s.out??{})),stale=latest&&s.changed>latest,way=ways[t];
-  if(page==='review'){
-   if(s.edits?.length)html+='<div class="card"><h3>Changes to this session</h3>'+s.edits.map(x=>'<small>'+clock(x.at)+' · '+esc(x.text)+'</small>').join('<br>')+'</div>';
-   if(!s.closed)html+=s.tags.map(tile).join('');
-   if(stale)html+='<div class="note">Results changed after the last copy at '+clock(latest)+'. Make a new copy when you finish.</div>';
-   actions=s.closed?btn('Print or export','export')+link('Home','home'):
-    (left(s)?`<button data-to="outstanding">Continue · ${left(s)} cattle outstanding</button>`:btn('Finish session','lock'))+'<div class="row">'+link('Back to list','list')+link('Edit activities','edit')+'</div><div class="row">'+link('Export without finishing','export')+link('Discard session','discardSession')+'</div>'+link('Home','home');
-  }else if(page==='lock'){
-   html+=removed(s).map(j=>`<div class="card"><h3>${esc(j.name)} was removed</h3><small>${count(saved(s,j),'result')} still saved: ${s.tags.filter(t=>getResult(s,t,j)).map(t=>t+' · '+describe(s,t,j)).join(', ')}</small><div class="choices"><label><input type="radio" name="end-${j.id}" value="keep">Keep. It really happened</label><label><input type="radio" name="end-${j.id}" value="drop">Discard. It was a mistake</label></div></div>`).join('')+'<p>Finishing makes these results read-only. You can print or export them next.</p>';
-   actions='<button id="finish" data-to="finish">Finish session</button>'+btn('Keep open','review',true);
-  }else if(page==='export'){
-   html+=(s.closed?'<div class="note"><b>✓ Finished and saved on this device.</b><br>'+c.done+' done · '+c.skipped+' skipped. Nothing can change now.</div>':open?'<div class="note">'+count(open,'job')+' will show as Outstanding. The session stays open.</div>':'')+
-    Object.entries(ways).map(([k,w])=>`<button class="way" data-to="saving:${k}"><span><b>${w.name}</b><small>${w.note}</small>${s.out?.[k]?`<small class="was">✓ ${w.past} ${clock(s.out[k])}${s.changed>s.out[k]?' · Results changed since':''}</small>`:''}</span><span style="flex:none">›</span></button>`).join('')+
-    '<div class="row">'+link('See the printed page','paper')+link('See the Excel rows','sheet')+'</div>';
-   actions=s.closed?btn('Home','home'):btn('Back to review','review');
-  }else if(page==='saving'){
-   html+=`<div class="system"><b>Your phone's own ${way.window} window opens here</b><small>StockMan does not control how it looks. Choose what happens next in this study.</small>${t==='print'?'':`<div class="file">${fileName(s,t)}</div>`}${btn(t==='print'?'Print':'Save',`out:${t}:ok`)}${btn('Cancel',`out:${t}:cancel`,true)}${btn(t==='print'?'Printer not found':'Storage is full',`out:${t}:fail`,true)}</div>`;
-  }else if(page==='exported'){
-   const safe='The results are still on this phone.';
-   html+=jobId==='ok'?`<div class="card"><h3>✓ ${way.done}</h3>${t==='print'?'':`<div class="file">${fileName(s,t,-1)}</div>`}<small>${clock(s.out[t])}</small></div><p>${t==='print'?'Check the paper. StockMan cannot see whether the printer finished.':'Open it from the folder you chose.'} ${safe}</p>`:
-    jobId==='cancel'?`<div class="card"><h3>Nothing was ${t==='print'?'printed':'exported'}</h3><p>You closed the ${way.window} window. ${safe}</p></div>`:
-    `<div class="note unsaved" role="alert"><b>${way.fail}</b><br>${t==='print'?'Check that the printer is on and on the same network, or save a Word copy to print later.':'The phone could not write the file. Free some space or choose another folder.'} ${safe}</div>`;
-   actions=jobId==='ok'?btn('Done','export'):btn('Try again','saving:'+t)+btn('Choose another way','export',true);
-  }else if(page==='paper'){
-   html+=paper(s)+'<small>Print and Word use this page. Long lists continue with the headings repeated.</small>';
-   actions=btn('Back','export');
-  }else{
-   html+=sheet(s);
-   actions=btn('Back','export');
-  }
-  hint=s.closed?'Finished sessions remain available under Home.':'Review each job before closing the session.';
+ }else if(page==='review'){
+  // A finished session, read only.
+  html=head('Finished session',s.camp+' · '+stamp(s),link('Export','export'))+tally(s)+s.tags.map(tile).join('')+
+   (s.edits?.length?'<div class="card">'+s.edits.map(x=>'<small>'+clock(x.at)+' · '+esc(x.text)+'</small>').join('<br>')+'</div>':'');
+ }else if(page==='lock'){
+  html=head('Check and finish',s.camp+' · '+s.tags.length+' cattle')+tally(s)+removed(s).map(j=>`<div class="card"><h3>You removed ${esc(j.name)}. Keep its results?</h3><small>${s.tags.filter(t=>getResult(s,t,j)).map(t=>t+' · '+describe(s,t,j)).join('<br>')}</small><div class="choices why"><label><input type="radio" name="end-${j.id}" value="keep">Keep</label><label><input type="radio" name="end-${j.id}" value="drop">Discard</label></div></div>`).join('')+'<p>You cannot change results after finishing.</p>';
+  actions='<button id="finish" data-to="finish">Finish session</button>';
+ }else if(page==='export'){
+  html=head(s.closed?'Session finished':'Export',s.camp+' · '+(s.closed?s.tags.length+' cattle':'Session still open'))+part('Print or export')+(jobId==='fail'?`<div class="note unsaved" role="alert"><b>${ways[t].fail}</b></div>`:'')+
+   Object.entries(ways).map(([k,w])=>`<button class="way" data-to="saving:${k}"><span><b>${w.name}</b>${s.out?.[k]?`<small class="was">✓ ${w.past} ${clock(s.out[k])}${s.changed>s.out[k]?' · Results changed since':''}</small>`:''}</span><span aria-hidden="true">›</span></button>`).join('');
+  if(s.closed)actions=btn('Back to Home','home');
+ }else if(page==='saving'){
+  const way=ways[t];
+  html=`<div class="system"><small>Your phone's own ${way.window} window</small>${t==='print'?'':`<div class="file">${fileName(s,t)}</div>`}${t==='xlsx'?sheet(s):paper(s)}${btn(t==='print'?'Print':'Save',`out:${t}:ok`)}${btn('Cancel',`out:${t}:cancel`,true)}${btn(t==='print'?'Printer not found':'Storage is full',`out:${t}:fail`,true)}</div>`;
  }else if(page==='reset'){
-  html=caption('Reset study?','')+'<p>Clear the fictional sessions and custom activities in this study? This does not change the app or a farm register.</p>';
-  actions=btn('Reset sample records','clear')+btn('Keep records','home',true);
+  html=head('Reset study')+'<p>Clear the fictional sessions and activities?</p>';
+  actions=btn('Reset','clear');
  }
  const screen=$('screen');
- screen.className=page==='input'||page==='skip'||page==='correct'||page==='animal'?'entry':page==='options'||page==='cattle'||page==='edit'?'setup':'';
- screen.innerHTML=html+'<div class="spacer"></div><div class="actions">'+actions+'</div>';
+ screen.className=page==='input'||page==='skip'||page==='correct'||page==='animal'?'entry':'';
+ screen.innerHTML=html+'<div class="spacer"></div><div class="actions" '+(actions?'':'style="padding:0"')+'>'+actions+'</div>';
  $('restart').disabled=records.length===0||!!fault;
  $('seed').disabled=page!=='home'||records.length>0||!!fault;
  $('reset').disabled=page==='reset';
  $('back').disabled=page==='home';
  $('fail').textContent=failNext?'Next save will fail':'Fail next save';
- $('guide').textContent=hint;
  bind(page);
- window.scrollTo(0,0);
+ scrollBack(0);
 }
 function bind(page){
  if(page==='options'){
@@ -873,8 +814,6 @@ function bind(page){
     Object.assign(draft,x);
    }
    $('choose').disabled=!draft.jobs.length||hasV(draft)&&!(draft.batch&&draft.product&&draft.expiry);
-   const similar=open().filter(s=>s.camp===draft.camp);
-   $('match').innerHTML=similar.length?`<div class="note">${similar.length} already open in ${draft.camp}. ${link('See open sessions','sessions')}</div>`:'';
   }
   $('camp').onchange=update;
   if($('batch'))for(const id of bottleInputs)$(id).oninput=update;
@@ -906,22 +845,26 @@ function bind(page){
   function count(){
    draft.tags=fields.filter(i=>i.checked).map(i=>i.value);
    $('chosen').disabled=!draft.tags.length;
-   $('chosen').textContent=draft.tags.length?'Review '+draft.tags.length+' cattle':'Choose at least one animal';
-   document.querySelector('[data-to="selectAll"]').textContent=draft.tags.length===4?'Clear all':'Select all';
+   $('chosen').textContent=draft.tags.length?'Next: check '+draft.tags.length+' cattle':'Choose at least one';
+   document.querySelector('[data-to="selectAll"]').textContent=draft.tags.length===roster.length?'Clear all':'Select all';
   }
   for(const input of fields)input.onchange=count;
   count();
  }
- if($('find')){
-  $('find').value=query;
-  $('find').oninput=()=>{query=$('find').value;currentRows()};currentRows();
+ if(page==='list'){
+  if($('find')){$('find').value=query;$('find').oninput=()=>{query=$('find').value;currentRows()}}
+  currentRows();
  }
- if($('skip'))$('why').onchange=()=>$('skip').disabled=!$('why').value;
+ if($('skip')){
+  const b=$('skip'),label=b.textContent;b.textContent='Choose a reason';
+  for(const x of document.querySelectorAll('input[name=why]'))x.onchange=()=>{b.disabled=false;b.textContent=label};
+ }
 }
+const closeFind=()=>{query=''};
 function enter(s){
  // Opening saved work never depends on writing the new order.
  const stored=use(s);
- if(stored||records.some(x=>x.id===s.id)){data=stored?s:records.find(x=>x.id===s.id);filter=false;query='';show(left(s)?'list':'review')}
+ if(stored||records.some(x=>x.id===s.id)){data=stored?s:records.find(x=>x.id===s.id);closeFind();show('list')}
 }
 // Returns true and asks when something typed on this page is not saved yet.
 function askFirst(route){
@@ -931,16 +874,22 @@ function askFirst(route){
  if(!typed&&!editing&&!(page==='animal'&&unsaved().length))return false;
  $('leave')?.remove();
  const names=editing?'These changes are':typed?'The correction is':unsaved().map(id=>esc(data.jobs.find(j=>j.id===id).name)).join(' and ')+' is';
- document.querySelector('#screen .actions').insertAdjacentHTML('beforebegin',`<div class="note" id="leave" role="alert"><b>${names} not saved${editing?'':' for '+draftTag}.</b> Save ${page==='animal'?'above':'below'}, or leave without it.<br><button class="link" data-to="discard" data-next="${route}">Discard and continue</button></div>`);
+ document.querySelector('#screen .actions').insertAdjacentHTML('beforebegin',`<div class="note" id="leave" role="alert"><b>${names} not saved${editing?'':' for '+draftTag}.</b> <button class="link" data-to="discard" data-next="${route}">Leave without saving</button></div>`);
  $('leave').scrollIntoView({block:'nearest'});return true;
 }
 function parent(){
  const [page,t]=routeNow.split(':');
- return {animal:'list',input:'animal:'+t,skip:'animal:'+t,correct:'animal:'+t,list:'home',review:data?.closed?'history':'list',sheet:'export',lock:'review',discardSession:'review',export:data?.closed?'home':'review',paper:'export',saving:'exported:'+t+':cancel',exported:'export',cattle:'options',check:'cattle',custom:edit?'edit':'options',edit:'list',reuse:'options'}[page]??'home';
+ return {animal:data?.closed?'review':'list',input:'animal:'+t,skip:'animal:'+t,correct:'animal:'+t,list:'home',review:'history',lock:'list',discardSession:'list',export:data?.closed?'home':'list',saving:'export',cattle:'options',check:'cattle',custom:edit?'edit':'options',edit:'list',reuse:'options'}[page]??'home';
 }
-$('back').onclick=()=>{if(routeNow==='home')return;const to=parent();if(!askFirst(to))show(to)};
+function goBack(){
+ if($('menu')){$('menu').remove();return}
+ if(routeNow==='home')return;
+ const to=parent();if(!askFirst(to))show(to);
+}
+$('back').onclick=goBack;
 $('fail').onclick=()=>{failNext=!failNext;$('fail').textContent=failNext?'Next save will fail':'Fail next save'};
 $('screen').onclick=e=>{
+ if(e.target.id==='menu'){goBack();return}
  const b=e.target.closest('[data-to]');if(!b||b.disabled)return;
  lastButton=b;
  const route=b.dataset.to,[action,t,jobId]=route.split(':');
@@ -949,8 +898,15 @@ $('screen').onclick=e=>{
  if(action==='discard'){drafts={};show(b.dataset.next);return}
  if(routeNow.startsWith('animal:')&&['list','home','review'].includes(action)&&askFirst(route))return;
 
+ if(action==='up'){goBack();return}
+ if(action==='menu'){
+  $('screen').insertAdjacentHTML('beforeend','<div class="shade" id="menu"><div class="menu" role="menu">'+[['Edit activities','edit'],['Export without finishing','export'],['Discard session','discardSession']].map(([a,b])=>`<button role="menuitem" class="${b==='discardSession'?'danger':''}" data-to="${b}">${a}</button>`).join('')+'</div></div>');
+  if(innerWidth>775)Object.assign($('menu').style,{position:'absolute',inset:'auto 0',top:frame.scrollTop+'px',height:frame.clientHeight+'px'});
+  $('menu').querySelector('button').focus({preventScroll:true});return;
+ }
+
  if(action==='new'){
-  reuseId=null;draft=fresh();if(t)draft.camp=t;show('options');
+  draft=fresh();if(t)draft.camp=t;show('options');
  }else if(action==='add'||action==='remove'){
   const pos=draft.jobs.findIndex(x=>x.id===t);
   const j=catalogue().find(x=>x.id===t);
@@ -961,7 +917,6 @@ $('screen').onclick=e=>{
  }else if(action==='copy'){
   const source=records.find(s=>s.id===Number(t));
   if(!source)return;
-  reuseId=source.id;
   draft={...fresh(),camp:draft.camp,jobs:sorted(active(source).map(j=>catalogue().find(x=>x.id===j.id)||j))};
   show('options');
  }else if(action==='custom'){
@@ -990,8 +945,6 @@ $('screen').onclick=e=>{
   if(!saved)return show('home');
   if(saved.closed){data=saved;show('review')}
   else enter({...saved,resumed:true});
- }else if(action==='filter'){
-  filter=!filter;query='';show('list');
  }else if(['save','reason','change'].includes(action)){
   if(!data||data.closed||!data.tags.includes(t))return;
   const j=data.jobs.find(x=>x.id===jobId);
@@ -1000,9 +953,9 @@ $('screen').onclick=e=>{
   // A plain Save never replaces a result. Only the correction, skip and dose pages may follow an earlier one.
   if(old&&onPage==='animal')return;
   if(old&&action==='save'&&!old.skip)return;
-  const r=action==='reason'?{skip:$('why').value}:{value:answer(j)};
+  const r=action==='reason'?{skip:whyValue()}:{value:answer(j)};
   if(!validResult(j,r))return;
-  const why=action==='reason'?r.skip:$('why')?.value||'Done later';
+  const why=action==='reason'?r.skip:whyValue()||'Done later';
   const now=Date.now();
   const entry={...r,at:now,...(old?{was:[...(old.was??[]),{...(old.skip?{skip:old.skip}:{value:old.value}),at:old.at,why}]}:{})};
   const next={...data,last:t,changed:now,results:{...data.results,[t]:{...data.results[t],[jobId]:entry}}};
@@ -1017,17 +970,15 @@ $('screen').onclick=e=>{
   if(action==='editOff'){if(savedFor(j))j.stopped=true;else edit.jobs.splice(k,1)}
   if(action==='editOn')delete j.stopped;
   edit.jobs=sorted(edit.jobs);
-  const y=scrollY;show('edit');window.scrollTo(0,y);
+  const y=scrolled();show('edit');scrollBack(y);
  }else if(action==='saveEdit'){
   const now=Date.now();
   const next={...data,jobs:edit.jobs,product:edit.product,batch:edit.batch,expiry:edit.expiry,changed:now,edits:[...(data.edits??[]),{at:now,text:editChanges().join(' ')}]};
   lastClick=now+350;
-  if(use(next)){data=next;filter=false;query='';show('list')}
+  if(use(next)){data=next;closeFind();show('list')}
  }else if(action==='out'){
-  if(jobId!=='ok')show('exported:'+t+':'+jobId);
-  else{const next={...data,out:{...data.out,[t]:Date.now()},copies:(data.copies??0)+(t==='print'?0:1)};if(use(next)){data=next;show('exported:'+t+':ok')}}
- }else if(action==='outstanding'){
-  filter=true;query='';show('list');
+  if(jobId!=='ok')show(jobId==='fail'?'export:'+t+':fail':'export');
+  else{const next={...data,out:{...data.out,[t]:Date.now()},copies:(data.copies??0)+(t==='print'?0:1)};if(use(next)){data=next;show('export')}}
  }else if(action==='finish'){
   if(routeNow!=='lock'||left(data))return;
   const drop=removed(data).filter(j=>document.querySelector(`input[name="end-${j.id}"]:checked`)?.value==='drop');
@@ -1045,7 +996,7 @@ $('screen').onclick=e=>{
  else if(action==='clear'){
   if(commit([],[])){fault='';draft=fresh();show('home')}
  }else{
-  if(action==='list'){filter=false;query=''}
+  if(action==='list')closeFind();
   show(route);
  }
 };
