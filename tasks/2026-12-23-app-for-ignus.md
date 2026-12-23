@@ -12,7 +12,7 @@ story: P3
 design: docs/design/mockups/2026-12-23-mvp-design/README.md
 outcome: One file installs the new app on an Android phone and an update keeps its records.
 contract: Open FarmApp in the Demo behind sign-in, fill the farm page with totals and open work, and document how the file is made. Development keeps its app.
-acceptance: A test walks through the whole small day with three people and a restart in the middle. The Demo opens without internet. A release file builds, and the phone guide says how to install and update it from the same laptop.
+acceptance: A test walks through the whole small day with two people and a restart in the middle. The Demo opens without internet. A release file builds, and the phone guide says how to install and update it from the same laptop.
 depends: 2026-12-23-sign-in-and-people 2026-12-23-correct-and-finish
 owns: stockman/lib/main.dart stockman/pubspec.yaml stockman/lib/src/app/farm_app.dart stockman/lib/src/app/farm_page.dart stockman/lib/src/demo/demo_app.dart stockman/lib/src/demo/demo_data.dart stockman/test/demo_test.dart stockman/test/farm_day_test.dart docs/development/phone.md
 ---

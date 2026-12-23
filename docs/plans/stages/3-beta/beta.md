@@ -37,6 +37,18 @@ Everything the [field MVP](../2-field-mvp/field-mvp.md) does. The other testers 
 6. **Let people leave.** A farm can export its records and ask for its account to be deleted.
 7. **Offer help.** Clear errors and a support route that does not need a founder standing there.
 
+## Profiles for farmer, foreman and worker
+
+**Moved out of the first version by Gerrit on 23 December 2026. Placing them in the Beta is a proposal.** Farms that join by themselves have staff, profiles need online accounts, and the test weeks show who does what. On the first farm both people may do everything.
+
+His starting point:
+
+- **Farmer and foreman have the same permissions.** Permissions stay loose for now.
+- **A worker can start sessions and work with the cattle.**
+- **The main difference is what each one sees.** Each profile gets its own views and pages.
+
+**Still to design:** the pages for each profile, and what a worker can't do.
+
 ## Activities
 
 **Agreed by Gerrit on 22 December 2026**, from the [activity list](https://github.com/GerritSt/StockMan/blob/development/docs/research/livestock-activities.md). This sets the scope and does not approve building.

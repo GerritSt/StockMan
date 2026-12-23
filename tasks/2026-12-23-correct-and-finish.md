@@ -12,7 +12,7 @@ story: P4
 design: docs/design/mockups/2026-12-23-mvp-design/README.md
 outcome: A mistake is corrected with a reason, and a session finishes with nothing hidden.
 contract: Add skip, correct, unknown tag, discard and finish to the session. Show SessionFiles after finishing.
-acceptance: A correction keeps the old value and reason. A dose taken back is not counted. Finishing names what is left and skips it with one reason. An unknown tag can be added to the session. A worker can correct only their own result and cannot finish.
+acceptance: A correction keeps the old value and reason. A dose taken back is not counted. Finishing names what is left and skips it with one reason. An unknown tag can be added to the session.
 depends: 2026-12-23-group-session 2026-12-23-session-files 2026-12-23-add-by-tag
 owns: stockman/lib/src/app/session_finish.dart stockman/lib/src/app/session_page.dart stockman/lib/src/app/record_popup.dart stockman/test/session_finish_test.dart
 ---
@@ -33,7 +33,7 @@ owns: stockman/lib/src/app/session_finish.dart stockman/lib/src/app/session_page
 - Finish with the count per job, one reason for what is left, then Excel, Word and print.
 - Discard an open session, with a reason. Its records stay in history as discarded.
 - An unknown tag found during a session, added after a warning.
-- A test where two people record in one session and a worker tries to change the other one's result.
+- A test where two people record in one session and one corrects the other's result. Both names stay visible.
 
 **Failure to prevent.** A finished session that hides unfinished work.
 

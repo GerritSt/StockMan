@@ -30,7 +30,6 @@ owns: stockman/lib/src/app/groups_page.dart stockman/lib/src/app/group_page.dart
 - The groups list with number of cattle and camp.
 - One group: its cattle, new name, move to a camp, and which cattle stay behind.
 - Making a group and a camp.
-- Leave out what the signed-in role may not do.
 
 **Failure to prevent.** An animal whose camp differs from its group. A group is a lasting set of cattle and a camp is a place. Read [groups and camps](../docs/plans/stages/2-field-mvp/field-mvp.md#groups-and-camps).
 

@@ -2,14 +2,13 @@
   "stage": "mvp",
   "version": "1.0.0",
   "phase": "design",
-  "goal": "Proposed: on 4 January 2027 Ignus works through one small farm day on their own Android phone with invented cattle, as farmer, foreman and worker, and nothing saved is lost or wrong.",
+  "goal": "Proposed: on 4 January 2027 Ignus works through one small farm day on their own Android phone with invented cattle, and nothing saved is lost or wrong.",
   "decision": null,
   "approved": null,
   "codeDesign": "docs/plans/stages/2-field-mvp/mvp-code-design.md",
   "questions": [
-    "Is signing in on the phone itself enough for 4 January, with online accounts before the farm's test week?",
-    "Is the MVP design right, including its own list to agree? Gerrit is reviewing it. Needed by 27 December 2026.",
-    "Are the screens for adding by tag, sign-in and roles, the printed page and Word right? They are being drawn.",
+    "Is the MVP design right, including its own list to agree? Gerrit reviews it on 24 December 2026. Needed by 27 December.",
+    "Are the screens for adding by tag, sign-in, the printed page and Word right? They are being drawn.",
     "Does Gerrit say Build it for the version in docs/plans/stages/2-field-mvp/mvp-build-plan.md?"
   ],
   "checks": [
@@ -51,7 +50,7 @@
     },
     {
       "id": "F10",
-      "check": "Farmer, foreman and worker each sign in without signal, can do only what their role allows, and their names stand on their records."
+      "check": "Two people each sign in with a PIN without signal, and the right name stands on every record."
     }
   ],
   "work": [

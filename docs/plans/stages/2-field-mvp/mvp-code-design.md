@@ -16,7 +16,7 @@ For the [4 January version](mvp-build-plan.md#ignuss-version-on-4-january). **A 
 - 0017 and 17 never mix (F2). A weight is saved once and a dose only after its own confirmation (F5).
 - Finding a tag, opening an animal and saving a result feel immediate with 100 cattle and 1,000 events. Target: under 100 ms of work in the app for each, measured on a phone during the test.
 - No server or live farm data (F1).
-- Each person signs in on the phone and can do only what their role allows (F10).
+- Each person signs in on the phone, and every record carries their name (F10).
 - Excel, Word and print show the same result (F9).
 
 ## Structure
@@ -44,7 +44,7 @@ Everything is under `stockman/lib/src`.
 | Type | Data |
 | --- | --- |
 | `farm.created`, `camp.added` | id, name |
-| `person.added`, `person.changed`, `person.removed` | person, name, role, PIN check value |
+| `person.added`, `person.changed`, `person.removed` | person, name, PIN check value |
 | `group.added`, `group.renamed`, `group.moved` | group, name or camp |
 | `cattle.added` | animal ID, tag, colour, sex, breed, group or none |
 | `cattle.grouped` | animals, group |
@@ -59,7 +59,7 @@ Everything is under `stockman/lib/src`.
 - `createFarm(name, farmerName, pin)`, `addPerson`, `changePerson`, `removePerson`, `bool signIn(personId, pin)`, `signOut()`, `Person? get me`. Only creating the farm works while nobody is signed in.
 - `FarmState get state`, and it is a `Listenable` that reports after each saved event.
 - One method per action: `addCamp`, `addGroup`, `renameGroup`, `moveGroup`, `addCattle(List<NewAnimal>)`, `groupCattle`, `startSession`, `record`, `skip`, `correct`, `finish`, `discard`. Each returns after the event is on the phone.
-- Every action first asks `may(role, action, ...)` in `farm/roles.dart`, the one list of who may do what. Screens ask the same list to decide what to show.
+- Everyone signed in may do everything. Every action passes through one private check in `FarmBook` that someone is signed in. Profiles with their own rights can be added there later.
 - A broken rule throws `FarmRule(message)` and saves nothing. A failed write throws `NotSaved`.
 - One user action is one journal line, also for many animals. It is saved whole or not at all.
 
@@ -86,7 +86,7 @@ The truth is one file, only added to, in the app's private storage under `stockm
 - Every event already carries what sharing needs: a permanent ID, person, time and farm. Order between two phones is not solved here.
 
 - **A PIN is kept as a random salt and a PBKDF2 value,** never as typed. Four digits can still be guessed by someone who gets into the phone's files. This is a sign-in for invented data, not protection for a real farm.
-- **The last farmer can't be removed** or given a lower role. A farmer can set a new PIN for someone else. A forgotten farmer PIN means starting a new farm in this version.
+- **The last person can't be removed.** Anyone signed in can set a new PIN for someone else. If nobody remembers a PIN, start a new farm in this version.
 - **A removed person's name stays** on what they recorded.
 - **A session belongs to the farm, not to one sign-in.** If someone else signs in, they can carry on, and each result keeps its own recorder.
 
@@ -123,7 +123,7 @@ A computer test guards the first two with 1,000 events. The phone gives the real
 | Dose | Opens its own sheet with tag, product and batch | Widget test |
 | Unusual weight | More than 12% from the last weight must be typed again. This limit is an example from the design. | Model and widget tests |
 | Finish with work left | Shows the number, asks one reason and skips the rest | Model and widget tests |
-| An action the role does not allow | Not shown, and refused by the farm record too | Model test for every role and action |
+| An action while nobody is signed in | Refused by the farm record | Model test |
 | Three wrong PINs | Wait 30 seconds | Widget test |
 | The app comes back after closing | Asks who is there. The open session is still in place. | Widget test |
 | No printer, or printing cancelled | Says so. The session stays finished. | Widget test, and on a phone |
@@ -137,7 +137,7 @@ A computer test guards the first two with 1,000 events. The phone gives the real
 | --- | --- | --- |
 | No single record of herd, groups, people and work | [Farm record](../../../../tasks/2026-12-23-farm-record.md) | F6 |
 | Old look, five tabs | [Look and pages](../../../../tasks/2026-12-23-look-and-pages.md) | F8 |
-| Demo users have no PIN and no roles | [Sign-in and people](../../../../tasks/2026-12-23-sign-in-and-people.md) | F10 |
+| Demo users have no PIN | [Sign-in and people](../../../../tasks/2026-12-23-sign-in-and-people.md) | F10 |
 | Herd is shown per camp and needs the server | [Herd and animal](../../../../tasks/2026-12-23-herd-and-animal.md) | F2 |
 | Groups cannot move | [Groups and camps](../../../../tasks/2026-12-23-groups-and-camps.md) | F3 |
 | A session covers one camp | [A session](../../../../tasks/2026-12-23-group-session.md) | F5 |

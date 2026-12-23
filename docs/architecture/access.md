@@ -12,7 +12,7 @@ updated: 2026-12-21
 
 StockMan must support managers and cattle kept for other owners. In this proposal the account administrator handles business access and billing. A farm manager handles livestock work within assigned farms. A cattle owner can be recorded without signing in. Never infer access from a matching name, tag or owner record.
 
-**First version for Ignus, proposed.** Farmer, foreman and worker sign in on one phone. They stand for the administrator, manager and recorder below. See [what each may do](../plans/stages/2-field-mvp/mvp-build-plan.md#sign-in-and-roles).
+**Profiles come later.** On 23 December 2026 Gerrit chose a starting point that is looser than the table below. Farmer and foreman have the same permissions. A worker can start sessions and work with the cattle. See [profiles in the Beta](../plans/stages/3-beta/beta.md#profiles-for-farmer-foreman-and-worker).
 
 ## Try this example
 
