@@ -2,19 +2,83 @@
   "stage": "mvp",
   "version": "1.0.0",
   "phase": "design",
-  "goal": "Proposed: for one week, two people on one farm record all their cattle work in StockMan, with or without signal, and the cattle and results match the farm's own register.",
+  "goal": "Proposed: on 4 January 2027 Ignus works through one small farm day on their own Android phone with invented cattle, and nothing saved is lost or wrong.",
   "decision": null,
   "approved": null,
-  "codeDesign": null,
+  "codeDesign": "docs/plans/stages/2-field-mvp/mvp-code-design.md",
   "questions": [
-    "Is this the right goal, and are the proposed features and statistics right? Gerrit is reviewing them.",
-    "Are the capture screens settled? Gerrit is trying them in design rounds.",
-    "May the foundation in docs/plans/stages/2-field-mvp/mvp-build-plan.md get its own Build it, and may it start before the talk with Ignus?",
-    "Does the first farm's week need custom activities with several fields?",
-    "What does Ignus answer about groups, phones, signal, who writes and the week to choose? Gerrit asks him around 4 January 2027."
+    "Is the MVP design right, including its own list to agree? Gerrit is reviewing it. Needed by 27 December 2026.",
+    "Are the screens for adding by tag and the first sorting right? They are being drawn.",
+    "Does Gerrit say Build it for the seven pieces in docs/plans/stages/2-field-mvp/mvp-build-plan.md?"
   ],
-  "checks": [],
-  "work": [],
+  "checks": [
+    {
+      "id": "F1",
+      "check": "The app installs beside the Development app and opens without sign-in or internet, with only invented cattle. A newer file installs over it and keeps an open session."
+    },
+    {
+      "id": "F2",
+      "check": "0017 and 17 stay two animals in search, card, session and Excel."
+    },
+    {
+      "id": "F3",
+      "check": "A renamed group that moves camp takes its cattle along. Older results keep their old camp."
+    },
+    {
+      "id": "F4",
+      "check": "Ten tags typed one after another give ten cattle. A repeated tag warns. Cattle without a group can be sorted into one."
+    },
+    {
+      "id": "F5",
+      "check": "Save shows 348.5 kg and 0017. Two fast taps save one weight and never a dose. The dose needs its own confirmation."
+    },
+    {
+      "id": "F6",
+      "check": "After closing the app and reopening in airplane mode, the session continues and every record is there once."
+    },
+    {
+      "id": "F7",
+      "check": "A skip and a correction keep their reason and the old value. Finishing says what is left. The Excel file matches the known answers and opens on the phone."
+    },
+    {
+      "id": "F8",
+      "check": "Every screen matches the agreed design at 360 pixels, and the real keypad covers no button."
+    }
+  ],
+  "work": [
+    {
+      "task": "2026-12-23-farm-record",
+      "check": "F6"
+    },
+    {
+      "task": "2026-12-23-look-and-pages",
+      "check": "F8"
+    },
+    {
+      "task": "2026-12-23-herd-and-animal",
+      "check": "F2"
+    },
+    {
+      "task": "2026-12-23-groups-and-camps",
+      "check": "F3"
+    },
+    {
+      "task": "2026-12-23-add-by-tag",
+      "check": "F4"
+    },
+    {
+      "task": "2026-12-23-group-session",
+      "check": "F5"
+    },
+    {
+      "task": "2026-12-23-correct-and-finish",
+      "check": "F7"
+    },
+    {
+      "task": "2026-12-23-app-for-ignus",
+      "check": "F1"
+    }
+  ],
   "blockers": [],
   "candidate": null,
   "results": []

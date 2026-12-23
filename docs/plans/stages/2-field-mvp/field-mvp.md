@@ -51,7 +51,7 @@ Ignus's family farm, once the family has agreed to take part. Two people use the
 | 2 | **What is still to do.** Cattle not yet weighed or vaccinated in the last round. | Yes |
 | 3 | **What is coming up.** Slaughter dates still running, animals to check again, cows due to calve. | Yes |
 | 4 | **The last weighing.** Average, lightest and heaviest per group. | Yes, after one weighing |
-| 5 | **Gain since the weighing before.** Per animal and per group, in kg a day. | Only if earlier weights are loaded from their spreadsheet. Otherwise after the second weighing. |
+| 5 | **Gain since the weighing before.** Per animal and per group, in kg a day. | No. It waits for a second weighing, or for loading old weights before other testers join. |
 
 - **Every number opens the cattle behind it.**
 - **Every average says how many cattle it covers,** such as 62 of 80 weighed. A missing weight is never counted as zero.
@@ -87,7 +87,7 @@ They are built last and must not hold up the farm's week. If recording is ready 
 | Data capture | 7, 8 and 9, and on one phone 1 and 4 |
 | Setup | 2 and 6 |
 
-Two phones on one herd (3), sending a problem (10), statistics and everything for other testers come after it. The [draft build plan](mvp-build-plan.md) cuts the foundation into 13 small pieces. No building is approved.
+Two phones on one herd (3), sending a problem (10), statistics and everything for other testers come after it. The [draft build plan](mvp-build-plan.md) cuts the foundation into 13 small pieces. Seven of them make a [first version for Ignus to play with](mvp-build-plan.md#ignuss-version-on-4-january) on 4 January 2027, with invented cattle. No building is approved.
 
 ## When the feature list closes
 
@@ -116,11 +116,11 @@ How an agreed feature looks and works stays open for longer. After "Build it", a
 | --- | --- |
 | First farm's week | **Any Excel or CSV file as it is,** without a template. The app suggests what each column is and the farmer checks it. |
 | First farm's week | **Cattle without a file.** Set the shared details once, then type one tag after another, or add an unknown tag at the crush. |
-| Before other testers | A farm that has no file starts only by typing. Exports from other cattle programs, tried with a real file from each one the testers use. |
-| Beta | A photo of a book page, only if typing proves too slow. |
+| Before other testers | Old weights with their dates, exports from the cattle programs the testers use, and a changed list loaded again. |
+| Beta | AI suggests the columns when the app is unsure. A photo of a book page, only if typing proves too slow. |
 | Production | Files from scales and tag readers, breed society records and links to national systems. |
 
-The order comes from the [research on farm records](../../../research/onboarding-farm-data.md). The app cannot load any list yet.
+The order comes from the [research on farm records](../../../research/onboarding-farm-data.md). Gerrit agreed that order on 23 December 2026. The [split into phases](../../../architecture/farm-data-loading.md) is a proposal. The app cannot load any list yet.
 
 ## Groups and camps
 
@@ -243,10 +243,10 @@ Gerrit takes the questions for Ignus to him in the new year, around 4 January 20
 
 - Does the farm have one chute, or do both people ever write results down at the same moment?
 - Who sets up the farm and may remove the other person? Suggested: the farm's owner, with equal rights for both in everything else.
-- Which phones do they have, and where on the farm is there signal?
+- Is the second phone an iPhone? Ignus has an Android phone. And where on the farm is there signal?
 - Which week has a day when the cattle come through the crush?
 - How many groups does the farm have? Do two groups ever share a camp, and is an animal ever kept apart from its group for a while?
-- What is in their Excel list? See the [questions for the first farm](../../../research/onboarding-farm-data.md#questions-for-the-first-farm): its headings and sheets, sold and dead cattle, and weights with dates. Statistic 5, gain, works in the first week only with those dated weights. Gerrit doesn't think it shows groups. Can the family write down who is in which group before the week?
+- What is in their Excel list? See the [questions for the first farm](../../../research/onboarding-farm-data.md#questions-for-the-first-farm): its headings and sheets, sold and dead cattle, and weights with dates. Gerrit doesn't think it shows groups. Can the family write down who is in which group before the week?
 - Which business [publishes the app](mvp-to-stores.md#business-account)?
 - Who are the other testers?
 - Does the first farm's week need custom activities with several fields?
