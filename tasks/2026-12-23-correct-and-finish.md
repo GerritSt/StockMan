@@ -1,26 +1,42 @@
 ---
-title: Skip, correct, finish and export a session
+title: Skip, correct and finish a session
 status: todo
 phase: Build
 who: Unclaimed
 estimate: 4
-order: 7
+order: 9
 created: 2026-12-23
 from: Gerrit wants Ignus to play with a first version on 4 January 2027
 branch: feature/team-correct-and-finish
 story: P4
 design: docs/design/mockups/2026-12-23-mvp-design/README.md
-outcome: The farmer corrects a mistake with a reason, finishes the session and opens it in Excel.
-contract: Add skip, correct, unknown tag, discard and finish to the session. Provide session rows for the shared workbook writer.
-acceptance: A correction keeps the old value and reason. A dose taken back is not counted. Finishing names what is left and skips it with one reason. An unknown tag can be added to the session. The workbook matches the known answers, and the older export stays the same.
-depends: 2026-12-23-add-by-tag 2026-12-23-group-session
-owns: stockman/lib/src/app/session_finish.dart stockman/lib/src/app/session_page.dart stockman/lib/src/app/record_popup.dart stockman/lib/src/farm/session_rows.dart stockman/lib/src/features/activities/workbook.dart stockman/test/session_finish_test.dart
+outcome: A mistake is corrected with a reason, and a session finishes with nothing hidden.
+contract: Add skip, correct, unknown tag, discard and finish to the session. Show SessionFiles after finishing.
+acceptance: A correction keeps the old value and reason. A dose taken back is not counted. Finishing names what is left and skips it with one reason. An unknown tag can be added to the session. A worker can correct only their own result and cannot finish.
+depends: 2026-12-23-group-session 2026-12-23-session-files 2026-12-23-add-by-tag
+owns: stockman/lib/src/app/session_finish.dart stockman/lib/src/app/session_page.dart stockman/lib/src/app/record_popup.dart stockman/test/session_finish_test.dart
 ---
 
-**Not approved yet.** Wait for Gerrit's "Build it". Follow the [code design](../docs/plans/stages/2-field-mvp/mvp-code-design.md) and the [MVP design](../docs/design/mockups/2026-12-23-mvp-design/README.md).
+**Draft.** Final after Gerrit has reviewed the design and said "Build it". Until then nobody claims it.
 
-Use the [known answers](../docs/design/brief.md#known-answers-for-one-rehearsal).
+**The app.** StockMan is a Flutter app for cattle farmers in South Africa. It is used outdoors, with one hand, often without signal. This task is part of the [first version for Ignus](../docs/plans/stages/2-field-mvp/mvp-build-plan.md#ignuss-version-on-4-january), a farmer who will play with it using invented cattle.
 
-**Failure to prevent.** A finished session or workbook that hides unfinished work.
+**Read first,** in this order: the [code design](../docs/plans/stages/2-field-mvp/mvp-code-design.md), which names every file and function, then [how to claim and finish a task](../docs/development/parallel-agents.md#execute-one-task).
 
-**Outside this task.** Print, Word, and changing the jobs of an open session.
+**Look at.** Open the [MVP design](../docs/design/mockups/2026-12-23-mvp-design/README.md) and its `index.html` in a browser. Go through part 4.
+
+**Not drawn yet:** an unknown tag during a session. The link to that design is added here after Gerrit's review. Do not start without it.
+
+**Build.**
+
+- Skip and correct inside the popup, with listed reasons and a free one.
+- Finish with the count per job, one reason for what is left, then Excel, Word and print.
+- Discard an open session, with a reason. Its records stay in history as discarded.
+- An unknown tag found during a session, added after a warning.
+- A test where two people record in one session and a worker tries to change the other one's result.
+
+**Failure to prevent.** A finished session that hides unfinished work.
+
+**Outside this task.** Changing the jobs of an open session.
+
+**Before you finish.** Change only the files under `owns`. In `stockman/`, `dart format` changes nothing, `flutter analyze` is clean, and this task's tests and the older ones for the files you touched pass with Flutter 3.32.8. Say under Evidence what you ran and what only a phone can show. If something here is unclear or does not fit the code design, write Blocked with the question and stop.

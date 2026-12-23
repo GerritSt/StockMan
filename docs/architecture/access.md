@@ -12,6 +12,8 @@ updated: 2026-12-21
 
 StockMan must support managers and cattle kept for other owners. In this proposal the account administrator handles business access and billing. A farm manager handles livestock work within assigned farms. A cattle owner can be recorded without signing in. Never infer access from a matching name, tag or owner record.
 
+**First version for Ignus, proposed.** Farmer, foreman and worker sign in on one phone. They stand for the administrator, manager and recorder below. See [what each may do](../plans/stages/2-field-mvp/mvp-build-plan.md#sign-in-and-roles).
+
 ## Try this example
 
 One business runs North and South. Another runs East. All three have a cow tagged 0017. A recorder assigned to North should find exactly one match. An administrator of the first business should find two, with each farm clearly identified. Nobody gains access to East by recognising the tag.

@@ -2,19 +2,20 @@
   "stage": "mvp",
   "version": "1.0.0",
   "phase": "design",
-  "goal": "Proposed: on 4 January 2027 Ignus works through one small farm day on their own Android phone with invented cattle, and nothing saved is lost or wrong.",
+  "goal": "Proposed: on 4 January 2027 Ignus works through one small farm day on their own Android phone with invented cattle, as farmer, foreman and worker, and nothing saved is lost or wrong.",
   "decision": null,
   "approved": null,
   "codeDesign": "docs/plans/stages/2-field-mvp/mvp-code-design.md",
   "questions": [
+    "Is signing in on the phone itself enough for 4 January, with online accounts before the farm's test week?",
     "Is the MVP design right, including its own list to agree? Gerrit is reviewing it. Needed by 27 December 2026.",
-    "Are the screens for adding by tag and the first sorting right? They are being drawn.",
-    "Does Gerrit say Build it for the seven pieces in docs/plans/stages/2-field-mvp/mvp-build-plan.md?"
+    "Are the screens for adding by tag, sign-in and roles, the printed page and Word right? They are being drawn.",
+    "Does Gerrit say Build it for the version in docs/plans/stages/2-field-mvp/mvp-build-plan.md?"
   ],
   "checks": [
     {
       "id": "F1",
-      "check": "The app installs beside the Development app and opens without sign-in or internet, with only invented cattle. A newer file installs over it and keeps an open session."
+      "check": "The app installs beside the Development app and opens without internet, with only invented cattle. A newer file installs over it and keeps an open session."
     },
     {
       "id": "F2",
@@ -38,11 +39,19 @@
     },
     {
       "id": "F7",
-      "check": "A skip and a correction keep their reason and the old value. Finishing says what is left. The Excel file matches the known answers and opens on the phone."
+      "check": "A skip and a correction keep their reason and the old value. Finishing says what is left."
     },
     {
       "id": "F8",
       "check": "Every screen matches the agreed design at 360 pixels, and the real keypad covers no button."
+    },
+    {
+      "id": "F9",
+      "check": "Excel, Word and the printed page show the same result, match the known answers and open or print from the phone."
+    },
+    {
+      "id": "F10",
+      "check": "Farmer, foreman and worker each sign in without signal, can do only what their role allows, and their names stand on their records."
     }
   ],
   "work": [
@@ -55,6 +64,10 @@
       "check": "F8"
     },
     {
+      "task": "2026-12-23-sign-in-and-people",
+      "check": "F10"
+    },
+    {
       "task": "2026-12-23-herd-and-animal",
       "check": "F2"
     },
@@ -63,12 +76,16 @@
       "check": "F3"
     },
     {
-      "task": "2026-12-23-add-by-tag",
-      "check": "F4"
-    },
-    {
       "task": "2026-12-23-group-session",
       "check": "F5"
+    },
+    {
+      "task": "2026-12-23-session-files",
+      "check": "F9"
+    },
+    {
+      "task": "2026-12-23-add-by-tag",
+      "check": "F4"
     },
     {
       "task": "2026-12-23-correct-and-finish",

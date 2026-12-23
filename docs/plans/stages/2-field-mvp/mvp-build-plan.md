@@ -1,6 +1,6 @@
 ---
 title: Building the MVP foundation in small pieces
-summary: Seven pieces on Ignus's phone on 4 January, then six more, each one tried before the next.
+summary: What Ignus gets on 4 January, with sign-in, roles, print and Word, and what comes after.
 status: draft
 share: true
 updated: 2026-12-23
@@ -10,37 +10,66 @@ updated: 2026-12-23
 
 **Draft for Gerrit to decide on. Nothing here is approved for building.** On 23 December 2026 he asked for a good foundation first, "look, feel and flow and data capture and setup", and for a first version that Ignus can play with on 4 January 2027. The feature list stays adjustable until they have talked.
 
-**What the foundation gives.** On one phone, a farmer brings in the herd, sorts it into groups, and records any of the 17 jobs in the new design. Everything stays on the phone and survives a restart. It uses invented cattle in the Demo app, so it needs no store account, sign-in, server or answer from Ignus.
+**What the foundation gives.** On one phone, a farmer brings in the herd, sorts it into groups, and records any of the 17 jobs in the new design. Everything stays on the phone and survives a restart. It uses invented cattle in the Demo app, so it needs no store account, server or answer from Ignus.
 
 ## Ignus's version on 4 January
 
 **He plays with it, with invented cattle.** It is not the farm's test week. No real cattle go in, and nothing is shared between phones.
 
-**He can work through one small day.** Look around the four pages. Find 0017 beside 17. Rename a group and move it to another camp. Add his own made-up tags and sort them into groups. Weigh and vaccinate a group in one session, correct a weight, finish and open the Excel file.
+**He can work through one small day.** Sign in as the farmer and add a foreman and a worker. Find 0017 beside 17. Rename a group and move it to another camp. Add his own made-up tags and sort them into groups. Let the worker weigh and vaccinate a group. Correct a weight, finish, and take the result as Excel, Word or paper.
 
-### Dates
+**Gerrit added sign-in, profiles for farmer, foreman and worker, print and Word on 23 December 2026.** He calls them fundamental. He also wants the design well discussed and reviewed first, and only then the tasks, which other AI agents will carry out.
+
+### What that does to 4 January
+
+**It is still possible, but there is no spare time.** The version grows from eight tasks to ten, and three more sets of screens must be reviewed. It holds if two things are true:
+
+1. **All designs are reviewed by the evening of Sunday 27 December.** A later review moves Ignus's date by about as much. Shortening the test instead is not advised.
+2. **Sign-in works on the phone itself,** as [described below](#sign-in-and-roles). Online accounts need a server, farm access rules and checks that one farm never sees another. That does not fit before 4 January.
 
 | When | What |
 | --- | --- |
-| Sunday 27 December, evening | **Design stops** for this version. Later wishes wait until Ignus has tried it. |
-| On Gerrit's "Build it" | The farm record is built first, because no screen decision changes it. |
-| 28 to 31 December | The screens, one piece at a time. Gerrit can try each one on his phone. |
-| Friday 1 January | **Building stops.** One fixed test copy is made. |
-| 1 and 2 January | The [eight checks](../../release.json), by a chat that built none of it, and by Gerrit on a phone |
+| Until Sunday 27 December | **Design and review.** The [MVP design](../../../design/mockups/2026-12-23-mvp-design/README.md), adding cattle by tag, sign-in and roles, the printed page and Word. |
+| Monday 28 December | The tasks are made final and Gerrit gives his "Build it" |
+| 28 December to 1 January | Building. Each piece can be tried on his phone. |
+| Friday 1 January, evening | **Building stops.** One fixed test copy is made. |
+| Saturday 2 January | The [ten checks](../../release.json), by an agent that built none of it, and by Gerrit on a phone |
 | Sunday 3 January | Repairs only |
 | Monday 4 January | On Ignus's phone |
 
-### What must be in, and what waits
+### What must be in, and what moves out
 
 | | Pieces |
 | --- | --- |
-| **Must be in** | 1 look and pages, 2 farm record, 3 herd and animal, 4 groups and camps, 5 add by tag, 7 a session with weigh and vaccinate, 8 skip, correct and finish |
-| **Only if the first seven are ready by 31 December,** in this order | 6 Excel list, 9 more jobs in a session, 10 one animal any time, 11 cattle in and out, 12 dip and count |
-| **Not in this version** | 13 print and Word, sign-in, two phones, statistics, photos, adding a real farm |
+| **Must be in** | Sign-in and roles, 1 look and pages, 2 farm record, 3 herd and animal, 4 groups and camps, 5 add by tag, 7 a session with weigh and vaccinate, 8 skip, correct and finish, 13 Excel, Word and print |
+| **Moved out to protect the date** | 6 Excel loading, 9 more jobs in a session, 10 one animal any time, 11 cattle in and out, 12 dip and count. They come right after 4 January. |
+| **Not in this version** | Online accounts, two phones on one herd, statistics, photos, a real farm |
 
-**If the seven are late,** drop work in this order. Sorting several tags at once goes first, then reopening a finished session's list, then the farm page beyond its totals and open work. **Never drop** the restart check, the separate dose step or the Excel check. If those fail on 3 January, Ignus gets the browser design to play with, and the app follows when it is right.
+**If building runs late,** drop work in this order: the first sorting into groups, then adding by tag, then everything on the farm page except totals and open work. The invented herd is already sorted, so Ignus can still play. **Never drop** the restart check, the separate dose step or the check that the files are right. If those fail on 3 January, Ignus gets the browser design to play with, and the app follows when it is right.
 
-Anything from the second row needs its own short yes from Gerrit. The [release record](../../release.json) covers only the seven.
+### Sign-in and roles
+
+**Proposed for this version.** The farmer opens the app, enters the farm's name and their own, and chooses a PIN. They add people with a name, a role and a PIN. Each person taps their name and types their PIN. It works without signal, and every record carries the name of the person who made it.
+
+**What this does not do.** It is not yet protection for real farm data, it does not connect two phones, and nobody can recover the farm on a new phone. Online accounts bring that before the farm's test week. The people, roles and records are kept in a form that can be linked to them.
+
+| | Farmer | Foreman | Worker |
+| --- | --- | --- | --- |
+| See the herd and history | Yes | Yes | Yes |
+| Record and skip in a session | Yes | Yes | Yes |
+| Add an unknown tag during a session | Yes | Yes | Yes |
+| Correct a result, with a reason | Any | Any | Their own, until the session is finished |
+| Start, finish or discard a session | Yes | Yes | No |
+| Add cattle, make, rename and move groups | Yes | Yes | No |
+| Make the Excel, Word or printed list | Yes | Yes | No |
+| Add people, change a role or PIN, remove someone | Yes | No | No |
+| Later: buy, sell, birth, death | Yes | To decide | No |
+
+Nobody can erase history. An action someone may not do is left out of their screens. This table is for Gerrit to change in the design review. The roles match the administrator, manager and recorder in [farm access](../../../architecture/access.md).
+
+### Excel, Word and print
+
+**One result, three forms.** All three are made from the same finished session, so they can't disagree. Excel keeps one row per animal and job. Word and print share one page with a row per animal and a column per job, followed by skips, corrections, products, batches and the names of those who recorded. Print opens the phone's own print window, which can also save a PDF. The layout is being drawn.
 
 ### Getting it onto his phone
 
@@ -67,12 +96,29 @@ The plan follows the [MVP design](../../../design/mockups/2026-12-23-mvp-design/
 | The session table, popup or number pad | Piece 7, the largest screen |
 | Finishing with cattle left, taking back a dose, or the unusual weight limit | Pieces 2, 7 and 8, because these are rules |
 | How a group works | Pieces 2 and 4 |
+| Who may do what | One list of rules in piece 2, and the sign-in screens |
+| The printed page | Piece 13 only |
 
-Adding by tag and the first sorting are being drawn now. Piece 5 waits for Gerrit's view of them.
+Adding by tag, sign-in with roles, and the printed page are being drawn now. Their tasks stay drafts until Gerrit has reviewed them.
 
 ### How it is built
 
-The [code design](mvp-code-design.md) says how. The tasks are [farm record](../../../../tasks/2026-12-23-farm-record.md), [look and pages](../../../../tasks/2026-12-23-look-and-pages.md), [herd and animal](../../../../tasks/2026-12-23-herd-and-animal.md), [groups and camps](../../../../tasks/2026-12-23-groups-and-camps.md), [add by tag](../../../../tasks/2026-12-23-add-by-tag.md), [a session](../../../../tasks/2026-12-23-group-session.md), [correct and finish](../../../../tasks/2026-12-23-correct-and-finish.md) and [the app for Ignus](../../../../tasks/2026-12-23-app-for-ignus.md).
+The [code design](mvp-code-design.md) says how the parts fit. Each task below is written so that an AI agent without any other context can do it. **They are drafts.** They become final after the design review.
+
+| | Task | Waits for |
+| --- | --- | --- |
+| 1 | [Farm record](../../../../tasks/2026-12-23-farm-record.md), with people and what each may do | |
+| 2 | [Look and pages](../../../../tasks/2026-12-23-look-and-pages.md) | |
+| 3 | [Sign-in and people](../../../../tasks/2026-12-23-sign-in-and-people.md) | 1, 2 |
+| 4 | [Herd and animal](../../../../tasks/2026-12-23-herd-and-animal.md) | 1, 2 |
+| 5 | [Groups and camps](../../../../tasks/2026-12-23-groups-and-camps.md) | 1, 2 |
+| 6 | [A session](../../../../tasks/2026-12-23-group-session.md) | 1, 2 |
+| 7 | [Excel, Word and print](../../../../tasks/2026-12-23-session-files.md) | 1, 2 |
+| 8 | [Add by tag](../../../../tasks/2026-12-23-add-by-tag.md) | 4, 5 |
+| 9 | [Correct and finish](../../../../tasks/2026-12-23-correct-and-finish.md) | 6, 7, 8 |
+| 10 | [The app for Ignus](../../../../tasks/2026-12-23-app-for-ignus.md) | 3, 9 |
+
+Two agents can start at once, then five.
 
 ## The pieces
 
@@ -101,13 +147,13 @@ Each piece ends with something Gerrit can try on his phone. The size is a judgem
 | 10 | **One animal, any time** | Treat, new tag, missing, death | 3 | Medium |
 | 11 | **Cattle in and out** | Birth, buy, sell | 10 | Medium |
 | 12 | **Whole groups** | Dip, count. Moving a group is already in piece 4. | 4 | Small |
-| 13 | **Print and Word** | A finished session on paper or in Word | 8 | Small |
+| 13 | **Print and Word,** moved forward into Ignus's version | A finished session on paper or in Word | 2 | Medium |
 
 Pieces 1 and 2 can be built side by side. So can 5, 6 and 7, and later 10, 12 and 13.
 
 ## What comes after
 
-1. **Sharing.** Sign-in, two phones on one farm, sending when there is signal, and handing over.
+1. **Sharing.** Online accounts, two phones on one farm, sending when there is signal, and handing over.
 2. **Statistics.**
 3. **[Ready before other testers](field-mvp.md#ready-before-other-testers).**
 
@@ -130,9 +176,10 @@ The older screens keep working in the Development app until their replacement is
 
 ## To decide with Gerrit
 
-1. **"Build it" for the seven pieces.** One yes covers the screens, the code design, the tasks and bringing these seven into development after their checks.
-2. **Is the [MVP design](../../../design/mockups/2026-12-23-mvp-design/README.md) right,** including its [open questions](../../../design/mockups/2026-12-23-mvp-design/README.md#to-agree)? Needed by 27 December.
-3. **Are adding by tag and the first sorting right?** Being drawn.
+1. **Is signing in on the phone itself enough for 4 January?** Recommended. Online accounts follow before the farm's test week.
+2. **Is the [MVP design](../../../design/mockups/2026-12-23-mvp-design/README.md) right,** including its [open questions](../../../design/mockups/2026-12-23-mvp-design/README.md#to-agree)?
+3. **Are the new screens right,** once drawn: adding by tag, sign-in and roles, the printed page and Word?
+4. **"Build it",** after that review. One yes covers the screens, the code design and the ten tasks. Bringing the checked code into development can be part of it.
 
 Two technical choices are made in the code design. Records stay in one plain file that is only added to, not a database. Old Demo sessions are left behind, because they are invented.
 
