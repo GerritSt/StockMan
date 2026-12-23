@@ -138,7 +138,7 @@ The first farm's week meets [the goal](#the-goal), the repairs are out, and the 
 - Which phones do they have, and where on the farm is there signal?
 - Which week has a day when the cattle come through the crush?
 - Which spreadsheet or book do they use now? Loading a spreadsheet is new work, because the app cannot do it yet.
-- Personal or business [store accounts](mvp-to-stores.md#personal-or-business-account)?
+- Which business [publishes the app](mvp-to-stores.md#business-account)?
 - Who are the other testers?
 - Who may correct a weight during a session and after it closes?
 - How long may a phone work without signal before it must check access again?

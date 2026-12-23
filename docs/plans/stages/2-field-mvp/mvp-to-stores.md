@@ -17,7 +17,7 @@ updated: 2026-12-23
 | 1 · Founders | Gerrit and Ignus, invented cattle | Google internal test and TestFlight | The [safety checks](field-mvp-testing.md#step-1--safety-with-invented-cattle) pass |
 | 2 · First farm, one week | Ignus and his father, real cattle | The same | The [week's checks](field-mvp-testing.md#step-3--one-week-on-the-farm) pass and they want to keep it |
 | 3 · Adjust | The first farm keeps using it | An update through the same channel | Every serious problem is repaired and nothing was lost in the update |
-| 4 · Other testers | Two or three more farms, and enough others to reach 12 if Google asks for it | Google closed test and TestFlight by invitation | The [other testers' checks](field-mvp-testing.md#step-4--other-testers) pass |
+| 4 · Other testers | Two or three more farms, and others who want to help | Google closed test and TestFlight by invitation | The [other testers' checks](field-mvp-testing.md#step-4--other-testers) pass |
 | 5 · Beta | Anyone | Google open test, found on Google Play. TestFlight public link for iPhone. | See [Beta](../3-beta/beta.md) |
 
 **Use the store channels from the first step.** The farm then installs and updates the app the same way as everyone after it, and each update is a rehearsal for the Beta. Sending app files by hand would have to be replaced later. Google also plans to extend its [developer checks](https://android-developers.googleblog.com/2026/06/android-developer-verification.html) for apps installed outside stores to all countries in 2027.
@@ -33,21 +33,24 @@ updated: 2026-12-23
 | First Android upload | Android 16 as the target version | Google requires it for new apps. The last build tools checked still aimed at Android 15. |
 | First iPhone upload | A Mac, or a build service that has one, with Xcode 26 | An iPhone app cannot be built on Windows. |
 | Other testers | Privacy policy, Google's Data safety form, account deletion, a way to ask for help | Google asks for the form from the closed test on. Apple checks the first build that goes to outside testers. |
-| Google open test, personal account | 12 testers for 14 days in a row, then Google's approval, usually within 7 days | **At least three weeks.** The other testers' step must therefore start with 12 people. |
 | Beta | Public store page, pictures, support, restore and rollback practised | Strangers arrive without warning. |
 
 Sources and check dates are in the [store research](../../../research/store-readiness.md#starting-the-store-work-early).
 
-## Personal or business account
+## Business account
 
-| | Personal | Business |
-| --- | --- | --- |
-| Start | Sooner | After the business and its number exist |
-| Google's 12 testers | Applies to accounts created after 13 November 2023 | Google's rule names personal accounts only |
-| Name shown on the App Store | One founder's legal name | The business name |
-| Fits two founders | One person holds the app | The business holds it |
+**Decided by Gerrit on 23 December 2026.** StockMan is published under a business account at both stores. The business holds the app for both founders and is the name shown on the App Store. The cost is that a registered business must exist first. A personal account would start sooner, but [Apple only moves an app to another account](https://developer.apple.com/help/app-store-connect/transfer-an-app/app-transfer-criteria/) after it has been released on the App Store, so a Beta could not move.
 
-**Proposed: a business account,** started while the MVP is being built. Invite 12 testers anyway if they are easy to find, because more farms find more problems. Apple costs 99 US dollars a year. Google charges once.
+Only the founders can do these, in this order. They can run while the MVP is being built.
+
+1. **Choose the business.** Use one that exists, or register a new company. Agree who owns what before registering.
+2. **Register it if it is new.** Government fees are R175 with a name, [paid on BizPortal](https://www.bizportal.gov.za/files/company_reg_guide.pdf). One registration firm says it often takes [one to three working days](https://www.govchain.co.za/blog/how-to-register-a-company-directly-with-cipc), longer if the name is refused. It also lists yearly returns and an ownership filing.
+3. **Get a website and an email address** on the business's own domain. Apple asks for both.
+4. **Request the D-U-N-S number.** It is free. Apple says about a week, Google says up to 30 days.
+5. **Open both accounts.** Apple costs 99 US dollars a year. Google charges once.
+6. **Settle the permanent app ID** before the first upload.
+
+Google's rule of 12 testers for 14 days names personal accounts only. Check it again when the account is open. Invite 12 anyway if they are easy to find, because more farms find more problems.
 
 ## Building order
 

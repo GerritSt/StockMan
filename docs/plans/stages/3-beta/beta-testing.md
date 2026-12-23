@@ -39,7 +39,7 @@ All items are pending. Some are due earlier, for the [test channels of the field
 
 ## Store limits to plan around
 
-- **Google's 12 testers.** Personal developer accounts created after 13 November 2023 must run a closed test with at least 12 testers for 14 days in a row before the public test is available. The [other testers' step](../2-field-mvp/mvp-to-stores.md) is planned to cover this.
+- **Google's 12 testers.** Personal developer accounts created after 13 November 2023 must run a closed test with at least 12 testers for 14 days in a row before the public test is available. StockMan will use a [business account](../2-field-mvp/mvp-to-stores.md#business-account), which the rule does not name. Check again when it is open.
 - **Apple's 90 days.** Each TestFlight build stops working after 90 days. Send a new one well before that, so no farmer is left with unsent work in an expired app.
 - **Private feedback only.** Google testers cannot leave public reviews on a test version. Collect feedback on purpose.
 

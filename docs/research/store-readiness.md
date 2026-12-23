@@ -53,7 +53,10 @@ Report data practices including [third-party SDKs](https://developer.apple.com/a
 - **Android version.** New apps must target [Android 16, API 36](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en). The page does not say whether test channels are exempt.
 - **Outside the stores.** Google's [developer checks](https://android-developers.googleblog.com/2026/06/android-developer-verification.html) began in four countries on 30 September 2026 and expand worldwide during 2027. No date for South Africa was found.
 
-**Not checked.** What registering a business involves, whether Google's number is obtainable faster in South Africa, and moving an app from a personal to a business account.
+- **Registering a company in South Africa.** [R125, plus R50 to reserve a name](https://www.bizportal.gov.za/files/company_reg_guide.pdf), on BizPortal with South African IDs. A firm that sells this service says [one to three working days is common](https://www.govchain.co.za/blog/how-to-register-a-company-directly-with-cipc). Checked on 23 December 2026.
+- **Moving an app at Apple.** It needs [at least one version released on the App Store](https://developer.apple.com/help/app-store-connect/transfer-an-app/app-transfer-criteria/).
+
+**Not checked.** How long a D-U-N-S number takes for a new South African company, tax, and the agreement between the founders. Ask an accountant.
 
 ## Open evidence
 

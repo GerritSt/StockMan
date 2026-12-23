@@ -23,7 +23,7 @@ Any commercial beef farmer who wants to try it, on Android or iPhone. They know 
 | Android | An open test. People find it on Google Play and join. |
 | iPhone | Install Apple's TestFlight app, then open our public link. |
 
-**Apple does not allow a beta on the App Store itself.** The App Store listing comes with [production](../4-production/production.md). Google may require 12 testers for 14 days first, which the [other testers' step](../2-field-mvp/mvp-to-stores.md#the-path) covers. See [the store rules](../../../research/store-readiness.md#public-beta-rules).
+**Apple does not allow a beta on the App Store itself.** The App Store listing comes with [production](../4-production/production.md). See [the store rules](../../../research/store-readiness.md#public-beta-rules).
 
 ## What it should do
 

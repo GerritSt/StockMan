@@ -10,4 +10,6 @@ from: Gerrit asked on 23 December 2026 to settle the MVP goal and features and h
 
 Propose [the goal and features](../docs/plans/stages/2-field-mvp/field-mvp.md#the-goal), a [week on the first farm and other testers](../docs/plans/stages/2-field-mvp/field-mvp-testing.md), and [the path to the stores](../docs/plans/stages/2-field-mvp/mvp-to-stores.md) worked back from the Beta. The invited farms move from Beta into the field MVP, as he described. Store rules checked again on official pages. Screens belong to the design work. Documentation only, no build approval.
 
-Next: Gerrit reviews the goal and features and chooses the kind of store account. Then the code design and task plan for the field MVP can start.
+Gerrit chose a business account at both stores on 23 December 2026.
+
+Next: Gerrit reviews the goal and features and settles which business publishes the app. Then the code design and task plan for the field MVP can start.

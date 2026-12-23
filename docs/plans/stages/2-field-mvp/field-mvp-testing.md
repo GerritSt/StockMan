@@ -70,7 +70,7 @@ Choose a week with at least one day when the cattle come through the crush. With
 
 ## Step 4 · Other testers
 
-Choose farms that differ from the first, for example in size or in who does the writing. Each does two sessions on different days, the second without help. If the store account is personal, have at least [12 testers for 14 days](mvp-to-stores.md#working-back-from-the-beta).
+Choose farms that differ from the first, for example in size or in who does the writing. Each does two sessions on different days, the second without help.
 
 | Check | Proposed pass condition |
 | --- | --- |
