@@ -33,6 +33,7 @@ Run the [seven trial stories](../../../product/prd.md) and the first four rows o
 - **Installation.** Verify the package identity, signing and separate backend. Install, then update while work is still waiting to upload.
 - **All 17 jobs.** Record each once. Every number of cattle matches a list kept on paper.
 - **Cattle that come and go.** One birth, purchase, sale and death. Sold and dead animals leave the next list and keep their history. Loading the spreadsheet again neither brings them back nor removes the calf or the purchase.
+- **Statistics, when they are added.** With a small list whose answers are worked out by hand, every number matches, also after a correction, a sale and a missing weight. Tapping a number shows exactly those cattle.
 - **Slaughter date.** A sale to an abattoir warns while a treatment's date is still running.
 
 ## Step 2 · Practice with the farmer

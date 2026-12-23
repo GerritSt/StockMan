@@ -39,6 +39,25 @@ Ignus's family farm, once the family has agreed to take part. Two people use the
 | 7 | **Finish and share.** Excel, Word or print. | The farm's register is still updated from it. |
 | 8 | **Send a problem.** One button that sends a short note with the app version, never the cattle records. | A week of small annoyances is forgotten by the weekend. |
 
+### Statistics, once recording is right
+
+**Decided by Gerrit on 23 December 2026:** the MVP also gets statistics, but recording comes first. **Proposed:** these five, because the farm's own records can answer them without any extra typing.
+
+| | What the farmer sees | Useful in the first week? |
+| --- | --- | --- |
+| 1 | **How many cattle, and where.** Total per camp and group, and what came in or left. | Yes |
+| 2 | **What is still to do.** Cattle not yet weighed or vaccinated in the last round. | Yes |
+| 3 | **What is coming up.** Slaughter dates still running, animals to check again, cows due to calve. | Yes |
+| 4 | **The last weighing.** Average, lightest and heaviest per group. | Yes, after one weighing |
+| 5 | **Gain since the weighing before.** Per animal and per group, in kg a day. | Only if earlier weights are loaded from their spreadsheet. Otherwise after the second weighing. |
+
+- **Every number opens the cattle behind it.**
+- **Every average says how many cattle it covers,** such as 62 of 80 weighed. A missing weight is never counted as zero.
+- **A correction changes the number.** Without signal, the page shows how old it is.
+- **Not yet:** calving rates, comparisons between years, forecasts and estimated weights. They need more than a few weeks of records.
+
+They are built last and must not hold up the farm's week. If recording is ready first, statistics arrive as an update.
+
 ### Ready before other testers
 
 | | Feature | Why |
@@ -51,7 +70,7 @@ Ignus's family farm, once the family has agreed to take part. Two people use the
 ### Can wait
 
 - **For Beta:** animal photos, separate reports for each cattle owner, help pages.
-- **After that:** estimated weights, statistics, weaning and branding pages, reminders sent to the phone, scales and tag readers. See the [later list](../../product-experience.md#nice-to-haves).
+- **After that:** estimated weights, forecasts, weaning and branding pages, reminders sent to the phone, scales and tag readers. See the [later list](../../product-experience.md#nice-to-haves).
 
 [Product experience](../../product-experience.md#mvp--one-complete-working-day) compares the core job with what the app does today.
 

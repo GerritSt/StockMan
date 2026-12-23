@@ -60,6 +60,7 @@ Google's rule of 12 testers for 14 days names personal accounts only. Check it a
 2. **Sessions.** The herd book list and popup, several jobs, finish, export and handing over.
 3. **Cattle that come and go.** Birth, death, buy, sell, move, new tag, missing, and the rule for two phones.
 4. **The other jobs.** Treat, dip, count, and the jobs that fit a session.
+5. **[Statistics](field-mvp.md#statistics-once-recording-is-right).** Only after recording passes its checks, because a wrong record gives a wrong number.
 
 Sharing comes first because everything else is saved through it. If it fails, it is cheaper to know before 17 jobs rest on it.
 

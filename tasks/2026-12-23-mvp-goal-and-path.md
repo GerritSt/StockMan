@@ -12,4 +12,6 @@ Propose [the goal and features](../docs/plans/stages/2-field-mvp/field-mvp.md#th
 
 Gerrit chose a business account at both stores on 23 December 2026.
 
+The same day he added statistics to the MVP, after recording is right. Five are proposed.
+
 Next: Gerrit reviews the goal and features and settles which business publishes the app. Then the code design and task plan for the field MVP can start.
