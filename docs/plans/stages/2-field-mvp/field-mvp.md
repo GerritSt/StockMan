@@ -47,6 +47,23 @@ Ignus's family farm, once the family has agreed to take part. Two people use the
 
 **If both want to record in the same session.** The next step would be one activity per person, for example one weighs and the other vaccinates. Two phones then never record the same job for the same animal. That needs both to join in signal first. Anyone recording anything on either phone is the riskiest option and stays on the [later list](../../product-experience.md#nice-to-haves). Either change needs a new decision.
 
+### When two phones change the herd
+
+**Proposed.** Births, purchases, sales, deaths, moves and new tags change which animals the farm has, or where they are. Without signal, both people could change the same animal. The rule is to keep both records and ask a person to choose. Never drop one silently and never let the last phone to connect win.
+
+| Both phones recorded | What the app does once they connect |
+| --- | --- |
+| Sold on one, moved on the other | Ask which is true. The animal stays in the herd, marked **To check**, until someone answers. |
+| Moved to two different camps | Ask where it is now. Do not guess from the phones' clocks. |
+| Sold or dead on one, weighed or vaccinated on the other | Keep the result in the animal's history. Ask only if the result is dated after the animal left. |
+| The same birth or purchase twice | Ask if it is one animal or two. Twins are possible. |
+| One tag number given to two animals, or two new tags to one | Keep both animals apart by their own ID and ask for the right tag. |
+
+- **Either person can answer.** The choice, the name and both original records stay in the history.
+- **The rest of the work carries on.** Only the animals in question wait. Herd counts show how many are to check.
+- **An open session keeps its list.** An animal that was sold or died stays on it, marked as gone, and no longer counts as missing.
+- **Before a sale, death or move without signal**, show when the phone last heard from the farm.
+
 ### What the app does today
 
 | Needed | Today |

@@ -27,6 +27,7 @@ Run the [seven trial stories](../../../product/prd.md) and the first three rows 
   - Record on both without signal, in different camps. Restart both. Reconnect one, then the other. Both phones and the server show every result once, with the right name.
   - Hand over a half-finished session in signal. The other phone shows the same work left and the first can no longer record in it. Try the same without signal and check that it is refused with a clear reason.
   - Put 0017 in two sessions without signal and confirm a dose on both. After reconnecting, both doses are kept and someone is asked to check.
+  - Without signal, sell 0017 on one phone and move it on the other. Move 17 to two different camps. Record the same birth on both. After reconnecting in either order, nothing is dropped, each case asks a person and the herd count matches the answers.
   - Remove one person. Their phone loses the herd once it connects, and their earlier results keep their name.
 - **Installation.** Verify the package identity, signing and separate backend. Install, then update while work is still waiting to upload.
 
