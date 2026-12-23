@@ -8,7 +8,7 @@ updated: 2026-12-23
 
 # Design round 15: the second guided review
 
-**Ready for Gerrit's review.** It starts from [round 14](../2026-12-24-guided-review/README.md) and [Gerrit's answers](../2026-12-24-guided-review/README.md#result). Open [index.html](index.html) in a browser. Design only. It does not approve building.
+**Reviewed by Gerrit on 23 December 2026: close.** What changed is in [round 16](../2026-12-24-third-review/README.md). It starts from [round 14](../2026-12-24-guided-review/README.md) and [Gerrit's answers](../2026-12-24-guided-review/README.md#result). Open [index.html](index.html) in a browser. Design only. It does not approve building.
 
 It asks about 14 steps, only what is new or changed. The other 19 are settled and can still be opened under **All steps**. Everything drawn on a suggestion is a choice that can still change.
 
@@ -72,4 +72,23 @@ The parts are in `src/`. Change a part there and run `node src/build.mjs`. A ste
 
 ## Result
 
-No view yet.
+**Close**, reviewed on 23 December 2026, 23:40. Gerrit's words, step by step.
+
+| Step | Mark | What Gerrit wrote |
+| --- | --- | --- |
+| Create an account and sign in | Good | “Dont need the signed in also without signal hint text” |
+| The first minutes | Good | “Move the three small jobs to try into the work, needs attention.” |
+| Your profile | Good | “allow for profile photo changes” |
+| Find an animal | Not right | “The filter button is only for the filtering, the columns can stay with the sorting ability”. And in the first step: “I see the herdlist changed quite a bit. Could you revert it to the previous look, with column names and then one can sort via the column name. I only asked to change the filter, which you can keep as it is currently.” |
+| Open a skipped animal from the finish page | Good | |
+| Add cattle, tag after tag | Not right | “The for the new tags, I wanted the bit tag with the easy clickable details of the cattle. Also the breed documentation feel is not working for me” |
+| Groups on the Herd page | Yes | “Maybe the plus then just become a vertical 3 dot? Maybe add a floating plus button such as in the old app version for the adding of cattle” |
+| Breeds | Small change | “Are breeding stored in this manner for govermental and sales and bidding in the world or South Africa or Namibia? I don't like the way the breeds are decided, maybe lets do a design comparison for it. Also I don't think a breed should be changable on a cattle” |
+| Medicine used before | Good | “This is better, just where is dosage now determined?” |
+| The Excel sheet, one question at a time | Yes | “Allow for custom names? Or how are we going to handle excess or less detail that comes in for a cattle?” |
+| One animal | Good | “I think contextual checks is important in this app, such as like this where the dose can change based on the cattle, breed, sex, size, age etc. and we then need to still verify and also try and prevent errors” |
+| Cattle in and out | Good | “Note what would happen if the mother or father is already a mix breed” |
+| Reminders | Small change | “maybe just a simple custom button before opening the calander, just for a cleaner initial look” |
+| The whole design | Close | “I just realised that contextual app decisions and changes make a product feel more premuim. This is also mostly things that happen and change because of what data came in or is stored and then how the app change based on this(simple things that the user see) for example the weight prediction and prevention of weighing a cattle much more than the predicted amount etc.” |
+
+**Settled:** the account, the first minutes, the profile, correcting from the finish page, the list of medicine used before and the Excel questions, with the small changes above. **Looked at again in round 16:** breeds, adding cattle, the herd list and the changes that came out of these notes.
