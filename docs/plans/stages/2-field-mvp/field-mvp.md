@@ -10,7 +10,7 @@ updated: 2026-12-22
 
 **Does the result match a real working day on one farm?** The field MVP is the first time a farmer uses StockMan on real cattle. The founders are there and the farm's normal register stays the official record.
 
-**Agreed.** This stage follows Alpha, one person records at a time in a session, and the activities below. On 22 December 2026 Gerrit named Ignus's family farm as the first one and asked that two people there can work together in the app. **Proposed.** Everything else on this page, including the pilot itself.
+**Agreed.** This stage follows Alpha, one person records at a time in a session, and the activities below. On 22 December 2026 Gerrit named Ignus's family farm as the first one and asked that two people there can work together in the app. On 23 December he chose [how](#two-people-one-herd). **Proposed.** Everything else on this page, including the pilot itself.
 
 ## Who it is for
 
@@ -30,7 +30,7 @@ Ignus's family farm, once the family has agreed to take part. Two people use the
 
 ## Two people, one herd
 
-**Proposed.** Both people see the same cattle and results, and either can run a session. One person records in a session at a time. They can take over from each other between animals or run separate sessions in different camps.
+**Agreed by Gerrit on 23 December 2026.** Both people see the same cattle and results, and either can run a session. One person records in a session at a time and can hand it over to the other. They can also run separate sessions in different camps. See [decision 0010](../../../adr/0010-shared-herd-handover.md). The details in the table are proposals.
 
 | Moment | What happens |
 | --- | --- |
@@ -45,7 +45,7 @@ Ignus's family farm, once the family has agreed to take part. Two people use the
 
 **Poor signal is the hard part.** Two phones without signal cannot warn each other. Both could show 0017 as not yet vaccinated and the animal could get two doses. No app can prevent that without a connection between the phones, so one recorder per session is the safe start.
 
-**If both want to record in the same session.** The next step would be one activity per person, for example one weighs and the other vaccinates. Two phones then never record the same job for the same animal. That needs both to join in signal first. Anyone recording anything on either phone is the riskiest option and stays on the [later list](../../product-experience.md#nice-to-haves). Either change needs a new decision to replace [decision 0008](../../../adr/0008-single-recorder.md).
+**If both want to record in the same session.** The next step would be one activity per person, for example one weighs and the other vaccinates. Two phones then never record the same job for the same animal. That needs both to join in signal first. Anyone recording anything on either phone is the riskiest option and stays on the [later list](../../product-experience.md#nice-to-haves). Either change needs a new decision.
 
 ### What the app does today
 
