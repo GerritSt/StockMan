@@ -3,7 +3,7 @@ title: Database architecture
 summary: How permissions, animal history, job totals and forecasts fit together, with the legacy schema audit.
 status: draft
 share: false
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 
 # Database architecture
