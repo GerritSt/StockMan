@@ -8,13 +8,13 @@ updated: 2026-12-23
 
 # Where is a farm's cattle data now?
 
-Gerrit asked on 23 December 2026 for quick and easy onboarding, from very small farms to bigger ones. This page is research and a proposal. It approves no app code.
+Gerrit asked on 23 December 2026 for quick and easy onboarding, from very small farms to bigger ones. He agreed the order below the same day. The rest is research and a proposal, and nothing here approves app code. [How the loading works and its phases](../architecture/farm-data-loading.md) are on their own page.
 
 ## The short answer
 
 **Read any Excel file, and make a tag quick to add when there is no file.** Those two cover the most ground for the least work. Excel holds the farmer's own lists, and it is also how the main South African cattle programs hand over their data. A paper book or a farmer's memory needs no file at all, only fast typing.
 
-| Order | Where the records are | How they get in | When (proposed) |
+| Order | Where the records are | How they get in | When |
 | --- | --- | --- | --- |
 | 1 | The farmer's own Excel or CSV file | Choose the file, check what the app understood, load | First farm's week |
 | 2 | Paper book, loose notes or memory | Set the shared details once, then type one tag after another. Or add each animal when it comes through the crush. | First farm's week, for cattle the file misses. It then serves farms without a file. |
