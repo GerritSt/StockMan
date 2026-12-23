@@ -107,7 +107,39 @@ After a change, add `c:{r:2,x:'what changed'}` to the entry of each step whose s
 
 ## Result
 
-No answers yet.
+**Gerrit reviewed it on 23 December 2026** and calls the whole design close. All steps have an answer or a note except step 19. That one has none. Gerrit then asked: “Lets discuss more and design more and also suggest some high-level overview things that needs attention regarding the entire app design for the Ignus MVP. And then we go another round”.
+
+**Agreed as shown, without a note:** recording in a session (2), an unusual weight typed twice (5), a mistaken dose goes back to not given (6), finishing with cattle not done (8), starting a session (9), sorting a herd without groups (15), one table on paper (17), Word the same as print (18), the Excel list for Ignus if the rest is ready by 30 December (22), birth, buy and sell (24), dip and count (25), a view for each person (27) in the Beta (28), no signal (30).
+
+**With a note, in Gerrit's own words:**
+
+| Step | Answer | Note |
+| --- | --- | --- |
+| 1 · Background | White | “I agree” |
+| 3 · Order of the list | Yes | “I think you can remove the hint text that shows the number of jobs and the All jobs text, this is visual clutter” |
+| 4 · Find an animal | Good | “Maybe simply hide the filter groups and make one icon filter button that can be clicked (as currently clicking on any filter button simply opens a popup). Then show the simple filters that is applied if there is any. Also the naming of the popup should be filter - not show.” |
+| 7 · Skip, correct and finish | Good | “Maybe enable clicking on a skipped or not done tag, that would immediately go back and open the cattle's popup.” |
+| 10 · A tag that is not in the herd | Good | “I think it is important to add the breed of a cattle as well for any added cattle. These breeds could also come in percentage combinations etc. how would we handle this?” |
+| 11 · Sign in | PIN only when someone else takes the phone | “Lets normalise the login and registration a bit more such as modern apps do it” |
+| 12 · Name and PIN enough | Yes | |
+| 13 · Someone else carries on | Not right | “What is the usecase for the ability to change people on the same phone? I don't feel this is MVP related functionality or even product functionality” |
+| 14 · Add cattle, tag after tag | 2 One big tag | “I enjoy the One big tag, but would like a list of the new cattle added at the bottom of the tag. Also we need to factor in breed composition” |
+| 16 · Groups and camps | Not right | “I don't think we need an entire page dedicated to camps, these can easily be managed from the home page and maybe a add camp button somewhere” |
+| 20 · Check an Excel list | 2 Your sheet | “A sheet might be more intuitive to a farmer. Also I had no Idea what was happing here, so there needs to be some clear indication where input is needed and what it is for and how to change it if it is not correct” |
+| 21 · Before the cattle are loaded | Small change | No note, so the change is not known |
+| 23 · One animal, any time | Small change | “I think medicine and vaccination still needs some work as these products and dosage could be used over and over again and all the information of a product is available somewhere with only using the barcode. So there needs to be previously used medicine and doses to choose from which could make this process much faster for the farmer...this is just a though so that the farmer don't have to fill in everything each time medicine or vaccines are administered” |
+| 26 · What needs attention | Good | “Update on a reminder should also provide and option for a date and time.” |
+| 29 · The farm's numbers | None | “This is actually something I can not answer as I have no idea what farmers need for statistics” |
+| 31 · Hand over between phones | None | “Yeah I don't think the passing a phone around is really in the scope now, rather everyone working from their own phone or not” |
+| 32 · The whole design | Close | “On the home page the profile button should open the profile for a user, we don't have a nice profile and settings page yet. Some animations is not correct yet, but I think this will be sorted out in production” |
+
+**For farmers,** asked apart from Gerrit's own taste: adding by tag “1 Only numbers”, the printed page “1 One table”, the Excel list “2 Your sheet”.
+
+**What does not fit together yet**
+
+- A name and PIN is enough (12), but sign-in should work as in modern apps (11). Without changing person on one phone (13), a PIN has no job left.
+- Everyone works from their own phone (31). [Decision 0010](../../../adr/0010-shared-herd-handover.md) says sessions are handed over, and Ignus's version does not share a herd between phones.
+- The Excel list may come for Ignus (22), but the check was not understood (20) and needs another drawing.
 
 ## What was checked
 
