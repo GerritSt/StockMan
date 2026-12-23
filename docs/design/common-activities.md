@@ -71,7 +71,7 @@ The header, icon bar and colours come from Gerrit's original home page on the `d
 
 ## Not settled
 
-- **Two people without signal.** Both could sell, move or tag the same animal. The two-phone plan covers results in a session. It needs a rule for changes to the herd before these jobs are built.
+- **Two people without signal.** Both could sell, move or tag the same animal. The [proposed rule](https://github.com/GerritSt/StockMan/blob/claude/project-thread-iu7rkw/docs/plans/stages/2-field-mvp/field-mvp.md) keeps both records and asks a person. When these screens are redrawn, they need a **To check** mark on the animal, the number to check beside each herd count, and the time the phone last heard from the farm on a sale, death or move without signal.
 - **Loading the spreadsheet again** must not bring back sold or dead cattle, or remove births and purchases recorded in the app.
 - **Correcting later.** Undo works only right after saving. A later correction should follow the agreed Correct with a reason. It is not drawn for these pages.
 - **Interruptions.** The study forgets everything on reload and does not draw a failed save. The [Alpha design](brief.md) still decides both.
