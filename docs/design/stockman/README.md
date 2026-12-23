@@ -104,6 +104,21 @@ Deworm, treat, dip, sell and death end with the bottom sheet, like a dose.
 
 **Building order inside the first farm version:** the session list and popup, the opening page, the herd list and animal card, then the jobs group by group.
 
+## Capture screens, in order
+
+**Capture first.** On 23 December 2026 Gerrit said statistics can join the plan, “but firstly we need to get data capturing correct, so let's continue with that kind of ux designing.” **The order below is proposed.** Each step is one try-out in the saved design, with several versions only where the layout is still open.
+
+| Step | What he can try | Jobs it covers |
+| --- | --- | --- |
+| Now | [Three lists for a session with four jobs](../rounds/2026-12-23-four-jobs/README.md). His pick is needed first, because the next step uses it. | |
+| 1 · A whole session | Start it, choose camp, jobs and cattle, check the bottle, record and finish | Weigh, vaccinate, ear tags, condition, pregnancy, inspect, deworm |
+| 2 · One animal, any time | Find an animal in the herd list, see its card and record something outside a session | Treat, death, missing, new tag |
+| 3 · Cattle in and out | Add, buy and sell without changing the wrong animal | Birth, buy, sell |
+| 4 · Whole groups | Record many cattle at once and see the numbers before saving | Move, dip, count |
+| 5 · No signal and two phones | What is saved, what is not sent yet, handing over a session, and two records that disagree | All 17 |
+
+Statistics come after step 5 and use only what these screens record.
+
 ## Functions without a place yet
 
 Nothing has to be dropped. These work in the app today and are not drawn in this design.
