@@ -41,7 +41,7 @@ Sources and check dates are in the [store research](../../../research/store-read
 
 **Decided by Gerrit on 23 December 2026.** StockMan is published under a business account at both stores. The business holds the app for both founders and is the name shown on the App Store. The cost is that a registered business must exist first. A personal account would start sooner, but [Apple only moves an app to another account](https://developer.apple.com/help/app-store-connect/transfer-an-app/app-transfer-criteria/) after it has been released on the App Store, so a Beta could not move.
 
-Only the founders can do these, in this order. They can run while the MVP is being built.
+Only the founders can do these, in this order. They can run while the MVP is being built. Ignus runs most of the business side, and Gerrit will take this up with him when the time comes, not before about 4 January 2027.
 
 1. **Choose the business.** Use one that exists, or register a new company. Agree who owns what before registering.
 2. **Register it if it is new.** Government fees are R175 with a name, [paid on BizPortal](https://www.bizportal.gov.za/files/company_reg_guide.pdf). One registration firm says it often takes [one to three working days](https://www.govchain.co.za/blog/how-to-register-a-company-directly-with-cipc), longer if the name is refused. It also lists yearly returns and an ownership filing.

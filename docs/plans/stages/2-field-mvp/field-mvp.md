@@ -185,6 +185,8 @@ The first farm's week meets [the goal](#the-goal), the repairs are out, and the 
 
 ## To decide
 
+Gerrit takes the questions for Ignus to him in the new year, around 4 January 2027. Until then the assumptions above stand.
+
 - Do both people ever write results down at the same moment, or does one always write?
 - Who sets up the farm and may remove the other person? Suggested: the farm's owner, with equal rights for both in everything else.
 - Which phones do they have, and where on the farm is there signal?
