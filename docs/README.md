@@ -9,6 +9,7 @@
 | What has Gerrit agreed? | [Decision records](adr/README.md). Distinguish an accepted direction from proposed implementation. Supersede an accepted record with a linked decision if it changes. |
 | What needs a decision? | [MVP review](architecture/mvp-review.md). Work through one scenario at a time. When settled, link the outcome and update the affected designs. |
 | How should it work? | [Application](architecture/overview.md) and [activities](architecture/activities.md) describe the workflow. [Data model](architecture/data-model.md), [access](architecture/access.md) and [transition](architecture/transition.md) describe storage, permissions and migration. Check each document's status. |
+| How does a farm's own data get in? | [Loading, AI and the phases](architecture/farm-data-loading.md), a proposal, and [where farmers keep it](research/onboarding-farm-data.md) |
 | How do we prevent recording errors? | [Verification at the crush](features/verification.md) ranks methods by farmer value and development effort. [Decision 0009](adr/0009-farm-verification.md) sets the scope. |
 | What can I try? | [Flutter Activities](features/activity-mvp.md) and [phone setup](development/phone.md). Keep the [browser exercise](features/activities.md) and [sync lab results](architecture/sync.md) separate from product behaviour. |
 | What evidence supports it? | [Research by topic](research/README.md). Add sources, dates, uncertainties and what changed. Keep private records in the private KB. |

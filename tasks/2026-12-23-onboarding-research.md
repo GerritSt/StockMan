@@ -10,4 +10,6 @@ from: Gerrit asked on 23 December 2026 for quick and easy onboarding and which d
 
 Compare the places cattle records live, from very small to bigger farms, and recommend what the field MVP should load first. The [findings](../docs/research/onboarding-farm-data.md) are a proposal. No app code or approval changes.
 
-Next: Gerrit's view on the order, the first farm's headings around 4 January 2027, then three invented files to test with.
+Gerrit agreed the order the same day and asked how files could be read for each farmer, perhaps with AI, and for phases across the stages. The [proposal](../docs/architecture/farm-data-loading.md) has both.
+
+Next: Gerrit's view on the phases, the first farm's headings around 4 January 2027, then three invented files to test with.
