@@ -1,6 +1,6 @@
 ---
 title: StockMan release stages and testing
-summary: Follow Alpha v1.0.0 from design through a two-person phone rehearsal and decide when to widen testing.
+summary: How every StockMan release is designed, built, tested and accepted, and which one is next.
 status: agreed
 updated: 2026-12-23
 share: true
@@ -8,11 +8,11 @@ share: true
 
 # StockMan release stages and testing
 
-**First goal — Alpha v1.0.0.** Gerrit and Ignus will test one complete session in Demo with invented cattle. Alpha includes internal testing. A local install is enough for this rehearsal. No store upload, second phone, live register, sign-up, shared sync, performance target or wider feature is required for this stop. The [roadmap](roadmap.md#what-each-stage-must-prove) explains what each audience should be able to do and which decisions follow. Every release runs Design, Build, Test and Review.
+**Current goal: the [field MVP](stages/2-field-mvp/field-mvp.md).** On 23 December 2026 Gerrit stopped the phone test of Alpha v1.0.0 before it began and chose to focus on the field MVP. Alpha was built and checked by computer, but never run on a phone or accepted. Its [report](../releases/v1.0.0-alpha.2.md) stays as history. The [roadmap](roadmap.md#what-each-stage-must-prove) explains what each audience should be able to do. Every release runs Design, Build, Test and Review.
 
 ## First rehearsal
 
-The five steps are in [how Alpha is tested](stages/1-alpha/alpha-testing.md#first-rehearsal). This page covers the procedure that every stage follows.
+Alpha's five steps are kept in [how Alpha is tested](stages/1-alpha/alpha-testing.md#first-rehearsal). The field MVP has its [own testing page](stages/2-field-mvp/field-mvp-testing.md). This page covers the procedure that every stage follows.
 
 ## Release stages and stop rules
 
@@ -73,8 +73,8 @@ Use unique annotated Git tags for selected candidate commits with Gerrit's autho
 
 ## Version and upgrade procedure
 
-The first target is **Alpha v1.0.0**. The Flutter project currently declares `1.0.0+1`. Keep the three-part version for this release train and assign a higher unused build number for every new installable package. Record its actual application ID, signing identity, channel, file digest and CI run in the report. The tag identifies source, the build ID identifies the artifact. Use the explicit stage order above, never alphabetical tag sorting.
+The next target is the **field MVP**. The Flutter project currently declares `1.0.0+3`. Keep the three-part version for this release train and assign a higher unused build number for every new installable package. Record its actual application ID, signing identity, channel, file digest and CI run in the report. The tag identifies source, the build ID identifies the artifact. Use the explicit stage order above, never alphabetical tag sorting.
 
 Pushing the `test/<version>` branch runs full CI on the candidate, or run it on an authorised candidate tag. Check the exact revision and CI results. Never rebuild silently under a tested ID. Keep Demo and live data isolated. Test an update over the previous compatible install with an outstanding job, a fresh install and recovery from a failed upgrade using synthetic data. Reconcile tags, pending work and exports. If identities or signing differ, use a separate installation. Do not assume an in-place upgrade or uninstall a device with pending work.
 
-At the end of Alpha, review the failed checks, remaining risks and observations together. Gerrit approves a new scope for the field MVP before development resumes. The [seven pilot stories](../product/prd.md), [field scorecard](stages/2-field-mvp/field-mvp-testing.md#field-scorecard) and [roadmap](roadmap.md) define the remaining evidence. Accepting an Alpha never grants access to live records.
+Alpha ended without a phone test, so none of its checks counts as passed. Gerrit approves the scope of the field MVP before building resumes. The [seven pilot stories](../product/prd.md), [field scorecard](stages/2-field-mvp/field-mvp-testing.md#field-scorecard) and [roadmap](roadmap.md) define the remaining evidence. Accepting a stage never grants access to live records.
