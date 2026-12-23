@@ -34,10 +34,11 @@ Ignus's family farm, once the family has agreed to take part. Two people use the
 | 2 | **One herd on two phones.** Two sign-ins, the same cattle and results, [one records and then hands over](#two-people-one-herd). | They work together. |
 | 3 | **Works without signal,** and shows what has not been sent yet. | Camps have poor signal. |
 | 4 | **The herd list and animal card.** Load the farm's spreadsheet once, find a tag, see its history. | Every job starts with the right animal. |
-| 5 | **Sessions in the new design.** List and popup, several jobs, a dose confirmed on its own, corrections with a reason. | This is the work at the crush. |
-| 6 | **[All 17 jobs](#activities).** | Gerrit decided this. Otherwise they go back to paper for part of the week. |
-| 7 | **Finish and share.** Excel, Word or print. | The farm's register is still updated from it. |
-| 8 | **Send a problem.** One button that sends a short note with the app version, never the cattle records. | A week of small annoyances is forgotten by the weekend. |
+| 5 | **[Groups that move between camps](#groups-and-camps).** Every animal is in a numbered group, and the whole group moves. | This is how the farm works. |
+| 6 | **Sessions in the new design.** Started from one or more groups. List and popup, several jobs, a dose confirmed on its own, corrections with a reason. | This is the work at the crush. |
+| 7 | **[All 17 jobs](#activities).** | Gerrit decided this. Otherwise they go back to paper for part of the week. |
+| 8 | **Finish and share.** Excel, Word or print. | The farm's register is still updated from it. |
+| 9 | **Send a problem.** One button that sends a short note with the app version, never the cattle records. | A week of small annoyances is forgotten by the weekend. |
 
 ### Statistics, once recording is right
 
@@ -45,7 +46,7 @@ Ignus's family farm, once the family has agreed to take part. Two people use the
 
 | | What the farmer sees | Useful in the first week? |
 | --- | --- | --- |
-| 1 | **How many cattle, and where.** Total per camp and group, and what came in or left. | Yes |
+| 1 | **How many cattle, and where.** Total per group with the camp it is in, and what came in or left. A camp's total is the sum of the groups in it. | Yes |
 | 2 | **What is still to do.** Cattle not yet weighed or vaccinated in the last round. | Yes |
 | 3 | **What is coming up.** Slaughter dates still running, animals to check again, cows due to calve. | Yes |
 | 4 | **The last weighing.** Average, lightest and heaviest per group. | Yes, after one weighing |
@@ -53,6 +54,7 @@ Ignus's family farm, once the family has agreed to take part. Two people use the
 
 - **Every number opens the cattle behind it.**
 - **Every average says how many cattle it covers,** such as 62 of 80 weighed. A missing weight is never counted as zero.
+- **A group's numbers follow the cattle in it today.** An animal that changes group takes its own weights along.
 - **A correction changes the number.** Without signal, the page shows how old it is.
 - **Not yet:** calving rates, comparisons between years, forecasts and estimated weights. They need more than a few weeks of records.
 
@@ -62,10 +64,10 @@ They are built last and must not hold up the farm's week. If recording is ready 
 
 | | Feature | Why |
 | --- | --- | --- |
-| 9 | **Start without us.** Sign up, set up a farm, invite someone and load cattle. | We are not on their farm. |
-| 10 | **Farms never see each other,** and a removed person loses access. | More than one farm is now in the system. |
-| 11 | **Leave.** Export everything and delete the account. | The stores require deletion, and it is fair. |
-| 12 | **Privacy policy and a way to ask for help.** | Needed for the wider test channels. |
+| 10 | **Start without us.** Sign up, set up a farm, invite someone and load cattle. | We are not on their farm. |
+| 11 | **Farms never see each other,** and a removed person loses access. | More than one farm is now in the system. |
+| 12 | **Leave.** Export everything and delete the account. | The stores require deletion, and it is fair. |
+| 13 | **Privacy policy and a way to ask for help.** | Needed for the wider test channels. |
 
 ### Can wait
 
@@ -74,9 +76,24 @@ They are built last and must not hold up the farm's week. If recording is ready 
 
 [Product experience](../../product-experience.md#mvp--one-complete-working-day) compares the core job with what the app does today.
 
+## Groups and camps
+
+**A group is not a camp.** On 23 December 2026 Gerrit explained that cattle are split into groups, usually numbered 1 to 6, and that the whole group moves between camps. Ignus had asked for this, because his family's farm works this way. It confirms [decision 0004](../../../adr/0004-group-movements.md). The rules below are **proposed** from it.
+
+- **Every animal is in one group.** Its camp is wherever its group is. Nobody types a camp on an animal.
+- **Each group is in one camp at a time.** Two groups can share a camp.
+- **Moving a group** changes one thing, the group's camp. The cattle stay in their group.
+- **Moving an animal** means giving it another group. If a few stay behind when a group moves, they first go to another group.
+- **A calf** joins its mother's group. A bought animal gets a group when it is added.
+- **Counting** is done per group. The app says how many should be there.
+- **Sessions start from groups.** Several can be chosen, and the camp is only shown.
+- **History keeps both.** An old weighing still shows the group and camp of that day.
+
+**The app cannot do this yet.** It keeps a camp and a group name on each animal, side by side, so the two can disagree. A group is only a word and has no camp of its own. No screen moves a group, and a session covers one camp. The Alpha test runs that way. The [planned data model](../../../architecture/data-model.md#group-and-camp-history) already keeps groups, who is in them and where they stand as separate records, so building it is part of the first piece of work.
+
 ## Two people, one herd
 
-**Agreed by Gerrit on 23 December 2026.** Both people see the same cattle and results, and either can run a session. One person records in a session at a time and can hand it over to the other. They can also run separate sessions in different camps. See [decision 0010](../../../adr/0010-shared-herd-handover.md). The details in the table are proposals.
+**Agreed by Gerrit on 23 December 2026.** Both people see the same cattle and results, and either can run a session. One person records in a session at a time and can hand it over to the other. They can also run separate sessions with different groups. See [decision 0010](../../../adr/0010-shared-herd-handover.md). The details in the table are proposals.
 
 | Moment | What happens |
 | --- | --- |
@@ -85,7 +102,7 @@ They are built last and must not hold up the farm's week. If recording is ready 
 | Recording without signal | Every result is saved on that phone under the name of the person signed in. The other phone cannot see it yet and says how old its information is. |
 | Back in signal | Both phones send and receive by themselves. Each result shows who recorded it. |
 | Taking over a session | The first person taps **Hand over** while both phones have signal. Everything saved is sent first, then the other phone continues with what is left. Without signal, the session stays on the phone that started it. |
-| Same cattle in two sessions | With signal, the app warns before a second open session with the same animals and activity. Without signal it cannot know, so agree who does which camp before leaving. |
+| Same cattle in two sessions | With signal, the app warns before a second open session with the same animals and activity. Without signal it cannot know, so agree who does which group before leaving. |
 | Two results for one animal | Keep both and ask a person to check. Never drop one or count two doses as one without asking. |
 | Correcting | Each person can correct a result with a reason. The original and both names stay visible. |
 
@@ -99,8 +116,10 @@ They are built last and must not hold up the farm's week. If recording is ready 
 
 | Both phones recorded | What the app does once they connect |
 | --- | --- |
-| Sold on one, moved on the other | Ask which is true. The animal stays in the herd, marked **To check**, until someone answers. |
-| Moved to two different camps | Ask where it is now. Do not guess from the phones' clocks. |
+| Sold on one, given another group on the other | Ask which is true. The animal stays in the herd, marked **To check**, until someone answers. |
+| One group moved to two different camps | Ask where the group is now. Do not guess from the phones' clocks. |
+| One animal put in two different groups | Ask which group it is in now. |
+| The group moved on one, an animal taken out of it on the other | Keep both. They do not contradict each other. |
 | Sold or dead on one, weighed or vaccinated on the other | Keep the result in the animal's history. Ask only if the result is dated after the animal left. |
 | The same birth or purchase twice | Ask if it is one animal or two. Twins are possible. |
 | One tag number given to two animals, or two new tags to one | Keep both animals apart by their own ID and ask for the right tag. |
@@ -118,6 +137,7 @@ They are built last and must not hold up the farm's week. If recording is ready 
 | Results on both phones | Not possible. Activity results stay on the phone that recorded them. |
 | Two phones without signal that match afterwards | Proven only in a [separate experiment](../../../architecture/sync.md) with two simulated phones and invented results. The app does not use it yet. |
 | Passing a session on | Not possible. |
+| Groups that move between camps | Not possible. See [groups and camps](#groups-and-camps). |
 
 This is the largest piece of building in the field MVP. The [business account](../../../adr/0002-business-account.md) already allows for it, so the agreed design does not have to change.
 
@@ -156,7 +176,8 @@ The first farm's week meets [the goal](#the-goal), the repairs are out, and the 
 - Who sets up the farm and may remove the other person? Suggested: the farm's owner, with equal rights for both in everything else.
 - Which phones do they have, and where on the farm is there signal?
 - Which week has a day when the cattle come through the crush?
-- Which spreadsheet or book do they use now? Loading a spreadsheet is new work, because the app cannot do it yet.
+- How many groups does the farm have, are they only numbers or also names, and does an animal ever stand apart from its group for a while?
+- Which spreadsheet or book do they use now? Loading a spreadsheet is new work, because the app cannot do it yet. Does it show each animal's group?
 - Which business [publishes the app](mvp-to-stores.md#business-account)?
 - Who are the other testers?
 - Who may correct a weight during a session and after it closes?

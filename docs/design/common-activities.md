@@ -75,7 +75,7 @@ The header, icon bar and colours come from Gerrit's original home page on the `d
 - **Loading the spreadsheet again** must not bring back sold or dead cattle, or remove births and purchases recorded in the app.
 - **Correcting later.** Undo works only right after saving. A later correction should follow the agreed Correct with a reason. It is not drawn for these pages.
 - **Interruptions.** The study forgets everything on reload and does not draw a failed save. The [Alpha design](brief.md) still decides both.
-- **Groups.** The study treats Cows, Bulls and Young stock as groups under [decision 0004](../adr/0004-group-movements.md). The farm's real groups are unknown.
+- **Groups.** The study treats Cows, Bulls and Young stock as groups under [decision 0004](../adr/0004-group-movements.md). On 23 December 2026 Gerrit said that groups are usually numbered, 1 to 6, so the redrawn screens should show Group 1, Group 2 and so on.
 - **Slaughter dates and medicine records** need checking with a vet before real use.
 
 ## Checked

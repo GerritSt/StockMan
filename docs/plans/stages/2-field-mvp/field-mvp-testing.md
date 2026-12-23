@@ -25,14 +25,15 @@ Run the [seven trial stories](../../../product/prd.md) and the first four rows o
 - **Interruption.** No signal, slow storage, a lost server reply and a rejected upload.
 - **Vaccine expiry.** The date is recorded with product and batch and appears in the workbook.
 - **Two people, one herd.** Use two phones with two sign-ins on one farm.
-  - Record on both without signal, in different camps. Restart both. Reconnect one, then the other. Both phones and the server show every result once, with the right name.
+  - Record on both without signal, with different groups. Restart both. Reconnect one, then the other. Both phones and the server show every result once, with the right name.
   - Hand over a half-finished session in signal. The other phone shows the same work left and the first can no longer record in it. Try the same without signal and check that it is refused with a clear reason.
   - Put 0017 in two sessions without signal and confirm a dose on both. After reconnecting, both doses are kept and someone is asked to check.
-  - Without signal, sell 0017 on one phone and move it on the other. Move 17 to two different camps. Record the same birth on both. After reconnecting in either order, nothing is dropped, each case asks a person and the herd count matches the answers.
+  - Without signal, sell 0017 on one phone and give it another group on the other. Move Group 1 to two different camps. Put 17 in two different groups. Record the same birth on both. After reconnecting in either order, nothing is dropped, each case asks a person and the herd count matches the answers.
   - Remove one person. Their phone loses the herd once it connects, and their earlier results keep their name.
 - **Installation.** Verify the package identity, signing and separate backend. Install, then update while work is still waiting to upload.
 - **All 17 jobs.** Record each once. Every number of cattle matches a list kept on paper.
 - **Cattle that come and go.** One birth, purchase, sale and death. Sold and dead animals leave the next list and keep their history. Loading the spreadsheet again neither brings them back nor removes the calf or the purchase.
+- **Groups and camps.** Move Group 1 to another camp. Every animal in it shows the new camp, the other groups do not change and earlier weighings keep the old camp. Leave three behind by giving them another group first. Put two groups in one camp and check that the camp's total is their sum.
 - **Statistics, when they are added.** With a small list whose answers are worked out by hand, every number matches, also after a correction, a sale and a missing weight. Tapping a number shows exactly those cattle.
 - **Slaughter date.** A sale to an abattoir warns while a treatment's date is still running.
 
@@ -50,7 +51,7 @@ Choose a week with at least one day when the cattle come through the crush. With
 
 | When | What happens |
 | --- | --- |
-| Before | Load the cattle list and compare the count with the register. Agree who writes in the register. |
+| Before | Load the cattle list with each animal's group, set the camp each group is in, and compare the count per group with the register. Agree who writes in the register. |
 | Crush day | Record one full session. Gerrit watches and stays silent unless a record is at risk. |
 | The other days | They use it for whatever happens. Each evening one of them sends a note, also when nothing went wrong. |
 | Halfway | One update is sent while records wait to upload. |

@@ -56,9 +56,9 @@ Google's rule of 12 testers for 14 days names personal accounts only. Check it a
 
 **Proposed.** Build the risky part first, and let Gerrit and Ignus try each part through the test channels.
 
-1. **Shared herd.** Sign-in, two people on one farm, the herd list and animal card in the [new design](https://github.com/GerritSt/StockMan/blob/claude/project-thread-czaa7z/docs/design/stockman/README.md), records that survive without signal and reach the other phone.
+1. **Shared herd.** Sign-in, two people on one farm, [groups and the camps they are in](field-mvp.md#groups-and-camps), the herd list and animal card in the [new design](https://github.com/GerritSt/StockMan/blob/claude/project-thread-czaa7z/docs/design/mockups/stockman-design/README.md), records that survive without signal and reach the other phone.
 2. **Sessions.** The herd book list and popup, several jobs, finish, export and handing over.
-3. **Cattle that come and go.** Birth, death, buy, sell, move, new tag, missing, and the rule for two phones.
+3. **Cattle that come and go.** Birth, death, buy, sell, move a group, change an animal's group, new tag, missing, and the rule for two phones.
 4. **The other jobs.** Treat, dip, count, and the jobs that fit a session.
 5. **[Statistics](field-mvp.md#statistics-once-recording-is-right).** Only after recording passes its checks, because a wrong record gives a wrong number.
 
