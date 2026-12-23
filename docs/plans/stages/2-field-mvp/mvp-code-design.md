@@ -8,7 +8,7 @@ updated: 2026-12-23
 
 # Code design for Ignus's version
 
-For the [4 January version](mvp-build-plan.md#ignuss-version-on-4-january). **A draft. The guided review on 23 December 2026 changed some of it.** The name and PIN become an [account with email](mvp-build-plan.md#sign-in), camps lose their own page, and animals get a breed or a mix. This page and the tasks are updated together once the next design round is settled. Screens follow the [MVP design](../../../design/mockups/2026-12-23-mvp-design/README.md). Rules without a decision use what that design does.
+For the [4 January version](mvp-build-plan.md#ignuss-version-on-4-january). **A draft. The guided review on 23 December 2026 changed some of it.** The name and PIN become an [account with email](mvp-build-plan.md#sign-in), the Groups page goes away and its work moves to the herd page (to confirm), and animals get a breed or a mix. This page and the tasks are updated together once the next design round is settled. Screens follow the [MVP design](../../../design/mockups/2026-12-23-mvp-design/README.md). Rules without a decision use what that design does.
 
 ## Goal
 

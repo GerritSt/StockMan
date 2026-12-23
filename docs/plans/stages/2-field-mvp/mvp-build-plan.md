@@ -78,7 +78,12 @@ updated: 2026-12-23
 | Breed mixes in percentages | Parts that make 100 | **Drops first.** The record keeps room for it. |
 | Profile and settings page | Name, farm name and sign out | **Everything else drops second** |
 
-After these come sorting into groups and adding by tag, as below. **The Excel list moves to right after 4 January.** Its check screen was not clear to Gerrit and must be drawn again.
+After these come sorting into groups and adding by tag, as below. Gerrit left this order to our recommendation on 23 December 2026.
+
+**Three pages at the bottom: Farm, Work and Herd.** Gerrit removed the Groups page the same day, because managing groups is not complex enough for a page of its own. Tapping a group on the farm page still opens it, and that page stays clean. Making groups and camps is proposed for the herd page. He confirms that in the next round.
+
+
+**The Excel list moves to right after 4 January.** Its check screen was not clear to Gerrit and must be drawn again.
 
 ### Excel, Word and print
 
@@ -104,7 +109,7 @@ The plan follows the [MVP design](../../../design/mockups/2026-12-23-mvp-design/
 | A change to | Touches |
 | --- | --- |
 | Background, header, colours | Piece 1 only |
-| The four pages at the bottom | Piece 1, and where later pages open from |
+| The pages at the bottom | Piece 1, and where later pages open from |
 | The herd list or animal card | Piece 3 |
 | The session table, popup or number pad | Piece 7, the largest screen |
 | Finishing with cattle left, taking back a dose, or the unusual weight limit | Pieces 2, 7 and 8, because these are rules |
