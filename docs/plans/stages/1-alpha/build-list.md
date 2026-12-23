@@ -3,10 +3,12 @@ title: Stage 1 · What to build for Alpha
 summary: What the eight checks still need from the app, what the agreed screens add and what can wait.
 status: draft
 share: true
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # What to build for Alpha
+
+**Closed on 23 December 2026.** Alpha ended without its phone test. What was not built is settled with the [field MVP](../2-field-mvp/field-mvp.md#left-over-from-alpha).
 
 **Chosen by Gerrit on 22 December 2026:** group 1 first, with the eight checks as written. He approved the [code design](alpha-code-design.md) and tasks the same day. **Group 1 was built the same day.**
 

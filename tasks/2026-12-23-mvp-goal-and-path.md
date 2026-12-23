@@ -16,4 +16,6 @@ The same day he added statistics to the MVP, after recording is right. Five are 
 
 He also corrected the plan: a group is not a camp. Numbered groups that move between camps are now a feature of their own and part of the first piece of building. The farmer can rename a group, and the herd is sorted into groups once when the farm is set up.
 
+On 23 December 2026 Gerrit ended Alpha without its phone test to focus on the MVP. Alpha's eight checks and everything that needed a real phone are now the first test of the field MVP.
+
 Next: Gerrit reviews the goal and features, which he has as a document to comment on. The questions for Ignus, including which business publishes the app, wait until about 4 January 2027. Then the code design and task plan for the field MVP can start.

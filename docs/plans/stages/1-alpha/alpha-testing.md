@@ -3,10 +3,12 @@ title: Stage 1 · How Alpha is tested
 summary: The five-step rehearsal on one Demo phone and what to do when a step fails.
 status: draft
 share: true
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # How Alpha is tested
+
+**Not run on a phone.** Gerrit ended Alpha on 23 December 2026. Use the [field MVP's first test](../2-field-mvp/field-mvp-testing.md#one-person-one-phone) instead. This page is kept as a record.
 
 Gerrit and Ignus run one rehearsal on one Demo phone. The rehearsal steps were agreed on 21 December 2026. No build has been tested yet.
 

@@ -16,7 +16,7 @@ updated: 2026-12-23
 
 **Proposed** on 23 December 2026. The week also has to teach us what to repair before other testers join. The end goal is a [Beta on the app stores](mvp-to-stores.md).
 
-**Agreed.** This stage follows Alpha, one person records at a time in a session, and the activities below. On 22 December 2026 Gerrit named Ignus's family farm as the first one and asked that two people there can work together in the app. On 23 December he chose [how](#two-people-one-herd), and set the path: a week on this farm, adjustments, other testers, then the store Beta. **Proposed.** Everything else on this page, including the pilot itself.
+**Agreed.** This is the active stage since 23 December 2026, when Gerrit ended [Alpha](../1-alpha/alpha.md) without its phone test. One person records at a time in a session, and the activities below are in. On 22 December 2026 Gerrit named Ignus's family farm as the first one and asked that two people there can work together in the app. On 23 December he chose [how](#two-people-one-herd), and set the path: a week on this farm, adjustments, other testers, then the store Beta. **Proposed.** Everything else on this page, including the pilot itself.
 
 ## Who it is for
 
@@ -102,7 +102,7 @@ Gerrit doesn't think the farm's cattle list shows groups, so 60 to 100 cattle mu
 
 Cattle without a group are still in the herd and its total. They have no camp until they get a group. Nothing is guessed from breed, age or sex.
 
-**The app cannot do this yet.** It keeps a camp and a group name on each animal, side by side, so the two can disagree. A group is only a word and has no camp of its own. No screen moves a group, and a session covers one camp. The Alpha test runs that way. The [planned data model](../../../architecture/data-model.md#group-and-camp-history) already keeps groups, who is in them and where they stand as separate records, so building it is part of the first piece of work.
+**The app cannot do this yet.** It keeps a camp and a group name on each animal, side by side, so the two can disagree. A group is only a word and has no camp of its own. No screen moves a group, and a session covers one camp. The [planned data model](../../../architecture/data-model.md#group-and-camp-history) already keeps groups, who is in them and where they stand as separate records, so building it is part of the first piece of work.
 
 ## Two people, one herd
 
@@ -158,12 +158,20 @@ This is the largest piece of building in the field MVP. The [business account](.
 
 **Agreed by Gerrit on 22 December 2026 and widened by him on 23 December**, from the [activity list](https://github.com/GerritSt/StockMan/blob/development/docs/research/livestock-activities.md). This sets the scope and does not approve building.
 
-- **From Alpha:** weigh and vaccinate. Record the vaccine's expiry date with the product and batch.
-- **Straight after Alpha:** print a finished session or save it as Word, next to Excel. The [design](../../../design/brief.md#when-something-goes-wrong-or-changes) is agreed.
+- **Already in the app:** weigh and vaccinate. Record the vaccine's expiry date with the product and batch.
+- **Next to Excel:** print a finished session or save it as Word. The [design](../../../design/brief.md#when-something-goes-wrong-or-changes) is agreed.
 - **New, animal by animal:** check ear tags, inspect an animal (such as hooves, eyes or udder), score body condition, deworm and check pregnancy.
 - **New, on their own page:** treat, dip, birth, death, buy, sell, move, count, new tag and missing.
 
 Gerrit chose to have all 17 jobs ready before the farm starts, knowing that it starts later. The [draft design](../../../design/common-activities.md) shows how each works and what is not settled. Births, purchases, sales and deaths change StockMan's own list. The farm's register stays the official record, and simple birth and pregnancy records are not full breeding management.
+
+## Left over from Alpha
+
+Weigh and vaccinate, the outstanding list, corrections, skips and the Excel export are built and passed tests by computer. Their screens change to the new design. These agreed parts were never built:
+
+- **Open sessions first on Home.** Part of the new design's opening page.
+- **Edit or discard an open session.** Agreed on 22 December 2026. It belongs with sessions, feature 6.
+- **Custom activities with several fields.** Gerrit chose them for the product. Whether the first farm's week needs them is still to decide.
 
 ## What it leaves out
 
@@ -171,7 +179,7 @@ Two people recording in the same session at the same moment, a public store rele
 
 ## Before it starts
 
-1. Alpha is accepted and Gerrit has approved the scope of this stage.
+1. Gerrit has approved the scope of this stage, then its design, code design and task plan together.
 2. The [business account](../../../adr/0002-business-account.md), [design](../../../architecture/overview.md) and [data model](../../../architecture/data-model.md) have been reviewed before any backend work. Connect one job first, then prove independent weights and vaccinations.
 3. [Farm access](../../../architecture/access.md), corrections, offline recovery, sync, backup and restore work with invented data. The [farm-wide checks](../../../features/verification.md) are confirmed.
 4. The farm has consented and knows its own register stays in charge.
@@ -195,6 +203,7 @@ Gerrit takes the questions for Ignus to him in the new year, around 4 January 20
 - Which spreadsheet or book do they use now? Loading a spreadsheet is new work, because the app cannot do it yet. Gerrit doesn't think it shows groups. Can the family write down who is in which group before the week?
 - Which business [publishes the app](mvp-to-stores.md#business-account)?
 - Who are the other testers?
+- Does the first farm's week need custom activities with several fields?
 - Who may correct a weight during a session and after it closes?
 - How long may a phone work without signal before it must check access again?
 

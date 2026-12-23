@@ -3,10 +3,12 @@ title: Stage 1 · What Alpha is
 summary: Gerrit and Ignus finish one cattle session on one phone with invented cattle.
 status: draft
 share: true
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Stage 1 · Alpha v1.0.0
+
+**Ended on 23 December 2026 without its phone test.** Gerrit chose to go straight to the [field MVP](../2-field-mvp/field-mvp.md), because the design had moved on a lot. The app was built and passed its [checks by computer](../../../releases/v1.0.0-alpha.2.md). None of A1 to A8 was seen on a phone, so none of them passed. They are now [the first test of the field MVP](../2-field-mvp/field-mvp-testing.md#one-person-one-phone). The rest of this page describes Alpha as it was planned.
 
 **Can Gerrit and Ignus finish the job on one phone?** Alpha proves one complete cattle session, from a confirmed list to a checked workbook, with no signal and invented cattle.
 

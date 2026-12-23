@@ -12,12 +12,40 @@ updated: 2026-12-23
 
 | Step | Who and where | Cattle | What it proves |
 | --- | --- | --- | --- |
-| 1 · Safety | Founders, at a desk with two phones | Invented | No record is lost, duplicated, wrong or visible to another farm. |
+| 1 · Safety | Founders, first on one phone, then at a desk with two | Invented | No record is lost, duplicated, wrong or visible to another farm. |
 | 2 · Practice | Both people from the farm, with Gerrit watching | Invented | They can do the whole job together before it matters. |
 | 3 · One week | The family on their farm. Gerrit is there on the first crush day only. | Real | A week of work matches the farm's own register. |
 | 4 · Other testers | Two or three more farms, without us | Real | It works for people who did not help design it. |
 
 ## Step 1 · Safety with invented cattle
+
+### One person, one phone
+
+**These come first, on a real phone.** They are the eight Alpha checks. The computer tests found no failure, but nobody ran them on a phone. Run them as soon as sessions work in the new design, before a second phone joins. A local install is enough. Use Sample Farm, 0017 and 17, and the [known answers](../../../design/brief.md#known-answers-for-one-rehearsal).
+
+| From Alpha | What must happen on the phone |
+| --- | --- |
+| A1 · Right list | The session holds the chosen invented cattle. No live record is touched. |
+| A2 · Tags apart | 0017 and 17 stay two animals on the screen and in the workbook. |
+| A3 · Weight once | Save shows 348.5 kg and 0017 above the real keypad. Two fast taps save one weight. |
+| A4 · No dose by itself | A saved weight, a fast second tap or opening an animal never records a dose. |
+| A5 · Restart without signal | Close the app from the recent apps, switch on airplane mode and reopen. The session continues with the weight there once. |
+| A6 · What is left | 0017 shows its vaccination outstanding. The skip on 17 keeps its reason and never counts as a dose. |
+| A7 · One dose | The right product and batch 007 show before confirming. After reopening there is exactly one dose. |
+| A8 · Workbook | Excel files from before and after finishing match the known answers. The first file stays unchanged. |
+
+**Only a phone can show these:**
+
+- The real keypad does not cover Save, also with large text.
+- The buttons work with gloves and with wet or dusty hands.
+- The phone's own save window appears, and the file opens afterwards.
+- A fast double tap on Finish never finishes the session.
+- A fresh install works. An update keeps an open session. An update that fails leaves the old app and its records as they were.
+- The phone stops the app in the background, or its battery dies, and every saved record is still there.
+
+Write down the phone, its Android version, the build and the date. Stop on a lost or wrong record.
+
+### Two phones and all the jobs
 
 Run the [seven trial stories](../../../product/prd.md) and the first four rows of the scorecard. Also test the following.
 

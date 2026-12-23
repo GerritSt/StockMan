@@ -54,13 +54,15 @@ Google's rule of 12 testers for 14 days names personal accounts only. Check it a
 
 ## Building order
 
-**Proposed.** Build the risky part first, and let Gerrit and Ignus try each part through the test channels.
+**Proposed.** Build the risky part first, and let Gerrit and Ignus try each part.
 
 1. **Shared herd.** Sign-in, two people on one farm, [groups and the camps they are in](field-mvp.md#groups-and-camps), sorting the herd into groups, the herd list and animal card in the [new design](../../../design/mockups/stockman-design/README.md), records that survive without signal and reach the other phone.
 2. **Sessions.** The herd book list and popup, several jobs, finish, export and handing over.
 3. **Cattle that come and go.** Birth, death, buy, sell, move a group, change an animal's group, new tag, missing, and the rule for two phones.
 4. **The other jobs.** Treat, dip, count, and the jobs that fit a session.
 5. **[Statistics](field-mvp.md#statistics-once-recording-is-right).** Only after recording passes its checks, because a wrong record gives a wrong number.
+
+**On a real phone early.** None of Alpha's eight checks has been run on a phone yet. Put part 1 on one as soon as it runs, and run the [one-phone checks](field-mvp-testing.md#one-person-one-phone) at the end of part 2. A local install is enough, so this does not wait for the store accounts.
 
 Sharing comes first because everything else is saved through it. If it fails, it is cheaper to know before 17 jobs rest on it.
 

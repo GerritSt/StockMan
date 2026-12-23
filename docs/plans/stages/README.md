@@ -12,10 +12,12 @@ Each stage has its own folder with two pages. The first defines the stage. The s
 
 | Stage | Definition | Testing |
 | --- | --- | --- |
-| 1 · Alpha v1.0.0 | [What Alpha is](1-alpha/alpha.md) | [How Alpha is tested](1-alpha/alpha-testing.md) |
+| 1 · Alpha v1.0.0 · ended | [What Alpha was](1-alpha/alpha.md) | [Its rehearsal, not run on a phone](1-alpha/alpha-testing.md) |
 | 2 · Field MVP | [What the field MVP is](2-field-mvp/field-mvp.md) | [How the field MVP is tested](2-field-mvp/field-mvp-testing.md) |
 | 3 · Beta | [What Beta is](3-beta/beta.md) | [How Beta is tested](3-beta/beta-testing.md) |
 | 4 · Production | [What production is](4-production/production.md) | [How production is tested](4-production/production-testing.md) |
+
+**The field MVP is the active stage.** On 23 December 2026 Gerrit ended Alpha without its phone test, because the design had moved on. What Alpha never proved on a phone is now [the first test of the field MVP](2-field-mvp/field-mvp-testing.md#one-person-one-phone).
 
 **The goal is a Beta on the app stores that farmers can actually get.** See [the path from the first farm](2-field-mvp/mvp-to-stores.md).
 
@@ -29,7 +31,7 @@ Each stage has its own folder with two pages. The first defines the stage. The s
 | Cattle | Invented | Real, after the safety checks pass | Real | Real |
 | Phones | One | Two, one for each person. Both see the same herd. One person records in a session at a time and can hand it over. | Each farm's own phones | Any supported phone |
 | Where records live | On the phone | On the phone and in the farm's account | The same, with tested backup and recovery | The same |
-| How they get the app | Local install | Store test channels, by invitation (proposed) | Google Play test version, and Apple's TestFlight | Google Play and the App Store |
+| How they get the app | Local install | Store test channels, by invitation (proposed). A local install for the first phone checks. | Google Play test version, and Apple's TestFlight | Google Play and the App Store |
 | Help from the founders | They are the testers | There on the first crush day, then on call | Normal support route | The same |
 | The farm's own register | Not involved | Stays the official record | Kept beside StockMan (proposed) | StockMan can replace it |
 | Question it answers | Does the job work? | Can a family run its cattle work on it for a week? | Do farmers start and come back without us? | Can a farm rely on it? |
