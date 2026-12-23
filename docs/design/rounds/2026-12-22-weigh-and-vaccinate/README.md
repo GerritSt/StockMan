@@ -32,4 +32,14 @@ Open [index.html](index.html) in a browser to try all three. This copy keeps pic
 
 The page saved no times, taps or mistakes, so this round says nothing about speed. Which version broke his design rules on purpose was not recorded.
 
-**What came of it:** nothing built yet. A next version is a proposal for Gerrit: the clean look of 2, the clear steps of 1 and a search, with more character of its own. Telling the app what you did stays a later idea. Alpha does not change.
+**What came of it:** nothing built. On 23 December 2026 Gerrit chose to leave the next version for now and continue the design work in another chat. Alpha does not change.
+
+## Idea for a next version
+
+**Proposed by Claude. Gerrit has not approved it.** Agree the plan with him before building.
+
+- Start from the clean, professional look of version 2, with calmer colours than 1 and 3.
+- Lead the operator through clear steps, as version 1 does.
+- Add a search for the animal.
+- Give it more character of its own, because the sheet did not feel original to him.
+- Leave telling the app what you did as a later idea.
