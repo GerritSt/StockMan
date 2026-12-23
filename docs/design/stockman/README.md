@@ -106,11 +106,11 @@ Deworm, treat, dip, sell and death end with the bottom sheet, like a dose.
 
 ## Capture screens, in order
 
-**Capture first.** On 23 December 2026 Gerrit said statistics can join the plan, “but firstly we need to get data capturing correct, so let's continue with that kind of ux designing.” **The order below is proposed.** Each step is one try-out in the saved design, with several versions only where the layout is still open.
+**Capture first.** On 23 December 2026 Gerrit said statistics can join the plan, “but firstly we need to get data capturing correct, so let's continue with that kind of ux designing.” **Gerrit agreed to the order below the same day.** Each step is one try-out in the saved design, with several versions only where the layout is still open.
 
 | Step | What he can try | Jobs it covers |
 | --- | --- | --- |
-| Now | [Three lists for a session with four jobs](../rounds/2026-12-23-four-jobs/README.md). His pick is needed first, because the next step uses it. | |
+| Now | [The columns with a job filter, for 4 and 7 jobs](../rounds/2026-12-23-many-jobs/README.md). His pick is needed first, because the next step uses it. | |
 | 1 · A whole session | Start it, choose camp, jobs and cattle, check the bottle, record and finish | Weigh, vaccinate, ear tags, condition, pregnancy, inspect, deworm |
 | 2 · One animal, any time | Find an animal in the herd list, see its card and record something outside a session | Treat, death, missing, new tag |
 | 3 · Cattle in and out | Add, buy and sell without changing the wrong animal | Birth, buy, sell |
@@ -125,7 +125,7 @@ Nothing has to be dropped. These work in the app today and are not drawn in this
 
 | Function | Suggestion |
 | --- | --- |
-| **More than two jobs in a session** | Two columns fit beside the name. With three or four jobs, leave out the breed. Beyond that, show 2 of 5 done. The 17 jobs depend on this. [Round 6](../rounds/2026-12-23-four-jobs/README.md) shows three ways. |
+| **More than two jobs in a session** | Two columns fit beside the name. With three or four jobs, leave out the breed. Beyond that, show 2 of 5 done. The 17 jobs depend on this. He picked the columns in [round 6](../rounds/2026-12-23-four-jobs/README.md), and [round 7](../rounds/2026-12-23-many-jobs/README.md) shows two ways to fit up to seven jobs. |
 | Custom activities | A short label as the column heading, and their fields on the card |
 | Choosing a farm or camp | Tap the farm name on the opening page |
 | Reaching My herd once the opening page comes first | Tap the farm photo, or keep My herd as a button at the bottom |

@@ -1,6 +1,6 @@
 ---
 title: Round 6 · Four jobs in one session
-summary: Three working versions of the session list with weigh, ear tags, condition and vaccinate, and one popup that records them, waiting for Gerrit's picks.
+summary: Three working versions of the session list with weigh, ear tags, condition and vaccinate, and one popup that records them. Gerrit picked the columns and asked for another iteration.
 status: draft
 share: false
 updated: 2026-12-23
@@ -8,7 +8,7 @@ updated: 2026-12-23
 
 # Four jobs in one session
 
-**Built 23 December 2026. Waiting for Gerrit's picks.** The [StockMan design](../../stockman/README.md) had room for two jobs in the list. The first farm version needs more. Design only, no build approval.
+**Built and reviewed on 23 December 2026. Gerrit picked the columns and asked for another iteration,** which is [round 7](../2026-12-23-many-jobs/README.md). The [StockMan design](../../stockman/README.md) had room for two jobs in the list. The first farm version needs more. Design only, no build approval.
 
 Open [index.html](index.html) in a browser and switch between the versions. All cattle are made up.
 
@@ -34,7 +34,17 @@ Condition runs from 1 (thin) to 5 (fat) in whole numbers. The ear tag choices an
 
 ## Result
 
-No picks yet.
+| Question | His pick |
+| --- | --- |
+| Rather work with | 1 · Columns |
+| Looks best | 3 · What is left |
+| Best for farmers | 1 · Columns |
+
+**His own taste.** “I like the animation on the one job UI. Columns is the most intuative and obvious as it still resembles a table list, and its popup is best, keep all activities visible in the popup. The columns is not perfect tho as what happens when more activities are used in a session. The filtering of the different activities is definetly a must have as it makes it much easier to locate etc.”
+
+**For farmers.** “The familiar look and feel is good.”
+
+**How it is read.** The popup is the same in all three versions. From an empty box in the columns it opens with every job in view, while from the tag it opens with the number pad and folds the other jobs away. So the folding goes. He tried version 2 for 49 seconds and finished without recording anything, so the recording steps were not tested in that run. No run was saved for the other two.
 
 ## What was checked
 
