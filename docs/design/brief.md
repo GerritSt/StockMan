@@ -14,7 +14,7 @@ updated: 2026-12-22
 
 ## Simple look
 
-**Newer direction.** On 23 December 2026 Gerrit saved [the StockMan design](stockman/README.md) after five rounds. It replaces the look in this section. The agreed behaviour in the rest of this brief still counts, and the design page lists where the two differ.
+**Newer direction.** On 23 December 2026 Gerrit saved [the StockMan design](mockups/stockman-design/README.md) after five rounds. It replaces the look in this section. The agreed behaviour in the rest of this brief still counts, and the design page lists where the two differ.
 
 **Asked for by Gerrit on 22 December 2026.** He wants the plain header he coded in the original app and less wording, placed so that a farmer can follow the screens without hint text. A first version removed too much. His words: "now it is not at all evident as to what is happening on the screens". **The second version in the [study](mockups/alpha-session.html) is for his review.** It changes how the agreed flow looks, not what it records. Where wording or a control elsewhere in this brief differs, the study shows the newer proposal. The app keeps the earlier look until he approves a build.
 
