@@ -14,6 +14,7 @@ updated: 2026-12-22
 | What blocks store testing? | [Android and iOS release evidence](store-readiness.md) | Verify SDK, signing, account type and the update path before upload. |
 | What happens from the office to the kraal and back? | [Cattle lists, weighing and vaccination](kraal-workflows.md) | Rehearse the printed list and evening Excel update with synthetic records. |
 | Which mistakes can be caught at the crush? | [Recording errors](recording-errors.md) and [ranked checks](../features/verification.md) | Compare manual checks with scale photos, including time per animal and errors missed. |
+| Could StockMan estimate a weight? | [Weight estimates](weight-estimates.md) | Test against two past weighings of the same group. |
 | Which jobs do livestock farmers do, and when should StockMan support each? | [Livestock activities](livestock-activities.md) | Stages agreed. Ask Ignus which three jobs his family does most. |
 | How can farmers change activities safely? | [Activity templates](activity-templates.md) | Try a combined session, edit a template and verify the old records. |
 | What should run on the phone, web and server? | [Mobile technology, hosting and sync](mobile-stack.md) | Measure a cold load, a small incremental sync and a recovery on real phones when field testing resumes. |
