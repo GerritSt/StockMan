@@ -7,8 +7,8 @@
   "approved": null,
   "codeDesign": "docs/plans/stages/2-field-mvp/mvp-code-design.md",
   "questions": [
-    "Is the MVP design right, including its own list to agree? Gerrit reviews it on 24 December 2026. Needed by 27 December.",
-    "Are the screens for adding by tag, sign-in, the printed page and Word right? They are being drawn.",
+    "What does the next design round settle about login, first start, products, breeds, the profile page and the bottom pages? Needed by 27 December 2026.",
+    "Will Gerrit set up the online project for accounts described in docs/plans/stages/2-field-mvp/mvp-build-plan.md?",
     "Does Gerrit say Build it for the version in docs/plans/stages/2-field-mvp/mvp-build-plan.md?"
   ],
   "checks": [

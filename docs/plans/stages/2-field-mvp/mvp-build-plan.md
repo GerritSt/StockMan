@@ -16,20 +16,20 @@ updated: 2026-12-23
 
 **He plays with it, with invented cattle.** It is not the farm's test week. No real cattle go in, and nothing is shared between phones.
 
-**He can work through one small day.** Sign in and add a second person. Find 0017 beside 17. Rename a group and move it to another camp. Add his own made-up tags and sort them into groups. Weigh and vaccinate a group. Correct a weight, finish, and take the result as Excel, Word or paper.
+**He can work through one small day.** Register, sign in and start with a sample farm. Find 0017 beside 17. Rename a group and move it to another camp. Add his own made-up tags and sort them into groups. Weigh and vaccinate a group. Correct a weight, finish, and take the result as Excel, Word or paper.
 
 **Gerrit added sign-in, print and Word on 23 December 2026.** He calls them fundamental. He also wants the design well discussed and reviewed first, and only then the tasks, which other AI agents will carry out.
 
 ### What that does to 4 January
 
-**It fits, with a few days to spare, if the review finishes on 24 December.** Gerrit has set that whole day aside for it. The version grew from eight tasks to ten. The date holds if two things are true:
+**It fits if the next design round settles by 27 December.** Gerrit reviewed everything on 23 December, called it close and asked for another round. The version grew from eight tasks to ten, and the review [added more](#what-the-review-added). The date holds if two things are true:
 
-1. **All designs are reviewed on 24 December, and at the latest by the evening of Sunday 27 December.** A later review moves Ignus's date by about as much. Shortening the test instead is not advised.
-2. **Sign-in works on the phone itself,** as [described below](#sign-in). Online accounts need a server, farm access rules and checks that one farm never sees another. That does not fit before 4 January.
+1. **All designs are settled at the latest by the evening of Sunday 27 December.** A later review moves Ignus's date by about as much. Shortening the test instead is not advised.
+2. **Only the [sign-in](#sign-in) is online.** Sharing a herd needs farm access rules and checks that one farm never sees another. That does not fit before 4 January.
 
 | When | What |
 | --- | --- |
-| Thursday 24 December | **Design and review.** The [MVP design](../../../design/mockups/2026-12-23-mvp-design/README.md), adding cattle by tag, sign-in, the printed page and Word. |
+| Until Sunday 27 December | **The next design round.** Gerrit and the design work settle [what is under discussion](#what-the-review-added). |
 | After the review, at the latest Monday 28 December | The tasks are made final and Gerrit gives his "Build it" |
 | From then to 1 January | Building. Each piece can be tried on his phone. |
 | Friday 1 January, evening | **Building stops.** One fixed test copy is made. |
@@ -42,19 +42,43 @@ updated: 2026-12-23
 | | Pieces |
 | --- | --- |
 | **Must be in** | Sign-in, 1 look and pages, 2 farm record, 3 herd and animal, 4 groups and camps, 5 add by tag, 7 a session with weigh and vaccinate, 8 skip, correct and finish, 13 Excel, Word and print |
-| **First extra** | 6 Excel loading. It gets in only if its screens are part of the review on 24 December, "Build it" follows by 26 December, and everything above is ready by 30 December. Leaving out the profiles did not free enough time for it. The early review might. |
-| **Moved out to protect the date** | 9 more jobs in a session, 10 one animal any time, 11 cattle in and out, 12 dip and count. They come right after 4 January. |
-| **Not in this version** | Online accounts, two phones on one herd, statistics, photos, a real farm |
+| **Moved out to protect the date** | 6 Excel loading, 9 more jobs in a session, 10 one animal any time, 11 cattle in and out, 12 dip and count. They come right after 4 January, the Excel list first. |
+| **Not in this version** | Two phones on one herd, statistics, photos, a real farm |
 
-**If building runs late,** drop work in this order: the first sorting into groups, then adding by tag, then everything on the farm page except totals and open work. The invented herd is already sorted, so Ignus can still play. **Never drop** the restart check, the separate dose step or the check that the files are right. If those fail on 3 January, Ignus gets the browser design to play with, and the app follows when it is right.
+**If building runs late,** first shrink [what the review added](#what-the-review-added). Then drop the first sorting into groups, then adding by tag, then everything on the farm page except totals and open work. The invented herd is already sorted, so Ignus can still play. **Never drop** the restart check, the separate dose step or the check that the files are right. If those fail on 3 January, Ignus gets the browser design to play with, and the app follows when it is right.
 
 ### Sign-in
 
-**A simple name and PIN on the phone.** The first person enters the farm's name and their own, and chooses a PIN. Anyone signed in can add another person with a name and a PIN. Each person taps their name and types their PIN. It works without signal, and every record carries the name of the person who made it.
+**One account per person, with email and password. Proposed.** In the [guided review](../../../design/mockups/2026-12-24-guided-review/README.md#result) on 23 December 2026 Gerrit asked for a login as modern apps have it, and saw no use for changing person on one phone. That replaces the name and PIN planned before.
 
-**Everyone may do everything.** On 23 December 2026 Gerrit moved the profiles for farmer, foreman and worker to a later stage, because that split is hard to finish before Ignus gets the app. The [Beta](../3-beta/beta.md#profiles-for-farmer-foreman-and-worker) is proposed.
+- **It fits before 4 January,** because the older app already registers and signs people in through Supabase, the online service it uses. The new screens can reuse that. It has not been tried against the live service for this version.
+- **Only the account is online.** The herd and all records stay on the phone. The new app does not use the older app's online tables, so no database change is needed.
+- **Signal is needed once,** to register or sign in. After that the app opens without signal, also when the sign-in has expired. This must be tested on a phone.
+- **Each account has its own records on the phone.** Signing out leaves them there. A new phone starts empty, and the app says so.
+- **Everyone may do everything.** Profiles for farmer, foreman and worker are proposed for the [Beta](../3-beta/beta.md#profiles-for-farmer-foreman-and-worker).
 
-**What this does not do.** It is not yet protection for real farm data, it does not connect two phones, and nobody can recover the farm on a new phone. Online accounts bring that before the farm's test week. The same people can then be linked to them.
+**What it needs from Gerrit,** in the Supabase dashboard:
+
+1. **A new, empty project only for accounts.** Recommended over the older one, because nobody has checked who can read the farm tables there. It takes no farm data.
+2. **Switch off Confirm email** in that project while Ignus plays. The [built-in email service](https://supabase.com/docs/guides/auth/auth-smtp) sends only to members of the project's own team, and two messages an hour, so Ignus would never get the confirmation.
+3. **Put the project's address and public key** in the settings file on the laptop. They never go into Git or a chat.
+
+**Two limits.** A forgotten password can't be reset by email until an email service is set up, so the version for Ignus offers no such link and Gerrit helps by hand. A free project [pauses after about a week with little use](https://supabase.com/docs/guides/platform/free-project-pausing). Check that it runs on 3 January. Records on the phone are not touched by a pause.
+
+### What the review added
+
+**Under discussion.** The next round decides. All of these fit only if the design is settled by the evening of 27 December.
+
+| New piece | Smallest version that is still good | If time runs short |
+| --- | --- | --- |
+| Email login | Register, sign in, stay signed in, sign out | Stays |
+| Sample farm or own cattle at the start | One choice on the first screen | Stays. It is little work. |
+| Used products to choose from | Vaccines used before, with their product name. Batch and expiry are filled in again for a new bottle. | Drops third |
+| Breed on every added animal | One tap for a breed, or **Mixed** | The breed stays |
+| Breed mixes in percentages | Parts that make 100 | **Drops first.** The record keeps room for it. |
+| Profile and settings page | Name, farm name and sign out | **Everything else drops second** |
+
+After these come sorting into groups and adding by tag, as below. **The Excel list moves to right after 4 January.** Its check screen was not clear to Gerrit and must be drawn again.
 
 ### Excel, Word and print
 
