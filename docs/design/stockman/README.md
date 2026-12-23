@@ -37,12 +37,12 @@ He also marked asking for a reason for change without saying what. One thing fou
 
 ## Which stage
 
-**Recommended: the first farm version (field MVP), as its first piece of building.** Gerrit has not decided this yet.
+**The first farm version (field MVP).** Gerrit chose this on 23 December 2026. Alpha is tested in the look it has now. The choice sets the stage and does not approve building.
 
 - **Alpha is built and waiting for its phone test** in the earlier look. Its [eight checks](../../plans/stages/1-alpha/alpha.md) are about the record: the right tag, one weight, no accidental dose, a restart and a matching workbook. None of them depends on this look.
-- **Putting it in Alpha** means a new code design and approval, rebuilding the opening page, list and animal page, and repeating every check on a new build. Alpha would then also test the experience the farmer gets.
-- **Leaving it for the first farm version** means Alpha tests the record now. Its remarks about the look will partly be about screens that go away. The confusing steps still count.
-- **It should come before the 17 jobs,** because each job then gets built once, in this look.
+- **What he set aside:** putting it in Alpha before the phone test. That needed a new code design and approval, a rebuild of the opening page, list and animal page, and all eight checks again.
+- **What it costs:** some Alpha remarks will be about screens that go away. The confusing steps still count.
+- **Proposed: build it before the 17 jobs,** because each job then gets built once, in this look.
 
 ## What it adds to the app
 
