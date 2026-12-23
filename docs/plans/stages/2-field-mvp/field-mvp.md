@@ -72,7 +72,7 @@ They are built last and must not hold up the farm's week. If recording is ready 
 ### Can wait
 
 - **For Beta:** animal photos, separate reports for each cattle owner, help pages.
-- **After that:** estimated weights, forecasts, weaning and branding pages, reminders sent to the phone, scales and tag readers. See the [later list](../../product-experience.md#nice-to-haves).
+- **After that:** estimated weights, forecasts, weaning and branding pages, a farm map that shows which cattle are in which camp, reminders sent to the phone, scales and tag readers. See the [later list](../../product-experience.md#nice-to-haves).
 
 [Product experience](../../product-experience.md#mvp--one-complete-working-day) compares the core job with what the app does today.
 
