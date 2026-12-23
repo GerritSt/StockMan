@@ -12,7 +12,7 @@ For a new screen or flow Gerrit tries three working versions with the same featu
 
 | Round | Job | Result |
 | --- | --- | --- |
-| [22 December 2026](2026-12-22-weigh-and-vaccinate/README.md) | Weigh and vaccinate two cattle | Waiting for his picks |
+| [22 December 2026](2026-12-22-weigh-and-vaccinate/README.md) | Weigh and vaccinate two cattle | None to work with, the one sheet looks best. Next version not agreed yet |
 
 ## Save a round
 
