@@ -21,7 +21,8 @@ For a new screen or flow Gerrit tries working versions with the same features an
 | [23 December 2026, round 7](2026-12-23-many-jobs/README.md) | The columns with a job filter, for 4 and 7 jobs | Slide sideways on all three questions, with smaller columns and headings that filter at once and together |
 | [23 December 2026, round 8](2026-12-23-whole-session/README.md) | A whole session, from choosing the camp to finishing | Close. One page to start on all three questions, but from groups instead of camps, and straight into the herd list |
 | [23 December 2026, round 9](2026-12-23-one-animal/README.md) | One animal at any time: treat, death, missing and new tag | Close. Jobs on the card to work with and for farmers, neither for looks. Groups corrected to numbered sets that move from camp to camp |
-| [23 December 2026, round 10](2026-12-23-cattle-in-and-out/README.md) | Cattle in and out: birth, buy and sell, and one herd list with filters | Waiting for his view |
+| [23 December 2026, round 10](2026-12-23-cattle-in-and-out/README.md) | Cattle in and out: birth, buy and sell, and one herd list with filters | Close. Filter buttons on all three questions, in a calmer look. “In or out” is unclear, and attention should only be cleared from the animal's card |
+| [23 December 2026, round 11](2026-12-23-home-and-groups/README.md) | The home page in three versions, and whole groups: move, dip, count and sort | Waiting for his view |
 
 ## Save a design and its feedback
 

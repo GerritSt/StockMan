@@ -112,8 +112,8 @@ Deworm, treat, dip, sell and death end with the bottom sheet, like a dose.
 | --- | --- | --- |
 | 1 · A whole session | [Reviewed, close](../2026-12-23-whole-session/README.md#result): choose groups and jobs on one page, check the bottle, record and finish | Weigh, vaccinate, ear tags, condition, pregnancy, inspect, deworm |
 | 2 · One animal, any time | [Reviewed, close](../2026-12-23-one-animal/README.md#result): find an animal in the herd list, see its card and record something outside a session | Treat, death, missing, new tag |
-| 3 · Cattle in and out | [Ready to try](../2026-12-23-cattle-in-and-out/README.md): add, buy and sell without changing the wrong animal | Birth, buy, sell |
-| 4 · Whole groups | Move a group to another camp, sort many cattle into groups at once, and record many at once, with the numbers before saving | Move, dip, count |
+| 3 · Cattle in and out | [Reviewed, close](../2026-12-23-cattle-in-and-out/README.md#result): add, buy and sell without changing the wrong animal | Birth, buy, sell |
+| 4 · Whole groups | [Ready to try](../2026-12-23-home-and-groups/README.md), with three home pages: move a group to another camp, sort many cattle into groups at once, and record many at once, with the numbers before saving | Move, dip, count |
 | 5 · No signal and two phones | What is saved, what is not sent yet, handing over a session, and two records that disagree | All 17 |
 
 Statistics come after step 5 and use only what these screens record.

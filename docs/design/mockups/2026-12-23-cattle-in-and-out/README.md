@@ -8,7 +8,7 @@ updated: 2026-12-23
 
 # Cattle in and out
 
-**Built 23 December 2026. Waiting for Gerrit's view.** The third of the [capture screens](../stockman-design/README.md#capture-screens-in-order) in the order he agreed. Design only, no build approval.
+**Built and reviewed on 23 December 2026. Gerrit picked the filter buttons on all three questions and calls it close.** The third of the [capture screens](../stockman-design/README.md#capture-screens-in-order) in the order he agreed. Design only, no build approval.
 
 Open [index.html](index.html) in a browser. All cattle, buyers and medicines are made up. The eight steps beside the phone tick themselves when they match.
 
@@ -64,7 +64,22 @@ The father of a calf, a calf's mother when another cow raises it, breed and tag 
 
 ## Result
 
-No view yet.
+| Question | His pick |
+| --- | --- |
+| Which herd list would you rather work with? | 1 · Filter buttons |
+| Which one looks best? | 1 · Filter buttons |
+| Which one is best for farmers? | 1 · Filter buttons |
+| How close is this to what you have in mind? | Close |
+
+**His own taste:** “Filter buttons would work better, but the current look is a bit to animated. Home page needs some attention, we need to decide what the goal of the home page is and what needs to be shown, it can either act as a dashboard, place to click everything from, or a simple showcase of the farm and then other pages show the different features, is the current home page centred around the session logic?. The needs attention clear buttons is not necessearly correct as attention items is sorted differently, than everyone just being named clear. And we need to ensure a farmer does not accedentally click clear. Maybe you can only clear an attention point from a cattle card.”
+
+**For farmers:** “In or out, is not really clear, don't know if this is the correct place to put the button and also wording is not clear to what the point of the”. The note stops there.
+
+**What should look different about the animal's card?** “It looks fine,”
+
+All eight steps matched, in version 1, with 87 taps.
+
+**What came of it:** [the home page and whole groups](../2026-12-23-home-and-groups/README.md).
 
 ## What was checked
 
