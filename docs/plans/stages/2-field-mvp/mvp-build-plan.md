@@ -49,7 +49,7 @@ updated: 2026-12-23
 
 ### Sign-in
 
-**One account per person, with email and password. Proposed.** In the [guided review](../../../design/mockups/2026-12-24-guided-review/README.md#result) on 23 December 2026 Gerrit asked for a login as modern apps have it, and saw no use for changing person on one phone. That replaces the name and PIN planned before.
+**One account per person, with email and password.** Agreed by Gerrit for planning on 23 December 2026. In the [guided review](../../../design/mockups/2026-12-24-guided-review/README.md#result) on 23 December 2026 Gerrit asked for a login as modern apps have it, and saw no use for changing person on one phone. That replaces the name and PIN planned before.
 
 - **It fits before 4 January,** because the older app already registers and signs people in through Supabase, the online service it uses. The new screens can reuse that. It has not been tried against the live service for this version.
 - **Only the account is online.** The herd and all records stay on the phone. The new app does not use the older app's online tables, so no database change is needed.
