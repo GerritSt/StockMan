@@ -12,7 +12,7 @@ updated: 2026-12-23
 
 Open [index.html](index.html) in a browser to try it. All cattle are made up. Screens: [opening page and list](1-home-and-list.png), [weight and dose](2-weight-and-dose.png), [a reason and the finished session](3-reason-and-finished.png).
 
-The newest screens, not yet agreed, are in the [guided review](../2026-12-24-guided-review/README.md).
+The newest screens, not yet agreed, are in the [second guided review](../2026-12-24-second-review/README.md).
 
 ## The idea
 
