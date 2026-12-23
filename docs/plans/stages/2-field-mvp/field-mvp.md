@@ -30,11 +30,14 @@ One commercial beef farm that has agreed to take part. The person at the crush r
 
 ## Activities
 
-**Agreed by Gerrit on 22 December 2026**, from the [activity list](https://github.com/GerritSt/StockMan/blob/development/docs/research/livestock-activities.md). This sets the scope and does not approve building.
+**Agreed by Gerrit on 22 December 2026 and widened by him on 23 December**, from the [activity list](https://github.com/GerritSt/StockMan/blob/development/docs/research/livestock-activities.md). This sets the scope and does not approve building.
 
 - **From Alpha:** weigh and vaccinate. Record the vaccine's expiry date with the product and batch.
 - **Straight after Alpha:** print a finished session or save it as Word, next to Excel. The [design](../../../design/brief.md#when-something-goes-wrong-or-changes) is agreed.
-- **New:** check ear tags, inspect an animal (such as hooves, eyes or udder) and score body condition. These only add information, so custom forms can hold them.
+- **New, animal by animal:** check ear tags, inspect an animal (such as hooves, eyes or udder), score body condition, deworm and check pregnancy.
+- **New, on their own page:** treat, dip, birth, death, buy, sell, move, count, new tag and missing.
+
+Gerrit chose to have all 17 jobs ready before the farm starts, knowing that it starts later. The [draft design](../../../design/common-activities.md) shows how each works and what is not settled. Births, purchases, sales and deaths change StockMan's own list. The farm's register stays the official record, and simple birth and pregnancy records are not full breeding management.
 
 ## What it leaves out
 

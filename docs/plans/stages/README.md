@@ -34,16 +34,15 @@ Each stage has its own folder with two pages. The first defines the stage. The s
 
 ## Activities by stage
 
-Agreed by Gerrit on 22 December 2026. Each stage keeps the activities of the one before. The [activity list](https://github.com/GerritSt/StockMan/blob/development/docs/research/livestock-activities.md) explains each choice. None of this approves building.
+Agreed by Gerrit on 22 December 2026 and changed by him on 23 December: the field MVP gets all 17 common jobs. Each stage keeps the activities of the one before. The [activity list](https://github.com/GerritSt/StockMan/blob/development/docs/research/livestock-activities.md) explains each choice. None of this approves building.
 
 | Stage | Added here |
 | --- | --- |
 | Alpha | Weigh, vaccinate |
-| Field MVP | Check ear tags, inspect an animal, score body condition, and the vaccine's expiry date |
-| Beta, before the public step | Record a death, sell or send to slaughter |
-| Beta | Deworm, dip or spray, count the herd |
-| Production | Treat a sick or injured animal, check pregnancy |
-| First after launch | Births, purchases, theft or loss, tagging or branding, moves, sorting into groups, weaning |
+| Field MVP | The vaccine's expiry date, and 15 more jobs: check ear tags, inspect, score body condition, deworm, check pregnancy, treat, dip, birth, death, buy, sell, move (also between groups), count, new tag, missing |
+| Beta | No new job |
+| Production | No new job |
+| First after launch | Weaning and branding |
 
 ## Rules for every stage
 

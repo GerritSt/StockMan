@@ -42,8 +42,8 @@ Everything the [field MVP](../2-field-mvp/field-mvp.md) does, and the following.
 **Agreed by Gerrit on 22 December 2026**, from the [activity list](https://github.com/GerritSt/StockMan/blob/development/docs/research/livestock-activities.md). This sets the scope and does not approve building.
 
 - **From the field MVP:** all its activities.
-- **New, ready before the public step:** record a death, and sell an animal, including sending it to slaughter. Animals that have left drop off the list, so they no longer show as missing. The invited farms can start without it. The sale page only knows about treatments recorded in StockMan, so it must never call an animal safe to slaughter.
-- **New, any time in Beta:** deworm, dip or spray, and count the herd. The public step need not wait for them.
+- **No new job.** On 23 December 2026 Gerrit moved deaths, sales, deworming, dipping and counting to the field MVP. They must still pass [their checks](beta-testing.md#checks) on the Beta build before the public step.
+- **Sales:** the page only knows about treatments recorded in StockMan, so it must never call an animal safe to slaughter.
 
 ## What it leaves out
 

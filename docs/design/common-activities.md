@@ -1,20 +1,20 @@
 ---
 title: Common farm jobs on the first farm
-summary: Which 17 cattle jobs the first farm version could cover, how each one works and what that changes in the agreed stages.
+summary: Which 17 cattle jobs the first farm version covers, how each one works and what is not settled.
 status: draft
 share: true
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Common farm jobs
 
-**Draft for Gerrit.** On 22 December 2026 he asked to get all the common activities ready, because nobody knows yet which ones the first farm does most. The [study](https://claude.ai/artifact/VZBe88vmyZgSPAHP4hY5V3) ([source](mockups/common-activities.html)) lets you try all 17 with invented cattle. This is design only. No building is approved.
+**Scope agreed, screens in draft.** On 23 December 2026 Gerrit chose all 17 jobs before the first farm starts. The day before he had asked to get all the common activities ready, because nobody knows yet which ones the first farm does most. The [study](https://claude.ai/artifact/VZBe88vmyZgSPAHP4hY5V3) ([source](mockups/common-activities.html)) lets you try all 17 with invented cattle. This is design only. No building is approved.
 
-## What the first farm version could have
+## What the first farm version has
 
-**Proposed: 17 jobs.** They cover the yearly routine and everything that changes how many cattle there are or where they stand.
+**17 jobs.** They cover the yearly routine and everything that changes how many cattle there are or where they stand.
 
-| Job | Stage agreed on 22 December | Proposed |
+| Job | Stage before | Agreed on 23 December |
 | --- | --- | --- |
 | Weigh, vaccinate | Alpha | No change |
 | Ear tags, body condition, inspect | Field MVP | No change |
@@ -24,7 +24,7 @@ updated: 2026-12-22
 
 **Still later.** Weaning can be recorded as a weighing and a move until it gets its own page. Branding, bulls and mating, artificial insemination, castration, dehorning, disease tests, transport papers, feed, water and grazing keep their agreed stage. See the [activity list](../research/livestock-activities.md).
 
-**What it costs.** Twelve jobs move forward, so the first farm starts later. Ten of the seventeen need their own page. The field MVP page now leaves out full breeding management and moving the farm's register into StockMan. Births and pregnancy checks would enter in this simple form. The farm's own register would stay the official record.
+**What it costs.** Twelve jobs move forward, so the first farm starts later. Ten of the seventeen need their own page. Full breeding management stays out. Births and pregnancy checks enter only in this simple form. The farm's own register stays the official record.
 
 **Suggested building order.** Each group can be tested before the next.
 
