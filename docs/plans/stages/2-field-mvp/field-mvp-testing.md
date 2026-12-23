@@ -40,7 +40,7 @@ updated: 2026-12-23
 - The buttons work with gloves and with wet or dusty hands.
 - The phone's own save window appears, and the file opens afterwards.
 - A fast double tap on Finish never finishes the session.
-- A fresh install works. An update keeps an open session. An update that fails leaves the old app and its records as they were.
+- A fresh install works. An update keeps an open session. On 23 December 2026 one update installed over an older Demo on a phone that held no sessions, so this part is still open. An update that fails leaves the old app and its records as they were.
 - The phone stops the app in the background, or its battery dies, and every saved record is still there.
 
 Write down the phone, its Android version, the build and the date. Stop on a lost or wrong record.
