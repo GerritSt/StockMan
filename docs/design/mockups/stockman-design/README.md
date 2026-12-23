@@ -79,7 +79,7 @@ Read from the Flutter code at [928d59a](https://github.com/GerritSt/StockMan/tre
 | Cattle information | The card shows the essentials. **Open** leads to the full page with details, weight and treatment history, documents and notes. |
 | Add cattle | A full page in the same colours |
 | Activities | Open and finished sessions as ruled rows |
-| New session, three steps | Camp and jobs, cattle with a box to tick, then the bottle check. The three steps stay. |
+| New session, three steps | **One page:** groups, jobs and the bottle check, then straight to the list. Gerrit picked this in [round 8](../2026-12-23-whole-session/README.md#result). Nobody ticks cattle before the start. |
 | Session list, animal page, review | The herd book, the popup and the finish sheet |
 | Cattle register | Joins My herd, so there is one place to find an animal |
 | Change log | A ruled list. A row opens what changed, by whom and why. |
@@ -110,8 +110,8 @@ Deworm, treat, dip, sell and death end with the bottom sheet, like a dose.
 
 | Step | What he can try | Jobs it covers |
 | --- | --- | --- |
-| 1 · A whole session | [Ready to try](../2026-12-23-whole-session/README.md): start it, choose camp, jobs and cattle, check the bottle, record and finish | Weigh, vaccinate, ear tags, condition, pregnancy, inspect, deworm |
-| 2 · One animal, any time | Find an animal in the herd list, see its card and record something outside a session | Treat, death, missing, new tag |
+| 1 · A whole session | [Reviewed, close](../2026-12-23-whole-session/README.md#result): choose groups and jobs on one page, check the bottle, record and finish | Weigh, vaccinate, ear tags, condition, pregnancy, inspect, deworm |
+| 2 · One animal, any time | [Ready to try](../2026-12-23-one-animal/README.md): find an animal in the herd list, see its card and record something outside a session | Treat, death, missing, new tag |
 | 3 · Cattle in and out | Add, buy and sell without changing the wrong animal | Birth, buy, sell |
 | 4 · Whole groups | Record many cattle at once and see the numbers before saving | Move, dip, count |
 | 5 · No signal and two phones | What is saved, what is not sent yet, handing over a session, and two records that disagree | All 17 |
@@ -143,11 +143,14 @@ Here the study differs from something already agreed. The agreed rule stands unt
 
 | Agreed earlier | In this design | Recommendation |
 | --- | --- | --- |
+| The farmer ticks the cattle of a session one by one | The session takes every animal in the chosen groups | Take the new one, his own note in [round 8](../2026-12-23-whole-session/README.md#result) |
 | Finish only when every job is done or skipped. The app refuses it otherwise. | Finishes with cattle not done and lists them | Keep the rule, and offer to skip the rest with one reason, as in [round 8](../2026-12-23-whole-session/README.md) |
 | Leaving with a typed weight asks first | Closes and says it was not saved | Keep the rule |
 | A dose ticked by mistake becomes a skip with a reason | Goes back to not done | Take the new one, because the animal still needs its dose |
 | Cattle still to do come first | Tag order, with To do and sorting | Take the new one |
 | Cream background from the original app | White | Try both on the phone in sunlight |
+
+**Settled on 23 December 2026:** a column heading reorders the list and hides nothing (“I agree with only reorder for now”). **To do** hides.
 
 **Still open:** the full list of reasons, the limit for an unusual weight, and whether the extra tap for each dose is too slow with a full herd.
 

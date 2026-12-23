@@ -8,7 +8,7 @@ updated: 2026-12-23
 
 # A whole session
 
-**Built 23 December 2026. Waiting for Gerrit's view.** The first of the [capture screens](../stockman-design/README.md#capture-screens-in-order) in the order he agreed. It uses the table he picked in [round 7](../2026-12-23-many-jobs/README.md). Design only, no build approval.
+**Built and reviewed on 23 December 2026. Gerrit picked One page on all three questions and calls it close.** Sessions should start from groups instead of camps. The first of the [capture screens](../stockman-design/README.md#capture-screens-in-order) in the order he agreed. It uses the table he picked in [round 7](../2026-12-23-many-jobs/README.md). Design only, no build approval.
 
 Open [index.html](index.html) in a browser. All cattle and bottles are made up.
 
@@ -37,7 +37,7 @@ The last two columns are a judgement, not a test with farmers.
 | The first tap should “immediatly adjust the filtering” | One tap puts the cattle not yet done for that job on top, then sorts the rest by its value. A second tap turns the order around and a third lets go. |
 | “filtering of multiple columns” | More headings join in, numbered in the order they were tapped. **To do** then shows cattle that still need any of them. **Tag** lets go of all. |
 
-**How it was read.** “Filtering” could mean sorting the rows or hiding some. A heading sorts at once and hides nothing. To do does the hiding. Gerrit has not confirmed this.
+**How it was read.** “Filtering” could mean sorting the rows or hiding some. A heading sorts at once and hides nothing. To do does the hiding. Gerrit confirmed it the same day: “I agree with only reorder for now.”
 
 ## New in recording
 
@@ -62,7 +62,26 @@ Correcting a bottle after the start, changing the cattle or camp of an open sess
 
 ## Result
 
-No view yet.
+Gerrit tried it on 23 December 2026.
+
+| Question | His pick |
+| --- | --- |
+| Which way to start would you rather work with? | 2 · One page |
+| Which one looks best? | 2 · One page |
+| Which one is best for farmers? | 2 · One page |
+| How close is the whole session to what you have in mind? | Close |
+
+**His own taste, in his words:**
+
+> Sessions should be based on groups and multiple groups can be chosen, the camps can still be shown but the mainfocus point should be groups. Sometimes when cattle is not managed perfectly between groups and camps a cattle might end up in the wrong goup or camp. Also I think for that reason we simply choose the group and the activities and then it should immediately go to the herd list. If a cattle/tag is then seen that is not on the list it should give the option to add cattle which ultimately also move that cattle from one group to another.
+>
+> In the popup, once other fields are chosen after the weight, the keyboard should disapear.
+
+He left the farmers' note empty. Groups fit [decision 0004](../../../adr/0004-group-movements.md), where cattle belong to groups and groups stand in camps.
+
+His one recorded run used the three steps. It took 9 minutes 49 seconds, 4 minutes 51 of them before the start, and he started with all 24 cattle instead of three. One run while trying things out does not measure the speed, but choosing cattle one by one before the start is now gone.
+
+**What came of it:** [one animal at any time](../2026-12-23-one-animal/README.md) starts sessions from groups, adds an animal that is not on the list, and puts the number pad away.
 
 ## What was checked
 
