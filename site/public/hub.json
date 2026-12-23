@@ -9,9 +9,9 @@
   "docsIntro": "Research, plans and decisions for StockMan. They grow as we go; each one shows when it last changed."
  },
  "hero": {
-  "kicker": "Alpha v1.0.0 · Test",
+  "kicker": "Field MVP · Design",
   "heading": "StockMan for commercial beef farmers",
-  "text": "Our first internal test is one offline cattle session from a confirmed list to a checked workbook. Gerrit and Ignus will rehearse it with invented records."
+  "text": "We are designing the version for one real farm. The first internal version, one offline cattle session with invented records, was built and checked by computer but not tested on a phone."
  },
  "sections": {
   "about": {
@@ -104,9 +104,9 @@
   },
   {
    "name": "Testing",
-   "when": "Now",
-   "detail": "Computer checks passed. The phone rehearsal is open.",
-   "status": "now",
+   "when": "Alpha stopped on 23 December",
+   "detail": "Gerrit stopped the Alpha phone test to focus on the field MVP. Its eight checks were not run on a phone.",
+   "status": "next",
    "items": [
     "Check all eight steps on one Demo build",
     "Gerrit and Ignus review the results before a field trial"
