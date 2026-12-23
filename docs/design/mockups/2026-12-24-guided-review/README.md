@@ -14,7 +14,7 @@ It carries on from [the MVP design](../2026-12-23-mvp-design/README.md) and adds
 
 Screens: [the review on a laptop](1-the-review.png), [who is working](2-who-is-working.png), adding by tag as [only numbers](3-only-numbers.png), [one big tag](4-one-big-tag.png) or [all at once](5-all-at-once.png), [the printed page](6-printed-page.png), an Excel list [one by one](7-one-by-one.png), as [your sheet](8-your-sheet.png) or [as cattle](9-as-cattle.png), [the worker's view](10-worker.png), [the farm's numbers](11-numbers.png).
 
-Real files of the same session: [Word](samples/session.docx), printed as one table (`samples/session-one-table.pdf`, not in Git yet), printed job by job (`samples/session-job-by-job.pdf`, not in Git yet).
+Real files of the same session: [Word](samples/session.docx), [printed as one table](samples/session-one-table.pdf), [printed job by job](samples/session-job-by-job.pdf).
 
 ## The steps
 
