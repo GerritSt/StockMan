@@ -8,7 +8,7 @@ updated: 2026-12-23
 
 # No signal and two phones
 
-**Built 23 December 2026. Waiting for Gerrit's view.** The fifth and last of the [capture screens](../stockman-design/README.md#capture-screens-in-order). Design only, no build approval.
+**Built and reviewed on 23 December 2026. Gerrit picked the small sign to work with and for looks, and calls it close.** The fifth and last of the [capture screens](../stockman-design/README.md#capture-screens-in-order). Design only, no build approval.
 
 Open [index.html](index.html) in a browser. It holds two phones on one farm, Anna's and Ben's. Above the phone you choose whose phone you hold and switch the signal of each on or off. All cattle and people are made up. The six steps beside the phone tick themselves when they match.
 
@@ -76,7 +76,26 @@ Inviting the second person and signing in, a third phone, two people recording i
 
 ## Result
 
-No view yet.
+| Question | His pick |
+| --- | --- |
+| Which sign would you rather work with? | 1 · Small sign |
+| Which one looks best? | 1 · Small sign |
+| Which one is best for farmers? | No pick |
+| How close is this to what you have in mind? | Close |
+
+**Two people on one farm:** “Ok so lets see, what is the premise of sessionated work? And is it necesseray for two people to be able to join and work in the same session? My leaning is no, for now, as most farms only have a single chute where most of the jobs happen. Where is might be helpfull is in inspections etc. so there is actually a need for different people joining the same session. So what would be best is if sessions can be joined through internet or bluetooth or whatever else might work such as radio etc. Therefore session should be a living thing between session workers and records in the session should be updated as they are changed”
+
+**His own taste:** “The small no service icon is perfect.”
+
+**For farmers:** “Help is knowing when what a person changed when going offline and if there are any 'merge conflicts' when coming back online and what they are and options to solve them. It would also help if multiple workers can join a session and work together. Offline, online conflics should be easy to understand, so that non-technical farmers don't struggle with this, the current system is quite good for this.”
+
+All six steps matched with the small sign, in 45 taps and 330 seconds.
+
+**What came of it**, in [the MVP design](../2026-12-23-mvp-design/README.md):
+
+- The small sign is the only one left.
+- Once a phone has signal again, it says how many things the other person changed and whether something needs an answer. One tap shows both lists.
+- One person records in a session for now, read from “My leaning is no, for now”. He is asked to confirm this. Several people in one live session is kept as a [later idea](../../../plans/product-experience.md#nice-to-haves), with inspections as the first case.
 
 ## What was checked
 

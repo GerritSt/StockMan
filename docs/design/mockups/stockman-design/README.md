@@ -122,7 +122,9 @@ Deworm, treat, dip, sell and death end with the bottom sheet, like a dose.
 | 2 · One animal, any time | [Reviewed, close](../2026-12-23-one-animal/README.md#result): find an animal in the herd list, see its card and record something outside a session | Treat, death, missing, new tag |
 | 3 · Cattle in and out | [Reviewed, close](../2026-12-23-cattle-in-and-out/README.md#result): add, buy and sell without changing the wrong animal | Birth, buy, sell |
 | 4 · Whole groups | [Reviewed, close](../2026-12-23-home-and-groups/README.md#result): move a group to another camp, sort many cattle into groups at once, and record many at once, with the numbers before saving | Move, dip, count |
-| 5 · No signal and two phones | [Ready to try](../2026-12-23-no-signal-two-phones/README.md): what is saved, what is not sent yet, handing over a session, and two records that disagree | All 17 |
+| 5 · No signal and two phones | [Reviewed, close](../2026-12-23-no-signal-two-phones/README.md#result): what is saved, what is not sent yet, handing over a session, and two records that disagree | All 17 |
+
+**All five steps in one app:** [the MVP design](../2026-12-23-mvp-design/README.md) joins them and waits for his view. Once he agrees to it, it replaces the saved page here.
 
 Statistics come after step 5 and use only what these screens record.
 
@@ -147,7 +149,7 @@ The agreed designs for editing and discarding an open session, the expired bottl
 
 ## To settle before building
 
-Here the study differs from something already agreed. The agreed rule stands until Gerrit changes it.
+**Asked on [the MVP design](../2026-12-23-mvp-design/README.md#to-agree).** Here the study differs from something already agreed. The agreed rule stands until Gerrit changes it.
 
 | Agreed earlier | In this design | Recommendation |
 | --- | --- | --- |
