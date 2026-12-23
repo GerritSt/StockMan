@@ -20,7 +20,7 @@ For a new screen or flow Gerrit tries working versions with the same features an
 | [23 December 2026, round 6](2026-12-23-four-jobs/README.md) | A session with four jobs: weigh, ear tags, condition and vaccinate | Columns to work with and for farmers, What is left for looks. He asked for another iteration. |
 | [23 December 2026, round 7](2026-12-23-many-jobs/README.md) | The columns with a job filter, for 4 and 7 jobs | Slide sideways on all three questions, with smaller columns and headings that filter at once and together |
 | [23 December 2026, round 8](2026-12-23-whole-session/README.md) | A whole session, from choosing the camp to finishing | Close. One page to start on all three questions, but from groups instead of camps, and straight into the herd list |
-| [23 December 2026, round 9](2026-12-23-one-animal/README.md) | One animal at any time: treat, death, missing and new tag | Waiting for his view |
+| [23 December 2026, round 9](2026-12-23-one-animal/README.md) | One animal at any time: treat, death, missing and new tag | Groups corrected after his first look: numbered, and moved from camp to camp. Waiting for his view |
 
 ## Save a design and its feedback
 

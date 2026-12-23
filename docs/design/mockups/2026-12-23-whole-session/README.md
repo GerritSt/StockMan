@@ -77,7 +77,7 @@ Gerrit tried it on 23 December 2026.
 >
 > In the popup, once other fields are chosen after the weight, the keyboard should disapear.
 
-He left the farmers' note empty. Groups fit [decision 0004](../../../adr/0004-group-movements.md), where cattle belong to groups and groups stand in camps.
+He left the farmers' note empty. Groups fit [decision 0004](../../../adr/0004-group-movements.md), where cattle belong to numbered groups and a whole group moves from camp to camp. This page still starts from a camp. The corrected start is in [one animal at any time](../2026-12-23-one-animal/README.md#groups-and-camps-corrected).
 
 His one recorded run used the three steps. It took 9 minutes 49 seconds, 4 minutes 51 of them before the start, and he started with all 24 cattle instead of three. One run while trying things out does not measure the speed, but choosing cattle one by one before the start is now gone.
 
