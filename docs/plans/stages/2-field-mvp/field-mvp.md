@@ -98,9 +98,17 @@ On 23 December 2026 Gerrit asked for a stopping point: the MVP follows the desig
 - **Show it before saving.** The number of cattle, and every row that could not be read or has a double tag. Nothing is dropped silently and nothing is guessed.
 - **Start with little.** An ear tag is enough to begin. The rest can be filled in later.
 - **Loading again** adds no doubles and overwrites nothing without asking.
-- **In two steps.** The first farm's week needs the way that farm keeps its records. The most common other ways come before the other testers.
+- **Undo.** A load can be taken back until work has been recorded on those cattle.
 
-Which records South African farmers keep, and which ones to support, is being researched. The app cannot load any list yet.
+| When | What a farmer can bring in |
+| --- | --- |
+| First farm's week | **Any Excel or CSV file as it is,** without a template. The app suggests what each column is and the farmer checks it. |
+| First farm's week | **Cattle without a file.** Set the shared details once, then type one tag after another, or add an unknown tag at the crush. |
+| Before other testers | A farm that has no file starts only by typing. Exports from other cattle programs, tried with a real file from each one the testers use. |
+| Beta | A photo of a book page, only if typing proves too slow. |
+| Production | Files from scales and tag readers, breed society records and links to national systems. |
+
+The order comes from the [research on farm records](../../../research/onboarding-farm-data.md). The app cannot load any list yet.
 
 ## Groups and camps
 
@@ -226,7 +234,7 @@ Gerrit takes the questions for Ignus to him in the new year, around 4 January 20
 - Which phones do they have, and where on the farm is there signal?
 - Which week has a day when the cattle come through the crush?
 - How many groups does the farm have? Do two groups ever share a camp, and is an animal ever kept apart from its group for a while?
-- Which spreadsheet, book or app do they use now? Loading a spreadsheet is new work, because the app cannot do it yet. Gerrit doesn't think it shows groups. Can the family write down who is in which group before the week?
+- What is in their Excel list? See the [questions for the first farm](../../../research/onboarding-farm-data.md#questions-for-the-first-farm): its headings and sheets, sold and dead cattle, and weights with dates. Statistic 5, gain, works in the first week only with those dated weights. Gerrit doesn't think it shows groups. Can the family write down who is in which group before the week?
 - Which business [publishes the app](mvp-to-stores.md#business-account)?
 - Who are the other testers?
 - Does the first farm's week need custom activities with several fields?

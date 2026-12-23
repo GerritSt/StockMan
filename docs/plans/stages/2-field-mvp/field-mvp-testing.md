@@ -62,7 +62,7 @@ Run the [seven trial stories](../../../product/prd.md) and the first four rows o
 - **All 17 jobs.** Record each once. Every number of cattle matches a list kept on paper.
 - **Cattle that come and go.** One birth, purchase, sale and death. Sold and dead animals leave the next list and keep their history. Loading the spreadsheet again neither brings them back nor removes the calf or the purchase.
 - **Groups and camps.** Move Group 1 to another camp. Every animal in it shows the new camp, the other groups do not change and earlier weighings keep the old camp. Leave three behind by giving them another group first. Put two groups in one camp and check that the camp's total is their sum. Rename a group and check that its cattle, camp and history stay.
-- **Quick start.** Bring in the first farm's kind of list with 100 invented cattle, some double tags, an empty tag, 0017 and 17, and one row that cannot be read. The app shows each problem before saving, the number matches, 0017 keeps its zeros and loading again adds no doubles. Time it from opening the app to the first animal found.
+- **Quick start.** Bring in the first farm's kind of list with 100 invented cattle, some double tags, an empty tag, 0017 and 17, and one row that cannot be read. The app shows each problem before saving, the number matches, 0017 keeps its zeros and loading again adds no doubles. Undo the load once. Aim for 100 cattle from Excel in 10 minutes and 100 typed tags in 20, both without help. The [files to try](../../../research/onboarding-farm-data.md#what-a-real-excel-file-looks-like) include a messy one with Afrikaans headings.
 - **First sorting.** Load 100 invented cattle without groups and sort them. Time it. Until the last one is sorted, the groups and **No group yet** add up to 100.
 - **Statistics, when they are added.** With a small list whose answers are worked out by hand, every number matches, also after a correction, a sale and a missing weight. Tapping a number shows exactly those cattle.
 - **Slaughter date.** A sale to an abattoir warns while a treatment's date is still running.
@@ -106,7 +106,7 @@ Choose farms that differ from the first, for example in size or in who does the 
 
 | Check | Proposed pass condition |
 | --- | --- |
-| Start alone | Each farm installs, signs up and loads its cattle. Every request for help is noted. |
+| Start alone | Each farm installs, signs up and brings in its cattle. At least one has no file and types its tags. Every request for help is noted. |
 | Return | Every farm finishes a second session without a founder. |
 | Accuracy | Both sessions match each farm's register. |
 | Privacy | No farm can find, count or export another farm's cattle. |
