@@ -87,7 +87,7 @@ They are built last and must not hold up the farm's week. If recording is ready 
 | Data capture | 7, 8 and 9, and on one phone 1 and 4 |
 | Setup | 2 and 6 |
 
-Two phones on one herd (3), sending a problem (10), statistics and everything for other testers come after it. The [draft build plan](mvp-build-plan.md) cuts the foundation into 13 small pieces. Seven of them make a [first version for Ignus to play with](mvp-build-plan.md#ignuss-version-on-4-january) on 4 January 2027, with invented cattle. No building is approved.
+Two phones on one herd (3), sending a problem (10), statistics and everything for other testers come after it. The [draft build plan](mvp-build-plan.md) cuts the foundation into 13 small pieces. A part of them, with sign-in, print and Word, makes a [first version for Ignus to play with](mvp-build-plan.md#ignuss-version-on-4-january) on 4 January 2027, with invented cattle. No building is approved.
 
 ## When the feature list closes
 

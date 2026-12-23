@@ -7,14 +7,14 @@
   "approved": null,
   "codeDesign": "docs/plans/stages/2-field-mvp/mvp-code-design.md",
   "questions": [
-    "Is the MVP design right, including its own list to agree? Gerrit is reviewing it. Needed by 27 December 2026.",
-    "Are the screens for adding by tag and the first sorting right? They are being drawn.",
-    "Does Gerrit say Build it for the seven pieces in docs/plans/stages/2-field-mvp/mvp-build-plan.md?"
+    "Is the MVP design right, including its own list to agree? Gerrit reviews it on 24 December 2026. Needed by 27 December.",
+    "Are the screens for adding by tag, sign-in, the printed page and Word right? They are being drawn.",
+    "Does Gerrit say Build it for the version in docs/plans/stages/2-field-mvp/mvp-build-plan.md?"
   ],
   "checks": [
     {
       "id": "F1",
-      "check": "The app installs beside the Development app and opens without sign-in or internet, with only invented cattle. A newer file installs over it and keeps an open session."
+      "check": "The app installs beside the Development app and opens without internet, with only invented cattle. A newer file installs over it and keeps an open session."
     },
     {
       "id": "F2",
@@ -38,11 +38,19 @@
     },
     {
       "id": "F7",
-      "check": "A skip and a correction keep their reason and the old value. Finishing says what is left. The Excel file matches the known answers and opens on the phone."
+      "check": "A skip and a correction keep their reason and the old value. Finishing says what is left."
     },
     {
       "id": "F8",
       "check": "Every screen matches the agreed design at 360 pixels, and the real keypad covers no button."
+    },
+    {
+      "id": "F9",
+      "check": "Excel, Word and the printed page show the same result, match the known answers and open or print from the phone."
+    },
+    {
+      "id": "F10",
+      "check": "Two people each sign in with a PIN without signal, and the right name stands on every record."
     }
   ],
   "work": [
@@ -55,6 +63,10 @@
       "check": "F8"
     },
     {
+      "task": "2026-12-23-sign-in-and-people",
+      "check": "F10"
+    },
+    {
       "task": "2026-12-23-herd-and-animal",
       "check": "F2"
     },
@@ -63,12 +75,16 @@
       "check": "F3"
     },
     {
-      "task": "2026-12-23-add-by-tag",
-      "check": "F4"
-    },
-    {
       "task": "2026-12-23-group-session",
       "check": "F5"
+    },
+    {
+      "task": "2026-12-23-session-files",
+      "check": "F9"
+    },
+    {
+      "task": "2026-12-23-add-by-tag",
+      "check": "F4"
     },
     {
       "task": "2026-12-23-correct-and-finish",

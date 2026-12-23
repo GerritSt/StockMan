@@ -4,7 +4,7 @@
 
 ## Start here
 
-**A first version for Ignus on 4 January 2027 · Waiting for “Build it”.** Read the [plan](docs/plans/stages/2-field-mvp/mvp-build-plan.md#ignuss-version-on-4-january), the [code design](docs/plans/stages/2-field-mvp/mvp-code-design.md) and the eight tasks it names. No app code before Gerrit says so.
+**A first version for Ignus on 4 January 2027 · Waiting for “Build it”.** Read the [plan](docs/plans/stages/2-field-mvp/mvp-build-plan.md#ignuss-version-on-4-january), the [code design](docs/plans/stages/2-field-mvp/mvp-code-design.md) and the ten draft tasks it names. Sign-in, print and Word were added on 23 December. Profiles for farmer, foreman and worker moved to a later stage. Gerrit reviews the design first, then the tasks become final. No app code before he says so.
 
 **Alpha v1.0.0 · Stopped.** On 23 December 2026 Gerrit stopped the phone test before it began, because the design has moved on a lot, and chose to focus on the [field MVP](docs/plans/stages/2-field-mvp/field-mvp.md). A1 to A8 were not run on a phone. Alpha is neither passed nor accepted. The [test report](docs/releases/v1.0.0-alpha.2.md) keeps what was checked by computer. The candidate, 928d59a, stays fixed on `test/v1.0.0-alpha.2`. **Next:** design the field MVP with Gerrit.. Do not start or ask for the Alpha rehearsal, and do not build before a new “Build it”. Do not use F5 or `flutter install` for Demo, because either can remove its saved data. No tag, store upload or real farm data is needed now.
 

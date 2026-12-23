@@ -12,6 +12,8 @@ updated: 2026-12-21
 
 StockMan must support managers and cattle kept for other owners. In this proposal the account administrator handles business access and billing. A farm manager handles livestock work within assigned farms. A cattle owner can be recorded without signing in. Never infer access from a matching name, tag or owner record.
 
+**Profiles come later.** On 23 December 2026 Gerrit chose a starting point that is looser than the table below. Farmer and foreman have the same permissions. A worker can start sessions and work with the cattle. See [profiles in the Beta](../plans/stages/3-beta/beta.md#profiles-for-farmer-foreman-and-worker).
+
 ## Try this example
 
 One business runs North and South. Another runs East. All three have a cow tagged 0017. A recorder assigned to North should find exactly one match. An administrator of the first business should find two, with each farm clearly identified. Nobody gains access to East by recognising the tag.

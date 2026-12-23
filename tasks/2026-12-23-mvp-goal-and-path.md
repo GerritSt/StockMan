@@ -20,6 +20,6 @@ On 23 December 2026 Gerrit ended Alpha without its phone test to focus on the MV
 
 The same day he added a quick and easy start with the farm's own data, and asked for a point where new features stop. Later that day he kept the list adjustable until the talk with Ignus and put the foundation first. The [draft build plan](../docs/plans/stages/2-field-mvp/mvp-build-plan.md) has 13 pieces.
 
-He then asked for a first version that Ignus can play with on 4 January 2027. The build plan now has its dates, the [code design](../docs/plans/stages/2-field-mvp/mvp-code-design.md) and eight tasks, all waiting for his "Build it".
+He then asked for a first version that Ignus can play with on 4 January 2027. The build plan now has its dates, the [code design](../docs/plans/stages/2-field-mvp/mvp-code-design.md) and ten draft tasks. He added sign-in, print and Word, moved the profiles for farmer, foreman and worker to a later stage, and wants the design reviewed before the tasks go to other AI agents.
 
 Next: Gerrit reviews the goal and features, which he has as a document to comment on. The questions for Ignus, including which business publishes the app, wait until about 4 January 2027.
