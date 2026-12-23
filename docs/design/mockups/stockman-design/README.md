@@ -12,6 +12,8 @@ updated: 2026-12-23
 
 Open [index.html](index.html) in a browser to try it. All cattle are made up. Screens: [opening page and list](1-home-and-list.png), [weight and dose](2-weight-and-dose.png), [a reason and the finished session](3-reason-and-finished.png).
 
+The newest screens, not yet agreed, are in the [guided review](../2026-12-24-guided-review/README.md).
+
 ## The idea
 
 **One list, one popup.** The farmer works in a ruled list like a paper herd book. Tapping an animal opens a small card over the list with only what is needed for that animal. The list stays in sight, so there is no new page to take in for each animal.

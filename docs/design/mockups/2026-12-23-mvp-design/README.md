@@ -8,7 +8,7 @@ updated: 2026-12-23
 
 # The MVP design
 
-**Built 23 December 2026. Waiting for Gerrit's view.** One app that joins the reviewed rounds 8 to 12. It covers all [17 jobs](../../common-activities.md) of the [first farm version](../../../plans/stages/2-field-mvp/field-mvp.md). Design only, no build approval.
+**Built 23 December 2026. Taken further in the [guided review](../2026-12-24-guided-review/README.md).** One app that joins the reviewed rounds 8 to 12. It covers all [17 jobs](../../common-activities.md) of the [first farm version](../../../plans/stages/2-field-mvp/field-mvp.md). Design only, no build approval.
 
 Open [index.html](index.html) in a browser. A list beside the phone leads through 12 parts. Each part puts the phone where it starts and says what to try. Every part can be marked and commented on. All cattle and people are made up.
 
@@ -66,7 +66,7 @@ Statistics, which come next. Signing in, inviting the second person and loading 
 
 ## Result
 
-No view yet.
+No marks. It was taken further in the [guided review](../2026-12-24-guided-review/README.md) of 24 December, which asks about these parts too. Gerrit said that the phone on the page was too tall: “I have to scroll my laptop screen each time to see the phone screen”. The page now keeps the whole phone in view beside the questions.
 
 ## What was checked
 

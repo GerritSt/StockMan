@@ -24,7 +24,8 @@ For a new screen or flow Gerrit tries working versions with the same features an
 | [23 December 2026, round 10](2026-12-23-cattle-in-and-out/README.md) | Cattle in and out: birth, buy and sell, and one herd list with filters | Close. Filter buttons on all three questions, in a calmer look. “In or out” is unclear, and attention should only be cleared from the animal's card |
 | [23 December 2026, round 11](2026-12-23-home-and-groups/README.md) | The home page in three versions, and whole groups: move, dip, count and sort | Close. The farm page to work with and for looks, with four pages at the bottom. It should give the farmer “that proud feeling of a King watching over his land”. Groups must not be too strict |
 | [23 December 2026, round 12](2026-12-23-no-signal-two-phones/README.md) | No signal and two phones: what is saved and sent, handing a session over, and two records that differ | Close. The small sign to work with and for looks. After losing signal, the app should tell what the other person changed. One person per session for now, several together later |
-| [23 December 2026, round 13](2026-12-23-mvp-design/README.md) | The MVP design: all reviewed rounds in one app, in 12 parts | Waiting for his view |
+| [23 December 2026, round 13](2026-12-23-mvp-design/README.md) | The MVP design: all reviewed rounds in one app, in 12 parts | Taken further in round 14, before he marked it |
+| [24 December 2026, round 14](2026-12-24-guided-review/README.md) | One guided review: every screen for Ignus's version, the Excel list and the later stages, in 32 steps | Waiting for his view |
 
 ## Save a design and its feedback
 
@@ -33,7 +34,8 @@ For a new screen or flow Gerrit tries working versions with the same features an
 3. If one version breaks his [design rules](../rules.md) on purpose, say which only after he has picked.
 4. Copy his feedback into that `README.md` the same day, in his own words: marks, comments and picks. The shared page is only where he types it. Ask for his own taste and for what would work best for farmers as separate questions, and record them apart. Never record a pick he did not make.
 5. Say what came of it, with a link. Later changes go in a new folder. Leave the tried version as it was.
-6. A design he agrees to gets its own folder without a date, such as `stockman-design/`, and is updated in place.
+6. When a design has many screens, put each shared thing in one source file and build the page from them, as in [round 14](2026-12-24-guided-review/README.md#change-one-part-reach-every-screen), so that one change reaches every screen. On a laptop the whole phone must stay in view beside the questions.
+7. A design he agrees to gets its own folder without a date, such as `stockman-design/`, and is updated in place.
 
 Feedback on something other than a mockup, such as the built app or a visit, goes in [feedback](../feedback/). This repository is public. Use invented data. Leave out keys, private links, client details and personal remarks.
 
