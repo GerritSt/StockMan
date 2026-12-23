@@ -96,6 +96,7 @@ export function release(tasks,rev,config,parse) {
   if (phase === 'test') {
     assert(!open.length && !blockers.length,'Finish scoped work and clear blockers before testing');
     assert(candidate && /^[0-9a-f]{40}$/.test(candidate.commit) && text(candidate.build),'Pin the exact candidate commit and build');
+    assert(/^test\/[\w][\w.-]*$/.test(candidate.branch || ''),'Name the fixed test branch of the candidate, e.g. test/v1.0.0-alpha.1');
     const base = candidate.commit;
     const end = rev || 'HEAD';
     git('merge-base','--is-ancestor',base,end);
@@ -103,10 +104,11 @@ export function release(tasks,rev,config,parse) {
     assert(frozen.phase === 'build' && !frozen.blockers.length,'Pin a completed build baseline');
     for (const field of ['stage','version','goal','checks','work','decision','approved','codeDesign'])
       assert.deepEqual(r[field],frozen[field],'Scope changed since candidate: '+field);
-    // Allow evidence and milestone notes only. Never reuse a pass after a product change.
-    const diff = git('diff','--name-only','--no-renames','-z',base,end,'--').split('\0').filter(Boolean);
-    for (const path of diff) assert(path === releasePath || path === 'handoff.md' || path === 'site/public/hub.json'
-      || /^docs\/releases\/[^/]+\.md$/.test(path),'Candidate changed at '+path+'. Reopen the build phase.');
+    // The tested build stays on its own branch, so other work can move on. Never reuse a pass after that branch moves.
+    let tip;
+    try { tip = git('rev-parse','--verify','--quiet','refs/remotes/origin/'+candidate.branch+'^{commit}'); }
+    catch { throw Error('Missing origin/'+candidate.branch+'. Fetch origin, or publish the candidate on that branch.'); }
+    assert(tip === base,'Candidate changed: '+candidate.branch+' is not at the pinned commit. Reopen the build phase.');
     for (const p of results) {
       assert(ids.has(p.check) && !proofs.has(p.check) && ['pass','fail'].includes(p.status),'Invalid or duplicate result');
       assert(p.commit === base && p.build === candidate.build && text(p.evidence),'Evidence must identify this commit and build');
@@ -139,7 +141,7 @@ export function release(tasks,rev,config,parse) {
     ...questions.map(q => 'QUESTION '+q),
     ...(codeDesign ? ['Code design: '+codeDesign] : []),
     ...(text(config.testEnvironment) ? ['Candidates run in: '+config.testEnvironment] : []),
-    ...(candidate ? ['Candidate: '+candidate.build+' @ '+candidate.commit,
+    ...(candidate ? ['Candidate: '+candidate.build+' @ '+candidate.commit+' on '+candidate.branch,
       'Structure check: '+(text(candidate.structure) ? candidate.structure : 'pending')] : []),
     ...blockers.map(b => 'BLOCKER '+b.check+' '+b.issue),
     ...checks.map(c => {

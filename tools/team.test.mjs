@@ -300,7 +300,8 @@ test('testing pins a build, a failure allows only its repair, review needs every
   })});
   const publish = () => { commit(repo); git(repo,'push','origin','HEAD'); };
   const pin = build => {
-    const candidate = {commit:git(repo,'rev-parse','HEAD'),build};
+    const candidate = {commit:git(repo,'rev-parse','HEAD'),build,branch:'test/'+build};
+    git(repo,'push','origin','HEAD:refs/heads/'+candidate.branch);
     manifest(repo,r => Object.assign(r,{phase:'test',candidate}));
     return candidate;
   };
@@ -340,7 +341,11 @@ test('testing pins a build, a failure allows only its repair, review needs every
   manifest(repo,r => r.checks[0].check = 'Changed');
   assert.throws(() => node(repo,'check'),/Differs from the approved plan/);
   manifest(repo,r => r.checks[0].check = 'Match records');
-  writeFileSync(join(repo,file('capture')),'different code');
+  writeFileSync(join(repo,file('capture')),'the next release');
   publish();
+  assert.match(node(a,'readiness'),/READY FOR REVIEW/);
+  git(repo,'push','origin','HEAD:refs/heads/'+candidate.branch);
   assert.throws(() => node(a,'readiness'),/Candidate changed/);
+  manifest(repo,r => delete r.candidate.branch);
+  assert.throws(() => node(repo,'check'),/Name the fixed test branch/);
 });

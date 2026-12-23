@@ -114,7 +114,7 @@ function plan(rev) {
 export function assignments() { return plan().active; }
 
 function snapshot() {
-  const patterns = ['development','feature/team-*','fix/team-*','docs/team-*','docs/design-*'];
+  const patterns = ['development','feature/team-*','fix/team-*','docs/team-*','docs/design-*','design/*','test/*'];
   git('fetch','--no-tags','--quiet','origin', ...patterns.map(p => 'refs/heads/' + p + ':refs/remotes/origin/' + p));
   const rev = git('rev-parse',reference);
   assert.equal(at(rev,configPath).trim(),read(configPath).trim(),'Refresh the project configuration from development.');
@@ -147,7 +147,7 @@ export function board() {
   for (const {state,t,detail} of rows)
     lines.push([state,t.id,t.story,t.title,t.branch,detail].filter(Boolean).join(' | '));
   for (const [branch,tip] of refs) {
-    if (branch.startsWith('docs/design-') && git('rev-list','-1',tip,'--not',rev))
+    if (/^(?:docs\/design-|design\/)/.test(branch) && git('rev-list','-1',tip,'--not',rev))
       lines.push('DESIGN BRANCH | ' + branch + ' | ' + git('log','-1','--format=%h %cI %s',tip));
   }
   if (!rows.some(row => row.state === 'AVAILABLE')) lines.push('No approved unclaimed task. Follow the release stop rule.');

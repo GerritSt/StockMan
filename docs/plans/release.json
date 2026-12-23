@@ -76,6 +76,7 @@
   "candidate": {
     "commit": "928d59a679b0d6130b6ddbd94a789dfd57f3edce",
     "build": "demo-1.0.0-alpha.2-3",
+    "branch": "test/v1.0.0-alpha.2",
     "structure": "Matches the code design. No difference breaks a check. See docs/releases/v1.0.0-alpha.2.md."
   },
   "results": []

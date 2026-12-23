@@ -1,6 +1,6 @@
 # Contributing
 
-Branch from current `development`. Use `feature/<topic>`, `fix/<topic>` or `docs/<topic>`. Push small commits as work progresses. Automatic checks run on these branches and `development`. Integrate passing changes there and review the [difference from main](https://github.com/GerritSt/StockMan/compare/main...development). Open PRs only when asked. Gerrit authorises each promotion to `main`. Preserve the unrelated historical `dev` branch.
+Branch from current `development`. Use `design/<topic>`, `docs/<topic>`, `feature/<topic>` or `fix/<topic>`, and follow the [branch rules](docs/plans/release-stages.md#branches). Push small commits as work progresses. Automatic checks run on these branches and `development`. Integrate passing designs and documents there straight away, and app code after Gerrit's yes. Review the [difference from main](https://github.com/GerritSt/StockMan/compare/main...development). Open PRs only when asked. Gerrit authorises each promotion to `main`. Preserve the unrelated historical `dev` branch.
 
 File findings in [docs/research](docs/research/README.md) and link them from the affected work. Keep one task per change. Give reviewers the story or issue, test evidence and remaining risks. See [AGENTS.md](AGENTS.md) for ownership and review rules.
 
