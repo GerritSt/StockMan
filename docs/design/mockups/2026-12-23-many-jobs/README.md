@@ -43,7 +43,7 @@ The last two columns are a judgement, not a test with farmers.
 
 ## Not in this round
 
-The due month after Pregnant, the body part and note after Check again, and the days without slaughter for the dewormer. They belong to the [whole session](../../stockman/README.md#capture-screens-in-order), which comes next. The bottle details are samples.
+The due month after Pregnant, the body part and note after Check again, and the days without slaughter for the dewormer. They belong to the [whole session](../stockman-design/README.md#capture-screens-in-order), which comes next. The bottle details are samples.
 
 ## Result
 

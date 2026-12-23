@@ -23,8 +23,8 @@ The person using the app comes before these rules. If real users finish faster o
 ## When you design
 
 1. Say which rules a design uses and which it breaks on purpose.
-2. Save every set of versions in [rounds](rounds/README.md), the ones he turned down included.
-3. When he reacts to a design, record it the same day in his own words: in the round, or in `feedback/` if it was not a round. A choice for this app goes in the [brief](brief.md).
+2. Save every set of versions in [mockups](mockups/README.md), the ones he turned down included.
+3. When he reacts to a design, record it the same day in his own words: in the `README.md` beside the version he saw, or in `feedback/` if it was about something else. A choice for this app goes in the [brief](brief.md).
 4. Do not turn a guess about his taste into a rule. If something seems to hold for every project, note it in the handoff for his general notes.
 
 StockMan choices are in the [design brief](brief.md).

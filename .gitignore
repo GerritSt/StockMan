@@ -38,6 +38,5 @@ node_modules/
 *.jpg
 *.png
 # Screenshots of design rounds are kept
-!docs/design/rounds/**/*.png
-!docs/design/stockman/**/*.png
+!docs/design/mockups/**/*.png
 GUIs/

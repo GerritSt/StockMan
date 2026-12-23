@@ -8,7 +8,7 @@ updated: 2026-12-23
 
 # The StockMan design
 
-**Saved by Gerrit on 23 December 2026** after five [design rounds](../rounds/README.md): “This is pretty good for my taste and feel.” He asked for the last tweaks first and then to save it. It is the direction for how StockMan looks and works. **It is not an approval to build,** and the Alpha build in Test does not change.
+**Saved by Gerrit on 23 December 2026** after five [design rounds](../README.md): “This is pretty good for my taste and feel.” He asked for the last tweaks first and then to save it. It is the direction for how StockMan looks and works. **It is not an approval to build,** and the Alpha build in Test does not change.
 
 Open [index.html](index.html) in a browser to try it. All cattle are made up. Screens: [opening page and list](1-home-and-list.png), [weight and dose](2-weight-and-dose.png), [a reason and the finished session](3-reason-and-finished.png).
 
@@ -39,7 +39,7 @@ He also marked asking for a reason for change without saying what. One thing fou
 
 **The first farm version (field MVP).** Gerrit chose this on 23 December 2026. Alpha is tested in the look it has now. The choice sets the stage and does not approve building.
 
-- **Alpha is built and waiting for its phone test** in the earlier look. Its [eight checks](../../plans/stages/1-alpha/alpha.md) are about the record: the right tag, one weight, no accidental dose, a restart and a matching workbook. None of them depends on this look.
+- **Alpha is built and waiting for its phone test** in the earlier look. Its [eight checks](../../../plans/stages/1-alpha/alpha.md) are about the record: the right tag, one weight, no accidental dose, a restart and a matching workbook. None of them depends on this look.
 - **What he set aside:** putting it in Alpha before the phone test. That needed a new code design and approval, a rebuild of the opening page, list and animal page, and all eight checks again.
 - **What it costs:** some Alpha remarks will be about screens that go away. The confusing steps still count.
 - **Proposed: build it before the 17 jobs,** because each job then gets built once, in this look.
@@ -54,7 +54,7 @@ Read from the Flutter code at [928d59a](https://github.com/GerritSt/StockMan/tre
 | Dose apart from weight | Works, with its own confirmation | A sheet at the bottom instead of a form on the page |
 | Own words as a reason | Works | A note next to a quick reason |
 | Animal page | A separate page | The popup |
-| Opening page with the open session | Not built. The app opens on My herd. | New. It matches the [Home](../brief.md#contextual-home) Gerrit chose on 21 December. |
+| Opening page with the open session | Not built. The app opens on My herd. | New. It matches the [Home](../../brief.md#contextual-home) Gerrit chose on 21 December. |
 | Sorting | No | New |
 | Gain since the last weighing | The last weight on this phone shows in the cattle register | Shown on the card |
 | Unusual weight read again | No | New. The limit is not agreed. |
@@ -110,7 +110,7 @@ Deworm, treat, dip, sell and death end with the bottom sheet, like a dose.
 
 | Step | What he can try | Jobs it covers |
 | --- | --- | --- |
-| Now | [The columns with a job filter, for 4 and 7 jobs](../rounds/2026-12-23-many-jobs/README.md). His pick is needed first, because the next step uses it. | |
+| Now | [The columns with a job filter, for 4 and 7 jobs](../2026-12-23-many-jobs/README.md). His pick is needed first, because the next step uses it. | |
 | 1 · A whole session | Start it, choose camp, jobs and cattle, check the bottle, record and finish | Weigh, vaccinate, ear tags, condition, pregnancy, inspect, deworm |
 | 2 · One animal, any time | Find an animal in the herd list, see its card and record something outside a session | Treat, death, missing, new tag |
 | 3 · Cattle in and out | Add, buy and sell without changing the wrong animal | Birth, buy, sell |
@@ -125,7 +125,7 @@ Nothing has to be dropped. These work in the app today and are not drawn in this
 
 | Function | Suggestion |
 | --- | --- |
-| **More than two jobs in a session** | Two columns fit beside the name. With three or four jobs, leave out the breed. Beyond that, show 2 of 5 done. The 17 jobs depend on this. He picked the columns in [round 6](../rounds/2026-12-23-four-jobs/README.md), and [round 7](../rounds/2026-12-23-many-jobs/README.md) shows two ways to fit up to seven jobs. |
+| **More than two jobs in a session** | Two columns fit beside the name. With three or four jobs, leave out the breed. Beyond that, show 2 of 5 done. The 17 jobs depend on this. He picked the columns in [round 6](../2026-12-23-four-jobs/README.md), and [round 7](../2026-12-23-many-jobs/README.md) shows two ways to fit up to seven jobs. |
 | Custom activities | A short label as the column heading, and their fields on the card |
 | Choosing a farm or camp | Tap the farm name on the opening page |
 | Reaching My herd once the opening page comes first | Tap the farm photo, or keep My herd as a button at the bottom |
@@ -154,4 +154,4 @@ Here the study differs from something already agreed. The agreed rule stands unt
 
 ## What was checked
 
-The whole job was run in desktop Chromium at 390 by 844, 375 by 667, 320 by 600 and 1366 by 850 pixels with no wrong or missing entries. Sorting, the All and To do switch, double taps, notes, corrections and reduced motion were tried separately. No farmer has tried it. Starting a session and making files are not part of it. The photos are the same as in [round 4](../rounds/2026-12-23-opens-in-the-list/README.md#photos), cropped, under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+The whole job was run in desktop Chromium at 390 by 844, 375 by 667, 320 by 600 and 1366 by 850 pixels with no wrong or missing entries. Sorting, the All and To do switch, double taps, notes, corrections and reduced motion were tried separately. No farmer has tried it. Starting a session and making files are not part of it. The photos are the same as in [round 4](../2026-12-23-opens-in-the-list/README.md#photos), cropped, under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).

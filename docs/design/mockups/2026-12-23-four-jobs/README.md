@@ -8,7 +8,7 @@ updated: 2026-12-23
 
 # Four jobs in one session
 
-**Built and reviewed on 23 December 2026. Gerrit picked the columns and asked for another iteration,** which is [round 7](../2026-12-23-many-jobs/README.md). The [StockMan design](../../stockman/README.md) had room for two jobs in the list. The first farm version needs more. Design only, no build approval.
+**Built and reviewed on 23 December 2026. Gerrit picked the columns and asked for another iteration,** which is [round 7](../2026-12-23-many-jobs/README.md). The [StockMan design](../stockman-design/README.md) had room for two jobs in the list. The first farm version needs more. Design only, no build approval.
 
 Open [index.html](index.html) in a browser and switch between the versions. All cattle are made up.
 

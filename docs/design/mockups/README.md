@@ -1,4 +1,37 @@
-# Preview ownership
+# Mockups and feedback
+
+Every design Gerrit has tried for StockMan is here, with what he said about it. `git pull` brings them to a computer. Open an `index.html` by double-clicking it. It works without signing in. A mark or comment typed in a local copy stays in that browser, so review on the shared page or tell Claude.
+
+- **[The StockMan design](stockman-design/README.md)** is the version he saved. [Open the page](stockman-design/index.html).
+- **[Alpha study](#alpha-study)** is the design the Alpha was built from. [Open the page](alpha-session.html).
+- **Design rounds** are the sets of versions he compared, below.
+
+## Design rounds
+
+For a new screen or flow Gerrit tries working versions with the same features and different designs, then picks. All are kept, the ones he turned down included.
+
+| Round | Job | Result |
+| --- | --- | --- |
+| [22 December 2026](2026-12-22-weigh-and-vaccinate/README.md) | Weigh and vaccinate two cattle | None to work with, the one sheet looks best. Next version left for now |
+| [23 December 2026](2026-12-23-record-a-session/README.md) | Open a session, record two cattle and finish | He would rather work with next in line, likes the look of herd cards and finds the herd book best for farmers |
+| [23 December 2026, round 3](2026-12-23-herd-book-joined/README.md) | The same job in one design that joins the picks | Not yet. The herd book and finishing are good. An animal should open without leaving the list, and the drawn cattle feel fake |
+| [23 December 2026, round 4](2026-12-23-opens-in-the-list/README.md) | The same job, with the animal opening in the list or as a popup | Close. He picked the popup and the opening page with a photo. The weight and dose need small changes |
+| [23 December 2026, round 5](2026-12-23-one-popup/README.md) | The same job with a dose confirmation, reasons for skipping and changing, and smoother movement | “Pretty good for my taste and feel.” Tweaked and saved as [the StockMan design](stockman-design/README.md) |
+| [23 December 2026, round 6](2026-12-23-four-jobs/README.md) | A session with four jobs: weigh, ear tags, condition and vaccinate | Columns to work with and for farmers, What is left for looks. He asked for another iteration. |
+| [23 December 2026, round 7](2026-12-23-many-jobs/README.md) | The columns with a job filter, for 4 and 7 jobs | Waiting for his picks |
+
+## Save a design and its feedback
+
+1. Make a folder `docs/design/mockups/YYYY-MM-DD-<job>/` as soon as the versions are ready to try, before he picks, and add it to the table above.
+2. Put in the working page exactly as he tried it, as `index.html`, one or two phone screenshots per version and a `README.md` with the job, the versions and the result.
+3. If one version breaks his [design rules](../rules.md) on purpose, say which only after he has picked.
+4. Copy his feedback into that `README.md` the same day, in his own words: marks, comments and picks. The shared page is only where he types it. Ask for his own taste and for what would work best for farmers as separate questions, and record them apart. Never record a pick he did not make.
+5. Say what came of it, with a link. Later changes go in a new folder. Leave the tried version as it was.
+6. A design he agrees to gets its own folder without a date, such as `stockman-design/`, and is updated in place.
+
+Feedback on something other than a mockup, such as the built app or a visit, goes in [feedback](../feedback/). This repository is public. Use invented data. Leave out keys, private links, client details and personal remarks.
+
+## Preview ownership
 
 The [clickable preview](https://gerritst.github.io/StockMan/) is maintained on [gh-pages](https://github.com/GerritSt/StockMan/tree/gh-pages). It contains synthetic data. Keep that branch separate from the Flutter product and the development hub. Ignus is reviewing the flow. Record the revision shown and return findings through the [review sheet](../feedback/field-review.md). Do not silently update the version under review.
 

@@ -52,7 +52,7 @@ How close is it to what he has in mind? **Close.** The movement feels **right**.
 
 He finished twice, in 195 seconds with 39 taps and in 87 seconds with 21 taps. Neither run matched the job exactly. In the first, 17 got 310 kg and a dose instead of 312 kg and a skip. In the second, 0017 was skipped with his own reason and 17 got 320 kg. We do not know whether that was on purpose.
 
-**What came of it:** he asked to apply the tweaks and save it as [the StockMan design](../../stockman/README.md).
+**What came of it:** he asked to apply the tweaks and save it as [the StockMan design](../stockman-design/README.md).
 
 ## What was checked
 
