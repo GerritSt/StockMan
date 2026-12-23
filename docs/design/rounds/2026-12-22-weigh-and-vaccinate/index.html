@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taste round one</title>
+<meta name="claude:search" content="Three working phone designs for the same cattle weighing and vaccination job: big single steps on yellow, a compact worksheet, and a dark chat. A person does one short task in each, sees the time and taps, then picks which works best and which looks best. A design comparison or preference test for an app.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Figtree:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151715);--ink:light-dark(#151715,#f3f4f1);--soft:light-dark(#5b605a,#a9afa6);--line:light-dark(#d5d8d2,#3a3f39);--pick:light-dark(#151715,#f3f4f1);--pickink:light-dark(#fff,#151715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #2f7df6;outline-offset:2px}
+header,#pick{max-width:1240px;margin:auto;padding:20px 16px}
+h1{font-size:32px;line-height:1.05;margin:0 0 10px}h2{font-size:26px;line-height:1.1;margin:0 0 6px}
+header p{margin:0 0 8px;max-width:66ch}.job{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px;border-block:1px solid var(--line)}
+nav button{flex:1;min-height:44px;border:1px solid var(--line);background:none;border-radius:8px;font-weight:600;padding:4px}
+nav p{flex:1 0 100%;margin:0;font-size:14px;font-weight:600;text-align:center}nav button[aria-pressed=true]{background:var(--pick);color:var(--pickink)}
+#phones{display:flex;justify-content:center}
+.slot{width:100%;max-width:440px}.slot>h3{display:none}
+.phone{height:min(690px,calc(100svh - 92px));min-height:540px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+@media(max-width:1179px){.slot:not(.on){display:none}}
+@media(min-width:1180px){nav{display:none}#phones{gap:36px;padding:8px 16px 24px}.slot{width:372px}.slot>h3{display:block;margin:0 0 10px;font-size:18px}.phone{height:690px;border-radius:26px;border:1px solid var(--line)}}
+.scr{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.end{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px}
+.end b{font-size:44px;line-height:1}.end p{margin:0}.end button{min-height:52px;border-radius:10px;border:2px solid currentColor;background:none;font-weight:700}
+/* 1 */
+#a{background:#ffd60a;color:#14130c;font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700}
+#a .scr{padding:20px;gap:14px}#a h4{font-size:30px;line-height:1.05;margin:0}
+#a .tag{border:0;background:#14130c;color:#ffd60a;border-radius:18px;min-height:132px;font-size:92px;line-height:1;position:relative;padding:14px}
+#a .tag small{display:block;font-size:21px;color:#fff}
+#a .ok{border:3px solid #14130c;background:none;border-radius:14px;min-height:60px;font-size:24px;display:flex;justify-content:space-between;align-items:center;padding:6px 16px;gap:10px;text-align:left}
+#a .top{display:flex;justify-content:space-between;align-items:center;font-size:52px;line-height:1}
+#a .top button{border:0;background:none;font-size:22px;min-height:44px;text-decoration:underline}
+#a .val{font-size:84px;line-height:1;text-align:center;margin:auto 0}#a .val small{font-size:36px}
+#a .big{border:0;border-radius:16px;background:#14130c;color:#fff;font-size:32px;min-height:72px;padding:8px}#a .big:disabled{opacity:.35}
+#a .line{background:none;color:#14130c;border:3px solid #14130c}
+#a .keys button{font-size:36px;background:#fff;border:0;border-radius:12px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.keys button{min-height:52px}
+/* 2 */
+#b{background:#fff;color:#1b2420;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:15px;font-variant-numeric:tabular-nums}
+#b .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #cdd5d0}
+#b .bar b{display:block;font-weight:600}#b .bar span{color:#55625b;font-size:13px}
+#b .bar button{border:0;border-radius:6px;background:#0b6b45;color:#fff;min-height:44px;padding:0 16px;font-weight:600}#b .bar button:disabled{background:#dfe5e1;color:#66726b}
+#b table{width:100%;border-collapse:collapse}#b th{font-weight:500;font-size:13px;color:#55625b;text-align:left;padding:8px 14px;background:#f3f6f4}
+#b td{border:1px solid #dbe1dd;padding:0;height:52px;width:33.3%}#b td:first-child{padding-left:14px;font-weight:600}
+#b td button{width:100%;height:52px;border:0;background:none;text-align:left;padding:0 14px}
+#b td button.sel{box-shadow:inset 0 0 0 2px #0b6b45;background:#e8f4ee}#b .no{color:#6b5a14}#b .yes{color:#0b6b45;font-weight:600}#b .mt{color:#66726b}
+#b .dock{margin-top:auto;background:#f3f6f4;border-top:1px solid #cdd5d0;padding:12px 14px 14px}
+#b .dock p{margin:0 0 10px;display:flex;justify-content:space-between;gap:10px}#b .dock p b{font-size:20px;font-weight:600}
+#b .keys{grid-template-columns:repeat(4,1fr);gap:6px}#b .keys button,#b .two button{min-height:50px;border:1px solid #cdd5d0;background:#fff;border-radius:6px;font-size:18px}
+#b .keys .go,#b .two .go{background:#0b6b45;color:#fff;border-color:#0b6b45;font-weight:600}#b .keys .go{grid-row:span 2;font-size:16px}#b .go:disabled{opacity:.4}#b .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* 3 */
+#c{background:#1d2b3a;color:#eef3f7;font-family:Figtree,system-ui,sans-serif}
+#c .scr{padding:16px;gap:10px}#c .scr>:first-child{margin-top:auto}
+#c .m{max-width:86%;padding:11px 15px;border-radius:18px;background:#2b3d50;align-self:flex-start}#c .me{background:#ff9f7a;color:#2a1209;align-self:flex-end;font-weight:600}
+#c .card{align-self:stretch;max-width:none;background:#eef3f7;color:#1d2b3a}#c .card b{font-size:34px;line-height:1.1;display:block}#c .card div{display:flex;gap:8px;margin-top:10px}
+#c .card button{flex:1;min-height:52px;border-radius:14px;border:2px solid #1d2b3a;background:none;font-weight:700}#c .card .go{background:#1d2b3a;color:#fff}
+#c .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 8px}#c .chips button{flex:none;min-height:44px;border:1px solid #6d8194;background:none;border-radius:22px;padding:0 15px}
+#c form{display:flex;gap:8px;padding:0 16px 16px}#c input{flex:1;min-height:52px;border-radius:26px;border:0;background:#eef3f7;color:#1d2b3a;padding:0 18px;font-size:17px}#c form button{min-width:72px;border:0;border-radius:26px;background:#ff9f7a;color:#2a1209;font-weight:700}
+/* picks */
+#pick{padding-block:36px 60px}#pick fieldset{border:0;padding:0;margin:24px 0 0}legend{font-weight:700;font-size:19px;padding:0 0 8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.opts button{min-height:52px;border:1px solid var(--line);background:none;border-radius:8px;font-weight:600;padding:6px 10px}.opts button[aria-pressed=true]{background:var(--pick);color:var(--pickink)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.why label{font-weight:600}.why small{display:block;color:var(--soft);font-weight:400;font-size:14px}.why input{width:100%;min-height:48px;margin-top:6px;border:1px solid var(--line);border-radius:8px;background:none;padding:0 12px}
+#save{margin-top:26px;min-height:54px;padding:0 28px;border:0;border-radius:8px;background:var(--pick);color:var(--pickink);font-weight:700}#msg{margin:10px 0 0;min-height:24px}
+.note{color:var(--soft);font-size:14px;margin:18px 0 0;max-width:70ch}
+</style></head><body>
+<header><h1>Same job, three designs</h1>
+<p>Do this short job in each one. Trust your first reaction. All cattle are made up.</p>
+<ul class="job"><li>0017: 348.5 kg, vaccinated</li><li>17: 312 kg, skip the vaccination</li><li>Then finish</li></ul></header>
+<nav id="tabs" aria-label="Designs"></nav>
+<main id="phones">
+<section class="slot on"><h3>1. One step at a time</h3><div class="phone" id="a"></div></section>
+<section class="slot"><h3>2. Everything on one sheet</h3><div class="phone" id="b"></div></section>
+<section class="slot"><h3>3. Just tell it</h3><div class="phone" id="c"></div></section>
+</main>
+<section id="pick"><h2>What does your gut say?</h2>
+<fieldset><legend>Which would you rather work with?</legend><div class="opts" id="use"></div></fieldset>
+<fieldset><legend>Which one looks best?</legend><div class="opts" id="look"></div></fieldset>
+<fieldset><legend>Why? A few words is plenty</legend><div class="why" id="why"></div></fieldset>
+<button id="save">Save my picks</button><p id="msg" role="status"></p>
+<p class="note">Time runs from your first tap to Finish. The second and third tries are usually faster because you know the job by then, so treat the times as a hint.</p></section>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const names={a:'1. One step',b:'2. One sheet',c:'3. Tell it'},goal={'0017':{kg:348.5,v:'yes'},'17':{kg:312,v:'skip'}};
+let ans={use:'',look:'',why:{a:'',b:'',c:''},runs:{}},touched=false;
+const fresh=()=>({'0017':{kg:null,v:''},'17':{kg:null,v:''},'0042':{kg:296,v:'yes'}});
+const done=r=>r.kg!=null&&r.v,vt=v=>v=='yes'?'Vaccinated':v=='skip'?'Skipped':'';
+const okKg=s=>/^\d{1,4}(\.\d)?$/.test(s)&&+s>0;
+const press=(s,k)=>k=='del'?s.slice(0,-1):k=='.'?(s&&!s.includes('.')?s+'.':s):/\.\d$/.test(s)||s.length>5?s:s+k;
+const keyBtns=ks=>ks.map(k=>`<button data-k="${k}" ${k=='del'?'aria-label="Delete"':''}>${k=='del'?'⌫':k}</button>`).join('');
+function proto(id,draw,act){const el=$(id),S={};let t0,taps,lock=0;
+ const reset=()=>{for(const k in S)delete S[k];S.r=fresh();t0=0;taps=0;paint()};
+ const paint=()=>{lock=Date.now();if(S.end){const e=S.end;el.innerHTML=`<div class="end"><b>${e.sec} seconds</b><p>${e.taps} taps. ${e.wrong?e.wrong+(e.wrong==1?' entry does':' entries do')+' not match the job.':'Everything matches the job.'}</p><button data-again>Try it again</button></div>`}else draw(el,S)};
+ const finish=()=>{let wrong=0;for(const t in goal)for(const f in goal[t])if(S.r[t][f]!==goal[t][f])wrong++;S.end={sec:Math.round((Date.now()-t0)/1000),taps,wrong};ans.runs[id]=S.end;touched=true;why();paint()};
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||b.type=='submit'&&b.form)return;if(!t0)t0=Date.now();taps++;if('again'in b.dataset)return reset();if(!('k'in b.dataset)&&Date.now()-lock<300)return;act(b.dataset,S,paint,finish)});
+ el.addEventListener('submit',e=>{e.preventDefault();if(!t0)t0=Date.now();taps++;act({say:el.querySelector('input').value},S,paint,finish)});
+ el.addEventListener('focusin',e=>{if(e.target.tagName=='INPUT'&&!t0)t0=Date.now()});reset()}
+/* 1 */
+proto('a',(el,S)=>{const r=S.r,open=Object.keys(r).filter(t=>!done(r[t])),fin=Object.keys(r).filter(t=>done(r[t]));let h;
+ if(!S.tag)h=`<h4>${open.length?'Which one is in the crush?':'All cattle are done'}</h4>`+open.map(t=>`<button class="tag" data-tag="${t}">${t}<small>${t=='17'?'Angus heifer':'Bonsmara cow'}</small></button>`).join('')+(open.length?'':'<button class="big" data-fin>Finish session</button>')+fin.map(t=>`<button class="ok" data-tag="${t}"><span>${t}</span><span>${r[t].kg} kg, ${vt(r[t].v).toLowerCase()}</span></button>`).join('');
+ else if(S.step=='kg')h=`<div class="top"><span>${S.tag}</span><button data-back>Back</button></div><div class="val">${S.s||'0'} <small>kg</small></div><div class="keys">${keyBtns([1,2,3,4,5,6,7,8,9,'.',0,'del'])}</div><button class="big" data-save ${okKg(S.s)?'':'disabled'}>${okKg(S.s)?`Save ${+S.s} kg`:'Type the weight'}</button>`;
+ else h=`<div class="top"><span>${S.tag}</span><button data-back>Back</button></div><h4>${r[S.tag].kg} kg saved</h4><h4 style="margin:auto 0;font-size:54px">Vaccinate ${S.tag}?</h4><button class="big" style="min-height:120px" data-v="yes">Yes, dose given</button><button class="big line" data-v="skip">Skip this one</button>`;
+ el.innerHTML=`<div class="scr">${h}</div>`},
+ (d,S,paint,fin)=>{if('fin'in d)return fin();if(d.tag){S.tag=d.tag;S.step='kg';S.s=S.r[d.tag].kg==null?'':String(S.r[d.tag].kg)}else if('back'in d){if(S.step=='v')S.step='kg';else S.tag=''}else if(d.k)S.s=press(S.s,d.k);else if('save'in d){S.r[S.tag].kg=+S.s;S.step='v'}else if(d.v){S.r[S.tag].v=d.v;S.tag=''}paint()});
+/* 2 */
+proto('b',(el,S)=>{const r=S.r,ts=Object.keys(r),n=ts.filter(t=>done(r[t])).length;if(S.sel===undefined){S.sel='0017|kg';S.s=''}const [t,f]=(S.sel||'').split('|');
+ el.innerHTML=`<div class="bar"><div><b>Ridge camp</b><span>${n} of ${ts.length} cattle done</span></div><button data-fin ${n<ts.length?'disabled':''}>Finish</button></div><div class="scr"><table><thead><tr><th>Tag</th><th>Weight</th><th>Vaccine</th></tr></thead><tbody>${ts.map(x=>`<tr><td>${x}</td><td><button data-sel="${x}|kg" class="${S.sel==x+'|kg'?'sel':''}">${r[x].kg==null?'<span class="mt">Enter kg</span>':r[x].kg+' kg'}</button></td><td><button data-sel="${x}|v" class="${S.sel==x+'|v'?'sel':''}">${r[x].v?`<span class="${r[x].v=='yes'?'yes':'no'}">${r[x].v=='yes'?'✓ Given':'Skipped'}</span>`:'<span class="mt">Not yet</span>'}</button></td></tr>`).join('')}</tbody></table>${!t?'':f=='kg'?`<div class="dock"><p><span>Weight for ${t}</span><b>${S.s||'0'} kg</b></p><div class="keys">${keyBtns([1,2,3,'del',4,5,6,'.',7,8,9])}<button class="go" data-save ${okKg(S.s)?'':'disabled'}>Save</button><button data-k="0" style="grid-column:span 3">0</button></div></div>`:`<div class="dock"><p><span>Vaccine for ${t}</span><span>Sample, batch 007</span></p><div class="two"><button data-v="skip">Skip</button><button class="go" data-v="yes">Dose given</button></div></div>`}</div>`},
+ (d,S,paint,fin)=>{if('fin'in d)return fin();const go=s=>{S.sel=s;const [t,f]=s.split('|');S.s=f=='kg'&&S.r[t].kg!=null?String(S.r[t].kg):''},[t,f]=(S.sel||'').split('|');if(d.sel)go(d.sel);else if(d.k)S.s=press(S.s,d.k);else{if('save'in d)S.r[t].kg=+S.s;if(d.v)S.r[t].v=d.v;let nx='';if(f=='kg'&&!S.r[t].v)nx=t+'|v';else for(const x in S.r){if(S.r[x].kg==null){nx=x+'|kg';break}if(!S.r[x].v){nx=x+'|v';break}}go(nx)}paint()});
+/* 3 */
+proto('c',(el,S)=>{const r=S.r;S.log??=[{x:'Ridge camp is open. 0042 is done. Tell me a tag, the weight, and whether you vaccinated.'}];const open=Object.keys(r).filter(t=>!done(r[t]));
+ const chips=S.p?[]:!open.length?['Finish']:S.cur&&!done(r[S.cur])&&r[S.cur].kg!=null?['Vaccinated','Skip vaccination']:['What is left?',...open.map(t=>t+' ')];
+ el.innerHTML=`<div class="scr">${S.log.map(m=>`<div class="m ${m.me?'me':''}">${esc(m.x)}</div>`).join('')}${S.p?`<div class="m card"><b>${S.p.t}</b>${[S.p.kg!=null?S.p.kg+' kg':'',vt(S.p.v)].filter(Boolean).join(', ')}<div><button data-no>Change</button><button class="go" data-yes>Correct, save</button></div></div>`:''}</div><div class="chips">${chips.map(c=>`<button data-chip="${c}">${c}</button>`).join('')}</div><form><input id="say" aria-label="Tell StockMan" placeholder="0017 348.5 vaccinated" autocomplete="off" value="${esc(S.draft||'')}"><button>Send</button></form>`;
+ const s=el.querySelector('.scr');s.scrollTop=s.scrollHeight;if(S.foc){const i=el.querySelector('input');i.focus({preventScroll:true});i.setSelectionRange(99,99)}S.foc=0;S.draft=''},
+ (d,S,paint,fin)=>{const r=S.r,say=x=>S.log.push({x}),left=()=>{const o=Object.keys(r).filter(t=>!done(r[t]));return o.length?'Still to do: '+o.map(t=>t+(r[t].kg==null?'':' (vaccine)')).join(' and ')+'.':'All cattle are done. Say finish when you are ready.'};
+ if('no'in d){S.draft=S.p.t+' ';S.p=null;S.foc=1;say('Not saved. Tell me again.');return paint()}
+ if('yes'in d){const p=S.p;if(p.kg!=null)r[p.t].kg=p.kg;if(p.v)r[p.t].v=p.v;S.cur=p.t;S.p=null;say('Saved. '+(done(r[p.t])?left():r[p.t].kg==null?'What does '+p.t+' weigh?':'Did you vaccinate '+p.t+'?'));return paint()}
+ if(d.chip&&/^\d+ $/.test(d.chip)){S.draft=d.chip;S.foc=1;return paint()}
+ const x=(d.chip||d.say||'').trim();if(!x)return;S.log.push({x,me:1});S.p=null;if(d.say)S.foc=1;const l=x.toLowerCase().replace(/(\d),(\d)/g,'$1.$2');
+ if(/finish|klaar/.test(l)){if(Object.values(r).every(done))return fin();say('Not yet. '+left());return paint()}
+ if(/left|oor/.test(l)){say(left());return paint()}
+ const nums=l.match(/\d+(\.\d+)?/g)||[],tag=nums.find(n=>n in r),t=tag||(S.cur&&!done(r[S.cur])?S.cur:'');let rest=nums.slice();if(tag)rest.splice(rest.indexOf(tag),1);
+ const v=/skip|not vacc|no vacc|nie/.test(l)?'skip':/vacc|dose|inge/.test(l)?'yes':'';const kg=rest.length==1&&okKg(rest[0])?+rest[0]:null;
+ if(!t)say(nums.length?'I do not have that tag here. Which animal is it?':'Which tag?');else if(rest.length>1||rest.length&&kg==null)say('I did not get the weight for '+t+'. Say it again?');else if(kg==null&&!v){S.cur=t;say(r[t].kg==null?'What does '+t+' weigh?':'Did you vaccinate '+t+'?')}else S.p={t,kg,v};paint()});
+/* picks */
+const pickRow=(k,none)=>{$(k).innerHTML=[...Object.entries(names),['none',none]].map(([v,n])=>`<button id="${k}-${v}" data-v="${v}" aria-pressed="${ans[k]==v}">${n}</button>`).join('')};
+function why(){for(const k in names){const s=$('t-'+k),r=ans.runs[k];if(s)s.textContent=r?`${r.sec} seconds, ${r.taps} taps, ${r.wrong||'no'} mistake${r.wrong==1?'':'s'}`:'Not tried yet'}}
+$('why').innerHTML=Object.entries(names).map(([k,n])=>`<label for="w-${k}">${n}<small id="t-${k}"></small><input id="w-${k}" maxlength="300" placeholder="Too busy, easy to follow..."></label>`).join('');
+const show=()=>{pickRow('use','None of them');pickRow('look','None of them');for(const k in names)$('w-'+k).value=ans.why[k]||'';why()};
+const keep=()=>{touched=true;try{localStorage.setItem('taste-r1',JSON.stringify(ans))}catch{}};
+const load=d=>{if(d&&d.why)ans={use:d.use||'',look:d.look||'',why:{...ans.why,...d.why},runs:{...d.runs}}};
+for(const k of['use','look'])$(k).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ans[k]=b.dataset.v;for(const x of $(k).children)x.setAttribute('aria-pressed',x==b);keep()});
+$('why').addEventListener('input',e=>{ans.why[e.target.id.slice(2)]=e.target.value;keep()});
+const tabs=[...document.querySelectorAll('.slot')];$('tabs').innerHTML=['1. One step','2. One sheet','3. Tell it'].map((n,i)=>`<button id="tab${i}" aria-pressed="${!i}">${n}</button>`).join('')+'<p>0017: 348.5 kg, vaccinated. 17: 312 kg, skip. Finish.</p>';
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=[...$('tabs').children].indexOf(b);tabs.forEach((s,j)=>{s.classList.toggle('on',i==j);$('tab'+j).setAttribute('aria-pressed',i==j)});$('tabs').scrollIntoView({block:'start'})});
+try{load(JSON.parse(localStorage.getItem('taste-r1')))}catch{}
+show();
+const dbp=(async()=>{try{return await claude.use('db')}catch{return null}})();
+dbp.then(async db=>{if(!db)return;try{const s=await db.doc('rounds/r1').get();if(s.exists&&!touched){load(s.data());show();$('msg').textContent='Your saved picks are loaded.'}}catch{}});
+$('save').addEventListener('click',async()=>{const m=$('msg');if(!ans.use||!ans.look){m.textContent='Pick one for each question first.';return}m.textContent='Saving...';
+ const db=await Promise.race([dbp,new Promise(r=>setTimeout(()=>r(null),10000))]);
+ try{if(!db)throw 0;await db.doc('rounds/r1').set({...JSON.parse(JSON.stringify(ans)),at:new Date().toISOString()});m.textContent='Saved. Tell Claude you are done.'}catch{m.textContent='Could not save here. Tell Claude your picks in the chat instead.'}});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>ans);hot?.ready?.(d=>{if(d&&d.why){load(d);show()}});
+}</script></body></html>
