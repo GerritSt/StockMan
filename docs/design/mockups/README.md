@@ -18,3 +18,7 @@ Open [alpha-session.html](alpha-session.html) locally to try the [two-animal des
 The bar below the phone has **Phone Back** and **Fail next save**. Save 9999 kg for 0017 and correct it to 348.5. Open **Edit** in the session, remove an activity that has a result and add another. Finish the session from Review, then try Print, Excel and Word. Or discard it. Start another session with last month as the expiry date to see the expired bottle warning.
 
 For the original Alpha rehearsal select just Weigh and Vaccinate. See the [expected four rows](../brief.md#known-answers-for-one-rehearsal).
+
+## Common farm jobs
+
+Open [common-activities.html](common-activities.html) to try 17 jobs with invented cattle. Reloading starts over. The [draft design](../common-activities.md) explains the choices.

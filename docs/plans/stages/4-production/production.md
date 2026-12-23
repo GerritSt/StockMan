@@ -32,14 +32,14 @@ Everything Beta does. Sign-up, backup, access, deletion and support moved to Bet
 **Agreed by Gerrit on 22 December 2026**, from the [activity list](https://github.com/GerritSt/StockMan/blob/development/docs/research/livestock-activities.md). This sets the scope and does not approve building.
 
 - **From Beta:** all its activities, including [deaths and sales](../3-beta/beta.md#activities).
-- **New:** treat a sick or injured animal, and check pregnancy. Each needs a follow-up date the farmer can rely on.
-- **First after launch:** births, purchases, theft or loss, tagging or branding, moves, sorting into groups and weaning. Until then new calves and moves still come from the spreadsheet.
+- **No new job.** On 23 December 2026 Gerrit moved treating and pregnancy checks to the field MVP.
+- **First after launch:** weaning and branding. Births, purchases, moves, new tags and missing animals are already in the field MVP.
 - **Later:** the rest of the list, when a farmer asks for it.
-- **Already agreed for the product:** [group movements](../../../adr/0004-group-movements.md) follow with moves. [Family trees](../../../adr/0005-cattle-parentage.md) have no decided stage. The proposal is that they need not delay the launch.
+- **Already agreed for the product:** [group movements](../../../adr/0004-group-movements.md) come with moves in the field MVP. [Family trees](../../../adr/0005-cattle-parentage.md) have no decided stage. The proposal is that they need not delay the launch.
 
 ## What it leaves out of the first release
 
-Births, purchases and moves come after launch. Wider livestock modules, forecasting and connections to scales or readers stay on the [later list](../../product-experience.md#nice-to-haves).
+Weaning and branding come after launch. Wider livestock modules, forecasting and connections to scales or readers stay on the [later list](../../product-experience.md#nice-to-haves).
 
 ## Before it starts
 
