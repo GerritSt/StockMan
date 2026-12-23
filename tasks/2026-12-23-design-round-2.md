@@ -10,6 +10,6 @@ from: Gerrit asked on 23 December 2026 to use design rounds on the Alpha screens
 
 Gerrit's reworked Alpha screens are not yet the experience he has in mind. Let him try three different ways to record the same session, then build the design from his picks. Design only. No app code and no change to the Alpha checks.
 
-**Progress:** Gerrit gave his [round 2 picks](../docs/design/rounds/2026-12-23-record-a-session/README.md#result). One design that joins them is ready for him to try in [round 3](../docs/design/rounds/2026-12-23-herd-book-joined/README.md).
+**Progress:** Gerrit gave his [round 2 picks](../docs/design/rounds/2026-12-23-record-a-session/README.md#result). [Round 3](../docs/design/rounds/2026-12-23-herd-book-joined/README.md#result) joined them and is not yet what he has in mind. [Round 4](../docs/design/rounds/2026-12-23-opens-in-the-list/README.md) opens the animal in the list and is ready for him to try.
 
-**Next:** record his view of round 3 and change the parts he marks. Once he agrees, write the design into the brief.
+**Next:** record his view of round 4 and change the parts he marks. Once he agrees, write the design into the brief.

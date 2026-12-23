@@ -1,6 +1,6 @@
 ---
 title: Round 3 · The herd book, joined
-summary: One working design that joins Gerrit's round 2 picks, with checks against wrong entries, waiting for his view.
+summary: One working design that joins Gerrit's round 2 picks, with checks against wrong entries, and his view of it.
 status: draft
 share: false
 updated: 2026-12-23
@@ -8,7 +8,7 @@ updated: 2026-12-23
 
 # The herd book, joined
 
-**Built 23 December 2026. Waiting for Gerrit's view.** It joins his [round 2 picks](../2026-12-23-record-a-session/README.md#result). It is not an agreed design and changes nothing in the Alpha build in Test.
+**Built and reviewed 23 December 2026. Not yet what Gerrit has in mind.** It joins his [round 2 picks](../2026-12-23-record-a-session/README.md#result). It is not an agreed design and changes nothing in the Alpha build in Test.
 
 Open [index.html](index.html) in a browser to try it. All cattle are made up. The job is the same as in round 2, now in a camp of 24.
 
@@ -36,7 +36,24 @@ The expected weights and the limit of 12% are examples, not agreed values. Showi
 
 ## Result
 
-No view yet.
+Gerrit did the job on 23 December 2026 in 157 seconds with 57 taps. How close is it to what he has in mind? **Not yet.**
+
+| Part | His mark |
+| --- | --- |
+| Opening page | Change |
+| Herd book | Good |
+| Animal page | Change |
+| Adding the weight | Not marked |
+| Dose | Change |
+| Finishing | Good |
+
+**His own taste:** “The feel is getting close, but I think I am envisioning expanding cards with simple but powerfull detail when clicking on a list item, maybe a popup or something that could be the point of doing the activity, so that you don't have to process entire new information each time. The opening page structure feels much better, feel and look that is not yet ready”
+
+**For farmers:** “Currently the change from list to cattle card is not good, it is to different pages and your mind needs to take in the new content and process it for each cattle. Also I don't think farmer will enjoy this very animated images, it is to fake feeling, maybe they can add images of their own for the cattle and we can make a small estimate of how it can look, but the animated images might blurr and take away the professional feel.”
+
+**What his run showed:** he saved 0017 at 342 kg, the expected weight on the page, where the job said 348.5 kg. We do not know why. It is one run, but it is the mistake this page warned about: an expected weight can be saved without reading the scale. He also finished with the weight and dose of 17 not done.
+
+**What came of it:** [round 4](../2026-12-23-opens-in-the-list/README.md).
 
 ## What was checked
 
