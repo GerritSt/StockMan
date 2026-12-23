@@ -44,7 +44,7 @@ Gerrit asked to keep his own taste apart from what works best for farmers, so th
 
 **Times and mistakes.** He finished the job once in versions 2 and 3 and twice in version 1. No run matched the job completely: 4 of 4 entries differed in versions 1 and 3, and 2 of 4 in version 2. He was exploring, and the runs lasted up to 18 minutes, so they say nothing about speed. The page did not save which entries differed.
 
-**What came of it:** one design that joins the three, for him to try in round 3.
+**What came of it:** one design that joins the three, in [round 3](../2026-12-23-herd-book-joined/README.md).
 
 ## What was checked
 

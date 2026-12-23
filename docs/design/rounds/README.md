@@ -14,6 +14,7 @@ For a new screen or flow Gerrit tries three working versions with the same featu
 | --- | --- | --- |
 | [22 December 2026](2026-12-22-weigh-and-vaccinate/README.md) | Weigh and vaccinate two cattle | None to work with, the one sheet looks best. Next version left for now |
 | [23 December 2026](2026-12-23-record-a-session/README.md) | Open a session, record two cattle and finish | He would rather work with next in line, likes the look of herd cards and finds the herd book best for farmers |
+| [23 December 2026, round 3](2026-12-23-herd-book-joined/README.md) | The same job in one design that joins the picks | Waiting for his view |
 
 ## Save a round
 
