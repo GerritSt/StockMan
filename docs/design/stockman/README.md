@@ -110,7 +110,7 @@ Nothing has to be dropped. These work in the app today and are not drawn in this
 
 | Function | Suggestion |
 | --- | --- |
-| **More than two jobs in a session** | Two columns fit beside the name. With three or four jobs, leave out the breed. Beyond that, show 2 of 5 done. **This needs drawing first,** because the 17 jobs depend on it. |
+| **More than two jobs in a session** | Two columns fit beside the name. With three or four jobs, leave out the breed. Beyond that, show 2 of 5 done. The 17 jobs depend on this. [Round 6](../rounds/2026-12-23-four-jobs/README.md) shows three ways. |
 | Custom activities | A short label as the column heading, and their fields on the card |
 | Choosing a farm or camp | Tap the farm name on the opening page |
 | Reaching My herd once the opening page comes first | Tap the farm photo, or keep My herd as a button at the bottom |

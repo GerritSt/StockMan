@@ -12,4 +12,4 @@ Gerrit's reworked Alpha screens are not yet the experience he has in mind. Let h
 
 **Progress:** Gerrit gave his [round 2 picks](../docs/design/rounds/2026-12-23-record-a-session/README.md#result). [Round 3](../docs/design/rounds/2026-12-23-herd-book-joined/README.md#result) joined them and is not yet what he has in mind. [Round 4](../docs/design/rounds/2026-12-23-opens-in-the-list/README.md#result) is close, and he picked the popup. [Round 5](../docs/design/rounds/2026-12-23-one-popup/README.md#result) made his changes. With his last tweaks it is saved as [the StockMan design](../docs/design/stockman/README.md).
 
-**Next:** Gerrit chose the first farm version for it. Then draw a session with more than two jobs and settle the differences listed on the design page.
+**Next:** Gerrit chose the first farm version for it. [Round 6](../docs/design/rounds/2026-12-23-four-jobs/README.md) shows three ways to list four jobs. Record his picks, then settle the differences listed on the design page.
