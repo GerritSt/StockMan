@@ -39,4 +39,5 @@ node_modules/
 *.png
 # Screenshots of design rounds are kept
 !docs/design/rounds/**/*.png
+!docs/design/stockman/**/*.png
 GUIs/

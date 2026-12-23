@@ -16,7 +16,7 @@ For a new screen or flow Gerrit tries three working versions with the same featu
 | [23 December 2026](2026-12-23-record-a-session/README.md) | Open a session, record two cattle and finish | He would rather work with next in line, likes the look of herd cards and finds the herd book best for farmers |
 | [23 December 2026, round 3](2026-12-23-herd-book-joined/README.md) | The same job in one design that joins the picks | Not yet. The herd book and finishing are good. An animal should open without leaving the list, and the drawn cattle feel fake |
 | [23 December 2026, round 4](2026-12-23-opens-in-the-list/README.md) | The same job, with the animal opening in the list or as a popup | Close. He picked the popup and the opening page with a photo. The weight and dose need small changes |
-| [23 December 2026, round 5](2026-12-23-one-popup/README.md) | The same job with a dose confirmation, reasons for skipping and changing, and smoother movement | Waiting for his view |
+| [23 December 2026, round 5](2026-12-23-one-popup/README.md) | The same job with a dose confirmation, reasons for skipping and changing, and smoother movement | “Pretty good for my taste and feel.” Tweaked and saved as [the StockMan design](../stockman/README.md) |
 
 ## Save a round
 

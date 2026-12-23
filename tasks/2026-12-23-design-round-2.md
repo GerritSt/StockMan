@@ -10,6 +10,6 @@ from: Gerrit asked on 23 December 2026 to use design rounds on the Alpha screens
 
 Gerrit's reworked Alpha screens are not yet the experience he has in mind. Let him try three different ways to record the same session, then build the design from his picks. Design only. No app code and no change to the Alpha checks.
 
-**Progress:** Gerrit gave his [round 2 picks](../docs/design/rounds/2026-12-23-record-a-session/README.md#result). [Round 3](../docs/design/rounds/2026-12-23-herd-book-joined/README.md#result) joined them and is not yet what he has in mind. [Round 4](../docs/design/rounds/2026-12-23-opens-in-the-list/README.md#result) is close, and he picked the popup. [Round 5](../docs/design/rounds/2026-12-23-one-popup/README.md) makes his changes and is ready for him to try.
+**Progress:** Gerrit gave his [round 2 picks](../docs/design/rounds/2026-12-23-record-a-session/README.md#result). [Round 3](../docs/design/rounds/2026-12-23-herd-book-joined/README.md#result) joined them and is not yet what he has in mind. [Round 4](../docs/design/rounds/2026-12-23-opens-in-the-list/README.md#result) is close, and he picked the popup. [Round 5](../docs/design/rounds/2026-12-23-one-popup/README.md#result) made his changes. With his last tweaks it is saved as [the StockMan design](../docs/design/stockman/README.md).
 
-**Next:** record his view of round 5 and change the parts he marks. Once he agrees, write the design into the brief.
+**Next:** Gerrit decides which stage builds it. Then draw a session with more than two jobs and settle the differences listed on the design page.

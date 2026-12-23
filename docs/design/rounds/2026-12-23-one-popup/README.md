@@ -1,6 +1,6 @@
 ---
 title: Round 5 · One popup, with reasons
-summary: The popup Gerrit picked, with a dose confirmation, a reason for every skip and change, and smoother movement, waiting for his view.
+summary: The popup Gerrit picked, with a dose confirmation, a reason for every skip and change, and smoother movement, and his view of it.
 status: draft
 share: false
 updated: 2026-12-23
@@ -8,7 +8,7 @@ updated: 2026-12-23
 
 # One popup, with reasons
 
-**Built 23 December 2026. Waiting for Gerrit's view.** It answers his [view of round 4](../2026-12-23-opens-in-the-list/README.md#result). It is not an agreed design and changes nothing in the Alpha build in Test.
+**Built and reviewed 23 December 2026. Gerrit asked for a few tweaks and then to save it.** It answers his [view of round 4](../2026-12-23-opens-in-the-list/README.md#result). It is not an agreed design and changes nothing in the Alpha build in Test.
 
 Open [index.html](index.html) in a browser to try it. All cattle are made up. The job is the same, with one correction added at the end.
 
@@ -34,7 +34,25 @@ Screens: [popup and dose confirmation](1-popup-and-dose.png), [reasons](2-reason
 
 ## Result
 
-No view yet.
+How close is it to what he has in mind? **Close.** The movement feels **right**.
+
+| Part | His mark |
+| --- | --- |
+| Opening page | Good |
+| Herd book | Good |
+| Opening an animal | Good |
+| Adding the weight | Change |
+| Confirming the dose | Good |
+| Asking for a reason | Change |
+| Finishing | Good |
+
+**His own taste:** “This is pretty good for my taste and feel. Just some minor bugs and details that could be stort out when we actually build. on the finishing page the buttons don't seem to be correctly highlighted. We want the attention on going back home and secondary attention on exporting the results. Animation needed when going between all and todo lists. Pointer on the weighing text box doesn't allign with the 0.0, maybe just remove the pointer and the weight should open on the 0.0.”
+
+**For farmers:** “Maybe some sorting ability in the list, simple taps on the column headings.”
+
+He finished twice, in 195 seconds with 39 taps and in 87 seconds with 21 taps. Neither run matched the job exactly. In the first, 17 got 310 kg and a dose instead of 312 kg and a skip. In the second, 0017 was skipped with his own reason and 17 got 320 kg. We do not know whether that was on purpose.
+
+**What came of it:** he asked to apply the tweaks and save it as [the StockMan design](../../stockman/README.md).
 
 ## What was checked
 
