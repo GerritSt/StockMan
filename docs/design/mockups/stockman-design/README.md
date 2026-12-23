@@ -110,8 +110,7 @@ Deworm, treat, dip, sell and death end with the bottom sheet, like a dose.
 
 | Step | What he can try | Jobs it covers |
 | --- | --- | --- |
-| Now | [The columns with a job filter, for 4 and 7 jobs](../2026-12-23-many-jobs/README.md). His pick is needed first, because the next step uses it. | |
-| 1 · A whole session | Start it, choose camp, jobs and cattle, check the bottle, record and finish | Weigh, vaccinate, ear tags, condition, pregnancy, inspect, deworm |
+| 1 · A whole session | [Ready to try](../2026-12-23-whole-session/README.md): start it, choose camp, jobs and cattle, check the bottle, record and finish | Weigh, vaccinate, ear tags, condition, pregnancy, inspect, deworm |
 | 2 · One animal, any time | Find an animal in the herd list, see its card and record something outside a session | Treat, death, missing, new tag |
 | 3 · Cattle in and out | Add, buy and sell without changing the wrong animal | Birth, buy, sell |
 | 4 · Whole groups | Record many cattle at once and see the numbers before saving | Move, dip, count |
@@ -125,7 +124,7 @@ Nothing has to be dropped. These work in the app today and are not drawn in this
 
 | Function | Suggestion |
 | --- | --- |
-| **More than two jobs in a session** | Two columns fit beside the name. With three or four jobs, leave out the breed. Beyond that, show 2 of 5 done. The 17 jobs depend on this. He picked the columns in [round 6](../2026-12-23-four-jobs/README.md), and [round 7](../2026-12-23-many-jobs/README.md) shows two ways to fit up to seven jobs. |
+| **More than two jobs in a session** | Two columns fit beside the name. With three or four jobs, leave out the breed. Beyond that, show 2 of 5 done. The 17 jobs depend on this. He picked the columns in [round 6](../2026-12-23-four-jobs/README.md), and in [round 7](../2026-12-23-many-jobs/README.md) the table that slides sideways under a fixed tag column. The saved page here still shows two jobs. |
 | Custom activities | A short label as the column heading, and their fields on the card |
 | Choosing a farm or camp | Tap the farm name on the opening page |
 | Reaching My herd once the opening page comes first | Tap the farm photo, or keep My herd as a button at the bottom |
@@ -136,7 +135,7 @@ Nothing has to be dropped. These work in the app today and are not drawn in this
 | Selecting several cattle to delete | Hold a row, as now. A sale or death should replace most deleting. |
 | Weights with up to three decimals | The study allows one. Keep what the app accepts. |
 
-The agreed designs for editing and discarding an open session, the expired bottle and a failed save are not redrawn here either. They still count.
+The agreed designs for editing and discarding an open session, the expired bottle and a failed save are not in this saved page. Editing, discarding and the expired bottle are drawn in [round 8](../2026-12-23-whole-session/README.md).
 
 ## To settle before building
 
@@ -144,7 +143,7 @@ Here the study differs from something already agreed. The agreed rule stands unt
 
 | Agreed earlier | In this design | Recommendation |
 | --- | --- | --- |
-| Finish only when every job is done or skipped. The app refuses it otherwise. | Finishes with cattle not done and lists them | Keep the rule, and offer to skip the rest with one reason |
+| Finish only when every job is done or skipped. The app refuses it otherwise. | Finishes with cattle not done and lists them | Keep the rule, and offer to skip the rest with one reason, as in [round 8](../2026-12-23-whole-session/README.md) |
 | Leaving with a typed weight asks first | Closes and says it was not saved | Keep the rule |
 | A dose ticked by mistake becomes a skip with a reason | Goes back to not done | Take the new one, because the animal still needs its dose |
 | Cattle still to do come first | Tag order, with To do and sorting | Take the new one |

@@ -18,7 +18,8 @@ For a new screen or flow Gerrit tries working versions with the same features an
 | [23 December 2026, round 4](2026-12-23-opens-in-the-list/README.md) | The same job, with the animal opening in the list or as a popup | Close. He picked the popup and the opening page with a photo. The weight and dose need small changes |
 | [23 December 2026, round 5](2026-12-23-one-popup/README.md) | The same job with a dose confirmation, reasons for skipping and changing, and smoother movement | “Pretty good for my taste and feel.” Tweaked and saved as [the StockMan design](stockman-design/README.md) |
 | [23 December 2026, round 6](2026-12-23-four-jobs/README.md) | A session with four jobs: weigh, ear tags, condition and vaccinate | Columns to work with and for farmers, What is left for looks. He asked for another iteration. |
-| [23 December 2026, round 7](2026-12-23-many-jobs/README.md) | The columns with a job filter, for 4 and 7 jobs | Waiting for his picks |
+| [23 December 2026, round 7](2026-12-23-many-jobs/README.md) | The columns with a job filter, for 4 and 7 jobs | Slide sideways on all three questions, with smaller columns and headings that filter at once and together |
+| [23 December 2026, round 8](2026-12-23-whole-session/README.md) | A whole session, from choosing the camp to finishing | Waiting for his view |
 
 ## Save a design and its feedback
 

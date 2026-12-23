@@ -8,7 +8,7 @@ updated: 2026-12-23
 
 # Many jobs in one session
 
-**Built 23 December 2026. Waiting for Gerrit's picks.** He picked the columns in [round 6](../2026-12-23-four-jobs/README.md) and asked for another iteration. Design only, no build approval.
+**Built and reviewed on 23 December 2026. Gerrit picked Slide sideways on all three questions.** His notes are in [the whole session](../2026-12-23-whole-session/README.md). He picked the columns in [round 6](../2026-12-23-four-jobs/README.md) and asked for another iteration. Design only, no build approval.
 
 Open [index.html](index.html) in a browser. Switch between the versions, and between 4 and 7 jobs. All cattle are made up.
 
@@ -47,7 +47,15 @@ The due month after Pregnant, the body part and note after Check again, and the 
 
 ## Result
 
-No picks yet.
+| Question | His pick |
+| --- | --- |
+| Rather work with | 1 · Slide sideways |
+| Looks best | 1 · Slide sideways |
+| Best for farmers | 1 · Slide sideways |
+
+**His words.** “The slide sideways feels much better. Maybe the columns sizing can be made a bit smaller when more jobs are added. The intial click on a new column should not simply select that column but rather immediatly adjust the filtering. Also filtering should allow filtering of multiple columns”
+
+He left the farmers' note empty, and no finished run was saved.
 
 ## What was checked
 
