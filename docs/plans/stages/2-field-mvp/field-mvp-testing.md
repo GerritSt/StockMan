@@ -33,7 +33,8 @@ Run the [seven trial stories](../../../product/prd.md) and the first four rows o
 - **Installation.** Verify the package identity, signing and separate backend. Install, then update while work is still waiting to upload.
 - **All 17 jobs.** Record each once. Every number of cattle matches a list kept on paper.
 - **Cattle that come and go.** One birth, purchase, sale and death. Sold and dead animals leave the next list and keep their history. Loading the spreadsheet again neither brings them back nor removes the calf or the purchase.
-- **Groups and camps.** Move Group 1 to another camp. Every animal in it shows the new camp, the other groups do not change and earlier weighings keep the old camp. Leave three behind by giving them another group first. Put two groups in one camp and check that the camp's total is their sum.
+- **Groups and camps.** Move Group 1 to another camp. Every animal in it shows the new camp, the other groups do not change and earlier weighings keep the old camp. Leave three behind by giving them another group first. Put two groups in one camp and check that the camp's total is their sum. Rename a group and check that its cattle, camp and history stay.
+- **First sorting.** Load 100 invented cattle without groups and sort them. Time it. Until the last one is sorted, the groups and **No group yet** add up to 100.
 - **Statistics, when they are added.** With a small list whose answers are worked out by hand, every number matches, also after a correction, a sale and a missing weight. Tapping a number shows exactly those cattle.
 - **Slaughter date.** A sale to an abattoir warns while a treatment's date is still running.
 
@@ -51,7 +52,7 @@ Choose a week with at least one day when the cattle come through the crush. With
 
 | When | What happens |
 | --- | --- |
-| Before | Load the cattle list with each animal's group, set the camp each group is in, and compare the count per group with the register. Agree who writes in the register. |
+| Before | Load the cattle list, [put the cattle into groups](field-mvp.md#putting-the-herd-into-groups-the-first-time), set the camp each group is in, and compare the count per group with the register. Agree who writes in the register. |
 | Crush day | Record one full session. Gerrit watches and stays silent unless a record is at risk. |
 | The other days | They use it for whatever happens. Each evening one of them sends a note, also when nothing went wrong. |
 | Halfway | One update is sent while records wait to upload. |

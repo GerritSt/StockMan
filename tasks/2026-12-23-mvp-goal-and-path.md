@@ -14,6 +14,6 @@ Gerrit chose a business account at both stores on 23 December 2026.
 
 The same day he added statistics to the MVP, after recording is right. Five are proposed.
 
-He also corrected the plan: a group is not a camp. Numbered groups that move between camps are now a feature of their own and part of the first piece of building.
+He also corrected the plan: a group is not a camp. Numbered groups that move between camps are now a feature of their own and part of the first piece of building. The farmer can rename a group, and the herd is sorted into groups once when the farm is set up.
 
 Next: Gerrit reviews the goal and features and settles which business publishes the app. Then the code design and task plan for the field MVP can start.

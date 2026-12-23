@@ -78,16 +78,29 @@ They are built last and must not hold up the farm's week. If recording is ready 
 
 ## Groups and camps
 
-**A group is not a camp.** On 23 December 2026 Gerrit explained that cattle are split into groups, usually numbered 1 to 6, and that the whole group moves between camps. Ignus had asked for this, because his family's farm works this way. It confirms [decision 0004](../../../adr/0004-group-movements.md). The rules below are **proposed** from it.
+**A group is not a camp.** On 23 December 2026 Gerrit explained that cattle are split into groups, usually numbered 1 to 6, and that the whole group moves between camps. Ignus had asked for this, because his family's farm works this way. It confirms [decision 0004](../../../adr/0004-group-movements.md). He answered the first questions the same day. The other rules below are **proposed**.
 
+- **A group starts as Group 1, Group 2 and so on, and the farmer can change its name.** Decided by Gerrit. A new name keeps the same cattle, camp and history.
 - **Every animal is in one group.** Its camp is wherever its group is. Nobody types a camp on an animal.
-- **Each group is in one camp at a time.** Two groups can share a camp.
+- **Each group is in one camp at a time.** Two groups can share a camp. Gerrit assumes this until Ignus confirms it.
 - **Moving a group** changes one thing, the group's camp. The cattle stay in their group.
 - **Moving an animal** means giving it another group. If a few stay behind when a group moves, they first go to another group.
+- **No animal stands apart from its group.** To keep a sick one separate, the farmer makes another group for it. Gerrit assumes this too until Ignus confirms it.
 - **A calf** joins its mother's group. A bought animal gets a group when it is added.
 - **Counting** is done per group. The app says how many should be there.
 - **Sessions start from groups.** Several can be chosen, and the camp is only shown.
 - **History keeps both.** An old weighing still shows the group and camp of that day.
+
+### Putting the herd into groups the first time
+
+Gerrit doesn't think the farm's cattle list shows groups, so 60 to 100 cattle must be sorted once. **Proposed:**
+
+1. **Load the list.** All cattle arrive under **No group yet**, which the herd list shows with its number. If a list does have a group column, use it.
+2. **Make the groups** and set the camp each one is in.
+3. **Fill a group.** Open it, then tick cattle or type one tag after another. Save them together after seeing the number.
+4. **Finish at the crush.** The rest can be done on the first crush day. Searching a tag that has no group yet offers to add it to the group being worked.
+
+Cattle without a group are still in the herd and its total. They have no camp until they get a group. Nothing is guessed from breed, age or sex.
 
 **The app cannot do this yet.** It keeps a camp and a group name on each animal, side by side, so the two can disagree. A group is only a word and has no camp of its own. No screen moves a group, and a session covers one camp. The Alpha test runs that way. The [planned data model](../../../architecture/data-model.md#group-and-camp-history) already keeps groups, who is in them and where they stand as separate records, so building it is part of the first piece of work.
 
@@ -176,8 +189,8 @@ The first farm's week meets [the goal](#the-goal), the repairs are out, and the 
 - Who sets up the farm and may remove the other person? Suggested: the farm's owner, with equal rights for both in everything else.
 - Which phones do they have, and where on the farm is there signal?
 - Which week has a day when the cattle come through the crush?
-- How many groups does the farm have, are they only numbers or also names, and does an animal ever stand apart from its group for a while?
-- Which spreadsheet or book do they use now? Loading a spreadsheet is new work, because the app cannot do it yet. Does it show each animal's group?
+- How many groups does the farm have? Do two groups ever share a camp, and is an animal ever kept apart from its group for a while?
+- Which spreadsheet or book do they use now? Loading a spreadsheet is new work, because the app cannot do it yet. Gerrit doesn't think it shows groups. Can the family write down who is in which group before the week?
 - Which business [publishes the app](mvp-to-stores.md#business-account)?
 - Who are the other testers?
 - Who may correct a weight during a session and after it closes?
