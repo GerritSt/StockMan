@@ -1,32 +1,59 @@
 ---
 title: Stage 2 · What the field MVP is
-summary: One farm completes a real working day while its normal register stays in charge.
+summary: Two people run one farm's cattle work on StockMan for a week, then more testers join.
 status: draft
 share: true
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Stage 2 · Field MVP
 
-**Does the result match a real working day on one farm?** The field MVP is the first time a farmer uses StockMan on real cattle. The founders are there and the farm's normal register stays the official record.
+**Can a family run its cattle work on StockMan for a week?** The field MVP is the first time farmers use StockMan on real cattle. The farm's normal register stays the official record.
 
-**Agreed.** This stage follows Alpha, one person records at a time in a session, and the activities below. On 22 December 2026 Gerrit named Ignus's family farm as the first one and asked that two people there can work together in the app. On 23 December he chose [how](#two-people-one-herd). **Proposed.** Everything else on this page, including the pilot itself.
+## The goal
+
+> For one week, two people on one farm record all their cattle work in StockMan, with or without signal. At the end the cattle and results match the farm's own register, nothing was typed twice, and they want to keep using it.
+
+**Proposed** on 23 December 2026. The week also has to teach us what to repair before other testers join. The end goal is a [Beta on the app stores](mvp-to-stores.md).
+
+**Agreed.** This stage follows Alpha, one person records at a time in a session, and the activities below. On 22 December 2026 Gerrit named Ignus's family farm as the first one and asked that two people there can work together in the app. On 23 December he chose [how](#two-people-one-herd), and set the path: a week on this farm, adjustments, other testers, then the store Beta. **Proposed.** Everything else on this page, including the pilot itself.
 
 ## Who it is for
 
-Ignus's family farm, once the family has agreed to take part. Two people use the app, each on their own phone and with their own sign-in. Either can record at the crush and either can check the result that evening. A list of up to 100 cattle covers it.
+Ignus's family farm, once the family has agreed to take part. Two people use the app, each on their own phone and with their own sign-in. Either can record at the crush and either can check the result that evening. A list of up to 100 cattle covers it. After the week and its repairs, two or three other farms join.
 
-## What it should do
+## Features
 
-1. **Find the right animal** from a list prepared for that farm and camp.
-2. **Record once**, with weighing and vaccination kept separate.
-3. **Catch costly mistakes** before saving, and correct them with a reason afterwards.
-4. **Keep working** through lost signal, a restart and a slow phone.
-5. **Share one herd between two people**, and keep it private to the farm. See [two people, one herd](#two-people-one-herd).
-6. **Show what is left to do** before the cattle leave.
-7. **Finish the spreadsheet** in one agreed layout, with nothing typed twice.
+**Proposed,** except where a link shows the decision. In order of importance.
 
-[Product experience](../../product-experience.md#mvp--one-complete-working-day) tracks each of these against what the app does today.
+### Ready before the first farm's week
+
+| | Feature | Why the week fails without it |
+| --- | --- | --- |
+| 1 | **Nothing is ever lost.** Every record is saved on the phone first, survives a restart and reaches the farm's account later. The account is backed up. | One lost record ends the trust. |
+| 2 | **One herd on two phones.** Two sign-ins, the same cattle and results, [one records and then hands over](#two-people-one-herd). | They work together. |
+| 3 | **Works without signal,** and shows what has not been sent yet. | Camps have poor signal. |
+| 4 | **The herd list and animal card.** Load the farm's spreadsheet once, find a tag, see its history. | Every job starts with the right animal. |
+| 5 | **Sessions in the new design.** List and popup, several jobs, a dose confirmed on its own, corrections with a reason. | This is the work at the crush. |
+| 6 | **[All 17 jobs](#activities).** | Gerrit decided this. Otherwise they go back to paper for part of the week. |
+| 7 | **Finish and share.** Excel, Word or print. | The farm's register is still updated from it. |
+| 8 | **Send a problem.** One button that sends a short note with the app version, never the cattle records. | A week of small annoyances is forgotten by the weekend. |
+
+### Ready before other testers
+
+| | Feature | Why |
+| --- | --- | --- |
+| 9 | **Start without us.** Sign up, set up a farm, invite someone and load cattle. | We are not on their farm. |
+| 10 | **Farms never see each other,** and a removed person loses access. | More than one farm is now in the system. |
+| 11 | **Leave.** Export everything and delete the account. | The stores require deletion, and it is fair. |
+| 12 | **Privacy policy and a way to ask for help.** | Needed for the wider test channels. |
+
+### Can wait
+
+- **For Beta:** animal photos, separate reports for each cattle owner, help pages.
+- **After that:** estimated weights, statistics, weaning and branding pages, reminders sent to the phone, scales and tag readers. See the [later list](../../product-experience.md#nice-to-haves).
+
+[Product experience](../../product-experience.md#mvp--one-complete-working-day) compares the core job with what the app does today.
 
 ## Two people, one herd
 
@@ -88,7 +115,7 @@ Gerrit chose to have all 17 jobs ready before the farm starts, knowing that it s
 
 ## What it leaves out
 
-Two people recording in the same session at the same moment, store release, billing, full breeding management, forecasts, scales and readers, and moving the farm's whole register into StockMan. See the [trial boundaries](../../../product/prd.md#trial-boundaries).
+Two people recording in the same session at the same moment, a public store release, billing, full breeding management, forecasts, scales and readers, and moving the farm's whole register into StockMan. See the [trial boundaries](../../../product/prd.md#trial-boundaries).
 
 ## Before it starts
 
@@ -96,20 +123,24 @@ Two people recording in the same session at the same moment, store release, bill
 2. The [business account](../../../adr/0002-business-account.md), [design](../../../architecture/overview.md) and [data model](../../../architecture/data-model.md) have been reviewed before any backend work. Connect one job first, then prove independent weights and vaccinations.
 3. [Farm access](../../../architecture/access.md), corrections, offline recovery, sync, backup and restore work with invented data. The [farm-wide checks](../../../features/verification.md) are confirmed.
 4. The farm has consented and knows its own register stays in charge.
-5. One named contact for farm support and one for technical problems, kept in private notes.
+5. The app reaches both phones through the [store test channels](mvp-to-stores.md#the-path).
+6. The farm's cattle list is loaded and checked against the register together with the family.
+7. One named contact for farm support and one for technical problems, kept in private notes.
 
 ## Done when
 
-Every row reconciles, nothing was retyped, the seven trial stories and the [field scorecard](field-mvp-testing.md#field-scorecard) pass, and the farmer wants to use it again. If the spreadsheet is right but the farmer would go back to paper, find out why before adding farms.
+The first farm's week meets [the goal](#the-goal), the repairs are out, and the other testers pass [their checks](field-mvp-testing.md#step-4--other-testers). If the records are right but the family would go back to paper, find out why before adding farms. Gerrit then decides whether to open the [Beta](../3-beta/beta.md).
 
 ## To decide
 
 - Do both people ever write results down at the same moment, or does one always write?
 - Who sets up the farm and may remove the other person? Suggested: the farm's owner, with equal rights for both in everything else.
 - Which phones do they have, and where on the farm is there signal?
-- Which working day and which spreadsheet layout?
-- How does the app get onto the two phones?
+- Which week has a day when the cattle come through the crush?
+- Which spreadsheet or book do they use now? Loading a spreadsheet is new work, because the app cannot do it yet.
+- Personal or business [store accounts](mvp-to-stores.md#personal-or-business-account)?
+- Who are the other testers?
 - Who may correct a weight during a session and after it closes?
 - How long may a phone work without signal before it must check access again?
 
-Next: [how the field MVP is tested](field-mvp-testing.md).
+Next: [how the field MVP is tested](field-mvp-testing.md) and [from the first farm to the app stores](mvp-to-stores.md).

@@ -3,7 +3,7 @@ title: What stands between the demo and the app stores
 summary: Current packaging gaps, test channels and release requirements for Android and iPhone.
 status: draft
 share: false
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # What stands between the demo and the app stores
@@ -40,6 +40,20 @@ Report data practices including [third-party SDKs](https://developer.apple.com/a
 | Limits | Private feedback only, no public reviews. Testers pay for a paid app. | A build works for up to 90 days. Testers may not be given access in exchange for payment of any kind. |
 
 **Consequence.** Privacy, account deletion, signing and support are due before the public Beta. A small invited test comes first, and Google may require it. Business accounts were not mentioned on the Google page, so check the rule for the account StockMan will use. Country choice was not checked.
+
+## Starting the store work early
+
+**Question, 23 December 2026.** Gerrit's goal is a Beta on the stores after one farm's week and other testers. What takes long or comes first? Official pages, copies dated 4 to 23 December 2026.
+
+- **Google internal test.** [Up to 100 invited people](https://support.google.com/googleplay/android-developer/answer/9845334?hl=en) in any country, before the app is fully set up, and exempt from the Data safety form.
+- **Google business account.** Needs a [D-U-N-S number](https://support.google.com/googleplay/android-developer/answer/13628312?hl=en-IN), free, up to 30 days, plus a website and phone number.
+- **Google personal account.** After 12 testers for 14 days in a row, [apply for production access](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en). The answer usually takes 7 days or less. The form asks how testers used the app and what changed. The open test only becomes available after that. If a tester leaves, their 14 days start again.
+- **Apple account.** [99 US dollars a year](https://developer.apple.com/help/account/membership/program-enrollment/). A person's legal name is shown as the seller. A business needs a legal entity, a D-U-N-S number, a working website and a work email on its own domain. Apple says the number [takes up to 5 business days](https://developer.apple.com/help/account/membership/D-U-N-S/), and 2 more to reach Apple.
+- **TestFlight.** [Up to 100 people on our own Apple team](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/) can test. Outside testers can join once Apple approves the first build.
+- **Android version.** New apps must target [Android 16, API 36](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en). The page does not say whether test channels are exempt.
+- **Outside the stores.** Google's [developer checks](https://android-developers.googleblog.com/2026/06/android-developer-verification.html) began in four countries on 30 September 2026 and expand worldwide during 2027. No date for South Africa was found.
+
+**Not checked.** What registering a business involves, whether Google's number is obtainable faster in South Africa, and moving an app from a personal to a business account.
 
 ## Open evidence
 

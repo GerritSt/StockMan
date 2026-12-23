@@ -3,7 +3,7 @@ title: StockMan product experience
 summary: What works on the phone, what a farmer must finish in the MVP and what comes after public release.
 status: draft
 share: true
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # StockMan product experience
@@ -11,6 +11,8 @@ updated: 2026-12-22
 **First goal agreed on 21 December 2026. Perfect one experience.** A commercial beef farmer prepares a list on the phone, weighs and vaccinates in one pass with no signal, knows exactly what still needs attention and finishes the usual spreadsheet without typing the results again.
 
 The [local Activities build](../features/activity-mvp.md) is the starting point. **MVP** means a complete experience for invited farmers. **Production** means a supported public release and the wider product that follows. **Nice-to-haves** need evidence before they get development time. The proposed order and targets below are open for review. [Accepted decisions](../adr/README.md) still apply. The [release roadmap](roadmap.md) tracks distribution and checks.
+
+**Goal of the MVP, proposed on 23 December 2026.** One family runs its cattle work on StockMan for a week and wants to keep it. See the [goal, features and path to the stores](stages/2-field-mvp/field-mvp.md#the-goal).
 
 **First release target.** [Alpha v1.0.0](release-stages.md) combines the phone rehearsal and internal testing. Stop after its eight checks for review by Gerrit and Ignus. The broader field scorecard belongs to the next stage. Each stage is defined in [its own folder](stages/README.md).
 

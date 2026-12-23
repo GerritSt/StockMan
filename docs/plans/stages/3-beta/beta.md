@@ -3,14 +3,14 @@ title: Stage 3 · What Beta is
 summary: The app goes on Google Play and Apple's TestFlight so anyone can start using it.
 status: draft
 share: true
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Stage 3 · Beta
 
 **Will farmers find it, start on their own and come back?** Beta puts StockMan in the stores as a test version that anyone can join.
 
-**Decided by Gerrit on 22 December 2026.** Beta is where the app goes on the Play Store and the App Store for people to start using it. The activities below are agreed too. **Proposed.** Everything else on this page, including a short step with invited farms first.
+**Decided by Gerrit on 22 December 2026.** Beta is where the app goes on the Play Store and the App Store for people to start using it. The activities below are agreed too. On 23 December he placed the first farm and the other testers before it, in the [field MVP](../2-field-mvp/mvp-to-stores.md). **Proposed.** Everything else on this page.
 
 ## Who it is for
 
@@ -18,16 +18,16 @@ Any commercial beef farmer who wants to try it, on Android or iPhone. They know 
 
 ## How it opens
 
-| Step | Who can join | Google | Apple |
-| --- | --- | --- | --- |
-| 1 · Invited | Three farms, plus extra testers if Google requires them | Closed test | TestFlight by invitation |
-| 2 · Public | Anyone | Open test, which people can find on Google Play | TestFlight with a public link |
+| Phone | How people get it |
+| --- | --- |
+| Android | An open test. People find it on Google Play and join. |
+| iPhone | Install Apple's TestFlight app, then open our public link. |
 
-**Apple does not allow a beta on the App Store itself.** iPhone users install Apple's TestFlight app and open our link. The App Store listing comes with [production](../4-production/production.md). Google may also require the invited step first. See [the store rules](../../../research/store-readiness.md#public-beta-rules).
+**Apple does not allow a beta on the App Store itself.** The App Store listing comes with [production](../4-production/production.md). Google may require 12 testers for 14 days first, which the [other testers' step](../2-field-mvp/mvp-to-stores.md#the-path) covers. See [the store rules](../../../research/store-readiness.md#public-beta-rules).
 
 ## What it should do
 
-Everything the [field MVP](../2-field-mvp/field-mvp.md) does, and the following. Strangers will put real records in, so these must work before the public step.
+Everything the [field MVP](../2-field-mvp/field-mvp.md) does. The other testers have already tried starting alone, access and leaving. Strangers will now put real records in, so all of these must work before it opens.
 
 1. **Start without a founder.** A farm can install the app, sign up, set up its account and prepare its first list.
 2. **Repeat easily.** A second session on another day needs no new explanation.
@@ -42,7 +42,7 @@ Everything the [field MVP](../2-field-mvp/field-mvp.md) does, and the following.
 **Agreed by Gerrit on 22 December 2026**, from the [activity list](https://github.com/GerritSt/StockMan/blob/development/docs/research/livestock-activities.md). This sets the scope and does not approve building.
 
 - **From the field MVP:** all its activities.
-- **No new job.** On 23 December 2026 Gerrit moved deaths, sales, deworming, dipping and counting to the field MVP. They must still pass [their checks](beta-testing.md#checks) on the Beta build before the public step.
+- **No new job.** On 23 December 2026 Gerrit moved deaths, sales, deworming, dipping and counting to the field MVP. They must still pass [their checks](beta-testing.md#checks) on the Beta build before it opens.
 - **Sales:** the page only knows about treatments recorded in StockMan, so it must never call an animal safe to slaughter.
 
 ## What it leaves out
@@ -51,30 +51,21 @@ The App Store listing, charging without a separate decision, new modules, foreca
 
 ## Before it starts
 
-**Before the invited step**
-
-1. The field MVP is accepted and that farmer wants to use StockMan again.
+1. The field MVP is accepted, including the other testers.
 2. The problems found there are repaired and tested on a new build.
-3. Store accounts, signing and the [checklist items](beta-testing.md#store-checklist) that the test channels need are ready.
-
-**Before the public step**
-
-4. The invited farms pass [their checks](beta-testing.md#checks).
-5. Deaths and sales work and are tested.
-6. The full store checklist is complete, and a bad update can be undone.
-7. Someone is named to answer farmers, with hours they can keep.
-8. Gerrit approves the exact build for each store.
+3. The [checks before opening](beta-testing.md#checks) pass, including deaths and sales.
+4. The full [store checklist](beta-testing.md#store-checklist) is complete, and a bad update can be undone.
+5. Someone is named to answer farmers, with hours they can keep.
+6. Gerrit approves the exact build for each store.
 
 ## Done when
 
-New farms sign up, finish a session and come back for a second one without private help. Their records reconcile and no critical failure is unresolved. Set the number of farms and the period before the public step opens.
+New farms sign up, finish a session and come back for a second one without private help. Their records reconcile and no critical failure is unresolved. Set the number of farms and the period before Beta opens.
 
 ## To decide
 
-- Which three farms go first, and should they differ in size or in how they work?
 - May a farm rely on Beta, or must it keep its own register beside it? Suggested: keep the register, and say so when people join.
 - Which countries can join first? Suggested: South Africa only.
 - Is Beta free? Suggested: yes.
-- Which business owns the store accounts?
 
 Next: [how Beta is tested](beta-testing.md).

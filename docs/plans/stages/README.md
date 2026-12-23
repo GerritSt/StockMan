@@ -3,7 +3,7 @@ title: StockMan stages side by side
 summary: One folder per stage, with who it is for, what it does and how it is tested.
 status: draft
 share: false
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # StockMan stages side by side
@@ -17,20 +17,22 @@ Each stage has its own folder with two pages. The first defines the stage. The s
 | 3 · Beta | [What Beta is](3-beta/beta.md) | [How Beta is tested](3-beta/beta-testing.md) |
 | 4 · Production | [What production is](4-production/production.md) | [How production is tested](4-production/production-testing.md) |
 
-**What is agreed.** On 21 December 2026 Gerrit agreed the four stages, their order and the core job for Alpha. On 22 December 2026 he decided that Beta is where the app goes on the stores for people to start using it. He also agreed which [activities belong to each stage](#activities-by-stage). Everything else about the later stages is a proposal until he decides. Each page says which is which.
+**The goal is a Beta on the app stores that farmers can actually get.** See [the path from the first farm](2-field-mvp/mvp-to-stores.md).
+
+**What is agreed.** On 21 December 2026 Gerrit agreed the four stages, their order and the core job for Alpha. On 22 December 2026 he decided that Beta is where the app goes on the stores for people to start using it. On 23 December he set the order inside the field MVP: a week on the first farm, adjustments, then other testers. He also agreed which [activities belong to each stage](#activities-by-stage). Everything else about the later stages is a proposal until he decides. Each page says which is which.
 
 ## What changes from stage to stage
 
 | | Alpha | Field MVP | Beta | Production |
 | --- | --- | --- | --- | --- |
-| Who uses it | Gerrit and Ignus | Two people on Ignus's family farm, once they agree | Anyone who joins the test, after three invited farms (proposed) | Any customer |
+| Who uses it | Gerrit and Ignus | Two people on Ignus's family farm, then two or three other farms | Anyone who joins the test | Any customer |
 | Cattle | Invented | Real, after the safety checks pass | Real | Real |
 | Phones | One | Two, one for each person. Both see the same herd. One person records in a session at a time and can hand it over. | Each farm's own phones | Any supported phone |
 | Where records live | On the phone | On the phone and in the farm's account | The same, with tested backup and recovery | The same |
-| How they get the app | Local install | Not decided | Google Play test version, and Apple's TestFlight | Google Play and the App Store |
-| Help from the founders | They are the testers | Present on the day | Normal support route | The same |
+| How they get the app | Local install | Store test channels, by invitation (proposed) | Google Play test version, and Apple's TestFlight | Google Play and the App Store |
+| Help from the founders | They are the testers | There on the first crush day, then on call | Normal support route | The same |
 | The farm's own register | Not involved | Stays the official record | Kept beside StockMan (proposed) | StockMan can replace it |
-| Question it answers | Does the job work? | Does it match a real working day? | Do farmers start and come back without us? | Can a farm rely on it? |
+| Question it answers | Does the job work? | Can a family run its cattle work on it for a week? | Do farmers start and come back without us? | Can a farm rely on it? |
 
 ## Activities by stage
 

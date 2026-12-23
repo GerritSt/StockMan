@@ -3,7 +3,7 @@ title: From phone demo to store release
 summary: What Alpha, field MVP, Beta and production must prove, and when to stop for review.
 status: agreed
 share: true
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # From phone demo to store release
@@ -15,7 +15,7 @@ updated: 2026-12-22
 | Stage | Question | End result to review |
 | --- | --- | --- |
 | 1 · Alpha v1.0.0 · internal | Can Gerrit and Ignus finish the job on one phone? | One tested Demo build, a workbook that matches the known results and eight recorded checks. |
-| 2 · Field MVP | Does the result match a real working day on one farm? | A reconciled farm session, a measured comparison with the usual method and a decision about using it again. |
+| 2 · Field MVP | Can a family run its cattle work on StockMan for a week? | A week that matches the farm's register, repairs sent out, and other testers who finish without us. |
 | 3 · Beta | Will farmers start on their own through the stores and come back? | New farms complete a second session unaided. Their records survive updates and interruptions. |
 | 4 · Production | Can a farm rely on StockMan as its register? | A finished, supported release on both stores, with Beta farms moved over intact. |
 
@@ -30,8 +30,8 @@ Each stage has its own folder with who it is for, what it should do, what it lea
 | Stage | Definition | Testing |
 | --- | --- | --- |
 | Alpha · prove the flow | [What Alpha is](stages/1-alpha/alpha.md) | [Rehearsal on one phone](stages/1-alpha/alpha-testing.md) |
-| Field MVP · prove the working day | [What the field MVP is](stages/2-field-mvp/field-mvp.md) | [Safety, practice and one real day](stages/2-field-mvp/field-mvp-testing.md) |
-| Beta · prove repeat use | [What Beta is](stages/3-beta/beta.md) | [Invited farms, then the public](stages/3-beta/beta-testing.md) |
+| Field MVP · prove the working day | [What the field MVP is](stages/2-field-mvp/field-mvp.md) | [Safety, practice, one week and other testers](stages/2-field-mvp/field-mvp-testing.md) |
+| Beta · prove repeat use | [What Beta is](stages/3-beta/beta.md) | [A stranger, then the public](stages/3-beta/beta-testing.md) |
 | Production · prove a supported public release | [What production is](stages/4-production/production.md) | [Release in steps](stages/4-production/production-testing.md) |
 
 ## How each stage ends
