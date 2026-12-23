@@ -8,7 +8,7 @@ updated: 2026-12-23
 
 # The home page and whole groups
 
-**Built 23 December 2026. Waiting for Gerrit's view.** The fourth of the [capture screens](../stockman-design/README.md#capture-screens-in-order), together with the home page he asked about. Design only, no build approval.
+**Built and reviewed on 23 December 2026. Gerrit picked the farm page to work with and for looks, and calls it close.** The fourth of the [capture screens](../stockman-design/README.md#capture-screens-in-order), together with the home page he asked about. Design only, no build approval.
 
 Open [index.html](index.html) in a browser. All cattle and products are made up. The seven steps beside the phone tick themselves when they match.
 
@@ -63,7 +63,24 @@ A camp that is too full or has to rest, camps on a map, moving part of a group h
 
 ## Result
 
-No view yet.
+| Question | His pick |
+| --- | --- |
+| Which home page would you rather work with? | 3 · Farm page |
+| Which one looks best? | 3 · Farm page |
+| Which one is best for farmers? | No pick |
+| How close is this to what you have in mind? | Close |
+
+**What the home page is for:** “I envision the home page as a place where the farmer lands and can see his farm and cattle and almost give him that proud feeling of a King watching over his land. Almost that feeling I get when playing Clash of Clans and viewing everything and feeling proud. I also like the idea of the Photos, this ties into him viewing his precious cattle.”
+
+**His own taste:** “I like the different page setup better, feels more natural. We can still decide on the actual pages, such as for statistics etc.”
+
+**For farmers:** “Having the groups to formal or strick might tip up farmers who does not necesseraly follow strick grouping and camping rules, just remeber this, nothing really to change except if you feel there is”
+
+**Later:** “I don't think we need to perfect the home screen now, but things such as a map of the farm and camps and where cattle are could be a cool nice to have feature.”
+
+All seven steps matched, in version 3, with 49 taps in 274 seconds.
+
+**What came of it:** the farm page with Farm, Work, Herd and Groups at the bottom is the home page from here on, without another round now. Groups and camps became optional in [the next round](../2026-12-23-no-signal-two-phones/README.md#groups-and-camps-stay-optional).
 
 ## What was checked
 
