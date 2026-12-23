@@ -135,7 +135,9 @@ After a change, add `c:{r:2,x:'what changed'}` to the entry of each step whose s
 
 **For farmers,** asked apart from Gerrit's own taste: adding by tag “1 Only numbers”, the printed page “1 One table”, the Excel list “2 Your sheet”.
 
-**What does not fit together yet**
+**After it,** on 23 December, Gerrit wrote that the Groups page goes, that step 21 “looks fine” and that what drops out first is ours to decide. Those words and the next drawing are in [round 15](../2026-12-24-second-review/README.md).
+
+**What did not fit together at that point**
 
 - A name and PIN is enough (12), but sign-in should work as in modern apps (11). Without changing person on one phone (13), a PIN has no job left.
 - Everyone works from their own phone (31). [Decision 0010](../../../adr/0010-shared-herd-handover.md) says sessions are handed over, and Ignus's version does not share a herd between phones.

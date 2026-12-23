@@ -26,7 +26,7 @@ For a new screen or flow Gerrit tries working versions with the same features an
 | [23 December 2026, round 12](2026-12-23-no-signal-two-phones/README.md) | No signal and two phones: what is saved and sent, handing a session over, and two records that differ | Close. The small sign to work with and for looks. After losing signal, the app should tell what the other person changed. One person per session for now, several together later |
 | [23 December 2026, round 13](2026-12-23-mvp-design/README.md) | The MVP design: all reviewed rounds in one app, in 12 parts | Taken further in round 14, before he marked it |
 | [24 December 2026, round 14](2026-12-24-guided-review/README.md) | One guided review: every screen for Ignus's version, the Excel list and the later stages, in 32 steps | Close. White background, one big tag, one table on paper and the Excel list as a sheet. No changing of person on one phone and no page for camps. Sign-in, breeds, medicine and a profile page need drawing |
-| [24 December 2026, round 15](2026-12-24-second-review/README.md) | The changes from the guided review worked into every screen | Being drawn |
+| [24 December 2026, round 15](2026-12-24-second-review/README.md) | Only what is new or changed, in 14 steps: account, first minutes, profile, breeds, medicine used before, groups on the Herd page and a clearer Excel check | No view yet |
 
 ## Save a design and its feedback
 
