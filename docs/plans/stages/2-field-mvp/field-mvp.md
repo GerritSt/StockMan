@@ -31,14 +31,15 @@ Ignus's family farm, once the family has agreed to take part. Two people use the
 | | Feature | Why the week fails without it |
 | --- | --- | --- |
 | 1 | **Nothing is ever lost.** Every record is saved on the phone first, survives a restart and reaches the farm's account later. The account is backed up. | One lost record ends the trust. |
-| 2 | **One herd on two phones.** Two sign-ins, the same cattle and results, [one records and then hands over](#two-people-one-herd). | They work together. |
-| 3 | **Works without signal,** and shows what has not been sent yet. | Camps have poor signal. |
-| 4 | **The herd list and animal card.** Load the farm's spreadsheet once, find a tag, see its history. | Every job starts with the right animal. |
-| 5 | **[Groups that move between camps](#groups-and-camps).** Every animal is in a numbered group, and the whole group moves. | This is how the farm works. |
-| 6 | **Sessions in the new design.** Started from one or more groups. List and popup, several jobs, a dose confirmed on its own, corrections with a reason. | This is the work at the crush. |
-| 7 | **[All 17 jobs](#activities).** | Gerrit decided this. Otherwise they go back to paper for part of the week. |
-| 8 | **Finish and share.** Excel, Word or print. | The farm's register is still updated from it. |
-| 9 | **Send a problem.** One button that sends a short note with the app version, never the cattle records. | A week of small annoyances is forgotten by the weekend. |
+| 2 | **[Quick and easy start](#quick-and-easy-start).** The farm's cattle go in from the records it already keeps. | If the start is slow, nobody gets to the first job. |
+| 3 | **One herd on two phones.** Two sign-ins, the same cattle and results, [one records and then hands over](#two-people-one-herd). | They work together. |
+| 4 | **Works without signal,** and shows what has not been sent yet. | Camps have poor signal. |
+| 5 | **The herd list and animal card.** Find a tag and see its history. | Every job starts with the right animal. |
+| 6 | **[Groups that move between camps](#groups-and-camps).** Every animal is in a numbered group, and the whole group moves. | This is how the farm works. |
+| 7 | **Sessions in the new design.** Started from one or more groups. List and popup, several jobs, a dose confirmed on its own, corrections with a reason. | This is the work at the crush. |
+| 8 | **[All 17 jobs](#activities).** | Gerrit decided this. Otherwise they go back to paper for part of the week. |
+| 9 | **Finish and share.** Excel, Word or print. | The farm's register is still updated from it. |
+| 10 | **Send a problem.** One button that sends a short note with the app version, never the cattle records. | A week of small annoyances is forgotten by the weekend. |
 
 ### Statistics, once recording is right
 
@@ -64,10 +65,10 @@ They are built last and must not hold up the farm's week. If recording is ready 
 
 | | Feature | Why |
 | --- | --- | --- |
-| 10 | **Start without us.** Sign up, set up a farm, invite someone and load cattle. | We are not on their farm. |
-| 11 | **Farms never see each other,** and a removed person loses access. | More than one farm is now in the system. |
-| 12 | **Leave.** Export everything and delete the account. | The stores require deletion, and it is fair. |
-| 13 | **Privacy policy and a way to ask for help.** | Needed for the wider test channels. |
+| 11 | **Start without us.** Sign up, set up a farm, invite someone and bring in cattle from the most common kinds of farm records. | We are not on their farm. |
+| 12 | **Farms never see each other,** and a removed person loses access. | More than one farm is now in the system. |
+| 13 | **Leave.** Export everything and delete the account. | The stores require deletion, and it is fair. |
+| 14 | **Privacy policy and a way to ask for help.** | Needed for the wider test channels. |
 
 ### Can wait
 
@@ -75,6 +76,31 @@ They are built last and must not hold up the farm's week. If recording is ready 
 - **After that:** estimated weights, forecasts, weaning and branding pages, a farm map that shows which cattle are in which camp, reminders sent to the phone, scales and tag readers. See the [later list](../../product-experience.md#nice-to-haves).
 
 [Product experience](../../product-experience.md#mvp--one-complete-working-day) compares the core job with what the app does today.
+
+## When the feature list closes
+
+On 23 December 2026 Gerrit asked for a stopping point: the MVP follows the design as it changes, but from some moment new features go to the next stage. **Proposed:** the list closes once he and Ignus have gone through it, around 4 January 2027.
+
+| After that | Where it goes |
+| --- | --- |
+| How an agreed feature looks and works | Stays open. After "Build it", a change to an approved screen is a [change request](../../release-stages.md#1-design). |
+| A new feature a stranger needs to start or keep using StockMan without us | [Beta](../3-beta/beta.md) |
+| A new feature a farm needs before StockMan can replace its own register | [Production](../4-production/production.md) |
+| Any other idea | The [later list](../../product-experience.md#nice-to-haves) |
+
+**Only two exceptions:** without it a record can be lost or wrong, or an agreed job cannot be finished on the farm. Gerrit decides each one.
+
+## Quick and easy start
+
+**Decided by Gerrit on 23 December 2026:** a quick start is very important for the MVP, and getting a farm's current data in must be really easy, for small and bigger farms. **Proposed:**
+
+- **Use what the farm has.** Never ask for a list to be typed again if it can be read.
+- **Show it before saving.** The number of cattle, and every row that could not be read or has a double tag. Nothing is dropped silently and nothing is guessed.
+- **Start with little.** An ear tag is enough to begin. The rest can be filled in later.
+- **Loading again** adds no doubles and overwrites nothing without asking.
+- **In two steps.** The first farm's week needs the way that farm keeps its records. The most common other ways come before the other testers.
+
+Which records South African farmers keep, and which ones to support, is being researched. The app cannot load any list yet.
 
 ## Groups and camps
 
@@ -170,7 +196,7 @@ Gerrit chose to have all 17 jobs ready before the farm starts, knowing that it s
 Weigh and vaccinate, the outstanding list, corrections, skips and the Excel export are built and passed tests by computer. Their screens change to the new design. These agreed parts were never built:
 
 - **Open sessions first on Home.** Part of the new design's opening page.
-- **Edit or discard an open session.** Agreed on 22 December 2026. It belongs with sessions, feature 6.
+- **Edit or discard an open session.** Agreed on 22 December 2026. It belongs with sessions, feature 7.
 - **Custom activities with several fields.** Gerrit chose them for the product. Whether the first farm's week needs them is still to decide.
 
 ## What it leaves out
@@ -200,7 +226,7 @@ Gerrit takes the questions for Ignus to him in the new year, around 4 January 20
 - Which phones do they have, and where on the farm is there signal?
 - Which week has a day when the cattle come through the crush?
 - How many groups does the farm have? Do two groups ever share a camp, and is an animal ever kept apart from its group for a while?
-- Which spreadsheet or book do they use now? Loading a spreadsheet is new work, because the app cannot do it yet. Gerrit doesn't think it shows groups. Can the family write down who is in which group before the week?
+- Which spreadsheet, book or app do they use now? Loading a spreadsheet is new work, because the app cannot do it yet. Gerrit doesn't think it shows groups. Can the family write down who is in which group before the week?
 - Which business [publishes the app](mvp-to-stores.md#business-account)?
 - Who are the other testers?
 - Does the first farm's week need custom activities with several fields?

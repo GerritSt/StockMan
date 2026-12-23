@@ -52,6 +52,7 @@ Agreed by Gerrit on 22 December 2026 and changed by him on 23 December: the fiel
 
 - **Checks add up.** A later stage repeats the earlier checks on its own build. A pass never carries over to a new build.
 - **Four phases inside each stage.** Design, Build, Test and Review. Gerrit approves the design, code design and task plan together, and later the tested build. See the [release procedure](../release-stages.md).
+- **A stage's feature list closes.** New features then go to a later stage, while agreed ones can still be designed. See the [proposal for the field MVP](2-field-mvp/field-mvp.md#when-the-feature-list-closes).
 - **Gerrit decides the next step.** He chooses advance, repeat or pause after reviewing the evidence with Ignus. See [how each stage ends](../roadmap.md#how-each-stage-ends).
 - **One live scorecard.** The [release record](../release.json) holds the checks and results of the active stage. These folders explain a stage. They do not approve work or change its phase.
 

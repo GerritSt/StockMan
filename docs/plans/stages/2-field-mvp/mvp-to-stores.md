@@ -56,7 +56,7 @@ Google's rule of 12 testers for 14 days names personal accounts only. Check it a
 
 **Proposed.** Build the risky part first, and let Gerrit and Ignus try each part.
 
-1. **Shared herd.** Sign-in, two people on one farm, [groups and the camps they are in](field-mvp.md#groups-and-camps), sorting the herd into groups, the herd list and animal card in the [new design](../../../design/mockups/stockman-design/README.md), records that survive without signal and reach the other phone.
+1. **Shared herd.** Sign-in, two people on one farm, [groups and the camps they are in](field-mvp.md#groups-and-camps), [bringing in the farm's cattle](field-mvp.md#quick-and-easy-start), sorting them into groups, the herd list and animal card in the [new design](../../../design/mockups/stockman-design/README.md), records that survive without signal and reach the other phone.
 2. **Sessions.** The herd book list and popup, several jobs, finish, export and handing over.
 3. **Cattle that come and go.** Birth, death, buy, sell, move a group, change an animal's group, new tag, missing, and the rule for two phones.
 4. **The other jobs.** Treat, dip, count, and the jobs that fit a session.
