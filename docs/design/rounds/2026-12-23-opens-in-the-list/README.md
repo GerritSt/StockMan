@@ -1,6 +1,6 @@
 ---
 title: Round 4 · The animal opens in the list
-summary: The herd book with an animal that opens in the list or as a popup, real photos and a quieter opening page, waiting for Gerrit's view.
+summary: The herd book with an animal that opens in the list or as a popup, real photos and a quieter opening page, and Gerrit's view of it.
 status: draft
 share: false
 updated: 2026-12-23
@@ -8,7 +8,7 @@ updated: 2026-12-23
 
 # The animal opens in the list
 
-**Built 23 December 2026. Waiting for Gerrit's view.** It answers his [view of round 3](../2026-12-23-herd-book-joined/README.md#result). It is not an agreed design and changes nothing in the Alpha build in Test.
+**Built and reviewed 23 December 2026. Close to what Gerrit has in mind.** It answers his [view of round 3](../2026-12-23-herd-book-joined/README.md#result). It is not an agreed design and changes nothing in the Alpha build in Test.
 
 Open [index.html](index.html) in a browser to try it. All cattle are made up. The job is the same as in rounds 2 and 3.
 
@@ -37,7 +37,24 @@ Screens: [in the list](1-in-the-list.png), [as a popup](2-as-a-popup.png), [open
 
 ## Result
 
-No view yet.
+How close is it to what he has in mind? **Close.** He picked the **popup** and the opening page **with a photo**.
+
+| Part | His mark |
+| --- | --- |
+| Opening page | Good |
+| Herd book | Good |
+| Opening an animal | Good |
+| Adding the weight | Change |
+| Ticking the dose | Change |
+| Finishing | Good |
+
+**His own taste:** “Opening page feels much better. Some minor tweaks with the activity popup, the upward trend line does not seem necessary, the type weight hint in the text box should rather be 0.0 as the type weight text is visual clutter. Smoother fast animation would also help with more sophisticated and premuim feel”
+
+**For farmers:** “I also think the capture of why something was changed is important. Also place fot custom reasons/notes for thing such as why a weight was skipped. Maybe a confirmation popup for things such as vaccination, just to ensure no accedental clicking”
+
+His one saved run went straight to finishing with nothing recorded, so it says nothing about speed or mistakes.
+
+**What came of it:** [round 5](../2026-12-23-one-popup/README.md).
 
 ## What was checked
 
