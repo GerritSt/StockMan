@@ -77,18 +77,30 @@ They are built last and must not hold up the farm's week. If recording is ready 
 
 [Product experience](../../product-experience.md#mvp--one-complete-working-day) compares the core job with what the app does today.
 
+## The foundation comes first
+
+**Decided by Gerrit on 23 December 2026.** Build a good foundation while the feature list stays adjustable. The foundation is look, feel and flow, data capture, and setup.
+
+| Part of the foundation | Features |
+| --- | --- |
+| Look, feel and flow | The new design for every screen, 5 and 7 |
+| Data capture | 7, 8 and 9, and on one phone 1 and 4 |
+| Setup | 2 and 6 |
+
+Two phones on one herd (3), sending a problem (10), statistics and everything for other testers come after it. The [draft build plan](mvp-build-plan.md) cuts the foundation into 13 small pieces. No building is approved.
+
 ## When the feature list closes
 
-On 23 December 2026 Gerrit asked for a stopping point: the MVP follows the design as it changes, but from some moment new features go to the next stage. **Proposed:** the list closes once he and Ignus have gone through it, around 4 January 2027.
+**The list stays open until Gerrit and Ignus have talked,** and has no closing date yet. Gerrit decided this on 23 December 2026. He also wants a moment after which new features go to the next stage. **Proposed** for sorting a new idea, now and later:
 
-| After that | Where it goes |
+| A new feature | Where it goes |
 | --- | --- |
-| How an agreed feature looks and works | Stays open. After "Build it", a change to an approved screen is a [change request](../../release-stages.md#1-design). |
-| A new feature a stranger needs to start or keep using StockMan without us | [Beta](../3-beta/beta.md) |
-| A new feature a farm needs before StockMan can replace its own register | [Production](../4-production/production.md) |
+| The first farm cannot finish its week without it, or a record could be lost or wrong | Field MVP |
+| A stranger needs it to start or keep using StockMan without us | [Beta](../3-beta/beta.md) |
+| A farm needs it before StockMan can replace its own register | [Production](../4-production/production.md) |
 | Any other idea | The [later list](../../product-experience.md#nice-to-haves) |
 
-**Only two exceptions:** without it a record can be lost or wrong, or an agreed job cannot be finished on the farm. Gerrit decides each one.
+How an agreed feature looks and works stays open for longer. After "Build it", a change to an approved screen is a [change request](../../release-stages.md#1-design).
 
 ## Quick and easy start
 
@@ -241,4 +253,4 @@ Gerrit takes the questions for Ignus to him in the new year, around 4 January 20
 - Who may correct a weight during a session and after it closes?
 - How long may a phone work without signal before it must check access again?
 
-Next: [how the field MVP is tested](field-mvp-testing.md) and [from the first farm to the app stores](mvp-to-stores.md).
+Next: [how the foundation is built](mvp-build-plan.md), [how the field MVP is tested](field-mvp-testing.md) and [from the first farm to the app stores](mvp-to-stores.md).

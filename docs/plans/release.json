@@ -9,6 +9,7 @@
   "questions": [
     "Is this the right goal, and are the proposed features and statistics right? Gerrit is reviewing them.",
     "Are the capture screens settled? Gerrit is trying them in design rounds.",
+    "May the foundation in docs/plans/stages/2-field-mvp/mvp-build-plan.md get its own Build it, and may it start before the talk with Ignus?",
     "Does the first farm's week need custom activities with several fields?",
     "What does Ignus answer about groups, phones, signal, who writes and the week to choose? Gerrit asks him around 4 January 2027."
   ],

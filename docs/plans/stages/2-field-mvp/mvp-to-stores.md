@@ -54,16 +54,11 @@ Google's rule of 12 testers for 14 days names personal accounts only. Check it a
 
 ## Building order
 
-**Proposed.** Build the risky part first, and let Gerrit and Ignus try each part.
+1. **[The foundation](mvp-build-plan.md).** Look, flow, setup and all 17 jobs on one phone, in small pieces. Gerrit put this first on 23 December 2026.
+2. **Shared herd.** Sign-in, two people on one farm, sending when there is signal, handing over, and the rule for two phones.
+3. **[Statistics](field-mvp.md#statistics-once-recording-is-right).** Only after recording passes its checks, because a wrong record gives a wrong number.
+4. **What other testers need.** See the [list](field-mvp.md#ready-before-other-testers).
 
-1. **Shared herd.** Sign-in, two people on one farm, [groups and the camps they are in](field-mvp.md#groups-and-camps), [bringing in the farm's cattle](field-mvp.md#quick-and-easy-start), sorting them into groups, the herd list and animal card in the [new design](../../../design/mockups/stockman-design/README.md), records that survive without signal and reach the other phone.
-2. **Sessions.** The herd book list and popup, several jobs, finish, export and handing over.
-3. **Cattle that come and go.** Birth, death, buy, sell, move a group, change an animal's group, new tag, missing, and the rule for two phones.
-4. **The other jobs.** Treat, dip, count, and the jobs that fit a session.
-5. **[Statistics](field-mvp.md#statistics-once-recording-is-right).** Only after recording passes its checks, because a wrong record gives a wrong number.
-
-**On a real phone early.** None of Alpha's eight checks has been run on a phone yet. Put part 1 on one as soon as it runs, and run the [one-phone checks](field-mvp-testing.md#one-person-one-phone) at the end of part 2. A local install is enough, so this does not wait for the store accounts.
-
-Sharing comes first because everything else is saved through it. If it fails, it is cheaper to know before 17 jobs rest on it.
+**On a real phone early.** None of Alpha's eight checks has been run on a phone yet. Try each piece on one. A local install is enough, so the foundation does not wait for the store accounts.
 
 Back to [what the field MVP is](field-mvp.md).

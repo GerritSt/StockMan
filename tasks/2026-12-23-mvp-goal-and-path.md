@@ -18,6 +18,6 @@ He also corrected the plan: a group is not a camp. Numbered groups that move bet
 
 On 23 December 2026 Gerrit ended Alpha without its phone test to focus on the MVP. Alpha's eight checks and everything that needed a real phone are now the first test of the field MVP.
 
-The same day he added a quick and easy start with the farm's own data, and asked for a point where new features stop. Closing the list around 4 January 2027 is proposed.
+The same day he added a quick and easy start with the farm's own data, and asked for a point where new features stop. Later that day he kept the list adjustable until the talk with Ignus and put the foundation first. The [draft build plan](../docs/plans/stages/2-field-mvp/mvp-build-plan.md) has 13 pieces.
 
 Next: Gerrit reviews the goal and features, which he has as a document to comment on. The questions for Ignus, including which business publishes the app, wait until about 4 January 2027. Then the code design and task plan for the field MVP can start.

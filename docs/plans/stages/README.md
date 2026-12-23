@@ -13,7 +13,7 @@ Each stage has its own folder with two pages. The first defines the stage. The s
 | Stage | Definition | Testing |
 | --- | --- | --- |
 | 1 · Alpha v1.0.0 · ended | [What Alpha was](1-alpha/alpha.md) | [Its rehearsal, not run on a phone](1-alpha/alpha-testing.md) |
-| 2 · Field MVP | [What the field MVP is](2-field-mvp/field-mvp.md) | [How the field MVP is tested](2-field-mvp/field-mvp-testing.md) |
+| 2 · Field MVP | [What the field MVP is](2-field-mvp/field-mvp.md) and its [draft build plan](2-field-mvp/mvp-build-plan.md) | [How the field MVP is tested](2-field-mvp/field-mvp-testing.md) |
 | 3 · Beta | [What Beta is](3-beta/beta.md) | [How Beta is tested](3-beta/beta-testing.md) |
 | 4 · Production | [What production is](4-production/production.md) | [How production is tested](4-production/production-testing.md) |
 
@@ -52,7 +52,7 @@ Agreed by Gerrit on 22 December 2026 and changed by him on 23 December: the fiel
 
 - **Checks add up.** A later stage repeats the earlier checks on its own build. A pass never carries over to a new build.
 - **Four phases inside each stage.** Design, Build, Test and Review. Gerrit approves the design, code design and task plan together, and later the tested build. See the [release procedure](../release-stages.md).
-- **A stage's feature list closes.** New features then go to a later stage, while agreed ones can still be designed. See the [proposal for the field MVP](2-field-mvp/field-mvp.md#when-the-feature-list-closes).
+- **A stage's feature list closes.** New features then go to a later stage, while agreed ones can still be designed. For the field MVP it stays open for now. See [how it is sorted](2-field-mvp/field-mvp.md#when-the-feature-list-closes).
 - **Gerrit decides the next step.** He chooses advance, repeat or pause after reviewing the evidence with Ignus. See [how each stage ends](../roadmap.md#how-each-stage-ends).
 - **One live scorecard.** The [release record](../release.json) holds the checks and results of the active stage. These folders explain a stage. They do not approve work or change its phase.
 
