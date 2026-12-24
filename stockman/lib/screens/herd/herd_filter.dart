@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../farm/attention.dart';
 import '../../farm/cattle.dart';
 import '../../farm/farm.dart';
 import '../../farm/groups.dart';
@@ -10,6 +11,7 @@ import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../look/look.dart';
+import '../look/popup.dart';
 import '../words/count_words.dart';
 import '../words/group_words.dart';
 import 'herd_list.dart';
@@ -17,9 +19,14 @@ import 'herd_list.dart';
 /// The name of each kind for more than one, in the order of a herd book.
 const _kindNames = {'cow': 'Cows', 'heifer': 'Heifers', 'bull': 'Bulls', 'steer': 'Steers', 'calf': 'Calves'};
 
+const _soldOrDead = 'Sold or dead';
+
 /// Which cattle the list shows, and in which order. The page and the filter sheet share it.
 class HerdView extends ChangeNotifier {
-  HerdView({String? groupId}) : _groups = {?groupId};
+  HerdView({String? groupId, this.among}) : _groups = {?groupId};
+
+  /// The IDs to choose from, for a page that offers only some of the herd.
+  final Set<String>? among;
 
   HerdColumn column = HerdColumn.tag;
   bool turned = false;
@@ -28,11 +35,14 @@ class HerdView extends ChangeNotifier {
   final _pickedKinds = <String>{};
   bool attention = false;
 
+  /// Shows those that were sold or died, instead of the herd.
+  bool gone = false;
+
   /// The IDs of the picked groups, also of one that was removed since.
   Iterable<String> get groups => _groups;
   bool hasGroup(String id) => _groups.contains(id);
   bool hasKind(String kind) => _pickedKinds.contains(kind);
-  bool get filtered => _groups.isNotEmpty || _pickedKinds.isNotEmpty || attention;
+  bool get filtered => _groups.isNotEmpty || _pickedKinds.isNotEmpty || attention || gone;
 
   /// The first tap on a heading sorts by it. The next one turns the order around.
   void sortBy(HerdColumn picked) {
@@ -43,12 +53,22 @@ class HerdView extends ChangeNotifier {
 
   void tapGroup(String id) => _change(() => _groups.remove(id) || _groups.add(id));
   void tapKind(String kind) => _change(() => _pickedKinds.remove(kind) || _pickedKinds.add(kind));
-  void tapAttention() => _change(() => attention = !attention);
+  void tapAttention() => _change(() {
+    attention = !attention;
+    gone = false;
+  });
+
+  /// Nothing about an animal that left needs attention, so the two don't go together.
+  void tapGone() => _change(() {
+    gone = !gone;
+    attention = false;
+  });
 
   void clear() => _change(() {
     _groups.clear();
     _pickedKinds.clear();
     attention = false;
+    gone = false;
   });
 
   void _change(void Function() change) {
@@ -56,14 +76,21 @@ class HerdView extends ChangeNotifier {
     notifyListeners();
   }
 
-  List<Animal> cattleOf(Farm farm) {
+  /// Everything there is to filter.
+  List<Animal> allOf(Farm farm) => [
+    for (final animal in gone ? farm.gone : farm.cattle)
+      if (among?.contains(animal.id) ?? true) animal,
+  ];
+
+  List<Animal> cattleOf(Farm farm, Day today) {
+    final waiting = attention ? needAttention(farm, today) : const <String>{};
     final shown = [
-      for (final animal in farm.cattle)
+      for (final animal in allOf(farm))
         if ((_groups.isEmpty || _groups.contains(animal.group)) &&
             (_pickedKinds.isEmpty || _pickedKinds.contains(animal.kind)) &&
-            (!attention || needsAttention(farm, animal)))
+            (!attention || waiting.contains(animal.id)))
           animal,
-    ];
+    ]..sort((a, b) => compareTags(a.tag, b.tag));
     if (column == HerdColumn.tag) return turned ? shown.reversed.toList() : shown;
 
     // Looked up once for each animal, not again at every comparison.
@@ -90,7 +117,35 @@ class HerdView extends ChangeNotifier {
     return place == -1 ? null : place;
   }
 
-  static bool needsAttention(Farm farm, Animal animal) => animal.tag.isEmpty || farm.isInQuestion(animal.id);
+  /// The cattle that wait for someone: a check, a reminder, a missing one, or two phones that disagree.
+  static Set<String> needAttention(Farm farm, Day today) => {
+    for (final one in farm.attention(today)) one.of,
+    for (final animal in farm.cattle)
+      if (farm.isInQuestion(animal.id)) animal.id,
+  };
+}
+
+/// Opens the filter. It is dark while something is filtered.
+class FilterButton extends StatelessWidget {
+  const FilterButton(this.view, {super.key});
+
+  final HerdView view;
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+    tooltip: 'Filter',
+    isSelected: view.filtered,
+    color: Look.main,
+    style: view.filtered
+        ? IconButton.styleFrom(
+            backgroundColor: Look.main,
+            foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          )
+        : null,
+    icon: const Icon(Icons.filter_list),
+    onPressed: () => showSheet<void>(context, title: 'Filter', builder: (_) => FilterSheet(view)),
+  );
 }
 
 /// A small label for each filter in use. A tap takes it off.
@@ -112,6 +167,7 @@ class FilterLabels extends StatelessWidget {
         spacing: 8,
         children: [
           if (view.attention) _label('Needs attention', view.tapAttention),
+          if (view.gone) _label(_soldOrDead, view.tapGone),
           for (final group in view.groups)
             _label(
               groupTitle(FarmScope.of(context).farm.now(group, What.name) as String? ?? ''),
@@ -149,8 +205,10 @@ class FilterSheet extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: view,
     builder: (context, _) {
-      final farm = FarmScope.of(context).farm;
-      final attention = farm.cattle.where((animal) => HerdView.needsAttention(farm, animal)).length;
+      final scope = FarmScope.of(context), farm = scope.farm, today = scope.book.today;
+      final all = view.allOf(farm), waiting = HerdView.needAttention(farm, today);
+      final attention = farm.cattle.where((animal) => waiting.contains(animal.id)).length;
+      final gone = view.among == null ? farm.gone.length : 0;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 10,
@@ -163,7 +221,7 @@ class FilterSheet extends StatelessWidget {
                 for (final group in farm.groups)
                   _FilterBox(
                     groupTitle(group.name),
-                    cattleWords(group.cattle.length),
+                    cattleWords(all.where((animal) => animal.group == group.id).length),
                     ticked: view.hasGroup(group.id),
                     onTap: () => view.tapGroup(group.id),
                   ),
@@ -177,17 +235,23 @@ class FilterSheet extends StatelessWidget {
               for (final MapEntry(key: kind, value: words) in _kindNames.entries)
                 _FilterBox(
                   words,
-                  '${farm.cattle.where((animal) => animal.kind == kind).length}',
+                  '${all.where((animal) => animal.kind == kind).length}',
                   ticked: view.hasKind(kind),
                   onTap: () => view.tapKind(kind),
                 ),
             ],
           ),
-          if (attention > 0 || view.attention)
-            _FilterBox('Needs attention', '$attention', ticked: view.attention, onTap: view.tapAttention),
+          if (attention > 0 || view.attention || gone > 0)
+            BoxGrid(
+              inRow: gone > 0 ? 2 : 1,
+              children: [
+                _FilterBox('Needs attention', '$attention', ticked: view.attention, onTap: view.tapAttention),
+                if (gone > 0) _FilterBox(_soldOrDead, '$gone', ticked: view.gone, onTap: view.tapGone),
+              ],
+            ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text('Show ${cattleWords(view.cattleOf(farm).length)}'),
+            child: Text('Show ${cattleWords(view.cattleOf(farm, today).length)}'),
           ),
           if (view.filtered) TextButton(onPressed: view.clear, child: const Text('Clear the filters')),
         ],
