@@ -53,7 +53,9 @@ class SaveEntered extends StatelessWidget {
     if (saved != null) return '${_capital(saved!)} saved for $tag';
     if (entered.misses) return 'Choose what to check again';
     if (all.isNotEmpty) {
-      final changes = before != null && all.containsKey(entered.weightJob);
+      // The button names the weight when there is one, and otherwise all the checks.
+      final named = all.containsKey(entered.weightJob) ? [entered.weightJob!] : all.keys;
+      final changes = named.every(entered.wasSaved);
       return '${changes ? 'Change to' : 'Save'} ${entered.sum(all)} for $tag';
     }
     if (!typing) return 'Save checks';

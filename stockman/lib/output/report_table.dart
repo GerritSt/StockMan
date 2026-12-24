@@ -115,7 +115,7 @@ String shownValue(ReportJob job, Object value, FileWords words) => switch (value
 List<PaperColumn> _columns(SessionReport report, FileWords words) => [
   const PaperColumn('Tag', 11),
   const PaperColumn('Animal', 23),
-  if (_severalGroups(report)) const PaperColumn('Group', 15),
+  if (_severalGroups(report)) const PaperColumn('Group', 18),
   for (final (index, job) in report.jobs.indexed)
     PaperColumn(
       [words.jobColumn(job.job), ?job.unit].join(', '),

@@ -153,8 +153,11 @@ class _RecordPopupState extends State<_RecordPopup> {
     }
     await Future<void>.delayed(quickTapRest);
     if (!mounted) return;
-    _saved = null;
-    results.keys.forEach(_forget);
+    setState(() {
+      _saved = null;
+      results.keys.forEach(_forget);
+    });
+    _keepSession();
     _closeWhenDone();
     if (_entered.unsaved.entries.firstOrNull case final change?) _askChange(change);
   }
@@ -353,7 +356,20 @@ class _RecordPopupState extends State<_RecordPopup> {
       onAction: () => changing ? setState(() => _forget(job)) : _skip(job),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 2),
-        child: JobChoices(job, _entered.picked(job), onPicked: (data) => _pick(job, data)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            JobChoices(job, _entered.picked(job), onPicked: (data) => _pick(job, data)),
+            if (changing && _session.result(widget.animalId, job) != null)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  onPressed: () => _takeBack(job),
+                  child: Text('Remove ${jobInside(job.id)}'),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

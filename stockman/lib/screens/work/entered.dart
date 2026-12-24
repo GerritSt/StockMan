@@ -34,6 +34,7 @@ class Entered {
   int? get grams => Weigh.gramsFrom(typed.value);
   int? get savedGrams => _saved(weightJob)?[weightJob!.partFor(Asks.weight)] as int?;
 
+  bool wasSaved(Job job) => _saved(job) != null;
   Data? _saved(Job? job) => job == null ? null : _session().result(animal, job)?.data;
 
   /// Everything that is different from what was saved, in the order of the jobs.

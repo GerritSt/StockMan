@@ -27,12 +27,15 @@ class ChangedResult {
     final from => 'Was $from',
   };
 
-  /// For a list: 448 kg to 438 kg, or Vaccine not given.
-  String get words => switch (from) {
-    null => '${jobResult(job.id)} not given',
-    final from when to == null => '$from removed',
-    final from => '$from to $to',
-  };
+  /// For a list: 448 kg to 438 kg, Condition: 4 to 3, or Vaccine not given.
+  String get words {
+    final name = job.unit == null ? '${jobResult(job.id)}: ' : '';
+    return switch (from) {
+      null => '${jobResult(job.id)} not given',
+      final from when to == null => '$name$from removed',
+      final from => '$name$from to $to',
+    };
+  }
 }
 
 /// Everything that was changed in a session, the first change first. A result can be changed more than

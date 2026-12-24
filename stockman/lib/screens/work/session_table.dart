@@ -153,7 +153,10 @@ class SessionColumnNames extends StatelessWidget {
       child: InkWell(
         onTap: () => onOrder!(order.tapped(job)),
         child: Center(
-          child: FittedBox(fit: BoxFit.scaleDown, child: child),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 3),
+            child: FittedBox(fit: BoxFit.scaleDown, child: child),
+          ),
         ),
       ),
     );

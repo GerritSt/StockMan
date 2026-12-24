@@ -1,9 +1,11 @@
 ---
 title: Five more jobs in a session
-status: todo
+status: done
+done: 2026-12-25
 phase: Build
 who: Unclaimed
 estimate: 4
+actual: 4
 order: 20
 created: 2026-12-24
 from: Gerrit asked on 24 December 2026 to add the other activities to Ignus's version
@@ -42,3 +44,9 @@ owns: stockman/lib/screens/work/record_popup.dart stockman/lib/screens/work/job_
 **Outside this task.** The pages of tasks 21 to 23.
 
 **Before you finish.** In `stockman/`, `dart format --line-length 110` changes nothing, `flutter analyze` is clean, and all tests pass with Flutter 3.32.8. Make pictures at 360 pixels and look at them beside the design. Fill the [build log](../docs/build-log/README.md) page `docs/build-log/session-jobs.md` for Gerrit, in plain words. If something here is unclear or does not fit the code design, write Blocked with the question and stop.
+
+Understanding: The farmer does up to seven jobs for an animal while it stands in the crush, without opening seven pages. The failure to prevent is a choice or weight that lands on the wrong animal, or is saved twice. The pages for work outside a session are not part of it. It is accepted when a session with all seven jobs works on a narrow phone, one Save names the tag and everything that is saved, and the files show the same.
+
+Evidence: All tests that run on the computer pass with Flutter 3.32.8, one is left out because it needs a local online service. `dart format` changes nothing and `flutter analyze` is clean. `test/screens/work/several_jobs_test.dart` records all seven jobs at 320, 360 and 412 pixels, with normal and larger text, and taps Save twice. It also skips, corrects and removes a choice, sorts and slides the table, and adds jobs to an open session. `test/output/` holds the same seven jobs in Excel, Word and print. [Build log](../docs/build-log/session-jobs.md).
+
+Next: Task 24 walks a whole farm day through it. The button "Something else for 0017" opens the card of the animal, where task 21 puts the other jobs.
