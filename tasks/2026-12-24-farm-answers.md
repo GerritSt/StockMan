@@ -29,7 +29,7 @@ owns: stockman/lib/src/farm/checks.dart stockman/lib/src/farm/questions.dart sto
 
 **Build.**
 
-- The checks, with all limits together in one place. Test the unusual weight with nine and with ten animals weighed before it.
+- The checks, with all limits together in one place. Gerrit agreed to the limits for an unusual weight, so use them as written. Test the unusual weight with nine and with ten animals weighed before it.
 - The three questions. Bring over every case about disagreeing from the [model](../design-lab/farm-record/model.mjs), except phones that link directly.
 - The session report, compared with the [known answers](../docs/design/brief.md#known-answers-for-one-rehearsal).
 

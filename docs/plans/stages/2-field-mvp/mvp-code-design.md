@@ -101,7 +101,7 @@ Everything is under `stockman/lib/src`.
 | 61 to 120 | 26% | 49% |
 | More than 120 | 49% | 49% |
 
-Gerrit agreed in round 14 to typing a weight twice above 12%. The wider limits are our choice, part of this plan. They come from [a trial on invented growing cattle](../../../research/weight-estimates.md#a-simple-rule-for-the-first-version), where they would stop about 3 correct weights in 100, and are not tested on a farm. The last row was not in the trial. It only catches a gross slip, such as an extra digit. The limits stand together in one place in the code, so they are easy to adjust.
+Gerrit agreed in round 14 to typing a weight twice above 12%, and on 24 December 2026 to the wider limits after 30, 60 and 120 days. The column for fewer than ten animals is our addition. The limits come from [a trial on invented growing cattle](../../../research/weight-estimates.md#a-simple-rule-for-the-first-version), where they would stop about 3 correct weights in 100, and are not tested on a farm. The last row was not in the trial. It only catches a gross slip, such as an extra digit. The limits stand together in one place in the code, so they are easy to adjust.
 
 A check never saves, changes or blocks. A dose far from the label belongs to treating a sick animal, which comes later. **Refusing a tag that is already in the herd is a rule,** so it lives in `farm_book.dart`.
 
