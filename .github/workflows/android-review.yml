@@ -1,7 +1,7 @@
 name: Android review builds
 on:
   push:
-    branches: [feature/ignus-version, development]
+    branches: [feature/ignus-version, development, 'fix/tester-files-trial']
     paths:
       - 'stockman/android/**'
       - 'stockman/lib/main.dart'

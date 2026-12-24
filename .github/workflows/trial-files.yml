@@ -1,0 +1,86 @@
+name: Trial of the files for testers
+# Makes the signed Demo file that Gerrit sends to testers. The guide is docs/development/tester-files.md.
+#
+# It runs after a push to development, which only gets app code that Gerrit said yes to, and to a test branch,
+# which holds one fixed copy for a trial. It never runs for a pull request. A copy of this repository on
+# another account has no secrets, so there it makes nothing.
+on:
+  push:
+    branches: ['fix/tester-files-trial']
+permissions:
+  contents: read
+concurrency:
+  group: trial-files-${{ github.ref }}
+jobs:
+  file:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: stockman
+    steps:
+      # Only GitHub's own actions, each fixed to one version, because this job gets the signing key.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: A throwaway key in place of the secrets
+        run: |
+          pass=$(openssl rand -hex 16); echo "::add-mask::$pass"
+          T_PASS=$pass keytool -genkeypair -keystore "$RUNNER_TEMP/t.jks" -storetype PKCS12 -alias stockman -keyalg RSA -keysize 4096 -validity 1 -dname CN=Trial -storepass:env T_PASS 2>/dev/null || { export T_PASS=$pass; keytool -genkeypair -keystore "$RUNNER_TEMP/t.jks" -storetype PKCS12 -alias stockman -keyalg RSA -keysize 4096 -validity 1 -dname CN=Trial -storepass:env T_PASS; }
+          { echo "T_STOCKMAN_KEY=$(base64 -w0 "$RUNNER_TEMP/t.jks")"; echo "T_STOCKMAN_KEY_PASSWORD=$pass"; echo T_SUPABASE_URL=https://stockman.example; echo T_SUPABASE_ANON_KEY=sb_publishable_made_up; } >> "$GITHUB_ENV"
+      - name: See if there is a file to make
+        id: look
+        env:
+          BEFORE: ${{ github.event.before }}
+          STOCKMAN_KEY: ${{ env.T_STOCKMAN_KEY }}
+          STOCKMAN_KEY_PASSWORD: ${{ env.T_STOCKMAN_KEY_PASSWORD }}
+          SUPABASE_URL: ${{ env.T_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ env.T_SUPABASE_ANON_KEY }}
+        run: |
+          stop() { echo "No file was made. $1" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; }
+          missing=
+          for name in STOCKMAN_KEY STOCKMAN_KEY_PASSWORD SUPABASE_URL SUPABASE_ANON_KEY; do
+            if [ -z "${!name}" ]; then missing="$missing $name"; fi
+          done
+          if [ -n "$missing" ]; then stop "These secrets are not set yet:$missing. See docs/development/signing-key.md."; fi
+          if [ "$GITHUB_REF" = refs/heads/development ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null &&
+            git diff --quiet "$BEFORE" HEAD -- . ':!test' ':!*.md' ../.github/workflows/tester-files.yml; then
+            stop 'The app did not change.'
+          fi
+          echo make=yes >> "$GITHUB_OUTPUT"
+      - name: Get Flutter 3.32.8
+        if: steps.look.outputs.make == 'yes'
+        run: |
+          curl -fsS --retry 3 -o "$RUNNER_TEMP/flutter.tar.xz" https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.32.8-stable.tar.xz
+          echo "c2c7d75f9be53f10f3fdba2f7e042b2ef0852cc088392b374bcec34c6204ed8c  $RUNNER_TEMP/flutter.tar.xz" | sha256sum --check
+          tar -xf "$RUNNER_TEMP/flutter.tar.xz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+      - name: Test the app
+        if: steps.look.outputs.make == 'yes'
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter test
+      - name: Make and check the signed file
+        if: steps.look.outputs.make == 'yes'
+        env:
+          STOCKMAN_KEY: ${{ env.T_STOCKMAN_KEY }}
+          STOCKMAN_KEY_PASSWORD: ${{ env.T_STOCKMAN_KEY_PASSWORD }}
+          STOCKMAN_KEY_FILE: ${{ runner.temp }}/stockman.jks
+          SUPABASE_URL: ${{ env.T_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ env.T_SUPABASE_ANON_KEY }}
+        run: |
+          # GitHub wipes this computer after the run. Only the app file is kept.
+          printf '%s' "$STOCKMAN_KEY" | base64 --decode --ignore-garbage > "$STOCKMAN_KEY_FILE"
+          unset STOCKMAN_KEY
+          printf 'SUPABASE_URL=%s\nSUPABASE_ANON_KEY=%s\n' "$SUPABASE_URL" "$SUPABASE_ANON_KEY" > .env
+          dart tool/tester_file.dart
+          bash ../tools/check-tester-file.sh build/testers/StockMan-Demo-*.apk
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: steps.look.outputs.make == 'yes'
+        with:
+          name: StockMan-Demo
+          path: stockman/build/testers/*.apk
+          if-no-files-found: error
+          retention-days: 1

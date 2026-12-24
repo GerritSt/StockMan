@@ -5,81 +5,6 @@ on:
 permissions:
   contents: read
 jobs:
-  linux:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    defaults: {run: {working-directory: stockman}}
-    steps:
-      - uses: actions/checkout@v4
-        with: {persist-credentials: false}
-      - name: Get Flutter 3.32.8
-        run: |
-          curl -fsS --retry 3 -o "$RUNNER_TEMP/flutter.tar.xz" https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.32.8-stable.tar.xz
-          echo "c2c7d75f9be53f10f3fdba2f7e042b2ef0852cc088392b374bcec34c6204ed8c  $RUNNER_TEMP/flutter.tar.xz" | sha256sum --check
-          tar -xf "$RUNNER_TEMP/flutter.tar.xz" -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
-      - name: No key, half a key, then a debug build
-        continue-on-error: true
-        shell: bash {0}
-        run: |
-          flutter pub get --enforce-lockfile
-          printf 'SUPABASE_URL=https://stockman.example\nSUPABASE_ANON_KEY=sb_publishable_made_up\n' > .env
-          mkdir -p "$RUNNER_TEMP/out/pictures"
-          echo "=== no key"; dart tool/tester_file.dart; echo "exit $?"
-          cp android/key.properties.example android/key.properties
-          echo "=== example copied"; dart tool/tester_file.dart; echo "exit $?"
-          printf 'storeFile=C:\\Users\\made\\up.jks\nstorePassword=x\n' > android/key.properties
-          echo "=== backslashes"; dart tool/tester_file.dart; echo "exit $?"
-          mv android/key.properties "$RUNNER_TEMP/old.properties"
-          echo "=== debug without key"; flutter build apk --debug --flavor demo --dart-define-from-file=.env; echo "exit $?"
-          cp build/app/outputs/flutter-apk/app-demo-debug.apk "$RUNNER_TEMP/out/debug.apk"
-      - name: Two files with one throwaway key
-        continue-on-error: true
-        run: |
-          export STOCKMAN_KEY_PASSWORD=$(openssl rand -hex 16)
-          keytool -genkeypair -keystore "$RUNNER_TEMP/k.jks" -storetype PKCS12 -alias stockman -keyalg RSA -keysize 4096 -validity 10000 -dname CN=StockMan -storepass:env STOCKMAN_KEY_PASSWORD
-          # As on GitHub, through text and back.
-          base64 "$RUNNER_TEMP/k.jks" | base64 --decode --ignore-garbage > "$RUNNER_TEMP/key.jks"
-          cmp "$RUNNER_TEMP/k.jks" "$RUNNER_TEMP/key.jks"
-          export STOCKMAN_KEY_FILE="$RUNNER_TEMP/key.jks"
-          dart tool/tester_file.dart
-          bash ../tools/check-tester-file.sh build/testers/*.apk
-          mv build/testers/*.apk "$RUNNER_TEMP/out/first.apk"
-          echo "=== wrong password"; if STOCKMAN_KEY_PASSWORD=wrong dart tool/tester_file.dart; then exit 1; fi
-          printf 'storeFile=%s\nstorePassword=%s\n' "$RUNNER_TEMP/key.jks" "$STOCKMAN_KEY_PASSWORD" > android/key.properties
-          echo "=== from the laptop file"
-          (unset STOCKMAN_KEY_PASSWORD STOCKMAN_KEY_FILE; dart tool/tester_file.dart)
-          bash ../tools/check-tester-file.sh build/testers/*.apk
-          mv build/testers/*.apk "$RUNNER_TEMP/out/second.apk"
-          ls -la "$RUNNER_TEMP/out"
-      - name: Install, update and refuse on an Android phone in the computer
-        continue-on-error: true
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
-          S="$ANDROID_HOME/cmdline-tools/latest/bin"
-          (yes || true) | "$S/sdkmanager" 'system-images;android-34;google_apis;x86_64' emulator platform-tools > /dev/null
-          echo no | "$S/avdmanager" create avd -n p -k 'system-images;android-34;google_apis;x86_64' -d pixel_5
-          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
-          (emulator -avd p -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect > "$RUNNER_TEMP/emu.log" 2>&1 &)
-          timeout 300 adb wait-for-device
-          timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'
-          cd "$RUNNER_TEMP/out"; app=com.svd.stockman.demo; page=$app/com.example.stockman.MainActivity
-          echo "=== first"; adb install first.apk
-          adb shell am start -W -n $page; sleep 15; adb exec-out screencap -p > pictures/start.png
-          adb shell pidof $app
-          adb root; sleep 3; adb wait-for-device
-          adb shell "mkdir -p /data/data/$app/files/stockman && echo kept > /data/data/$app/files/stockman/marker"
-          echo "=== update, same key"; adb install -r second.apk; adb shell cat /data/data/$app/files/stockman/marker
-          adb shell dumpsys package $app | grep versionCode
-          echo "=== other key"; adb install -r debug.apk && echo TAKEN || echo REFUSED
-          adb shell cat /data/data/$app/files/stockman/marker
-          adb shell am start -W -n $page; sleep 10; adb exec-out screencap -p > pictures/after-update.png
-          adb shell pidof $app
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: trial-pictures, path: '${{ runner.temp }}/out/pictures', retention-days: 1, if-no-files-found: ignore}
   windows:
     runs-on: windows-latest
     timeout-minutes: 40
@@ -98,10 +23,10 @@ jobs:
           $keytool = "$env:JAVA_HOME\bin\keytool.exe"
           $pass = -join ((1..24) | ForEach-Object { '{0:x}' -f (Get-Random -Max 16) })
           New-Item -ItemType Directory "$HOME\stockman-key" | Out-Null
-          # The guide types the password twice. Here it comes from a pipe.
-          "$pass`n$pass" | & $keytool -genkeypair -keystore "$HOME\stockman-key\stockman.jks" -storetype PKCS12 -alias stockman -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=StockMan"
+          $env:TRIAL_PASS = $pass
+          & $keytool -storepass:env TRIAL_PASS -genkeypair -keystore "$HOME\stockman-key\stockman.jks" -storetype PKCS12 -alias stockman -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=StockMan"
           "made: $(Test-Path "$HOME\stockman-key\stockman.jks")"
-          "$pass" | & $keytool -list -v -alias stockman -keystore "$HOME\stockman-key\stockman.jks" | Select-String 'SHA256:'
+          & $keytool -storepass:env TRIAL_PASS -list -v -alias stockman -keystore "$HOME\stockman-key\stockman.jks" | Select-String 'SHA256:'
           [Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\stockman-key\stockman.jks")).Length
           cd stockman
           Copy-Item android\key.properties.example android\key.properties
