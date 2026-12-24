@@ -63,7 +63,7 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | [Medicine and feedback in the profile](profile-extras.md) | The profile shows the medicine you used before and lets you send feedback from your phone. | 2026-12-24 |
 | [Profiles and joining](profiles-and-joining.md) | The farmer invites someone with a code, and farmer, foreman and worker each see the pages for their work. | 2026-12-24 |
 | [Send the code, and ask what you think](send-code.md) | An invite code goes straight to WhatsApp or email, and the sample farm asks for feedback once the three small jobs are done. | 2026-12-24 |
-| [The first test, by computer](test-mvp-1.md) | Someone who built none of the app tried it on a fixed copy and found no failure. Your walk with two phones comes next. | 2026-12-24 |
+| [The test by computer](test-mvp-1.md) | Someone who built none of the app tried it on a fixed copy and found no failure. Your walk with two phones comes next. | 2026-12-24 |
 | [Excel, Word and print](session-files.md) | One session comes out as an Excel file, a Word file or a printed A4 page, and all three say the same. | 2026-12-24 |
 | [Share between phones](share-between-phones.md) | Two phones on one farm send each other what was recorded, also after hours without signal. | 2026-12-24 |
 | [Account and start](sign-in-and-people.md) | Someone makes an account once, picks the sample farm or their own, and after that the app opens without signal. | 2026-12-24 |
