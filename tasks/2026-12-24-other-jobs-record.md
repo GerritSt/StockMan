@@ -1,6 +1,6 @@
 ---
 title: The farm remembers the other common jobs
-status: in-progress
+status: todo
 phase: Build
 who: Unclaimed
 estimate: 4
