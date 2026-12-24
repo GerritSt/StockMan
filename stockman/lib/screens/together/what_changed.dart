@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../farm/farm_book.dart';
 import '../../farm/news.dart';
 import '../../farm/people.dart';
-import '../../farm/questions.dart';
 import '../../farm/record.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
@@ -53,7 +52,7 @@ class _WorkStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), title = changesWords(scope.farm, work);
-    final toAnswer = scope.can(Act.answerQuestions) ? scope.farm.questions.length : 0;
+    final toAnswer = questionsFor(scope).length;
     return _Strip(
       onTap: () => showSheet(context, title: title, builder: (_) => const _News()),
       children: [
@@ -129,7 +128,7 @@ class _News extends StatelessWidget {
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), farm = scope.farm, book = scope.book;
     final work = farm.newsFor(book.me.person).work;
-    final questions = scope.can(Act.answerQuestions) ? farm.questions : const <Question>[];
+    final questions = questionsFor(scope);
     final people = {for (final done in work) farm.personName(done.record.person)};
     final page = Navigator.of(context);
     return Column(

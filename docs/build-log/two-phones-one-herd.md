@@ -21,7 +21,7 @@ Anna and Ben work on one farm, each with their own phone, and lose signal.
 - an animal that was put in two groups: "Which group is 0021 in?"
 - a tag that was used twice: "Which one is 0450?" It can also be one animal that you both added.
 
-**Until someone answers, neither phone wins.** The group shows both camps in brown, "Dam or House?", on every page and to everyone, also to a worker.
+**Until someone answers, neither phone wins.** The group shows both camps in brown, "Dam or House?", wherever the app says where the group is now. Everyone sees that, also a worker.
 
 **The first answer counts.** The other person sees who answered and what. Both moves and the answer stay in the history.
 
@@ -59,7 +59,7 @@ The sentences are in `stockman/lib/screens/words/`, in `news_words.dart` and `qu
 
 ## How it was tested
 
-TESTS
+All 675 tests of the app pass, and one is skipped because it needs the real online service. Of these, 43 are for this part:
 
 - Two phones and a stand-in for the online service. Both lose signal, both change the same thing, and either phone is the first to come back.
 - Both answer at the same moment. One answer counts on both phones, and the other person is told.
@@ -67,7 +67,7 @@ TESTS
 - As farmer, foreman and worker. A worker is not asked, and sees both camps.
 - When the phone can't save, the news stays.
 
-Seventeen faults were put in on purpose, one at a time. The tests caught fifteen. The other two got a test of their own: a cloud on a farm that is only on one phone, and "From" with the camp that the other person had chosen.
+Seventeen faults were put in on purpose, one at a time. The first time the tests caught fifteen. The other two got a test of their own: a cloud on a farm that is only on one phone, and "From" with the camp that the other person had chosen. After joining this with the new Work page, one more slipped past, a worker who is asked. The rule for who is asked stood in three places. Now it stands in one, and all seventeen are caught.
 
 Not tried on real phones, nor with the real online service.
 
@@ -84,5 +84,6 @@ Not tried on real phones, nor with the real online service.
 
 ## Still open
 
+- Under Done on the Work page, a move that two phones disagree on can say "from" with the camp the other person chose. The group's own history and the news say it right.
 - Try it with two real phones and the real online service.
 - A new colour of tag, a new name and changes in the medicine list are not told as news. They seemed too small.
