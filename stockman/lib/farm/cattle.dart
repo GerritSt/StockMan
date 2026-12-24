@@ -49,7 +49,8 @@ class Animal {
   /// Of all doses that still count, the latest day.
   static Day? _latest(Farm farm, String id) {
     Day? latest;
-    for (final standing in farm.changes(id, What.noSlaughterUntil)) {
+    final doses = [id, ...farm.twins(id)].expand((one) => farm.changes(one, What.noSlaughterUntil));
+    for (final standing in doses) {
       final until = Day(standing.to as String);
       if (farm.wasDiscarded(standing.record)) continue;
       if (latest == null || until.isAfter(latest)) latest = until;

@@ -1,6 +1,8 @@
 ---
 title: Give the app its new look and three pages
-status: todo
+status: done
+done: 2026-12-24
+actual: 0.7
 phase: Build
 who: Unclaimed
 estimate: 5
@@ -46,3 +48,9 @@ owns: stockman/lib/screens/app.dart stockman/lib/screens/look/look.dart stockman
 **Outside this task.** A map and the real content of the pages. There is no Groups page.
 
 **Before you finish.** Change only the files under `owns`. In `stockman/`, `dart format --line-length 110` changes nothing, `flutter analyze` is clean, and all tests pass with Flutter 3.32.8. Fill the [build log](../docs/build-log/README.md) page `docs/build-log/look-and-pages.md` for Gerrit, in plain words. If something here is unclear or does not fit the code design, write Blocked with the question and stop.
+
+Understanding: (look-pages-09395769) The app gets the look Gerrit approved in round 17, and the shared parts that every later screen is made from: colours and text sizes, ear tag, header, popup and sheet, number pad, and buttons to choose with. Farm, Work and Herd get a first version that only shows what the farm book already knows. A button for something that is not built yet is left out, unless its page already exists. It all stays inside `screens/`, writes nothing new to the farm, and changes no saved record. To prevent: a screen where it is not clear what is happening, a number pad that drops a quick tap, and an app that behaves right but does not look like the design. Proof: tests at 320 and 360 pixels, also with larger text, a fast 0451, and pictures beside the design. Letters are the phone's own, as the design thread confirmed.
+
+Evidence: Flutter 3.32.8, `flutter analyze` clean, 177 tests pass together with farm-record, 25 of them new, also at 320 pixels with letters 1.3 times as large. 0451 typed with four fingers down at once reads 0451. Three faults put in on purpose: two were caught, and the number pad test that missed the third was made stricter until it caught it. The three pages, the popup, a sheet and the tag colours stand beside the design in the build log. No phone was used.
+
+Next: the screen tasks that wait only for this one can start. Weights, breeds and warnings in the herd list come with herd-and-animal, the order of the pages for each profile with profiles-and-joining.

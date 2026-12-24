@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../farm/farm_book.dart';
+import '../farm/people.dart';
+import '../farm/questions.dart';
 import '../sharing/farm_sharing.dart';
 import '../storage/farm_files.dart';
 import 'farm/farm_page.dart';
 import 'farm_scope.dart';
 import 'herd/herd_page.dart';
+import 'look/ear_tag.dart';
 import 'look/look.dart';
 import 'start/start_page.dart';
 import 'work/work_page.dart';
@@ -68,7 +71,7 @@ class _StockManState extends State<StockMan> {
   }
 }
 
-/// The three pages at the bottom.
+/// The pages at the bottom.
 class FarmPages extends StatefulWidget {
   const FarmPages({super.key});
 
@@ -77,19 +80,110 @@ class FarmPages extends StatefulWidget {
 }
 
 class _FarmPagesState extends State<FarmPages> {
-  int _page = 0;
+  int _at = 0;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: IndexedStack(index: _page, children: const [FarmPage(), WorkPage(), HerdPage()]),
-    bottomNavigationBar: NavigationBar(
-      selectedIndex: _page,
-      onDestinationSelected: (page) => setState(() => _page = page),
-      destinations: const [
-        NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Farm'),
-        NavigationDestination(icon: Icon(Icons.checklist), label: 'Work'),
-        NavigationDestination(icon: Icon(Icons.format_list_bulleted), label: 'Herd'),
-      ],
+  Widget build(BuildContext context) {
+    final scope = FarmScope.of(context);
+    // Only someone who may answer a question sees that there is one.
+    final questions = scope.can(Act.answerQuestions) ? scope.farm.questions.length : 0;
+    return Scaffold(
+      body: IndexedStack(index: _at, children: const [FarmPage(), WorkPage(), HerdPage()]),
+      bottomNavigationBar: _PageBar(
+        at: _at,
+        onTap: (page) => setState(() => _at = page),
+        pages: [
+          const _PageButton('Farm', icon: Icon(Icons.home_outlined)),
+          _PageButton('Work', icon: const Icon(Icons.assignment_turned_in_outlined), number: questions),
+          const _PageButton('Herd', icon: _HerdSign()),
+        ],
+      ),
+    );
+  }
+}
+
+class _PageBar extends StatelessWidget {
+  const _PageBar({required this.at, required this.onTap, required this.pages});
+
+  final int at;
+  final ValueChanged<int> onTap;
+  final List<_PageButton> pages;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Look.background,
+    shape: const Border(top: BorderSide(color: Look.line)),
+    child: SafeArea(
+      top: false,
+      child: Row(
+        children: [
+          for (final (index, page) in pages.indexed)
+            Expanded(
+              child: Semantics(
+                button: true,
+                selected: index == at,
+                child: InkWell(
+                  onTap: () => onTap(index),
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: 62),
+                    decoration: BoxDecoration(
+                      border: Border(
+                        top: BorderSide(color: index == at ? Look.main : Colors.transparent, width: 3),
+                      ),
+                    ),
+                    child: IconTheme(
+                      data: IconThemeData(size: 25, color: index == at ? Look.text : Look.quiet),
+                      child: DefaultTextStyle.merge(
+                        style: TextStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w500,
+                          color: index == at ? Look.text : Look.quiet,
+                        ),
+                        // As high as the page button, not as high as the screen.
+                        child: Center(heightFactor: 1, child: page),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
     ),
+  );
+}
+
+/// The sign and name of a page, with a [number] when something waits there.
+class _PageButton extends StatelessWidget {
+  const _PageButton(this.name, {required this.icon, this.number = 0});
+
+  final String name;
+  final Widget icon;
+  final int number;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Badge.count(
+        count: number,
+        isLabelVisible: number > 0,
+        backgroundColor: Look.warning,
+        textColor: Colors.white,
+        child: icon,
+      ),
+      Text(name),
+    ],
+  );
+}
+
+/// An ear tag as the sign of the herd.
+class _HerdSign extends StatelessWidget {
+  const _HerdSign();
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: 25,
+    child: Center(child: TagOutline(colour: IconTheme.of(context).color!, width: 22, line: 5.5)),
   );
 }
