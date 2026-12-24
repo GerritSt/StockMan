@@ -61,6 +61,12 @@ android {
             applicationIdSuffix ".demo"
             manifestPlaceholders["stockmanLabel"] = "StockMan Demo"
         }
+        // Only on the branch try/on-my-phone. It stands beside the other two on a phone.
+        tryout {
+            dimension "environment"
+            applicationIdSuffix ".tryout"
+            manifestPlaceholders["stockmanLabel"] = "StockMan Try"
+        }
     }
 
     signingConfigs {
