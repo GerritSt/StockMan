@@ -29,9 +29,13 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> openApp(WidgetTester tester, {Map<String, Uint8List>? saved}) async {
+  Future<void> openApp(WidgetTester tester, {Map<String, Uint8List>? saved, bool firstTime = false}) async {
     final phone = testPhone(files: FarmFiles(folder), saved: saved);
     await tester.pumpWidget(StockMan(key: UniqueKey(), phone: phone));
+    if (firstTime) {
+      await waitFor(tester, find.text('Try a sample farm'));
+      await tester.tap(find.text('Try a sample farm'));
+    }
     await waitFor(tester, find.text('Work'));
   }
 
@@ -44,7 +48,7 @@ void main() {
 
   testWidgets('weigh 0017, close the app, find the weight again and make the Excel file', (tester) async {
     onPhone(tester);
-    await openApp(tester);
+    await openApp(tester, firstTime: true);
     await tap(tester, 'Work', shows: find.text('Start new session'));
     await tap(tester, 'Start new session', shows: find.text('Which cattle'));
     await tap(tester, 'Group 1', shows: find.text('Choose the jobs'));
@@ -75,7 +79,7 @@ void main() {
     await tester.tap(find.byTooltip('More'));
     await tester.pumpAndSettle();
     await tap(tester, 'Excel', shows: find.text('Excel file saved'));
-    final zip = ZipDecoder().decodeBytes(saved['stockman-2027-01-04.xlsx']!);
+    final zip = ZipDecoder().decodeBytes(saved['Group 1, 4 January 2027.xlsx']!);
     final sheet = utf8.decode(zip.findFile('xl/worksheets/sheet1.xml')!.content);
     expect('348.5'.allMatches(sheet), hasLength(1));
     expect(sheet, contains('>0017<'));

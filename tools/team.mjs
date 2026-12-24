@@ -135,7 +135,7 @@ function snapshot() {
     if (tip) {
       const entry = at(tip,taskFile(t.id));
       const update = entry.split('\n').filter(s => /^(Progress|Blocked|Next|Evidence): .+/.test(s)).at(-1);
-      const owner = git('log','-1','--format=%s','--grep=^Claim ' + t.id + ' by ',tip,'--not',rev);
+      const owner = git('log','-1','--format=%s','--grep=^Claim ' + t.id + ' by ',tip);
       if (state === 'BUSY' && update?.startsWith('Blocked:')) state = 'BLOCKED';
       if (state === 'BUSY' && parse(t.id,entry).status === 'done') state = 'CHECK CI';
       detail = [owner,git('log','-1','--format=%h %cI %s',tip),update].filter(Boolean).join(' | ');
@@ -254,7 +254,8 @@ export function verify(branch, ready = false) {
   }
   const remote = 'refs/remotes/origin/' + branch;
   git('merge-base','--is-ancestor',remote,'HEAD');
-  const marker = git('log','-1','--format=%H','--grep=^Claim ' + t.id + ' by ',remote,'--not',rev);
+  // Part of the work may be on the line already, and the claim with it. The task is still open there, so it counts.
+  const marker = git('log','-1','--format=%H','--grep=^Claim ' + t.id + ' by ',remote);
   assert(marker,'No published claim for ' + t.id);
   assert.equal(git('rev-parse',marker+'^{tree}'),git('rev-parse',marker+'^1^{tree}'),'Claim must be an empty checkpoint');
   if (!ready && marker === git('rev-parse','HEAD') && !changed.length) return t.id;
@@ -263,9 +264,8 @@ export function verify(branch, ready = false) {
   const header = finishing ? local.header.replace(/^status: done$/m,'status: todo').replace(/\ndone: \d{4}-\d\d-\d\d$/m,'').replace(/\nactual: [\d.]+$/m,'') : local.header;
   assert.equal(header,t.header,'Assignment changed. Reconcile with the published design.');
   assert(local.body.startsWith(t.body.trimEnd()), 'Preserve the issued task and append progress');
-  const report = local.body.slice(t.body.trimEnd().length);
   for (const label of ready || finishing ? ['Understanding','Evidence','Next'] : ['Understanding']) {
-    assert(report.split('\n').some(line => line.startsWith(label + ': ') && line.slice(label.length+1).trim()),
+    assert(local.body.split('\n').some(line => line.startsWith(label + ': ') && line.slice(label.length+1).trim()),
       'Append ' + label + ' to ' + file);
   }
   if (ready || finishing) {

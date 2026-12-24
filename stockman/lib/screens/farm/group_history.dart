@@ -1,0 +1,138 @@
+import 'package:flutter/material.dart';
+
+import '../../farm/farm.dart';
+import '../../farm/groups.dart';
+import '../../farm/record.dart';
+import '../../farm/sessions.dart';
+import '../farm_scope.dart';
+import '../look/look.dart';
+import '../words/count_words.dart';
+import '../words/day_words.dart';
+import '../words/group_words.dart';
+import '../words/job_words.dart';
+import '../work/session_page.dart';
+import '../work/work_page.dart';
+
+/// What was done with a group: moves, new names, cattle that came in, and sessions. The newest first.
+class GroupHistory extends StatelessWidget {
+  const GroupHistory(this.group, {super.key});
+
+  final Group group;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = FarmScope.of(context), farm = scope.farm;
+    final lines = <_Line>[
+      for (final record in farm.history(group.id).reversed)
+        if (!farm.wasDiscarded(record)) _line(farm, record),
+    ];
+    // A move of last week that is written down today stands at last week. The number keeps lines of the
+    // same day in their order.
+    final order = [for (var i = 0; i < lines.length; i++) i]
+      ..sort((a, b) {
+        final byDay = lines[b].day.text.compareTo(lines[a].day.text);
+        return byDay != 0 ? byDay : a.compareTo(b);
+      });
+    return Column(
+      children: [
+        for (final i in order)
+          _Row(
+            lines[i],
+            day: dayWords(lines[i].day, today: scope.book.today),
+            onTap: lines[i].session == null ? null : () => openSession(context, lines[i].session!),
+          ),
+      ],
+    );
+  }
+
+  _Line _line(Farm farm, Record record) {
+    final id = group.id;
+    final name = groupTitle(farm.then(record, id, What.name) as String? ?? '');
+    final camp = farm.campName(farm.then(record, id, What.camp) as String?);
+    _Line line(String title, [String small = '']) => _Line(record.on, title, small, record.session);
+
+    switch (record.kind) {
+      case 'group-added':
+        return line('$name made', camp.isEmpty ? '' : 'In $camp');
+      case 'group-renamed':
+        final before = _before(farm, record, What.name);
+        return line(before == null ? 'Now $name' : '${groupTitle(before)} is now $name', 'New name');
+      case 'group-moved' when record.about.first == id:
+        final from = farm.campName(_before(farm, record, What.camp));
+        final stayed = _stayed(record);
+        return line(
+          '$name moved to $camp',
+          [
+            if (from.isNotEmpty) 'From $from',
+            if (stayed > 0) '${cattleWords(stayed)} stayed behind',
+          ].join('. '),
+        );
+      case 'group-moved':
+        // This is the group in which the others stayed behind.
+        final moved = groupTitle(farm.then(record, record.about.first, What.name) as String? ?? '');
+        return line('${cattleWords(_stayed(record))} stayed behind', 'From $moved');
+      case 'cattle-sorted':
+        return line('${cattleWords(record.about.length - 1)} put in $name');
+      case 'session-started':
+        final session = farm.session(record.session!)!;
+        final jobs = session.jobs.map((job) => jobTitle(job.id).toLowerCase()).join(' and ');
+        return line('${sessionName(farm, session)}, $jobs', cattleWords(session.animals.length));
+      default:
+        return line('Update the app to see this');
+    }
+  }
+
+  /// A move names the group, its new camp, and only when some stayed, the other group and those animals.
+  int _stayed(Record move) => move.about.length > 3 ? move.about.length - 3 : 0;
+
+  /// What the group had just before this record.
+  String? _before(Farm farm, Record record, String what) =>
+      farm.changes(group.id, what).takeWhile((one) => one.record.id != record.id).lastOrNull?.to as String?;
+}
+
+class _Line {
+  const _Line(this.day, this.title, this.small, this.session);
+
+  final Day day;
+  final String title, small;
+
+  /// The session to open, when it was one.
+  final String? session;
+}
+
+class _Row extends StatelessWidget {
+  const _Row(this.line, {required this.day, required this.onTap});
+
+  final _Line line;
+  final String day;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+    onTap: onTap,
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: Look.side, vertical: 9),
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: Look.line)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 74,
+            child: Text(day, style: Look.plain.copyWith(color: Look.quiet)),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(line.title, style: Look.strong),
+                if (line.small.isNotEmpty) Text(line.small, style: Look.small),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}

@@ -4,9 +4,10 @@ import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/widgets.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 
-import 'account/account.dart';
+import 'account/supabase_account.dart';
 import 'screens/app.dart';
 import 'screens/farm_scope.dart';
 import 'sharing/farm_service.dart';
@@ -15,12 +16,16 @@ import 'storage/farm_files.dart';
 /// Connects the parts of the app and starts it. Nothing is decided here.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final folder = await getApplicationSupportDirectory();
+  final folder = Directory('${(await getApplicationSupportDirectory()).path}/stockman');
+  final online = await _openOnline();
   runApp(
     StockMan(
       phone: Phone(
-        account: const OnePerson(),
-        files: FarmFiles(Directory('${folder.path}/stockman')),
+        account: await SupabaseAccount.open(
+          service: online?.auth,
+          file: File('${folder.path}/signed-in.json'),
+        ),
+        files: FarmFiles(folder),
         service: const NoService(),
         clock: DateTime.now,
         newId: const Uuid().v4,
@@ -28,6 +33,26 @@ Future<void> main() async {
       ),
     ),
   );
+}
+
+/// The online service, or null when this app was built without its address. That stands in the settings
+/// file on the laptop and is given while building.
+Future<SupabaseClient?> _openOnline() async {
+  const address = String.fromEnvironment('SUPABASE_URL'), key = String.fromEnvironment('SUPABASE_ANON_KEY');
+  // The example of the settings file has an address that ends in .invalid.
+  if (address.isEmpty || address.endsWith('.invalid')) return null;
+  try {
+    final online = await Supabase.initialize(
+      url: address,
+      anonKey: key,
+      // Nobody signs in by tapping a link in an email.
+      authOptions: const FlutterAuthClientOptions(detectSessionInUri: false),
+    );
+    return online.client;
+  } catch (_) {
+    // Whatever is wrong with it, the farm on the phone must open.
+    return null;
+  }
 }
 
 Future<bool> _saveFile(String name, Uint8List bytes) async =>
