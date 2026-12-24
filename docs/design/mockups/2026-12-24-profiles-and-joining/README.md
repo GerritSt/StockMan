@@ -39,7 +39,8 @@ The [design for sharing](../../../architecture/sharing.md) has the details behin
 - The farm's name is asked at **Start a farm**, not when an account is created. Someone who joins never names a farm.
 - A code works once, for one day, and carries the profile. Nobody chooses their own profile. A code can be taken back before it is used.
 - The sample farm is shared in the same way.
-- A farmer or foreman can change a profile or take someone off the farm. What that person recorded stays. Someone who is busy with a session can't be taken off until it is taken over.
+- A farmer or foreman can change a profile or take someone off the farm. What that person recorded stays. A farm always keeps one farmer.
+- When someone who is busy with a session is taken off, the app first offers to take the session over. If that phone can't be reached, for example because it is lost, taking off still works after a warning. The session then stops with what had arrived and waits on the Work page for someone else.
 - The first page tells the others who joined, until they tap **OK**.
 
 **Profiles**
@@ -77,7 +78,7 @@ Two Android phones can link directly. An Android phone and an iPhone [need the s
 
 ## What was checked
 
-All 5 steps were run from start to finish in desktop Chromium at 1366 by 640, 390 by 844 and 320 by 600 pixels, without errors or cut-off text. That includes a wrong code, a changed profile, taking someone off the farm, undoing an answer, asking to take over while the other phone has no signal, and both ways of joining a session. Coming back with the answers of round 17 and saving were tried with a stand-in for the shared page. The two phones are one page that plays both. Nothing was tried on real phones, with a real service or by a farmer. The photos are the same as in [round 4](../2026-12-23-opens-in-the-list/README.md#photos).
+All 5 steps were run from start to finish in desktop Chromium at 1366 by 640, 390 by 844 and 320 by 600 pixels, without errors or cut-off text. That includes a wrong code, a changed profile, taking someone off the farm, taking off someone whose phone can't be reached, undoing an answer, asking to take over while the other phone has no signal, and both ways of joining a session. Coming back with the answers of round 17 and saving were tried with a stand-in for the shared page. The two phones are one page that plays both. Nothing was tried on real phones, with a real service or by a farmer. The photos are the same as in [round 4](../2026-12-23-opens-in-the-list/README.md#photos).
 
 ## Change one part, reach every screen
 
