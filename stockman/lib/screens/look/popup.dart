@@ -123,31 +123,40 @@ class AnimalTop extends StatelessWidget {
 }
 
 /// Shows a sheet from below, for a choice or a last look. It moves up with the keyboard, so no button is
-/// covered.
-Future<T?> showSheet<T>(BuildContext context, {required String title, required WidgetBuilder builder}) =>
-    showModalBottomSheet<T>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: Look.background,
-      barrierColor: Look.veil,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
-      clipBehavior: Clip.antiAlias,
-      builder: (context) => Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-        child: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(Look.side, 20, Look.side, 14),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+/// covered. A [corner] is something small beside the title, such as Clear.
+Future<T?> showSheet<T>(
+  BuildContext context, {
+  required String title,
+  Widget? corner,
+  required WidgetBuilder builder,
+}) => showModalBottomSheet<T>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  backgroundColor: Look.background,
+  barrierColor: Look.veil,
+  shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
+  clipBehavior: Clip.antiAlias,
+  builder: (context) => Padding(
+    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+    child: SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(Look.side, 20, Look.side, 14),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
               children: [
-                Text(title, style: Look.sheetTitle),
-                const SizedBox(height: 10),
-                Builder(builder: builder),
+                Expanded(child: Text(title, style: Look.sheetTitle)),
+                ?corner,
               ],
             ),
-          ),
+            const SizedBox(height: 10),
+            Builder(builder: builder),
+          ],
         ),
       ),
-    );
+    ),
+  ),
+);

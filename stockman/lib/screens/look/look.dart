@@ -31,6 +31,10 @@ abstract final class Look {
   static const picked = Color(0xFFF0F5E6);
   static const tint = Color(0xFFEEF2E7);
 
+  /// The breeds of one animal beside each other, and the part that nobody knows.
+  static const shares = [done, Color(0xFFC08A2E), Color(0xFF9C4A2F), Color(0xFF6D93A8)];
+  static const notKnown = Color(0xFFC9D1BE);
+
   /// What darkens the page behind a popup or sheet.
   static const veil = Color(0x661D2414);
 

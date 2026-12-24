@@ -29,6 +29,23 @@ class _NumberPadState extends State<NumberPad> {
 
   bool _abc = false;
 
+  @override
+  void initState() {
+    super.initState();
+    widget.typed.addListener(_numbersAgain);
+  }
+
+  @override
+  void dispose() {
+    widget.typed.removeListener(_numbersAgain);
+    super.dispose();
+  }
+
+  /// After a tag such as B-04 is taken, the next one starts with numbers again.
+  void _numbersAgain() {
+    if (_abc && widget.typed.value.isEmpty) setState(() => _abc = false);
+  }
+
   void _type(String key) {
     final next = widget.typed.value + key;
     if ((widget.letters ? _tag : _number).hasMatch(next)) widget.typed.value = next;
