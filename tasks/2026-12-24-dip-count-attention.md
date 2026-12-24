@@ -1,9 +1,11 @@
 ---
 title: Dip, count and what needs attention
-status: todo
+status: done
+done: 2026-12-25
 phase: Build
 who: Unclaimed
 estimate: 3
+actual: 3
 order: 23
 created: 2026-12-24
 from: Gerrit asked on 24 December 2026 to add the other activities to Ignus's version
@@ -43,4 +45,6 @@ owns: stockman/lib/screens/work/work_page.dart stockman/lib/screens/work/worker_
 
 Understanding: The farmer dips whole groups at once and counts a group, from the Work page or from the page of the group. Everything that waits stands in one list on the Work page, and the number on its button is the length of that same list. To prevent: a count that changes the herd by itself. So a count is only written down. An animal is marked missing or put in another group only after its tag was ticked and the farmer said yes, and that can be undone. Not part of it: the vet's visit, answering on the animal's card, and the pages for birth, buying and selling. Proof: widget tests of a dip of two groups, a short count, one too many, a missing animal that came back, a phone that can't write, and a worker, at 320 and 360 pixels, with pictures beside the design.
 
-Progress: The pages for dipping and counting, the tiles and the list are written. Tests are being finished.
+Evidence: All tests that run on the computer pass with Flutter 3.32.8, one is left out because it needs a local online service. `dart format` changes nothing and `flutter analyze` is clean. `test/screens/farm/dip_test.dart`, `test/screens/farm/count_test.dart` and `test/screens/work/attention_list_test.dart` cover the acceptance at 320 and 360 pixels, with normal and larger text. Three faults put in on purpose were caught: forgetting who was not dipped, a count that marks an animal as missing by itself, and the list shown to a worker. Pictures were compared with the design. [Build log](../docs/build-log/dip-count-attention.md). Not tried on a phone.
+
+Next: Task 24 walks a whole farm day through it.
