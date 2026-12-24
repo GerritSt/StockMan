@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/record.dart';
 import 'package:stockman/screens/words/count_words.dart';
 import 'package:stockman/screens/words/day_words.dart';
+import 'package:stockman/screens/words/group_words.dart';
 
 void main() {
   test('one animal is not one cattle', () {
@@ -10,6 +11,10 @@ void main() {
       [groupWords(1), groupWords(6), campWords(1), campWords(2)],
       ['1 group', '6 groups', '1 camp', '2 camps'],
     );
+  });
+
+  test('a group with only a number is called Group', () {
+    expect([groupTitle('1'), groupTitle('12'), groupTitle('Weaners')], ['Group 1', 'Group 12', 'Weaners']);
   });
 
   test('a day says its year only when it is another year', () {
