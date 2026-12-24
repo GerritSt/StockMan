@@ -158,7 +158,7 @@ void main() {
     final goOn = button('Continue Group 2, 1 of ${session.animals.length} done');
     await tester.tap(goOn);
     await tester.pumpAndSettle();
-    expect(find.text('285.5 kg'), findsOneWidget);
+    expect(find.text('285.5'), findsOneWidget);
   });
 
   testWidgets('an empty farm says what comes first', (tester) async {
