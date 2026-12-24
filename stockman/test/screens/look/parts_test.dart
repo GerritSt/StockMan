@@ -124,6 +124,34 @@ void main() {
     }
   });
 
+  testWidgets('the title keeps its place when another page lies on top', (tester) async {
+    onPhone(tester);
+    final again = ValueNotifier(0);
+    addTearDown(again.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: farmTheme(),
+        home: ValueListenableBuilder(
+          valueListenable: again,
+          // Not const, so that the header is drawn again while the other page is open.
+          builder: (_, count, _) => Scaffold(appBar: FarmHeader('Herd $count')),
+        ),
+      ),
+    );
+    final before = tester.getTopLeft(find.text('Herd 0')).dx;
+    expect(before, Look.side);
+
+    tester
+        .state<NavigatorState>(find.byType(Navigator))
+        .push<void>(MaterialPageRoute(builder: (_) => const Scaffold(appBar: FarmHeader('Group 1'))));
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(find.text('Group 1')).dx, greaterThan(50));
+
+    again.value = 1;
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(find.text('Herd 1', skipOffstage: false)).dx, before);
+  });
+
   testWidgets('another tag colour is picked from the sheet', (tester) async {
     onPhone(tester);
     String? picked;
