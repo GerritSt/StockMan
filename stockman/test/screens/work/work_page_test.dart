@@ -17,7 +17,8 @@ void main() {
       onPhone(tester);
       await openWork(tester, profile: profile);
       expect(button('Start new session'), findsOneWidget);
-      expect(find.byType(WhatChanged), findsOneWidget);
+      // On top of the page, and without news it takes no room.
+      expect(find.byType(WhatChanged, skipOffstage: false), findsOneWidget);
       expect(find.byType(QuestionCards), findsOneWidget);
 
       await openWork(tester, profile: profile, fill: startBoth);
