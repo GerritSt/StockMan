@@ -85,25 +85,38 @@ class Outcome extends StatelessWidget {
   final VoidCallback? onChange;
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      sign,
-      const SizedBox(width: 9),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: Look.heading.copyWith(fontSize: 17, color: warns ? Look.warning : null)),
-            for (final line in lines) Text(line, style: Look.small.copyWith(fontSize: 14, height: 1.25)),
-          ],
-        ),
-      ),
-      if (onChange != null)
-        TextButton(
-          onPressed: onChange,
-          style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 6)),
-          child: const Text('Change'),
-        ),
-    ],
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, space) {
+      // On a narrow phone or with large text the button goes below. Beside it words would be cut in two.
+      final narrow = space.maxWidth < MediaQuery.textScalerOf(context).scale(200);
+      final change = onChange == null
+          ? null
+          : TextButton(
+              onPressed: onChange,
+              style: TextButton.styleFrom(
+                padding: narrow
+                    ? const EdgeInsets.only(right: 12)
+                    : const EdgeInsets.symmetric(horizontal: 6),
+              ),
+              child: const Text('Change'),
+            );
+      return Row(
+        children: [
+          sign,
+          const SizedBox(width: 9),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: Look.heading.copyWith(fontSize: 17, color: warns ? Look.warning : null)),
+                for (final line in lines) Text(line, style: Look.small.copyWith(fontSize: 14, height: 1.25)),
+                if (narrow) ?change,
+              ],
+            ),
+          ),
+          if (!narrow) ?change,
+        ],
+      );
+    },
   );
 }

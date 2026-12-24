@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/jobs/job.dart';
 import '../../farm/record.dart';
 import '../look/look.dart';
+import '../look/popup.dart';
 import '../look/save_button.dart';
 import '../words/job_words.dart';
 
@@ -109,9 +110,10 @@ class ReasonPicker extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 8,
       children: [
-        Wrap(spacing: 8, runSpacing: 8, children: [for (final one in reasons) _button(one)]),
+        Wrap(spacing: 8, runSpacing: 8, children: [for (final one in reasons) _button(context, one)]),
         TextField(
           maxLength: 120,
+          scrollPadding: roomForButton,
           textCapitalization: TextCapitalization.sentences,
           decoration: const InputDecoration(hintText: 'Other reason or note', counterText: ''),
           onChanged: (note) => onChanged(Reason(picked: reason.picked, note: note)),
@@ -120,13 +122,28 @@ class ReasonPicker extends StatelessWidget {
     ),
   );
 
-  Widget _button(String one) {
+  void _pick(BuildContext context, String? one) {
+    onChanged(Reason(picked: one, note: reason.note));
+    // The button that is on now stands last. On a small phone it can be out of sight.
+    final scroll = Scrollable.maybeOf(context)?.position;
+    if (one == null || scroll == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!context.mounted || scroll.maxScrollExtent == 0) return;
+      scroll.animateTo(
+        scroll.maxScrollExtent,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOut,
+      );
+    });
+  }
+
+  Widget _button(BuildContext context, String one) {
     final picked = one == reason.picked;
     return Semantics(
       selected: picked,
       child: OutlinedButton(
         // A second tap takes it away again.
-        onPressed: () => onChanged(Reason(picked: picked ? null : one, note: reason.note)),
+        onPressed: () => _pick(context, picked ? null : one),
         style: OutlinedButton.styleFrom(
           foregroundColor: picked ? Colors.white : Look.text,
           backgroundColor: picked ? Look.main : Look.background,

@@ -94,6 +94,7 @@ ThemeData farmTheme() {
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         shape: round,
         textStyle: Look.button,
+        foregroundBuilder: _inTheMiddle,
         disabledBackgroundColor: const Color(0xFFE3E7DC),
         disabledForegroundColor: const Color(0xFF59624F),
       ),
@@ -102,6 +103,7 @@ ThemeData farmTheme() {
       style: OutlinedButton.styleFrom(
         minimumSize: const Size(48, 48),
         shape: round,
+        foregroundBuilder: _inTheMiddle,
         side: edge,
         textStyle: Look.strong,
       ),
@@ -203,3 +205,7 @@ class CampName extends StatelessWidget {
           ],
         );
 }
+
+/// Words of a button that need a second line stay in the middle of it.
+Widget _inTheMiddle(BuildContext _, Set<WidgetState> _, Widget? words) =>
+    DefaultTextStyle.merge(textAlign: TextAlign.center, child: words ?? const SizedBox());
