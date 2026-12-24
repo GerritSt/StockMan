@@ -8,7 +8,7 @@ import '../look/look.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
 import '../words/profile_words.dart';
-import '../work/work_page.dart';
+import '../words/session_words.dart';
 import 'change_person.dart';
 import 'pick_profile.dart';
 
@@ -101,7 +101,7 @@ class _TakeOffSheet extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(
-                '$name is busy with ${sessionName(farm, session)}. It stops with the ${_done(session)} of '
+                '$name is busy with ${sessionName(farm, session)}. It stops with the ${cattleDone(session)} of '
                 '${session.animals.length} that arrived. What is only on that phone won\'t come in.',
                 style: Look.strong.copyWith(color: Look.warning),
               ),
@@ -122,7 +122,4 @@ class _TakeOffSheet extends StatelessWidget {
       ],
     );
   }
-
-  int _done(Session session) =>
-      session.animals.where((animal) => !session.jobs.any((job) => session.toDo(animal, job))).length;
 }

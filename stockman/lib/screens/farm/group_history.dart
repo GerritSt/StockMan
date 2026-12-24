@@ -5,13 +5,12 @@ import '../../farm/groups.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
-import '../look/look.dart';
+import '../look/day_row.dart';
 import '../words/count_words.dart';
 import '../words/day_words.dart';
 import '../words/group_words.dart';
-import '../words/job_words.dart';
+import '../words/session_words.dart';
 import '../work/session_page.dart';
-import '../work/work_page.dart';
 
 /// What was done with a group: moves, new names, cattle that came in, and sessions. The newest first.
 class GroupHistory extends StatelessWidget {
@@ -33,9 +32,10 @@ class GroupHistory extends StatelessWidget {
     return Column(
       children: [
         for (final i in order)
-          _Row(
-            lines[i],
+          DayRow(
             day: dayWords(lines[i].day, today: scope.book.today),
+            title: lines[i].title,
+            lines: [if (lines[i].small.isNotEmpty) lines[i].small],
             onTap: lines[i].session == null ? null : () => openSession(context, lines[i].session!),
           ),
       ],
@@ -103,8 +103,10 @@ class GroupHistory extends StatelessWidget {
         return line('${cattleWords(_stayed(record))} stayed behind', 'From $moved');
       case 'session-started':
         final session = farm.session(record.session!)!;
-        final jobs = session.jobs.map((job) => jobTitle(job.id).toLowerCase()).join(' and ');
-        return line('${sessionName(farm, session)}, $jobs', cattleWords(session.animals.length));
+        return line(
+          '${sessionName(farm, session)}, ${jobsWords(session)}',
+          cattleWords(session.animals.length),
+        );
       default:
         return line('Update the app to see this');
     }
@@ -126,41 +128,4 @@ class _Line {
 
   /// The session to open, when it was one.
   final String? session;
-}
-
-class _Row extends StatelessWidget {
-  const _Row(this.line, {required this.day, required this.onTap});
-
-  final _Line line;
-  final String day;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) => InkWell(
-    onTap: onTap,
-    child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: Look.side, vertical: 9),
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: Look.line)),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 74,
-            child: Text(day, style: Look.plain.copyWith(color: Look.quiet)),
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(line.title, style: Look.strong),
-                if (line.small.isNotEmpty) Text(line.small, style: Look.small),
-              ],
-            ),
-          ),
-        ],
-      ),
-    ),
-  );
 }

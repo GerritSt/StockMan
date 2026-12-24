@@ -140,7 +140,12 @@ Future<void> openAnimal(WidgetTester tester, String tag) async {
 int saved(MemoryStore store, String job) =>
     store.own.where((record) => record.kind == job && record.on.text == '2027-01-04').length;
 
-Future<void> openTable(WidgetTester tester) => tap(tester, 'Continue Group 2, 0 of 5 done');
+/// Goes on with the open session. A farmer reads how far it is on the button, a worker above it.
+Future<void> openTable(WidgetTester tester, {int done = 0}) async {
+  expect(find.textContaining('$done of 5 done'), findsOneWidget);
+  await tester.tap(find.textContaining('Continue'));
+  await tester.pumpAndSettle();
+}
 
 void main() {
   setUpAll(loadFonts);
@@ -153,10 +158,10 @@ void main() {
       await openAnimal(tester, '0017');
       expect(find.text('Bonsmara cow'), findsOneWidget);
       expect(find.text('17 is also in the herd'), findsOneWidget);
-      expect(find.text('340 kg on 12 Nov 2026'), findsOneWidget);
+      expect(find.text('340 kg on 12 Nov'), findsOneWidget);
 
       await type(tester, '348.5');
-      expect(find.text('+8.5 kg since 12 Nov 2026'), findsOneWidget);
+      expect(find.text('+8.5 kg since 12 Nov'), findsOneWidget);
       await tap(tester, 'Save 348.5 kg for 0017');
       expect(find.text('1 of 2 jobs done'), findsOneWidget);
       expect(sessionOf(tester).result(idOf(bookOf(tester), '0017'), const Weigh())!.data, {
@@ -345,7 +350,7 @@ void main() {
     await openTable(tester);
     await openAnimal(tester, '0011');
     await tap(tester, 'Give to 0011');
-    expect(find.text('9 ml for 438 kg, weighed 12 Nov 2026'), findsOneWidget);
+    expect(find.text('9 ml for 438 kg, weighed 12 Nov'), findsOneWidget);
     expect(canTap(tester, 'Fill in the dose'), isFalse);
     await savePicture(tester, 'group-session-dose-by-weight');
     await tap(tester, 'Use 9 ml');
@@ -459,7 +464,7 @@ void main() {
           );
         },
       );
-      await tap(tester, 'Continue Group 2, 1 of 5 done');
+      await openTable(tester, done: 1);
       await picture('table');
       await openAnimal(tester, '0011');
       await type(tester, '700');

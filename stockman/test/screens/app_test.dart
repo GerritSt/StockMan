@@ -12,7 +12,7 @@ import 'package:stockman/farm/sessions.dart';
 import 'package:stockman/screens/app.dart';
 import 'package:stockman/screens/look/ear_tag.dart';
 import 'package:stockman/screens/look/header.dart';
-import 'package:stockman/screens/work/work_page.dart';
+import 'package:stockman/screens/words/session_words.dart';
 import 'package:stockman/storage/farm_files.dart';
 
 import '../pictures.dart';

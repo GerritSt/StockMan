@@ -71,7 +71,7 @@ void main() {
 
       // The app is closed in between, and nothing is lost.
       await openWork(tester, files: files, saved: exported);
-      await tap(tester, 'Continue Group 2, 1 of 5 done');
+      await openTable(tester, done: 1);
       await openAnimal(tester, '0017');
       expect(find.text('Tick removed: Tapped by mistake'), findsOneWidget);
       await giveTo(tester, '0017');

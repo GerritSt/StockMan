@@ -117,7 +117,7 @@ void main() {
       await book.record(id, animal, const Weigh(), {Weigh.grams: 300000});
     }
     await tester.pumpAndSettle();
-    expect(find.textContaining('Continue '), findsOneWidget);
+    expect(find.text('Continue'), findsOneWidget);
     await tester.pump(const Duration(seconds: 16));
 
     // The farmer sees all of it, under Ben's name.

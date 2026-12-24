@@ -56,7 +56,7 @@ void main() {
       // Back goes to Work, not to the page that is done.
       await tester.pageBack();
       await tester.pumpAndSettle();
-      expect(button('Continue Group 2, 0 of 5 done'), findsOneWidget);
+      await openTable(tester);
     });
   }
 

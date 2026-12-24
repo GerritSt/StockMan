@@ -9,9 +9,9 @@ import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
 import '../words/job_words.dart';
+import '../words/session_words.dart';
 import 'session_page.dart';
 import 'take_over_bar.dart';
-import 'work_page.dart';
 
 /// The open sessions of others, on the Work page. A tap opens one to look at.
 class OthersAtWork extends StatelessWidget {
@@ -29,7 +29,7 @@ class OthersAtWork extends StatelessWidget {
               shape: const Border(bottom: BorderSide(color: Look.line)),
               leading: const Icon(Icons.assignment_turned_in_outlined, color: Look.main),
               title: Text(_title(book, session), style: Look.strong),
-              subtitle: Text(waitingWords(book, session) ?? doneWords(session), style: Look.small),
+              subtitle: Text(waitingWords(book, session) ?? progressWords(session), style: Look.small),
               trailing: const Icon(Icons.chevron_right, color: Look.main),
               onTap: () => openSession(context, session.id),
             ),
@@ -58,7 +58,7 @@ Future<bool> mayStart(BuildContext context, List<String> animals, List<Job> jobs
     builder: (sheet) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('${sessionName(farm, session)}, $same, ${doneWords(session)}.', style: Look.strong),
+        Text('${sessionName(farm, session)}, $same, ${progressWords(session)}.', style: Look.strong),
         const SizedBox(height: 6),
         Text(
           both == 1

@@ -120,7 +120,7 @@ void main() {
       await anna.book.giveUp(anna.book.farm.sessions.first.id);
       await anna.contact();
       await wait(tester);
-      await tap(tester, 'Continue Group 2, 0 of 5 done');
+      await openTable(tester);
       expect(find.text('Anna records in this session'), findsNothing);
       await openAnimal(tester, '0011');
       expect(find.text('448 kg'), findsOneWidget);
@@ -143,7 +143,7 @@ void main() {
 
   phoneTest('the phone of Anna gives the session up, and then she can only look', (tester) async {
     final ben = await openPhone(tester, 'anna');
-    await tap(tester, 'Continue Group 2, 0 of 5 done');
+    await openTable(tester);
     await ben.book.takeOver(sessionOf(tester).id);
     await ben.contact();
     await wait(tester);
@@ -158,7 +158,7 @@ void main() {
     tester,
   ) async {
     final ben = await openPhone(tester, 'anna');
-    await tap(tester, 'Continue Group 2, 0 of 5 done');
+    await openTable(tester);
     await openAnimal(tester, '0017');
     await type(tester, '34');
     await ben.book.takeOver(sessionOf(tester).id);
@@ -181,7 +181,7 @@ void main() {
 
   phoneTest('an animal that is left open keeps the session for two minutes', (tester) async {
     final ben = await openPhone(tester, 'anna');
-    await tap(tester, 'Continue Group 2, 0 of 5 done');
+    await openTable(tester);
     await openAnimal(tester, '0017');
     await ben.book.takeOver(sessionOf(tester).id);
     await ben.contact();

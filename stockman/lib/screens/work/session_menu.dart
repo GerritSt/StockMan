@@ -6,10 +6,10 @@ import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
+import '../words/session_words.dart';
 import 'ask_why.dart';
 import 'record_popup.dart';
 import 'session_files.dart';
-import 'work_page.dart';
 
 /// What else can be done with an open session: its files as it stands now, and throwing it away.
 Future<void> openSessionMenu(BuildContext context, Session session) async {
