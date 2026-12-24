@@ -2,7 +2,10 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:stockman/account/account.dart';
+import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm_book.dart';
+import 'package:stockman/farm/groups.dart';
+import 'package:stockman/farm/people.dart';
 import 'package:stockman/farm/record.dart';
 import 'package:stockman/farm/record_store.dart';
 import 'package:stockman/screens/farm_scope.dart';
@@ -64,13 +67,32 @@ Clock slowClock() {
 }
 
 /// An open farm book on a phone called [device].
-Future<FarmBook> openBook(RecordStore store, {String device = 'phone-a', String person = 'anna'}) =>
-    FarmBook.open(
-      store,
-      me: Me(farm: 'farm', person: person, device: device),
-      clock: slowClock(),
-      newId: easyIds(device),
-    );
+///
+/// A book that is opened again goes on with other IDs, because a real phone never gives one twice.
+Future<FarmBook> openBook(RecordStore store, {String device = 'phone-a', String person = 'anna'}) async {
+  final before = (await store.read()).own.length;
+  return FarmBook.open(
+    store,
+    me: Me(farm: 'farm', person: person, device: device),
+    clock: slowClock(),
+    newId: easyIds(before == 0 ? device : '$device-after-$before'),
+  );
+}
+
+/// A small farm of Anna: 0017, 17 and 18 in Group 1 on Hill, and 204 in Group 2 in Valley.
+Future<FarmBook> smallFarm(RecordStore store) async {
+  final book = await openBook(store);
+  await book.startFarm(name: 'Sample farm', personName: 'Anna', sample: true);
+  final hill = await book.addCamp('Hill'), valley = await book.addCamp('Valley');
+  final one = await book.addGroup('1', camp: hill), two = await book.addGroup('2', camp: valley);
+  await book.addCattle([
+    NewAnimal(tag: '0017', colour: 'yellow', kind: 'cow', group: one),
+    NewAnimal(tag: '17', colour: 'yellow', kind: 'heifer', group: one),
+    NewAnimal(tag: '18', colour: 'blue', kind: 'cow', group: one),
+    NewAnimal(tag: '204', colour: 'green', kind: 'bull', group: two),
+  ]);
+  return book;
+}
 
 /// A phone for a test. Files that the farmer saves come into [saved].
 Phone testPhone({

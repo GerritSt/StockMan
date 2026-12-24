@@ -36,6 +36,7 @@ node_modules/
 *.txt
 *.pdf
 *.jpg
+!stockman/assets/images/*.jpg
 *.png
 # Screenshots of design rounds are kept
 !docs/design/mockups/**/*.png
