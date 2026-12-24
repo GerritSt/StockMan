@@ -15,7 +15,8 @@ Uint8List sessionExcel(SessionReport report, FileWords words) => excelFile(
       'Reason', 'Value before', 'Product', 'Batch', 'Expires', 'Recorded by', 'Date',
     ],
     for (final row in report.rows)
-      for (final (index, result) in row.results.indexed) _row(report, row, report.jobs[index], result, words),
+      for (final (index, result) in row.results.indexed)
+        if (result.outcome != Outcome.notAsked) _row(report, row, report.jobs[index], result, words),
   ],
 );
 
@@ -28,12 +29,16 @@ List<Object> _row(SessionReport report, ReportRow row, ReportJob job, ReportResu
       row.group,
       row.camp,
       words.jobTitle(job.job),
-      result.value ?? '',
+      switch (result.value) {
+        null => '',
+        final num number => number,
+        final value => shownValue(job, value, words),
+      },
       result.value == null ? '' : job.unit ?? '',
       switch (result.outcome) {
         Outcome.done => 'Done',
         Outcome.skipped => 'Skipped',
-        Outcome.left => 'Not done',
+        Outcome.left || Outcome.notAsked => 'Not done',
       },
       result.reason ?? '',
       _before(job, result, words),
@@ -48,6 +53,6 @@ List<Object> _row(SessionReport report, ReportRow row, ReportJob job, ReportResu
 Object _before(ReportJob job, ReportResult result, FileWords words) => switch (result.earlier) {
   [final num one] => one,
   final all => [
-    for (final value in all) value == null ? words.jobDone(job.job) : shownValue(value),
+    for (final value in all) value == null ? words.jobDone(job.job) : shownValue(job, value, words),
   ].join(', '),
 };

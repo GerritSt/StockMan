@@ -1,23 +1,39 @@
+import '../../farm/jobs/ear_tag.dart';
+import '../../farm/jobs/inspect.dart';
 import '../../farm/jobs/job.dart';
+import '../../farm/jobs/pregnancy.dart';
 import '../../farm/medicine.dart';
 import '../../farm/record.dart';
+import 'day_words.dart';
 
 /// The name of a job on the screen and in files. A job from a newer app keeps its own name.
 String jobTitle(String job) => switch (job) {
   'weigh' => 'Weigh',
+  'ear-tag' => 'Ear tags',
+  'condition' => 'Condition',
+  'pregnancy' => 'Pregnancy',
+  'inspect' => 'Inspect',
+  'deworm' => 'Deworm',
   'vaccinate' => 'Vaccinate',
+  Use.treat => 'Treat',
+  Use.dip => 'Dip',
   _ => job,
 };
 
 /// What a job gives: the name of its column in the table and of its line in the popup.
 String jobResult(String job) => switch (job) {
   'weigh' => 'Weight',
+  'ear-tag' => 'Ear tag',
+  'condition' => 'Condition',
+  'pregnancy' => 'Pregnancy',
+  'inspect' => 'Inspection',
+  'deworm' => 'Dewormer',
   'vaccinate' => 'Vaccine',
   _ => job,
 };
 
 /// What stands in a file when a job was done and there is no number or text to show.
-String jobDone(String job) => job == 'vaccinate' ? 'Given' : 'Done';
+String jobDone(String job) => job == 'vaccinate' || job == 'deworm' ? 'Given' : 'Done';
 
 /// What was recorded, such as 348.5 kg. Null when there is no more to say than that it was done.
 String? resultWords(Job job, Data data) => switch (resultShort(job, data)) {
@@ -28,7 +44,39 @@ String? resultWords(Job job, Data data) => switch (resultShort(job, data)) {
 /// The same without its unit, for a column.
 String? resultShort(Job job, Data data) => switch (job.result(data)) {
   final num number => numberWords(number),
-  final value => value?.toString(),
+  final Data picked => pickedWords(job.id, picked),
+  _ => null,
+};
+
+/// Everything that was picked for a job, such as "Pregnant, due Jun 2027" or "Check again, hoof, limps".
+String pickedWords(String job, Data picked) => [
+  choiceWords(job, picked['state'] ?? ''),
+  if (picked[Pregnancy.due] case final String month) 'due ${monthWords(month)}',
+  if (picked[Inspect.part] case final String part) choiceWords(job, part).toLowerCase(),
+  ?picked[Inspect.note],
+].join(', ');
+
+/// One thing to pick, as it stands on its button.
+String choiceWords(String job, Object choice) => switch (choice) {
+  CheckEarTag.readable => 'Readable',
+  CheckEarTag.damaged => 'Damaged',
+  CheckEarTag.missing => 'Missing',
+  Pregnancy.pregnant => 'Pregnant',
+  Pregnancy.notPregnant => 'Not pregnant',
+  Pregnancy.unsure => 'Unsure',
+  Inspect.ok => 'OK',
+  Inspect.checkAgain => 'Check again',
+  'hoof' => 'Hoof',
+  'eye' => 'Eye',
+  'udder' => 'Udder',
+  'other' => 'Other',
+  _ => '$choice',
+};
+
+/// What a job is called inside a sentence, such as "Skip pregnancy check for 0017".
+String jobInside(String job) => switch (job) {
+  'pregnancy' => 'pregnancy check',
+  _ => jobResult(job).toLowerCase(),
 };
 
 /// 285 for a whole number and 348.5 for one with a part.

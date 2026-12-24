@@ -2,7 +2,8 @@ import 'farm.dart';
 import 'record.dart';
 import 'sessions.dart';
 
-/// One piece of work that is finished: a session, a group that moved, or cattle that came in.
+/// One piece of work that is finished: a session, a group that moved, cattle that came in, or one of the
+/// other jobs.
 class WorkDone {
   const WorkDone(this.record, {required this.day, this.cattle = 0});
 
@@ -28,6 +29,9 @@ class WorkDone {
     return all && groups.toSet().length == 1 ? groups.first : null;
   }
 }
+
+/// They say themselves what was done, in `screens/words/event_words.dart`.
+const _otherJobs = {'treated', 'missing', 'died', 'born', 'bought', 'sold', 'dipped', 'counted'};
 
 extension WorkDoneOnFarm on Farm {
   /// Everything that was done on this farm, the newest first. Small changes to one animal stand in the
@@ -65,7 +69,12 @@ extension WorkDoneOnFarm on Farm {
         day: record.on,
         cattle: record.about.length,
       ),
-      'cattle-sorted' => WorkDone(record, day: record.on, cattle: record.changes.length),
+      'cattle-sorted' => WorkDone(
+        record,
+        day: record.on,
+        cattle: record.changes.where((change) => change.what == What.group).length,
+      ),
+      _ when _otherJobs.contains(record.kind) => WorkDone(record, day: record.on),
       _ => null,
     };
   }

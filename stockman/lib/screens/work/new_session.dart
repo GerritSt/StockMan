@@ -226,7 +226,13 @@ class _JobTicks extends StatelessWidget {
                   children: [
                     TickBox(picked.contains(job)),
                     const SizedBox(width: 10),
-                    Expanded(child: Text(jobTitle(job.id), style: Look.strong)),
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(jobTitle(job.id), style: Look.strong),
+                      ),
+                    ),
                   ],
                 ),
               ),

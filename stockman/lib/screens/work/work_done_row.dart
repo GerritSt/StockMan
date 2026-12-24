@@ -11,6 +11,7 @@ import '../look/day_row.dart';
 import '../look/header.dart';
 import '../words/count_words.dart';
 import '../words/day_words.dart';
+import '../words/event_words.dart';
 import '../words/group_words.dart';
 import '../words/session_words.dart';
 import '../words/who_words.dart';
@@ -25,34 +26,36 @@ class WorkDoneRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), farm = scope.farm, today = scope.book.today;
-    final (title, line) = _told(farm);
+    final (title, lines) = eventWords(farm, work.record, today: today) ?? _told(farm);
     return DayRow(
       day: dayWords(work.day, today: today),
       title: title,
-      lines: [line, ?whoWords(farm, work.record, today: today)].where((line) => line.isNotEmpty).toList(),
+      lines: [...lines, ?whoWords(farm, work.record, today: today)].where((line) => line.isNotEmpty).toList(),
       onTap: work.session == null ? null : () => openSession(context, work.session!),
     );
   }
 
-  (String, String) _told(Farm farm) {
+  (String, List<String>) _told(Farm farm) {
     final record = work.record, group = work.group;
     if (work.session case final id?) {
       final session = farm.session(id)!;
-      return ('${sessionName(farm, session)}, ${jobsWords(session)}', cattleWords(session.animals.length));
+      return ('${sessionName(farm, session)}, ${jobsWords(session)}', [cattleWords(session.animals.length)]);
     }
     final name = group == null ? '' : groupTitle(farm.then(record, group, What.name) as String? ?? '');
     return switch (record.kind) {
       'group-moved' => (
         '$name moved to ${farm.campName(farm.then(record, group!, What.camp) as String?)}',
-        [cattleWords(_inGroupThen(farm, group)), ?_fromCamp(farm, group)].join(', '),
+        [
+          [cattleWords(_inGroupThen(farm, group)), ?_fromCamp(farm, group)].join(', '),
+        ],
       ),
       'cattle-sorted' => (
         group == null
             ? '${cattleWords(work.cattle)} taken out of a group'
             : '${cattleWords(work.cattle)} put in $name',
-        '',
+        const [],
       ),
-      _ => ('${cattleWords(work.cattle)} added', group == null ? '' : 'In $name'),
+      _ => ('${cattleWords(work.cattle)} added', [if (group != null) 'In $name']),
     };
   }
 

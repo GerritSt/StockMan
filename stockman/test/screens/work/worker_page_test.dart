@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
+import 'package:stockman/farm/jobs/dose.dart';
 import 'package:stockman/farm/jobs/vaccinate.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/people.dart';
@@ -79,5 +80,5 @@ Future<void> _finishWeighing(FarmBook book, String group) async {
 Future<void> _weighAndDose(FarmBook book, String tag) async {
   final id = await startBoth(book), bottle = book.farm.session(id)!.bottle(const Vaccinate())!;
   await weigh(book, id, tag, 448);
-  await book.record(id, idOf(book, tag), const Vaccinate(), Vaccinate.dataOf(bottle));
+  await book.record(id, idOf(book, tag), const Vaccinate(), Dose.dataOf(bottle));
 }

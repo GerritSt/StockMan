@@ -6,6 +6,7 @@ import 'package:stockman/farm/breed.dart';
 import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
+import 'package:stockman/farm/jobs/dose.dart';
 import 'package:stockman/farm/jobs/vaccinate.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/medicine.dart';
@@ -355,7 +356,7 @@ void main() {
     await savePicture(tester, 'group-session-dose-by-weight');
     await tap(tester, 'Use 9 ml');
     await tap(tester, 'Yes, vaccine given');
-    expect(store.own.last.data[Vaccinate.given], 9000);
+    expect(store.own.last.data[Dose.given], 9000);
     await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();
 
@@ -365,7 +366,7 @@ void main() {
     await tester.enterText(find.byType(TextField), '7,5');
     await tester.pumpAndSettle();
     await tap(tester, 'Yes, vaccine given');
-    expect(store.own.last.data[Vaccinate.given], 7500);
+    expect(store.own.last.data[Dose.given], 7500);
   });
 
   testWidgets('after closing the app the session goes on', (tester) async {
@@ -460,7 +461,7 @@ void main() {
             id,
             idOf(book, 'N-02'),
             const Vaccinate(),
-            Vaccinate.dataOf(book.farm.session(id)!.bottle(const Vaccinate())!),
+            Dose.dataOf(book.farm.session(id)!.bottle(const Vaccinate())!),
           );
         },
       );

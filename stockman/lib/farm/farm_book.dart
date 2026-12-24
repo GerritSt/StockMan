@@ -76,11 +76,15 @@ class FarmBook {
   /// Saves wait for each other. [entry] is asked only when it is its turn, with the farm as it is then,
   /// so a rule such as "this tag is free" is checked at the right moment. A broken rule or a failed save
   /// gives a [FarmProblem] and changes nothing.
-  Future<Record> save(Act act, Entry Function(Farm farm) entry) => _inTurn(() async {
+  Future<Record> save(Act act, Entry Function(Farm farm) entry) async =>
+      (await saveAll(act, (farm) => [entry(farm)])).single;
+
+  /// Saves several things that were done in one go, such as every choice for one animal: all of them or none.
+  Future<List<Record>> saveAll(Act act, List<Entry> Function(Farm farm) entries) => _inTurn(() async {
     if (!may(profile, act)) throw FarmProblem.notAllowed;
-    final record = _signed(entry(farm));
-    await _keep([record]);
-    return record;
+    final records = [for (final (index, entry) in entries(farm).indexed) _signed(entry, index)];
+    await _keep(records);
+    return records;
   });
 
   /// Does many things as one save: all of them or none. The sample farm is made like this.
@@ -95,12 +99,13 @@ class FarmBook {
     await _keep(store.own.sublist(_own.length));
   });
 
-  Record _signed(Entry wanted) => Record(
+  /// [ahead] is how many records of the same save come before this one.
+  Record _signed(Entry wanted, int ahead) => Record(
     id: newId(),
     farm: me.farm,
     person: me.person,
     device: me.device,
-    n: (_seen[me.device] ?? 0) + 1,
+    n: (_seen[me.device] ?? 0) + 1 + ahead,
     seen: {
       for (final MapEntry(key: device, value: n) in _seen.entries)
         if (device != me.device) device: n,

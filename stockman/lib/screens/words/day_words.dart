@@ -2,9 +2,10 @@ import '../../farm/record.dart';
 
 const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-/// A day as the farmer reads it: Today, Yesterday or 14 Dec. The year comes with it only when it is
+/// A day as the farmer reads it: Today, Yesterday, Tomorrow or 14 Dec. The year comes with it only when it is
 /// another year and more than half a year away, so that on 4 January last week is still 28 Dec.
 String dayWords(Day day, {required Day today}) => switch (day.daysUntil(today)) {
+  -1 => 'Tomorrow',
   0 => 'Today',
   1 => 'Yesterday',
   _ => _date(day, today),

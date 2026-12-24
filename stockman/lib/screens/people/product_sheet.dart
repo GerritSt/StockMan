@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/farm.dart';
-import '../../farm/jobs/all_jobs.dart';
-import '../../farm/jobs/job.dart';
 import '../../farm/medicine.dart';
 import '../../farm/people.dart';
 import '../farm_scope.dart';
@@ -21,12 +19,6 @@ Future<void> openProduct(BuildContext context, [Product? product]) => showSheet(
   title: product == null ? 'Add a product' : 'Change ${product.name}',
   builder: (_) => _ProductSheet(product),
 );
-
-/// The jobs that a product can be for.
-final _bottleJobs = [
-  for (final job in allJobs)
-    if (job.parts.any((part) => part.asks == Asks.bottle)) job,
-];
 
 class _ProductSheet extends StatefulWidget {
   const _ProductSheet(this.product);
@@ -47,7 +39,7 @@ class _ProductSheetState extends State<_ProductSheet> {
   late final _perKg = TextEditingController(text: '${_label?.perKg ?? ''}');
   late final _youngest = TextEditingController(text: '${_label?.youngest ?? ''}');
   late final _noSlaughter = TextEditingController(text: '${_label?.noSlaughter ?? ''}');
-  late String _job = _label?.job ?? _bottleJobs.first.id;
+  late String _job = _label?.job ?? 'vaccinate';
 
   /// Why it could not be taken off the list.
   String? _problem;
@@ -69,8 +61,8 @@ class _ProductSheetState extends State<_ProductSheet> {
   String? _wrong(Farm farm) {
     if (_empty(_name)) return 'Enter the name';
     final name = _name.text.trim().toLowerCase();
-    for (final job in allJobs) {
-      final others = farm.productsFor(job).where((one) => one.id != widget.product?.id);
+    for (final use in Use.all) {
+      final others = farm.productsTo(use).where((one) => one.id != widget.product?.id);
       if (others.any((one) => one.name.toLowerCase() == name)) return 'This is already in the list';
     }
     // The label may be out of reach now. Then the dose is asked at the crush.
@@ -123,14 +115,13 @@ class _ProductSheetState extends State<_ProductSheet> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 10,
       children: [
-        if (_bottleJobs.length > 1) ...[
-          Text('Used to', style: Look.heading),
-          Choices<String>(
-            {for (final job in _bottleJobs) job.id: jobTitle(job.id)},
-            picked: _job,
-            onPicked: (job) => setState(() => _job = job),
-          ),
-        ],
+        Text('Used to', style: Look.heading),
+        Choices<String>(
+          {for (final use in Use.all) use: jobTitle(use)},
+          inRow: 2,
+          picked: _job,
+          onPicked: (use) => setState(() => _job = use),
+        ),
         BottleField('Name', _name, most: 40),
         FieldPair(
           BottleField('Dose, ml', _dose, number: true, most: 6, hint: 'On the label'),

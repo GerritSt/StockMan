@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
-import 'package:stockman/farm/jobs/all_jobs.dart';
+import 'package:stockman/farm/jobs/dose.dart';
 import 'package:stockman/farm/jobs/vaccinate.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/medicine.dart';
@@ -41,12 +41,12 @@ void main() {
     );
     final id = await book.startSession(
       groups: [book.farm.groups[1].id],
-      jobs: allJobs,
+      jobs: const [weigh, vaccinate],
       bottles: {vaccinate.id: bottle},
     );
     final animal = book.farm.session(id)!.animals.first;
     await book.record(id, animal, weigh, {Weigh.grams: 448000});
-    await book.record(id, animal, vaccinate, Vaccinate.dataOf(bottle));
+    await book.record(id, animal, vaccinate, Dose.dataOf(bottle));
     await book.correct(id, animal, weigh, {Weigh.grams: 438000}, reason: 'Entered wrong');
     await book.finishSession(id, reason: 'Only trying it out');
   }
