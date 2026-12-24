@@ -175,7 +175,11 @@ class _GroupPage extends StatelessWidget {
     return [
       if (mayChange) _Action('Move', Icons.arrow_forward, () => openMoveGroup(context, group.id)),
       if (scope.can(Act.recordWork) && !busy && group.cattle.isNotEmpty)
-        _Action('Session', Icons.assignment_turned_in_outlined, () => openNewSession(context)),
+        _Action(
+          'Session',
+          Icons.assignment_turned_in_outlined,
+          () => openNewSession(context, groupId: group.id),
+        ),
       if (mayChange) ...[
         _Action('Add cattle', Icons.add, () => _openAddTo(context, group.id)),
         _Action('Rename', Icons.edit_outlined, () => askNewName(context, group)),

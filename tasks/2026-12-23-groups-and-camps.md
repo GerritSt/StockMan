@@ -1,6 +1,8 @@
 ---
 title: Rename a group and move it to another camp
-status: todo
+status: done
+done: 2026-12-24
+actual: 0.7
 phase: Build
 who: Unclaimed
 estimate: 3
@@ -46,3 +48,5 @@ owns: stockman/lib/screens/farm/group_page.dart stockman/lib/screens/farm/farm_p
 **Before you finish.** Change only the files under `owns`. In `stockman/`, `dart format --line-length 110` changes nothing, `flutter analyze` is clean, and all tests pass with Flutter 3.32.8. Fill the [build log](../docs/build-log/README.md) page `docs/build-log/groups-and-camps.md` for Gerrit, in plain words. If something here is unclear or does not fit the code design, write Blocked with the question and stop.
 
 Understanding: (groups-2b86e5a0) The farmer opens a group on the farm page and sees its cattle, its camp and what was done with it. From there the whole group moves to another camp, gets a new name, or goes away when it is empty. New group and New camp are sheets. It all stays inside `screens/farm/` and only calls what `farm/groups.dart` already offers, so no saved record changes shape. To prevent: an animal whose camp differs from its group. So no screen ever asks for the camp of an animal, and those that stay behind get their other group in the same save as the move. Proof: widget tests that rename and move Group 2 and look at the page, an old weight and the herd list, as farmer and as worker, at 320 and 360 pixels, with pictures beside the design.
+Evidence: `flutter analyze` is clean, `dart format` changes nothing and 364 tests pass with Flutter 3.32.8; the one that needs a local Supabase is skipped. 34 are in test/screens/farm: Group 2 renamed and moved, an old weight that keeps its camp, cattle that stay behind, two groups in one camp, a save that fails, removing only an empty group, a session with the group ticked, farmer and worker, and 320 pixels with letters 1.3 times as large. Three faults put in on purpose were all caught. docs/build-log/pictures/groups-and-camps-beside-design.png compares the app with the design. Time worked is about 0.7 hours. Not tried: a phone.
+Next: `pickCattle` and `askNewGroup` in screens/farm are ready for sorting cattle. openAddCattle is called with the group. For two-phones-one-herd: group_page.dart, farm_page.dart and move_group.dart show one camp while two are in question, and group_history.dart says "Update the app to see this" for a kind it does not know, so the answer to a disagreement needs its own words there. The design keeps Farm, Work and Herd at the bottom of a group's page; the app opens it as a page of its own without them. Renaming or removing a camp has no screen, and a new group for those that stay behind says "since today". One placeholder check in test/screens/herd/herd_page_test.dart now expects the real New camp sheet, allowed by the coordinator.

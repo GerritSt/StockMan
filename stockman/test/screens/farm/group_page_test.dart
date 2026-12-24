@@ -84,6 +84,15 @@ void main() {
     expect(find.text('0014'), findsNothing, reason: 'that one is in Group 1');
   });
 
+  testWidgets('a session starts with the cattle of this group', (tester) async {
+    await openGroup(tester, 'Group 2');
+    final two = book.farm.groups[1];
+    await tapOn(tester, find.text('Session'));
+    await tapOn(tester, find.text('Weigh'));
+    await tapOn(tester, button('Start with ${two.cattle.length} cattle'));
+    expect(book.farm.sessions.single.animals, unorderedEquals(two.cattle.map((animal) => animal.id)));
+  });
+
   testWidgets('cattle from the rest of the herd are ticked into it', (tester) async {
     await openGroup(tester, 'Group 2');
     final before = book.farm.groups[1].cattle.length;
@@ -114,6 +123,7 @@ void main() {
     await tester.pumpAndSettle();
     await tapOn(tester, find.text('Group 7'));
     expect(find.text('See the cattle'), findsNothing);
+    expect(find.text('Session'), findsNothing, reason: 'there is nothing to work on');
     await tapOn(tester, find.text('Remove this group'));
     await tapOn(tester, find.text('Not yet'));
     expect(book.farm.group(empty), isNotNull);
