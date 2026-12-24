@@ -8,11 +8,14 @@ import 'look.dart';
 /// Two quick taps save once. When it did not work, the reason stands above the button and it can be tapped
 /// again. What was typed stays, because nothing closes until [onSave] is done.
 class SaveButton extends StatefulWidget {
-  const SaveButton(this.words, {super.key, required this.onSave});
+  const SaveButton(this.words, {super.key, required this.onSave, this.whileBusy});
 
   /// What will be saved, such as "Move Group 2 to Dam". Or what is still missing, while [onSave] is null.
   final String words;
   final Future<void> Function()? onSave;
+
+  /// What it says meanwhile, when that can take long, such as with a weak signal.
+  final String? whileBusy;
 
   @override
   State<SaveButton> createState() => _SaveButtonState();
@@ -52,7 +55,7 @@ class _SaveButtonState extends State<SaveButton> {
         ),
       FilledButton(
         onPressed: widget.onSave == null || _busy ? null : _save,
-        child: Text(widget.words, textAlign: TextAlign.center),
+        child: Text(_busy ? widget.whileBusy ?? widget.words : widget.words, textAlign: TextAlign.center),
       ),
     ],
   );
