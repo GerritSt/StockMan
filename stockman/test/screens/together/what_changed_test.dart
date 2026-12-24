@@ -8,6 +8,7 @@ import 'package:stockman/farm/people.dart';
 import 'package:stockman/farm/questions.dart';
 import 'package:stockman/farm/sessions.dart';
 import 'package:stockman/farm/take_over.dart';
+import 'package:stockman/screens/together/question_cards.dart';
 import 'package:stockman/screens/words/question_words.dart';
 
 import '../../pictures.dart';
@@ -148,7 +149,7 @@ void main() {
     await two.show(tester, two.ben);
     expect(find.textContaining('to answer'), findsNothing);
     await tapOn(tester, 'Work');
-    expect(find.text('Nothing needs attention'), findsOneWidget);
+    expect(find.byType(QuestionCards), findsNothing);
     // But no page pretends that the group is in one camp.
     final both = campNow(two.ben.farm, two.ben.group('1'));
     expect(both.split(' or '), unorderedEquals(['River', 'Valley']));

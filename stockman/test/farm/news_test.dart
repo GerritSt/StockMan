@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/answers.dart';
 import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm_book.dart';
+import 'package:stockman/farm/first_jobs.dart';
 import 'package:stockman/farm/groups.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/news.dart';
@@ -115,6 +116,13 @@ void main() {
   test('a new name for yourself or a new tag colour is too small to tell', () async {
     await ben.renameMe('Benny');
     await ben.addTagColour('pink');
+    await connectBoth();
+    expect(workFor(anna), isEmpty);
+  });
+
+  test('that someone was asked what they think of the app is no news, and nothing that waits', () async {
+    await ben.askedWhatYouThink();
+    expect((ben.unsent.length, ben.waiting.length), (1, 0));
     await connectBoth();
     expect(workFor(anna), isEmpty);
   });

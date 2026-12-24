@@ -2,18 +2,17 @@ import 'package:flutter/material.dart';
 
 import '../../farm/farm.dart';
 import '../../farm/groups.dart';
-import '../../farm/people.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
-import '../look/look.dart';
+import '../look/day_row.dart';
 import '../words/count_words.dart';
 import '../words/day_words.dart';
 import '../words/group_words.dart';
-import '../words/job_words.dart';
 import '../words/question_words.dart';
+import '../words/session_words.dart';
+import '../words/who_words.dart';
 import '../work/session_page.dart';
-import '../work/work_page.dart';
 
 /// What was done with a group: moves, new names, cattle that came in, and sessions. The newest first.
 class GroupHistory extends StatelessWidget {
@@ -24,7 +23,7 @@ class GroupHistory extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), farm = scope.farm;
-    final lines = _lines(farm);
+    final lines = _lines(farm, scope.book.today);
     // A move of last week that is written down today stands at last week. The number keeps lines of the
     // same day in their order.
     final order = [for (var i = 0; i < lines.length; i++) i]
@@ -35,9 +34,10 @@ class GroupHistory extends StatelessWidget {
     return Column(
       children: [
         for (final i in order)
-          _Row(
-            lines[i],
+          DayRow(
             day: dayWords(lines[i].day, today: scope.book.today),
+            title: lines[i].title,
+            lines: lines[i].lines,
             onTap: lines[i].session == null ? null : () => openSession(context, lines[i].session!),
           ),
       ],
@@ -46,7 +46,7 @@ class GroupHistory extends StatelessWidget {
 
   /// One line for each thing that was done, the newest first. Tags that one person put in one after another
   /// on the same day are one line together.
-  List<_Line> _lines(Farm farm) {
+  List<_Line> _lines(Farm farm, Day today) {
     final lines = <_Line>[];
     Record? before;
     var together = 0;
@@ -58,10 +58,14 @@ class GroupHistory extends StatelessWidget {
         if (goesOn) lines.removeLast();
         together = goesOn ? together + came : came;
         before = record;
-        lines.add(_Line(record.on, '${cattleWords(together)} put in ${_nameThen(farm, record)}', '', null));
+        lines.add(
+          _Line(record.on, '${cattleWords(together)} put in ${_nameThen(farm, record)}', [
+            ?whoWords(farm, record, today: today),
+          ], null),
+        );
       } else if (record.about.contains(group.id)) {
         before = null;
-        lines.add(_line(farm, record));
+        lines.add(_line(farm, record, today));
       }
     }
     return lines.reversed.toList();
@@ -77,14 +81,14 @@ class GroupHistory extends StatelessWidget {
   String _nameThen(Farm farm, Record record) =>
       groupTitle(farm.then(record, group.id, What.name) as String? ?? '');
 
-  _Line _line(Farm farm, Record record) {
+  _Line _line(Farm farm, Record record, Day today) {
     final id = group.id;
     final name = _nameThen(farm, record);
     final camp = farm.campName(farm.then(record, id, What.camp) as String?);
-    // With one person on the farm, who did it says nothing.
-    final by = farm.people.length > 1 ? farm.personName(record.person) : '';
-    _Line line(String title, [String small = '']) =>
-        _Line(record.on, title, [small, by].where((words) => words.isNotEmpty).join('\n'), record.session);
+    _Line line(String title, [String small = '']) => _Line(record.on, title, [
+      if (small.isNotEmpty) small,
+      ?whoWords(farm, record, today: today),
+    ], record.session);
 
     switch (record.kind) {
       case 'group-added':
@@ -111,8 +115,10 @@ class GroupHistory extends StatelessWidget {
         return line('${cattleWords(_stayed(record))} stayed behind', 'From $moved');
       case 'session-started':
         final session = farm.session(record.session!)!;
-        final jobs = session.jobs.map((job) => jobTitle(job.id).toLowerCase()).join(' and ');
-        return line('${sessionName(farm, session)}, $jobs', cattleWords(session.animals.length));
+        return line(
+          '${sessionName(farm, session)}, ${jobsWords(session)}',
+          cattleWords(session.animals.length),
+        );
       default:
         return line('Update the app to see this');
     }
@@ -127,48 +133,14 @@ class GroupHistory extends StatelessWidget {
 }
 
 class _Line {
-  const _Line(this.day, this.title, this.small, this.session);
+  const _Line(this.day, this.title, this.lines, this.session);
 
   final Day day;
-  final String title, small;
+  final String title;
+
+  /// Small ones below it, such as who did it.
+  final List<String> lines;
 
   /// The session to open, when it was one.
   final String? session;
-}
-
-class _Row extends StatelessWidget {
-  const _Row(this.line, {required this.day, required this.onTap});
-
-  final _Line line;
-  final String day;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) => InkWell(
-    onTap: onTap,
-    child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: Look.side, vertical: 9),
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: Look.line)),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 74,
-            child: Text(day, style: Look.plain.copyWith(color: Look.quiet)),
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(line.title, style: Look.strong),
-                if (line.small.isNotEmpty) Text(line.small, style: Look.small),
-              ],
-            ),
-          ),
-        ],
-      ),
-    ),
-  );
 }

@@ -12,6 +12,7 @@ import '../look/save_button.dart';
 import '../words/count_words.dart';
 import '../words/day_words.dart';
 import '../words/group_words.dart';
+import '../words/question_words.dart';
 import 'new_group.dart';
 import 'pick_camp.dart';
 import 'pick_cattle.dart';
@@ -131,7 +132,7 @@ class _MoveGroupState extends State<_MoveGroup> {
       }
     }
     if (group.since case final since? when group.camp != null && since.isAfter(_day!)) {
-      return 'It came to ${_farm.campName(group.camp)} ${_onDay(since)}';
+      return 'It came to ${campNow(_farm, group)} ${_onDay(since)}';
     }
     return null;
   }
@@ -224,7 +225,7 @@ class _MoveGroupState extends State<_MoveGroup> {
     if (group.camp == null || group.since == null) return '$cattle, no camp yet';
     final since = sinceWords(group.since!, today: _today);
     final long = since == 'since today' ? since : 'for $since';
-    return '$cattle, in ${farm.campName(group.camp)} $long';
+    return '$cattle, in ${campNow(farm, group)} $long';
   }
 
   Widget _staying(Group group) => Column(
@@ -259,7 +260,7 @@ class _MoveGroupState extends State<_MoveGroup> {
         onPicked: (other) => setState(() => _stayIn = other),
       ),
       if (_stayIn == null) GroupNameField(_newName),
-      if (group.camp != null) Text('Stays in ${farm.campName(group.camp)}', style: Look.small),
+      if (group.camp != null) Text('Stays in ${campNow(farm, group)}', style: Look.small),
     ],
   );
 
@@ -272,7 +273,7 @@ class _MoveGroupState extends State<_MoveGroup> {
 }
 
 /// The camp of a group, or No camp.
-String campOrNone(Farm farm, Group group) => group.camp == null ? 'No camp' : farm.campName(group.camp);
+String campOrNone(Farm farm, Group group) => group.camp == null ? 'No camp' : campNow(farm, group);
 
 /// One part of the page: what it is about at the left, and the choice at the right.
 class _Part extends StatelessWidget {

@@ -10,6 +10,8 @@ import '../farm_scope.dart';
 import '../herd/add_cattle.dart';
 import '../look/header.dart';
 import '../look/look.dart';
+import '../words/question_words.dart';
+import '../words/session_words.dart';
 import 'dose_sheet.dart';
 import 'finish_session.dart';
 import 'record_popup.dart';
@@ -19,7 +21,6 @@ import 'session_menu.dart';
 import 'session_search.dart';
 import 'session_table.dart';
 import 'take_over_bar.dart';
-import 'work_page.dart';
 
 /// The page of a session: its cattle in a table, and a tap on one opens the popup to record in.
 Future<void> openSession(BuildContext context, String sessionId) =>
@@ -182,7 +183,8 @@ class _SessionPageState extends State<_SessionPage> {
   }
 
   String _camps(Farm farm, Session session) => {
-    for (final id in session.groups) farm.campName(farm.group(id)?.camp),
+    for (final id in session.groups)
+      if (farm.group(id) case final group?) campNow(farm, group),
   }.where((name) => name.isNotEmpty).join(', ');
 }
 

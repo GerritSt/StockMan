@@ -6,6 +6,7 @@ import 'package:stockman/farm/groups.dart';
 import 'package:stockman/farm/people.dart';
 import 'package:stockman/farm/questions.dart';
 import 'package:stockman/farm/record.dart';
+import 'package:stockman/screens/words/question_words.dart';
 
 import '../../pictures.dart';
 import 'two_phones.dart';
@@ -61,8 +62,10 @@ void main() {
 
       // Anna answers.
       await tapOn(tester, 'Where is Group 1?');
-      expect(find.textContaining(RegExp(r'^Anna, \d\d:\d\d$')), findsOneWidget);
-      expect(find.textContaining(RegExp(r'^Ben, \d\d:\d\d$')), findsOneWidget);
+      for (final name in ['Anna', 'Ben']) {
+        final line = find.textContaining(RegExp('^$name, \\d\\d:\\d\\d\$'));
+        expect(find.descendant(of: find.byType(BottomSheet), matching: line), findsOneWidget);
+      }
       expect(isOff(tester, 'Choose what is right'), isTrue);
       await tapOn(tester, 'Valley');
       await tapOn(tester, button('Save the answer'));
@@ -80,12 +83,36 @@ void main() {
       for (final line in ['Group 1 moved to River', 'Group 1 moved to Valley', 'Group 1 is in Valley']) {
         expect(find.text(line), findsOneWidget);
       }
-      for (final small in ['From Hill\nAnna', 'From Hill\nBen', 'Two phones disagreed\nAnna']) {
-        expect(find.text(small), findsOneWidget);
-      }
+      expect(find.text('From Hill'), findsNWidgets(2));
+      expect(find.text('Two phones disagreed'), findsOneWidget);
+      expect(find.textContaining(RegExp(r'^Ben, \d\d:\d\d$')), findsOneWidget);
       await two.end(tester);
     });
   }
+
+  testWidgets('until someone answers, no page puts the group in one camp', (tester) async {
+    final two = await disagree({What.camp}), anna = two.anna;
+    await two.connect();
+    final both = campNow(anna.farm, anna.group('1'));
+    expect(both.split(' or '), unorderedEquals(['River', 'Valley']));
+
+    await two.show(tester, anna);
+    await tapOn(tester, 'Group 1');
+    expect(find.text('$both?').hitTestable(), findsOneWidget);
+    expect(find.widgetWithText(OutlinedButton, 'Answer'), findsOneWidget);
+    await tapOn(tester, 'Move');
+    expect(find.text(both).hitTestable(), findsOneWidget);
+    expect(find.textContaining(', in $both '), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tapOn(tester, 'Herd');
+    await tapOn(tester, find.text('204').hitTestable());
+    await tapOn(tester, 'Change group');
+    await tapOn(tester, find.text('Group 1').last);
+    expect(find.text('Group 1 is in $both'), findsOneWidget);
+    await two.end(tester);
+  });
 
   testWidgets('an animal in two groups is asked from its card as well', (tester) async {
     final two = await disagree({What.group}), anna = two.anna;
@@ -201,7 +228,7 @@ void main() {
     expect(annaAnswered.hitTestable(), findsOneWidget);
     await tapOn(tester, 'Group 1');
     expect(find.text('A second answer'), findsOneWidget);
-    expect(find.text('Anna was first, so it does not count\nBen'), findsOneWidget);
+    expect(find.text('Anna was first, so it does not count'), findsOneWidget);
     await two.end(tester);
   });
 
@@ -252,7 +279,7 @@ void main() {
     await two.connect();
     await two.show(tester, ben);
     await tapOn(tester, 'Work');
-    expect(find.text('Nothing needs attention'), findsOneWidget);
+    expect(find.textContaining('Which group'), findsNothing);
     await tapOn(tester, 'Herd');
     await tapOn(tester, find.text('0017').hitTestable());
     expect(find.text('To check, two phones disagree').hitTestable(), findsWidgets);

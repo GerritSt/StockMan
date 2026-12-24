@@ -45,7 +45,8 @@ void main() {
     const today = Day('2027-01-04');
     String words(String day) => dayWords(Day(day), today: today);
     expect([words('2027-01-04'), words('2027-01-03'), words('2027-01-05')], ['Today', 'Yesterday', '5 Jan']);
-    expect([words('2027-01-02'), words('2026-12-14')], ['2 Jan', '14 Dec 2026']);
+    expect([words('2027-01-02'), words('2026-12-14')], ['2 Jan', '14 Dec']);
+    expect([words('2026-06-18'), words('2025-12-28')], ['18 Jun 2026', '28 Dec 2025']);
   });
 
   test('a moment of today has only its time', () {

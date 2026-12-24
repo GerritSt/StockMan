@@ -254,7 +254,7 @@ void main() {
     expect(words(Looks.givenBefore, {'product': 'Sample'}), 'Already had Sample yesterday');
     expect(
       words(Looks.givenBefore, {'product': 'Sample', 'on': '2026-12-21'}),
-      'Already had Sample on 21 Dec 2026',
+      'Already had Sample on 21 Dec',
     );
     expect(words(Looks.bottleExpired, {'expires': '2026-12'}), 'This bottle expired in Dec 2026');
     expect(

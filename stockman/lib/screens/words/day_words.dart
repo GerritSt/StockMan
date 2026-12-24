@@ -2,7 +2,8 @@ import '../../farm/record.dart';
 
 const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-/// A day as the farmer reads it: Today, Yesterday, 14 Dec, or 14 Dec 2025 when it is another year.
+/// A day as the farmer reads it: Today, Yesterday or 14 Dec. The year comes with it only when it is
+/// another year and more than half a year away, so that on 4 January last week is still 28 Dec.
 String dayWords(Day day, {required Day today}) => switch (day.daysUntil(today)) {
   0 => 'Today',
   1 => 'Yesterday',
@@ -16,7 +17,8 @@ String monthWords(String month) =>
 String _date(Day day, Day today) {
   final [year, month, date] = [for (final part in day.text.split('-')) int.parse(part)];
   final words = '$date ${_months[month - 1]}';
-  return today.text.startsWith('${day.text.substring(0, 4)}-') ? words : '$words $year';
+  final sameYear = today.text.startsWith('${day.text.substring(0, 4)}-');
+  return sameYear || day.daysUntil(today).abs() <= 180 ? words : '$words $year';
 }
 
 /// The time on the clock of this phone, such as 14:05.

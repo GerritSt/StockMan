@@ -38,7 +38,7 @@ Future<void> note(WidgetTester tester, String words) async {
 }
 
 Future<void> openHalfDone(WidgetTester tester) =>
-    tester.tap(find.textContaining('Continue Group 2')).then((_) => tester.pumpAndSettle());
+    tester.tap(find.textContaining('Continue')).then((_) => tester.pumpAndSettle());
 
 void main() {
   setUpAll(loadFonts);

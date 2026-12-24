@@ -9,6 +9,7 @@ import '../look/look.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
 import '../words/group_words.dart';
+import '../words/question_words.dart';
 
 /// What the button on the card and the heading say.
 String groupButton(Animal animal) => animal.group == null ? 'Put in a group' : 'Change group';
@@ -84,7 +85,7 @@ class _ChangeGroupState extends State<ChangeGroup> {
                   Padding(
                     padding: const EdgeInsets.only(top: 8),
                     child: Text(
-                      '${groupTitle(picked!.name)} is in ${farm.campName(picked.camp)}',
+                      '${groupTitle(picked!.name)} is in ${campNow(farm, picked)}',
                       style: Look.small,
                     ),
                   ),

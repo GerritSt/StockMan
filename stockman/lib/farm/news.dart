@@ -33,9 +33,12 @@ const _seen = 'news-seen';
 /// The one notice that was put away, when it was only that one.
 const _only = 'only';
 
+/// What someone did in the app and not on the farm.
+const _aboutTheApp = {_seen, 'feedback-asked'};
+
 /// Too small to tell. An app that doesn't know a new kind of record does show it.
 const _small = {
-  _seen,
+  ..._aboutTheApp,
   'session-asked',
   'session-ask-stopped',
   'person-renamed',
@@ -134,6 +137,6 @@ extension NewsActions on FarmBook {
   /// The records that the others can't see yet. What someone looked at is not worth counting.
   List<Record> get waiting => [
     for (final record in unsent)
-      if (record.kind != _seen) record,
+      if (!_aboutTheApp.contains(record.kind)) record,
   ];
 }
