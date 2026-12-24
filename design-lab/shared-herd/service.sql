@@ -97,6 +97,13 @@ begin
   end loop;
 end $$;
 
+create function public.cancel_invite(p_farm uuid, p_code text) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform herd.manager(p_farm);
+  delete from herd.invites where farm = p_farm and used_by is null and code_hash = sha256(convert_to(p_code, 'UTF8'));
+end $$;
+
 -- No row means the code does not work. It is not an error, or the count of wrong tries would be rolled back.
 create function public.join_farm(p_code text, p_person uuid)
 returns table (farm uuid, name text, sample boolean, person uuid, profile text)
@@ -190,7 +197,7 @@ begin
 end $$;
 
 revoke all on all functions in schema herd from public;
-revoke execute on function public.share_farm, public.invite, public.join_farm, public.my_farms, public.farm_people,
+revoke execute on function public.share_farm, public.invite, public.cancel_invite, public.join_farm, public.my_farms, public.farm_people,
   public.change_person, public.send_records, public.fetch_records from public, anon;
-grant execute on function public.share_farm, public.invite, public.join_farm, public.my_farms, public.farm_people,
+grant execute on function public.share_farm, public.invite, public.cancel_invite, public.join_farm, public.my_farms, public.farm_people,
   public.change_person, public.send_records, public.fetch_records to authenticated;

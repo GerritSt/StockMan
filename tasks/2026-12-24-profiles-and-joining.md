@@ -9,7 +9,7 @@ created: 2026-12-24
 from: Gerrit wants Ignus to play with a first version on 4 January 2027
 branch: feature/team-profiles-and-joining
 story: P6
-design: docs/design/mockups/2026-12-23-no-signal-two-phones/README.md
+design: docs/design/mockups/2026-12-24-profiles-and-joining/README.md
 outcome: The farmer invites someone with a code. Farmer, foreman and worker each see the pages for their work.
 contract: Provide the people page and joining with a code. Take what each profile may do from farm/profile.dart only.
 acceptance: A farmer invites a worker, who types the code on another phone and sees the herd. The worker can start and work through a session and sees no way to add cattle, move a group or invite. A changed profile shows after the next contact. The last farmer cannot be removed.
@@ -23,14 +23,14 @@ owns: stockman/lib/src/app/people_page.dart stockman/lib/src/app/join_farm.dart 
 
 **Read first,** in this order: the [code design](../docs/plans/stages/2-field-mvp/mvp-code-design.md), which names every file and function, then [how to claim and finish a task](../docs/development/parallel-agents.md#execute-one-task).
 
-**Look at.** **The screens are being drawn** and wait for Gerrit's review. The link comes here then. The basis is the [design with two phones](../docs/design/mockups/2026-12-23-no-signal-two-phones/README.md), which he called close.
+**Look at.** The [screens](../docs/design/mockups/2026-12-24-profiles-and-joining/README.md) by their `index.html` in a browser: "Invite someone to the farm" and "What each person sees". The rules in that page and in [how two phones share one farm](../docs/architecture/sharing.md) hold. **Gerrit has not reviewed these screens yet.**
 
 **Build.**
 
 - Inviting: pick a profile, show the code, and see who is on the farm.
 - Joining with a code, right after creating an account or later from the profile.
 - The pages for each profile as drawn.
-- A clear page for someone who was removed.
+- A clear page for someone who was removed, also after days without contact, and a message after ten wrong codes. Neither is drawn. Use plain words in the same style.
 - A widget test for every profile on every page.
 
 **Failure to prevent.** A button that a person sees but may not use, or someone on the wrong farm.

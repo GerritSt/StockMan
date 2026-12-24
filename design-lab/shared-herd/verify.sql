@@ -34,6 +34,8 @@ select refused($$select send_records(u(100), jsonb_build_array(rec(100, 11, 51, 
 select refused($$select send_records(u(100), jsonb_build_array(rec(100, 12, 51, 9)))$$);           -- in someone else's name
 select refused($$select send_records(u(100), jsonb_build_array(rec(200, 11, 51, 9)))$$);           -- for another farm
 insert into note values (invite(u(100), 'worker'), invite(u(100), 'foreman'), invite(u(100), 'worker'));
+create temp table gone as select invite(u(100), 'farmer') as code;
+select cancel_invite(u(100), (select code from gone));
 
 -- Nobody without membership gets anything.
 set app.account = '00000000-0000-0000-0000-000000000003';
@@ -70,7 +72,8 @@ update herd.invites set used_by = null, expires_at = now() - interval '1 minute'
 set role authenticated; set app.account = '00000000-0000-0000-0000-000000000003';
 select no_entry((select code3 from note), u(13));
 do $$ begin assert (select code ~ '^[0-9]{8}$' from note), 'not 8 digits'; end $$;
-select no_entry('1', u(13)) from generate_series(1, 8);  -- with the two before, ten wrong codes
+select no_entry((select code from gone), u(13));  -- a code that was taken back
+select no_entry('1', u(13)) from generate_series(1, 7);  -- with the three before, ten wrong codes
 select refused($$select * from join_farm('2', u(13))$$, '22023');
 set app.account = ''; select refused($$select share_farm(u(300), 'x', false, u(15))$$); select refused($$select * from fetch_records(u(100), 0)$$);
 set role anon; select refused($$select * from my_farms()$$);

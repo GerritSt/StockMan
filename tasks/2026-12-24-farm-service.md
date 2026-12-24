@@ -11,7 +11,7 @@ branch: feature/team-farm-service
 story: P6
 design: docs/architecture/sharing.md
 outcome: The records of a shared farm are online, in order, for everyone on that farm and nobody else.
-contract: Provide the eight functions of docs/architecture/sharing.md as one migration for an empty Supabase project, starting from design-lab/shared-herd/service.sql.
+contract: Provide the nine functions of docs/architecture/sharing.md as one migration for an empty Supabase project, starting from design-lab/shared-herd/service.sql.
 acceptance: Every case in design-lab/shared-herd/verify.sql passes against a local Supabase. A stranger, a removed person and someone without an account get nothing. Two phones sending at once lose and double nothing.
 depends: none
 owns: stockman/supabase/migrations/20261228000000_shared_farm.sql stockman/supabase/tests/shared_farm_test.sql stockman/supabase/config.toml stockman/supabase/README.md

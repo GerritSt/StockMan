@@ -16,7 +16,7 @@ On 24 December 2026 Gerrit chose to have profiles and a shared herd in [Ignus's 
 
 ## Joining a farm
 
-1. The farmer or foreman picks a profile and shows a code of 8 digits. It works once, for one day, and carries the profile.
+1. The farmer or foreman picks a profile and shows a code of 8 digits. It works once, for one day, and carries the profile. It can be taken back before it is used.
 2. The other person creates an account, types the code and gets the whole farm.
 3. The farmer or foreman can change a profile or remove someone. A farm always keeps one farmer.
 
@@ -32,7 +32,7 @@ The sample farm can be shared too, because Ignus and his father play with it tog
 | Invite, change a profile, remove someone | Yes | Yes | No |
 | Answer when two phones disagree | Yes | Yes | No |
 
-This follows Gerrit's rule of 23 December: farmer and foreman may do the same, and a worker can only start sessions and work with the cattle. The [pages for each profile](../plans/stages/3-beta/beta.md#profiles-for-farmer-foreman-and-worker) are being drawn.
+This follows Gerrit's rule of 23 December: farmer and foreman may do the same, and a worker can only start sessions and work with the cattle. The pages for each profile are in [design round 18](../design/mockups/2026-12-24-profiles-and-joining/README.md), which waits for Gerrit's review.
 
 **The phone applies these rules, except for inviting, changing and removing people, which the service checks too.** The service always checks that a person belongs to the farm. That is enough for invented cattle. Before real farm data the service must also check which records a worker sends.
 
@@ -44,6 +44,7 @@ This follows Gerrit's rule of 23 December: farmer and foreman may do the same, a
 - **On the phone** there are two files for each farm: what this phone recorded, and what came from the service with its numbers. Neither is ever rewritten.
 - **The order** is the service's numbers first, then what this phone has not sent.
 - **Someone who is removed** gets no more records. The farm closes on their phone at the next contact. What they had not sent stays on the phone and is not sent.
+- **Someone who is busy with a session** is asked for it first, by taking over. If their phone can't be reached, for example because it is lost, they can still be removed after a warning. The session then stops with what had arrived, and someone else can take it over.
 - **Photos** stay on the phone that took them, for now.
 
 ## When two phones disagree
@@ -58,11 +59,13 @@ Two records disagree when neither phone knew of the other's. Both stay. The farm
 
 Everything else is joined without a question. Two names for one group: the last one received counts, and the history shows both.
 
-**One person records in a session,** as [decided](../adr/0010-shared-herd-handover.md). Others can look and ask to take over. The first phone gives it up by itself when nothing is half typed, so there are never two. Both need signal. The app warns when someone else already has the same cattle in an open session for the same job. **Without signal it can't warn, so an animal could still get two doses.**
+**One person records in a session,** as [decided](../adr/0010-shared-herd-handover.md). Others can look and ask to take over. The first phone gives it up by itself when nothing is half typed, so there are never two. Both need signal. The asker can stop waiting, and the request ends when the session is finished first. The app warns when someone else already has the same cattle in an open session for the same job. **Without signal it can't warn, so an animal could still get two doses.**
+
+**The first page tells the others** who joined, whose profile changed, who took over and who answered, until they tap OK. Each of these is a record, so it also stays in the history.
 
 ## The service
 
-One database with closed tables for farms, members, invites, wrong codes and records. The app can't read them. It can only call eight functions: `share_farm`, `invite`, `join_farm`, `my_farms`, `farm_people`, `change_person`, `send_records` and `fetch_records`. Each one first asks who is calling.
+One database with closed tables for farms, members, invites, wrong codes and records. The app can't read them. It can only call nine functions: `share_farm`, `invite`, `cancel_invite`, `join_farm`, `my_farms`, `farm_people`, `change_person`, `send_records` and `fetch_records`. Each one first asks who is calling.
 
 **Tried on 24 December 2026** in a throwaway database, with [the functions](../../design-lab/shared-herd/service.sql) and [a check](../../design-lab/shared-herd/verify.sql). It was not tried on Supabase or a phone.
 

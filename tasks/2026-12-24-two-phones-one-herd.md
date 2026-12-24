@@ -9,7 +9,7 @@ created: 2026-12-24
 from: Gerrit wants Ignus to play with a first version on 4 January 2027
 branch: feature/team-two-phones-one-herd
 story: P3
-design: docs/design/mockups/2026-12-23-no-signal-two-phones/README.md
+design: docs/design/mockups/2026-12-24-profiles-and-joining/README.md
 outcome: The farmer sees what the other person changed, and answers when two records disagree.
 contract: Provide the sign for no signal, the page with what changed, the questions, and looking at or taking over a session. Read from FarmState and FarmSharing.
 acceptance: Group 3 is moved to two camps on two phones without signal. Both phones then ask, the first answer counts, and the other person sees who answered. The same for an animal in two groups and a tag used twice. A session someone else records can be looked at, not recorded in.
@@ -23,7 +23,7 @@ owns: stockman/lib/src/app/signal_sign.dart stockman/lib/src/app/what_changed.da
 
 **Read first,** in this order: the [code design](../docs/plans/stages/2-field-mvp/mvp-code-design.md), which names every file and function, then [how to claim and finish a task](../docs/development/parallel-agents.md#execute-one-task).
 
-**Look at.** **The screens are being drawn** and wait for Gerrit's review. The link comes here then. The basis is the [design with two phones](../docs/design/mockups/2026-12-23-no-signal-two-phones/README.md), which he called close.
+**Look at.** The [screens](../docs/design/mockups/2026-12-24-profiles-and-joining/README.md) by their `index.html` in a browser: "When two phones disagree" and "Take over a session". The rules in that page and in [how two phones share one farm](../docs/architecture/sharing.md) hold. **Gerrit has not reviewed these screens yet.**
 
 **Build.**
 

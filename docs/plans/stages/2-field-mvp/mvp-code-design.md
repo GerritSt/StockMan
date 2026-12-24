@@ -64,7 +64,8 @@ Everything is under `stockman/lib/src`.
 | `session.animal-added` | session, animal |
 | `session.recorded`, `session.skipped` | session, animal, job, value or reason. A dose carries a copy of product, batch, expiry and label dose. |
 | `session.corrected` | the record it corrects, new value or none, reason |
-| `session.asked`, `session.given` | session, person. Taking over. Only the person who has the session records in it. |
+| `person.joined`, `person.profile-changed`, `person.removed` | person, profile. Written after the service agreed, for the history and the first page. The service itself decides who may do what. |
+| `session.asked`, `session.ask-ended`, `session.given` | session, person. Taking over. Only the person who has the session records in it. |
 | `session.finished`, `session.discarded` | session, reason for what was left |
 
 `farm/farm_store.dart` names the storage: `Future<List<FarmEvent>> read()`, `Future<void> add(FarmEvent)`, `Future<String> addPhoto(bytes)`. `store/phone_store.dart` implements it on `PhoneJournal`. A database can replace it later without touching another file.
@@ -111,7 +112,7 @@ A check never saves, changes or blocks. A dose far from the label belongs to tre
 
 `farm/questions.dart` finds the three [disagreements](../../../architecture/sharing.md#when-two-phones-disagree) from `seen`. `FarmState.questions` lists the open ones.
 
-`store/shared_store.dart` keeps the second file, with what came from the service and its numbers. `sharing/farm_service.dart` is the interface for the eight online functions, with one version for Supabase and one for tests. `sharing/farm_sharing.dart` has `FarmSharing(book, service, stores)` with `share()`, `join(code)`, `syncNow()`, and a `Listenable` state: waiting, last contact, removed. It decides when to send and fetch.
+`store/shared_store.dart` keeps the second file, with what came from the service and its numbers. `sharing/farm_service.dart` is the interface for the nine online functions, with one version for Supabase and one for tests. `sharing/farm_sharing.dart` has `FarmSharing(book, service, stores)` with `share()`, `join(code)`, `syncNow()`, and a `Listenable` state: waiting, last contact, removed. It decides when to send and fetch.
 
 `farm/session_report.dart` has `SessionReport.of(FarmState, sessionId)`: title, date, groups, camps, people, bottles, one row per animal, jobs, skips and corrections. It is the only source for all three outputs.
 
