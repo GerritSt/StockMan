@@ -19,8 +19,8 @@ abstract class Job {
   /// Needs its own confirming step after the others, because it can't be undone.
   bool get confirmed => false;
 
-  /// What is different on the farm after this.
-  List<Change> changes(String animal, Data data) => const [];
+  /// What is different on the farm after this was done on that day.
+  List<Change> changes(String animal, Data data, Day on) => const [];
 
   /// Reads what an older version of this job saved as if it was saved today.
   Data read(int version, Data data) => data;

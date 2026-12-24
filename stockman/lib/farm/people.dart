@@ -1,5 +1,6 @@
 import 'farm.dart';
 import 'farm_book.dart';
+import 'problems.dart';
 import 'record.dart';
 
 /// The work someone does on one farm. The same person can have another profile on another farm.
@@ -27,28 +28,78 @@ bool may(Profile profile, Act act) => switch (profile) {
 };
 
 extension People on Farm {
+  String get farmName => all(Type.farm).map((id) => now(id, What.name) as String? ?? '').firstOrNull ?? '';
+
+  /// Whether this farm has only invented cattle.
+  bool get isSample => all(Type.farm).any((id) => now(id, What.sample) == true);
+
+  /// The IDs of the people on the farm now.
   Iterable<String> get people => all(Type.person);
 
+  /// Also of someone who left, because their work stays.
   String personName(String person) => now(person, What.name) as String? ?? '';
+
+  /// The file on this phone with their photo.
+  String? photoOf(String person) => now(person, What.photo) as String?;
 
   /// A profile this app doesn't know yet gets the least.
   Profile profileOf(String person) => Profile.values.asNameMap()[now(person, What.profile)] ?? Profile.worker;
+
+  bool _isLastFarmer(String person) =>
+      profileOf(person) == Profile.farmer &&
+      people.every((other) => other == person || profileOf(other) != Profile.farmer);
 }
 
 extension PeopleActions on FarmBook {
   /// The first record of every farm. Whoever starts it is its farmer.
-  Future<void> startFarm({required String name, required String personName, bool sample = false}) => save(
-    Act.changePeople,
-    (farm) => Entry(
-      'farm-started',
-      changes: [
-        Change(me.farm, What.type, Type.farm),
-        Change(me.farm, What.name, name.trim()),
-        if (sample) Change(me.farm, What.sample, true),
-        Change(me.person, What.type, Type.person),
-        Change(me.person, What.name, personName.trim()),
-        Change(me.person, What.profile, Profile.farmer.name),
-      ],
-    ),
-  );
+  Future<void> startFarm({required String name, required String personName, bool sample = false}) =>
+      save(Act.changePeople, (farm) {
+        if (name.trim().isEmpty || personName.trim().isEmpty) throw FarmProblem.empty;
+        return Entry(
+          'farm-started',
+          about: [me.farm, me.person],
+          changes: [
+            Change(me.farm, What.type, Type.farm),
+            Change(me.farm, What.name, name.trim()),
+            if (sample) Change(me.farm, What.sample, true),
+            ..._person(personName, Profile.farmer),
+          ],
+        );
+      });
+
+  /// Says on the farm who came in with a code. The online service gave the [profile] with that code.
+  Future<void> joinFarm({required String personName, required Profile profile}) => save(Act.own, (farm) {
+    if (personName.trim().isEmpty) throw FarmProblem.empty;
+    return Entry('person-joined', about: [me.person], changes: _person(personName, profile));
+  });
+
+  List<Change> _person(String name, Profile profile) => [
+    Change(me.person, What.type, Type.person),
+    Change(me.person, What.name, name.trim()),
+    Change(me.person, What.profile, profile.name),
+  ];
+
+  Future<void> renameFarm(String name) => _change(Act.changeHerd, 'farm-renamed', me.farm, What.name, name);
+  Future<void> renameMe(String name) => _change(Act.own, 'person-renamed', me.person, What.name, name);
+
+  /// [file] is the name of the photo on this phone.
+  Future<void> changeMyPhoto(String file) => _change(Act.own, 'photo-changed', me.person, What.photo, file);
+
+  Future<void> _change(Act act, String kind, String of, String what, String to) => save(act, (farm) {
+    if (to.trim().isEmpty) throw FarmProblem.empty;
+    return Entry(kind, about: [of], changes: [Change(of, what, to.trim())]);
+  });
+
+  Future<void> changeProfile(String person, Profile profile) => save(Act.changePeople, (farm) {
+    if (!farm.has(person)) throw FarmProblem.gone;
+    if (profile != Profile.farmer && farm._isLastFarmer(person)) throw FarmProblem.lastFarmer;
+    return Entry('profile-changed', about: [person], changes: [Change(person, What.profile, profile.name)]);
+  });
+
+  /// Takes someone off the farm. What they recorded stays, with their name.
+  Future<void> removePerson(String person) => save(Act.changePeople, (farm) {
+    if (!farm.has(person)) throw FarmProblem.gone;
+    if (farm._isLastFarmer(person)) throw FarmProblem.lastFarmer;
+    return Entry('person-removed', about: [person], changes: [Change(person, What.left, 'removed')]);
+  });
 }

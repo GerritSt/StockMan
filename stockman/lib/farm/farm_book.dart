@@ -77,43 +77,63 @@ class FarmBook {
   /// so a rule such as "this tag is free" is checked at the right moment. A broken rule or a failed save
   /// gives a [FarmProblem] and changes nothing.
   Future<Record> save(Act act, Entry Function(Farm farm) entry) => _inTurn(() async {
-    final wanted = entry(farm);
     if (!may(profile, act)) throw FarmProblem.notAllowed;
-    final record = Record(
-      id: newId(),
-      farm: me.farm,
-      person: me.person,
-      device: me.device,
-      n: (_seen[me.device] ?? 0) + 1,
-      seen: {
-        for (final MapEntry(key: device, value: n) in _seen.entries)
-          if (device != me.device) device: n,
-      },
-      on: wanted.on ?? today,
-      at: clock(),
-      kind: wanted.kind,
-      v: wanted.v,
-      about: wanted.about,
-      session: wanted.session,
-      data: wanted.data,
-      changes: wanted.changes,
-      corrects: wanted.corrects,
-      answers: wanted.answers,
-      reason: wanted.reason,
-    );
-    try {
-      await _store.add([record]);
-    } catch (_) {
-      await _lookAgain();
-      if (farm.record(record.id) != null) return record;
-      throw FarmProblem.notSaved;
-    }
-    _own.add(record);
-    _saw(record);
-    farm.take(record);
-    _changes.add(farm);
+    final record = _signed(entry(farm));
+    await _keep([record]);
     return record;
   });
+
+  /// Does many things as one save: all of them or none. The sample farm is made like this.
+  ///
+  /// [work] writes in a draft that has everything this book has. [clock] is the time in that draft.
+  Future<void> saveTogether(Future<void> Function(FarmBook draft) work, {Clock? clock}) => _inTurn(() async {
+    final store = _Draft(own: [..._own], received: _saved.received);
+    final draft = FarmBook._(store, me, clock ?? this.clock, newId);
+    await draft._read();
+    await work(draft);
+    draft.close();
+    await _keep(store.own.sublist(_own.length));
+  });
+
+  Record _signed(Entry wanted) => Record(
+    id: newId(),
+    farm: me.farm,
+    person: me.person,
+    device: me.device,
+    n: (_seen[me.device] ?? 0) + 1,
+    seen: {
+      for (final MapEntry(key: device, value: n) in _seen.entries)
+        if (device != me.device) device: n,
+    },
+    on: wanted.on ?? today,
+    at: clock(),
+    kind: wanted.kind,
+    v: wanted.v,
+    about: wanted.about,
+    session: wanted.session,
+    data: wanted.data,
+    changes: wanted.changes,
+    corrects: wanted.corrects,
+    answers: wanted.answers,
+    reason: wanted.reason,
+  );
+
+  Future<void> _keep(List<Record> records) async {
+    if (records.isEmpty) return;
+    try {
+      await _store.add(records);
+    } catch (_) {
+      await _lookAgain();
+      if (farm.record(records.last.id) != null) return;
+      throw FarmProblem.notSaved;
+    }
+    for (final record in records) {
+      _own.add(record);
+      _saw(record);
+      farm.take(record);
+    }
+    _changes.add(farm);
+  }
 
   /// Takes in records from other phones, and the numbers of our own.
   Future<void> receive(List<Received> received) => _inTurn(() async {
@@ -162,6 +182,20 @@ class FarmBook {
     _last = done.then((_) {}, onError: (_) {});
     return done;
   }
+}
+
+/// Holds what is not on the phone yet.
+class _Draft extends SavedRecords implements RecordStore {
+  const _Draft({required super.own, required super.received});
+
+  @override
+  Future<SavedRecords> read() async => this;
+
+  @override
+  Future<void> add(List<Record> records) async => own.addAll(records);
+
+  @override
+  Future<void> addReceived(List<Received> received) => throw UnsupportedError('A draft receives nothing.');
 }
 
 /// What a person did, before it is saved. The farm book adds who, when and where.
