@@ -44,7 +44,7 @@ function setup(t,{plan = () => {},gate = true} = {}) {
     cpSync(join(root,p),join(repo,p),{recursive:true});
   }
   writeFileSync(join(repo,'tools/team.json'), JSON.stringify({
-    testEnvironment:'Local fixture',living:['docs/architecture/'],protected:['db/']
+    testEnvironment:'Local fixture',living:['docs/architecture/'],protected:['db/'],open:['words/']
   }));
   writeFileSync(join(repo,'docs/design.md'),'Test design');
   cpSync(join(import.meta.dirname,'release.mjs'),join(repo,'tools/release.mjs'));
@@ -200,6 +200,25 @@ test('independent sessions race for one task, publish progress and integrate sep
   assert.doesNotMatch(result,/BUSY|CHECK CI/);
   assert.equal(git(repo,'ls-tree','-r','--name-only','origin/development','src/capture.dart','src/export.dart'),
     'src/capture.dart\nsrc/export.dart');
+});
+
+test('worker may add to open files and split its own file, but not touch the files of others', t => {
+  const {agents:[work]} = clones(t);
+  node(work,'claim','agent',id('capture'));
+  git(work,'fetch','origin');
+  git(work,'switch','--track','origin/' + branch('capture'));
+  appendFileSync(join(work,task('capture')),'\nUnderstanding: Record one weight.\n');
+  mkdirSync(join(work,'words'));
+  writeFileSync(join(work,'words/count.dart'),'// one cow');
+  writeFileSync(join(work,'src/capture_sheet.dart'),'// split off');
+  commit(work);
+  node(work,'verify');
+  for (const path of ['src/base.dart',file('export'),'src/pubspec.yaml','elsewhere.dart']) {
+    writeFileSync(join(work,path),'// not mine');
+    commit(work);
+    assert.throws(() => node(work,'verify'),/Outside assignment/,path);
+    git(work,'reset','--hard','HEAD~1');
+  }
 });
 
 test('worker cannot expand scope or ignore new decisions and revoked work', t => {
