@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../look/look.dart';
 import '../look/popup.dart';
-import '../words/problem_words.dart';
+import '../look/save_button.dart';
 
 /// Asks for another name in a sheet from below, and saves it.
 Future<void> askName(
@@ -29,8 +29,6 @@ class _NameSheet extends StatefulWidget {
 
 class _NameSheetState extends State<_NameSheet> {
   late final _typed = TextEditingController(text: widget.now);
-  bool _busy = false;
-  String? _problem;
 
   @override
   void dispose() {
@@ -39,18 +37,9 @@ class _NameSheetState extends State<_NameSheet> {
   }
 
   Future<void> _save() async {
-    setState(() => _busy = true);
-    try {
-      // The same name again is not worth a line in the diary.
-      if (_typed.text.trim() != widget.now) await widget.save(_typed.text);
-      if (mounted) Navigator.of(context).pop();
-    } catch (problem) {
-      if (!mounted) return;
-      setState(() {
-        _busy = false;
-        _problem = problemWords(problem);
-      });
-    }
+    // The same name again is not worth a line in the diary.
+    if (_typed.text.trim() != widget.now) await widget.save(_typed.text);
+    if (mounted) Navigator.of(context).pop();
   }
 
   @override
@@ -69,15 +58,8 @@ class _NameSheetState extends State<_NameSheet> {
             style: Look.plain.copyWith(fontSize: 18),
           ),
         ),
-        if (_problem != null) ...[
-          const SizedBox(height: 10),
-          Text(_problem!, style: Look.strong.copyWith(color: Look.warning)),
-        ],
         const SizedBox(height: 10),
-        FilledButton(
-          onPressed: _busy || _typed.text.trim().isEmpty ? null : _save,
-          child: const Text('Save'),
-        ),
+        SaveButton('Save', onSave: _typed.text.trim().isEmpty ? null : _save),
         const SizedBox(height: 4),
         TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
       ],

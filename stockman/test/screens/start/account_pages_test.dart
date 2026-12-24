@@ -141,11 +141,12 @@ void main() {
       if (width == 360 && text == 1) await savePicture(tester, 'sign-in-and-people-welcome');
       await tap(tester, 'Create an account');
       await fillIn(tester);
-      account.problem = AccountProblem.serviceDown;
-      await tap(tester, 'Create account');
-
       tester.view.viewInsets = const FakeViewPadding(bottom: 270 * 2);
+      account.problem = AccountProblem.serviceDown;
       await tester.pumpAndSettle();
+      await tester.tap(find.text('Create account'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('does not work right now').hitTestable(), findsOneWidget);
       final button = tester.getRect(find.byType(FilledButton));
       expect(button.bottom, lessThanOrEqualTo(height - 270));
       expect(find.text('Create account').hitTestable(), findsOneWidget);

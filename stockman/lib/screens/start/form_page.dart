@@ -3,11 +3,11 @@ import 'package:flutter/services.dart';
 
 import '../look/header.dart';
 import '../look/look.dart';
-import '../words/problem_words.dart';
+import '../look/save_button.dart';
 
-/// A page that asks for something, with one button at the bottom. The button says what is still [missing],
-/// and waits while [onDone] is busy. When that fails the page says why, and what was typed stays.
-class FormPage extends StatefulWidget {
+/// A page that asks for something, with one button at the bottom. The button says what is still [missing].
+/// When [onDone] fails it says why, and what was typed stays.
+class FormPage extends StatelessWidget {
   const FormPage({
     super.key,
     required this.title,
@@ -27,44 +27,20 @@ class FormPage extends StatefulWidget {
   final Widget? below;
 
   @override
-  State<FormPage> createState() => _FormPageState();
-}
-
-class _FormPageState extends State<FormPage> {
-  bool _busy = false;
-  String? _problem;
-
-  Future<void> _done() async {
-    setState(() {
-      _busy = true;
-      _problem = null;
-    });
-    try {
-      await widget.onDone();
-    } catch (problem) {
-      _problem = problemWords(problem);
-    }
-    if (mounted) setState(() => _busy = false);
-  }
-
-  @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: FarmHeader(widget.title),
+    appBar: FarmHeader(title),
     body: AutofillGroup(
+      // Only an account that works is worth keeping. The page says so itself.
+      onDisposeAction: AutofillContextAction.cancel,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(Look.side, 14, Look.side, 14),
         children: [
-          ...widget.fields,
-          if (_problem != null)
-            Semantics(
-              liveRegion: true,
-              child: Text(_problem!, style: Look.strong.copyWith(color: Look.warning)),
-            ),
-          if (widget.below != null)
+          ...fields,
+          if (below != null)
             Transform.translate(
               // The words of the button stand below the fields, not its edge.
               offset: const Offset(-12, 0),
-              child: Align(alignment: Alignment.centerLeft, child: widget.below),
+              child: Align(alignment: Alignment.centerLeft, child: below),
             ),
         ],
       ),
@@ -79,9 +55,10 @@ class _FormPageState extends State<FormPage> {
             const DoubleLine(),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: Look.boxSide, vertical: 9),
-              child: FilledButton(
-                onPressed: _busy || widget.missing != null ? null : _done,
-                child: Text(_busy ? 'One moment' : widget.missing ?? widget.button),
+              child: SaveButton(
+                missing ?? button,
+                whileBusy: 'One moment',
+                onSave: missing == null ? onDone : null,
               ),
             ),
           ],
