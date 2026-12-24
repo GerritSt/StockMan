@@ -30,7 +30,7 @@ owns: supabase/migrations/20261228000000_shared_farm.sql supabase/tests/shared_f
 **Build.**
 
 - The migration, reviewed line by line against the design. The lab file is a start and not proof for Supabase.
-- The checks as `supabase/tests/run.sh`, which runs in a throwaway PostgreSQL. GitHub runs it by itself once the file is there. If the machine has Docker, also run them once on a local Supabase with its real sign-in, and say so under Evidence.
+- The checks as `supabase/tests/run.sh`, which starts a throwaway PostgreSQL in the same way as the [model](../design-lab/shared-herd/run.sh). GitHub runs it by itself once the file is there. If the machine has Docker, also run them once on a local Supabase with its real sign-in, and say so under Evidence.
 - A short guide for Gerrit to put it in the project for accounts: which page, what to paste, how to see that it worked and how to undo it. Never run it against a real project yourself.
 
 **Failure to prevent.** One farm seeing another farm's cattle.
