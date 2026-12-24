@@ -1,6 +1,8 @@
 ---
 title: Find any animal and see its history
-status: todo
+status: done
+done: 2026-12-24
+actual: 0.6
 phase: Build
 who: Unclaimed
 estimate: 4
@@ -47,3 +49,11 @@ owns: stockman/lib/screens/herd/herd_page.dart stockman/lib/screens/herd/animal_
 **Outside this task.** Recording from the card, photos and changing an animal.
 
 **Before you finish.** Change only the files under `owns`. In `stockman/`, `dart format --line-length 110` changes nothing, `flutter analyze` is clean, and all tests pass with Flutter 3.32.8. Fill the [build log](../docs/build-log/README.md) page `docs/build-log/herd-and-animal.md` for Gerrit, in plain words. If something here is unclear or does not fit the code design, write Blocked with the question and stop.
+
+Understanding: herd-and-animal-13b1ed40. The farmer looks up one animal between 100 others and must be sure it is the right one. The herd page becomes one list with Tag, Kind, Group and Weight as headings that sort, one filter button and a label for each filter in use. A tap opens the card over the list: tag, colour, kind, breed, group, camp, "0017, not 17", days of no slaughter, and everything that happened, the newest first. Both only read from Farm. Failure to prevent: opening the wrong animal because two tags look alike. Not here: recording, photos, changing an animal. Proof: widget tests with 0017 and 17, as farmer and worker, corrections with their old value, 100 cattle with only the visible rows built, and pictures at 360 pixels beside the design.
+
+Progress: 24 December, the design is studied and the code is being written. The groups task gets `openHerdOfGroup(context, groupId)` to open this list for one group.
+
+Evidence: `flutter analyze` is clean, `dart format` changes nothing and all 280 tests pass with Flutter 3.32.8. test/screens/herd has 24: search with the exact match first, sorting both ways, filters and their labels, corrections with their old value, slaughter dates, two phones that disagree, one animal added twice, farmer and worker, only the visible rows of 100 cattle, and 320 pixels with letters 1.3 times as large. Seven faults put in one at a time were all noticed. The pictures in docs/build-log/pictures/herd-and-animal-*.png compare the app with the design. Not tried: a phone.
+
+Next: Other pages can use `openHerdOfGroup(context, groupId)`, `openAnimal(context, id)`, and `HerdRow(animal, onTap:, last:)` with `HerdHeadings(last:)`, where `last` holds a tick box. Change group and adding a breed on the card need an owner; `book.addBreed` exists. Finding an animal by a former tag is not built. `resultWords` in words/job_words.dart is new and says a weight or dose in short.
