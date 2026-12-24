@@ -72,13 +72,13 @@ The fourth row costs almost nothing now and can't be added to old records afterw
 | Thing | What is kept | Rules |
 | --- | --- | --- |
 | **Person** | Name, photo, link to the account | Records point to the person, not the name, so a name can be removed when an account is deleted. |
-| **Farm** | Name, and whether it is a sample | The sample farm is a farm of its own and is never shared or mixed with real cattle. |
+| **Farm** | Name, own list of tag colours, and whether it is a sample | The sample farm is a farm of its own and is never shared or mixed with real cattle. |
 | **Camp** | Name | A place. |
 | **Group** | Number or own name, camp since a date | A lasting set of cattle. Only a group has a camp. |
-| **Animal** | Permanent ID, kind, birth date if known, breed, parents if known | The ID never changes. Breed is set once and can only be added where it was unknown. |
-| **Tag** | Number as text, colour, from and until | A label on the animal. 0017 and 17 differ. A new tag keeps the history. |
+| **Animal** | Permanent ID, kind, birth date if known, breed, parents if known | The ID never changes. The kind is cow, heifer, bull, steer or calf, and a calf is a heifer calf or a bull calf. Breed is set once and can only be added where it was unknown. |
+| **Tag** | Number as text, colour, from and until | A label on the animal. 0017 and 17 differ. A tag already in the herd is refused. A new tag keeps the history. |
 | **Place in a group** | Group, from and until | One group at a time. History shows the group and camp of that day. |
-| **Product** | Name, what it is for, dose on the label, lowest age, waiting days | Typed once and picked afterwards. A changed label becomes a new version. |
+| **Product** | Name, what it is for, dose on the label, youngest age, days no slaughter | The dose is ml for each animal, or ml for every so many kg. Days no slaughter are asked for vaccines too. Typed once and picked afterwards. A changed label becomes a new version. |
 | **Bottle** | Product, batch, expiry | Compared with the real bottle before use. |
 | **Session** | Groups, cattle, jobs and bottles at the start | The list is fixed at the start. An animal can be added, never dropped silently. |
 | **Result** | Session, animal, job, value or reason for a skip | A dose keeps its own copy of the product, batch and label dose of that day. |
@@ -86,9 +86,29 @@ The fourth row costs almost nothing now and can't be added to old records afterw
 
 Weights are whole grams and shares of a breed are exact fractions, so nothing is lost by rounding.
 
-**Not settled yet: how a breed is written down.** Gerrit picked between three ways in [design round 16](../design/mockups/2026-12-24-third-review/README.md). This page is filled in when that is recorded. Each of the three can be kept as a main breed plus a list of parts with an optional share, so the choice does not change the layers.
+**A breed is a list of parts that make one whole.** Gerrit chose eight parts in [design round 16](../design/mockups/2026-12-24-third-review/README.md#result), with up to four breeds typed in eighths.
+
+| Case | What is kept |
+| --- | --- |
+| One breed | Bonsmara 1/1 |
+| A mix | Bonsmara 5/8, Angus 3/8 |
+| Partly known | Bonsmara 4/8, not known 4/8 |
+| A mix nobody can say | "Not sure", without shares |
+| Nothing filled in | No breed. This is not the same as "Not sure", and a breed can still be added. |
+| A calf | Half of each parent, kept exactly, so shares can be smaller than an eighth and there can be more than four breeds |
+
+One name, such as Bonsmara cross, is worked out for lists and Excel. No screen changes a saved breed. A wrong one found later is still open. The list can take a correction with a reason then, without changing older records.
 
 The later jobs add their own kinds of record in the same way: treated, born, bought, sold, died, missing, counted, dipped, new tag and reminder. None needs a change to the ones above.
+
+**No storage is made in advance for every kind of detail.** Gerrit asked this in round 16 about feed and rain. Because the list takes new kinds of record later, waiting costs nothing.
+
+| Later detail | How it fits |
+| --- | --- |
+| A farmer's own Excel columns | The farmer's name for it and the typed value, on the animal. Shown and exported, never calculated with. |
+| Feed and rain | New kinds of record about a group or a camp on a day |
+| More from a [medicine label](../research/medicine-and-vet-visits.md): registration number, most in one place, not for pregnant animals | Extra parts of a new product version |
+| A vet's visit | A record with the vet, cattle, medicine and what was said. The report is a photo added now or later. Its medicine is saved as ordinary doses, so days no slaughter count the same way. |
 
 ## Saving without signal
 

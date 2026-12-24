@@ -3,12 +3,12 @@ title: Stage 2 · Code design for Ignus's version
 summary: One farm record on the phone, new screens beside the old ones, and how ten tasks fit together.
 status: draft
 share: true
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Code design for Ignus's version
 
-For the [4 January version](mvp-build-plan.md#ignuss-version-on-4-january). **A draft for Gerrit's review.** It is the first part of [how StockMan is built and what it keeps](../../../architecture/farm-record.md), which explains the layers, the records and how sharing fits later. Read that first. How a breed is written down, and other answers from [design round 16](../../../design/mockups/2026-12-24-third-review/README.md), are filled in once they are recorded. Then the tasks are updated to match this page. Until then this page wins where a task differs.
+For the [4 January version](mvp-build-plan.md#ignuss-version-on-4-january). **A draft for Gerrit's review.** It is the first part of [how StockMan is built and what it keeps](../../../architecture/farm-record.md), which explains the layers, the records and how sharing fits later. Read that first. It holds Gerrit's answers from [design round 16](../../../design/mockups/2026-12-24-third-review/README.md#result). The new parts of [round 17](../../../design/mockups/2026-12-24-fourth-review/README.md), such as more tag colours and days no slaughter for vaccines, are proposed until he reviews them. The tasks are updated to match this page after that. Until then this page wins where a task differs.
 
 ## Goal
 
@@ -46,14 +46,15 @@ Everything is under `stockman/lib/src`.
 | Kind | Data |
 | --- | --- |
 | `farm.created`, `farm.renamed` | name, sample or not |
+| `farm.colour-added` | a tag colour from the app's fixed list. Yellow, blue and green are there from the start. |
 | `person.added`, `person.changed` | name, photo file. Never the email or password. |
 | `camp.added` | camp, name |
 | `group.added`, `group.renamed`, `group.moved` | group, name or camp |
-| `cattle.added` | for each animal: ID, tag, tag colour, kind, breed, group or none |
+| `cattle.added` | for each animal: ID, tag, tag colour, kind, breed or none, group or none |
 | `cattle.undone` | animals just added, only while nothing is recorded for them |
 | `cattle.breed-added` | animal, breed. Only where it was unknown. |
 | `cattle.grouped` | animals, group |
-| `product.saved` | product, version, name, use, dose on the label, lowest age, waiting days |
+| `product.saved` | product, version, name, use, dose on the label (ml, and for how many kg or for each animal), youngest age, days no slaughter |
 | `session.started` | session, groups, animals, jobs, bottles |
 | `session.animal-added` | session, animal |
 | `session.recorded`, `session.skipped` | session, animal, job, value or reason. A dose carries a copy of product, batch, expiry and label dose. |
@@ -71,7 +72,20 @@ Everything is under `stockman/lib/src`.
 - A broken rule throws `FarmRule(message)` and saves nothing. A failed write throws `NotSaved`.
 - One user action is one line, also for many animals. It is saved whole or not at all.
 
-`farm/checks.dart` has `List<Check> checksFor(FarmState, Draft)`. A `Check` has a short text, a reason, and whether the value must be typed again. In this version: unusual weight, dose far from the label for this weight, animal younger than the label allows, same product given shortly before, expired bottle, and a tag that looks like another. A check never saves, changes or blocks.
+`farm/checks.dart` has `List<Check> checksFor(FarmState, Draft)`. A `Check` has a short text, a reason, and whether the value must be typed again. In this version:
+
+| Check | Rule |
+| --- | --- |
+| Unusual weight | More than 12% from what is expected. Expected is the last weight plus the animal's own gain per day between its last two weights. With one earlier weight it is that weight. With none there is no check. |
+| Dose for this animal | Works out ml from the label and the last weight, and shows that weight with its date. It never fills in the dose. |
+| Too young | Younger than the label's youngest age. Without a birth date it says that the age is not known. |
+| Given before | The same product within 14 days |
+| Expired bottle | Warns and still allows the work |
+| Similar tag | Such as 0017 beside 17 |
+
+A check never saves, changes or blocks. A dose far from the label belongs to treating a sick animal, which comes later. **Refusing a tag that is already in the herd is a rule,** so it lives in `farm_book.dart`.
+
+`farm/breed.dart` has `Breed`: parts with a breed or "not known" and a share as two whole numbers that add up to exactly one, or "not sure" without shares. It gives the short name for lists and Excel, and `Breed.ofCalf(mother, father)`. If a parent has no shares, that half is "not known". The calf rule is used later and tested now, because it decides how shares are kept.
 
 `account/account.dart` has `register`, `signIn`, `signOut`, and `Stream<Account?>`. `Account` has only an ID and an email. `app/start.dart` chooses what opens: register, the first minutes, or the farm.
 
@@ -91,7 +105,7 @@ Everything is under `stockman/lib/src`.
 
 The truth is one file, only added to, in the app's private storage under `stockman-farm-v1`. The state is rebuilt from it when the app opens.
 
-- **Weights are whole grams.** Tags are text. A repeated tag is allowed only after a warning, because each animal has its own ID.
+- **Weights are whole grams.** Tags are text. A tag already in the herd is refused. Each animal has its own ID, so a new tag later keeps its history.
 - **A camp belongs to the group,** never to the animal. History works out the group and camp of that day.
 - **A correction points to the old event.** Both stay.
 - **Unknown event types stop the app with a clear message** instead of being ignored.
@@ -132,13 +146,13 @@ A computer test guards the first two with 1,000 events. The phone gives the real
 | Save fails | The typed value stays, the screen says it was not saved | Widget test |
 | Two fast taps on Save | One weight. The dose button never appears under the finger. | Widget test at 320, 360, 390 and 412 px, and text at 1.3 times |
 | Dose | Opens its own sheet with tag, product and batch | Widget test |
-| Unusual weight | More than 12% from the last weight must be typed again. This limit is an example from the design. | Model and widget tests |
+| Unusual weight | More than 12% from what is expected must be typed again. Gerrit marked this check good in round 16. | Model and widget tests |
 | Finish with work left | Shows the number, asks one reason and skips the rest | Model and widget tests |
 | Registering or signing in without signal | Says that this step needs it. What was typed stays. | Widget test |
 | Opening later without signal, or with an expired sign-in | Opens the farm and any open session | Widget test, and on a phone |
 | A record from a newer version of the app | Stops with a message to update. Nothing is overwritten. | Model test |
 | No printer, or printing cancelled | Says so. The session stays finished. | Widget test, and on a phone |
-| Same tag again | Warns, then needs a deliberate choice | Model and widget tests |
+| Same tag again | Refused, and what was typed stays. A similar tag, such as 17 beside 0017, only warns. | Model and widget tests |
 | Damaged full line | Stops with a message. Nothing is overwritten. | Model test |
 | Real keypad, file window, update, airplane mode | | Only on a phone, in the test |
 

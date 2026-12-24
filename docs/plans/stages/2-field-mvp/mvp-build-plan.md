@@ -75,8 +75,8 @@ updated: 2026-12-23
 | Email login | Register, sign in, stay signed in, sign out | Stays |
 | Sample farm or own cattle at the start | One choice on the first screen | Stays. It is little work. |
 | Used products to choose from | Vaccines used before, with their product name. Batch and expiry are filled in again for a new bottle. | Drops third |
-| Breed on every added animal | One tap for a breed, or **Mixed** | The breed stays |
-| Breed mixes in percentages | Parts that make 100 | **Drops first.** The record keeps room for it. |
+| Breed on every added animal | One tap for a breed, or **Not sure** | The breed stays |
+| Breed mixes in eight parts | Up to four breeds. Gerrit chose this way on 24 December. | **Drops first.** The record already keeps shares. |
 | Profile and settings page | Name, farm name and sign out | **Everything else drops second** |
 
 After these come sorting into groups and adding by tag, as below. Gerrit left this order to our recommendation on 23 December 2026.
