@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../farm/farm_book.dart';
-import '../farm/people.dart';
-import '../farm/questions.dart';
 import '../sharing/farm_sharing.dart';
 import '../storage/farm_files.dart';
 import 'farm/farm_page.dart';
@@ -11,6 +9,7 @@ import 'herd/herd_page.dart';
 import 'look/ear_tag.dart';
 import 'look/look.dart';
 import 'start/start_page.dart';
+import 'work/count_waiting.dart';
 import 'work/work_page.dart';
 
 /// The whole app: the start page, and once a farm is open, its three pages.
@@ -84,9 +83,6 @@ class _FarmPagesState extends State<FarmPages> {
 
   @override
   Widget build(BuildContext context) {
-    final scope = FarmScope.of(context);
-    // Only someone who may answer a question sees that there is one.
-    final questions = scope.can(Act.answerQuestions) ? scope.farm.questions.length : 0;
     return Scaffold(
       body: IndexedStack(index: _at, children: const [FarmPage(), WorkPage(), HerdPage()]),
       bottomNavigationBar: _PageBar(
@@ -94,7 +90,10 @@ class _FarmPagesState extends State<FarmPages> {
         onTap: (page) => setState(() => _at = page),
         pages: [
           const _PageButton('Farm', icon: Icon(Icons.home_outlined)),
-          _PageButton('Work', icon: const Icon(Icons.assignment_turned_in_outlined), number: questions),
+          CountWaiting(
+            builder: (waiting) =>
+                _PageButton('Work', icon: const Icon(Icons.assignment_turned_in_outlined), number: waiting),
+          ),
           const _PageButton('Herd', icon: _HerdSign()),
         ],
       ),
@@ -107,7 +106,7 @@ class _PageBar extends StatelessWidget {
 
   final int at;
   final ValueChanged<int> onTap;
-  final List<_PageButton> pages;
+  final List<Widget> pages;
 
   @override
   Widget build(BuildContext context) => Material(

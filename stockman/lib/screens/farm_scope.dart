@@ -56,11 +56,19 @@ class AppScope extends InheritedWidget {
 
 /// Every screen inside a farm reaches it through this, and is drawn again when something changes.
 class FarmScope extends InheritedWidget {
-  const FarmScope._({required this.book, required this.sharing, required int change, required super.child})
-    : _change = change;
+  const FarmScope._({
+    required this.book,
+    required this.sharing,
+    required this.seen,
+    required int change,
+    required super.child,
+  }) : _change = change;
 
   final FarmBook book;
   final FarmSharing sharing;
+
+  /// The cattle whose card was opened since the farm was opened.
+  final ValueNotifier<Set<String>> seen;
   final int _change;
 
   Farm get farm => book.farm;
@@ -88,6 +96,7 @@ class OpenFarm extends StatefulWidget {
 
 class _OpenFarmState extends State<OpenFarm> {
   late final StreamSubscription<Farm> _listening;
+  final _seen = ValueNotifier(<String>{});
   int _change = 0;
 
   @override
@@ -99,10 +108,16 @@ class _OpenFarmState extends State<OpenFarm> {
   @override
   void dispose() {
     _listening.cancel();
+    _seen.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) =>
-      FarmScope._(book: widget.book, sharing: widget.sharing, change: _change, child: widget.child);
+  Widget build(BuildContext context) => FarmScope._(
+    book: widget.book,
+    sharing: widget.sharing,
+    seen: _seen,
+    change: _change,
+    child: widget.child,
+  );
 }
