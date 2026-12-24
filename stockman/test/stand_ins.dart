@@ -67,13 +67,17 @@ Clock slowClock() {
 }
 
 /// An open farm book on a phone called [device].
-Future<FarmBook> openBook(RecordStore store, {String device = 'phone-a', String person = 'anna'}) =>
-    FarmBook.open(
-      store,
-      me: Me(farm: 'farm', person: person, device: device),
-      clock: slowClock(),
-      newId: easyIds(device),
-    );
+///
+/// A book that is opened again goes on with other IDs, because a real phone never gives one twice.
+Future<FarmBook> openBook(RecordStore store, {String device = 'phone-a', String person = 'anna'}) async {
+  final before = (await store.read()).own.length;
+  return FarmBook.open(
+    store,
+    me: Me(farm: 'farm', person: person, device: device),
+    clock: slowClock(),
+    newId: easyIds(before == 0 ? device : '$device-after-$before'),
+  );
+}
 
 /// A small farm of Anna: 0017, 17 and 18 in Group 1 on Hill, and 204 in Group 2 in Valley.
 Future<FarmBook> smallFarm(RecordStore store) async {
