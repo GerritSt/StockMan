@@ -76,4 +76,18 @@ void main() {
     expect(book.farm.animal(idOf('17'))!.group, two);
     expect(book.farm.countOf(two), isNull);
   });
+
+  test('one that was missing is found by a count that is too many', () async {
+    final lost = idOf('17'), home = book.farm.animal(lost)!.group;
+    await book.markMissing([lost]);
+    await book.countGroup(home!, 4);
+    final kept = await book.keepWhereCounted(home, [lost]);
+    expect(book.farm.animal(lost)!.isMissing, isFalse);
+    expect(book.farm.animal(lost)!.group, home);
+    expect(kept.kind, 'found', reason: 'it did not move');
+
+    await book.undo(kept);
+    expect(book.farm.animal(lost)!.isMissing, isTrue);
+    expect(book.farm.countOf(home), isNotNull);
+  });
 }
