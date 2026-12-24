@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "phase": "build",
   "goal": "On 4 January 2027 Ignus and a second person work through one small farm day on their own Android phones, on one herd of invented cattle, and nothing saved is lost or wrong.",
-  "decision": "Gerrit, 24 December 2026, 12:56 in South Africa: \"Ok my review is done, I don't understand enough of the architecture to realise if it good or not. I just want code that is easy for me to understand therefore modular and in good structure. Then you can start with the tasks. [...] Then you can start with the building. I am going afk now so you can coordinate and build as long as you like. Please just document propperly so that I can see what was done.\" This covers building the listed tasks. He did not speak about bringing app code into development, so it gathers on feature/ignus-version until he says yes to that. On the same day the release lead fitted file names in the open tasks and the version of the pdf package to the first slice. Later that day the joining task got the return of a shared farm to a new phone, which the approved plan already named without an owner. Nothing in scope, design or checks changed. On 24 December 2026, 23:09 in South Africa, he chose \"Ask twice above 1500 kg\" for a first weight. That changed one line of the code design.",
-  "approved": "120d76eadbaa657a0802dfa4dacfebaac0b415d4",
+  "decision": "Gerrit, 24 December 2026, 12:56 in South Africa: \"Ok my review is done, I don't understand enough of the architecture to realise if it good or not. I just want code that is easy for me to understand therefore modular and in good structure. Then you can start with the tasks. [...] Then you can start with the building. I am going afk now so you can coordinate and build as long as you like. Please just document propperly so that I can see what was done.\" This covers building the listed tasks. He did not speak about bringing app code into development, so it gathers on feature/ignus-version until he says yes to that. On the same day the release lead fitted file names in the open tasks and the version of the pdf package to the first slice. Later that day the joining task got the return of a shared farm to a new phone, which the approved plan already named without an owner. Nothing in scope, design or checks changed. On 24 December 2026, 23:09 in South Africa, he chose \"Ask twice above 1500 kg\" for a first weight. That changed one line of the code design. On 24 December 2026, 23:51 in South Africa, after trying the app, he wrote: \"I am not seeing the other activities in the ignus mvp, can you add those as wel\". This covers building the other fifteen of the seventeen common jobs that he chose on 23 December, tasks 19 to 24. The copy test/v1.0.0-mvp.2 stays as it is, as the version for 4 January if the new jobs are not ready.",
+  "approved": "c578070259a110989b20fca723affa13357d36b5",
   "codeDesign": "docs/plans/stages/2-field-mvp/mvp-code-design.md",
   "questions": [],
   "checks": [
@@ -67,6 +67,26 @@
     {
       "id": "F15",
       "check": "Someone else's open session can be looked at but not recorded in. After it is taken over nothing is missing, and two people never record in it at once."
+    },
+    {
+      "id": "F16",
+      "check": "In one session the farmer checks ear tags, condition and pregnancy, inspects, deworms, weighs and vaccinates. One Save names everything and the tag. A bull has no pregnancy check. The files show the same."
+    },
+    {
+      "id": "F17",
+      "check": "From the card of 0017: treat, new tag, missing and found, death, and a reminder. Each can be undone right after saving, and a wrong dose is typed twice."
+    },
+    {
+      "id": "F18",
+      "check": "A birth, a purchase and a sale change the number of cattle and keep the history. A sale to an abattoir before the slaughter date warns and needs a tick."
+    },
+    {
+      "id": "F19",
+      "check": "A dip of a group sets a slaughter date and leaves out who was not dipped. A count never changes the herd, and a short count helps to find who is missing. All that waits stands under Needs attention."
+    },
+    {
+      "id": "F20",
+      "check": "One farm day with all seventeen jobs survives closing the app, and two phones end the same."
     }
   ],
   "work": [
@@ -141,6 +161,30 @@
     {
       "task": "2026-12-23-app-for-ignus",
       "check": "F1"
+    },
+    {
+      "task": "2026-12-24-other-jobs-record",
+      "check": "F16"
+    },
+    {
+      "task": "2026-12-24-session-jobs",
+      "check": "F16"
+    },
+    {
+      "task": "2026-12-24-animal-jobs",
+      "check": "F17"
+    },
+    {
+      "task": "2026-12-24-cattle-in-out-pages",
+      "check": "F18"
+    },
+    {
+      "task": "2026-12-24-dip-count-attention",
+      "check": "F19"
+    },
+    {
+      "task": "2026-12-24-all-jobs-day",
+      "check": "F20"
     }
   ],
   "blockers": [],

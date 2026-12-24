@@ -28,7 +28,8 @@ The sample farm can be shared too, because Ignus and his father play with it tog
 | --- | --- | --- | --- |
 | Start sessions, record, skip, correct, finish, export | Yes | Yes | Yes |
 | Add an unknown tag during a session | Yes | Yes | Yes |
-| Add cattle, groups and camps, move a group | Yes | Yes | No |
+| Treat, dip, count, record a birth, give a new tag, mark missing or found, set a reminder | Yes | Yes | Yes |
+| Add, buy and sell cattle, record a death, add groups and camps, move a group | Yes | Yes | No |
 | Invite, change a profile, remove someone | Yes | Yes | No |
 | Answer when two phones disagree | Yes | Yes | No |
 
