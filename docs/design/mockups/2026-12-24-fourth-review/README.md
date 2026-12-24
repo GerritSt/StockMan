@@ -8,9 +8,9 @@ updated: 2026-12-24
 
 # Design round 17: the last changes for Ignus's version
 
-**Ready for Gerrit's review.** It starts from [round 16](../2026-12-24-third-review/README.md) and [Gerrit's answers](../2026-12-24-third-review/README.md#result). Open [index.html](index.html) in a browser. Design only. It does not approve building.
+**Reviewed by Gerrit on 24 December 2026.** Every step was good, and the whole design may become the final one for Ignus. It starts from [round 16](../2026-12-24-third-review/README.md) and [Gerrit's answers](../2026-12-24-third-review/README.md#result). Open [index.html](index.html) in a browser. Design only. It does not approve building.
 
-**The screens for Ignus's version are ready to be used as the final design.** Every screen it needs has a good or a yes from Gerrit, apart from the plus for tag colours, which follows a request. The last step asks whether this is the final design. Until Gerrit says so, it is proposed and not agreed.
+**The screens drawn here are the final design for Ignus's version.** Gerrit may add profiles for farmer, foreman and worker to it, see [the result](#result). Those screens come in a round of their own.
 
 ![The review](1-the-review.png)
 
@@ -62,4 +62,18 @@ The parts are in `src/`. Change a part there and run `node src/build.mjs`.
 
 ## Result
 
-No view yet.
+Reviewed on 24 December 2026, 10:01.
+
+| Step | Mark |
+| --- | --- |
+| More tag colours, and eight parts | Good |
+| What a medicine label says | Good |
+| A visit of the vet | Good |
+| The whole design: may this become the final design for Ignus? | Yes, with my notes |
+
+There were no notes on the page. The same morning Gerrit wrote two comments that touch the screens, on a separate page about how the app is built.
+
+- On profiles for farmer, foreman and worker: “We might need to include this before the 4th Jan mvp for Ignus. We can start the designing for it.”
+- On two phones with one herd: “Would in session bluetooth connection not solve this? a session could almost be like a Spotify Jam, where different people can join and make edits”
+
+**Not answered yet:** the wider limits for an unusual weight after 30 days, a [proposal](../../../research/weight-estimates.md#a-simple-rule-for-the-first-version) made after these screens. They did not ask about it.
