@@ -149,10 +149,16 @@ void main() {
     expect(find.textContaining('to answer'), findsNothing);
     await tapOn(tester, 'Work');
     expect(find.text('Nothing needs attention'), findsOneWidget);
-    // But an animal of that group doesn't pretend to be in one camp.
+    // But no page pretends that the group is in one camp.
+    final both = campNow(two.ben.farm, two.ben.group('1'));
+    expect(both.split(' or '), unorderedEquals(['River', 'Valley']));
+    await tapOn(tester, 'Start new session');
+    expect(find.text('$both?'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     await tapOn(tester, 'Herd');
     await tapOn(tester, find.text('0017').hitTestable());
-    expect(find.text(campsWords(two.ben.farm, [river, valley])), findsWidgets);
+    expect(find.text('$both?'), findsWidgets);
     cara.book.close();
     await two.end(tester);
   });

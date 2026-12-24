@@ -266,12 +266,14 @@ void main() {
     await two.show(tester, anna, width: 320, height: 560, text: 1.3);
     await tapOn(tester, find.textContaining('3 to answer').hitTestable());
     expect(find.text('Seen, answer later'), findsOneWidget);
+    await savePicture(tester, 'two-phones-one-herd-small-1');
     for (final title in ['Where is Group 1?', 'Which group is 0017 in?', 'Which one is 0450?']) {
       await tapOn(tester, title);
       await tapOn(tester, 'Ask me later');
     }
     await tapOn(tester, 'Which one is 0450?');
     await tapOn(tester, 'Heifer');
+    await savePicture(tester, 'two-phones-one-herd-small-2');
     await tapOn(tester, button('Save the answer'));
     await tapOn(tester, 'Seen, answer later');
     await tapOn(tester, 'Work');
@@ -282,6 +284,7 @@ void main() {
     await type(tester, '0451');
     await tester.pumpAndSettle();
     expect(find.text('Save tag 0451'), findsOneWidget);
+    await savePicture(tester, 'two-phones-one-herd-small-3');
     await two.end(tester);
   });
 }

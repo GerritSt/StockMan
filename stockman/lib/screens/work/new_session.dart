@@ -12,6 +12,7 @@ import '../look/choices.dart';
 import '../look/header.dart';
 import '../look/look.dart';
 import '../look/save_button.dart';
+import '../together/camp_of.dart';
 import '../words/count_words.dart';
 import '../words/day_words.dart';
 import '../words/group_words.dart';
@@ -159,7 +160,7 @@ class _NewSessionState extends State<_NewSession> {
                   ticked: _groups.contains(group.id),
                   lines: [
                     Text(cattleWords(group.cattle.length), style: Look.small),
-                    CampName(farm.campName(group.camp)),
+                    CampOf(group),
                   ],
                   onTap: () => _tick(_groups, group.id),
                 ),

@@ -92,9 +92,11 @@ String tagNow(Farm farm, String animal) => switch (farm.now(animal, What.tag)) {
   _ => 'an animal without a tag',
 };
 
-/// Both camps, as long as nobody answered: Dam or House?
-String campsWords(Farm farm, List<String> camps) =>
-    '${namesWords(camps.map(farm.campName).toList(), last: 'or')}?';
+/// The camp of a group, inside a sentence. While two phones disagree, both of them: Dam or House.
+String campNow(Farm farm, Group group) {
+  final camps = farm.campsInQuestion(group.id);
+  return camps.isEmpty ? farm.campName(group.camp) : namesWords(camps.map(farm.campName), last: 'or');
+}
 
 /// Anna, Ben and Cara.
 String namesWords(Iterable<String> names, {String last = 'and'}) =>

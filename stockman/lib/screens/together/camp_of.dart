@@ -23,7 +23,7 @@ class CampOf extends StatelessWidget {
         const SizedBox(width: 2),
         Flexible(
           child: Text(
-            campsWords(farm, camps),
+            '${campNow(farm, group)}?',
             style: Look.small.copyWith(color: Look.warning, fontWeight: FontWeight.w700),
           ),
         ),
