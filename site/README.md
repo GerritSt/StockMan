@@ -65,6 +65,7 @@ phase: Vision           # a stage name from site/public/hub.json
 who: Claude, reviewed by Gerrit
 estimate: 6             # hours: always, also on done tasks; set when written, not changed once work starts
 actual: 5.5             # hours it really took (so far); `spent` is read the same
+review: 0.5             # hours the owner spent reading, trying and deciding, on top of the actual (optional)
 confirmed: yes          # only when Gerrit has confirmed or given the actual
 tokens: 1.2M            # AI tokens, when known (optional)
 due: 2026-12-20         # optional
@@ -77,6 +78,7 @@ What is wanted, in plain words. Notes below.
 ```
 - Any agent (a thread, the coordinator, a build worker) writes the task when work is agreed or starts, with an estimate, and updates `status` and `spent` in the same commit as the work. Next steps it proposes are written as `todo`.
 - Every task has an estimate, the agent's best guess, also for work already done. A done task without an `actual` counts its estimate as the time it took, shown as "estimate, not confirmed", until Gerrit confirms it (`confirmed: yes`) or gives the real time (`actual`, `confirmed: yes`). An agent may write an `actual` it measured, without `confirmed`. Never change an estimate after the work starts: estimate against actual (over confirmed tasks only) is how estimating improves (Gerrit, 13 Dec 2026: for every project, whatever its type).
+- `review` keeps the owner's time apart from the work, so the Work page can show both. It stays out of estimate against actual.
 - A task is `done` when the work is in `main` or Gerrit says so; `dropped` when he drops it.
 
 ## hub.json

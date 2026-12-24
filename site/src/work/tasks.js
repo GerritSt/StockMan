@@ -6,6 +6,7 @@
 //   phase: Vision                    a stage name from hub.json
 //   who: Gerrit                      estimate: 3   (hours: always, also on done tasks; the agent's best guess)
 //   actual: 3.5                      (hours it really took; `spent` is read the same)
+//   review: 0.5                      (hours the owner spent reading, trying and deciding, on top of the actual)
 //   confirmed: yes                   (only when Gerrit has confirmed or given the actual)
 //   tokens: 1.2M (optional)          due: 2026-12-20 (optional)
 // A done task without an actual counts its estimate as the time it took, marked "estimate, not confirmed", until he
@@ -31,14 +32,14 @@ export function parseTask(text, file = "") {
   if (!meta.title) return null;
   const status = STATUSES.includes(meta.status) ? meta.status : meta.status === "doing" ? "in_progress" : "todo";
   const id = file.replace(/^.*\//, "").replace(/\.md$/, "");
-  return { id, title: meta.title, status, phase: meta.phase || "", who: meta.who || "", estimate: hours(meta.estimate), actual: hours(meta.actual) || hours(meta.spent), confirmed: /^(yes|true|y)$/i.test(meta.confirmed || ""),
+  return { id, title: meta.title, status, phase: meta.phase || "", who: meta.who || "", estimate: hours(meta.estimate), actual: hours(meta.actual) || hours(meta.spent), review: hours(meta.review), confirmed: /^(yes|true|y)$/i.test(meta.confirmed || ""),
     tokens: tokensOf(meta.tokens), due: date(meta.due), order: isFinite(Number(meta.order)) && meta.order !== "" && meta.order != null ? Number(meta.order) : null, created: date(meta.created) || date(id), done: date(meta.done), from: meta.from || "", body: m[2].trim() };
 }
 
 const round = n => Math.round(n * 100) / 100;
-const NUMBERS = ["estimate", "actual", "confirmed", "hours", "basis", "tokens"];
+const NUMBERS = ["estimate", "actual", "review", "confirmed", "hours", "basis", "tokens"];
 
-// The hours a task counts, and where that number comes from:
+// The hours of work a task counts, and where that number comes from (the owner's review time is kept apart in `review`):
 //   confirmed  Gerrit confirmed or gave the actual      recorded  an actual was written, not yet confirmed
 //   estimate   done, no actual: the estimate stands in  none      nothing to count yet
 export function hoursOf(t) {
@@ -58,16 +59,20 @@ export function workFor(tasks, stages = [], { numbers = true } = {}) {
   const next = live.filter(t => t.status === "todo").sort((a, b) => stageIx(a) - stageIx(b) || (a.order ?? 999) - (b.order ?? 999) || (a.due || "9").localeCompare(b.due || "9") || a.created.localeCompare(b.created) || a.id.localeCompare(b.id));
   const done = live.filter(t => t.status === "done").sort((a, b) => (b.done || b.created).localeCompare(a.done || a.created));
   const sum = (list, k) => round(list.reduce((s, t) => s + (t[k] || 0), 0));
+  // The review time stays out of it: the estimate is for the work.
   // Estimate against actual counts only confirmed tasks: an unconfirmed default would only measure the estimate against itself.
   const confirmed = done.filter(t => t.estimate && t.basis === "confirmed");
   const totals = numbers ? {
-    spent: sum(live, "hours"), tokens: sum(live, "tokens"),
-    unconfirmed: round(done.filter(t => t.basis !== "confirmed").reduce((s, t) => s + t.hours, 0)),
+    work: sum(live, "hours"), review: sum(live, "review"), spent: round(sum(live, "hours") + sum(live, "review")), tokens: sum(live, "tokens"),
+    unconfirmed: round(done.filter(t => t.basis !== "confirmed").reduce((s, t) => s + t.hours + t.review, 0)),
     toConfirm: done.filter(t => t.basis === "estimate" || t.basis === "recorded").length,
     noEstimate: live.filter(t => !t.estimate).length,
     left: round([...now, ...next].reduce((s, t) => s + Math.max(0, t.estimate - t.actual), 0)),
     accuracy: confirmed.length ? { estimate: sum(confirmed, "estimate"), actual: sum(confirmed, "hours"), tasks: confirmed.length } : null,
   } : null;
-  const byPhase = order.map(p => ({ phase: p, done: done.filter(t => t.phase === p).length, total: live.filter(t => t.phase === p).length })).filter(p => p.total);
-  return { numbers, now: now.map(strip), next: next.map(strip), done: done.slice(0, 30).map(strip), doneCount: done.length, byPhase, totals };
+  const byPhase = order.map(p => {
+    const all = live.filter(t => t.phase === p);
+    return { phase: p, done: done.filter(t => t.phase === p).length, total: all.length, ...(numbers && { work: sum(all, "hours"), review: sum(all, "review") }) };
+  }).filter(p => p.total);
+  return { numbers, now: now.map(strip), next: next.map(strip), done: done.map(strip), doneCount: done.length, byPhase, totals };
 }
