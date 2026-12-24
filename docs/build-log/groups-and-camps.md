@@ -12,7 +12,7 @@ updated: 2026-12-24
 - **Move** takes the whole group to another camp, today, yesterday or earlier. You can choose a camp or type a new one.
 - **Some cattle can stay behind.** They go to another group in the old camp, or to a new group there.
 - **Rename** gives the group a new name everywhere. Its history keeps the old name on old work.
-- **Add cattle** lets you tick cattle in the herd list, or type their tags. Typing the tags is another task.
+- **Add cattle** lets you tick cattle in the herd list, or type their tags.
 - **Session** starts a session with this group already ticked.
 - **New group and New camp** are in the three dots on the Herd page. A group does not need a camp.
 - **An empty group can be removed.** A group with cattle can't.
@@ -39,7 +39,7 @@ All in `stockman/lib/screens/farm/`:
 
 ## How it was tested
 
-All 364 tests that run on the computer passed. One more needs a local copy of the online service and was left out. 34 tests are for this part:
+All 386 tests that run on the computer passed. One more needs a local copy of the online service and was left out. 34 tests are for this part:
 
 - Group 2 is renamed and moved. Its cattle show the new name and camp in the herd list, and an older weight keeps its old camp.
 - Two animals stay behind in another group, and nothing is saved when the phone can't write.
@@ -69,7 +69,6 @@ Not tried on a phone yet.
 
 ## Still open
 
-- **Type the tags** opens a page that another task fills.
 - Renaming or removing a camp has no screen. The design has none either.
 - When two phones move the same group to different camps, only one camp shows for now. The task "Two phones disagree" adds the question.
 - A new group for cattle that stay behind says "since today", although the cattle were in that camp longer.
