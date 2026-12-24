@@ -35,7 +35,11 @@ void main() {
         child: MaterialApp(
           theme: farmTheme(),
           debugShowCheckedModeBanner: false,
-          home: Scaffold(body: Center(child: SessionFiles(knownAnswers))),
+          home: Scaffold(
+            body: Center(
+              child: Padding(padding: const EdgeInsets.all(8), child: SessionFiles(knownAnswers)),
+            ),
+          ),
         ),
       ),
     );
@@ -88,9 +92,9 @@ void main() {
     }
 
     await open(tester, save: save);
-    await savePicture(tester, 'session-files-buttons');
     await tap(tester, 'Word');
     expect(find.text('Word file saved'), findsOneWidget);
+    await savePicture(tester, 'session-files-buttons');
     await open(tester, save: save);
     await tap(tester, 'Excel');
     expect(find.text('Excel file saved'), findsOneWidget);

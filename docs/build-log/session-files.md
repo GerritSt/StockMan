@@ -8,7 +8,7 @@ updated: 2026-12-24
 
 ## What it does
 
-Below a session stand three buttons.
+A finished session has three buttons at the bottom. While you are still busy, they are behind the three dots of the session.
 
 ![The three buttons](pictures/session-files-buttons.png)
 
@@ -16,7 +16,7 @@ Below a session stand three buttons.
 - **Word** makes a file with the same page, which can still be changed.
 - **Excel** makes a list with one row for each animal and job, so that you can sort and add up.
 
-The phone asks where to save a file. Afterwards the app says "Word file saved", or that it was not saved.
+The phone asks where to save a file. Afterwards the app says above the buttons what came of it: saved, not saved, or that something went wrong.
 
 Here is the sample you approved on the left, then the page from the app, then its Word file.
 
@@ -36,7 +36,7 @@ With many cattle the headings stand again on every page. These are 100 cattle in
 
 ## How it was tested
 
-All 278 tests of the app pass on the computer. 22 of them are new. One more test needs the online service and is skipped here. Among those:
+All tests of the app pass on the computer. 22 of them are new. One more test needs the online service and is skipped here. Among those:
 
 - The rehearsal with 0017 and 17 from the design brief, with the same weights, dose, skip and reason in all three files. 0017 keeps its zeros in Excel.
 - 100 cattle over several pages, and 1,000 cattle.

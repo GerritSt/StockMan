@@ -12,7 +12,7 @@ import 'package:stockman/screens/words/job_words.dart';
 /// The words that the app gives to its files.
 const appWords = FileWords(
   jobTitle: jobTitle,
-  jobColumn: jobColumn,
+  jobColumn: jobResult,
   jobDone: jobDone,
   groupTitle: groupTitle,
   animal: animalWords,
