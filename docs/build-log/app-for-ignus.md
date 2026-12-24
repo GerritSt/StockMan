@@ -44,9 +44,9 @@ These tests read almost like a story, so they are a good way to see what the app
 - **The small job keeps its group.** After Group 2 was renamed, the job asked for a group that was not there any more.
 - **One place says what something was before a change.** Four pages each worked that out for themselves, and the Work page could name the camp that the other person had chosen.
 - **The build number in the code stays as it is.** Each file for testers gets the date and time as its number.
+- **A first weight above 1500 kg has to be typed twice.** An animal without an earlier weight could get 4120 kg without a warning, because the check compares with an earlier weight. Gerrit chose this on 24 December, after the first test copy was made, so it is in the second one. The 1500 kg was not checked on real herds. It stands in one place, `_heaviestFirst` in `stockman/lib/farm/checks.dart`.
 - **There is no switch to hide sharing.** Sharing is ready in time, so nothing has to be hidden.
 
 ## Still open
 
-- **A first weight above 1500 kg has to be typed twice.** An animal without an earlier weight could get 4120 kg without a warning, because the check compares with an earlier weight. The 1500 kg is a suggestion that was not checked on real herds, and Gerrit has not answered it yet. The [code design](../plans/stages/2-field-mvp/mvp-code-design.md) still says there is no check. The number stands in one place, `_heaviestFirst` in `stockman/lib/farm/checks.dart`.
 - What only Gerrit can do is in [What Gerrit does before 4 January](../plans/stages/2-field-mvp/before-4-january.md).
