@@ -17,6 +17,10 @@ void main() {
     expect([groupTitle('1'), groupTitle('12'), groupTitle('Weaners')], ['Group 1', 'Group 12', 'Weaners']);
   });
 
+  test('a month on a bottle has its year', () {
+    expect([monthWords('2027-06'), monthWords('2026-12')], ['Jun 2027', 'Dec 2026']);
+  });
+
   test('a day says its year only when it is another year', () {
     const today = Day('2027-01-04');
     String words(String day) => dayWords(Day(day), today: today);

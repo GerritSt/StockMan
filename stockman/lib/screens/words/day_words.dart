@@ -9,6 +9,10 @@ String dayWords(Day day, {required Day today}) => switch (day.daysUntil(today)) 
   _ => _date(day, today),
 };
 
+/// A month as it stands on a bottle: 2027-06 becomes Jun 2027.
+String monthWords(String month) =>
+    '${_months[int.parse(month.substring(5, 7)) - 1]} ${month.substring(0, 4)}';
+
 String _date(Day day, Day today) {
   final [year, month, date] = [for (final part in day.text.split('-')) int.parse(part)];
   final words = '$date ${_months[month - 1]}';
