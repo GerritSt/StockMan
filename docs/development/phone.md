@@ -1,6 +1,6 @@
 ---
 title: Put StockMan on an Android phone
-summary: The settings file, trying a change on your own phone, and the one file for Ignus.
+summary: The settings file, trying a change on your own phone, and the one file for testers.
 status: living
 share: false
 updated: 2026-12-24
@@ -8,9 +8,9 @@ updated: 2026-12-24
 
 # Put StockMan on an Android phone
 
-There are two ways. **Trying** puts the app on a phone by cable while you work on it. **The file for Ignus** is one app file that you make on your laptop and install or send.
+There are two ways. **Trying** puts the app on a phone by cable while you work on it. **The file for testers** is one app file that you install or send. Your laptop can make it, and so can [GitHub](tester-files.md).
 
-Always use the same laptop. Android only takes an update that was made on the computer the app came from.
+Android only takes an update that was signed with the same key as the app on the phone. The files for testers all have [one key](signing-key.md). Trying by cable uses another key, so a phone refuses one over the other. On a phone with a file for testers, try your changes with **StockMan - Development**.
 
 ## Before the first time
 
@@ -47,27 +47,25 @@ flutter run --flavor demo --dart-define-from-file=.env
 
 **Careful with records you want to keep.** When the phone refuses an update, F5 and `flutter run` first remove the app, and its records with it. `flutter install` always does that. For a phone with records, use the way below.
 
-## Make the file for Ignus
+## Make the file for testers
 
-In PowerShell, in the folder `stockman`:
+This needs the [signing key](signing-key.md) on the laptop, once. In PowerShell, in the folder `stockman`:
 
 ```powershell
-flutter build apk --release --flavor demo --dart-define-from-file=.env
+dart tool/tester_file.dart
 ```
 
-The file is `stockman/build/app/outputs/flutter-apk/app-demo-release.apk`.
+It says where the file is, such as `stockman/build/testers/StockMan-Demo-261224160.apk`. The number is the date and time, so every next file gets a higher one by itself.
 
 **Install it by cable.** This keeps the records of an older version:
 
 ```powershell
-adb install -r build/app/outputs/flutter-apk/app-demo-release.apk
+adb install -r build/testers/StockMan-Demo-261224160.apk
 ```
 
 If Windows does not know `adb`, it is in the folder `platform-tools` of the Android SDK. If the phone refuses the update, stop. Don't remove the app, because that deletes its records. Write down what it says.
 
-**Or send the file,** for example on WhatsApp. Android then asks to allow the install and may warn about an unknown developer.
-
-**Give every next version a higher number.** That is the number after the plus in `stockman/pubspec.yaml`, such as `1.0.0+5`.
+**Or send the file,** for example on WhatsApp. Android then asks to allow the install and may warn about an unknown developer. The [guide for testers](../testers/try-stockman.md) says what to do then.
 
 ## See that it is right
 

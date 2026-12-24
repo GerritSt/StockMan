@@ -5,8 +5,9 @@ import '../look/choices.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
 
-/// Which app the feedback is about. A test keeps it the same as in `pubspec.yaml`.
-const appVersion = '1.0.0+4';
+/// Which app the feedback is about. A file for testers gets its own number while building. Without one it is
+/// the version in `pubspec.yaml`, and a test keeps it the same.
+const appVersion = '1.0.0+${String.fromEnvironment('STOCKMAN_BUILD', defaultValue: '4')}';
 
 /// Asks what is wrong, missing or good. The phone then asks how to send it, such as WhatsApp or email.
 ///
