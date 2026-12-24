@@ -3,11 +3,12 @@ import '../../farm/farm.dart';
 import '../../farm/groups.dart';
 import '../../farm/jobs/all_jobs.dart';
 import '../../farm/jobs/job.dart';
-import '../../farm/jobs/vaccinate.dart';
+import '../../farm/jobs/dose.dart';
 import '../../farm/list/loads.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
 import '../words/animal_words.dart';
+import '../words/event_words.dart';
 import '../words/group_words.dart';
 import '../words/job_words.dart';
 import '../words/question_words.dart';
@@ -22,11 +23,12 @@ List<AnimalEvent> historyOf(Farm farm, String animal, Day today) {
   final events = <AnimalEvent>[];
   for (final record in farm.records) {
     // A correction is told together with what it corrects.
-    final (title, lines) = record.corrects != null ? _nothing : _told(farm, record, animal);
+    final (title, lines) = record.corrects != null ? _nothing : _told(farm, record, animal, today);
     if (title.isEmpty) continue;
+    final undone = jobOf(record.kind) == null && farm.wasTakenBack(record);
     final event = (
       on: record.on,
-      title: title,
+      title: undone ? '$title, undone' : title,
       lines: [
         ...lines,
         ?whoWords(farm, record, today: today),
@@ -41,12 +43,15 @@ List<AnimalEvent> historyOf(Farm farm, String animal, Day today) {
 const _nothing = ('', <String>[]);
 
 /// What a record says about this animal. An empty title when it says nothing about it.
-(String, List<String>) _told(Farm farm, Record record, String animal) {
+(String, List<String>) _told(Farm farm, Record record, String animal, Day today) {
   // Two phones may have added the same animal. Then it has the history of both.
   final own = {animal, ...farm.twins(animal)}, about = record.about.any(own.contains);
 
   final job = jobOf(record.kind);
   if (job != null) return about ? _workTold(farm, Result(farm, record), job) : _nothing;
+
+  final told = about ? eventWords(farm, record, animal: animal, today: today) : null;
+  if (told != null) return told;
 
   final skipped = [
     for (final MapEntry(key: job, value: animals) in (record.data['skipped'] as Data? ?? const {}).entries)
@@ -102,12 +107,13 @@ Change? _moveOf(Farm farm, Record record, String animal) => record.changes
   final all = [...result.earlier, result.latest];
   String value(Record record) => [
     ?resultWords(job, job.read(record.v, record.data)),
-    if (job is Vaccinate) _bottleWords(job.read(record.v, record.data)),
+    if (job is Dose) _bottleWords(job.read(record.v, record.data)),
   ].join(', ');
   final title = switch (job.id) {
     'weigh' => result.takenBack ? 'Weight taken back' : 'Weighed',
     'vaccinate' => result.takenBack ? 'Not vaccinated after all' : 'Vaccinated',
-    _ => jobTitle(job.id),
+    'deworm' => result.takenBack ? 'Not dewormed after all' : 'Dewormed',
+    final id => result.takenBack ? '${jobResult(id)} taken back' : jobResult(id),
   };
   return (
     title,
@@ -121,7 +127,7 @@ Change? _moveOf(Farm farm, Record record, String animal) => record.changes
 }
 
 String _bottleWords(Data data) {
-  final bottle = Vaccinate.bottleOf(data), given = data[Vaccinate.given] as int?;
+  final bottle = Dose.bottleOf(data), given = data[Dose.given] as int?;
   final ml = given == null ? '' : '${given % 1000 == 0 ? given ~/ 1000 : given / 1000} ml ';
   return '$ml${bottle.name}, batch ${bottle.batch}';
 }

@@ -8,8 +8,8 @@ import '../../farm/record.dart';
 import '../../farm/sessions.dart';
 import 'animal_words.dart';
 import 'count_words.dart';
+import 'event_words.dart';
 import 'group_words.dart';
-import 'job_words.dart';
 import 'question_words.dart';
 import 'session_words.dart';
 
@@ -21,10 +21,18 @@ String changesWords(Farm farm, List<Done> work) {
 }
 
 /// One thing that was done, with a small line below it that can be empty.
-(String, String) doneWords(Farm farm, Done done) {
-  final record = done.record;
+(String, String) doneWords(Farm farm, Done done, {required Day today}) {
   if (done.session != null) return _sessionWords(farm, farm.session(done.session!));
-  if (record.corrects != null) return ('${_cattle(farm.original(record))} taken back', 'Added by mistake');
+  final record = done.record, first = farm.original(record);
+  if (record.corrects == null) return _recordWords(farm, record, today);
+  if (first.kind == 'cattle-added') return ('${_cattle(first)} taken back', 'Added by mistake');
+  return ('${_recordWords(farm, first, today).$1}, undone', '');
+}
+
+(String, String) _recordWords(Farm farm, Record record, Day today) {
+  if (eventWords(farm, record, today: today) case (final title, final lines)) {
+    return (title, lines.join('. '));
+  }
   Object? to(String what) => record.changes.where((one) => one.what == what).firstOrNull?.to;
   String? before(String what) {
     final of = record.changes.firstWhere((one) => one.what == what).of;
@@ -74,13 +82,15 @@ String changesWords(Farm farm, List<Done> work) {
 
 (String, String) _sessionWords(Farm farm, Session? session) {
   if (session == null) return ('Update the app to see this', '');
-  final jobs = session.jobs.map((job) => jobTitle(job.id).toLowerCase()).join(' and ');
   final results = [
     for (final animal in session.animals)
       for (final job in session.jobs) ?session.result(animal, job),
   ].length;
   final now = session.discarded ? 'discarded' : (session.open ? 'still busy' : 'finished');
-  return ('${sessionName(farm, session)}, $jobs', '${results == 1 ? '1 result' : '$results results'}, $now');
+  return (
+    '${sessionName(farm, session)}, ${jobsWords(session)}',
+    '${results == 1 ? '1 result' : '$results results'}, $now',
+  );
 }
 
 /// 0450, or 12 cattle.

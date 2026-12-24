@@ -3,7 +3,7 @@ import 'farm.dart';
 import 'groups.dart';
 import 'jobs/all_jobs.dart';
 import 'jobs/job.dart';
-import 'jobs/vaccinate.dart';
+import 'jobs/dose.dart';
 import 'medicine.dart';
 import 'people.dart';
 import 'record.dart';
@@ -77,6 +77,7 @@ class SessionReport {
 
   /// Nothing is left out: a value that was corrected or taken back stands in [ReportResult.earlier].
   static ReportResult _result(Session session, String animal, Job job) {
+    if (!session.isFor(animal, job)) return const ReportResult(Outcome.notAsked);
     final last = session.lastResult(animal, job), skip = session.skip(animal, job);
     Object? shown(Record record) => job.result(job.read(record.v, record.data));
     final earlier = [
@@ -90,7 +91,7 @@ class SessionReport {
     if (last == null || last.takenBack) {
       return ReportResult(skip == null ? Outcome.left : Outcome.skipped, reason: reason, earlier: earlier);
     }
-    final bottle = last.data[Vaccinate.bottle] as Data?;
+    final bottle = last.data[Dose.bottle] as Data?;
     return ReportResult(
       Outcome.done,
       value: shown(last.latest),
@@ -164,7 +165,8 @@ class ReportResult {
 
   final Outcome outcome;
 
-  /// A number or a text. Null when there is nothing more to say than that it was done.
+  /// A number, or all that was picked, which `screens/words/job_words.dart` turns into words. Null when there
+  /// is nothing more to say than that it was done.
   final Object? value;
 
   /// The bottle a dose came from.
@@ -177,4 +179,11 @@ class ReportResult {
   final List<Object?> earlier;
 }
 
-enum Outcome { done, skipped, left }
+enum Outcome {
+  done,
+  skipped,
+  left,
+
+  /// This job is not for this kind of animal, such as a pregnancy check for a bull.
+  notAsked,
+}

@@ -1,6 +1,5 @@
 import '../cattle.dart';
 import '../farm.dart';
-import '../record.dart';
 import 'list_animal.dart';
 import 'loads.dart';
 
@@ -36,7 +35,7 @@ abstract final class Says {
 class ListCheck {
   ListCheck(Farm farm, List<ListAnimal> rows, {this.answers = const {}}) {
     final inHerdNow = {for (final animal in farm.cattle) sameTag(animal.tag)};
-    final left = {for (final tag in farm.tagsThatLeft) sameTag(tag)};
+    final left = {for (final animal in farm.gone) sameTag(animal.tag)};
     final loaded = _known(rows, farm.loadedRows), putAway = _known(rows, farm.leftOutRows);
 
     final open = <ListAnimal>[], struck = <ListAnimal>[];
@@ -143,18 +142,4 @@ Set<String> _known(List<ListAnimal> rows, List<RowMark> earlier) {
     }
   }
   return known;
-}
-
-extension TagsThatLeft on Farm {
-  /// The tags of cattle that were sold, died or left in another way. A list can still have them.
-  Set<String> get tagsThatLeft => worked('tags that left', () {
-    final tags = <String>{};
-    for (final record in records) {
-      for (final change in record.changes) {
-        if (change.what != What.left || now(change.of, What.type) != Type.animal || has(change.of)) continue;
-        tags.add(now(change.of, What.tag) as String? ?? '');
-      }
-    }
-    return tags..remove('');
-  });
 }

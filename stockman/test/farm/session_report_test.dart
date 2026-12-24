@@ -3,6 +3,7 @@ import 'package:stockman/farm/breed.dart';
 import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
+import 'package:stockman/farm/jobs/dose.dart';
 import 'package:stockman/farm/jobs/vaccinate.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/medicine.dart';
@@ -32,7 +33,7 @@ void main() {
   String idOf(String tag) => book.farm.cattle.singleWhere((animal) => animal.tag == tag).id;
   Future<void> weighs(String tag, int grams) => book.record(id, idOf(tag), weigh, {Weigh.grams: grams});
   Future<void> doses(String tag, [Bottle? from]) =>
-      book.record(id, idOf(tag), vaccinate, Vaccinate.dataOf(from ?? bottle));
+      book.record(id, idOf(tag), vaccinate, Dose.dataOf(from ?? bottle));
   SessionReport report() => SessionReport.of(book.farm, id);
   ReportRow row(String tag) => report().rows.singleWhere((row) => row.tag == tag);
 

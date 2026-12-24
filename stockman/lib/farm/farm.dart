@@ -80,6 +80,10 @@ class Farm {
     (thing) => now(thing, What.type) == type && now(thing, What.left) == null,
   );
 
+  /// Also those that left the farm.
+  Iterable<String> ever(String type) =>
+      (_things[type] ?? const []).where((thing) => now(thing, What.type) == type);
+
   bool has(String thing) => now(thing, What.type) != null && now(thing, What.left) == null;
 
   /// Every record about a thing, also those that were corrected or taken back.
@@ -109,6 +113,12 @@ class Farm {
 
   /// The record that counts now, after its corrections.
   Record latest(Record record) => corrections(record).lastOrNull ?? original(record);
+
+  /// Whether it was undone, or said not to have happened after all.
+  bool wasTakenBack(Record record) {
+    final last = latest(record);
+    return last.corrects != null && last.data.isEmpty && last.changes.isEmpty;
+  }
 
   /// The answer to a question between two phones. The first one counts.
   Record? answer(String question) => _answers[question];

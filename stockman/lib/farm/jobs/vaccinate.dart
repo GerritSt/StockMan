@@ -1,36 +1,8 @@
-import '../medicine.dart';
-import '../record.dart';
-import 'job.dart';
+import 'dose.dart';
 
-class Vaccinate extends Job {
+class Vaccinate extends Dose {
   const Vaccinate();
-
-  /// A copy of the bottle, so the record stays true when the product changes later.
-  static const bottle = 'bottle';
-
-  /// What was given, in thousandths of a ml. It is only there when the dose goes by weight.
-  static const given = 'given';
-
-  /// What a dose from this bottle saves.
-  static Data dataOf(Bottle from, {int? given}) => {bottle: from.toData(), Vaccinate.given: ?given};
-
-  static Bottle bottleOf(Data data) => Bottle.fromData(data[bottle] as Data);
 
   @override
   String get id => 'vaccinate';
-
-  @override
-  List<Part> get parts => const [Part(bottle, Asks.bottle)];
-
-  @override
-  bool get confirmed => true;
-
-  @override
-  List<Change> changes(String animal, Data data, Day on) => switch (bottleOf(data).label.noSlaughter) {
-    0 => const [],
-    final days => [Change(animal, What.noSlaughterUntil, on.plus(days).text)],
-  };
-
-  @override
-  Object? result(Data data) => null;
 }

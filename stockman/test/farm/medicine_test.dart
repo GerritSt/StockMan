@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
+import 'package:stockman/farm/jobs/dose.dart';
 import 'package:stockman/farm/jobs/vaccinate.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/medicine.dart';
@@ -50,7 +51,7 @@ void main() {
 
   test('days without slaughter count from the dose, and go when it is taken back', () async {
     final session = await start(await bottle('Sample'));
-    await book.record(session, idOf('0017'), vaccinate, Vaccinate.dataOf(_picked(book, session)));
+    await book.record(session, idOf('0017'), vaccinate, Dose.dataOf(_picked(book, session)));
     expect((until('0017'), until('17')), (const Day('2027-01-25'), null));
     final animal = book.farm.animal(idOf('0017'))!;
     expect(animal.mayNotBeSlaughtered(const Day('2027-01-25')), isTrue);
@@ -62,10 +63,10 @@ void main() {
 
   test('of two doses the latest day counts, also when the shorter one came last', () async {
     final long = await start(await bottle('Long'));
-    await book.record(long, idOf('0017'), vaccinate, Vaccinate.dataOf(_picked(book, long)));
+    await book.record(long, idOf('0017'), vaccinate, Dose.dataOf(_picked(book, long)));
     await book.finishSession(long, reason: 'Animal absent');
     final short = await start(await bottle('Short', label: const Label(job: 'vaccinate', noSlaughter: 3)));
-    await book.record(short, idOf('0017'), vaccinate, Vaccinate.dataOf(_picked(book, short)));
+    await book.record(short, idOf('0017'), vaccinate, Dose.dataOf(_picked(book, short)));
     expect(until('0017'), const Day('2027-01-25'));
     await book.takeBack(long, idOf('0017'), vaccinate, reason: 'Wrong animal');
     expect(until('0017'), const Day('2027-01-07'));
@@ -73,24 +74,24 @@ void main() {
 
   test('a label without days of no slaughter keeps nothing from slaughter', () async {
     final session = await start(await bottle('Sample', label: const Label(job: 'vaccinate')));
-    await book.record(session, idOf('0017'), vaccinate, Vaccinate.dataOf(_picked(book, session)));
+    await book.record(session, idOf('0017'), vaccinate, Dose.dataOf(_picked(book, session)));
     expect(until('0017'), isNull);
   });
 
   test('a dose keeps its own bottle when the bottle or the label changes', () async {
     final session = await start(await bottle('Sample'));
     final old = book.farm.session(session)!.bottle(vaccinate)!;
-    await book.record(session, idOf('0017'), vaccinate, Vaccinate.dataOf(old));
+    await book.record(session, idOf('0017'), vaccinate, Dose.dataOf(old));
     const other = Label(job: 'vaccinate', dose: 5000);
     await book.saveProduct(id: old.product, name: 'Sample', label: other);
     final fresh = Bottle(product: old.product, name: 'Sample', batch: '8', expires: '2028-01', label: other);
     await book.changeBottle(session, vaccinate, fresh);
-    await book.record(session, idOf('17'), vaccinate, Vaccinate.dataOf(fresh, given: 4500));
+    await book.record(session, idOf('17'), vaccinate, Dose.dataOf(fresh, given: 4500));
 
     final now = book.farm.session(session)!;
     final first = now.result(idOf('0017'), vaccinate)!.data, next = now.result(idOf('17'), vaccinate)!.data;
-    expect((Vaccinate.bottleOf(first).batch, Vaccinate.bottleOf(first).label.dose), ('007', 2000));
-    expect((Vaccinate.bottleOf(next).batch, next[Vaccinate.given]), ('8', 4500));
+    expect((Dose.bottleOf(first).batch, Dose.bottleOf(first).label.dose), ('007', 2000));
+    expect((Dose.bottleOf(next).batch, next[Dose.given]), ('8', 4500));
     expect(book.farm.product(old.product)!.lastBottle!.batch, '8');
   });
 

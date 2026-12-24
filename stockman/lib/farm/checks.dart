@@ -1,7 +1,8 @@
 import 'cattle.dart';
 import 'farm.dart';
 import 'jobs/job.dart';
-import 'jobs/vaccinate.dart';
+import 'jobs/all_jobs.dart';
+import 'jobs/dose.dart';
 import 'jobs/weigh.dart';
 import 'medicine.dart';
 import 'record.dart';
@@ -21,7 +22,7 @@ class Check {
 }
 
 /// What can look wrong.
-enum Looks { unusualWeight, doseForAnimal, tooYoung, givenBefore, bottleExpired, similarTag }
+enum Looks { unusualWeight, doseForAnimal, unusualDose, tooYoung, givenBefore, bottleExpired, similarTag }
 
 /// How far a weight may be from what is expected, by the days since the last weighing.
 ///
@@ -42,6 +43,9 @@ const _heaviestFirst = 1500000;
 /// How many animals before this one show how the group did since last time.
 const _animalsBefore = 10;
 
+/// A dose that differs more than this part from the label must be typed twice.
+const _doseLimit = 0.25;
+
 /// The same product within this many days is worth a look.
 const _givenBeforeDays = 14;
 
@@ -57,9 +61,31 @@ List<Check> checkResult(
   if (now == null || cow == null) return const [];
   return switch (job) {
     Weigh() => [?_unusualWeight(farm, now, animal, data[Weigh.grams] as int)],
-    Vaccinate() => _dose(farm, now, cow, Vaccinate.bottleOf(data)),
+    Dose() => _dose(farm, now, cow, Dose.bottleOf(data)),
     _ => const [],
   };
+}
+
+/// Looks at a treatment before it is saved. [given] is in thousandths of a ml, and null while nothing is
+/// typed yet.
+List<Check> checkTreatment(
+  Farm farm, {
+  required String animal,
+  required Product product,
+  int? given,
+  required Day today,
+}) {
+  final cow = farm.animal(animal);
+  if (cow == null) return const [];
+  final forAnimal = _doseForAnimal(farm, today, cow, product.label);
+  final expected = product.label.perKg == null ? product.label.dose : forAnimal?.facts['dose'] as int?;
+  return [
+    ?_tooYoung(today, cow, product.label),
+    ?_givenBefore(farm, cow, product.id, product.name, today),
+    ?forAnimal,
+    if (given != null && expected != null && (given - expected).abs() > expected * _doseLimit)
+      Check(Looks.unusualDose, facts: {'more': given > expected}, typeAgain: true),
+  ];
 }
 
 /// Looks at a tag before the animal is added, or at the tag of an animal in the herd. Tags look alike when
@@ -135,19 +161,19 @@ double _middle(List<double> values) {
 
 List<Check> _dose(Farm farm, Session session, Animal animal, Bottle bottle) => [
   if (bottle.expired(session.day)) Check(Looks.bottleExpired, facts: {'expires': bottle.expires}),
-  ?_tooYoung(session, animal, bottle.label),
-  ?_givenBefore(farm, session, animal, bottle),
-  ?_doseForAnimal(farm, session, animal, bottle.label),
+  ?_tooYoung(session.day, animal, bottle.label),
+  ?_givenBefore(farm, animal, bottle.product, bottle.name, session.day, except: session.id),
+  ?_doseForAnimal(farm, session.day, animal, bottle.label),
 ];
 
 /// Gives `youngest`, the months on the label, and `months`, its age, which is null when it is not known.
 ///
 /// A grown animal without a birth date gives no check. Otherwise nearly every dose would have one, and
 /// nobody would read them any more.
-Check? _tooYoung(Session session, Animal animal, Label label) {
+Check? _tooYoung(Day today, Animal animal, Label label) {
   final youngest = label.youngest, born = animal.born;
   if (youngest == null || born == null && animal.kind != 'calf') return null;
-  final months = born == null ? null : _months(born, session.day);
+  final months = born == null ? null : _months(born, today);
   if (months != null && months >= youngest) return null;
   return Check(Looks.tooYoung, facts: {'youngest': youngest, 'months': months});
 }
@@ -160,25 +186,27 @@ int _months(Day from, Day to) {
 }
 
 /// Gives `product`, its name, `on`, the last day it was given, and `today`.
-Check? _givenBefore(Farm farm, Session session, Animal animal, Bottle bottle) {
-  final last = farm
-      .results(animal.id, const Vaccinate())
-      .where((dose) => dose.latest.session != session.id)
-      .where((dose) => Vaccinate.bottleOf(dose.data).product == bottle.product)
-      .lastOrNull
-      ?.latest
-      .on;
-  if (last == null || last.daysUntil(session.day) > _givenBeforeDays) return null;
-  return Check(
-    Looks.givenBefore,
-    facts: {'product': bottle.name, 'on': last.text, 'today': session.day.text},
-  );
+Check? _givenBefore(Farm farm, Animal animal, String product, String name, Day today, {String? except}) {
+  Day? last;
+  for (final record in farm.history(animal.id)) {
+    if (record.corrects != null || farm.wasTakenBack(record) || farm.wasDiscarded(record)) continue;
+    if (except != null && record.session == except) continue;
+    if (_productIn(farm.latest(record)) == product) last = record.on;
+  }
+  if (last == null || last.daysUntil(today) > _givenBeforeDays) return null;
+  return Check(Looks.givenBefore, facts: {'product': name, 'on': last.text, 'today': today.text});
 }
+
+/// The product of a dose, a treatment or a dip. Null for any other record.
+String? _productIn(Record record) => switch (jobOf(record.kind)) {
+  final Dose job => Dose.bottleOf(job.read(record.v, record.data)).product,
+  _ => record.data[usedProduct] as String?,
+};
 
 /// For a label that says so many ml for every so many kg. Gives `dose` in thousandths of a ml, `grams`, the
 /// weight it was worked out with, `on`, the day of that weight, and `today`. Without a weight it gives no
 /// facts, and then nobody can work it out.
-Check? _doseForAnimal(Farm farm, Session session, Animal animal, Label label) {
+Check? _doseForAnimal(Farm farm, Day today, Animal animal, Label label) {
   final dose = label.dose, perKg = label.perKg;
   if (dose == null || perKg == null) return null;
   final last = farm.lastWeight(animal.id);
@@ -189,7 +217,7 @@ Check? _doseForAnimal(Farm farm, Session session, Animal animal, Label label) {
       'dose': _measurable(_grams(last) * dose / (perKg * 1000)),
       'grams': _grams(last),
       'on': last.latest.on.text,
-      'today': session.day.text,
+      'today': today.text,
     },
   );
 }

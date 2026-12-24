@@ -4,6 +4,7 @@ import 'package:stockman/farm/breed.dart';
 import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
+import 'package:stockman/farm/jobs/dose.dart';
 import 'package:stockman/farm/jobs/vaccinate.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/medicine.dart';
@@ -98,7 +99,7 @@ void main() {
     );
     await book.record(session, cow, weigh, {Weigh.grams: 438000});
     await book.correct(session, cow, weigh, {Weigh.grams: 348500}, reason: 'Entered wrong');
-    await book.record(session, cow, vaccinate, Vaccinate.dataOf(bottle, given: 6500));
+    await book.record(session, cow, vaccinate, Dose.dataOf(bottle, given: 6500));
     await book.takeBack(session, cow, vaccinate, reason: 'Wrong animal');
     // What is left is skipped while finishing, and that stands in the history too.
     await book.finishSession(session, reason: 'Rain');
@@ -146,7 +147,7 @@ void main() {
       jobs: const [Vaccinate()],
       bottles: {'vaccinate': bottle},
     );
-    await book.record(session, cow, const Vaccinate(), Vaccinate.dataOf(bottle));
+    await book.record(session, cow, const Vaccinate(), Dose.dataOf(bottle));
     await showCard(tester, book, cow);
     expect(find.text('No slaughter until 25 Jan'), findsOneWidget);
     expect(find.text('Sample Vaccine, batch 007'), findsOneWidget);

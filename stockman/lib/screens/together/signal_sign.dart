@@ -86,7 +86,7 @@ class _Waiting extends StatelessWidget {
                     '${waiting == 1 ? 'It goes out by itself' : 'They go out by themselves'} once there is signal.',
         ),
         const SizedBox(height: 10),
-        for (final one in done.take(_lines)) SheetLine(doneWords(farm, one).$1),
+        for (final one in done.take(_lines)) SheetLine(doneWords(farm, one, today: book.today).$1),
         if (done.length > _lines)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),

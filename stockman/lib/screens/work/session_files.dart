@@ -29,6 +29,7 @@ class _SessionFilesState extends State<SessionFiles> {
     jobTitle: jobTitle,
     jobColumn: jobResult,
     jobDone: jobDone,
+    picked: pickedWords,
     groupTitle: groupTitle,
     animal: animalWords,
   );
