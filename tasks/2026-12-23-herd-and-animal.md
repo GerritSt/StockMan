@@ -47,3 +47,7 @@ owns: stockman/lib/screens/herd/herd_page.dart stockman/lib/screens/herd/animal_
 **Outside this task.** Recording from the card, photos and changing an animal.
 
 **Before you finish.** Change only the files under `owns`. In `stockman/`, `dart format --line-length 110` changes nothing, `flutter analyze` is clean, and all tests pass with Flutter 3.32.8. Fill the [build log](../docs/build-log/README.md) page `docs/build-log/herd-and-animal.md` for Gerrit, in plain words. If something here is unclear or does not fit the code design, write Blocked with the question and stop.
+
+Understanding: herd-and-animal-13b1ed40. The farmer looks up one animal between 100 others and must be sure it is the right one. The herd page becomes one list with Tag, Kind, Group and Weight as headings that sort, one filter button and a label for each filter in use. A tap opens the card over the list: tag, colour, kind, breed, group, camp, "0017, not 17", days of no slaughter, and everything that happened, the newest first. Both only read from Farm. Failure to prevent: opening the wrong animal because two tags look alike. Not here: recording, photos, changing an animal. Proof: widget tests with 0017 and 17, as farmer and worker, corrections with their old value, 100 cattle with only the visible rows built, and pictures at 360 pixels beside the design.
+
+Progress: 24 December, the design is studied and the code is being written. The groups task gets `openHerdOfGroup(context, groupId)` to open this list for one group.
