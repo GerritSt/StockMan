@@ -35,7 +35,7 @@ class WhyQuestion {
     : this._(
         'Why change the ${_name(job)} of $tag?',
         const ['Entered wrong', 'Checked again', 'Wrong animal'],
-        'Change $tag to ${resultWords(job, to)}',
+        'Change $tag to ${resultInside(job, to)}',
         line: '${resultWords(job, from)} to ${resultWords(job, to)}',
       );
 
@@ -58,7 +58,7 @@ class WhyQuestion {
   final String line;
   final List<String> reasons;
 
-  static String _name(Job job) => jobResult(job.id).toLowerCase();
+  static String _name(Job job) => jobInside(job.id);
 }
 
 /// Shows the question. Nothing is saved without a reason.
