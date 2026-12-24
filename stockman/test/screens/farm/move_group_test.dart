@@ -132,8 +132,11 @@ void main() {
     expect((campOf('2'), book.farm.camps.length), ('Valley', 7));
 
     storeOf(tester).fails = false;
+    var saves = 0;
+    final listening = book.changes.listen((_) => saves++);
     await tapOn(tester, button('Move Group 2 to House'));
-    expect(campOf('2'), 'House');
+    await listening.cancel();
+    expect((campOf('2'), saves), ('House', 1));
   });
 
   testWidgets('a move can be written down later, but not before the group came there', (tester) async {

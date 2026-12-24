@@ -64,7 +64,11 @@ void main() {
     expect(book.farm.camps, hasLength(7));
 
     storeOf(tester).fails = false;
+    var saves = 0;
+    final listening = book.changes.listen((_) => saves++);
     await tapOn(tester, button('Make Weaners'));
+    await listening.cancel();
+    expect(saves, 1);
     final group = book.farm.groups.last;
     expect((group.name, book.farm.campName(group.camp)), ('Weaners', 'House'));
   });
