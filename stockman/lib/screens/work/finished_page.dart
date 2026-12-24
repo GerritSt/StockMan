@@ -1,0 +1,59 @@
+import 'package:flutter/material.dart';
+
+import '../../farm/session_report.dart';
+import '../../farm/sessions.dart';
+import '../farm_scope.dart';
+import '../look/header.dart';
+import '../look/land_photo.dart';
+import '../look/look.dart';
+import '../words/count_words.dart';
+import '../words/day_words.dart';
+import 'record_popup.dart';
+import 'session_files.dart';
+import 'session_summary.dart';
+import 'work_page.dart';
+
+/// Shows what came of a session right after it was finished, in the place of the page it was recorded on.
+void showFinished(NavigatorState pages, String sessionId) =>
+    pages.pushReplacement(MaterialPageRoute<void>(builder: (_) => _FinishedPage(sessionId)));
+
+class _FinishedPage extends StatelessWidget {
+  const _FinishedPage(this.sessionId);
+
+  final String sessionId;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = FarmScope.of(context), session = scope.farm.session(sessionId)!;
+    final day = dayWords(session.day, today: scope.book.today);
+    return Scaffold(
+      appBar: const FarmHeader('Session finished'),
+      body: ListView(
+        children: [
+          LandPhoto(
+            title: sessionName(scope.farm, session),
+            line: '${cattleWords(session.animals.length)}, ${day == 'Today' ? 'today' : day}',
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Look.side, 18, Look.side, 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SessionSummary(
+                  session,
+                  onAnimal: (animal) => openRecord(context, sessionId: sessionId, animalId: animal),
+                ),
+                const SizedBox(height: 18),
+                FilledButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Done')),
+                const SizedBox(height: 18),
+                Text('Share the results', style: Look.small),
+                const SizedBox(height: 8),
+                SessionFiles(SessionReport.of(scope.farm, sessionId)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

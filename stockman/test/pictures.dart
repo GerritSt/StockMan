@@ -11,8 +11,17 @@ import 'package:flutter_test/flutter_test.dart';
 /// Call [loadFonts] first in the test and give the size with [onPhone]. Text is boxes without it.
 Future<void> savePicture(WidgetTester tester, String name) async {
   if (Platform.environment['STOCKMAN_PICTURES'] != '1') return;
-  await tester.pumpAndSettle();
   final view = tester.binding.renderViews.first;
+  void drawAgain(RenderObject part) {
+    part.markNeedsPaint();
+    part.visitChildren(drawAgain);
+  }
+
+  // Tests draw a shadow as a black edge. The picture needs the real one.
+  final without = debugDisableShadows;
+  debugDisableShadows = false;
+  drawAgain(view);
+  await tester.pumpAndSettle();
   await tester.runAsync(() async {
     final image = await (view.debugLayer! as OffsetLayer).toImage(view.paintBounds);
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
@@ -20,6 +29,9 @@ Future<void> savePicture(WidgetTester tester, String name) async {
     await file.create(recursive: true);
     await file.writeAsBytes(bytes!.buffer.asUint8List());
   });
+  debugDisableShadows = without;
+  drawAgain(view);
+  await tester.pumpAndSettle();
 }
 
 /// A phone of this width, with text enlarged [text] times.
