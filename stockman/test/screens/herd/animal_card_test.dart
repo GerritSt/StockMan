@@ -108,7 +108,8 @@ void main() {
     await showCard(tester, book, cow);
 
     final words = wordsOn(tester).where((one) => !RegExp(r'^(Today|Anna, \d\d:\d\d)$').hasMatch(one));
-    expect(words.skipWhile((one) => !one.startsWith('Breed')).skip(1), [
+    // Below the breed and its button.
+    expect(words.skipWhile((one) => !one.startsWith('Breed')).skip(2), [
       'Put in Group 2',
       'From Group 1',
       'Moved to Valley',

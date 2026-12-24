@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../farm/breed.dart';
 import '../../farm/cattle.dart';
 import '../../farm/checks.dart';
 import '../../farm/farm.dart';
@@ -14,70 +15,97 @@ import '../together/question_cards.dart';
 import '../words/animal_words.dart';
 import '../words/day_words.dart';
 import '../words/group_words.dart';
+import '../words/problem_words.dart';
 import 'animal_history.dart';
+import 'change_group.dart';
+import 'pick_breed.dart';
 
 /// One animal with its history, as a popup over the page.
 Future<void> openAnimal(BuildContext context, String animalId) =>
     showPopupWithPad(context, builder: (_) => _AnimalCard(animalId));
 
-class _AnimalCard extends StatelessWidget {
+class _AnimalCard extends StatefulWidget {
   const _AnimalCard(this.animalId);
 
   final String animalId;
 
   @override
+  State<_AnimalCard> createState() => _AnimalCardState();
+}
+
+class _AnimalCardState extends State<_AnimalCard> {
+  bool _changingGroup = false;
+  String? _problem;
+
+  Future<void> _addBreed(Animal animal) async {
+    final book = FarmScope.of(context).book;
+    final breed = await pickBreed(
+      context,
+      now: animal.breed,
+      title: animal.tag.isEmpty ? 'Breed' : 'Breed of ${animal.tag}',
+    );
+    if (breed == null) return;
+    String? problem;
+    try {
+      await book.addBreed(animal.id, breed);
+    } catch (error) {
+      problem = problemWords(error);
+    }
+    if (mounted) setState(() => _problem = problem);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), farm = scope.farm, today = scope.book.today;
-    final animal = farm.animal(animalId);
+    final animal = farm.animal(widget.animalId);
     // Another phone may have taken back that it was added, while this card is open.
     if (animal == null) return const SizedBox.shrink();
     final group = animal.group == null ? null : farm.group(animal.group!);
-    return Popup(
-      top: AnimalTop(
-        tag: animal.tag,
-        colour: animal.colour,
-        title: animalWords(animal.kind, animal.breed?.name ?? ''),
-        lines: [
-          Wrap(
-            spacing: 8,
-            children: [
-              Text(group == null ? 'No group yet' : groupTitle(group.name), style: Look.small),
-              if (group != null) CampName(farm.campName(group.camp)),
-            ],
+    final top = AnimalTop(
+      tag: animal.tag,
+      colour: animal.colour,
+      title: animalWords(animal.kind, animal.breed?.name ?? ''),
+      lines: [
+        Wrap(
+          spacing: 8,
+          children: [
+            Text(group == null ? 'No group yet' : groupTitle(group.name), style: Look.small),
+            if (group != null) CampName(farm.campName(group.camp)),
+          ],
+        ),
+        for (final check in checkTag(farm, animal.tag))
+          Text(
+            '${animal.tag}, not ${(check.facts['tags'] as List).join(' or ')}',
+            style: Look.small.copyWith(color: Look.warning, fontWeight: FontWeight.w700),
           ),
-          for (final check in checkTag(farm, animal.tag))
-            Text(
-              '${animal.tag}, not ${(check.facts['tags'] as List).join(' or ')}',
-              style: Look.small.copyWith(color: Look.warning, fontWeight: FontWeight.w700),
-            ),
-        ],
-      ),
+      ],
+    );
+    if (_changingGroup) {
+      return ChangeGroup(animal, top: top, onDone: () => setState(() => _changingGroup = false));
+    }
+    final mayChange = scope.can(Act.changeHerd);
+    return Popup(
+      top: top,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (_problem != null) _NoticeLine(_problem!),
           for (final notice in animalNotices(farm, animal, today))
             _NoticeLine(
               notice,
-              button: animal.tag.isEmpty && notice == noTagYet && scope.can(Act.changeHerd)
+              button: animal.tag.isEmpty && notice == noTagYet && mayChange
                   ? OutlinedButton(
                       onPressed: () => openFirstTag(context, animal.id),
                       child: const Text('First tag'),
                     )
                   : null,
             ),
-          _Line(
-            child: Text.rich(
-              TextSpan(
-                text: 'Breed  ',
-                style: Look.plain.copyWith(color: Look.quiet),
-                children: [
-                  TextSpan(
-                    text: animal.breed == null ? 'Not known' : breedWords(animal.breed!),
-                    style: Look.strong,
-                  ),
-                ],
-              ),
-            ),
+          if (mayChange)
+            _GroupButton(groupButton(animal), onTap: () => setState(() => _changingGroup = true)),
+          _BreedLine(
+            animal.breed,
+            // Once it is known it stays.
+            onAdd: mayChange && (animal.breed?.isNotSure ?? true) ? () => _addBreed(animal) : null,
           ),
           for (final event in historyOf(farm, animal.id, today).reversed) _EventLine(event),
         ],
@@ -115,6 +143,57 @@ class _Line extends StatelessWidget {
       border: const Border(top: BorderSide(color: Look.line)),
     ),
     child: child,
+  );
+}
+
+class _GroupButton extends StatelessWidget {
+  const _GroupButton(this.words, {required this.onTap});
+
+  final String words;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => _Line(
+    child: SizedBox(
+      width: 104,
+      child: OutlinedButton(
+        onPressed: onTap,
+        style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8)),
+        child: Column(
+          children: [
+            const Icon(Icons.swap_horiz, size: 24),
+            Text(words, textAlign: TextAlign.center, style: Look.strong.copyWith(fontSize: 15, height: 1.2)),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+class _BreedLine extends StatelessWidget {
+  const _BreedLine(this.breed, {this.onAdd});
+
+  final Breed? breed;
+  final VoidCallback? onAdd;
+
+  @override
+  Widget build(BuildContext context) => _Line(
+    child: Row(
+      children: [
+        Expanded(
+          child: Text.rich(
+            TextSpan(
+              text: 'Breed  ',
+              style: Look.plain.copyWith(color: Look.quiet),
+              children: [
+                TextSpan(text: breed == null ? 'Not known' : breedWords(breed!), style: Look.strong),
+              ],
+            ),
+          ),
+        ),
+        if (onAdd != null) OutlinedButton(onPressed: onAdd, child: const Text('Add')),
+      ],
+    ),
   );
 }
 
