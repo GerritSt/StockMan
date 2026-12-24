@@ -17,8 +17,11 @@ import 'pick_camp.dart';
 import 'pick_cattle.dart';
 
 /// Moves a whole group to another camp. A few of its cattle can stay behind in another group.
-Future<void> openMoveGroup(BuildContext context, String groupId) =>
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => _MoveGroup(groupId)));
+Future<void> openMoveGroup(BuildContext context, String groupId) {
+  // A message from the page before would cover the button.
+  ScaffoldMessenger.of(context).clearSnackBars();
+  return Navigator.of(context).push(MaterialPageRoute(builder: (_) => _MoveGroup(groupId)));
+}
 
 /// How long a group stands in its camp.
 String sinceWords(Day since, {required Day today}) => switch (since.daysUntil(today)) {
@@ -230,7 +233,10 @@ class _MoveGroupState extends State<_MoveGroup> {
     children: [
       if (_stay(group).isNotEmpty) TagsOf(_stay(group)),
       OutlinedButton(
-        style: OutlinedButton.styleFrom(alignment: Alignment.centerLeft),
+        style: OutlinedButton.styleFrom(
+          alignment: Alignment.centerLeft,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+        ),
         onPressed: () => _pickStay(group),
         child: Text(_stay(group).isEmpty ? 'Nobody' : 'Change'),
       ),

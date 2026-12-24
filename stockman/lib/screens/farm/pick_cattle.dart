@@ -24,18 +24,22 @@ Future<List<String>?> pickCattle(
   bool noneIsFine = false,
   List<String> ticked = const [],
   Future<bool> Function(BuildContext context, List<String> ticked)? confirm,
-}) => Navigator.of(context).push(
-  MaterialPageRoute(
-    builder: (_) => _PickCattle(
-      title: title,
-      cattle: cattle,
-      button: button,
-      noneIsFine: noneIsFine,
-      ticked: ticked,
-      confirm: confirm,
+}) {
+  // A message from the page before would cover the button.
+  ScaffoldMessenger.of(context).clearSnackBars();
+  return Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (_) => _PickCattle(
+        title: title,
+        cattle: cattle,
+        button: button,
+        noneIsFine: noneIsFine,
+        ticked: ticked,
+        confirm: confirm,
+      ),
     ),
-  ),
-);
+  );
+}
 
 class _PickCattle extends StatefulWidget {
   const _PickCattle({

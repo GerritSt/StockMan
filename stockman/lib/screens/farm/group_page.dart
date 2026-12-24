@@ -31,8 +31,13 @@ Future<void> openGroup(BuildContext context, String groupId) =>
 Future<void> openNewGroup(BuildContext context) async {
   final group = await askNewGroup(context);
   if (group == null || !context.mounted) return;
-  final page = openGroup(context, group);
-  if (FarmScope.of(context).farm.withoutGroup.isNotEmpty) await _openAddTo(context, group);
+  final farm = FarmScope.of(context).farm, page = openGroup(context, group);
+  if (farm.withoutGroup.isNotEmpty) {
+    await _openAddTo(context, group);
+  } else {
+    final name = groupTitle(farm.group(group)!.name);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$name made')));
+  }
   await page;
 }
 
