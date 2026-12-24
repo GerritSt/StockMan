@@ -74,7 +74,7 @@ void main() {
     expect(find.text('Taken out of Group 1'), findsOneWidget);
     await tapOn(tester, 'Put in a group');
     await tapOn(tester, 'New group');
-    await makeNewGroup(tester);
+    await tapOn(tester, 'Make Group 3');
     expect(animal(book, '18').group, isNull, reason: 'only the group is made so far');
     await tapOn(tester, 'Put 18 in Group 3');
     expect(groupOf(book, '18'), '3');
@@ -158,6 +158,3 @@ void main() {
     });
   }
 }
-
-/// Goes through the sheet for a new group as it opens.
-Future<void> makeNewGroup(WidgetTester tester) async {}
