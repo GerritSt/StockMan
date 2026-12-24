@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/in_and_out.dart';
+import 'package:stockman/screens/words/event_words.dart';
 
 import '../../../pictures.dart';
 import '../../../stand_ins.dart';
@@ -32,6 +33,10 @@ void main() {
     await tapOn(tester, 'Yes, 0017 died');
     expect(find.text('0017 left the herd'), findsOneWidget);
     expect([for (final one in book.farm.cattle) one.tag], ['17', '18', '204']);
+    expect(
+      leftWords(book.farm, book.farm.gone.single, today: today),
+      'Died yesterday, calving, Found at the gate',
+    );
 
     await tapOn(tester, 'Undo');
     expect(book.farm.cattle, hasLength(4));

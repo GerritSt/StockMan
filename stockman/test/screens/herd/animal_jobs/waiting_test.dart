@@ -117,6 +117,9 @@ void main() {
     await waitForMessage(tester);
     await tapOn(tester, 'Open');
     await tapOn(tester, 'Check');
+    // A day that was picked for "worse" does not stay behind.
+    await tapOn(tester, 'The same');
+    await tapOn(tester, '7 days');
     await tapOn(tester, 'No check needed');
     await tapOn(tester, 'Save, no check needed');
     expect(find.text('No check needed for 0017'), findsOneWidget);
