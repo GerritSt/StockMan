@@ -44,3 +44,7 @@ What is missing, or "Nothing".
 Pictures of screens go in `docs/build-log/pictures/` in the page of that task.
 
 ## Finished
+
+| Task | What you get | Finished |
+| --- | --- | --- |
+| [Clear out the old app](clear-old-app.md) | The old app is gone from the project. Its safe way of saving and its Excel writer stay. | 2026-12-24 |
