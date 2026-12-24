@@ -7,8 +7,7 @@
   "approved": null,
   "codeDesign": "docs/plans/stages/2-field-mvp/mvp-code-design.md",
   "questions": [
-    "Does Gerrit agree that design round 17 is the final design for this version? Needed by 27 December 2026.",
-    "Does Gerrit agree with the four choices in docs/architecture/farm-record.md?",
+    "Are profiles, or a herd shared between two phones, part of the 4 January version?",
     "Will Gerrit set up the online project for accounts described in docs/plans/stages/2-field-mvp/mvp-build-plan.md?",
     "Does Gerrit say Build it for the version in docs/plans/stages/2-field-mvp/mvp-build-plan.md?"
   ],

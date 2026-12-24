@@ -17,6 +17,7 @@ updated: 2026-12-24
 | Could StockMan estimate a weight? | [Weight estimates](weight-estimates.md) | Test against two past weighings of the same group. |
 | Where is a farm's cattle data now, and how does it get in? | [Onboarding farm data](onboarding-farm-data.md) | Look at the first farm's headings, then load three invented files. |
 | What does a medicine label say, and what is kept of a visit of the vet? | [Medicine and vet visits](medicine-and-vet-visits.md) | Photograph three bottles on the first farm and ask how the vet sends results. |
+| Can two phones share a session without signal? | [Phones close together](nearby-phones.md) | Try two Android phones and an iPhone at a crush, also over a hotspot. |
 | How are breeds and crosses recorded? | [Breed records](breed-records.md) | Ask Ignus how their list and auction papers write a cross. |
 | Which jobs do livestock farmers do, and when should StockMan support each? | [Livestock activities](livestock-activities.md) | Stages agreed. Ask Ignus which three jobs his family does most. |
 | How can farmers change activities safely? | [Activity templates](activity-templates.md) | Try a combined session, edit a template and verify the old records. |

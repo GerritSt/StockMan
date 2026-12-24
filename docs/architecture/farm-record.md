@@ -8,7 +8,7 @@ updated: 2026-12-24
 
 # How StockMan is built and what it keeps
 
-**For Gerrit's review. Nothing here is decided or approved for building.** On 24 December 2026 he asked for the code architecture and data model to be designed after the screens. This page is that design. The [code design for Ignus's version](../plans/stages/2-field-mvp/mvp-code-design.md) says which part of it is built first.
+**Gerrit reviewed this page on 24 December 2026 and agreed to the choices below. Building is not approved.** He had asked for the code architecture and data model to be designed after the screens. The [code design for Ignus's version](../plans/stages/2-field-mvp/mvp-code-design.md) says which part of it is built first.
 
 ## The short answer
 
@@ -24,6 +24,13 @@ This suits StockMan for three reasons. A mistake stays visible with its reason. 
 | 2 | Who does a record belong to? | **The farm.** An account is only a way in. | Ignus's family will share one herd. Records tied to a login would have to be moved. |
 | 3 | Who has the last word once phones share? | **The online service puts records in order and checks access.** Phones keep working without it. If two phones disagree, a person is asked. | Phone clocks differ, so no phone can decide what came first. |
 | 4 | Do we build on the older app's online tables? | **No. Start clean beside them** when sharing is built. | They tie a farm to one login and put a camp on each animal. Both are the opposite of what was agreed. |
+
+**Gerrit's answers, 24 December 2026:**
+
+1. **Agreed.** "The data capture and data quality should be a big priority for StockMan. In the future the app should change contextually based on the information that was captured."
+2. **The herd belongs to the farm,** "but different profiles should be able to login to the farm. In the end I want Ignus and his father to be able to work together on the MVP for their farm." When this comes is still to be decided.
+3. **Agreed.** "Maybe ask the farmer and the foreman, and which ever one answers that is the answer."
+4. **Agreed.** "We can scrap the entire old app if necessary." The older pages stay until the new app has run at Ignus. Removing them is a task of its own after that, because it gives Ignus nothing now.
 
 **Easy to change later,** so chosen for speed now: the records are saved in one file on the phone, not in a database. Changing that means reading the file once into the new place.
 
@@ -60,7 +67,7 @@ flowchart TD
 | Its own ID | A long random number | Sending it twice does no harm |
 | Farm, person | The farm and Ignus | Who did it stays true after someone leaves |
 | Phone, number on that phone | Phone A, record 212 | Shows if one is missing |
-| **Last shared record this phone had seen** | None yet | The only way to tell later whether two people worked without knowing of each other |
+| **Which records this phone already had, for each phone** | Phone A up to 211, phone B up to 40 | The only way to tell later whether two people worked without knowing of each other. It also works for two phones that link directly. |
 | Day it happened, time it was saved | 3 January, saved 4 January 06:12 | Work written down a day later still lands on the right day |
 | Kind and version of the record | Weighed, version 1 | Old records stay readable after the app changes |
 | What was recorded | 0017, 348,500 g | |
@@ -71,7 +78,7 @@ The fourth row costs almost nothing now and can't be added to old records afterw
 
 | Thing | What is kept | Rules |
 | --- | --- | --- |
-| **Person** | Name, photo, link to the account | Records point to the person, not the name, so a name can be removed when an account is deleted. |
+| **Person** | Name, photo, link to the account, profile on this farm | Records point to the person, not the name, so a name can be removed when an account is deleted. |
 | **Farm** | Name, own list of tag colours, and whether it is a sample | The sample farm is a farm of its own and is never shared or mixed with real cattle. |
 | **Camp** | Name | A place. |
 | **Group** | Number or own name, camp since a date | A lasting set of cattle. Only a group has a camp. |
@@ -126,18 +133,21 @@ Opening the app reads the list once. After that the farm is in memory, so search
 1. Each phone sends the records the online service does not have. A repeat is recognised by its ID.
 2. The service checks the person's access, gives each record the next number and stores it.
 3. Each phone fetches what is new and works the farm out again, with its own unsent records on top.
-4. If two phones changed the same thing without knowing of each other, both records stay and the app asks a person. The [cases](../plans/stages/2-field-mvp/field-mvp.md#when-two-phones-change-the-herd) are already designed.
+4. If two phones changed the same thing without knowing of each other, both records stay and the app asks. The [cases](../plans/stages/2-field-mvp/field-mvp.md#when-two-phones-change-the-herd) are already designed.
+5. **The farmer and the foreman are both asked, and the first answer counts.** If both answer without signal, the first to reach the online service counts. The other stays in the history.
 
-**Tried on a computer, 24 December 2026.** A [small model](../../design-lab/farm-record/model.mjs) let two phones work without signal and reconnect in both orders, also with lost replies. Nothing was lost or doubled, both phones ended the same, and the one real disagreement was asked. This tests the idea, not an app or a real network. The [earlier experiment](sync.md) did the same for weights with two simulated phones and a real database.
+**Close together without signal,** two phones can also swap records directly, like joining a Spotify Jam. Gerrit asked for this. A phone then also passes on what it got from the other one, so a lost phone loses only what it had not shared. The [research](../research/nearby-phones.md) says two Android phones can do it, and an Android phone with an iPhone only on the same Wi-Fi for now. It comes after sharing over the internet, because it stops working when people walk apart.
+
+**Tried on a computer, 24 December 2026.** A [small model](../../design-lab/farm-record/model.mjs) let two phones work without signal and reconnect in both orders, also with lost replies. Nothing was lost or doubled, both phones ended the same, and the one real disagreement was asked. Two different answers ended as the first one on both phones. With a direct link the phones also stayed the same, and nothing was asked while they were close together. This tests the idea, not an app or a real network. The [earlier experiment](sync.md) did the same for weights with two simulated phones and a real database.
 
 | Farm in the model | Records | File | Opened on the computer in |
 | --- | --- | --- | --- |
-| 100 cattle, 5 years | 10,100 | 2.6 MB | About 0.04 s |
-| 1,000 cattle, 5 years | 101,000 | 26 MB | About 0.4 s |
+| 100 cattle, 5 years | 10,100 | 2.7 MB | About 0.04 s |
+| 1,000 cattle, 5 years | 101,000 | 27 MB | About 0.4 s |
 
 A phone is slower, by how much is not measured. One file is ample for Ignus's farm. A database is worth it when a big farm opens too slowly, or when sharing is built.
 
-**Profiles** for farmer, foreman and worker fit in two places: one rule that asks whether this person may do this, and separate pages in the screens layer. The records stay as they are.
+**Profiles** for farmer, foreman and worker fit in two places: one rule that asks whether this person may do this, and separate pages in the screens layer. A profile belongs to a person on a farm, not to the account, because one person can be a farmer here and a worker there. The records stay as they are.
 
 **The database behind it.** The [earlier database design](data-model.md) stays the guide for reports, owners and access on the online side. What changes is how it is filled: from the numbered records, so that it can always be rebuilt.
 

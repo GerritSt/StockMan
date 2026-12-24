@@ -41,7 +41,7 @@ Everything is under `stockman/lib/src`.
 
 ## Interfaces
 
-`farm/farm_events.dart` holds `FarmEvent` with `v` (version of its kind), `id` (UUID), `farm`, `person`, `device`, `n` (number on this phone), `seen` (last shared record this phone had, 0 for now), `on` (the day it happened), `at` (saved, UTC), `type` and `data`. Kinds for this version:
+`farm/farm_events.dart` holds `FarmEvent` with `v` (version of its kind), `id` (UUID), `farm`, `person`, `device`, `n` (number on this phone), `seen` (for each phone, the last number this phone already had, so only its own for now), `on` (the day it happened), `at` (saved, UTC), `type` and `data`. Kinds for this version:
 
 | Kind | Data |
 | --- | --- |
@@ -68,7 +68,7 @@ Everything is under `stockman/lib/src`.
 - `static Future<FarmBook> open(FarmStore store, {required String person, required String device})`
 - `FarmState get state`, and it is a `Listenable` that reports after each saved event.
 - One method per action: `addCamp`, `addGroup`, `renameGroup`, `moveGroup`, `addCattle(List<NewAnimal>)`, `undoCattle`, `addBreed`, `groupCattle`, `saveProduct`, `startSession`, `addToSession`, `record`, `skip`, `correct`, `finish`, `discard`. Each returns after the event is on the phone.
-- Every action passes one private `_may(person, action)`, which says yes for now. Profiles go there later.
+- Every action passes one private `_may(person, action)`, which says yes for now. Profiles go there, in this version or the next.
 - A broken rule throws `FarmRule(message)` and saves nothing. A failed write throws `NotSaved`.
 - One user action is one line, also for many animals. It is saved whole or not at all.
 

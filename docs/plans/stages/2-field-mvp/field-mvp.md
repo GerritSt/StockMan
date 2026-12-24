@@ -183,7 +183,7 @@ Cattle without a group are still in the herd and its total. They have no camp un
 | The same birth or purchase twice | Ask if it is one animal or two. Twins are possible. |
 | One tag number given to two animals, or two new tags to one | Keep both animals apart by their own ID and ask for the right tag. |
 
-- **Either person can answer.** The choice, the name and both original records stay in the history.
+- **The farmer and the foreman are both asked, and the first answer counts.** Gerrit's idea on 24 December 2026. The choice, the name and both original records stay in the history.
 - **The rest of the work carries on.** Only the animals in question wait. Herd counts show how many are to check.
 - **An open session keeps its list.** An animal that was sold or died stays on it, marked as gone, and no longer counts as missing.
 - **Before a sale, death or move without signal**, show when the phone last heard from the farm.
