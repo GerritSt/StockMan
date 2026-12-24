@@ -221,6 +221,22 @@ test('worker may add to open files and split its own file, but not touch the fil
   }
 });
 
+test('a claim still counts after a first part of the work was brought in', t => {
+  const {agents:[work]} = clones(t);
+  node(work,'claim','agent',id('capture'));
+  git(work,'fetch','origin');
+  git(work,'switch','--track','origin/' + branch('capture'));
+  appendFileSync(join(work,task('capture')),'\nUnderstanding: Record one weight.\n');
+  writeFileSync(join(work,file('capture')),'// first part');
+  commit(work);
+  git(work,'push','origin','HEAD','HEAD:development');
+  git(work,'fetch','origin');
+  writeFileSync(join(work,file('capture')),'// second part');
+  commit(work);
+  node(work,'verify');
+  assert.match(node(work,'board'),/BUSY.*capture.*Claim/);
+});
+
 test('worker cannot expand scope or ignore new decisions and revoked work', t => {
   const {repo,agents:[work]} = clones(t);
   node(work,'claim','agent',id('capture'));
