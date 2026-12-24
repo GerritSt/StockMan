@@ -39,7 +39,7 @@ All in `stockman/lib/screens/farm/`:
 
 ## How it was tested
 
-All 386 tests that run on the computer passed. One more needs a local copy of the online service and was left out. 34 tests are for this part:
+All 446 tests that run on the computer passed. One more needs a local copy of the online service and was left out. 34 tests are for this part:
 
 - Group 2 is renamed and moved. Its cattle show the new name and camp in the herd list, and an older weight keeps its old camp.
 - Two animals stay behind in another group, and nothing is saved when the phone can't write.
