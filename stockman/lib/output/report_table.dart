@@ -43,6 +43,7 @@ class ReportTable {
       columns = _columns(report, words),
       rows = [for (final row in report.rows) _row(report, row, words)],
       average = _average(report),
+      onItsSide = report.jobs.length > 4,
       recordedBy = 'Recorded by ${_list(report.people)}';
 
   final String title, farm, day, count, camps, recordedBy;
@@ -57,6 +58,9 @@ class ReportTable {
 
   /// The last line. Null with fewer than two weights.
   final PaperAverage? average;
+
+  /// Whether the page lies on its side. More than four jobs would be too narrow on a page that stands up.
+  final bool onItsSide;
 }
 
 class PaperColumn {

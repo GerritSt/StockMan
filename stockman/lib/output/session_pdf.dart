@@ -10,7 +10,7 @@ Future<Uint8List> sessionPdf(ReportTable table) {
   final pages = Document(title: _printable('${table.title}, ${table.day}'), creator: 'StockMan')
     ..addPage(
       MultiPage(
-        pageFormat: PdfPageFormat.a4,
+        pageFormat: table.onItsSide ? PdfPageFormat.a4.landscape : PdfPageFormat.a4,
         margin: const EdgeInsets.fromLTRB(45, 51, 45, 36),
         // The package stops at 20 pages, in case something never ends. Here every page has cattle on it.
         maxPages: 20 + table.rows.length,
