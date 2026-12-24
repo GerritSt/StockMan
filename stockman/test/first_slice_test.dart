@@ -44,8 +44,8 @@ void main() {
   testWidgets('weigh 0017, close the app, find the weight again and make the Excel file', (tester) async {
     onPhone(tester);
     await openApp(tester);
-    await tap(tester, 'Work', shows: find.text('New session'));
-    await tap(tester, 'New session', shows: find.text('Start weighing'));
+    await tap(tester, 'Work', shows: find.text('Start new session'));
+    await tap(tester, 'Start new session', shows: find.text('Start weighing'));
     await tap(tester, 'Group 1', shows: find.text('Group 1'));
     await tap(tester, 'Start weighing', shows: find.text('0017'));
     await tap(tester, '0017', shows: find.byType(TextField));
@@ -62,8 +62,8 @@ void main() {
 
     final saved = <String, Uint8List>{};
     await openApp(tester, saved: saved);
-    await tap(tester, 'Work', shows: find.text('Weigh'));
-    await tap(tester, 'Weigh', shows: find.text('0017'));
+    await tap(tester, 'Work', shows: find.textContaining('Continue Group 1'));
+    await tap(tester, 'Continue Group 1, 1 of 11 done', shows: find.text('0017'));
     final row = find.ancestor(of: find.text('0017'), matching: find.byType(ListTile));
     expect(find.descendant(of: row, matching: find.text('348.5 kg')), findsOneWidget);
 
