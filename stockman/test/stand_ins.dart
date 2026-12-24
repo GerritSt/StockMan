@@ -21,9 +21,9 @@ class MemoryStore implements RecordStore {
   Future<SavedRecords> read() async => SavedRecords(own: [...own], received: [...received]);
 
   @override
-  Future<void> add(Record record) async {
+  Future<void> add(List<Record> records) async {
     if (fails) throw const FileSystemException('No space left');
-    own.add(record);
+    own.addAll(records);
   }
 
   @override

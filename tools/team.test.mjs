@@ -353,7 +353,7 @@ test('testing pins a build, a failure allows only its repair, review needs every
 test('app code gathers on the build branch while the owner reads the log on development', t => {
   const {repo,agents:[work]} = clones(t);
   const config = JSON.parse(readFileSync(join(repo,'tools/team.json'),'utf8'));
-  writeFileSync(join(repo,'tools/team.json'),JSON.stringify({...config,buildBranch:'feature/version'}));
+  writeFileSync(join(repo,'tools/team.json'),JSON.stringify({...config,buildBranch:'feature/version',open:['stockman/test/path_test.dart']}));
   const issued = readFileSync(join(repo,task('capture')),'utf8');
   writeFileSync(join(repo,task('capture')),issued.replace('owns: '+file('capture'),'owns: '+file('capture')+' docs/build-log/capture.md'));
   mkdirSync(join(repo,'docs/build-log'));
@@ -369,6 +369,8 @@ test('app code gathers on the build branch while the owner reads the log on deve
   git(work,'fetch','origin');
   git(work,'switch','--track','origin/'+branch('capture'));
   writeFileSync(join(work,file('capture')),'// synthetic');
+  mkdirSync(join(work,'stockman/test'),{recursive:true});
+  writeFileSync(join(work,'stockman/test/path_test.dart'),'// an open test');
   mkdirSync(join(work,'docs/build-log'),{recursive:true});
   writeFileSync(join(work,'docs/build-log/capture.md'),'---\ntitle: Capture\nsummary: A tag can be saved.\nupdated: 2026-12-22\n---\n\nDone.\n');
   mkdirSync(join(work,'docs/build-log/pictures'));

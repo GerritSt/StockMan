@@ -102,7 +102,7 @@ class FarmBook {
       reason: wanted.reason,
     );
     try {
-      await _store.add(record);
+      await _store.add([record]);
     } catch (_) {
       await _lookAgain();
       if (farm.record(record.id) != null) return record;

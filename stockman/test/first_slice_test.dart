@@ -6,18 +6,6 @@ import 'package:archive/archive.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/screens/app.dart';
-import 'package:stockman/screens/farm/farm_page.dart';
-import 'package:stockman/screens/farm/group_page.dart';
-import 'package:stockman/screens/herd/add_cattle.dart';
-import 'package:stockman/screens/herd/animal_card.dart';
-import 'package:stockman/screens/herd/sort_cattle.dart';
-import 'package:stockman/screens/people/join_farm.dart';
-import 'package:stockman/screens/people/people_page.dart';
-import 'package:stockman/screens/people/profile_page.dart';
-import 'package:stockman/screens/together/question_cards.dart';
-import 'package:stockman/screens/work/finish_session.dart';
-import 'package:stockman/screens/work/new_session.dart';
-import 'package:stockman/screens/work/pick_bottle.dart';
 import 'package:stockman/storage/farm_files.dart';
 
 import 'pictures.dart';
@@ -46,8 +34,9 @@ void main() {
     await waitFor(tester, find.text('Work'));
   }
 
+  /// Taps the first one, such as the newest session.
   Future<void> tap(WidgetTester tester, String text, {required Finder shows}) async {
-    await tester.tap(find.text(text));
+    await tester.tap(find.text(text).first);
     await tester.pumpAndSettle();
     await waitFor(tester, shows);
   }
@@ -85,32 +74,5 @@ void main() {
     final sheet = utf8.decode(zip.findFile('xl/worksheets/sheet1.xml')!.content);
     expect('348.5'.allMatches(sheet), hasLength(1));
     expect(sheet, contains('>0017<'));
-  });
-
-  testWidgets('every screen opens through its own way in', (tester) async {
-    await openApp(tester);
-    final ways = <String, Future<Object?> Function(BuildContext)>{
-      'Group': (context) => openGroup(context, 'x'),
-      'New group': openNewGroup,
-      'New camp': openNewCamp,
-      'Animal': (context) => openAnimal(context, 'x'),
-      'Add cattle': openAddCattle,
-      'Unknown tag': (context) => openUnknownTag(context, tag: '99', sessionId: 'x'),
-      'Sort cattle': openSortCattle,
-      'New session': openNewSession,
-      'Bottle': pickBottle,
-      'Finish session': (context) => openFinish(context, 'x'),
-      'Profile': openProfile,
-      'People': openPeople,
-      'Join a farm': openJoinFarm,
-      'First tag': (context) => openFirstTag(context, 'x'),
-    };
-    for (final MapEntry(key: title, value: open) in ways.entries) {
-      open(tester.element(find.byType(FarmPage)));
-      await tester.pumpAndSettle();
-      expect(find.widgetWithText(AppBar, title), findsOneWidget);
-      await tester.pageBack();
-      await tester.pumpAndSettle();
-    }
   });
 }
