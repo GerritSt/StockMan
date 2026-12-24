@@ -77,7 +77,10 @@ AppBar _bar({required Widget title, required List<Widget> actions, bool line = t
       // A page with a back arrow has no space of its own before the title.
       title: Builder(
         builder: (context) => Padding(
-          padding: EdgeInsets.only(left: back && Navigator.of(context).canPop() ? 0 : Look.side),
+          // Asks the page itself, because a page that lies on top now says nothing about this one.
+          padding: EdgeInsets.only(
+            left: back && (ModalRoute.of(context)?.impliesAppBarDismissal ?? false) ? 0 : Look.side,
+          ),
           child: title,
         ),
       ),

@@ -6,13 +6,15 @@ import '../../farm/groups.dart';
 import '../../farm/session_report.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
+import '../herd/add_cattle.dart';
 import '../look/header.dart';
 import '../look/look.dart';
-import '../look/popup.dart';
 import 'dose_sheet.dart';
 import 'finish_session.dart';
 import 'record_popup.dart';
+import 'session_bottom.dart';
 import 'session_files.dart';
+import 'session_menu.dart';
 import 'session_search.dart';
 import 'session_table.dart';
 import 'take_over_bar.dart';
@@ -64,18 +66,13 @@ class _SessionPageState extends State<_SessionPage> {
     await _open(animal.id);
   }
 
-  Future<void> _more(SessionReport report) => showSheet(
-    context,
-    title: 'Export without finishing',
-    builder: (sheet) => Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SessionFiles(report),
-        const SizedBox(height: 8),
-        TextButton(onPressed: () => Navigator.of(sheet).pop(), child: const Text('Close')),
-      ],
-    ),
-  );
+  /// A tag that nobody knows yet. It joins the herd and this session.
+  Future<void> _addNew(String tag) async {
+    final id = await openUnknownTag(context, tag: tag, sessionId: widget.sessionId);
+    if (id == null || !mounted) return;
+    _closeSearch();
+    await _open(id);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -87,8 +84,13 @@ class _SessionPageState extends State<_SessionPage> {
         appBar: FindHeader(typed: _typed, onClose: _closeSearch),
         body: ListenableBuilder(
           listenable: _typed,
-          builder: (context, _) =>
-              FoundInSession(session, _typed.text.trim(), onTap: _open, onAdd: mayRecord ? _add : null),
+          builder: (context, _) => FoundInSession(
+            session,
+            _typed.text.trim(),
+            onTap: _open,
+            onAdd: mayRecord ? _add : null,
+            onAddNew: mayRecord ? _addNew : null,
+          ),
         ),
       );
     }
@@ -110,7 +112,7 @@ class _SessionPageState extends State<_SessionPage> {
             IconButton(
               tooltip: 'More',
               icon: const Icon(Icons.more_vert),
-              onPressed: () => _more(SessionReport.of(farm, session.id)),
+              onPressed: () => openSessionMenu(context, session),
             ),
         ],
       ),
@@ -137,14 +139,26 @@ class _SessionPageState extends State<_SessionPage> {
             ),
           ),
           if (mayRecord && _last != null && !toDo.contains(_last))
-            _LastDone(tagWords(farm.animal(_last!)!), jobs: session.jobs.length),
+            LastDone(
+              session,
+              animal: _last!,
+              tag: tagWords(farm.animal(_last!)!),
+              onChange: () => _open(_last!),
+            ),
         ],
       ),
       bottomNavigationBar: session.open
-          ? _Progress(
+          ? SessionProgress(
               done: session.animals.length - toDo.length,
               all: session.animals.length,
-              onFinish: mayRecord ? () => openFinish(context, session.id) : null,
+              onFinish: mayRecord
+                  ? () => openFinish(
+                      context,
+                      session.id,
+                      onAnimal: _open,
+                      onMore: () => setState(() => _onlyToDo = true),
+                    )
+                  : null,
             )
           : SafeArea(
               minimum: const EdgeInsets.all(8),
@@ -210,78 +224,6 @@ class _WhereAndWhich extends StatelessWidget {
           child: Text(words, style: picked ? Look.strong : Look.plain.copyWith(color: Look.quiet)),
         ),
       ),
-    ),
-  );
-}
-
-/// Says that the animal that was open last is ready, while the farmer looks for the next one.
-class _LastDone extends StatelessWidget {
-  const _LastDone(this.tag, {required this.jobs});
-
-  final String tag;
-  final int jobs;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    color: Look.main,
-    constraints: const BoxConstraints(minHeight: 48),
-    alignment: Alignment.centerLeft,
-    padding: const EdgeInsets.symmetric(horizontal: Look.side, vertical: 8),
-    child: Text.rich(
-      TextSpan(
-        children: [
-          TextSpan(
-            text: tag,
-            style: Look.heading.copyWith(color: Colors.white),
-          ),
-          TextSpan(
-            text: switch (jobs) {
-              1 => ' done',
-              2 => ' both jobs done',
-              _ => ' all $jobs jobs done',
-            },
-          ),
-        ],
-      ),
-      style: Look.plain.copyWith(color: Colors.white),
-    ),
-  );
-}
-
-/// How far the session is, and the button to finish it for the one who records.
-class _Progress extends StatelessWidget {
-  const _Progress({required this.done, required this.all, required this.onFinish});
-
-  final int done, all;
-  final VoidCallback? onFinish;
-
-  @override
-  Widget build(BuildContext context) => SafeArea(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const DoubleLine(),
-        Container(
-          constraints: const BoxConstraints(minHeight: 62),
-          padding: const EdgeInsets.only(left: Look.side, right: 8),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(text: '$done', style: Look.heading),
-                      TextSpan(text: ' of $all done'),
-                    ],
-                  ),
-                  style: Look.plain,
-                ),
-              ),
-              if (onFinish != null) TextButton(onPressed: onFinish, child: const Text('Finish session')),
-            ],
-          ),
-        ),
-      ],
     ),
   );
 }

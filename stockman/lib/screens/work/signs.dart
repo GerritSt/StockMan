@@ -93,28 +93,3 @@ class WarningLine extends StatelessWidget {
     style: Look.small.copyWith(color: Look.warning, fontWeight: FontWeight.w500),
   );
 }
-
-/// What was recorded or skipped, with a sign before it and a small line below it.
-class Outcome extends StatelessWidget {
-  const Outcome({super.key, required this.sign, required this.title, this.line = ''});
-
-  final Widget sign;
-  final String title, line;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      sign,
-      const SizedBox(width: 9),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: Look.heading.copyWith(fontSize: 17)),
-            if (line.isNotEmpty) Text(line, style: Look.small.copyWith(fontSize: 14)),
-          ],
-        ),
-      ),
-    ],
-  );
-}

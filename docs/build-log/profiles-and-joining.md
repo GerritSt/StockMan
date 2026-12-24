@@ -49,7 +49,7 @@ What each profile may do stands in one place only: `may` in `stockman/lib/farm/p
 
 ## How it was tested
 
-NUMBERS
+All @TOTAL@ tests on the computer passed. 35 tests were added. Among those:
 
 - Anna invites Ben as a worker. He joins, works through a session, and Anna sees it under his name.
 - Every page is opened as farmer, as foreman and as worker. A worker finds no button to add cattle, move a group or invite.
@@ -60,7 +60,7 @@ NUMBERS
 
 **Also tried with a real copy of Supabase on this computer:** inviting, joining, changing, taking off, joining again, a new phone, and ten wrong codes. That was tried once and does not run by itself each time.
 
-MUTATIONS
+27 faults were put in on purpose, one at a time. The tests first missed four. Three of those got a better test. The last one does no harm: a farm that is on the phone already would only be fetched once more.
 
 The tests also found a fault in an earlier piece: someone who joined again stood in the list twice. That is repaired.
 
