@@ -1,6 +1,7 @@
 import '../../farm/breed.dart';
 import '../../farm/farm.dart';
 import '../../farm/groups.dart';
+import '../../farm/list/loads.dart';
 import '../../farm/news.dart';
 import '../../farm/people.dart';
 import '../../farm/record.dart';
@@ -34,6 +35,7 @@ String changesWords(Farm farm, List<Done> work) {
   final camp = farm.campName(to(What.camp) as String?);
   switch (record.kind) {
     case 'cattle-added':
+      if (farm.fileOf(record) case final file?) return ('${_cattle(record)} loaded', 'From $file');
       final breed = Breed.fromData(to(What.breed))?.name ?? '';
       return (
         '${_cattle(record)} added',

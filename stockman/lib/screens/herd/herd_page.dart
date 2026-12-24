@@ -8,7 +8,7 @@ import '../look/header.dart';
 import '../look/look.dart';
 import '../look/page_bar.dart';
 import '../look/popup.dart';
-import 'add_cattle.dart';
+import 'from_list/how_to_add.dart';
 import 'herd_filter.dart';
 import 'herd_list.dart';
 import 'sort_cattle.dart';
@@ -204,7 +204,7 @@ class _AddCattle extends StatelessWidget {
       tooltip: 'Add cattle',
       heroTag: null,
       isExtended: !scroll.hasClients || scroll.offset < 40,
-      onPressed: () => openAddCattle(context),
+      onPressed: () => openHowToAdd(context),
       icon: const Icon(Icons.add),
       label: const Text('Add cattle'),
     ),

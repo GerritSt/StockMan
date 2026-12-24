@@ -1,4 +1,5 @@
 import 'farm.dart';
+import 'list/loads.dart';
 import 'record.dart';
 import 'sessions.dart';
 
@@ -16,6 +17,9 @@ class WorkDone {
   final int cattle;
 
   String? get session => record.kind == 'session-finished' ? record.session : null;
+
+  /// The list that the cattle came from. Null when their tags were typed.
+  String? get load => loadOf(record);
 
   /// The group that moved, or that all these cattle came in to. Null when they came in to none or to several.
   String? get group {
@@ -75,5 +79,6 @@ extension WorkDoneOnFarm on Farm {
       last.record.kind == next.record.kind &&
       last.record.person == next.record.person &&
       last.day == next.day &&
-      last.group == next.group;
+      last.load == next.load &&
+      (next.load != null || last.group == next.group);
 }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/cattle.dart';
 import '../../farm/farm.dart';
 import '../../farm/groups.dart';
+import '../../farm/list/loads.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
 import '../../farm/work_done.dart';
@@ -52,6 +53,7 @@ class WorkDoneRow extends StatelessWidget {
             : '${cattleWords(work.cattle)} put in $name',
         '',
       ),
+      _ when work.load != null => ('${cattleWords(work.cattle)} loaded', 'From ${farm.fileOf(record)}'),
       _ => ('${cattleWords(work.cattle)} added', group == null ? '' : 'In $name'),
     };
   }

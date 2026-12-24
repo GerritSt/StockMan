@@ -129,6 +129,13 @@ abstract final class What {
   // An animal. Its kind is cow, heifer, bull, steer or calf.
   static const tag = 'tag', colour = 'colour', kind = 'kind', born = 'born', breed = 'breed', group = 'group';
 
+  /// The mother, by her ID.
+  static const mother = 'mother';
+
+  /// What the app has no place of its own for, such as a column of the farmer's own list: the name of each
+  /// and what stands in it. It is shown and never calculated with.
+  static const details = 'details';
+
   /// Two phones added the same animal. This one is the other one.
   static const sameAs = 'sameAs';
 

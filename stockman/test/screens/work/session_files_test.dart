@@ -29,6 +29,7 @@ void main() {
           clock: phone.clock,
           newId: phone.newId,
           saveFile: save ?? phone.saveFile,
+          pickFile: phone.pickFile,
           sendText: phone.sendText,
         ),
         openFarm: (_) async {},

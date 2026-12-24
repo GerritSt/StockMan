@@ -32,6 +32,7 @@ Future<void> main() async {
         clock: DateTime.now,
         newId: const Uuid().v4,
         saveFile: _saveFile,
+        pickFile: _pickFile,
         sendText: _sendText,
       ),
     ),
@@ -60,6 +61,12 @@ Future<SupabaseClient?> _openOnline() async {
 
 Future<bool> _saveFile(String name, Uint8List bytes) async =>
     await FilePicker.platform.saveFile(fileName: name, bytes: bytes) != null;
+
+/// Any file can be chosen. Phones don't agree on what an Excel or CSV file is, so a filter would hide some.
+Future<({String name, Uint8List bytes})?> _pickFile() async {
+  final file = (await FilePicker.platform.pickFiles(withData: true))?.files.single;
+  return file == null ? null : (name: file.name, bytes: file.bytes!);
+}
 
 Future<bool> _sendText(String text) async {
   final result = await SharePlus.instance.share(ShareParams(text: text));

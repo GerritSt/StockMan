@@ -5,6 +5,7 @@ import '../../farm/sessions.dart';
 import '../../farm/take_over.dart';
 import '../../farm/work_done.dart';
 import '../farm_scope.dart';
+import '../herd/from_list/list_questions.dart';
 import '../herd/herd_page.dart';
 import '../look/header.dart';
 import '../look/look.dart';
@@ -65,6 +66,7 @@ class WorkPage extends StatelessWidget {
             builder: (waiting) => PartHeading('Needs attention', number: waiting == 0 ? null : waiting),
           ),
           const QuestionCards(),
+          const ListQuestionRows(),
           const FirstJobRows(),
           CountWaiting(
             builder: (waiting) => waiting > 0

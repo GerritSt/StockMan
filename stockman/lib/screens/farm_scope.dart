@@ -21,6 +21,7 @@ class Phone {
     required this.clock,
     required this.newId,
     required this.saveFile,
+    required this.pickFile,
     required this.sendText,
   });
 
@@ -30,11 +31,15 @@ class Phone {
   final Clock clock;
   final NewId newId;
   final SaveFile saveFile;
+  final PickFile pickFile;
   final SendText sendText;
 }
 
 /// Asks the person where to save a file. False when they changed their mind.
 typedef SaveFile = Future<bool> Function(String name, Uint8List bytes);
+
+/// Asks the person to choose a file, and reads it. Null when they changed their mind.
+typedef PickFile = Future<({String name, Uint8List bytes})?> Function();
 
 /// Asks the person how to send a text, such as with WhatsApp or email. False when they changed their mind.
 typedef SendText = Future<bool> Function(String text);

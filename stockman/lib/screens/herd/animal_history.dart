@@ -4,6 +4,7 @@ import '../../farm/groups.dart';
 import '../../farm/jobs/all_jobs.dart';
 import '../../farm/jobs/job.dart';
 import '../../farm/jobs/vaccinate.dart';
+import '../../farm/list/loads.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
 import '../words/animal_words.dart';
@@ -68,7 +69,8 @@ const _nothing = ('', <String>[]);
     final first = before == null || before == '';
     switch (what) {
       case What.type:
-        return ('Joined the herd', const []);
+        final row = farm.rowOf(record, animal);
+        return ('Joined the herd', [if (row != null) 'From ${row.file}, ${row.sheet}, row ${row.row}']);
       case What.breed:
         return ('Breed added', [breedWords(Breed.fromData(to)!)]);
       case What.tag when to == '':

@@ -4,9 +4,11 @@ import '../../farm/cattle.dart';
 import '../../farm/first_jobs.dart';
 import '../../farm/people.dart';
 import '../farm_scope.dart';
+import '../herd/from_list/list_questions.dart';
 import '../together/question_cards.dart';
 
-/// Counts what waits for this person: questions between two phones, cattle that lost their tag, and the
+/// Counts what waits for this person: questions between two phones or about
+/// a list, cattle that lost their tag, and the
 /// small jobs of the sample farm. The heading on the Work page and the number on its button at the bottom
 /// show the same.
 class CountWaiting extends StatelessWidget {
@@ -19,7 +21,12 @@ class CountWaiting extends StatelessWidget {
     valueListenable: FarmScope.of(context).seen,
     builder: (context, _, _) {
       final scope = FarmScope.of(context);
-      return builder(questionsFor(scope).length + withoutTagFor(scope).length + firstJobsOf(scope).length);
+      return builder(
+        questionsFor(scope).length +
+            withoutTagFor(scope).length +
+            openListsFor(scope).length +
+            firstJobsOf(scope).length,
+      );
     },
   );
 }
