@@ -169,7 +169,7 @@ void main() {
 
   testWidgets('an empty farm says what comes first', (tester) async {
     onPhone(tester);
-    await openApp(tester);
+    await openApp(tester, sample: false);
     expect(find.text('No cattle yet'), findsOneWidget);
     expect(find.text('Groups and camps'), findsNothing);
     await savePicture(tester, 'look-and-pages-empty');
