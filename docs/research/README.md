@@ -11,7 +11,7 @@ updated: 2026-12-24
 | Question | Evidence and implications | Next check |
 | --- | --- | --- |
 | What makes the phone feel fast? | [Flutter, storage and performance](mobile-stack.md#what-makes-the-phone-feel-fast) | Profile lookup, local saves, journal replay and Excel export on hardware. |
-| What blocks store testing? | [Android and iOS release evidence](store-readiness.md) | Verify SDK, signing, account type and the update path before upload. |
+| What blocks the stores, and how do testers get the app? | [The app against both stores' rules](store-readiness.md) | Build a store file with a newer Flutter and read it, and build the iPhone app on GitHub's Mac. |
 | What happens from the office to the kraal and back? | [Cattle lists, weighing and vaccination](kraal-workflows.md) | Rehearse the printed list and evening Excel update with synthetic records. |
 | Which mistakes can be caught at the crush? | [Recording errors](recording-errors.md) and [ranked checks](../features/verification.md) | Compare manual checks with scale photos, including time per animal and errors missed. |
 | Could StockMan estimate a weight? | [Weight estimates](weight-estimates.md) | Test against two past weighings of the same group. |
