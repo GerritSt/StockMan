@@ -40,7 +40,7 @@ All in `stockman/lib/screens/farm/`:
 
 ## How it was tested
 
-All 469 tests that run on the computer passed. One more needs a local copy of the online service and was left out. 35 tests are for this part:
+All 469 tests that run on the computer passed. One more needs a local copy of the online service and was left out. 38 tests are for this part:
 
 - Group 2 is renamed and moved. Its cattle show the new name and camp in the herd list, and an older weight keeps its old camp.
 - Two animals stay behind in another group, and nothing is saved when the phone can't write.
@@ -63,6 +63,7 @@ Not tried on a phone yet.
 - **Cattle that stay behind stay in the old camp.** You can only choose a group that is in that camp, or a new one.
 - **A move can't be dated before the group came to its camp.**
 - **Dam and dam are the same name.** The app does not make a second one.
+- **Tags typed one after another are one line under Done,** such as "60 cattle put in Group 1". That holds for one person on one day, until something else is done with the group.
 - **Session is hidden while you have a session open,** the same as on the Work page. It is also hidden for an empty group.
 - **Removing a group asks once,** because it can't be undone.
 - **Farm, Work and Herd stay at the bottom of a group's page,** as in the design. They were missing at first and were added the same day. A tap goes straight to that page. The herd list of one group has them too.

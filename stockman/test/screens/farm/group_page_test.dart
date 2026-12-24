@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
@@ -169,8 +170,33 @@ void main() {
     await tapOn(tester, button('Put 2 cattle in Group 2'));
     await tapOn(tester, button('Put in Group 2'));
     expect(book.farm.groups[1].cattle, hasLength(before + 2));
-    expect(find.text('2 cattle put in Group 2'), findsOneWidget);
+    // With those of the start of the farm, because that was the same day.
+    expect(find.text('${before + 2} cattle put in Group 2'), findsOneWidget);
     expect(find.text('${before + 2} cattle'), findsOneWidget);
+  });
+
+  testWidgets('cattle that came in one after another are one line', (tester) async {
+    NewAnimal tagged(String tag, String group) =>
+        NewAnimal(tag: tag, colour: 'blue', kind: 'cow', group: group);
+
+    await openGroup(
+      tester,
+      'Group 7',
+      also: (book) async {
+        final two = book.farm.groups[1], seven = await book.addGroup('7');
+        await book.addCattle([tagged('T-1', seven)]);
+        await book.addCattle([tagged('T-2', seven), tagged('T-3', two.id)]);
+        await book.sortInto(seven, [two.cattle.first.id]);
+        final wrong = await book.addCattle([tagged('T-4', seven)]);
+        await book.undoAdding(wrong.single);
+        await book.renameGroup(seven, 'Weaners');
+        await book.addCattle([tagged('T-5', seven)]);
+        await book.renameGroup(seven, '7');
+      },
+    );
+    expect(find.text('3 cattle put in Group 7'), findsOneWidget, reason: 'the wrong one was taken back');
+    expect(find.text('1 animal put in Weaners'), findsOneWidget, reason: 'the group had a new name by then');
+    expect(find.textContaining(' put in '), findsNWidgets(2));
   });
 
   testWidgets('only an empty group can be removed, after one question', (tester) async {

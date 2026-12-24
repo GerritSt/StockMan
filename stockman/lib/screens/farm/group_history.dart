@@ -22,10 +22,7 @@ class GroupHistory extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), farm = scope.farm;
-    final lines = <_Line>[
-      for (final record in farm.history(group.id).reversed)
-        if (!farm.wasDiscarded(record)) _line(farm, record),
-    ];
+    final lines = _lines(farm);
     // A move of last week that is written down today stands at last week. The number keeps lines of the
     // same day in their order.
     final order = [for (var i = 0; i < lines.length; i++) i]
@@ -45,9 +42,42 @@ class GroupHistory extends StatelessWidget {
     );
   }
 
+  /// One line for each thing that was done, the newest first. Tags that one person put in one after another
+  /// on the same day are one line together.
+  List<_Line> _lines(Farm farm) {
+    final lines = <_Line>[];
+    Record? before;
+    var together = 0;
+    for (final record in farm.records) {
+      if (farm.wasDiscarded(record)) continue;
+      final came = _cameIn(farm, record);
+      if (came > 0) {
+        final goesOn = before != null && before.person == record.person && before.on == record.on;
+        if (goesOn) lines.removeLast();
+        together = goesOn ? together + came : came;
+        before = record;
+        lines.add(_Line(record.on, '${cattleWords(together)} put in ${_nameThen(farm, record)}', '', null));
+      } else if (record.about.contains(group.id)) {
+        before = null;
+        lines.add(_line(farm, record));
+      }
+    }
+    return lines.reversed.toList();
+  }
+
+  /// How many cattle this record put in the group, from the herd or as new ones. Not what was taken back.
+  int _cameIn(Farm farm, Record record) => switch (record.kind) {
+    'cattle-sorted' || 'cattle-added' when farm.latest(record) == record =>
+      record.changes.where((one) => one.what == What.group && one.to == group.id).length,
+    _ => 0,
+  };
+
+  String _nameThen(Farm farm, Record record) =>
+      groupTitle(farm.then(record, group.id, What.name) as String? ?? '');
+
   _Line _line(Farm farm, Record record) {
     final id = group.id;
-    final name = groupTitle(farm.then(record, id, What.name) as String? ?? '');
+    final name = _nameThen(farm, record);
     final camp = farm.campName(farm.then(record, id, What.camp) as String?);
     _Line line(String title, [String small = '']) => _Line(record.on, title, small, record.session);
 
@@ -71,8 +101,6 @@ class GroupHistory extends StatelessWidget {
         // This is the group in which the others stayed behind.
         final moved = groupTitle(farm.then(record, record.about.first, What.name) as String? ?? '');
         return line('${cattleWords(_stayed(record))} stayed behind', 'From $moved');
-      case 'cattle-sorted':
-        return line('${cattleWords(record.about.length - 1)} put in $name');
       case 'session-started':
         final session = farm.session(record.session!)!;
         final jobs = session.jobs.map((job) => jobTitle(job.id).toLowerCase()).join(' and ');
