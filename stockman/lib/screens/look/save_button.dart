@@ -1,0 +1,59 @@
+import 'package:flutter/material.dart';
+
+import '../words/problem_words.dart';
+import 'look.dart';
+
+/// The main button of a page or sheet that saves something.
+///
+/// Two quick taps save once. When it did not work, the reason stands above the button and it can be tapped
+/// again. What was typed stays, because nothing closes until [onSave] is done.
+class SaveButton extends StatefulWidget {
+  const SaveButton(this.words, {super.key, required this.onSave});
+
+  /// What will be saved, such as "Move Group 2 to Dam". Or what is still missing, while [onSave] is null.
+  final String words;
+  final Future<void> Function()? onSave;
+
+  @override
+  State<SaveButton> createState() => _SaveButtonState();
+}
+
+class _SaveButtonState extends State<SaveButton> {
+  bool _busy = false;
+  String? _problem;
+
+  Future<void> _save() async {
+    // Asked here as well, because a second tap can come before the button is drawn again.
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _problem = null;
+    });
+    try {
+      await widget.onSave!();
+    } catch (problem) {
+      if (mounted) setState(() => _problem = problemWords(problem));
+    }
+    if (mounted) setState(() => _busy = false);
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      if (_problem case final problem?)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Semantics(
+            liveRegion: true,
+            child: Text(problem, style: Look.strong.copyWith(color: Look.warning)),
+          ),
+        ),
+      FilledButton(
+        onPressed: widget.onSave == null || _busy ? null : _save,
+        child: Text(widget.words, textAlign: TextAlign.center),
+      ),
+    ],
+  );
+}
