@@ -5,6 +5,26 @@ plugins {
     id "dev.flutter.flutter-gradle-plugin"
 }
 
+// Every file for testers is signed with StockMan's own key, because Android only takes an update that was
+// signed with the same one. On the laptop key.properties says where the key is, and Git ignores that file.
+// On GitHub the workflow says it. How to make the key: docs/development/signing-key.md.
+def signing = new Properties()
+def signingFile = rootProject.file("key.properties")
+if (signingFile.exists()) signingFile.withReader("UTF-8") { signing.load(it) }
+def storeFileName = System.getenv("STOCKMAN_KEY_FILE") ?: signing.getProperty("storeFile")
+def signingPassword = System.getenv("STOCKMAN_KEY_PASSWORD") ?: signing.getProperty("storePassword")
+def signingKey = storeFileName ? rootProject.file(storeFileName) : null
+
+// What is missing, or null.
+def signingProblem = null
+if (!signingKey) {
+    signingProblem = "The signing key is not set up on this computer. Copy key.properties.example to key.properties and fill it in."
+} else if (!signingKey.isFile()) {
+    signingProblem = "There is no signing key at ${signingKey}. Check storeFile in key.properties. It needs / and not \\."
+} else if (!signingPassword) {
+    signingProblem = "The password of the signing key is missing. Fill in storePassword in key.properties."
+}
+
 android {
     namespace = "com.example.stockman"
     compileSdk = flutter.compileSdkVersion
@@ -43,12 +63,31 @@ android {
         }
     }
 
+    signingConfigs {
+        if (!signingProblem) {
+            release {
+                storeFile = signingKey
+                storePassword = signingPassword
+                // One password for the file and the key in it. That is how keytool makes them.
+                keyPassword = signingPassword
+                keyAlias = "stockman"
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.debug
+            // Never the debug key: each computer has its own, so a phone would refuse the next update.
+            signingConfig = signingProblem ? null : signingConfigs.release
         }
+    }
+}
+
+// Trying the app with a debug build needs no key. A release build stops here, before the long work.
+gradle.taskGraph.whenReady { graph ->
+    def makesRelease = graph.allTasks.any { it.project == project && it.name ==~ /(package|sign|validateSigning).*Release.*/ }
+    if (makesRelease && signingProblem) {
+        throw new GradleException(signingProblem + " The guide is docs/development/signing-key.md.")
     }
 }
 

@@ -1,0 +1,5 @@
+# Where the signing key is on this computer. Copy this file, name the copy key.properties and fill it in.
+# Git ignores the copy. Never put the password in this example.
+# Use / in the path, not \. The guide is docs/development/signing-key.md.
+storeFile=C:/Users/YOUR-NAME/stockman-key/stockman.jks
+storePassword=
