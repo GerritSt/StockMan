@@ -97,7 +97,7 @@ class BoxButton extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: Look.heading, maxLines: 2, overflow: TextOverflow.ellipsis),
+                Text(title, style: Look.heading, maxLines: 3, overflow: TextOverflow.ellipsis),
                 ...lines,
               ],
             ),

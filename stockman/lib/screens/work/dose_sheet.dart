@@ -167,6 +167,8 @@ class _DoseSheetState extends State<_DoseSheet> {
   List<Widget> _dose(Check? worked) => [
     TextField(
       controller: _ml,
+      // The worked out dose and the buttons below it stay above the keyboard.
+      scrollPadding: const EdgeInsets.fromLTRB(20, 20, 20, 190),
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
       decoration: const InputDecoration(labelText: 'Dose given', suffixText: 'ml'),
       onChanged: (_) => setState(() => _problem = null),

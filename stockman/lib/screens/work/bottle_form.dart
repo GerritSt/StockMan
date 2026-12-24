@@ -107,7 +107,14 @@ class BottleField extends StatelessWidget {
           maxLength: most,
           keyboardType: number ? const TextInputType.numberWithOptions(decimal: true) : null,
           autocorrect: false,
-          decoration: InputDecoration(isDense: true, counterText: '', hintText: hint),
+          decoration: InputDecoration(
+            isDense: true,
+            counterText: '',
+            // Large letters get smaller here rather than cut off.
+            hint: hint == null
+                ? null
+                : FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(hint!)),
+          ),
         ),
       ),
     ],
