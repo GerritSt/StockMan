@@ -133,11 +133,13 @@ extension Sessions on Farm {
 }
 
 extension SessionActions on FarmBook {
-  /// Gives the ID of the new session. Its cattle are those in the groups at this moment.
+  /// Gives the ID of the new session. Its cattle are those in the groups at this moment. With
+  /// [withoutGroup] the cattle that are in no group come too, so a farm needs no groups to start.
   ///
   /// [bottles] has the bottle for each job that needs one, by the ID of the job.
   Future<String> startSession({
     required List<String> groups,
+    bool withoutGroup = false,
     required List<Job> jobs,
     Map<String, Bottle> bottles = const {},
   }) async {
@@ -145,7 +147,7 @@ extension SessionActions on FarmBook {
       final id = newId();
       final animals = [
         for (final animal in farm.cattle)
-          if (groups.contains(animal.group)) animal.id,
+          if (animal.group == null ? withoutGroup : groups.contains(animal.group)) animal.id,
       ];
       final noBottle = jobs.any((job) => _needsBottle(job) && bottles[job.id] == null);
       if (animals.isEmpty || jobs.isEmpty || noBottle) throw FarmProblem.empty;
