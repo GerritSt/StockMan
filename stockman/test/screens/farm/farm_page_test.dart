@@ -40,6 +40,7 @@ void main() {
     onPhone(tester);
     await openApp(
       tester,
+      sample: false,
       fill: (book) => book.addCattle([
         const NewAnimal(tag: '0017', colour: 'blue', kind: 'cow'),
         const NewAnimal(tag: '17', colour: 'yellow', kind: 'heifer'),
@@ -62,6 +63,7 @@ void main() {
     onPhone(tester);
     await openApp(
       tester,
+      sample: false,
       fill: (book) async {
         await book.addGroup('1');
         await book.addCattle([const NewAnimal(tag: '17', colour: 'yellow', kind: 'heifer')]);
@@ -80,6 +82,7 @@ void main() {
     onPhone(tester);
     await openApp(
       tester,
+      sample: false,
       fill: (book) async {
         await book.addCattle([const NewAnimal(tag: '17', colour: 'yellow', kind: 'heifer')]);
         await joinAsWorker(book);
