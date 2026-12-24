@@ -79,18 +79,21 @@ class CardNotices extends StatelessWidget {
 
 /// One line of the card that asks to look, with a button beside it.
 class NoticeLine extends StatelessWidget {
-  const NoticeLine(this.words, {super.key, this.button});
+  const NoticeLine(this.words, {super.key, this.button, this.good = false});
 
   final String words;
   final Widget? button;
 
+  /// Good news, such as what was just saved.
+  final bool good;
+
   @override
   Widget build(BuildContext context) => CardLine(
-    colour: Look.warningTint,
+    colour: good ? Look.tint : Look.warningTint,
     child: Row(
       children: [
         Expanded(
-          child: Text(words, style: Look.strong.copyWith(color: Look.warning)),
+          child: Text(words, style: Look.strong.copyWith(color: good ? Look.main : Look.warning)),
         ),
         ?button,
       ],

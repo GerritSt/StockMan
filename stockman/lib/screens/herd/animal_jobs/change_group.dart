@@ -37,7 +37,7 @@ class _ChangeGroupFormState extends State<ChangeGroupForm> {
     final record = await scope.book.sortInto(group.id, [card.animal.id]);
     if (!mounted) return;
     final camp = campNow(scope.farm, group);
-    closeCard(context, record, '${card.who} is in ${groupTitle(group.name)}${camp.isEmpty ? '' : ', $camp'}');
+    card.onSaved(record, '${card.who} is in ${groupTitle(group.name)}${camp.isEmpty ? '' : ', $camp'}');
   }
 
   @override

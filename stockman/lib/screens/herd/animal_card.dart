@@ -5,10 +5,13 @@ import '../../farm/breed.dart';
 import '../../farm/cattle.dart';
 import '../../farm/in_and_out.dart';
 import '../../farm/people.dart';
+import '../../farm/record.dart';
+import '../../farm/undo.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
+import '../look/undo_bar.dart';
 import '../words/animal_words.dart';
 import '../words/day_words.dart';
 import '../words/problem_words.dart';
@@ -33,14 +36,19 @@ export 'card_notices.dart' show animalNotices;
 Future<void> openAnimal(BuildContext context, String animalId, {AnimalJob? job}) {
   final seen = FarmScope.of(context).seen;
   seen.value = {...seen.value, animalId};
-  return showPopupWithPad(context, builder: (_) => _AnimalCard(animalId, job));
+  final overPopup = ModalRoute.of(context) is PopupRoute;
+  return showPopupWithPad(context, builder: (_) => _AnimalCard(animalId, job, staysOpen: overPopup));
 }
 
 class _AnimalCard extends StatefulWidget {
-  const _AnimalCard(this.animalId, this.job);
+  const _AnimalCard(this.animalId, this.job, {required this.staysOpen});
 
   final String animalId;
   final AnimalJob? job;
+
+  /// Whether the card stays after saving, with Undo at its top. In a session it opens over the popup that
+  /// weighs or vaccinates, and that would cover an Undo at the bottom of the page.
+  final bool staysOpen;
 
   @override
   State<_AnimalCard> createState() => _AnimalCardState();
@@ -51,7 +59,41 @@ class _AnimalCardState extends State<_AnimalCard> {
   late AnimalJob? _job = widget.job;
   String? _problem;
 
-  void _open(AnimalJob? job) => setState(() => _job = job);
+  /// What was just saved while the card stays open.
+  ({Record record, String said})? _saved;
+
+  void _open(AnimalJob? job) => setState(() {
+    _job = job;
+    _saved = null;
+    _problem = null;
+  });
+
+  void _onSaved(Record record, String words) {
+    final book = FarmScope.of(context).book;
+    final said = '${words[0].toUpperCase()}${words.substring(1)}';
+    if (widget.staysOpen) {
+      _open(null);
+      return setState(() => _saved = (record: record, said: said));
+    }
+    showUndo(ScaffoldMessenger.of(context), said, () => book.undo(record));
+    Navigator.of(context).pop();
+  }
+
+  Future<void> _undo(Record record) => _tryTo(() async {
+    await FarmScope.of(context).book.undo(record);
+    _saved = null;
+  });
+
+  /// Does it, and says at the top of the card when that fails.
+  Future<void> _tryTo(Future<void> Function() save) async {
+    String? problem;
+    try {
+      await save();
+    } catch (error) {
+      problem = problemWords(error);
+    }
+    if (mounted) setState(() => _problem = problem);
+  }
 
   void _answer(OnCard card, Attention waiting) => waiting.waits == Waits.check
       ? _open(AnimalJob.check)
@@ -65,18 +107,12 @@ class _AnimalCardState extends State<_AnimalCard> {
       title: animal.tag.isEmpty ? 'Breed' : 'Breed of ${animal.tag}',
     );
     if (breed == null) return;
-    String? problem;
-    try {
-      await book.addBreed(animal.id, breed);
-    } catch (error) {
-      problem = problemWords(error);
-    }
-    if (mounted) setState(() => _problem = problem);
+    await _tryTo(() => book.addBreed(animal.id, breed));
   }
 
   Future<void> _putBack(OnCard card) async {
     final record = await FarmScope.of(context).book.returnToHerd(card.animal.id);
-    if (mounted) closeCard(context, record, '${card.who} is back in the herd');
+    if (mounted) card.onSaved(record, '${card.who} is back in the herd');
   }
 
   @override
@@ -85,7 +121,7 @@ class _AnimalCardState extends State<_AnimalCard> {
     final animal = farm.animal(widget.animalId);
     // Another phone may have taken back that it was added, while this card is open.
     if (animal == null) return const SizedBox.shrink();
-    final card = OnCard(animal, top: CardTop(animal), onBack: () => _open(null));
+    final card = OnCard(animal, top: CardTop(animal), onBack: () => _open(null), onSaved: _onSaved);
     final inHerd = farm.has(animal.id), mayChange = scope.can(Act.changeHerd);
     // Another phone may also have sold it. Then there is nothing left to fill in.
     if (_job case final job? when inHerd) return _form(job, card);
@@ -101,6 +137,12 @@ class _AnimalCardState extends State<_AnimalCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (_problem != null) NoticeLine(_problem!),
+          if (_saved case (:final record, :final said)?)
+            NoticeLine(
+              said,
+              good: true,
+              button: OutlinedButton(onPressed: () => _undo(record), child: const Text('Undo')),
+            ),
           CardNotices(animal, onAnswer: (waiting) => _answer(card, waiting)),
           if (inHerd) JobButtons(animal, onPicked: _open),
           _BreedLine(

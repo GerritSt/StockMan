@@ -34,7 +34,7 @@ class _RemindFormState extends State<RemindForm> {
     final record = await FarmScope.of(
       context,
     ).book.remind(card.animal.id, _words.text, on: from.on, time: from.time);
-    if (mounted) closeCard(context, record, 'Reminder for ${card.who} ${fromWords(from, today: _today)}');
+    if (mounted) card.onSaved(record, 'Reminder for ${card.who} ${fromWords(from, today: _today)}');
   }
 
   @override

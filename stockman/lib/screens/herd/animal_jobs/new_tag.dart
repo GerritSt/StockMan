@@ -43,7 +43,7 @@ class _NewTagFormState extends State<NewTagForm> {
     final book = FarmScope.of(context).book, tag = _typed.value, who = widget.card.who;
     await book.addTagColour(colour);
     final record = await book.changeTag(_animal.id, tag: tag, colour: colour, reason: _reason);
-    if (mounted) closeCard(context, record, _isFirst ? '$tag is saved' : '$who is now $tag');
+    if (mounted) widget.card.onSaved(record, _isFirst ? '$tag is saved' : '$who is now $tag');
   }
 
   String? _missing(Farm farm, String tag) {

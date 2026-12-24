@@ -31,7 +31,7 @@ class _MissingFormState extends State<MissingForm> {
     final record = await FarmScope.of(
       context,
     ).book.markMissing([card.animal.id], since: _lastSeen, caseNumber: _caseNumber.text);
-    if (mounted) closeCard(context, record, '${card.who} marked missing');
+    if (mounted) card.onSaved(record, '${card.who} marked missing');
   }
 
   @override

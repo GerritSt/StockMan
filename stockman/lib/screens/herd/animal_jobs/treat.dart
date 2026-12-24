@@ -106,7 +106,7 @@ class _TreatFormState extends State<TreatForm> {
             yes: warnings.isEmpty ? 'Yes, medicine given' : 'Yes, given anyway',
             save: save,
           ));
-    if (record != null && mounted) closeCard(context, record, '${card.who} treated');
+    if (record != null && mounted) card.onSaved(record, '${card.who} treated');
   }
 
   String? _missing({required bool typeAgain, required String medicine}) {

@@ -37,7 +37,7 @@ Future<void> openWaiting(
   if (answer == null || !context.mounted) return;
   switch (answer) {
     case _Saved(:final record, :final said):
-      closeCard(context, record, said);
+      card.onSaved(record, said);
     case _TypeTag():
       onTypeTag();
   }

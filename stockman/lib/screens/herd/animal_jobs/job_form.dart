@@ -2,16 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../../../farm/cattle.dart';
 import '../../../farm/record.dart';
-import '../../../farm/undo.dart';
-import '../../farm_scope.dart';
 import '../../look/look.dart';
 import '../../look/popup.dart';
 import '../../look/save_button.dart';
-import '../../look/undo_bar.dart';
 
 /// What every form gets from the card it stands in.
 class OnCard {
-  const OnCard(this.animal, {required this.top, required this.onBack});
+  const OnCard(this.animal, {required this.top, required this.onBack, required this.onSaved});
 
   final Animal animal;
 
@@ -20,6 +17,9 @@ class OnCard {
 
   /// Goes back to the card without saving.
   final VoidCallback onBack;
+
+  /// Says what was saved, with Undo beside it.
+  final void Function(Record record, String said) onSaved;
 
   /// The tag, or "this animal" while it has none.
   String get who => animal.tag.isEmpty ? 'this animal' : animal.tag;
@@ -111,17 +111,6 @@ class JobForm extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Closes the card after [record] was saved, and [said] stands at the bottom of the page with Undo beside it.
-void closeCard(BuildContext context, Record record, String said) {
-  final book = FarmScope.of(context).book;
-  showUndo(
-    ScaffoldMessenger.of(context),
-    '${said[0].toUpperCase()}${said.substring(1)}',
-    () => book.undo(record),
-  );
-  Navigator.of(context).pop();
 }
 
 class _TitleLine extends StatelessWidget {

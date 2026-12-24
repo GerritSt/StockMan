@@ -32,7 +32,7 @@ class _CheckFormState extends State<CheckForm> {
     ).book.answerCheck(card.animal.id, now: now, checkAfter: _goesOn && _again != 0 ? _again : null);
     if (!mounted) return;
     final words = checkAnswerWords(now).toLowerCase();
-    closeCard(context, record, now == 'none' ? '$words for ${card.who}' : '${card.who} is $words');
+    card.onSaved(record, now == 'none' ? '$words for ${card.who}' : '${card.who} is $words');
   }
 
   @override

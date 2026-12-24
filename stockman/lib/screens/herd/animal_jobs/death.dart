@@ -50,7 +50,7 @@ class _DeathFormState extends State<DeathForm> {
       yes: 'Yes, ${card.who} died',
       save: () => book.recordDeath(card.animal.id, cause: cause, note: note, on: _found),
     );
-    if (record != null && mounted) closeCard(context, record, '${card.who} left the herd');
+    if (record != null && mounted) card.onSaved(record, '${card.who} left the herd');
   }
 
   @override
