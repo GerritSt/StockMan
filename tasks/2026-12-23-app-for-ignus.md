@@ -1,6 +1,8 @@
 ---
 title: Make the app file for Ignus
-status: todo
+status: done
+done: 2026-12-24
+actual: 1.6
 phase: Build
 who: Unclaimed
 estimate: 4
@@ -48,3 +50,9 @@ owns: stockman/pubspec.yaml stockman/android/app/build.gradle stockman/android/a
 **Outside this task.** Stores, store signing, iPhone and sending the file to anyone.
 
 **Before you finish.** Change only the files under `owns`. In `stockman/`, `dart format --line-length 110` changes nothing, `flutter analyze` is clean, and all tests pass with Flutter 3.32.8. Fill the [build log](../docs/build-log/README.md) page `docs/build-log/app-for-ignus.md` for Gerrit, in plain words. If something here is unclear or does not fit the code design, write Blocked with the question and stop.
+
+Understanding: release-lead-9159ec85. This is the last piece of the version for Ignus. It has to show that all the others work together: one small day from a new account to the Excel file, with the app closed halfway and without signal, and the same with two people on two phones. It finishes the farm page and opens every page as farmer, foreman and worker. The failure to prevent is an update that a phone refuses or that removes the records. The stores, the iPhone and sending the file to anyone are not part of it.
+
+Evidence: Flutter 3.32.8, `flutter analyze` clean, 703 tests pass and 1 is skipped as before. `farm_day_test.dart`, `two_phones_day_test.dart` and `every_page_test.dart` hold the acceptance. The file for testers and the phone guide came in with [Get StockMan ready for more testers](2026-12-24-tester-files.md): one key, and the date and time as the number. GitHub builds the Android app on the build branch. No file with the real key was made and nothing was tried on a phone, because both need Gerrit.
+
+Next: the fixed test copy, the fifteen checks on 2 January, and Gerrit's answer on a first weight above 1500 kg. See [What Gerrit does before 4 January](../docs/plans/stages/2-field-mvp/before-4-january.md).
