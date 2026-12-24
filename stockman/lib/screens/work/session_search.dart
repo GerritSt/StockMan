@@ -52,7 +52,7 @@ class FoundInSession extends StatelessWidget {
           for (final animal in others)
             ListTile(
               leading: EarTag(tag: animal.tag, colour: animal.colour),
-              title: Text(kindWords(animal)),
+              title: Text(kindOf(animal)),
               trailing: Text('Add', style: Look.strong.copyWith(color: Look.main)),
               onTap: () => onAdd!(animal),
             ),

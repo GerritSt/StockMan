@@ -219,7 +219,7 @@ class _JobTicks extends StatelessWidget {
       inRow: 2,
       gap: 0,
       children: [
-        for (final job in allJobs)
+        for (final (index, job) in allJobs.indexed)
           Semantics(
             checked: picked.contains(job),
             child: InkWell(
@@ -272,7 +272,8 @@ class _BottleButton extends StatelessWidget {
                 null => 'Choose the bottle',
                 final bottle => '${bottle.name}, batch ${bottle.batch}',
               }),
-              if (bottle != null) Text(monthWords(bottle!.expires), style: Look.small),
+              if (bottle != null)
+                Text(monthWords(bottle!.expires), style: Look.small.copyWith(fontWeight: FontWeight.w400)),
               if (bottle != null && bottle!.expired(FarmScope.of(context).book.today))
                 const WarningLine('Expired'),
             ],

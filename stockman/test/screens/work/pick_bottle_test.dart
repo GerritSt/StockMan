@@ -22,9 +22,6 @@ Future<void> openBottles(WidgetTester tester) async {
   await tap(tester, 'Choose the bottle');
 }
 
-Finder field(String name) =>
-    find.descendant(of: find.bySemanticsLabel(name).first, matching: find.byType(EditableText));
-
 Future<void> fillIn(WidgetTester tester, String name, String text) async {
   final all = find.byType(TextField);
   final wanted = find.byWidgetPredicate((one) => one is Semantics && one.properties.label == name);
@@ -35,7 +32,10 @@ Future<void> fillIn(WidgetTester tester, String name, String text) async {
 }
 
 Future<void> pick(WidgetTester tester, String menu, String choice) async {
-  await tap(tester, menu);
+  final open = find.ancestor(of: find.text(menu), matching: find.byType(DropdownButtonFormField<int>));
+  await tester.ensureVisible(open);
+  await tester.tap(open);
+  await tester.pumpAndSettle();
   await tap(tester, choice);
 }
 

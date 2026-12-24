@@ -158,7 +158,7 @@ class _RecordPopupState extends State<_RecordPopup> {
         top: AnimalTop(
           tag: animal.tag,
           colour: animal.colour,
-          title: kindWords(animal),
+          title: kindOf(animal),
           lines: [
             for (final check in checkTag(farm, animal.tag)) WarningLine(checkWords(check)),
             Text(_progress(session, animal), style: Look.small),

@@ -11,6 +11,7 @@ import '../farm_scope.dart';
 import '../look/ear_tag.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
+import '../words/animal_words.dart';
 import '../words/check_words.dart';
 import '../words/day_words.dart';
 import '../words/job_words.dart';
@@ -113,7 +114,7 @@ class _DoseSheetState extends State<_DoseSheet> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(kindWords(widget.animal), style: Look.heading.copyWith(fontSize: 18)),
+                    Text(kindOf(widget.animal), style: Look.heading.copyWith(fontSize: 18)),
                     for (final check in checkTag(farm, widget.animal.tag)) WarningLine(checkWords(check)),
                   ],
                 ),
@@ -211,8 +212,7 @@ class _Row extends StatelessWidget {
 String tagWords(Animal animal) => animal.tag.isEmpty ? 'this animal' : animal.tag;
 
 /// What it is, such as Bonsmara cow.
-String kindWords(Animal animal) {
-  final breed = animal.breed;
-  final words = breed == null || breed.isNotSure ? animal.kind : '${breed.name} ${animal.kind}';
-  return words.isEmpty ? 'Animal' : words[0].toUpperCase() + words.substring(1);
-}
+String kindOf(Animal animal) => animalWords(animal.kind, switch (animal.breed) {
+  final breed? when !breed.isNotSure => breed.name,
+  _ => '',
+});
