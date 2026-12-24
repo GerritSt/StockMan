@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../farm/jobs/all_jobs.dart';
 import '../../farm/session_report.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
@@ -7,26 +8,33 @@ import '../look/look.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
 import '../words/session_words.dart';
+import 'add_jobs.dart';
 import 'ask_why.dart';
 import 'record_popup.dart';
 import 'session_files.dart';
 
-/// What else can be done with an open session: its files as it stands now, and throwing it away.
+/// What else can be done with an open session: more jobs, its files as it stands now, and throwing it away.
 Future<void> openSessionMenu(BuildContext context, Session session) async {
   final scope = FarmScope.of(context), name = sessionName(scope.farm, session);
-  final discard = await showSheet<bool>(
+  final picked = await showSheet<_Picked>(
     context,
     title: name,
     builder: (sheet) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (mayRecordIn(scope, session) && session.jobs.length < allJobs.length)
+          OutlinedButton(
+            onPressed: () => Navigator.of(sheet).pop(_Picked.addJobs),
+            child: const Text('Add jobs'),
+          ),
+        const SizedBox(height: 10),
         Text('Export without finishing', style: Look.small),
         const SizedBox(height: 8),
         SessionFiles(SessionReport.of(scope.farm, session.id)),
         const SizedBox(height: 8),
         if (mayRecordIn(scope, session))
           TextButton(
-            onPressed: () => Navigator.of(sheet).pop(true),
+            onPressed: () => Navigator.of(sheet).pop(_Picked.discard),
             style: _warning,
             child: const Text('Discard session'),
           ),
@@ -34,11 +42,14 @@ Future<void> openSessionMenu(BuildContext context, Session session) async {
       ],
     ),
   );
-  if (discard != true || !context.mounted) return;
+  if (picked == null || !context.mounted) return;
+  if (picked == _Picked.addJobs) return openAddJobs(context, session.id);
   final page = Navigator.of(context);
   final gone = await showSheet<bool>(context, title: 'Discard $name?', builder: (_) => _Discard(session.id));
   if (gone == true) page.pop();
 }
+
+enum _Picked { addJobs, discard }
 
 final _warning = TextButton.styleFrom(foregroundColor: Look.warning);
 

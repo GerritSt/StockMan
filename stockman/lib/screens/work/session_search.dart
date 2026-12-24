@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/cattle.dart';
+import '../../farm/jobs/job.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../look/ear_tag.dart';
@@ -9,6 +10,7 @@ import '../look/popup.dart';
 import '../look/save_button.dart';
 import 'dose_sheet.dart';
 import 'session_table.dart';
+import 'sliding_columns.dart';
 
 /// What a search finds: first in this session, then in the rest of the herd.
 class FoundInSession extends StatelessWidget {
@@ -23,7 +25,7 @@ class FoundInSession extends StatelessWidget {
 
   final Session session;
   final String typed;
-  final ValueChanged<String> onTap;
+  final void Function(String animal, [Job? job]) onTap;
 
   /// Null for someone who only looks.
   final ValueChanged<Animal>? onAdd;
@@ -51,9 +53,16 @@ class FoundInSession extends StatelessWidget {
             child: Text('$typed is not in this session', style: Look.plain.copyWith(color: Look.quiet)),
           )
         else ...[
-          SessionColumnNames(session),
-          for (final animal in here)
-            SessionRow(session, animal, mayRecord: onAdd != null, onTap: () => onTap(animal)),
+          SlidingColumns(
+            columns: session.jobs.length,
+            child: Column(
+              children: [
+                SessionColumnNames(session),
+                for (final animal in here)
+                  SessionRow(session, animal, mayRecord: onAdd != null, onTap: (job) => onTap(animal, job)),
+              ],
+            ),
+          ),
         ],
         if (others.isNotEmpty && onAdd != null) ...[
           const PartHeading('In other groups'),
@@ -86,7 +95,12 @@ Future<bool?> askToAdd(BuildContext context, String sessionId, Animal animal) =>
   builder: (sheet) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Text('It stays in its own group.', style: Look.plain),
+      Text(
+        animal.isMissing
+            ? 'It is marked as missing. This marks it as found, and it stays in its own group.'
+            : 'It stays in its own group.',
+        style: Look.plain,
+      ),
       const SizedBox(height: 12),
       SaveButton(
         'Add ${tagWords(animal)}',
