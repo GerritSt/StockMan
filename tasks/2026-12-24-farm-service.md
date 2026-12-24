@@ -1,6 +1,8 @@
 ---
 title: Keep a shared farm online for its own people only
-status: todo
+status: done
+done: 2026-12-24
+actual: 0.2
 phase: Build
 who: Unclaimed
 estimate: 5
@@ -44,3 +46,9 @@ owns: supabase/migrations/20261228000000_shared_farm.sql supabase/tests/shared_f
 **Outside this task.** The app, photos, live messages, backup and real farm data.
 
 **Before you finish.** Change only the files under `owns`. Fill the [build log](../docs/build-log/README.md) page `docs/build-log/farm-service.md` for Gerrit, in plain words. If something here is unclear or does not fit the code design, write Blocked with the question and stop.
+
+Understanding: Claimed by worker-4a39d993. A farm goes online only when someone is invited. This task gives those records one shared place and one order, closed to everyone who is not on that farm. It is the bottom of the sharing layer and knows nothing about cattle. The failure to prevent is one farm seeing another farm's cattle, so every function first asks who is calling. The proof is a throwaway database and a local Supabase, never a real project.
+
+Evidence: `bash supabase/tests/run.sh` passes on PostgreSQL 16, also in the postgres:16 container that GitHub uses. `bash supabase/tests/run.sh local` passes on a local Supabase with PostgreSQL 17 and its real roles. Three accounts registered there with email and password and called all nine functions over HTTP, with the answers and error codes that the guide lists. All cases of design-lab/shared-herd/verify.sql are in the new checks, except that a second code typed by someone already on the farm is no longer used up. Of 28 safety rules broken one at a time, the checks noticed 27. The one left is the sorting in fetch_records, which the database did by itself. Not tried: a hosted project, a phone, poor signal.
+
+Next: For the first slice and the farm record: `device` must be a new ID for each farm file, not for the phone, because two accounts on one phone would otherwise use the same numbers. A sample farm needs a new farm ID each time, and its records must carry the person who started it, or it can't be shared. For Share between phones: the names, answers and error codes are in supabase/README.md. For Gerrit: a new, empty Supabase project and the steps in that guide.

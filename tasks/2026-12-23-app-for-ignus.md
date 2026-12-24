@@ -14,7 +14,7 @@ outcome: One file installs the new app on an Android phone and an update keeps i
 contract: Finish the farm and work pages, walk through the whole day in a test, and document how the file is made.
 acceptance: A test walks through the whole small day with a restart in the middle, and a second one with a farmer and a worker on two phones. After signing in once, the app opens without internet. A release file builds, and the phone guide says how to install and update it from the same laptop.
 depends: 2026-12-23-herd-and-animal 2026-12-24-two-phones-one-herd 2026-12-24-profiles-and-joining 2026-12-24-take-over
-owns: stockman/pubspec.yaml stockman/android/app/build.gradle stockman/android/app/src/main/AndroidManifest.xml stockman/lib/main.dart stockman/lib/screens/app.dart stockman/lib/screens/start/start_page.dart stockman/lib/screens/farm/farm_page.dart stockman/lib/screens/work/work_page.dart stockman/test/farm_day_test.dart stockman/test/two_phones_day_test.dart stockman/test/screens/every_page_test.dart docs/development/phone.md docs/build-log/app-for-ignus.md
+owns: stockman/pubspec.yaml stockman/android/app/build.gradle stockman/android/app/src/main/AndroidManifest.xml stockman/lib/main.dart stockman/lib/screens/app.dart stockman/lib/screens/look/plain_page.dart stockman/lib/screens/start/start_page.dart stockman/lib/screens/farm/farm_page.dart stockman/lib/screens/work/work_page.dart stockman/test/farm_day_test.dart stockman/test/two_phones_day_test.dart stockman/test/screens/every_page_test.dart docs/development/phone.md docs/build-log/app-for-ignus.md
 ---
 
 **Claim it only when the board says AVAILABLE.**

@@ -371,6 +371,8 @@ test('app code gathers on the build branch while the owner reads the log on deve
   writeFileSync(join(work,file('capture')),'// synthetic');
   mkdirSync(join(work,'docs/build-log'),{recursive:true});
   writeFileSync(join(work,'docs/build-log/capture.md'),'---\ntitle: Capture\nsummary: A tag can be saved.\nupdated: 2026-12-22\n---\n\nDone.\n');
+  mkdirSync(join(work,'docs/build-log/pictures'));
+  writeFileSync(join(work,'docs/build-log/pictures/capture-tag.png'),'synthetic picture');
   const path = join(work,task('capture'));
   writeFileSync(path,readFileSync(path,'utf8').replace('status: todo','status: done\ndone: 2026-12-22\nactual: 0.5')+
     '\nUnderstanding: Save a tag.\nEvidence: Saved 0017.\nNext: Nothing.\n');
@@ -388,6 +390,7 @@ test('app code gathers on the build branch while the owner reads the log on deve
   assert.match(shown('docs/build-log/README.md'),/What was built\.\n\n\| Task .*\n.*\n\| \[Capture\]\(capture\.md\) \| A tag can be saved\. \| 2026-12-22 \|/);
   assert.match(shown(task('capture')),/status: done/);
   assert.equal(shown('docs/note.md'),'A plan.');
+  assert.equal(shown('docs/build-log/pictures/capture-tag.png'),'synthetic picture');
   assert.equal(git(repo,'ls-tree','--name-only','origin/development',file('capture')),'');
   assert.match(node(work,'board'),/Recently completed on feature\/version:\n.*capture/);
 });

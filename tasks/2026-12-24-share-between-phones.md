@@ -14,7 +14,7 @@ outcome: Two phones on one farm end with the same records, also after hours with
 contract: Fill FarmSharing and the Supabase version of FarmService. Only sharing/ talks to the online records.
 acceptance: Two phones work without signal, reconnect in either order and also lose replies. Both then show the same farm, with every record once. Closing the app at any moment loses nothing. A farm nobody was invited to never goes online.
 depends: 2026-12-23-farm-record 2026-12-24-farm-service
-owns: stockman/lib/sharing/farm_sharing.dart stockman/lib/sharing/farm_service.dart stockman/lib/sharing/supabase_service.dart stockman/lib/storage/shared_file.dart stockman/test/sharing/farm_sharing_test.dart stockman/test/storage/shared_file_test.dart docs/build-log/share-between-phones.md
+owns: stockman/lib/sharing/farm_sharing.dart stockman/lib/sharing/farm_service.dart stockman/lib/sharing/supabase_service.dart stockman/lib/storage/shared_file.dart stockman/test/sharing/farm_sharing_test.dart stockman/test/storage/shared_file_test.dart stockman/test/sharing/stand_in_service.dart docs/build-log/share-between-phones.md
 ---
 
 **Claim it only when the board says AVAILABLE.**
@@ -36,7 +36,7 @@ owns: stockman/lib/sharing/farm_sharing.dart stockman/lib/sharing/farm_service.d
 - What the screens need: number waiting, last contact, and whether this person was removed.
 - A test with 1,000 records received at once that keeps the screen responsive.
 
-**Fixed.** The two files for each farm, the order of the service, and that nothing goes online before someone is invited.
+**Fixed.** The two files for each farm, the order of the service, and that nothing goes online before someone is invited. `FarmSharing(book, service)` is made in `app.dart`, which another task may be changing, so keep that way to make it.
 
 **You decide.** When exactly to try again, within the times in the design, and how the work is split over the files. Write down in the build log what you chose and why.
 

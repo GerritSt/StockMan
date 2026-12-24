@@ -18,6 +18,7 @@ const line = config.buildBranch || 'development';
 const lineName = line === 'development' ? 'Development' : line;
 const reference = 'refs/remotes/origin/' + line;
 const taskFile = id => 'tasks/' + id + '.md';
+const slug = id => id.replace(/^\d{4}-\d\d-\d\d-/,'');
 const words = value => value === 'none' ? [] : value.split(/\s+/);
 const reserved = /^(?:AGENTS\.md|CLAUDE\.md|CONTRIBUTING\.md|CONTEXT\.md|README\.md|handoff\.md|tools\/team(?:\.test)?\.mjs|tools\/team\.json|tools\/check-project\.mjs|docs\/README\.md|docs\/development\/(?:parallel-agents|code-design-template)\.md|docs\/(?:adr|product|plans|architecture)\/.*|docs\/research\/README\.md|site\/.*|tasks\/.*|\.github\/.*)$/i;
 const listed = (list = []) => p => list.some(x => x.endsWith('/') ? p.toLowerCase().startsWith(x.toLowerCase()) : p.toLowerCase() === x.toLowerCase());
@@ -238,7 +239,9 @@ export function verify(branch, ready = false) {
     }
   }
   const changed = diff(base,'HEAD');
-  for (const path of changed) assert(allowed.has(path), 'Outside assignment: ' + path);
+  // Screenshots for the build log carry the name of the task.
+  const picture = 'docs/build-log/pictures/' + slug(t.id) + '-';
+  for (const path of changed) assert(allowed.has(path) || (path.startsWith(picture) && path.endsWith('.png')), 'Outside assignment: ' + path);
   const remote = 'refs/remotes/origin/' + branch;
   git('merge-base','--is-ancestor',remote,'HEAD');
   const marker = git('log','-1','--format=%H','--grep=^Claim ' + t.id + ' by ',remote,'--not',rev);
@@ -265,7 +268,8 @@ export function verify(branch, ready = false) {
 // Puts a finished task and its page in the build log on development, where the owner reads them. No app code.
 export function log(id) {
   assert(line !== 'development','Without a build branch the task itself reaches development.');
-  const page = 'docs/build-log/' + id?.replace(/^\d{4}-\d\d-\d\d-/,'') + '.md', index = 'docs/build-log/README.md';
+  assert(id,'Name the finished task.');
+  const page = 'docs/build-log/' + slug(id) + '.md', index = 'docs/build-log/README.md';
   for (let attempt = 1; ; attempt++) {
     git('fetch','--no-tags','--quiet','origin',...['development',line].map(b => 'refs/heads/' + b + ':refs/remotes/origin/' + b));
     assert(parse(id,at(reference,taskFile(id))).status === 'done','Bring the finished task into ' + line + ' first.');
@@ -277,6 +281,8 @@ export function log(id) {
       const put = (path,text) => run(['update-index','--add','--cacheinfo','100644,' + run(['hash-object','-w','--stdin'],text) + ',' + path]);
       run(['read-tree',target]);
       for (const path of [taskFile(id),page]) put(path,at(reference,path));
+      const pictures = git('ls-tree','-r',reference,'docs/build-log/pictures/').split('\n').map(row => row.match(/ blob (\S+)\t(.+)$/)).filter(m => m?.[2].split('/').at(-1).startsWith(slug(id) + '-'));
+      for (const [, blob, path] of pictures) run(['update-index','--add','--cacheinfo','100644,' + blob + ',' + path]);
       const pages = run(['ls-files','docs/build-log']).split('\n').filter(p => p.endsWith('.md') && p !== index);
       const rows = pages.map(p => [p,run(['cat-file','blob',':' + p])]).map(([p,text]) =>
         '| [' + text.match(/^title: (.+)$/m)[1] + '](' + p.split('/').at(-1) + ') | ' + text.match(/^summary: (.+)$/m)[1] + ' | ' + text.match(/^updated: (.+)$/m)[1] + ' |');
