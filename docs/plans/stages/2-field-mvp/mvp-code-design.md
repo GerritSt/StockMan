@@ -57,14 +57,14 @@ Everything is under `stockman/lib/src`.
 | `cattle.undone` | animals just added, only while nothing is recorded for them |
 | `cattle.breed-added` | animal, breed. Only where it was unknown. |
 | `cattle.grouped` | animals, group |
-| `cattle.same`, `cattle.retagged` | two animals that are one, or an animal with another tag. Only as the answer to a question. |
+| `cattle.same`, `cattle.retagged` | two animals that are one, or an animal with another tag or none for now. Only after a question about one tag on two animals. |
 | `question.answered` | the two records, and the one that counts. The first answer counts. |
 | `product.saved` | product, version, name, use, dose on the label (ml, and for how many kg or for each animal), youngest age, days no slaughter |
 | `session.started` | session, groups, animals, jobs, bottles |
 | `session.animal-added` | session, animal |
 | `session.recorded`, `session.skipped` | session, animal, job, value or reason. A dose carries a copy of product, batch, expiry and label dose. |
 | `session.corrected` | the record it corrects, new value or none, reason |
-| `session.offered`, `session.kept`, `session.taken` | session, person. Handing over. Only the person who has the session records in it. |
+| `session.asked`, `session.given` | session, person. Taking over. Only the person who has the session records in it. |
 | `session.finished`, `session.discarded` | session, reason for what was left |
 
 `farm/farm_store.dart` names the storage: `Future<List<FarmEvent>> read()`, `Future<void> add(FarmEvent)`, `Future<String> addPhoto(bytes)`. `store/phone_store.dart` implements it on `PhoneJournal`. A database can replace it later without touching another file.

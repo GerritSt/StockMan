@@ -11,10 +11,10 @@ branch: feature/team-two-phones-one-herd
 story: P3
 design: docs/design/mockups/2026-12-23-no-signal-two-phones/README.md
 outcome: The farmer sees what the other person changed, and answers when two records disagree.
-contract: Provide the sign for no signal, the page with what changed, the questions, and looking at or handing over a session. Read from FarmState and FarmSharing.
+contract: Provide the sign for no signal, the page with what changed, the questions, and looking at or taking over a session. Read from FarmState and FarmSharing.
 acceptance: Group 3 is moved to two camps on two phones without signal. Both phones then ask, the first answer counts, and the other person sees who answered. The same for an animal in two groups and a tag used twice. A session someone else records can be looked at, not recorded in.
 depends: 2026-12-23-correct-and-finish 2026-12-24-share-between-phones 2026-12-24-profiles-and-joining
-owns: stockman/lib/src/app/signal_sign.dart stockman/lib/src/app/what_changed.dart stockman/lib/src/app/question_card.dart stockman/lib/src/app/hand_over.dart stockman/lib/src/app/farm_app.dart stockman/lib/src/app/work_page.dart stockman/lib/src/app/session_page.dart stockman/lib/src/app/session_setup.dart stockman/test/two_phones_test.dart
+owns: stockman/lib/src/app/signal_sign.dart stockman/lib/src/app/what_changed.dart stockman/lib/src/app/question_card.dart stockman/lib/src/app/take_over.dart stockman/lib/src/app/farm_app.dart stockman/lib/src/app/work_page.dart stockman/lib/src/app/session_page.dart stockman/lib/src/app/session_setup.dart stockman/test/two_phones_test.dart
 ---
 
 **Waits for its screens.** It opens after Gerrit has reviewed them.
@@ -31,7 +31,7 @@ owns: stockman/lib/src/app/signal_sign.dart stockman/lib/src/app/what_changed.da
 - How many things the other person changed, and both lists after one tap.
 - The three [questions](../docs/architecture/sharing.md#when-two-phones-disagree), on top of what needs attention.
 - A warning when a session starts with cattle that someone else already has for the same job.
-- **Last, and first to drop out:** handing over a session and taking it back.
+- **Last, and first to drop out:** taking over a session.
 
 **Failure to prevent.** A farmer who does not understand the question, or one phone that quietly wins.
 

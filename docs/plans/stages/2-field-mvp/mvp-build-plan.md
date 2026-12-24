@@ -43,7 +43,7 @@ updated: 2026-12-23
 
 If building runs late, drop work in this order:
 
-1. Handing over a session between phones
+1. Taking over a session from another phone
 2. The smaller parts of [what the review added](#what-the-review-added)
 3. **Sharing as a whole.** The button to invite is then left out, and it follows as an update.
 4. The first sorting into groups, then adding by tag

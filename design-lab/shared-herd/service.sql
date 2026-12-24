@@ -27,6 +27,11 @@ create table herd.invites (
   expires_at timestamptz not null,
   used_by uuid
 );
+-- Ten wrong codes in an hour, then wait.
+create table herd.wrong_codes (
+  account uuid not null references auth.users on delete cascade,
+  tried_at timestamptz not null default now()
+);
 create table herd.records (
   farm uuid not null references herd.farms,
   nr bigint not null,
@@ -43,6 +48,7 @@ create table herd.records (
 alter table herd.farms enable row level security;
 alter table herd.members enable row level security;
 alter table herd.invites enable row level security;
+alter table herd.wrong_codes enable row level security;
 alter table herd.records enable row level security;
 
 -- Who is asking? Fails for a stranger and for someone who was removed.
@@ -75,40 +81,44 @@ begin
   end if;
 end $$;
 
--- 8 signs without 0, O, 1, I and L. Works once, for one day.
+-- 8 digits, easy to read out and type. Works once, for one day.
 create function public.invite(p_farm uuid, p_profile text) returns text
 language plpgsql security definer set search_path = '' as $$
-declare
-  signs constant text := '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
-  code text := ''; b int;
+declare code text; b bytea;
 begin
   perform herd.manager(p_farm);
-  while length(code) < 8 loop
-    b := get_byte(decode(replace(gen_random_uuid()::text, '-', ''), 'hex'), 0);
-    if b < 248 then code := code || substr(signs, b % 31 + 1, 1); end if;
+  loop
+    b := decode(replace(gen_random_uuid()::text, '-', ''), 'hex'); -- its first six bytes are random
+    code := lpad(((get_byte(b, 0)::bigint << 40 | get_byte(b, 1)::bigint << 32 | get_byte(b, 2)::bigint << 24
+      | get_byte(b, 3) << 16 | get_byte(b, 4) << 8 | get_byte(b, 5)) % 100000000)::text, 8, '0');
+    insert into herd.invites values (sha256(convert_to(code, 'UTF8')), p_farm, p_profile, now() + interval '1 day')
+      on conflict do nothing;
+    if found then return code; end if;
   end loop;
-  insert into herd.invites values (sha256(convert_to(code, 'UTF8')), p_farm, p_profile, now() + interval '1 day');
-  return code;
 end $$;
 
+-- No row means the code does not work. It is not an error, or the count of wrong tries would be rolled back.
 create function public.join_farm(p_code text, p_person uuid)
 returns table (farm uuid, name text, sample boolean, person uuid, profile text)
 language plpgsql security definer set search_path = '' as $$
 declare i herd.invites; m herd.members;
 begin
   if auth.uid() is null then raise exception 'sign in first' using errcode = '42501'; end if;
-  select * into i from herd.invites v
-    where v.code_hash = sha256(convert_to(upper(regexp_replace(p_code, '[^0-9A-Za-z]', '', 'g')), 'UTF8')) for update;
-  if not found or i.expires_at < now() or i.used_by is distinct from null and i.used_by <> auth.uid() then
-    raise exception 'this code does not work' using errcode = '22023';
+  perform pg_advisory_xact_lock(hashtextextended(auth.uid()::text, 0)); -- one try at a time for each account
+  if (select count(*) from herd.wrong_codes w where w.account = auth.uid() and w.tried_at > now() - interval '1 hour') >= 10 then
+    raise exception 'too many tries, wait an hour' using errcode = '22023';
   end if;
+  select * into i from herd.invites v
+    where v.code_hash = sha256(convert_to(regexp_replace(p_code, '[^0-9]', '', 'g'), 'UTF8')) for update;
   select * into m from herd.members x where x.farm = i.farm and x.account = auth.uid();
-  if not found then
+  if i.farm is null or i.expires_at < now() or i.used_by <> auth.uid() or (i.used_by is not null and m.removed_at is not null) then
+    insert into herd.wrong_codes (account) values (auth.uid());
+    return;
+  end if;
+  if m.farm is null then
     insert into herd.members (farm, person, account, profile) values (i.farm, p_person, auth.uid(), i.profile) returning * into m;
-  elsif i.used_by is null and m.removed_at is not null then -- someone who comes back keeps the same ID
+  elsif m.removed_at is not null then -- someone who comes back keeps the same ID
     update herd.members x set removed_at = null, profile = i.profile where x.farm = m.farm and x.person = m.person returning * into m;
-  elsif m.removed_at is not null then
-    raise exception 'this code does not work' using errcode = '22023';
   end if;
   update herd.invites v set used_by = auth.uid() where v.code_hash = i.code_hash;
   return query select f.id, f.name, f.sample, m.person, m.profile from herd.farms f where f.id = m.farm;

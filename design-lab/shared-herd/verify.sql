@@ -19,6 +19,8 @@ begin
 end $$;
 create function rec(farm int, person int, device int, n int, what text default 'x') returns jsonb language sql immutable as
   $$ select jsonb_build_object('id', u(device * 1000 + n), 'farm', u(farm), 'person', u(person), 'device', u(device), 'n', n, 'data', what) $$;
+create function no_entry(c text, person uuid) returns void language plpgsql as $$
+begin if exists (select 1 from join_farm(c, person)) then raise exception 'got in with %', c; end if; end $$;
 create table note (code text, code2 text, code3 text);
 grant select, insert, update on note to authenticated;
 
@@ -40,19 +42,19 @@ select refused($$select * from fetch_records(u(100), 0)$$); select refused($$sel
 select refused($$select send_records(u(100), jsonb_build_array(rec(100, 13, 53, 1)))$$);
 select refused($$select invite(u(100), 'farmer')$$); select refused($$select change_person(u(100), u(11), null)$$);
 select refused($$select share_farm(u(100), 'Mine', false, u(13))$$);
-select refused($$select * from join_farm('ABCD2345', u(13))$$, '22023');
+select no_entry('00000000', u(13));
 do $$ begin assert (select count(*) = 1 and min(name) = 'Other' from my_farms()), 'sees another farm'; end $$;
 select refused($$select * from herd.records$$); select refused($$select * from herd.members$$); select refused($$select herd.me(u(200))$$);
 
 -- A worker joins, records, and cannot invite. A code works once, for one account.
 set app.account = '00000000-0000-0000-0000-000000000002';
-select * from join_farm((select lower(substr(code, 1, 4) || ' ' || substr(code, 5)) from note), u(12));
+select * from join_farm((select substr(code, 1, 4) || ' ' || substr(code, 5) from note), u(12));
 select * from join_farm((select code from note), u(12)); -- reply was lost
 do $$ begin assert (select count(*) = 3 from fetch_records(u(100), 0)), 'worker does not see the herd'; end $$;
 select send_records(u(100), jsonb_build_array(rec(100, 12, 52, 1)));
 select refused($$select invite(u(100), 'farmer')$$); select refused($$select change_person(u(100), u(12), 'farmer')$$);
 set app.account = '00000000-0000-0000-0000-000000000004';
-select refused($$select * from join_farm((select code from note), u(14))$$, '22023');
+select no_entry((select code from note), u(14));
 select * from join_farm((select code2 from note), u(14));
 
 -- A foreman may do what a farmer may, but a farm keeps a farmer.
@@ -60,13 +62,16 @@ select refused($$select change_person(u(100), u(11), null)$$, '22023'); select r
 select change_person(u(100), u(12), null);
 set app.account = '00000000-0000-0000-0000-000000000002';
 select refused($$select * from fetch_records(u(100), 0)$$); select refused($$select send_records(u(100), jsonb_build_array(rec(100, 12, 52, 2)))$$);
-select refused($$select * from join_farm((select code from note), u(12))$$, '22023'); -- the old code does not let them back in
+select no_entry((select code from note), u(12)); -- the old code does not let them back in
 select * from join_farm((select code3 from note), u(99)); -- a new one does, with the same ID
 do $$ begin assert (select person = u(12) from my_farms()), 'came back as someone else'; end $$;
 reset role;
 update herd.invites set used_by = null, expires_at = now() - interval '1 minute';
 set role authenticated; set app.account = '00000000-0000-0000-0000-000000000003';
-select refused($$select * from join_farm((select code3 from note), u(13))$$, '22023');
+select no_entry((select code3 from note), u(13));
+do $$ begin assert (select code ~ '^[0-9]{8}$' from note), 'not 8 digits'; end $$;
+select no_entry('1', u(13)) from generate_series(1, 8);  -- with the two before, ten wrong codes
+select refused($$select * from join_farm('2', u(13))$$, '22023');
 set app.account = ''; select refused($$select share_farm(u(300), 'x', false, u(15))$$); select refused($$select * from fetch_records(u(100), 0)$$);
 set role anon; select refused($$select * from my_farms()$$);
 reset role;

@@ -27,7 +27,7 @@ owns: stockman/lib/src/account/account.dart stockman/lib/src/app/start.dart stoc
 
 **Build.**
 
-- Register with name, farm, email and a password of at least 8 characters. The button says what is still missing.
+- Register with name, email and a password of at least 8 characters. The farm's name is asked when a farm is started. The button says what is still missing.
 - Sign in, stay signed in, and sign out with the farm left on the phone.
 - The choice between the sample farm and own cattle.
 - The profile: name, farm name, sample or own farm, and sign out. **After that, if time allows:** the photo, breeds, medicine and send feedback.
