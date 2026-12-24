@@ -11,7 +11,6 @@ import '../words/animal_words.dart';
 import '../words/count_words.dart';
 import '../words/group_words.dart';
 
-
 /// Lets someone tick animals out of [cattle]. Gives their IDs, or null when they went back.
 ///
 /// [button] gives the words on the button for that many, and it can't be tapped at none unless
