@@ -21,3 +21,9 @@ A tester installs one file and can take every later one over it, whoever made th
 **For Gerrit to check in the Afrikaans,** as a native speaker: "kudde" or "trop" for the herd, "beeste wat jy uitdink" for made-up cattle, "oorplaatjienommers" for the numbers on the ear tags, "sein" for signal, and "tik op" for tapping as well as typing.
 
 **For the task of [the app for Ignus](2026-12-23-app-for-ignus.md).** It says that an update comes from the same laptop. With this it needs the same key, and the file is made with `dart tool/tester_file.dart`. The phone guide and the build plan already say so on this branch. The number after the plus in pubspec.yaml is now only for trying the app by cable.
+
+Evidence: 24 December, all with throwaway keys and made-up settings. On GitHub, the whole workflow ran all 616 tests and made, checked and kept a signed file. Without secrets it skips and stays green. Without a key, with a wrong path or with a wrong password no release file is made, and a debug build still works. On Windows PowerShell, `keytool`, `key.properties` and `dart tool/tester_file.dart` worked as the guide says, only the password was not typed by hand. On an Android 13 phone in the computer, a file opened, a second file with the same key and a higher number kept what was on the phone, and an older file and a file with another key were both refused.
+
+Not tried: the real key and secrets, a real phone, signing in from such a file, Android's own warnings when a file comes over WhatsApp, and the look of the app on that phone in the computer.
+
+Next: Gerrit makes the key, sets the four secrets, reads the Afrikaans and says whether this goes into `feature/ignus-version`.
