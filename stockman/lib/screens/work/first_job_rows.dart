@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
+import '../../farm/farm.dart';
 import '../../farm/first_jobs.dart';
-import '../../farm/groups.dart';
 import '../../farm/jobs/all_jobs.dart';
 import '../../farm/problems.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../herd/herd_page.dart';
 import '../look/look.dart';
+import '../words/group_words.dart';
 import '../people/feedback.dart';
 import 'count_waiting.dart';
 import 'new_session.dart';
@@ -26,7 +27,7 @@ class FirstJobRows extends StatelessWidget {
           switch (job) {
             FirstJob.find0017 => _Row('Find 0017', 'There is also a 17', onTap: () => openFindTag(context)),
             FirstJob.weighAndVaccinate => _Row(
-              'Weigh and vaccinate Group 2',
+              'Weigh and vaccinate ${_group(FarmScope.of(context).farm)}',
               'Type any weights',
               onTap: () => _weighAndVaccinate(context),
             ),
@@ -56,13 +57,17 @@ class FirstJobRows extends StatelessWidget {
     }
   }
 
+  String _group(Farm farm) => switch (farm.groupToTry) {
+    final group? => groupTitle(group.name),
+    null => 'a group',
+  };
+
   /// Goes on with the open session, or gets a new one ready.
   Future<void> _weighAndVaccinate(BuildContext context) {
     final scope = FarmScope.of(context), farm = scope.farm;
     final open = farm.sessions.where((one) => one.open && one.recorder == scope.book.me.person).firstOrNull;
     if (open != null) return openSession(context, open.id);
-    final group = farm.groups.where((group) => group.name == '2').firstOrNull;
-    return openNewSession(context, groupId: group?.id, jobs: allJobs);
+    return openNewSession(context, groupId: farm.groupToTry?.id, jobs: allJobs);
   }
 }
 

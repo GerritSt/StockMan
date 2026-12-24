@@ -32,6 +32,8 @@ class PageBar extends StatelessWidget {
                     selected: page == current,
                     number: page == MainPage.work ? waiting : 0,
                     onTap: () {
+                      // A message about the page before would lie over the button of the next one.
+                      ScaffoldMessenger.of(context).clearSnackBars();
                       Navigator.of(context).popUntil((route) => route.isFirst);
                       scope.showPage(page);
                     },
