@@ -133,7 +133,7 @@ void main() {
       return stays;
     }
 
-    await openGroup(tester, 'Group 2', also: joinAsWorker);
+    await openGroup(tester, 'Group 2');
     await tapOn(tester, find.text('See the cattle'));
     expect(await phoneBack(), isTrue);
     expect(find.text('See the cattle'), findsOneWidget);
@@ -233,6 +233,10 @@ void main() {
     for (final words in ['Move', 'Add cattle', 'Rename']) {
       expect(find.text(words), findsNothing);
     }
+    // The bar has only the pages of a worker, also here.
+    expect(find.text('Farm'), findsNothing);
+    await goTo(tester, 'Herd');
+    expect(find.text('78 cattle'), findsOneWidget);
   });
 
   testWidgets('a worker can\'t remove an empty group', (tester) async {

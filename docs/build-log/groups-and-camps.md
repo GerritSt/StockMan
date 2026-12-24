@@ -40,12 +40,12 @@ All in `stockman/lib/screens/farm/`:
 
 ## How it was tested
 
-All 469 tests that run on the computer passed. One more needs a local copy of the online service and was left out. 38 tests are for this part:
+All 572 tests that run on the computer passed. One more needs a local copy of the online service and was left out. 38 tests are for this part:
 
 - Group 2 is renamed and moved. Its cattle show the new name and camp in the herd list, and an older weight keeps its old camp.
 - Two animals stay behind in another group, and nothing is saved when the phone can't write.
 - Two groups share a camp. Only an empty group can be removed.
-- A worker sees the group and can start a session, but can't change anything.
+- Someone who becomes a worker while a group is open can start a session, but can't change anything. A worker has no Farm page, so they don't open groups otherwise.
 - Everything fits on a very small phone with letters 1.3 times as large.
 
 Three faults were put in on purpose: forgetting who stays behind, showing Move to a worker, and saving a new camp apart from its group. The tests caught all three.
