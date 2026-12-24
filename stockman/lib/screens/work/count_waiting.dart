@@ -24,5 +24,8 @@ class CountWaiting extends StatelessWidget {
 }
 
 /// The small jobs that are still to do on this farm.
-List<FirstJob> firstJobsOf(FarmScope scope) =>
-    firstJobs(scope.farm, found: scope.seen.value.any((animal) => scope.farm.animal(animal)?.tag == '0017'));
+List<FirstJob> firstJobsOf(FarmScope scope) => firstJobs(
+  scope.farm,
+  found: scope.seen.value.any((animal) => scope.farm.animal(animal)?.tag == '0017'),
+  person: scope.book.me.person,
+);
