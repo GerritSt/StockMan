@@ -22,12 +22,12 @@ Never paste a key, a password or the settings file in a chat.
 
 **Your phone has an older StockMan Demo.** It was signed with another key, so it has to be removed once, and its records go with it. Do that just before you install the new file.
 
-**The fixed copy is already there.** So after setting the secrets, open [its run on GitHub](https://github.com/GerritSt/StockMan/actions/runs/51656952938) and choose **Re-run all jobs**.
+**The fixed copy is already there.** So after setting the secrets, open [its run on GitHub](https://github.com/GerritSt/StockMan/actions/runs/51668447459) and choose **Re-run all jobs**. Use this run and not the one of `mvp.1`, an older copy.
 
 ## On 2 January, with two Android phones
 
 1. Download the file from GitHub, as [App files for testers](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/docs/development/tester-files.md#get-it-to-a-tester) says, and put it on both phones.
-2. Follow [the test on 2 January](test-on-2-january.md), step by step. The computer part is [done](../../../releases/v1.0.0-mvp.1.md).
+2. Follow [the test on 2 January](test-on-2-january.md), step by step. The computer part is [done](../../../releases/v1.0.0-mvp.2.md).
 
 ## What waits for your answer
 
