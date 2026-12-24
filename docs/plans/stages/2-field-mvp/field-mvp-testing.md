@@ -10,6 +10,8 @@ updated: 2026-12-23
 
 **The order was set by Gerrit on 23 December 2026:** a week on the first farm, adjustments, then other testers. **Proposed.** The details. Each step must pass before the next.
 
+**The first version for Ignus** has only a part of all this. Its fifteen checks are in [the test on 2 January](test-on-2-january.md).
+
 | Step | Who and where | Cattle | What it proves |
 | --- | --- | --- | --- |
 | 1 · Safety | Founders, first on one phone, then at a desk with two | Invented | No record is lost, duplicated, wrong or visible to another farm. |

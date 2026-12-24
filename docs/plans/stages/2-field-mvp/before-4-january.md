@@ -8,7 +8,7 @@ updated: 2026-12-24
 
 # What Gerrit does before 4 January
 
-The app is almost built. What is finished is in the [build log](../../../build-log/README.md). These steps are left for you, because they need your accounts, your key or your phones.
+**The app is built, and waits for its test.** What it can do is in the [build log](../../../build-log/README.md). These steps are left for you, because they need your accounts, your key or your phones.
 
 ## Before 2 January, on your laptop
 
@@ -22,15 +22,12 @@ Never paste a key, a password or the settings file in a chat.
 
 **Your phone has an older StockMan Demo.** It was signed with another key, so it has to be removed once, and its records go with it. Do that just before you install the new file.
 
+**The copy may already be there** when you set the secrets. Then open **Actions** on GitHub, **Files for testers**, the run of the test copy, and choose **Re-run all jobs**.
+
 ## On 2 January, with two Android phones
 
 1. Download the file from GitHub, as [App files for testers](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/docs/development/tester-files.md#get-it-to-a-tester) says, and put it on both phones.
-2. Go through the [test plan](field-mvp-testing.md). An agent that built none of it does the same on the computer.
-3. Look hardest at what only a phone can show:
-   - whether the keypad covers a button, and whether you can read it in the sun
-   - whether Excel, Word and print open from the phone
-   - two phones without signal that both change something, and then get signal again
-   - an update over an open session
+2. Follow [the test on 2 January](test-on-2-january.md), step by step. An agent that built none of the app does the computer part first.
 
 ## What waits for your answer
 
