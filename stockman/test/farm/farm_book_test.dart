@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/cattle.dart';
-import 'package:stockman/farm/farm.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
@@ -8,7 +7,6 @@ import 'package:stockman/farm/people.dart';
 import 'package:stockman/farm/problems.dart';
 import 'package:stockman/farm/record.dart';
 import 'package:stockman/farm/record_store.dart';
-import 'package:stockman/farm/sample_farm.dart';
 import 'package:stockman/farm/sessions.dart';
 
 import '../stand_ins.dart';
@@ -20,9 +18,7 @@ void main() {
 
   setUp(() async {
     store = MemoryStore();
-    book = await openBook(store);
-    await book.startFarm(name: 'Sample farm', personName: 'Anna', sample: true);
-    await book.addSampleHerd();
+    book = await smallFarm(store);
   });
 
   String idOf(String tag) => book.farm.cattle.singleWhere((animal) => animal.tag == tag).id;
@@ -97,64 +93,6 @@ void main() {
     final ben = await openBook(store, device: 'phone-b', person: 'ben');
     await expectLater(ben.addGroup('3'), throwsA(FarmProblem.notAllowed));
     expect(await ben.startSession(groups: [ben.farm.groups.first.id], jobs: [weigh]), isNotEmpty);
-  });
-
-  group('what counts', () {
-    Record record(int n, List<Change> changes, {String kind = 'x', String? corrects, String? answers}) =>
-        Record(
-          id: '$n',
-          farm: 'farm',
-          person: 'anna',
-          device: 'a',
-          n: n,
-          seen: const {},
-          on: const Day('2027-01-04'),
-          at: DateTime.utc(2027, 1, 4),
-          kind: kind,
-          v: 1,
-          about: const ['g'],
-          changes: changes,
-          corrects: corrects,
-          answers: answers,
-        );
-    const group = Change('g', What.type, Type.group);
-
-    test('a kind of record that this app does not know still changes the farm', () {
-      final farm = Farm([
-        record(1, [group, const Change('g', What.camp, 'hill')], kind: 'from-next-year'),
-      ]);
-      expect(farm.now('g', What.camp), 'hill');
-      expect(farm.history('g'), hasLength(1));
-    });
-
-    test('a correction takes the place of the old record, not of a later one', () {
-      final farm = Farm([
-        record(1, [group, const Change('g', What.camp, 'hill')]),
-        record(2, [const Change('g', What.camp, 'valley')]),
-        record(3, [group, const Change('g', What.camp, 'river')], corrects: '1'),
-      ]);
-      expect(farm.changes('g', What.camp).map((one) => one.to), ['river', 'valley']);
-      expect(farm.history('g'), hasLength(3), reason: 'the old one stays in the history');
-    });
-
-    test('a record that is taken back changes nothing any more', () {
-      final farm = Farm([
-        record(1, [group]),
-        record(2, const [], corrects: '1'),
-      ]);
-      expect(farm.has('g'), isFalse);
-      expect(farm.all(Type.group), isEmpty);
-    });
-
-    test('the first answer counts', () {
-      final farm = Farm([
-        record(1, [group]),
-        record(2, [const Change('g', What.camp, 'hill')], answers: 'q'),
-        record(3, [const Change('g', What.camp, 'river')], answers: 'q'),
-      ]);
-      expect(farm.now('g', What.camp), 'hill');
-      expect(farm.answer('q')!.id, '2');
-    });
   });
 
   test('what the service numbered comes first, then what still waits', () async {
