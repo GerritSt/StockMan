@@ -14,10 +14,16 @@ updated: 2026-12-24
 - **A tap on an animal opens its card.** It shows the tag, kind, breed, group and camp, then its history with the newest on top. When another tag looks alike, the card says so: "0017, not 17".
 - **An animal that may not be slaughtered yet** says so in the list and on its card, with the date.
 - A corrected weight shows the new weight, the old one and the reason.
+- **Change group** on the card puts one animal in another group, or in a new one. It says in which camp that group is before you save.
+- **Add** beside the breed fills in a breed that nobody knew. Once it is known it stays, as you decided.
 
 In each pair below, the approved design is on the left and the app on the right. The numbers differ because the app has its own invented cattle.
 
 ![The list, the filter and the card beside the design](pictures/herd-and-animal-beside-design.png)
+
+The two changes on the card, again with the design on the left of each pair. The last one is a very small phone with large letters:
+
+![Changing the group and adding a breed](pictures/herd-and-animal-changes.png)
 
 Sorted by weight, a search for 17, and an animal that may not be slaughtered:
 
@@ -30,20 +36,23 @@ All in `stockman/lib/screens/herd/`:
 - `herd_page.dart` is the page itself, with the search.
 - `herd_list.dart` draws the headings and one row. Other pages can use the same row.
 - `herd_filter.dart` decides which cattle show and in what order.
-- `animal_card.dart` is the card.
+- `animal_card.dart` is the card, and `change_group.dart` the part of it that changes the group.
 - `animal_history.dart` turns what was recorded into the lines of the history.
 
 ## How it was tested
 
-All 280 tests of the app passed on the computer. 24 of them are for the herd list and the card:
+All 507 tests of the app that run on the computer passed. 32 of them are for the herd list and the card:
 
 - 0017 and 17 stay apart in the list, in the search and on the card, and a tap opens the right one.
 - With 100 cattle only the rows on the screen are drawn. Sorting and searching stay far below a tenth of a second.
 - A farmer sees the buttons to add and sort cattle into groups. A worker can only look.
+- After 0017 changes group, the look-alike 17 stays where it was. When the phone is full, the app says so and the choice stays.
 - Corrected, skipped and discarded work reads correctly in the history.
 - Everything fits on a very small phone with letters 1.3 times as large.
 
-Seven faults were put in on purpose, one at a time. The tests caught all seven.
+Fourteen faults were put in on purpose, one at a time. The tests caught all of them.
+
+One real fault came out later: the card of an animal that was taken out of its group did not open. It is repaired and has a test.
 
 ![A small phone with large letters](pictures/herd-and-animal-small-phone.png)
 
@@ -58,12 +67,12 @@ Not tried on a phone yet. A phone must show how the list scrolls and how it read
 - **Nothing disappears from the history.** Work from a discarded session stays, with the words that it does not count.
 - **A name stands beside the work only when more than one person is on the farm.**
 - **Small letters work too.** Typing b-04 finds B-04.
+- **After a change the card stays open,** so you see the new group and the new line in the history. The design closed the card and offered Undo. Here you change the group back the same way, and both changes stay in the history.
 - **The page is five short files** instead of one long one, so that each does one thing.
 
 ## Still open
 
-- **Add cattle**, **Put in a group**, **New group**, **New camp** and **First tag** open their pages, but other tasks fill those.
-- The design has **Change group** on the card. Changing an animal was outside this task, so the button is left out until it works.
-- The breed can't be added from the card yet.
+- **First tag** still opens an empty page. Another task fills it.
+- **New tag** for a lost or damaged tag comes later. The design for Ignus leaves it out.
 - An animal that got a new tag is not found by its old tag. The old tag does stand in its history.
 - Photos of animals come later.

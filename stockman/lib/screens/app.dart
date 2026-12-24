@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../farm/farm_book.dart';
+import '../farm/people.dart';
 import '../sharing/farm_sharing.dart';
 import '../storage/farm_files.dart';
 import 'farm/farm_page.dart';
@@ -8,10 +9,11 @@ import 'farm_scope.dart';
 import 'herd/herd_page.dart';
 import 'look/look.dart';
 import 'look/page_bar.dart';
+import 'people/removed_page.dart';
 import 'start/start_page.dart';
 import 'work/work_page.dart';
 
-/// The whole app: the start page, and once a farm is open, its three pages.
+/// The whole app: the start page, and once a farm is open, its pages.
 class StockMan extends StatefulWidget {
   const StockMan({super.key, required this.phone});
 
@@ -23,32 +25,71 @@ class StockMan extends StatefulWidget {
 
 class _StockManState extends State<StockMan> {
   FarmBook? _book;
+  FarmSharing? _sharing;
+
+  /// This person was taken off the farm that is open.
+  bool _removed = false;
+
+  /// Sharing costs battery, so it stops while the app is not on the screen.
+  late final _onScreen = AppLifecycleListener(
+    onHide: () => _sharing?.pause(),
+    onShow: () => _sharing?.resume(),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _onScreen;
+  }
+
+  @override
+  void dispose() {
+    _onScreen.dispose();
+    _book?.close();
+    super.dispose();
+  }
 
   Future<void> _open(FarmOnPhone farm) async {
-    final phone = widget.phone;
+    final phone = widget.phone, account = phone.account.user?.id;
     final book = await FarmBook.open(
       await phone.files.open(farm),
       me: farm.me,
       clock: phone.clock,
       newId: phone.newId,
     );
-    if (mounted) setState(() => _book = book);
+    if (!mounted) return book.close();
+    final sharing = FarmSharing(book, phone.service);
+    sharing.changes.where((state) => state.removed).listen((_) => _takenOff(farm, book, account));
+    _change(book, sharing);
   }
 
-  void _leave() {
+  void _leave() => _change(null, null);
+
+  /// Closing the last farm also stops sharing it. Two farms are never open at once.
+  void _change(FarmBook? book, FarmSharing? sharing) {
     _book?.close();
-    setState(() => _book = null);
+    setState(() {
+      _book = book;
+      _sharing = sharing;
+      _removed = false;
+    });
   }
 
-  @override
-  void dispose() {
-    _book?.close();
-    super.dispose();
+  /// The farm goes off the list of this phone too. Otherwise it would open again without signal, and take
+  /// work that is never sent.
+  Future<void> _takenOff(FarmOnPhone farm, FarmBook book, String? account) async {
+    if (_removed || book != _book) return;
+    setState(() => _removed = true);
+    try {
+      if (account != null) await widget.phone.files.forget(account, farm);
+    } catch (_) {
+      // A full phone. The next contact says it again.
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final book = _book;
+    final book = _book, sharing = _sharing;
     return AppScope(
       phone: widget.phone,
       openFarm: _open,
@@ -60,25 +101,41 @@ class _StockManState extends State<StockMan> {
         debugShowCheckedModeBanner: false,
         theme: farmTheme(),
         // The farm stands above every page and popup.
-        builder: (_, pages) => book == null
-            ? pages!
-            : OpenFarm(book: book, sharing: FarmSharing(book, widget.phone.service), child: pages!),
+        builder: (_, pages) {
+          if (book == null || sharing == null) return pages!;
+          if (!_removed) return OpenFarm(book: book, sharing: sharing, child: pages!);
+          return RemovedPage(farmName: book.farm.farmName, notSent: sharing.state.waiting, onDone: _leave);
+        },
         home: book == null ? const StartPage() : const FarmPages(),
       ),
     );
   }
 }
 
-/// The three pages. Each keeps its place in its list while another one is open.
+/// The pages that this person needs, one of them open.
 class FarmPages extends StatelessWidget {
   const FarmPages({super.key});
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: IndexedStack(
-      index: FarmScope.of(context).page.index,
-      children: const [FarmPage(), WorkPage(), HerdPage()],
-    ),
-    bottomNavigationBar: const PageBar(),
-  );
+  Widget build(BuildContext context) {
+    final scope = FarmScope.of(context);
+    return Scaffold(
+      body: IndexedStack(
+        index: scope.pages.indexOf(scope.page),
+        children: [
+          for (final page in scope.pages)
+            // Each page keeps its place in a list, also when the order changes.
+            KeyedSubtree(
+              key: ValueKey(page),
+              child: switch (page) {
+                MainPage.farm => const FarmPage(),
+                MainPage.work => const WorkPage(),
+                MainPage.herd => const HerdPage(),
+              },
+            ),
+        ],
+      ),
+      bottomNavigationBar: const PageBar(),
+    );
+  }
 }

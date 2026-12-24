@@ -5,6 +5,8 @@ import 'package:stockman/farm/groups.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/sessions.dart';
 import 'package:stockman/screens/herd/add_cattle.dart';
+import 'package:stockman/screens/herd/animal_details.dart';
+import 'package:stockman/screens/herd/tag_list.dart';
 import 'package:stockman/screens/look/ear_tag.dart';
 
 import '../../pictures.dart';
@@ -69,6 +71,7 @@ void main() {
       await type(tester, '0451');
       await tester.pumpAndSettle();
       expect(tags().where((tag) => tag == '0451'), hasLength(1));
+      expect(find.text('1 added'), findsOneWidget);
       expect(tags(), isNot(contains('451')));
       expect((bigTag(tester), isOff(tester, '0451 is already in the herd')), ('0451', true));
     });
@@ -205,6 +208,17 @@ void main() {
       await tapOn(tester, 'Add 0451 as a new cow');
       expect(tester.takeException(), isNull);
     });
+  });
+
+  test('removing a tag that is still being saved takes it out again', () async {
+    await startFarm();
+    final list = TagList(book);
+    list.add('900', const AnimalDetails());
+    list.remove(list.rows.single);
+    await list.finished;
+    // By now everything before this one is saved too.
+    await book.addCattle([const AnimalDetails().withTag('901')]);
+    expect((tags().contains('900'), list.rows.length), (false, 0));
   });
 
   group('into a group', () {

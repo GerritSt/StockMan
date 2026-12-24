@@ -78,7 +78,7 @@ class _HerdPageState extends State<HerdPage> {
       ),
       body: ListenableBuilder(listenable: _view, builder: (context, _) => _list(context, mayChange)),
       floatingActionButton: mayChange ? _AddCattle(_scroll) : null,
-      // Opened for one group, it lies on top of the three pages and needs their buttons itself.
+      // Opened for one group, it lies on top of the pages below and needs their buttons itself.
       bottomNavigationBar: widget.groupId == null ? null : const PageBar(at: MainPage.herd),
     );
   }

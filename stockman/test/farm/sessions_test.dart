@@ -98,6 +98,13 @@ void main() {
     );
     await weighs('0017', 350000);
     expect(book.farm.lastWeight(idOf('0017'))!.data[Weigh.grams], 350000);
+
+    // What was taken back stays before it, with the reason.
+    final earlier = session().lastResult(idOf('0017'), weigh)!.earlier;
+    expect(earlier.map((record) => (record.data[Weigh.grams], record.reason)), [
+      (348500, null),
+      (null, 'Wrong animal'),
+    ]);
   });
 
   test('a change needs a reason and something to change', () async {

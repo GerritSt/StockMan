@@ -10,6 +10,7 @@ import '../farm_scope.dart';
 import '../herd/herd_page.dart';
 import '../look/header.dart';
 import '../look/look.dart';
+import '../people/profile_page.dart';
 import '../together/question_cards.dart';
 import '../together/what_changed.dart';
 import '../words/count_words.dart';
@@ -29,7 +30,7 @@ class WorkPage extends StatelessWidget {
     final mine = farm.sessions.where((one) => one.open && one.recorder == scope.book.me.person);
     final done = farm.sessions.where((one) => !one.open).take(3);
     return Scaffold(
-      appBar: const FarmHeader('Work', actions: [FindTagButton()]),
+      appBar: const FarmHeader('Work', actions: [FindTagButton(), ProfileButton()]),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 16),
         children: [

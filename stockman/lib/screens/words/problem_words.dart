@@ -24,8 +24,9 @@ String problemWords(Object problem) => switch (problem) {
   AccountProblem.serviceDown => 'Signing in does not work right now. Try again later.',
   AccountProblem.notReady => 'Signing in is not set up in this app.',
   ServiceProblem.notOnFarm => 'You are not on this farm any more.',
-  ServiceProblem.wrongCode => 'This code does not work.',
-  ServiceProblem.tooManyCodes => 'Too many wrong codes. Wait an hour.',
+  ServiceProblem.wrongCode => 'This code does not work. Ask for a new one.',
+  ServiceProblem.tooManyCodes => 'Too many wrong codes. Wait an hour, then ask for a new code.',
   ServiceProblem.lastFarmer => 'A farm needs a farmer.',
+  ServiceProblem.notSignedIn => 'Sign out and sign in again first.',
   _ => 'Something went wrong. Try again.',
 };

@@ -54,7 +54,7 @@ class AppScope extends InheritedWidget {
   bool updateShouldNotify(AppScope old) => phone != old.phone;
 }
 
-/// The three pages of a farm, with their buttons at the bottom.
+/// The pages of a farm that have a button at the bottom.
 enum MainPage { farm, work, herd }
 
 /// Every screen inside a farm reaches it through this, and is drawn again when something changes.
@@ -71,12 +71,15 @@ class FarmScope extends InheritedWidget {
   final FarmBook book;
   final FarmSharing sharing;
 
-  /// The one of the three pages that is open, also while something lies on top of it.
+  /// The page that is open, also while something lies on top of it.
   final MainPage page;
   final ValueChanged<MainPage> showPage;
   final int _change;
 
   Farm get farm => book.farm;
+
+  /// The pages at the bottom that this person needs, the first one first.
+  List<MainPage> get pages => _pagesOf(book.profile);
 
   /// Whether to show this person a button for this.
   bool can(Act act) => may(book.profile, act);
@@ -86,6 +89,12 @@ class FarmScope extends InheritedWidget {
   @override
   bool updateShouldNotify(FarmScope old) => book != old.book || page != old.page || _change != old._change;
 }
+
+List<MainPage> _pagesOf(Profile profile) => switch (profile) {
+  Profile.farmer => const [MainPage.farm, MainPage.work, MainPage.herd],
+  Profile.foreman => const [MainPage.work, MainPage.herd, MainPage.farm],
+  Profile.worker => const [MainPage.work, MainPage.herd],
+};
 
 /// Puts an open farm above all its screens.
 class OpenFarm extends StatefulWidget {
@@ -101,7 +110,9 @@ class OpenFarm extends StatefulWidget {
 
 class _OpenFarmState extends State<OpenFarm> {
   late final StreamSubscription<Farm> _listening;
-  MainPage _page = MainPage.farm;
+
+  /// Null until a button at the bottom was tapped.
+  MainPage? _tapped;
   int _change = 0;
 
   @override
@@ -117,12 +128,16 @@ class _OpenFarmState extends State<OpenFarm> {
   }
 
   @override
-  Widget build(BuildContext context) => FarmScope._(
-    book: widget.book,
-    sharing: widget.sharing,
-    page: _page,
-    showPage: (page) => setState(() => _page = page),
-    change: _change,
-    child: widget.child,
-  );
+  Widget build(BuildContext context) {
+    final pages = _pagesOf(widget.book.profile);
+    return FarmScope._(
+      book: widget.book,
+      sharing: widget.sharing,
+      // Someone who becomes a worker while the farm is open loses the Farm page.
+      page: pages.contains(_tapped) ? _tapped! : pages.first,
+      showPage: (page) => setState(() => _tapped = page),
+      change: _change,
+      child: widget.child,
+    );
+  }
 }

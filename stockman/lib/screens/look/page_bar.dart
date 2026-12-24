@@ -6,9 +6,9 @@ import '../farm_scope.dart';
 import 'ear_tag.dart';
 import 'look.dart';
 
-/// The buttons at the bottom that open the Farm, Work and Herd pages.
+/// The buttons at the bottom that open the Farm, Work and Herd pages. A worker has no Farm page.
 ///
-/// A page that lies on top of one of these three shows them too, such as the page of a group. A tap then
+/// A page that lies on top of one of these shows them too, such as the page of a group. A tap then
 /// closes what lies on top. [at] is the button that stands out, when it is not the page underneath.
 class PageBar extends StatelessWidget {
   const PageBar({super.key, this.at});
@@ -25,7 +25,7 @@ class PageBar extends StatelessWidget {
         top: false,
         child: Row(
           children: [
-            for (final page in MainPage.values)
+            for (final page in scope.pages)
               Expanded(
                 child: _PageButton(
                   page,

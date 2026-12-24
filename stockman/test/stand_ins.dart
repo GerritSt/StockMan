@@ -13,6 +13,7 @@ import 'package:stockman/sharing/farm_service.dart';
 import 'package:stockman/storage/farm_files.dart';
 
 import 'account/stand_in_account.dart';
+import 'sharing/stand_in_service.dart';
 
 /// Stand-ins for the phone and the internet, for every test that needs them.
 
@@ -51,6 +52,10 @@ class MemoryFiles implements FarmFiles {
   Future<void> remember(String account, FarmOnPhone farm) async => (_farms[account] ??= [])
     ..removeWhere((one) => one.farm == farm.farm)
     ..add(farm);
+
+  @override
+  Future<void> forget(String account, FarmOnPhone farm) async =>
+      _farms[account]?.removeWhere((one) => one.farm == farm.farm);
 
   @override
   Future<RecordStore> open(FarmOnPhone farm) async => stores[farm.device] ??= MemoryStore();
@@ -96,19 +101,22 @@ Future<FarmBook> smallFarm(RecordStore store) async {
   return book;
 }
 
-/// A phone for a test, with someone signed in. Files that the farmer saves come into [saved].
+/// A phone for a test, with someone signed in. Files that the farmer saves come into [saved]. Without a
+/// [service] it has an online service of its own, where nobody shared a farm yet.
 Phone testPhone({
   FarmFiles? files,
   Map<String, Uint8List>? saved,
   Account? account,
-  FarmService service = const NoService(),
+  FarmService? service,
+  Clock? clock,
 }) {
   final at = DateTime.now().microsecondsSinceEpoch;
+  final user = account ?? StandInAccount.signedIn();
   return Phone(
-    account: account ?? StandInAccount.signedIn(),
+    account: user,
     files: files ?? MemoryFiles(),
-    service: service,
-    clock: slowClock(),
+    service: service ?? Online().as(user.user?.id ?? 'nobody'),
+    clock: clock ?? slowClock(),
     newId: easyIds('id-$at'),
     saveFile: (name, bytes) async {
       saved?[name] = bytes;

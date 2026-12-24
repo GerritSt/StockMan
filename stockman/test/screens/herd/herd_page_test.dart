@@ -265,11 +265,12 @@ void main() {
     final book = await sampleFarm();
     await showHerd(tester, book);
     expect(find.text('5 without a group'), findsOneWidget);
-    for (final (button, page) in [('Add cattle', 'Add cattle'), ('Put in a group', 'Sort cattle')]) {
-      await tap(tester, find.text(button));
-      expect(find.text(page), findsOneWidget);
-      await tap(tester, find.byType(BackButton));
-    }
+    await tap(tester, find.text('Add cattle'));
+    expect(find.text('0 added'), findsOneWidget);
+    await tap(tester, find.byType(BackButton));
+    await tap(tester, find.text('Put in a group'));
+    expect(find.text('5 cattle without a group'), findsOneWidget);
+    await tap(tester, find.text('Close'));
     await tap(tester, find.byTooltip('Groups and camps'));
     await tap(tester, find.text('New camp'));
     expect(find.text('Your camps'), findsOneWidget);
