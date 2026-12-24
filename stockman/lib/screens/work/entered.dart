@@ -59,4 +59,11 @@ class Entered {
 
   static String wordsOf(Map<Job, Data> entered) =>
       [for (final MapEntry(key: job, value: data) in entered.entries) resultInside(job, data)].join(', ');
+
+  /// The weight alone, because it is what is read from the scale. Otherwise the one check, or how many.
+  String sum(Map<Job, Data> all) => switch (all[weightJob]) {
+    final weight? => resultInside(weightJob!, weight),
+    _ when all.length > 1 => '${all.length} checks',
+    _ => wordsOf(all),
+  };
 }

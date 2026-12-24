@@ -22,6 +22,7 @@ import 'entered.dart';
 import 'job_choices.dart';
 import 'job_line.dart';
 import 'job_state.dart';
+import 'save_entered.dart';
 import 'signs.dart';
 import 'take_over_bar.dart';
 import 'typed_twice.dart';
@@ -138,7 +139,7 @@ class _RecordPopupState extends State<_RecordPopup> {
     };
     if (results.isEmpty) return _askChange(all.entries.first);
 
-    setState(() => _saved = _sum(results));
+    setState(() => _saved = _entered.sum(results));
     try {
       await _book.recordAll(widget.sessionId, widget.animalId, results);
     } on FarmProblem catch (problem) {
@@ -248,15 +249,9 @@ class _RecordPopupState extends State<_RecordPopup> {
 
   void _change(Job job) => setState(() {
     _twice.forget();
-    final before = _session.result(widget.animalId, job)?.data;
-    if (job.isPicked) {
-      _entered.pick(job, before ?? const {});
-      _changing = job;
-      _pad = false;
-    } else {
-      _changing = before == null ? null : job;
-      _pad = true;
-    }
+    _changing = job;
+    _pad = !job.isPicked;
+    if (job.isPicked) _entered.pick(job, _session.result(widget.animalId, job)?.data ?? const {});
   });
 
   void _pick(Job job, Data data) {
@@ -375,49 +370,8 @@ class _RecordPopupState extends State<_RecordPopup> {
     ),
   );
 
-  Widget _saveButton() {
-    final all = _entered.unsaved, more = {...all}..remove(all.length > 1 ? _entered.weightJob : null);
-    final small = _saved == null && all.length > 1 ? Entered.wordsOf(more) : '';
-    return FilledButton(
-      onPressed: all.isEmpty || _entered.misses || _saved != null ? null : _save,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(_saveWords(all), textAlign: TextAlign.center),
-          if (small.isNotEmpty)
-            Text(
-              small[0].toUpperCase() + small.substring(1),
-              textAlign: TextAlign.center,
-              style: Look.small.copyWith(color: Colors.white),
-            ),
-        ],
-      ),
-    );
-  }
-
-  /// The button names what it saves, and for which animal.
-  String _saveWords(Map<Job, Data> all) {
-    final tag = tagWords(_animal), before = _entered.savedGrams;
-    if (_saved case final saved?) return '${saved[0].toUpperCase()}${saved.substring(1)} saved for $tag';
-    if (_entered.misses) return 'Choose what to check again';
-    if (all.isNotEmpty) {
-      return before != null && all.containsKey(_entered.weightJob)
-          ? 'Change to ${_sum(all)} for $tag'
-          : 'Save ${_sum(all)} for $tag';
-    }
-    if (_weighing == null) return 'Save checks';
-    if (before != null && _entered.grams == before) {
-      return '${resultWords(_weighing!, _session.result(widget.animalId, _weighing!)!.data)} is already saved';
-    }
-    return '${before == null ? 'Save' : 'Change'} ${jobInside(_weighing!.id)}';
-  }
-
-  /// The weight alone, because it is what is read from the scale. The rest is named below it.
-  String _sum(Map<Job, Data> all) => switch (all[_entered.weightJob]) {
-    final weight? => resultInside(_entered.weightJob!, weight),
-    _ when all.length > 1 => '${all.length} checks',
-    _ => Entered.wordsOf(all),
-  };
+  Widget _saveButton() =>
+      SaveEntered(_entered, tag: tagWords(_animal), typing: _weighing != null, saved: _saved, onSave: _save);
 
   Widget _typing(Job job) {
     final typed = _entered.typed.value;

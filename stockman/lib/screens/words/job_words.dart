@@ -32,6 +32,14 @@ String jobResult(String job) => switch (job) {
   _ => job,
 };
 
+/// The shortest name, for a column in the table of a session.
+String jobColumn(String job) => switch (job) {
+  'pregnancy' => 'Pregnant',
+  'inspect' => 'Inspect',
+  'deworm' => 'Deworm',
+  _ => jobResult(job),
+};
+
 /// What stands in a file when a job was done and there is no number or text to show.
 String jobDone(String job) => job == 'vaccinate' || job == 'deworm' ? 'Given' : 'Done';
 
