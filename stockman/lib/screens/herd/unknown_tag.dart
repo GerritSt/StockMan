@@ -44,14 +44,14 @@ class _UnknownTagState extends State<_UnknownTag> {
 
   @override
   Widget build(BuildContext context) {
-    final scope = FarmScope.of(context), alike = tagsAlike(scope.farm, widget.tag);
+    final scope = FarmScope.of(context), warning = tagWarning(scope.farm, widget.tag);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (alike.isNotEmpty)
+        if (warning.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: Text(alikeWords(alike), style: Look.strong.copyWith(color: Look.warning)),
+            child: Text(warning, style: Look.strong.copyWith(color: Look.warning)),
           ),
         DetailsForm(_details, onChanged: (details) => setState(() => _details = details)),
         SaveButton('Add ${widget.tag} and record', onSave: scope.can(Act.addTagInSession) ? _add : null),

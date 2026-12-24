@@ -1,7 +1,9 @@
 import '../../farm/cattle.dart';
+import '../../farm/checks.dart';
 import '../../farm/farm.dart';
 import '../../farm/groups.dart';
 import '../words/animal_words.dart';
+import '../words/check_words.dart';
 import '../words/group_words.dart';
 
 /// What will happen with the tag that stands on the number pad.
@@ -53,8 +55,7 @@ class TypedTag {
       );
     }
 
-    final alike = [...tagsAlike(farm, text)]..remove(again?.tag);
-    final warning = alike.isEmpty ? '' : alikeWords(alike);
+    final warning = tagWarning(farm, text, except: again?.tag);
     if (known != null) {
       final what = animalWords(known.kind, known.breed?.name ?? '');
       final from = known.group == null ? null : farm.group(known.group!)?.name;
@@ -90,15 +91,12 @@ class TypedTag {
   final bool isFine;
 }
 
-/// Tags in the herd that are easy to mix up with [tag]: 17 and 0017, or b-04 and B-04. They are different
-/// animals, so this only warns.
-List<String> tagsAlike(Farm farm, String tag) {
-  String plain(String tag) => tag.toUpperCase().replaceFirst(RegExp('^0+'), '');
-  return [
-    for (final animal in farm.cattle)
-      if (animal.tag != tag && plain(animal.tag) == plain(tag)) animal.tag,
-  ];
+/// What to look at twice before this tag is added: 17 when 0017 is in the herd. They are different animals,
+/// so this only warns. [except] is the tag that is being put right. Empty when there is nothing.
+String tagWarning(Farm farm, String tag, {String? except}) {
+  for (final check in checkTag(farm, tag)) {
+    final others = [...check.facts['tags']! as List]..remove(except);
+    if (others.isNotEmpty) return checkWords(Check(check.about, facts: {'tags': others}));
+  }
+  return '';
 }
-
-String alikeWords(List<String> tags) =>
-    '${tags.join(', ')} ${tags.length == 1 ? 'is' : 'are'} also in the herd';
