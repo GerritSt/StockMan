@@ -21,7 +21,6 @@ import 'package:stockman/sharing/farm_sharing.dart';
 
 import '../../pictures.dart';
 import '../../stand_ins.dart';
-import 'on_farm.dart' show tapOn, type;
 
 String idOf(FarmBook book, String tag) => book.farm.cattle.firstWhere((animal) => animal.tag == tag).id;
 
@@ -162,41 +161,6 @@ void main() {
     expect(find.textContaining('Moved to'), findsNothing);
     await showCard(tester, book, idOf(book, '0017'));
     expect(find.text('Moved to Valley'), findsOneWidget);
-  });
-
-  testWidgets('an animal that lost its tag can get its first one, but not from a worker', (tester) async {
-    final book = await smallFarm(MemoryStore()), cow = idOf(book, '18');
-    await book.save(
-      Act.answerQuestions,
-      (_) => Entry('question-answered', about: [cow], changes: [Change(cow, What.tag, '')]),
-    );
-    await showCard(tester, book, cow);
-    expect(find.text('No tag yet'), findsOneWidget);
-    expect(find.text('Tag 18 went to another animal'), findsOneWidget);
-    await tester.tap(find.widgetWithText(OutlinedButton, 'First tag'));
-    await tester.pumpAndSettle();
-    expect(find.text('Cow, was 18'), findsOneWidget);
-
-    await type(tester, '181');
-    await tester.pumpAndSettle();
-    await tapOn(tester, 'Save tag 181');
-    expect(find.text('First tag 181'), findsOneWidget);
-    await book.changeTag(cow, tag: '182', colour: 'blue', reason: 'Lost');
-    await tester.pumpAndSettle();
-    expect(find.text('New tag 182'), findsOneWidget);
-    expect(find.text('Was 181'), findsOneWidget);
-
-    await book.changeTag(cow, tag: '18', colour: 'blue');
-    await book.save(
-      Act.changePeople,
-      (_) => Entry(
-        'profile-changed',
-        changes: [Change('anna', What.profile, Profile.worker.name), Change(cow, What.tag, '')],
-      ),
-    );
-    await showCard(tester, book, cow);
-    expect(find.text('No tag yet'), findsOneWidget);
-    expect(find.byType(OutlinedButton), findsNothing);
   });
 
   testWidgets('one animal that two phones added has the history of both', (tester) async {

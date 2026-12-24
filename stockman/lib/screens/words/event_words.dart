@@ -170,6 +170,16 @@ String attentionWords(Attention one, {required Day today}) {
   };
 }
 
+/// How an animal left the herd: "Died yesterday, illness" or "Sold 14 Dec, to Karoo Auctions".
+String leftWords(Farm farm, Animal animal, {required Day today}) {
+  final record = farm.changes(animal.id, What.left).last.record;
+  final (title, lines) = eventWords(farm, record, animal: animal.id, today: today)!;
+  return [
+    '$title ${_inside(dayWords(record.on, today: today))}',
+    if (lines.isNotEmpty) _small(lines.first),
+  ].join(', ');
+}
+
 /// Whole rand, or with cents when there are any: R 14 500 or R 14 500.50.
 String priceWords(int cents) {
   final rand = '${cents ~/ 100}'.replaceAllMapped(RegExp(r'\B(?=(\d{3})+$)'), (_) => ' ');
