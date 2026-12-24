@@ -5,6 +5,8 @@ done: 2026-12-21
 who: Alpha design
 phase: Design
 estimate: 2
+actual: 0.3
+review: 0.4
 created: 2026-12-21
 from: Gerrit chose contextual Home for Alpha on 21 December 2026
 ---

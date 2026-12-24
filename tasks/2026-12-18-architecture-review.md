@@ -4,6 +4,8 @@ status: in_progress
 phase: Design
 who: Codex, reviewed by Gerrit
 estimate: 5
+actual: 1
+review: 0.5
 created: 2026-12-18
 from: Founder request for a consolidated foundation and paired architecture drafts
 ---

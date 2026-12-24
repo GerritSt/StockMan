@@ -5,6 +5,8 @@ done: 2026-12-19
 phase: Design
 who: Codex, for review by Gerrit
 estimate: 0.5
+actual: 0.3
+review: 0.1
 created: 2026-12-19
 from: Keep the owner and manager workflow simple
 ---

@@ -5,6 +5,8 @@ done: 2026-12-22
 who: Claude, reviewed by Gerrit
 phase: Design
 estimate: 2
+actual: 0.1
+review: 0.3
 created: 2026-12-22
 from: Gerrit asked for a researched list of all livestock activities on 22 December 2026
 ---

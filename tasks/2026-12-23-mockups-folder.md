@@ -5,6 +5,8 @@ done: 2026-12-23
 phase: Design
 who: Claude
 estimate: 1
+actual: 0.2
+review: 0.1
 created: 2026-12-23
 from: Gerrit asked on 23 December 2026 to keep design pages and feedback in the repo and see them after a git pull
 ---

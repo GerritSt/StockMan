@@ -4,6 +4,8 @@ status: done
 done: 2026-12-21
 who: Release design
 estimate: 1
+actual: 0.4
+review: 0.3
 phase: Design
 created: 2026-12-21
 from: Gerrit requested a high-level stage overview on 21 December 2026

@@ -5,6 +5,8 @@ done: 2026-12-21
 who: Alpha design
 phase: Design
 estimate: 2
+actual: 0.5
+review: 0.4
 created: 2026-12-21
 from: Gerrit asked for dynamic activities and independent custom activities on 21 December 2026
 ---

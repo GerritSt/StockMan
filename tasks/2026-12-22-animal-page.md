@@ -5,6 +5,8 @@ done: 2026-12-22
 phase: Build
 who: Unclaimed
 estimate: 2
+actual: 0.2
+review: 0.2
 order: 1
 created: 2026-12-22
 from: Gerrit chose the animal page first on 22 December 2026

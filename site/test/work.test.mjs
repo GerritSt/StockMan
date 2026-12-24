@@ -48,7 +48,7 @@ test("work: now (blocked last), next in stage order, done newest first; dropped 
   assert.deepEqual(w.now.map(t => t.title), ["Vision doc", "Waiting on Ivan"]);
   assert.deepEqual(w.next.map(t => t.title), ["BRD", "Mock-up"]);
   assert.deepEqual(w.done.map(t => t.title), ["Hub online", "Recorded", "Old idea"]);
-  assert.deepEqual(w.byPhase, [{ phase: "Vision", done: 2, total: 5 }, { phase: "Design", done: 1, total: 2 }]);
+  assert.deepEqual(w.byPhase, [{ phase: "Vision", done: 2, total: 5, work: 5, review: 0 }, { phase: "Design", done: 1, total: 2, work: 2.5, review: 0 }]);
 });
 
 test("the actual defaults to the estimate on done tasks, marked; only confirmed tasks count for estimate against actual", () => {
@@ -67,10 +67,30 @@ test("the actual defaults to the estimate on done tasks, marked; only confirmed 
   assert.deepEqual(t.accuracy, { estimate: 2, actual: 3, tasks: 1 });
 });
 
+test("the owner's review time is kept apart from the work, counted in the total and hidden without numbers", () => {
+  const n = [
+    parseTask(file({ title: "Round 1", status: "done", phase: "Design", estimate: 2, actual: 0.5, review: 1.5, confirmed: "yes" }), "2026-12-13-a.md"),
+    parseTask(file({ title: "Round 2", status: "in_progress", phase: "Design", estimate: 3, actual: 1, review: 0.5 }), "2026-12-14-b.md"),
+  ];
+  const w = workFor(n, stages), t = w.totals;
+  assert.deepEqual([t.work, t.review, t.spent], [1.5, 2, 3.5]);
+  assert.equal(t.left, 2, "review time does not use up the estimate");
+  assert.deepEqual(t.accuracy, { estimate: 2, actual: 0.5, tasks: 1 });
+  assert.deepEqual(w.byPhase, [{ phase: "Design", done: 1, total: 2, work: 1.5, review: 2 }]);
+  const plain = workFor(n, stages, { numbers: false });
+  assert.deepEqual(plain.byPhase, [{ phase: "Design", done: 1, total: 2 }]);
+  assert.ok(!("review" in plain.done[0]) && !("review" in plain.now[0]));
+});
+
+test("every done task is in the list, however many there are", () => {
+  const many = Array.from({ length: 45 }, (_, i) => parseTask(file({ title: `T${i}`, status: "done", phase: "Design", estimate: 1 }), "2026-12-13-t.md"));
+  assert.equal(workFor(many, stages).done.length, 45);
+});
+
 test("without numbers, hours, estimates and tokens are stripped", () => {
   const w = workFor(T, stages, { numbers: false });
   assert.equal(w.totals, null);
-  for (const t of [...w.now, ...w.next, ...w.done]) for (const k of ["estimate", "actual", "confirmed", "hours", "basis", "tokens"]) assert.ok(!(k in t), k);
+  for (const t of [...w.now, ...w.next, ...w.done]) for (const k of ["estimate", "actual", "review", "confirmed", "hours", "basis", "tokens"]) assert.ok(!(k in t), k);
 });
 
 test("/api/state: everyone gets the list, hours only for owners and WORK_VIEWERS; switches WORK_LIST and WORK_NUMBERS", async () => {

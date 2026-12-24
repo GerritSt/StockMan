@@ -4,6 +4,8 @@ status: in_progress
 phase: Design
 who: Codex, reviewed by Gerrit
 estimate: 12
+actual: 3
+review: 0.5
 created: 2026-12-18
 from: StockMan proof of concept discussion
 ---

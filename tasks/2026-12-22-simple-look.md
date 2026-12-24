@@ -4,6 +4,8 @@ status: in_progress
 who: Alpha design
 phase: Design
 estimate: 4
+actual: 0.4
+review: 0.3
 created: 2026-12-22
 from: Gerrit asked for his original header and less wording on 22 December 2026
 ---

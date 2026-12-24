@@ -5,6 +5,8 @@ done: 2026-12-19
 phase: Design
 who: Codex, reviewed by Gerrit
 estimate: 1
+actual: 0.3
+review: 0.2
 created: 2026-12-19
 from: Include people who manage cattle for others
 ---

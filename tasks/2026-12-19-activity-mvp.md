@@ -5,6 +5,8 @@ done: 2026-12-19
 phase: Build
 who: Codex, reviewed by Gerrit
 estimate: 10
+actual: 2
+review: 0.5
 created: 2026-12-19
 from: Gerrit authorised foundational MVP work while the page review is deferred
 ---

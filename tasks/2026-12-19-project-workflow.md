@@ -5,6 +5,8 @@ done: 2026-12-19
 phase: Design
 who: Codex, reviewed by Gerrit
 estimate: 2
+actual: 0.4
+review: 0.2
 created: 2026-12-19
 from: Gerrit's project workflow and field research request
 ---
