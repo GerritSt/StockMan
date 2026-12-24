@@ -68,7 +68,7 @@ The tests also found a fault in an earlier piece: someone who joined again stood
 
 ## What I decided
 
-- **Copy the code** instead of **Send the code**. Opening WhatsApp from the app needs an extra package. Now a whole message is copied, and you paste it where you want.
+- **Copy the code** came first, instead of **Send the code**. Sending was [added later](send-code.md), and copying stayed as a second way.
 - **The farm is shown after the code was accepted, not before.** The online service can't say which farm belongs to a code without using it. The design asked "Join Sample Farm?" first.
 - **One open code at a time,** as in the design. After closing the app the open code is no longer shown. It still works until the next day.
 - **Being taken off closes the farm for good on that phone,** also without signal. Otherwise someone could go on recording work that never arrives. The records are not deleted. If something was not sent, the page says how many.

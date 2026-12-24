@@ -18,11 +18,12 @@ Future<void> openStockMan(
   Account? account,
   FarmService? service,
   Clock? clock,
+  SendText? sendText,
 }) async {
   await tester.pumpWidget(
     StockMan(
       key: UniqueKey(),
-      phone: testPhone(files: files, account: account, service: service, clock: clock),
+      phone: testPhone(files: files, account: account, service: service, clock: clock, sendText: sendText),
     ),
   );
   await tester.pumpAndSettle();
