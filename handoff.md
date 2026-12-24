@@ -1,27 +1,30 @@
 # Continue StockMan
 
-**24 December 2026 | The field MVP.** Work from [development](https://github.com/GerritSt/StockMan/tree/development). Check the branch and local edits first. [Working rules](AGENTS.md) | [Living documents](docs/README.md) | [Changes since main](https://github.com/GerritSt/StockMan/compare/main...development)
+**25 December 2026 | The field MVP.** Work from [development](https://github.com/GerritSt/StockMan/tree/development). Check the branch and local edits first. [Working rules](AGENTS.md) | [Living documents](docs/README.md) | [Changes since main](https://github.com/GerritSt/StockMan/compare/main...development)
 
 ## Start here
 
 **A first version for Ignus on 4 January 2027 · Tested by computer, waiting for the phones.** On 24 December 2026 Gerrit reviewed the code design and said “Then you can start with the building”. App code gathers on `feature/ignus-version`. It goes into development only on Gerrit's yes.
 
+**The other fifteen jobs · Being built.** That evening Gerrit tried the app and wrote “I am not seeing the other activities in the ignus mvp, can you add those as wel”. Tasks 19 to 24 on the [task board](tasks/) add them. The tested copy with weighing and vaccinating stays as it is, so 4 January does not depend on them.
+
 | You want to | Read |
 | --- | --- |
 | See what is finished | The [build log](docs/build-log/README.md), one short page for each piece |
 | Do Gerrit's own steps | [What Gerrit does before 4 January](docs/plans/stages/2-field-mvp/before-4-january.md) |
-| Repair what a check found | [How a failure is repaired](docs/plans/release-stages.md#3-test). Nothing else is built now. |
+| Build one of the other jobs | [The other common jobs](docs/plans/stages/2-field-mvp/mvp-code-design.md#the-other-common-jobs), and `node tools/team.mjs board` for what is free |
+| Repair what a check found | [How a failure is repaired](docs/plans/release-stages.md#3-test) |
 | Understand the code | [How the code is laid out](stockman/README.md), and the [code design](docs/plans/stages/2-field-mvp/mvp-code-design.md) for what is fixed |
 | Test | [The test on 2 January](docs/plans/stages/2-field-mvp/test-on-2-january.md), with its fifteen checks, and [how a release is tested](docs/plans/release-stages.md#3-test) |
 
-**Next:** the fixed test copy is `test/v1.0.0-mvp.2`. Never push to it. The computer part of the checks found [no failure](docs/releases/v1.0.0-mvp.2.md). Gerrit does his [three steps](docs/plans/stages/2-field-mvp/before-4-january.md) and then the walk with two phones on 2 January. Repairs on 3 January. Only invented cattle go in.
+**Next:** the other jobs are finished on 1 January at the latest, and tested before anyone gets them. The fixed test copy is `test/v1.0.0-mvp.2`. Never push to it. The computer part of the checks found [no failure](docs/releases/v1.0.0-mvp.2.md). Gerrit does his [three steps](docs/plans/stages/2-field-mvp/before-4-january.md) and then the walk with two phones on 2 January. Repairs on 3 January. Only invented cattle go in.
 
 **Any agent platform.** Read [Continue StockMan](docs/development/parallel-agents.md). An ordinary worker finishes in its own task. This page changes only with designs and milestones.
 
 ## What is decided
 
 - **The design.** All screens of this version were final on 24 December: [fourth review](docs/design/mockups/2026-12-24-fourth-review/README.md) and [profiles and joining](docs/design/mockups/2026-12-24-profiles-and-joining/README.md). Gerrit's [design rules](docs/design/rules.md) come first for anything new.
-- **The scope after this version.** Gerrit chose [all 17 common jobs](docs/design/common-activities.md) for the field MVP, before the first farm starts with real cattle. Ignus's version has two of them, weighing and vaccinating.
+- **The scope after this version.** Gerrit chose [all 17 common jobs](docs/design/common-activities.md) for the field MVP, before the first farm starts with real cattle. The tested copy has two of them, weighing and vaccinating. The others are being built.
 - **Stages.** [Alpha, field MVP, Beta and production](docs/plans/stages/README.md) each have a definition and a testing page. Alpha was stopped on 23 December, before its phone test. It is neither passed nor accepted, so don't start its rehearsal.
 - **Branches.** Development holds all current work. A release under test runs from its own fixed branch. See [release stages](docs/plans/release-stages.md#branches).
 
