@@ -48,5 +48,6 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | Task | What you get | Finished |
 | --- | --- | --- |
 | [Clear out the old app](clear-old-app.md) | The old app is gone from the project. Its safe way of saving and its Excel writer stay. | 2026-12-24 |
+| [Farm record](farm-record.md) | Cattle, groups, camps, bottles, people and sessions are kept in one list on the phone, with a sample farm of 100 cattle. | 2026-12-24 |
 | [Farm service](farm-service.md) | The online part of a shared farm. It passes records between phones, only for the people on that farm. | 2026-12-24 |
 | [First working slice](first-slice.md) | Weigh 0017, close the app, find the weight again and make the Excel file. Every part of the new app exists once. | 2026-12-24 |
