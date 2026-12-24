@@ -122,6 +122,7 @@ void main() {
 
   testWidgets('it says where the records are', (tester) async {
     await open(tester);
+    await scrollTo(tester, 'Only on this phone');
     expect(find.text('Only on this phone'), findsOneWidget);
     await tap(tester, 'Where are my records?');
     expect(find.textContaining('Another phone starts empty'), findsOneWidget);
