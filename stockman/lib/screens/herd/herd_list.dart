@@ -7,6 +7,7 @@ import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../look/ear_tag.dart';
 import '../look/look.dart';
+import '../words/animal_words.dart';
 import '../words/day_words.dart';
 import '../words/group_words.dart';
 import '../words/job_words.dart';
@@ -100,7 +101,7 @@ class HerdRow extends StatelessWidget {
           height: 58,
           cells: [
             EarTag(tag: animal.tag, colour: animal.colour),
-            _Cell(_upper(animal.kind), small: animal.breed?.name),
+            _Cell(kindWords(animal.kind), small: animal.breed?.name),
             _Cell(
               group == null ? '–' : groupTitle(group.name),
               below: group == null ? null : CampName(farm.campName(group.camp)),
@@ -117,8 +118,6 @@ class HerdRow extends StatelessWidget {
       ),
     );
   }
-
-  String _upper(String kind) => kind.isEmpty ? 'Animal' : kind[0].toUpperCase() + kind.substring(1);
 }
 
 /// One column of a row: what it is, and something smaller below it. Long words get smaller, so that every
@@ -141,12 +140,14 @@ class _Cell extends StatelessWidget {
           child: Text(words, style: Look.strong),
         ),
         if (small != null)
-          Text(
-            small!,
-            style: Look.small.copyWith(fontSize: 13.5, height: 1.2),
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              // A cross gets a line for each breed.
+              small!.replaceFirst(' × ', ' ×\n'),
+              style: Look.small.copyWith(fontSize: 13.5, height: 1.2),
+              textAlign: TextAlign.center,
+            ),
           ),
         ?below,
       ],

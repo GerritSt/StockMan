@@ -11,7 +11,7 @@ import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
 import '../together/question_cards.dart';
-import '../words/breed_words.dart';
+import '../words/animal_words.dart';
 import '../words/day_words.dart';
 import '../words/group_words.dart';
 import 'animal_history.dart';
@@ -34,7 +34,7 @@ class _AnimalCard extends StatelessWidget {
       top: AnimalTop(
         tag: animal.tag,
         colour: animal.colour,
-        title: animalName(animal),
+        title: animalWords(animal.kind, animal.breed?.name ?? ''),
         lines: [
           Wrap(
             spacing: 8,
@@ -68,7 +68,12 @@ class _AnimalCard extends StatelessWidget {
               TextSpan(
                 text: 'Breed  ',
                 style: Look.plain.copyWith(color: Look.quiet),
-                children: [TextSpan(text: breedWords(animal.breed), style: Look.strong)],
+                children: [
+                  TextSpan(
+                    text: animal.breed == null ? 'Not known' : breedWords(animal.breed!),
+                    style: Look.strong,
+                  ),
+                ],
               ),
             ),
           ),
@@ -77,14 +82,6 @@ class _AnimalCard extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Bonsmara cow, or only Cow when nobody filled in the breed.
-String animalName(Animal animal) {
-  final kind = animal.kind.isEmpty ? 'animal' : animal.kind;
-  return animal.breed == null
-      ? '${kind[0].toUpperCase()}${kind.substring(1)}'
-      : '${animal.breed!.name} $kind';
 }
 
 const noTagYet = 'No tag yet';
@@ -151,7 +148,7 @@ class _EventLine extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
-            width: 88,
+            width: 98,
             child: Text(
               dayWords(event.on, today: FarmScope.of(context).book.today),
               style: Look.plain.copyWith(color: Look.quiet),

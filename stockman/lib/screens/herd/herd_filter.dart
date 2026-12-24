@@ -13,8 +13,8 @@ import '../words/count_words.dart';
 import '../words/group_words.dart';
 import 'herd_list.dart';
 
-/// The kinds in the order of a herd book, each with its name for more than one.
-const _kinds = {'cow': 'Cows', 'heifer': 'Heifers', 'bull': 'Bulls', 'steer': 'Steers', 'calf': 'Calves'};
+/// The name of each kind for more than one, in the order of a herd book.
+const _kindNames = {'cow': 'Cows', 'heifer': 'Heifers', 'bull': 'Bulls', 'steer': 'Steers', 'calf': 'Calves'};
 
 /// Which cattle the list shows, and in which order. The page and the filter sheet share it.
 class HerdView extends ChangeNotifier {
@@ -80,7 +80,7 @@ class HerdView extends ChangeNotifier {
   int? _place(Farm farm, Animal animal) {
     final place = switch (column) {
       HerdColumn.tag => null,
-      HerdColumn.kind => _kinds.keys.toList().indexOf(animal.kind),
+      HerdColumn.kind => animalKinds.indexOf(animal.kind),
       HerdColumn.group => farm.groups.indexWhere((group) => group.id == animal.group),
       HerdColumn.weight => farm.lastWeight(animal.id)?.data[Weigh.grams] as int?,
     };
@@ -111,7 +111,7 @@ class FilterLabels extends StatelessWidget {
           if (view.attention) _label('Needs attention', view.tapAttention),
           for (final group in FarmScope.of(context).farm.groups)
             if (view.hasGroup(group.id)) _label(groupTitle(group.name), () => view.tapGroup(group.id)),
-          for (final MapEntry(key: kind, value: words) in _kinds.entries)
+          for (final MapEntry(key: kind, value: words) in _kindNames.entries)
             if (view.hasKind(kind)) _label(words, () => view.tapKind(kind)),
         ],
       ),
@@ -168,7 +168,7 @@ class FilterSheet extends StatelessWidget {
           BoxGrid(
             inRow: 3,
             children: [
-              for (final MapEntry(key: kind, value: words) in _kinds.entries)
+              for (final MapEntry(key: kind, value: words) in _kindNames.entries)
                 _FilterBox(
                   words,
                   '${farm.cattle.where((animal) => animal.kind == kind).length}',

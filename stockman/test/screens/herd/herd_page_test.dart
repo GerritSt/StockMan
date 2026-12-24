@@ -101,7 +101,8 @@ void main() {
   testWidgets('the filter only filters, and each filter in use has a label that takes it off', (
     tester,
   ) async {
-    onPhone(tester);
+    onPhone(tester, height: 720);
+    debugDisableShadows = false;
     final book = await sampleFarm();
     await showHerd(tester, book);
     await tap(tester, heading('Weight'));
@@ -117,22 +118,24 @@ void main() {
     expect(find.text('5 without a group'), findsNothing);
     await savePicture(tester, 'herd-and-animal-filtered');
 
-    await tap(tester, find.widgetWithText(TextButton, 'Heifers'));
+    await tap(tester, find.bySemanticsLabel('Remove Heifers'));
     expect(find.text('7 of 100 cattle'), findsOneWidget);
     await tap(tester, find.byTooltip('Filter'));
     await tap(tester, find.text('Clear the filters'));
     await tap(tester, find.text('Show 100 cattle'));
     expect(find.text('100 cattle'), findsOneWidget);
     expect(find.text('Needs attention'), findsNothing);
+    debugDisableShadows = true;
   });
 
   testWidgets('a search for 17 shows both animals apart, and a tap opens the right card', (tester) async {
-    onPhone(tester);
+    onPhone(tester, height: 720);
+    debugDisableShadows = false;
     await showHerd(tester, await sampleFarm());
     await tap(tester, find.byTooltip('Find a tag number'));
     await tester.enterText(find.byType(TextField), '17');
     await tester.pumpAndSettle();
-    expect(tags(tester), ['17', '0017', '0117']);
+    expect(tags(tester), ['17', '0017', '0117', '0217', '0317']);
     await savePicture(tester, 'herd-and-animal-search');
     await tap(tester, find.text('0017'));
     expect(find.text('0017, not 17'), findsOneWidget);
@@ -143,6 +146,7 @@ void main() {
     await tester.enterText(find.byType(TextField), 'b-0');
     await tester.pumpAndSettle();
     expect(tags(tester), ['B-04', 'B-07']);
+    debugDisableShadows = true;
   });
 
   testWidgets('100 cattle, and only the rows in view are built', (tester) async {
@@ -173,7 +177,8 @@ void main() {
   });
 
   testWidgets('shows in the list until when an animal may not be slaughtered', (tester) async {
-    onPhone(tester);
+    onPhone(tester, height: 720);
+    debugDisableShadows = false;
     final book = await smallFarm(MemoryStore());
     final cow = book.farm.cattle.firstWhere((animal) => animal.tag == '17').id;
     await book.save(
@@ -183,6 +188,7 @@ void main() {
     await showHerd(tester, book);
     expect(find.text('No slaughter until 25 Jan'), findsOneWidget);
     await savePicture(tester, 'herd-and-animal-slaughter');
+    debugDisableShadows = true;
   });
 
   testWidgets('opens for one group, with its label and a way back', (tester) async {
@@ -199,7 +205,7 @@ void main() {
     );
     await tap(tester, find.text('See the cattle'));
     expect(tags(tester), ['0042', '44', 'A-27', 'N-02', 'N-05']);
-    expect(find.widgetWithText(TextButton, 'Group 2'), findsOneWidget);
+    expect(find.bySemanticsLabel('Remove Group 2'), findsOneWidget);
     await tap(tester, find.byType(BackButton));
     expect(find.text('See the cattle'), findsOneWidget);
   });

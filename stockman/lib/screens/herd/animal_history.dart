@@ -7,7 +7,7 @@ import '../../farm/jobs/vaccinate.dart';
 import '../../farm/people.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
-import '../words/breed_words.dart';
+import '../words/animal_words.dart';
 import '../words/group_words.dart';
 import '../words/job_words.dart';
 
@@ -55,7 +55,7 @@ const _nothing = ('', <String>[]);
       case What.type:
         return ('Joined the herd', const []);
       case What.breed:
-        return ('Breed added', [breedWords(Breed.fromData(to))]);
+        return ('Breed added', [breedWords(Breed.fromData(to)!)]);
       case What.tag when to == '':
         return ('Tag $before went to another animal', const []);
       case What.tag:
