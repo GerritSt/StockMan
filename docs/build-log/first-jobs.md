@@ -44,6 +44,6 @@ This was written on its own branch and met newer code when it came in. Everythin
 
 ## Still open
 
-- The design has a fourth row, **Tell us what you think**, once all three are done. That row is not built.
+- The fourth row of the design, **Tell us what you think**, was [added later](send-code.md).
 - Finding 0017 is not written in the farm record. When the app is closed before the second job, the first one shows again.
 - On a shared sample farm everyone sees the same jobs. What Ben did also goes from Anna's list, except finding 0017.
