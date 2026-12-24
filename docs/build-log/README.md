@@ -59,6 +59,7 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | [Rename a group and move it to another camp](groups-and-camps.md) | A group has its own page. You can make a group, rename it, put cattle in it and move the whole group to another camp. | 2026-12-24 |
 | [Find any animal and see its history](herd-and-animal.md) | The herd is one list you can sort, search and filter. A tap on an animal opens its card with everything that happened to it. | 2026-12-24 |
 | [Look and three pages](look-and-pages.md) | The app now looks like the design you approved, with a Farm, a Work and a Herd page. Every later screen is made from the same parts. | 2026-12-24 |
+| [Medicine and feedback in the profile](profile-extras.md) | The profile shows the medicine you used before and lets you send feedback from your phone. | 2026-12-24 |
 | [Profiles and joining](profiles-and-joining.md) | The farmer invites someone with a code, and farmer, foreman and worker each see the pages for their work. | 2026-12-24 |
 | [Excel, Word and print](session-files.md) | One session comes out as an Excel file, a Word file or a printed A4 page, and all three say the same. | 2026-12-24 |
 | [Share between phones](share-between-phones.md) | Two phones on one farm send each other what was recorded, also after hours without signal. | 2026-12-24 |
