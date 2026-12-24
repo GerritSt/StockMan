@@ -87,7 +87,7 @@ class CampPicker extends StatelessWidget {
       textCapitalization: TextCapitalization.sentences,
       decoration: InputDecoration(
         hintText: camps.isEmpty
-            ? 'Name of the camp'
+            ? (orNone ? 'Name of the camp, if any' : 'Name of the camp')
             : (fieldFirst ? 'A new camp, or choose' : 'Or a new camp'),
         counterText: '',
       ),
