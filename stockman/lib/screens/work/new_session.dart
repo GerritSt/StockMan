@@ -16,19 +16,21 @@ import '../words/count_words.dart';
 import '../words/day_words.dart';
 import '../words/group_words.dart';
 import '../words/job_words.dart';
+import 'others_at_work.dart';
 import 'pick_bottle.dart';
 import 'session_page.dart';
 import 'signs.dart';
 
-/// Picks the cattle, the jobs and the bottle of a new session, and opens it. The group with [groupId] is
-/// ticked at the start.
-Future<void> openNewSession(BuildContext context, {String? groupId}) =>
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => _NewSession(groupId)));
+/// Picks the cattle, the jobs and the bottle of a new session, and opens it. The group with [groupId]
+/// and the [jobs] are ticked at the start.
+Future<void> openNewSession(BuildContext context, {String? groupId, List<Job> jobs = const []}) =>
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => _NewSession(groupId, jobs)));
 
 class _NewSession extends StatefulWidget {
-  const _NewSession(this.groupId);
+  const _NewSession(this.groupId, this.jobs);
 
   final String? groupId;
+  final List<Job> jobs;
 
   @override
   State<_NewSession> createState() => _NewSessionState();
@@ -37,7 +39,7 @@ class _NewSession extends StatefulWidget {
 class _NewSessionState extends State<_NewSession> {
   /// The IDs of the groups. Null stands for the cattle without a group.
   late final _groups = <String?>{?widget.groupId};
-  final _jobs = <Job>{};
+  late final _jobs = {...widget.jobs};
 
   /// The bottle for each job that needs one. Each was compared with the real one.
   final _bottles = <Job, Bottle>{};
@@ -47,7 +49,12 @@ class _NewSessionState extends State<_NewSession> {
 
   void _tick<T>(Set<T> all, T one) => setState(() => all.contains(one) ? all.remove(one) : all.add(one));
 
+  Iterable<Animal> get _cattle =>
+      FarmScope.of(context).farm.cattle.where((animal) => _groups.contains(animal.group));
+
   Future<void> _start() async {
+    if (!await mayStart(context, [for (final animal in _cattle) animal.id], _chosen)) return;
+    if (!mounted) return;
     final id = await FarmScope.of(context).book.startSession(
       groups: _groups.nonNulls.toList(),
       withoutGroup: _groups.contains(null),
@@ -82,7 +89,6 @@ class _NewSessionState extends State<_NewSession> {
   @override
   Widget build(BuildContext context) {
     final farm = FarmScope.of(context).farm;
-    final cattle = farm.cattle.where((animal) => _groups.contains(animal.group)).length;
     final missing = _missing();
     return Scaffold(
       appBar: const FarmHeader('New session', line: false),
@@ -109,7 +115,7 @@ class _NewSessionState extends State<_NewSession> {
           SafeArea(
             minimum: const EdgeInsets.fromLTRB(Look.boxSide, 9, Look.boxSide, 9),
             child: SaveButton(
-              missing ?? 'Start with ${cattleWords(cattle)}',
+              missing ?? 'Start with ${cattleWords(_cattle.length)}',
               onSave: missing == null ? _start : null,
             ),
           ),

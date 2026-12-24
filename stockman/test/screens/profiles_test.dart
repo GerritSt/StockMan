@@ -14,10 +14,13 @@ import 'start/open_app.dart';
 void main() {
   setUpAll(loadFonts);
 
+  /// The button of this page at the bottom. The number of things that wait is read out before its name.
+  Finder pageButton(String name) => find.bySemanticsLabel(RegExp('^(\\d+\n)?$name\$'));
+
   /// The names of the pages at the bottom, from left to right.
   List<String> pages(WidgetTester tester) {
     final names = {
-      for (final name in ['Farm', 'Work', 'Herd']) name: find.bySemanticsLabel(name),
+      for (final name in ['Farm', 'Work', 'Herd']) name: pageButton(name),
     };
     double left(String name) => tester.getTopLeft(names[name]!.last).dx;
     return [
@@ -27,7 +30,7 @@ void main() {
   }
 
   Future<void> goTo(WidgetTester tester, String page) async {
-    await tester.tap(find.bySemanticsLabel(page).last);
+    await tester.tap(pageButton(page).last);
     await tester.pumpAndSettle();
   }
 

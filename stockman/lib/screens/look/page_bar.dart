@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../farm/people.dart';
-import '../../farm/questions.dart';
 import '../farm_scope.dart';
+import '../work/count_waiting.dart';
 import 'ear_tag.dart';
 import 'look.dart';
 
@@ -27,17 +26,16 @@ class PageBar extends StatelessWidget {
           children: [
             for (final page in scope.pages)
               Expanded(
-                child: _PageButton(
-                  page,
-                  selected: page == current,
-                  // Only someone who may answer a question sees that there is one.
-                  number: page == MainPage.work && scope.can(Act.answerQuestions)
-                      ? scope.farm.questions.length
-                      : 0,
-                  onTap: () {
-                    Navigator.of(context).popUntil((route) => route.isFirst);
-                    scope.showPage(page);
-                  },
+                child: CountWaiting(
+                  builder: (waiting) => _PageButton(
+                    page,
+                    selected: page == current,
+                    number: page == MainPage.work ? waiting : 0,
+                    onTap: () {
+                      Navigator.of(context).popUntil((route) => route.isFirst);
+                      scope.showPage(page);
+                    },
+                  ),
                 ),
               ),
           ],

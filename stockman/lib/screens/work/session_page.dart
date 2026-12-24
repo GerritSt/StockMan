@@ -5,6 +5,7 @@ import '../../farm/farm.dart';
 import '../../farm/groups.dart';
 import '../../farm/session_report.dart';
 import '../../farm/sessions.dart';
+import '../../farm/take_over.dart';
 import '../farm_scope.dart';
 import '../herd/add_cattle.dart';
 import '../look/header.dart';
@@ -53,6 +54,17 @@ class _SessionPageState extends State<_SessionPage> {
     await openRecord(context, sessionId: widget.sessionId, animalId: animal);
   }
 
+  /// Keeps the session on this phone for a while, because something of it is open.
+  Future<T> _busy<T>(Future<T> Function() work) async {
+    final phone = GivesUp(FarmScope.of(context).book), what = Object();
+    phone.busy(what, typing: false);
+    try {
+      return await work();
+    } finally {
+      phone.done(what);
+    }
+  }
+
   void _closeSearch() {
     _typed.clear();
     setState(() => _finding = false);
@@ -60,7 +72,7 @@ class _SessionPageState extends State<_SessionPage> {
 
   /// An animal of another group that stands in the crush today. It stays in its own group.
   Future<void> _add(Animal animal) async {
-    final added = await askToAdd(context, widget.sessionId, animal);
+    final added = await _busy(() => askToAdd(context, widget.sessionId, animal));
     if (added != true || !mounted) return;
     _closeSearch();
     await _open(animal.id);
@@ -68,7 +80,7 @@ class _SessionPageState extends State<_SessionPage> {
 
   /// A tag that nobody knows yet. It joins the herd and this session.
   Future<void> _addNew(String tag) async {
-    final id = await openUnknownTag(context, tag: tag, sessionId: widget.sessionId);
+    final id = await _busy(() => openUnknownTag(context, tag: tag, sessionId: widget.sessionId));
     if (id == null || !mounted) return;
     _closeSearch();
     await _open(id);
@@ -112,7 +124,7 @@ class _SessionPageState extends State<_SessionPage> {
             IconButton(
               tooltip: 'More',
               icon: const Icon(Icons.more_vert),
-              onPressed: () => openSessionMenu(context, session),
+              onPressed: () => _busy(() => openSessionMenu(context, session)),
             ),
         ],
       ),
@@ -152,11 +164,13 @@ class _SessionPageState extends State<_SessionPage> {
               done: session.animals.length - toDo.length,
               all: session.animals.length,
               onFinish: mayRecord
-                  ? () => openFinish(
-                      context,
-                      session.id,
-                      onAnimal: _open,
-                      onMore: () => setState(() => _onlyToDo = true),
+                  ? () => _busy(
+                      () => openFinish(
+                        context,
+                        session.id,
+                        onAnimal: _open,
+                        onMore: () => setState(() => _onlyToDo = true),
+                      ),
                     )
                   : null,
             )
