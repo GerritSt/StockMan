@@ -134,8 +134,15 @@ void main() {
     expect(find.text('Group 7 is removed'), findsOneWidget);
   });
 
+  /// A worker has no Farm page. So this is someone who becomes one while the group is open.
+  Future<void> becomeWorker(WidgetTester tester) async {
+    await joinAsWorker(book);
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('a worker sees the group and can start work, but changes nothing', (tester) async {
-    await openGroup(tester, 'Group 2', also: joinAsWorker);
+    await openGroup(tester, 'Group 2');
+    await becomeWorker(tester);
     expect(find.text('Session'), findsOneWidget);
     expect(find.text('See the cattle'), findsOneWidget);
     for (final words in ['Move', 'Add cattle', 'Rename']) {
@@ -144,14 +151,9 @@ void main() {
   });
 
   testWidgets('a worker can\'t remove an empty group', (tester) async {
-    await openGroup(
-      tester,
-      'Group 7',
-      also: (book) async {
-        await book.addGroup('7');
-        await joinAsWorker(book);
-      },
-    );
+    await openGroup(tester, 'Group 7', also: (book) => book.addGroup('7'));
+    expect(find.text('Remove this group'), findsOneWidget);
+    await becomeWorker(tester);
     expect(find.text('Remove this group'), findsNothing);
   });
 

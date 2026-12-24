@@ -1,3 +1,5 @@
+import 'start/open_app.dart';
+import 'people/two_phones.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/cattle.dart';
@@ -206,5 +208,44 @@ void main() {
     expect(await nameOf(['1', '2', '3']), 'Groups 1, 2 and 3');
     expect(await nameOf(['1', 'Weaners']), '2 groups');
     expect(await nameOf(['1', '2', '3', '4']), '4 groups');
+  });
+
+  group('sharing', () {
+    int contacts(Someone person) => person.service.calls.where((call) => call == 'fetch').length;
+
+    testWidgets('stops while the app is not on the screen, and goes on at once after that', (tester) async {
+      final (anna, _) = await farmOfTwo(tester);
+      final before = contacts(anna);
+      await tester.pump(const Duration(seconds: 16));
+      expect(contacts(anna), greaterThan(before));
+
+      for (final state in [AppLifecycleState.inactive, AppLifecycleState.hidden, AppLifecycleState.paused]) {
+        tester.binding.handleAppLifecycleStateChanged(state);
+      }
+      await tester.pump();
+      final away = contacts(anna);
+      await tester.pump(const Duration(minutes: 10));
+      expect(contacts(anna), away);
+
+      for (final state in [AppLifecycleState.hidden, AppLifecycleState.inactive, AppLifecycleState.resumed]) {
+        tester.binding.handleAppLifecycleStateChanged(state);
+      }
+      await tester.pump();
+      expect(contacts(anna), away + 1);
+    });
+
+    testWidgets('of the last farm stops when another one opens', (tester) async {
+      final (anna, _) = await farmOfTwo(tester);
+      final last = openFarm(tester);
+      await tester.tap(find.byTooltip('Your profile'));
+      await tester.pumpAndSettle();
+      await tap(tester, 'Go to my own farm');
+      await type(tester, 'Name of your farm', 'Doornhoek');
+      await tap(tester, 'Start');
+      expect(openFarm(tester), isNot(last));
+      final before = contacts(anna);
+      await tester.pump(const Duration(minutes: 5));
+      expect(contacts(anna), before);
+    });
   });
 }

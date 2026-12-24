@@ -11,6 +11,7 @@ import 'account/supabase_account.dart';
 import 'screens/app.dart';
 import 'screens/farm_scope.dart';
 import 'sharing/farm_service.dart';
+import 'sharing/supabase_service.dart';
 import 'storage/farm_files.dart';
 
 /// Connects the parts of the app and starts it. Nothing is decided here.
@@ -26,7 +27,7 @@ Future<void> main() async {
           file: File('${folder.path}/signed-in.json'),
         ),
         files: FarmFiles(folder),
-        service: const NoService(),
+        service: online == null ? const NoService() : SupabaseService(online),
         clock: DateTime.now,
         newId: const Uuid().v4,
         saveFile: _saveFile,

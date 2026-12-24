@@ -47,4 +47,18 @@ void main() {
     expect(again.farm.records, hasLength(1));
     expect(again.unsent, isEmpty);
   });
+
+  test('a farm that someone left goes off the list, and none of its records go', () async {
+    final files = FarmFiles(folder);
+    await files.remember('anna', own);
+    await files.remember('anna', sample);
+    await (await openBook(await files.open(sample))).startFarm(name: 'Sample farm', personName: 'Anna');
+    await files.forget('anna', sample);
+    expect((await FarmFiles(folder).of('anna')).map((farm) => farm.farm), ['own']);
+    expect((await openBook(await FarmFiles(folder).open(sample))).farm.records, hasLength(1));
+
+    // Joining again puts it back.
+    await files.remember('anna', const FarmOnPhone(farm: 'sample', person: 'p1', device: 'd3'));
+    expect((await FarmFiles(folder).of('anna')).last.device, 'd3');
+  });
 }

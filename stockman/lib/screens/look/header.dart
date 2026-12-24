@@ -90,17 +90,18 @@ AppBar _bar({required Widget title, required List<Widget> actions, bool line = t
 
 /// A person as a circle with the first letter of the name.
 class PersonSign extends StatelessWidget {
-  const PersonSign(this.name, {super.key, this.size = 34});
+  const PersonSign(this.name, {super.key, this.size = 34, this.colour = Look.main});
 
   final String name;
   final double size;
+  final Color colour;
 
   @override
   Widget build(BuildContext context) => Container(
     width: size,
     height: size,
     alignment: Alignment.center,
-    decoration: const BoxDecoration(color: Look.main, shape: BoxShape.circle),
+    decoration: BoxDecoration(color: colour, shape: BoxShape.circle),
     child: Text(
       name.trim().isEmpty ? '?' : name.trim().characters.first.toUpperCase(),
       textScaler: TextScaler.noScaling,

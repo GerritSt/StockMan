@@ -10,6 +10,7 @@ import 'farm_scope.dart';
 import 'herd/herd_page.dart';
 import 'look/ear_tag.dart';
 import 'look/look.dart';
+import 'people/removed_page.dart';
 import 'start/start_page.dart';
 import 'work/work_page.dart';
 
@@ -25,32 +26,71 @@ class StockMan extends StatefulWidget {
 
 class _StockManState extends State<StockMan> {
   FarmBook? _book;
+  FarmSharing? _sharing;
+
+  /// This person was taken off the farm that is open.
+  bool _removed = false;
+
+  /// Sharing costs battery, so it stops while the app is not on the screen.
+  late final _onScreen = AppLifecycleListener(
+    onHide: () => _sharing?.pause(),
+    onShow: () => _sharing?.resume(),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _onScreen;
+  }
+
+  @override
+  void dispose() {
+    _onScreen.dispose();
+    _book?.close();
+    super.dispose();
+  }
 
   Future<void> _open(FarmOnPhone farm) async {
-    final phone = widget.phone;
+    final phone = widget.phone, account = phone.account.user?.id;
     final book = await FarmBook.open(
       await phone.files.open(farm),
       me: farm.me,
       clock: phone.clock,
       newId: phone.newId,
     );
-    if (mounted) setState(() => _book = book);
+    if (!mounted) return book.close();
+    final sharing = FarmSharing(book, phone.service);
+    sharing.changes.where((state) => state.removed).listen((_) => _takenOff(farm, book, account));
+    _change(book, sharing);
   }
 
-  void _leave() {
+  void _leave() => _change(null, null);
+
+  /// Closing the last farm also stops sharing it. Two farms are never open at once.
+  void _change(FarmBook? book, FarmSharing? sharing) {
     _book?.close();
-    setState(() => _book = null);
+    setState(() {
+      _book = book;
+      _sharing = sharing;
+      _removed = false;
+    });
   }
 
-  @override
-  void dispose() {
-    _book?.close();
-    super.dispose();
+  /// The farm goes off the list of this phone too. Otherwise it would open again without signal, and take
+  /// work that is never sent.
+  Future<void> _takenOff(FarmOnPhone farm, FarmBook book, String? account) async {
+    if (_removed || book != _book) return;
+    setState(() => _removed = true);
+    try {
+      if (account != null) await widget.phone.files.forget(account, farm);
+    } catch (_) {
+      // A full phone. The next contact says it again.
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final book = _book;
+    final book = _book, sharing = _sharing;
     return AppScope(
       phone: widget.phone,
       openFarm: _open,
@@ -62,14 +102,25 @@ class _StockManState extends State<StockMan> {
         debugShowCheckedModeBanner: false,
         theme: farmTheme(),
         // The farm stands above every page and popup.
-        builder: (_, pages) => book == null
-            ? pages!
-            : OpenFarm(book: book, sharing: FarmSharing(book, widget.phone.service), child: pages!),
+        builder: (_, pages) {
+          if (book == null || sharing == null) return pages!;
+          if (!_removed) return OpenFarm(book: book, sharing: sharing, child: pages!);
+          return RemovedPage(farmName: book.farm.farmName, notSent: sharing.state.waiting, onDone: _leave);
+        },
         home: book == null ? const StartPage() : const FarmPages(),
       ),
     );
   }
 }
+
+enum _Page { farm, work, herd }
+
+/// The pages at the bottom that someone needs, the first one first.
+List<_Page> _pagesOf(Profile profile) => switch (profile) {
+  Profile.farmer => const [_Page.farm, _Page.work, _Page.herd],
+  Profile.foreman => const [_Page.work, _Page.herd, _Page.farm],
+  Profile.worker => const [_Page.work, _Page.herd],
+};
 
 /// The pages at the bottom.
 class FarmPages extends StatefulWidget {
@@ -80,22 +131,46 @@ class FarmPages extends StatefulWidget {
 }
 
 class _FarmPagesState extends State<FarmPages> {
-  int _at = 0;
+  /// Null until something was tapped.
+  _Page? _tapped;
 
   @override
   Widget build(BuildContext context) {
-    final scope = FarmScope.of(context);
+    final scope = FarmScope.of(context), pages = _pagesOf(scope.book.profile);
+    // Someone who becomes a worker while the farm is open loses the Farm page.
+    final at = pages.contains(_tapped) ? pages.indexOf(_tapped!) : 0;
     // Only someone who may answer a question sees that there is one.
     final questions = scope.can(Act.answerQuestions) ? scope.farm.questions.length : 0;
     return Scaffold(
-      body: IndexedStack(index: _at, children: const [FarmPage(), WorkPage(), HerdPage()]),
+      body: IndexedStack(
+        index: at,
+        children: [
+          for (final page in pages)
+            // Each page keeps its place in a list, also when the order changes.
+            KeyedSubtree(
+              key: ValueKey(page),
+              child: switch (page) {
+                _Page.farm => const FarmPage(),
+                _Page.work => const WorkPage(),
+                _Page.herd => const HerdPage(),
+              },
+            ),
+        ],
+      ),
       bottomNavigationBar: _PageBar(
-        at: _at,
-        onTap: (page) => setState(() => _at = page),
+        at: at,
+        onTap: (index) => setState(() => _tapped = pages[index]),
         pages: [
-          const _PageButton('Farm', icon: Icon(Icons.home_outlined)),
-          _PageButton('Work', icon: const Icon(Icons.assignment_turned_in_outlined), number: questions),
-          const _PageButton('Herd', icon: _HerdSign()),
+          for (final page in pages)
+            switch (page) {
+              _Page.farm => const _PageButton('Farm', icon: Icon(Icons.home_outlined)),
+              _Page.work => _PageButton(
+                'Work',
+                icon: const Icon(Icons.assignment_turned_in_outlined),
+                number: questions,
+              ),
+              _Page.herd => const _PageButton('Herd', icon: _HerdSign()),
+            },
         ],
       ),
     );
