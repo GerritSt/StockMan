@@ -179,6 +179,17 @@ void main() {
     await savePicture(tester, 'look-and-pages-tags');
   });
 
+  testWidgets('five kinds fit beside each other on a small phone, each on one line', (tester) async {
+    onPhone(tester, width: 320, height: 600, text: 1.3);
+    const kinds = {'cow': 'Cow', 'heifer': 'Heifer', 'bull': 'Bull', 'steer': 'Steer', 'calf': 'Calf'};
+    await showPage(
+      tester,
+      body: Choices(kinds, picked: 'cow', onPicked: (_) {}),
+    );
+    final heights = {for (final kind in kinds.values) tester.getSize(find.text(kind)).height};
+    expect(heights, hasLength(1));
+  });
+
   testWidgets('a box is ticked, and says so to a screen reader', (tester) async {
     final reader = tester.ensureSemantics();
     var ticked = false;

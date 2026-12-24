@@ -16,11 +16,12 @@ void main() {
 
   testWidgets('0451 typed without waiting for the screen reads 0451', (tester) async {
     await show(tester, NumberPad.tag(typed: typed));
-    // The next finger is down before the last one is up, and nothing is drawn in between.
+    // Every finger is down before the first one is up, and nothing is drawn in between. The keys count in
+    // the order in which the fingers came down.
     final fingers = [
       for (final key in ['0', '4', '5', '1']) await tester.startGesture(tester.getCenter(find.text(key))),
     ];
-    for (final finger in fingers) {
+    for (final finger in fingers.reversed) {
       await finger.up();
     }
     expect(typed.value, '0451');

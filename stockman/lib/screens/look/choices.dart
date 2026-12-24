@@ -30,19 +30,21 @@ class Choices<T> extends StatelessWidget {
             constraints: const BoxConstraints(minHeight: 46),
             alignment: Alignment.center,
             padding: const EdgeInsets.all(4),
-            child: Text(
-              words,
-              textAlign: TextAlign.center,
-              style: Look.strong.copyWith(
-                fontSize: 15,
-                height: 1.15,
-                color: value == picked ? Colors.white : Look.text,
-              ),
-            ),
+            child: _words(words, picked: value == picked),
           ),
         ),
     ],
   );
+
+  Widget _words(String words, {required bool picked}) {
+    final text = Text(
+      words,
+      textAlign: TextAlign.center,
+      style: Look.strong.copyWith(fontSize: 15, height: 1.15, color: picked ? Colors.white : Look.text),
+    );
+    // A single word gets smaller on a narrow phone. It is never cut in two.
+    return words.contains(' ') ? text : FittedBox(fit: BoxFit.scaleDown, child: text);
+  }
 }
 
 /// A box with a name and small lines, such as a group with its cattle and camp.
