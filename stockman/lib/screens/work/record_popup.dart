@@ -5,10 +5,10 @@ import '../../farm/checks.dart';
 import '../../farm/farm_book.dart';
 import '../../farm/jobs/job.dart';
 import '../../farm/jobs/weigh.dart';
-import '../../farm/people.dart';
 import '../../farm/problems.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
+import '../../farm/take_over.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/number_pad.dart';
@@ -18,11 +18,12 @@ import '../words/job_words.dart';
 import '../words/problem_words.dart';
 import 'ask_why.dart';
 import 'dose_sheet.dart';
-import 'job_line.dart';
 import 'job_state.dart';
 import 'signs.dart';
+import 'take_over_bar.dart';
 import 'typed_twice.dart';
 import 'unsaved_sheet.dart';
+import 'weight_line.dart';
 
 /// Records the jobs of a session for one animal, over the table. It only shows them to someone who may
 /// not record in this session.
@@ -30,8 +31,7 @@ Future<void> openRecord(BuildContext context, {required String sessionId, requir
     showPopupWithPad(context, builder: (_) => _RecordPopup(sessionId, animalId));
 
 /// Whether this person may record in this session now.
-bool mayRecordIn(FarmScope scope, Session session) =>
-    scope.can(Act.recordWork) && session.open && session.recorder == scope.book.me.person;
+bool mayRecordIn(FarmScope scope, Session session) => scope.book.mayRecordIn(session.id);
 
 class _RecordPopup extends StatefulWidget {
   const _RecordPopup(this.sessionId, this.animalId);
@@ -56,17 +56,38 @@ class _RecordPopupState extends State<_RecordPopup> {
   /// The question why, which stands in the place of the jobs.
   _Asking? _asking;
 
+  /// Whether the sheet for a dose is open.
+  bool _giving = false, _opened = false;
+
+  /// Keeps the session on this phone while something is half done here.
+  late final _phone = GivesUp(_book);
+
   @override
   void initState() {
     super.initState();
-    _typed.addListener(() => setState(() => _problem = null));
+    _typed.addListener(() {
+      setState(() => _problem = null);
+      _keepSession();
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_opened) return;
+    _opened = true;
+    _keepSession();
   }
 
   @override
   void dispose() {
+    _phone.done(this);
     _typed.dispose();
     super.dispose();
   }
+
+  void _keepSession() =>
+      _phone.busy(this, typing: _typed.value.isNotEmpty || _asking != null || _saving != null || _giving);
 
   FarmBook get _book => FarmScope.of(context).book;
   Session get _session => _book.farm.session(widget.sessionId)!;
@@ -74,12 +95,11 @@ class _RecordPopupState extends State<_RecordPopup> {
   bool get _mayRecord => mayRecordIn(FarmScope.of(context), _session);
 
   /// The job that the number pad types for, or null when there is nothing to weigh.
-  Job? get _weighing =>
-      _saving ??
-      _changing ??
-      _session.jobs
-          .where((job) => _mayRecord && job.partFor(Asks.weight) != null && _session.toDo(_animal.id, job))
-          .firstOrNull;
+  Job? get _weighing {
+    if (_saving != null || !_mayRecord) return _saving;
+    bool toWeigh(Job job) => job.partFor(Asks.weight) != null && _session.toDo(_animal.id, job);
+    return _changing ?? _session.jobs.where(toWeigh).firstOrNull;
+  }
 
   /// Something was typed that is not saved yet.
   bool get _unsaved => _typed.value.isNotEmpty && Weigh.gramsFrom(_typed.value) != _savedGrams(_weighing!);
@@ -121,8 +141,13 @@ class _RecordPopupState extends State<_RecordPopup> {
   }
 
   Future<void> _give(Job job) async {
+    _giving = true;
+    _keepSession();
     await openDose(context, sessionId: widget.sessionId, animal: _animal, job: job);
-    if (mounted) _closeWhenDone();
+    if (!mounted) return;
+    _giving = false;
+    _keepSession();
+    _closeWhenDone();
   }
 
   void _skip(Job job) => _ask(
@@ -149,7 +174,12 @@ class _RecordPopupState extends State<_RecordPopup> {
   });
 
   void _ask(Job job, WhyQuestion question, Future<void> Function(Reason reason) save) =>
-      setState(() => _asking = _Asking(job, question, save));
+      _show(_Asking(job, question, save));
+
+  void _show(_Asking? asking) {
+    setState(() => _asking = asking);
+    _keepSession();
+  }
 
   Future<void> _answer(Reason reason) async {
     final asked = _asking!, typedFor = _weighing;
@@ -158,7 +188,7 @@ class _RecordPopupState extends State<_RecordPopup> {
     setState(() => asked.saved = true);
     await Future<void>.delayed(quickTapRest);
     if (!mounted) return;
-    setState(() => _asking = null);
+    _show(null);
     // A weight that was typed before another job was skipped stays.
     if (asked.job == typedFor) {
       _changing = null;
@@ -207,6 +237,7 @@ class _RecordPopupState extends State<_RecordPopup> {
             title: kindOf(_animal),
             lines: [
               for (final check in checkTag(_book.farm, _animal.tag)) WarningLine(checkWords(check)),
+              if (othersWords(_book, _session) case final words?) WarningLine(words),
               Text(_progress(), style: Look.small),
             ],
           ),
@@ -214,7 +245,7 @@ class _RecordPopupState extends State<_RecordPopup> {
               ? null
               : NumberPad.number(typed: _typed, button: _saveButton(weighing)),
           child: asking != null
-              ? AskWhy(asking.question, onSave: _answer, onBack: () => setState(() => _asking = null))
+              ? AskWhy(asking.question, onSave: _answer, onBack: () => _show(null))
               : Column(
                   children: [
                     for (final job in _session.jobs)
@@ -257,46 +288,19 @@ class _RecordPopupState extends State<_RecordPopup> {
     );
   }
 
-  /// The weight in large numbers, with one line below it.
   Widget _typing(Job job) {
     final typed = _typed.value, before = _saving == null ? _session.result(_animal.id, job) : null;
-    final large = Look.heading.copyWith(fontSize: 30, height: 1.1);
-    final again = typed.isEmpty ? _twice.words : null;
-    return JobLine(
+    final skipped = _session.skip(_animal.id, job) != null;
+    return WeightLine(
       jobResult(job.id),
-      lit: true,
-      action: before != null
-          ? 'Remove'
-          : _session.skip(_animal.id, job) == null
-          ? 'Skip'
-          : null,
+      typed: typed,
+      unit: job.unit,
+      warning: _problem ?? (typed.isEmpty ? _twice.words : null),
+      below: before == null
+          ? sinceLast(_book, _session, _animal.id, job, Weigh.gramsFrom(typed))
+          : 'Was ${resultWords(job, before.data)}',
+      action: before != null ? 'Remove' : (skipped ? null : 'Skip'),
       onAction: () => before != null ? _takeBack(job) : _skip(job),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text.rich(
-            TextSpan(
-              text: typed.isEmpty ? '0.0' : typed,
-              style: typed.isEmpty ? large.copyWith(color: const Color(0xFF8A927F)) : large,
-              children: [
-                TextSpan(
-                  text: ' ${job.unit}',
-                  style: Look.plain.copyWith(color: Look.quiet, fontWeight: FontWeight.w400),
-                ),
-              ],
-            ),
-          ),
-          if (_problem ?? again case final words?)
-            WarningLine(words)
-          else
-            Text(
-              before == null
-                  ? sinceLast(_book, _session, _animal.id, job, Weigh.gramsFrom(typed))
-                  : 'Was ${resultWords(job, before.data)}',
-              style: Look.small.copyWith(fontSize: 14),
-            ),
-        ],
-      ),
     );
   }
 

@@ -4,6 +4,7 @@ import 'farm_book.dart';
 import 'people.dart';
 import 'problems.dart';
 import 'record.dart';
+import 'take_over.dart';
 import 'sessions.dart';
 
 /// One animal as it is now. Its [id] never changes, also when its tag does.
@@ -138,7 +139,7 @@ extension CattleActions on FarmBook {
   /// Adds an animal with an unknown tag that turns up during a session. A worker may do this too.
   Future<String> addCattleInSession(String session, NewAnimal animal) async {
     final record = await save(Act.addTagInSession, (farm) {
-      farm.openSession(session, me.person);
+      sessionToRecordIn(session);
       return _added(farm, [animal], session: session);
     });
     return record.about.single;
@@ -184,7 +185,7 @@ extension CattleActions on FarmBook {
         final elsewhere = farm.sessions.any((one) => one.id != session && one.animals.contains(id));
         if (elsewhere || farm.history(id).length > 1) throw FarmProblem.inUse;
       }
-      if (session != null) farm.openSession(session, me.person);
+      if (session != null) sessionToRecordIn(session);
       return Entry(added.kind, about: added.about, session: session, corrects: added.id);
     });
   }

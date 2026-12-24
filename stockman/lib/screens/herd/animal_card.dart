@@ -21,8 +21,11 @@ import 'change_group.dart';
 import 'pick_breed.dart';
 
 /// One animal with its history, as a popup over the page.
-Future<void> openAnimal(BuildContext context, String animalId) =>
-    showPopupWithPad(context, builder: (_) => _AnimalCard(animalId));
+Future<void> openAnimal(BuildContext context, String animalId) {
+  final seen = FarmScope.of(context).seen;
+  seen.value = {...seen.value, animalId};
+  return showPopupWithPad(context, builder: (_) => _AnimalCard(animalId));
+}
 
 class _AnimalCard extends StatefulWidget {
   const _AnimalCard(this.animalId);
