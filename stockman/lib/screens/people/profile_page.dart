@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../farm/people.dart';
 import '../farm_scope.dart';
@@ -7,20 +6,16 @@ import '../look/header.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
 import '../start/first_minutes.dart';
+import '../start/start_farm.dart';
 import '../words/problem_words.dart';
+import '../words/profile_words.dart';
+import 'ask_name.dart';
 import 'join_farm.dart';
 import 'people_page.dart';
 
 /// Your name, your farm and signing out.
 Future<void> openProfile(BuildContext context) =>
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => const _ProfilePage()));
-
-/// What the farmer reads for a profile.
-String profileWords(Profile profile) => switch (profile) {
-  Profile.farmer => 'Farmer',
-  Profile.foreman => 'Foreman',
-  Profile.worker => 'Worker',
-};
 
 class _ProfilePage extends StatefulWidget {
   const _ProfilePage();
@@ -63,7 +58,7 @@ class _ProfilePageState extends State<_ProfilePage> {
           _Me(
             name: name,
             email: AppScope.of(context).phone.account.user?.email ?? '',
-            onTap: () => _askName(context, title: 'Your name', now: name, save: book.renameMe),
+            onTap: () => askName(context, title: 'Your name', now: name, save: book.renameMe),
           ),
           const PartHeading('Farm'),
           _Row('People', value: '${farm.people.length}', onTap: () => openPeople(context)),
@@ -74,7 +69,7 @@ class _ProfilePageState extends State<_ProfilePage> {
             onTap: !scope.can(Act.changeHerd)
                 ? null
                 : () =>
-                      _askName(context, title: 'Name of the farm', now: farm.farmName, save: book.renameFarm),
+                      askName(context, title: 'Name of the farm', now: farm.farmName, save: book.renameFarm),
           ),
           _Row(
             farm.isSample ? 'Go to my own farm' : 'Go to the sample farm',
@@ -178,85 +173,6 @@ class _Row extends StatelessWidget {
           ),
         ],
       ),
-    ),
-  );
-}
-
-Future<void> _askName(
-  BuildContext context, {
-  required String title,
-  required String now,
-  required Future<void> Function(String name) save,
-}) => showSheet(
-  context,
-  title: title,
-  builder: (_) => _NameSheet(label: title, now: now, save: save),
-);
-
-class _NameSheet extends StatefulWidget {
-  const _NameSheet({required this.label, required this.now, required this.save});
-
-  final String label, now;
-  final Future<void> Function(String name) save;
-
-  @override
-  State<_NameSheet> createState() => _NameSheetState();
-}
-
-class _NameSheetState extends State<_NameSheet> {
-  late final _typed = TextEditingController(text: widget.now);
-  bool _busy = false;
-  String? _problem;
-
-  @override
-  void dispose() {
-    _typed.dispose();
-    super.dispose();
-  }
-
-  Future<void> _save() async {
-    setState(() => _busy = true);
-    try {
-      // The same name again is not worth a line in the diary.
-      if (_typed.text.trim() != widget.now) await widget.save(_typed.text);
-      if (mounted) Navigator.of(context).pop();
-    } catch (problem) {
-      if (!mounted) return;
-      setState(() {
-        _busy = false;
-        _problem = problemWords(problem);
-      });
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => ListenableBuilder(
-    listenable: _typed,
-    builder: (context, _) => Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Semantics(
-          label: widget.label,
-          child: TextField(
-            controller: _typed,
-            autofocus: true,
-            textCapitalization: TextCapitalization.words,
-            inputFormatters: [LengthLimitingTextInputFormatter(30)],
-            style: Look.plain.copyWith(fontSize: 18),
-          ),
-        ),
-        if (_problem != null) ...[
-          const SizedBox(height: 10),
-          Text(_problem!, style: Look.strong.copyWith(color: Look.warning)),
-        ],
-        const SizedBox(height: 10),
-        FilledButton(
-          onPressed: _busy || _typed.text.trim().isEmpty ? null : _save,
-          child: const Text('Save'),
-        ),
-        const SizedBox(height: 4),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
-      ],
     ),
   );
 }

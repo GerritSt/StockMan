@@ -104,11 +104,7 @@ class SupabaseAccount implements Account {
   static Future<User?> _read(File file) async {
     try {
       final saved = jsonDecode(await file.readAsString()) as Map<String, Object?>;
-      return User(
-        id: saved['id'] as String,
-        name: saved['name'] as String,
-        email: saved['email'] as String,
-      );
+      return User(id: saved['id'] as String, name: saved['name'] as String, email: saved['email'] as String);
     } catch (_) {
       // Nobody signed in yet, or the file can't be read. Then signing in again helps, and the farms stay.
       return null;

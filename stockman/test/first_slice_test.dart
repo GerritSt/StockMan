@@ -28,9 +28,13 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> openApp(WidgetTester tester, {Map<String, Uint8List>? saved}) async {
+  Future<void> openApp(WidgetTester tester, {Map<String, Uint8List>? saved, bool firstTime = false}) async {
     final phone = testPhone(files: FarmFiles(folder), saved: saved);
     await tester.pumpWidget(StockMan(key: UniqueKey(), phone: phone));
+    if (firstTime) {
+      await waitFor(tester, find.text('Try a sample farm'));
+      await tester.tap(find.text('Try a sample farm'));
+    }
     await waitFor(tester, find.text('Work'));
   }
 
@@ -43,7 +47,7 @@ void main() {
 
   testWidgets('weigh 0017, close the app, find the weight again and make the Excel file', (tester) async {
     onPhone(tester);
-    await openApp(tester);
+    await openApp(tester, firstTime: true);
     await tap(tester, 'Work', shows: find.text('Start new session'));
     await tap(tester, 'Start new session', shows: find.text('Start weighing'));
     await tap(tester, 'Group 1', shows: find.text('Group 1'));
