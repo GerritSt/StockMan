@@ -29,3 +29,7 @@ Run `python -m unittest discover -s design-lab/offline -v` from the root. The [d
 The Docker command above then creates a fresh synthetic schema in the same disposable container for [reconciliation](offline/reconcile.py). Fifty generated observations are saved in two sessions, sent twice across separate database transactions and checked from a second authorised identity. Compare IDs and values rather than totals alone. SQL identity is fixed by the harness. No live device, real network or automatic change feed participates.
 
 Discard the folder after testing. No external Python dependencies or database credentials are required.
+
+## A shared herd
+
+Run `bash design-lab/shared-herd/run.sh` from the root. It needs the PostgreSQL 16 programs, and makes a throwaway database without a network port. It checks [the functions](shared-herd/service.sql) behind [sharing a farm](../docs/architecture/sharing.md): who is refused, what happens after a lost reply, and two phones sending at once. The sign-in is a stand-in. It takes about 10 seconds and leaves nothing behind.

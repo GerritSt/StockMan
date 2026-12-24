@@ -9,28 +9,26 @@ created: 2026-12-23
 from: Gerrit wants Ignus to play with a first version on 4 January 2027
 branch: feature/team-session-files
 story: P7
-design: docs/design/mockups/2026-12-23-mvp-design/README.md
+design: docs/design/mockups/2026-12-24-fourth-review/README.md
 outcome: One session comes out as Excel, Word or paper with the same result.
 contract: Provide sessionExcel, sessionWord, sessionPdf and SessionFiles from the code design. Read SessionReport only. The older Excel output stays the same.
-acceptance: For the known answers all three hold the same tags, weights, doses, skips and reasons. 0017 stays text. The Word file opens in Word and the page prints on A4 with the headings repeated on every sheet.
+acceptance: For the known answers all three hold the same tags, weights, doses, skips and reasons, and the same expiry month as the bottle. 0017 stays text. The Word file opens in Word and the page prints on A4 with the headings repeated on every sheet.
 depends: 2026-12-23-farm-record 2026-12-23-look-and-pages
 owns: stockman/lib/src/output/session_excel.dart stockman/lib/src/output/session_word.dart stockman/lib/src/output/session_pdf.dart stockman/lib/src/app/session_files.dart stockman/lib/src/features/activities/workbook.dart stockman/test/session_files_test.dart
 ---
 
-**Draft.** Final after Gerrit has reviewed the design and said "Build it". Until then nobody claims it.
+**Ready, but waiting for Gerrit's "Build it".** Until then nobody claims it.
 
 **The app.** StockMan is a Flutter app for cattle farmers in South Africa. It is used outdoors, with one hand, often without signal. This task is part of the [first version for Ignus](../docs/plans/stages/2-field-mvp/mvp-build-plan.md#ignuss-version-on-4-january), a farmer who will play with it using invented cattle.
 
 **Read first,** in this order: the [code design](../docs/plans/stages/2-field-mvp/mvp-code-design.md), which names every file and function, then [how to claim and finish a task](../docs/development/parallel-agents.md#execute-one-task).
 
-**Look at.** The [MVP design](../docs/design/mockups/2026-12-23-mvp-design/README.md) shows the style and flow of the app.
-
-**Not drawn yet:** the printed page and Word file. The link to that design is added here after Gerrit's review. Do not start without it.
+**Look at.** Open the [final design](../docs/design/mockups/2026-12-24-fourth-review/README.md) by its `index.html` in a browser. Under **All steps**, go through "The printed page", "The Word file". That page wins over older design rounds. What it marks as later stays out.
 
 **Build.**
 
 - Split the writer in workbook.dart into `workbookOf(rows)`. Existing export tests must pass unchanged.
-- Excel with one row per animal and job. Word and PDF with a row per animal and a column per job.
+- Excel with one row per animal and job. Word and PDF as one table, with a row per animal and a column per job, laid out like the [Word example](../docs/design/mockups/2026-12-24-guided-review/samples/session.docx) and the [printed example](../docs/design/mockups/2026-12-24-guided-review/samples/session-one-table.pdf).
 - Buttons that save through the phone's own window, or open its print window, and say when it failed or was cancelled.
 - Tests that read the files back and compare them with the [known answers](../docs/design/brief.md#known-answers-for-one-rehearsal), and with 100 cattle over several pages.
 - Names with ë, ê and ô.

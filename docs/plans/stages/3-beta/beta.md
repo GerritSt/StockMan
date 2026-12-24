@@ -39,7 +39,7 @@ Everything the [field MVP](../2-field-mvp/field-mvp.md) does. The other testers 
 
 ## Profiles for farmer, foreman and worker
 
-**Moved out of the first version by Gerrit on 23 December 2026. Placing them in the Beta is a proposal.** Farms that join by themselves have staff, profiles need online accounts, and the test weeks show who does what. On the first farm both people may do everything.
+**Moved into [Ignus's version](../2-field-mvp/mvp-build-plan.md#ignuss-version-on-4-january) by Gerrit on 24 December 2026.** Who may do what is in [how two phones share one farm](../../../architecture/sharing.md#profiles). For the Beta they are made ready for farms with staff, with what the test weeks showed.
 
 His starting point:
 
