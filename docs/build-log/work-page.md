@@ -12,7 +12,7 @@ updated: 2026-12-24
 - **All earlier work** opens the whole list, the newest first. A tap on a session opens its results.
 - **A worker has their own Work page.** It shows the open session with how far it is, a large button to find an animal, and **My work today**. The small jobs of the sample farm and the work of others are left out.
 
-![The app beside the design](pictures/work-page.png)
+![The app beside the design](pictures/work-page-beside-design.png)
 
 ## Where to look
 
