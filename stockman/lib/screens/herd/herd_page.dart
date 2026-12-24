@@ -38,7 +38,7 @@ class HerdPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), farm = scope.farm;
     final cattle = farm.cattle, mayChange = scope.can(Act.changeHerd);
-    final alone = cattle.where((animal) => animal.group == null).length;
+    final alone = farm.withoutGroup.length;
     return Scaffold(
       appBar: FarmHeader(
         'Herd',

@@ -4,7 +4,6 @@ import '../../farm/cattle.dart';
 import '../../farm/farm.dart';
 import '../../farm/groups.dart';
 import '../../farm/people.dart';
-import '../../farm/record.dart';
 import '../farm_scope.dart';
 import '../herd/add_cattle.dart';
 import '../herd/herd_page.dart';
@@ -43,7 +42,7 @@ class FarmPage extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 16),
         children: [
           _FarmPhoto(farm),
-          if (_is(farm, What.sample) == true) const _SampleStrip(),
+          if (farm.isSample) const _SampleStrip(),
           const QuestionCards(),
           const WhatChanged(),
           if (scope.can(Act.changeHerd)) _SetUp(farm),
@@ -54,9 +53,6 @@ class FarmPage extends StatelessWidget {
     );
   }
 }
-
-/// What this farm has, such as its name.
-Object? _is(Farm farm, String what) => farm.now(farm.all(Type.farm).first, what);
 
 /// The land, with the name of the farm and how many cattle it has.
 class _FarmPhoto extends StatelessWidget {
@@ -91,10 +87,7 @@ class _FarmPhoto extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            Text(
-              _is(farm, What.name) as String? ?? '',
-              style: Look.sheetTitle.merge(white).copyWith(fontSize: 25, height: 1.1),
-            ),
+            Text(farm.farmName, style: Look.sheetTitle.merge(white).copyWith(fontSize: 25, height: 1.1)),
             Text(
               [
                 cattle == 0 ? 'No cattle yet' : cattleWords(cattle),

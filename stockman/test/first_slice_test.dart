@@ -63,7 +63,7 @@ void main() {
     final saved = <String, Uint8List>{};
     await openApp(tester, saved: saved);
     await tap(tester, 'Work', shows: find.textContaining('Continue Group 1'));
-    await tap(tester, 'Continue Group 1, 1 of 3 done', shows: find.text('0017'));
+    await tap(tester, 'Continue Group 1, 1 of 11 done', shows: find.text('0017'));
     final row = find.ancestor(of: find.text('0017'), matching: find.byType(ListTile));
     expect(find.descendant(of: row, matching: find.text('348.5 kg')), findsOneWidget);
 
