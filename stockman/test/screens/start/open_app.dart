@@ -36,16 +36,33 @@ Future<StandInAccount> anna() async {
   return account;
 }
 
+/// Scrolls to it when needed, and taps it.
 Future<void> tap(WidgetTester tester, String words) async {
+  await scrollTo(tester, words);
   await tester.ensureVisible(find.text(words).last);
+  await tester.pumpAndSettle();
   await tester.tap(find.text(words).last);
+  await tester.pumpAndSettle();
+}
+
+/// A list only builds the rows that are in sight.
+Future<void> scrollTo(WidgetTester tester, String words) async {
+  if (find.text(words).evaluate().isNotEmpty) return;
+  await tester.scrollUntilVisible(
+    find.text(words),
+    120,
+    scrollable: find.byType(Scrollable).hitTestable().first,
+  );
   await tester.pumpAndSettle();
 }
 
 /// Types in the field with this name above it.
 Future<void> type(WidgetTester tester, String field, String words) async {
   await tester.enterText(
-    find.descendant(of: find.bySemanticsLabel(field), matching: find.byType(TextField)),
+    find.descendant(
+      of: find.byWidgetPredicate((one) => one is Semantics && one.properties.label == field),
+      matching: find.byType(TextField),
+    ),
     words,
   );
   await tester.pumpAndSettle();

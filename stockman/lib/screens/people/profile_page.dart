@@ -10,7 +10,9 @@ import '../start/start_farm.dart';
 import '../words/problem_words.dart';
 import '../words/profile_words.dart';
 import 'ask_name.dart';
+import 'feedback.dart';
 import 'join_farm.dart';
+import 'medicine_page.dart';
 import 'people_page.dart';
 
 /// Your name, your farm and signing out.
@@ -72,12 +74,26 @@ class _ProfilePageState extends State<_ProfilePage> {
                       askName(context, title: 'Name of the farm', now: farm.farmName, save: book.renameFarm),
           ),
           _Row(
+            'Medicine',
+            below: switch (medicineOf(farm).values.fold(0, (sum, products) => sum + products.length)) {
+              0 => 'None yet',
+              1 => '1 product you used before',
+              final products => '$products products you used before',
+            },
+            onTap: () => openMedicine(context),
+          ),
+          _Row(
             farm.isSample ? 'Go to my own farm' : 'Go to the sample farm',
             below: farm.isSample ? 'The sample farm stays here' : 'Your own farm stays here',
             onTap: () => _changeFarm(scope),
           ),
           _Row('Join a farm', below: 'With the code someone gave you', onTap: () => openJoinFarm(context)),
           const PartHeading('StockMan'),
+          _Row(
+            'Send feedback',
+            below: 'Tell us what is wrong or missing',
+            onTap: () => openFeedback(context),
+          ),
           _Row(
             'Where are my records?',
             below: shared ? 'On this phone and online' : 'Only on this phone',
