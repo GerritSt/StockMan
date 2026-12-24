@@ -76,7 +76,7 @@ class FarmFile implements RecordStore {
   );
 
   @override
-  Future<void> add(Record record) => _own.add([record.toLine()]);
+  Future<void> add(List<Record> records) => _own.add([for (final record in records) record.toLine()]);
 
   @override
   Future<void> addReceived(List<Received> received) => _shared.add(received);

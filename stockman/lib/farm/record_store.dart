@@ -4,8 +4,8 @@ import 'record.dart';
 abstract interface class RecordStore {
   Future<SavedRecords> read();
 
-  /// Returns when the record is safely kept. After an error nothing of it stays.
-  Future<void> add(Record record);
+  /// Returns when the records are safely kept: all of them, or none after an error.
+  Future<void> add(List<Record> records);
 
   /// Keeps what came from the online service.
   Future<void> addReceived(List<Received> received);
