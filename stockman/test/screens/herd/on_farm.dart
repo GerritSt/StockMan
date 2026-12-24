@@ -51,6 +51,7 @@ Finder button(String words) => find.widgetWithText(FilledButton, words);
 Future<void> tapOn(WidgetTester tester, Object what) async {
   final finder = what is Finder ? what : find.text(what as String).last;
   await tester.ensureVisible(finder);
+  await tester.pump();
   await tester.tap(finder);
   await tester.pumpAndSettle();
 }

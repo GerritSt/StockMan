@@ -66,6 +66,7 @@ void main() {
     // Two tags of their own, sorted into the group afterwards.
     await tapOn(tester, 'Herd');
     await tapOn(tester, 'Add cattle');
+    await tapOn(tester, 'Type the tags');
     await typeKeys(tester, '0900');
     await tapOn(tester, 'Add 0900 as a new cow');
     await typeKeys(tester, '901');

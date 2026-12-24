@@ -40,3 +40,7 @@ owns: stockman/lib/screens/herd/herd_page.dart stockman/lib/screens/herd/herd_fi
 **Outside this task.** A sale or purchase inside a session.
 
 **Before you finish.** In `stockman/`, `dart format --line-length 110` changes nothing, `flutter analyze` is clean, and all tests pass with Flutter 3.32.8. Make pictures at 360 pixels and look at them beside the design. Fill the [build log](../docs/build-log/README.md) page `docs/build-log/cattle-in-out-pages.md` for Gerrit, in plain words. If something here is unclear or does not fit the code design, write Blocked with the question and stop.
+
+Understanding: claimed by worker-392d239d. A farmer can write down a birth, a purchase and a sale, each on one page, and take it back with Undo. The herd changes at once and the history stays. It must not happen that an animal goes to the abattoir before its slaughter date without the farmer ticking that they know, or that a tag is used twice, also not the tag of an animal that left. A sale or purchase inside a session is not part of it. It is done when the acceptance above is shown by tests, on a normal and a very small phone, and the pages look like the final design.
+
+Progress: 25 December. The three pages, picking the mother, Add cattle and the filter work, with their own tests. Two other tasks open these pages, so this first part goes into the build branch early. Still to do: the build log and a last look.
