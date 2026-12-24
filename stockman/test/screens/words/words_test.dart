@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:stockman/farm/breed.dart';
 import 'package:stockman/farm/record.dart';
+import 'package:stockman/screens/words/animal_words.dart';
 import 'package:stockman/screens/words/count_words.dart';
 import 'package:stockman/screens/words/day_words.dart';
 import 'package:stockman/screens/words/group_words.dart';
@@ -11,6 +13,23 @@ void main() {
       [groupWords(1), groupWords(6), campWords(1), campWords(2)],
       ['1 group', '6 groups', '1 camp', '2 camps'],
     );
+  });
+
+  test('an animal is called after its breed and kind', () {
+    expect(
+      [animalWords('cow'), animalWords('cow', 'Bonsmara × Angus'), animalWords(''), animalWords('', 'Nguni')],
+      ['Cow', 'Bonsmara × Angus cow', 'Animal', 'Nguni animal'],
+    );
+  });
+
+  test('a breed says the share of each part', () {
+    final mixed = Breed.eighths({'Angus': 3, 'Bonsmara': 5});
+    expect([Breed.pure('Nguni'), Breed.notSure, mixed, Breed.ofCalf(mixed, null)!].map(breedWords), [
+      'Nguni',
+      'Mixed, not sure',
+      '⅝ Bonsmara, ⅜ Angus',
+      '½ not known, 5/16 Bonsmara, 3/16 Angus',
+    ]);
   });
 
   test('a group with only a number is called Group', () {
