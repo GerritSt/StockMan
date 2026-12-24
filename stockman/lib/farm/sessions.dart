@@ -27,8 +27,9 @@ class Session {
         }
       }
       if (jobOf(record.kind) == null || record.corrects != null) continue;
-      _results[(record.about.single, record.kind)] = Result(farm, record);
-      _skips.remove((record.about.single, record.kind));
+      final key = (record.about.single, record.kind);
+      _results[key] = Result(farm, record, before: _results[key]);
+      _skips.remove(key);
     }
   }
 
@@ -81,9 +82,14 @@ class Session {
 
 /// What was recorded for one animal and one job, with its corrections.
 class Result {
-  Result(Farm farm, Record record)
+  /// A dose that was taken back and then given has a result [before] this one.
+  Result(Farm farm, Record record, {Result? before})
     : latest = farm.latest(record),
-      earlier = [record, ...farm.corrections(record)]..removeLast();
+      earlier = [
+        ...?before?.earlier,
+        ?before?.latest,
+        ...[record, ...farm.corrections(record)]..removeLast(),
+      ];
 
   /// The record that counts now.
   final Record latest;
