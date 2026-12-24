@@ -19,6 +19,7 @@ class Farm {
   final _answers = <String, Record>{};
   final _changes = <(String what, String of), List<Standing>>{};
   final _things = <String, List<String>>{};
+  final _twins = <String, List<String>>{};
   final _worked = <Object, Object?>{};
 
   /// Takes in the next record. A record that is already here changes nothing.
@@ -77,7 +78,15 @@ class Farm {
   bool has(String thing) => now(thing, What.type) != null && now(thing, What.left) == null;
 
   /// Every record about a thing, also those that were corrected or taken back.
-  List<Record> history(String thing) => _history[thing] ?? const [];
+  List<Record> history(String thing) {
+    final own = _history[thing] ?? const [], twins = this.twins(thing);
+    if (twins.isEmpty) return own;
+    return {...own, for (final twin in twins) ...?_history[twin]}.toList()
+      ..sort((a, b) => _places[a.id]!.compareTo(_places[b.id]!));
+  }
+
+  /// Other IDs of the same animal, because two phones both added it.
+  List<String> twins(String thing) => _twins[thing] ?? const [];
 
   /// The record as it was first written, before any correction.
   Record original(Record record) {
@@ -114,6 +123,7 @@ class Farm {
       }
       standing.insert(at, Standing._(record, change.to, place));
       if (change.what == What.type) (_things[change.to as String] ??= []).add(change.of);
+      if (change.what == What.sameAs) (_twins[change.to as String] ??= []).add(change.of);
     }
   }
 
@@ -121,6 +131,7 @@ class Farm {
     for (final change in record.changes) {
       _changes[(change.what, change.of)]?.removeWhere((standing) => standing.record == record);
       if (change.what == What.type) _things[change.to as String]?.remove(change.of);
+      if (change.what == What.sameAs) _twins[change.to as String]?.remove(change.of);
     }
   }
 }
