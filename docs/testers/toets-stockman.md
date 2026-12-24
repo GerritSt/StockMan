@@ -34,7 +34,7 @@ Die woorde kan op jou foon effens anders wees, of in Afrikaans. **As dit nie ver
 Hiervoor het jy sein nodig, net een keer.
 
 1. Tik op **Create an account**.
-2. Vul jou naam, jou e-posadres en 'n wagwoord van minstens 8 karakters in. Gebruik een wat jy nêrens anders gebruik nie, en skryf dit neer. Die app kan nog nie vir jou 'n nuwe een stuur nie.
+2. Vul jou naam, jou e-posadres en 'n wagwoord van minstens 8 karakters in. Gebruik 'n wagwoord wat jy nêrens anders gebruik nie, en skryf dit neer. Die app kan nog nie vir jou 'n nuwe een stuur nie.
 3. Tik op **Create account**.
 4. Kies **Try a sample farm**. Dit is 'n voorbeeldplaas met 100 beeste wat ons uitgedink het.
 
