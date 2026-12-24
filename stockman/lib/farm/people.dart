@@ -68,9 +68,17 @@ extension PeopleActions on FarmBook {
       });
 
   /// Says on the farm who came in with a code. The online service gave the [profile] with that code.
+  /// Someone who was removed before is on the farm again.
   Future<void> joinFarm({required String personName, required Profile profile}) => save(Act.own, (farm) {
     if (personName.trim().isEmpty) throw FarmProblem.empty;
-    return Entry('person-joined', about: [me.person], changes: _person(personName, profile));
+    return Entry(
+      'person-joined',
+      about: [me.person],
+      changes: [
+        ..._person(personName, profile),
+        if (farm.now(me.person, What.left) != null) Change(me.person, What.left, null),
+      ],
+    );
   });
 
   List<Change> _person(String name, Profile profile) => [

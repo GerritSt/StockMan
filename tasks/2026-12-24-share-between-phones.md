@@ -1,6 +1,8 @@
 ---
 title: Send and fetch the records of a shared farm
-status: todo
+status: done
+done: 2026-12-24
+actual: 0.4
 phase: Build
 who: Unclaimed
 estimate: 6
@@ -45,3 +47,9 @@ owns: stockman/lib/sharing/farm_sharing.dart stockman/lib/sharing/farm_service.d
 **Outside this task.** Screens, live messages, sending while the app is closed, photos and phones that link directly.
 
 **Before you finish.** Change only the files under `owns`. In `stockman/`, `dart format --line-length 110` changes nothing, `flutter analyze` is clean, and all tests pass with Flutter 3.32.8. Fill the [build log](../docs/build-log/README.md) page `docs/build-log/share-between-phones.md` for Gerrit, in plain words. If something here is unclear or does not fit the code design, write Blocked with the question and stop.
+
+Understanding: Claimed by worker-c3424e19. Every phone keeps its own records and stays in charge. This task carries them to the online service and brings back what others recorded, with the numbers that decide the order. It fills `sharing/` and the file for what came from the service, and leaves the farm, the screens and the service as they are. The failure to prevent is a record that is lost, doubled or sent to the wrong farm. The proof is two farm books with a stand-in service that loses replies, refuses and is slow, with the app closed at any moment, and the same code against a local Supabase. A farm goes online only when someone taps invite.
+
+Evidence: `flutter analyze` is clean, `dart format` changes nothing and all tests pass with Flutter 3.32.8. test/sharing covers both orders of reconnecting, lost replies, 100 random stories with the app closed or the phone full at any moment, the times between contacts, removal, refusal, a gap in the numbers, a record of another farm, parcels, and 1,200 records without a pause of 250 ms. SupabaseService was tried against recorded answers in the test itself, and against a local Supabase with two registered accounts, an invitation and 1,103 records (`LOCAL_SUPABASE_KEY=<publishable key> flutter test test/sharing`, skipped on GitHub). 22 faults put in one at a time were all noticed, one only after a test was added. Not tried: phones, the hosted project, weak signal.
+
+Next: For Account and start, in main.dart: `SupabaseService(Supabase.instance.client)` in place of `NoService()` when the app was built with an address. For Profiles and joining: in app.dart call `sharing.pause()` when the app leaves the screen and `sharing.resume()` when it returns. Invite with `FarmSharing.invite(profile)`, never with the service directly, because the first invitation puts the farm online. To join: `service.joinFarm(code, person: newId())`, open a book with the farm and person it gives back and a new device, `FarmSharing(book, service).fetchFarm()`, `book.joinFarm(...)`, close that book, and only then `files.remember` and open the farm. If the app stops halfway, the same code works again for the same account. For the owner of farm/people.dart: someone who was removed and joins again stays missing from `farm.people`, because the change `left` still stands. `joinFarm` should also set `left` back to null. `ServiceProblem.notSignedIn` is new and has no sentence of its own in problem_words.dart yet. Records from a newer app lose parts that this version doesn't know when they are kept in shared.jsonl. Before a part is added to `Record`, decide whether such a file is fetched again after an update.
