@@ -12,7 +12,14 @@ import 'session_table.dart';
 
 /// What a search finds: first in this session, then in the rest of the herd.
 class FoundInSession extends StatelessWidget {
-  const FoundInSession(this.session, this.typed, {super.key, required this.onTap, required this.onAdd});
+  const FoundInSession(
+    this.session,
+    this.typed, {
+    super.key,
+    required this.onTap,
+    required this.onAdd,
+    required this.onAddNew,
+  });
 
   final Session session;
   final String typed;
@@ -20,6 +27,9 @@ class FoundInSession extends StatelessWidget {
 
   /// Null for someone who only looks.
   final ValueChanged<Animal>? onAdd;
+
+  /// Gives the tag that was typed, when no animal has exactly this one.
+  final ValueChanged<String>? onAddNew;
 
   @override
   Widget build(BuildContext context) {
@@ -55,6 +65,15 @@ class FoundInSession extends StatelessWidget {
               onTap: () => onAdd!(animal),
             ),
         ],
+        if (typed.isNotEmpty && onAddNew != null && !found.any((animal) => animal.tag == typed))
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: () => onAddNew!(typed),
+              icon: const Icon(Icons.add),
+              label: Text('Add $typed as a new animal'),
+            ),
+          ),
       ],
     );
   }
