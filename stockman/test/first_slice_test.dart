@@ -6,6 +6,7 @@ import 'package:archive/archive.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/screens/app.dart';
+import 'package:stockman/screens/look/number_pad.dart';
 import 'package:stockman/storage/farm_files.dart';
 
 import 'pictures.dart';
@@ -49,11 +50,14 @@ void main() {
     onPhone(tester);
     await openApp(tester, firstTime: true);
     await tap(tester, 'Work', shows: find.text('Start new session'));
-    await tap(tester, 'Start new session', shows: find.text('Start weighing'));
-    await tap(tester, 'Group 1', shows: find.text('Group 1'));
-    await tap(tester, 'Start weighing', shows: find.text('0017'));
-    await tap(tester, '0017', shows: find.byType(TextField));
-    await tester.enterText(find.byType(TextField), '348,5');
+    await tap(tester, 'Start new session', shows: find.text('Which cattle'));
+    await tap(tester, 'Group 1', shows: find.text('Choose the jobs'));
+    await tap(tester, 'Weigh', shows: find.text('Start with 11 cattle'));
+    await tap(tester, 'Start with 11 cattle', shows: find.text('0017'));
+    await tap(tester, '0017', shows: find.byType(NumberPad));
+    for (final key in '348.5'.split('')) {
+      await tester.tap(find.descendant(of: find.byType(NumberPad), matching: find.text(key)));
+    }
     await tester.pump();
 
     await savePicture(tester, 'first-slice-weigh');
@@ -62,17 +66,18 @@ void main() {
     final save = find.text('Save 348.5 kg for 0017');
     await tester.tap(save);
     await tester.tap(save, warnIfMissed: false);
-    await waitFor(tester, find.text('348.5 kg'));
+    await waitFor(tester, find.text('348.5'));
 
     final saved = <String, Uint8List>{};
     await openApp(tester, saved: saved);
     await tap(tester, 'Work', shows: find.textContaining('Continue Group 1'));
     await tap(tester, 'Continue Group 1, 1 of 11 done', shows: find.text('0017'));
-    final row = find.ancestor(of: find.text('0017'), matching: find.byType(ListTile));
-    expect(find.descendant(of: row, matching: find.text('348.5 kg')), findsOneWidget);
+    expect(find.text('348.5'), findsOneWidget);
 
     await savePicture(tester, 'first-slice-session');
 
+    await tester.tap(find.byTooltip('More'));
+    await tester.pumpAndSettle();
     await tap(tester, 'Excel', shows: find.text('Excel file saved'));
     final zip = ZipDecoder().decodeBytes(saved['stockman-2027-01-04.xlsx']!);
     final sheet = utf8.decode(zip.findFile('xl/worksheets/sheet1.xml')!.content);
