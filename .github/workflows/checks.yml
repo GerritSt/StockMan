@@ -87,18 +87,9 @@ jobs:
       - run: cp .env.example .env
       - run: flutter pub get --enforce-lockfile
       - run: flutter analyze --no-fatal-infos
-      - name: Development smoke tests and release regressions
-        if: needs.hub.outputs.full != 'true'
-        run: |
-          tests=(test/activity_book_test.dart test/activity_export_test.dart)
-          for spec in test/weight_confirmation_test.dart test/restart_export_test.dart; do
-            if [ -f "$spec" ]; then tests+=("$spec"); fi
-          done
-          flutter test "${tests[@]}"
       - run: flutter test
-        if: needs.hub.outputs.full == 'true'
         env:
-          STOCKMAN_SAMPLE_OUTPUT: '1'
+          STOCKMAN_SAMPLE_OUTPUT: ${{ needs.hub.outputs.full == 'true' && '1' || '' }}
       - name: Read back the sample export with an independent spreadsheet reader
         if: needs.hub.outputs.full == 'true'
         run: |
@@ -138,3 +129,7 @@ jobs:
         run: python3 -m unittest discover -s design-lab/offline -v
       - name: Check metadata query, farm access and replay in disposable PostgreSQL
         run: bash design-lab/postgres/run.sh
+      - name: Check who can reach a shared farm
+        run: |
+          bash design-lab/shared-herd/run.sh
+          if [ -f supabase/tests/run.sh ]; then bash supabase/tests/run.sh; fi

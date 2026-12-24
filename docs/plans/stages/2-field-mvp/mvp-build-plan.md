@@ -3,7 +3,7 @@ title: Building the MVP foundation in small pieces
 summary: What Ignus gets on 4 January, with sign-in, print and Word, and what comes after.
 status: draft
 share: true
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Building the MVP foundation
@@ -22,20 +22,20 @@ updated: 2026-12-23
 
 ### What that does to 4 January
 
-**On 24 December 2026 Gerrit chose profiles and a shared herd for this version,** knowing that the date may slip. The version grew from ten tasks to fourteen. The new part is [how two phones share one farm](../../../architecture/sharing.md).
+**On 24 December 2026 Gerrit chose profiles and a shared herd for this version,** knowing that the date may slip. The version grew, and its work is now cut into seventeen smaller tasks so that several agents can build at once. The new part is [how two phones share one farm](../../../architecture/sharing.md).
 
-**Building starts after one yes for everything.** On 24 December Gerrit chose to wait for the [last screens](../../../design/mockups/2026-12-24-profiles-and-joining/README.md) instead of starting twelve tasks at once. The date now depends on that review: each day earlier is a day more for building.
+**Building starts after one yes for everything.** On 24 December Gerrit chose to see the [last screens](../../../design/mockups/2026-12-24-profiles-and-joining/README.md) first, and reviewed them the same day. Each day earlier is a day more for building.
 
 | When | What |
 | --- | --- |
-| As soon as Gerrit can, at the latest the evening of Sunday 27 December | He reviews the last screens |
-| Right after it | Small changes are worked in and he gives one "Build it" for all fourteen tasks |
+| Thursday 24 December | Gerrit reviewed the last screens. The code design and the tasks are ready. |
+| As soon as he can | One "Build it" for all seventeen tasks |
 | Until Friday 1 January, evening | Building. Each piece can be tried on his phone. **Then building stops** and one fixed test copy is made. |
-| Saturday 2 January | The [fourteen checks](../../release.json), by an agent that built none of it, and by Gerrit with **two Android phones** |
+| Saturday 2 January | The [fifteen checks](../../release.json), by an agent that built none of it, and by Gerrit with **two Android phones** |
 | Sunday 3 January | Repairs only |
 | Monday 4 January | On Ignus's phone and a second one |
 
-**If "Build it" comes only on 28 December,** four days are left for fourteen tasks. Then sharing will probably miss 4 January.
+**If "Build it" comes only on 28 December,** four days are left for seventeen tasks. Then sharing will probably miss 4 January.
 
 ### What can wait without harm
 
@@ -62,7 +62,7 @@ If building runs late, drop work in this order:
 - **The herd stays on the phone until someone is invited.** The new app does not use the older app's online tables.
 - **Signal is needed once,** to register or sign in. After that the app opens without signal, also when the sign-in has expired. This must be tested on a phone.
 - **Each account has its own records on the phone.** Signing out leaves them there. A new phone gets a shared farm back after signing in. A farm that was never shared is not on it, and the app says so.
-- **Everyone may do everything.** Profiles for farmer, foreman and worker are proposed for the [Beta](../3-beta/beta.md#profiles-for-farmer-foreman-and-worker).
+- **Farmer and foreman may do the same. A worker can only do sessions and look things up.** More in [how two phones share one farm](../../../architecture/sharing.md).
 
 **What it needs from Gerrit,** in the Supabase dashboard:
 
@@ -128,26 +128,7 @@ Gerrit accepted [round 17](../../../design/mockups/2026-12-24-fourth-review/READ
 
 ### How it is built
 
-The [code design](mvp-code-design.md) says how the parts fit. Each task below is written so that an AI agent without any other context can do it. They wait for Gerrit's "Build it".
-
-| | Task | Waits for |
-| --- | --- | --- |
-| 1 | [Farm record](../../../../tasks/2026-12-23-farm-record.md), with people | |
-| 2 | [Look and pages](../../../../tasks/2026-12-23-look-and-pages.md) | |
-| 3 | [Sign-in and people](../../../../tasks/2026-12-23-sign-in-and-people.md) | 1, 2 |
-| 4 | [Herd and animal](../../../../tasks/2026-12-23-herd-and-animal.md) | 1, 2 |
-| 5 | [Groups and camps](../../../../tasks/2026-12-23-groups-and-camps.md) | 1, 2, 4 |
-| 6 | [A session](../../../../tasks/2026-12-23-group-session.md) | 1, 2 |
-| 7 | [Excel, Word and print](../../../../tasks/2026-12-23-session-files.md) | 1, 2 |
-| 8 | [Add by tag](../../../../tasks/2026-12-23-add-by-tag.md) | 4, 5 |
-| 9 | [Correct and finish](../../../../tasks/2026-12-23-correct-and-finish.md) | 6, 7, 8 |
-| 10 | [Farm service](../../../../tasks/2026-12-24-farm-service.md) | |
-| 11 | [Share between phones](../../../../tasks/2026-12-24-share-between-phones.md) | 1, 10 |
-| 12 | [Profiles and joining](../../../../tasks/2026-12-24-profiles-and-joining.md), **waits for its screens** | 3, 5, 6, 8, 11 |
-| 13 | [Two phones, one herd](../../../../tasks/2026-12-24-two-phones-one-herd.md), **waits for its screens** | 9, 11, 12 |
-| 14 | [The app for Ignus](../../../../tasks/2026-12-23-app-for-ignus.md) | 3, 9, 11, 12, 13 |
-
-Three agents can start at once, then four or five. If sharing drops out, task 14 goes on without 11 to 13.
+The [code design](mvp-code-design.md) says how the parts fit. **Seventeen tasks** carry it out, each written so that an AI agent without any other context can do it. [Building together](mvp-build-together.md) shows them, what waits for what, and the message that starts an agent.
 
 ## The pieces
 
@@ -205,8 +186,7 @@ The older screens keep working in the Development app until their replacement is
 
 ## To decide with Gerrit
 
-1. **The [screens for profiles, joining and two phones](../../../design/mockups/2026-12-24-profiles-and-joining/README.md).**
-2. **"Build it" for all fourteen tasks,** after that. One yes covers the screens, the code design and the tasks. Bringing the checked code into development can be part of it.
+1. **"Build it" for all seventeen tasks.** One yes covers the screens, the code design and the tasks. Bringing the checked code into development can be part of it.
 
 Two technical choices are made in the code design. Records stay in one plain file that is only added to, not a database. Old Demo sessions are left behind, because they are invented.
 

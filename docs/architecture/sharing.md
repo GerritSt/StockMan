@@ -32,7 +32,7 @@ The sample farm can be shared too, because Ignus and his father play with it tog
 | Invite, change a profile, remove someone | Yes | Yes | No |
 | Answer when two phones disagree | Yes | Yes | No |
 
-This follows Gerrit's rule of 23 December: farmer and foreman may do the same, and a worker can only start sessions and work with the cattle. The pages for each profile are in [design round 18](../design/mockups/2026-12-24-profiles-and-joining/README.md), which waits for Gerrit's review.
+This follows Gerrit's rule of 23 December: farmer and foreman may do the same, and a worker can only start sessions and work with the cattle. The pages for each profile are in [design round 18](../design/mockups/2026-12-24-profiles-and-joining/README.md), which Gerrit reviewed the same day.
 
 **The phone applies these rules, except for inviting, changing and removing people, which the service checks too.** The service always checks that a person belongs to the farm. That is enough for invented cattle. Before real farm data the service must also check which records a worker sends.
 

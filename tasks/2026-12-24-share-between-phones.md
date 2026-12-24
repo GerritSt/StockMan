@@ -4,7 +4,7 @@ status: todo
 phase: Build
 who: Unclaimed
 estimate: 6
-order: 11
+order: 6
 created: 2026-12-24
 from: Gerrit wants Ignus to play with a first version on 4 January 2027
 branch: feature/team-share-between-phones
@@ -17,11 +17,13 @@ depends: 2026-12-23-farm-record 2026-12-24-farm-service
 owns: stockman/lib/src/sharing/farm_sharing.dart stockman/lib/src/sharing/farm_service.dart stockman/lib/src/store/shared_store.dart stockman/test/farm_sharing_test.dart
 ---
 
-**Ready, but waiting for Gerrit's "Build it".** Until then nobody claims it.
+**Claim it only when the board says AVAILABLE.** Gerrit's "Build it" opens the tasks.
 
 **The app.** StockMan is a Flutter app for cattle farmers in South Africa. It is used outdoors, with one hand, often without signal. This task is part of the [first version for Ignus](../docs/plans/stages/2-field-mvp/mvp-build-plan.md#ignuss-version-on-4-january), a farmer who will play with it using invented cattle.
 
 **Read first,** in this order: the [code design](../docs/plans/stages/2-field-mvp/mvp-code-design.md), which names every file and function, then [how to claim and finish a task](../docs/development/parallel-agents.md#execute-one-task).
+
+**Where it fits.** Waits for [Farm record](2026-12-23-farm-record.md), [Farm service](2026-12-24-farm-service.md). Opens [Two phones disagree](2026-12-24-two-phones-one-herd.md), [Profiles and joining](2026-12-24-profiles-and-joining.md), [Take over a session](2026-12-24-take-over.md). Can run beside [Look and pages](2026-12-23-look-and-pages.md), [A session](2026-12-23-group-session.md), [Account and start](2026-12-23-sign-in-and-people.md), [Checks and report](2026-12-24-farm-answers.md), [Herd and animal](2026-12-23-herd-and-animal.md), [Excel, Word and print](2026-12-23-session-files.md), [Add by tag](2026-12-23-add-by-tag.md), [Groups and camps](2026-12-23-groups-and-camps.md), [Correct and finish](2026-12-23-correct-and-finish.md). Read [how several agents build together](../docs/plans/stages/2-field-mvp/mvp-build-together.md).
 
 **Look at.** Nothing to draw here. Read [how two phones share one farm](../docs/architecture/sharing.md) in full.
 

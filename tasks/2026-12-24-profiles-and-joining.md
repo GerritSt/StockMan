@@ -1,10 +1,10 @@
 ---
 title: Invite someone and give each profile its own pages
-status: blocked
+status: todo
 phase: Build
 who: Unclaimed
-estimate: 5
-order: 12
+estimate: 4
+order: 15
 created: 2026-12-24
 from: Gerrit wants Ignus to play with a first version on 4 January 2027
 branch: feature/team-profiles-and-joining
@@ -13,25 +13,27 @@ design: docs/design/mockups/2026-12-24-profiles-and-joining/README.md
 outcome: The farmer invites someone with a code. Farmer, foreman and worker each see the pages for their work.
 contract: Provide the people page and joining with a code. Take what each profile may do from farm/profile.dart only.
 acceptance: A farmer invites a worker, who types the code on another phone and sees the herd. The worker can start and work through a session and sees no way to add cattle, move a group or invite. A changed profile shows after the next contact. The last farmer cannot be removed.
-depends: 2026-12-23-sign-in-and-people 2026-12-23-groups-and-camps 2026-12-23-group-session 2026-12-23-add-by-tag 2026-12-24-share-between-phones
-owns: stockman/lib/src/app/people_page.dart stockman/lib/src/app/join_farm.dart stockman/lib/src/app/farm_app.dart stockman/lib/src/app/farm_page.dart stockman/lib/src/app/herd_page.dart stockman/lib/src/app/work_page.dart stockman/lib/src/app/profile_page.dart stockman/lib/src/app/start.dart stockman/test/profiles_test.dart
+depends: 2026-12-23-sign-in-and-people 2026-12-24-share-between-phones
+owns: stockman/lib/src/app/people_page.dart stockman/lib/src/app/join_farm.dart stockman/lib/src/app/farm_app.dart stockman/test/profiles_test.dart
 ---
 
-**Waits for its screens.** It opens after Gerrit has reviewed them.
+**Claim it only when the board says AVAILABLE.** Gerrit's "Build it" opens the tasks.
 
 **The app.** StockMan is a Flutter app for cattle farmers in South Africa. It is used outdoors, with one hand, often without signal. This task is part of the [first version for Ignus](../docs/plans/stages/2-field-mvp/mvp-build-plan.md#ignuss-version-on-4-january), a farmer who will play with it using invented cattle.
 
 **Read first,** in this order: the [code design](../docs/plans/stages/2-field-mvp/mvp-code-design.md), which names every file and function, then [how to claim and finish a task](../docs/development/parallel-agents.md#execute-one-task).
 
-**Look at.** The [screens](../docs/design/mockups/2026-12-24-profiles-and-joining/README.md) by their `index.html` in a browser: "Invite someone to the farm" and "What each person sees". The rules in that page and in [how two phones share one farm](../docs/architecture/sharing.md) hold. **Gerrit has not reviewed these screens yet.**
+**Where it fits.** Waits for [Account and start](2026-12-23-sign-in-and-people.md), [Share between phones](2026-12-24-share-between-phones.md). Opens [The app for Ignus](2026-12-23-app-for-ignus.md). Can run beside [A session](2026-12-23-group-session.md), [Checks and report](2026-12-24-farm-answers.md), [Herd and animal](2026-12-23-herd-and-animal.md), [Excel, Word and print](2026-12-23-session-files.md), [Add by tag](2026-12-23-add-by-tag.md), [Groups and camps](2026-12-23-groups-and-camps.md), [Correct and finish](2026-12-23-correct-and-finish.md), [Two phones disagree](2026-12-24-two-phones-one-herd.md), [Take over a session](2026-12-24-take-over.md). Read [how several agents build together](../docs/plans/stages/2-field-mvp/mvp-build-together.md).
+
+**Look at.** The [screens](../docs/design/mockups/2026-12-24-profiles-and-joining/README.md) by their `index.html` in a browser: "Invite someone to the farm" and "What each person sees". The rules in that page and in [how two phones share one farm](../docs/architecture/sharing.md) hold.
 
 **Build.**
 
 - Inviting: pick a profile, show the code, and see who is on the farm.
 - Joining with a code, right after creating an account or later from the profile.
-- The pages for each profile as drawn.
+- Which pages each profile gets and in which order, as drawn. Each page already hides its own buttons.
 - A clear page for someone who was removed, also after days without contact, and a message after ten wrong codes. Neither is drawn. Use plain words in the same style.
-- A widget test for every profile on every page.
+- A widget test for every profile on every page that is on development by then. The last task tests the rest.
 
 **Failure to prevent.** A button that a person sees but may not use, or someone on the wrong farm.
 
