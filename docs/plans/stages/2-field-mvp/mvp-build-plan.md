@@ -30,6 +30,7 @@ updated: 2026-12-23
 | When | What |
 | --- | --- |
 | Until Sunday 27 December | **The next design round.** Gerrit and the design work settle [what is under discussion](#what-the-review-added). |
+| By the same evening | **The code architecture and data model.** Gerrit asked for this step on 24 December. He reviews [how StockMan is built and what it keeps](../../../architecture/farm-record.md). It fits before the same date because it is written while the screens are finished. |
 | After the review, at the latest Monday 28 December | The tasks are made final and Gerrit gives his "Build it" |
 | From then to 1 January | Building. Each piece can be tried on his phone. |
 | Friday 1 January, evening | **Building stops.** One fixed test copy is made. |

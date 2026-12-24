@@ -8,15 +8,15 @@ updated: 2026-12-23
 
 # Code design for Ignus's version
 
-For the [4 January version](mvp-build-plan.md#ignuss-version-on-4-january). **A draft. The guided review on 23 December 2026 changed some of it.** The name and PIN become an [account with email](mvp-build-plan.md#sign-in), the Groups page goes away and its work moves to the herd page (to confirm), and animals get a breed or a mix. This page and the tasks are updated together once the next design round is settled. Screens follow the [MVP design](../../../design/mockups/2026-12-23-mvp-design/README.md). Rules without a decision use what that design does.
+For the [4 January version](mvp-build-plan.md#ignuss-version-on-4-january). **A draft for Gerrit's review.** It is the first part of [how StockMan is built and what it keeps](../../../architecture/farm-record.md), which explains the layers, the records and how sharing fits later. Read that first. How a breed is written down, and other answers from [design round 16](../../../design/mockups/2026-12-24-third-review/README.md), are filled in once they are recorded. Then the tasks are updated to match this page. Until then this page wins where a task differs.
 
 ## Goal
 
 - One phone holds 100 invented cattle in 6 groups and keeps every saved record through a closed app, airplane mode and an update (F1, F6).
 - 0017 and 17 never mix (F2). A weight is saved once and a dose only after its own confirmation (F5).
 - Finding a tag, opening an animal and saving a result feel immediate with 100 cattle and 1,000 events. Target: under 100 ms of work in the app for each, measured on a phone during the test.
-- No server or live farm data (F1).
-- Each person signs in on the phone, and every record carries their name (F10).
+- Only the account is online. No farm record leaves the phone (F1).
+- A person signs in once with email and password and can then work without signal. Every record carries that person (F10).
 - Excel, Word and print show the same result (F9).
 
 ## Structure
@@ -25,53 +25,65 @@ Everything is under `stockman/lib/src`.
 
 | Part | Responsibility | May use |
 | --- | --- | --- |
-| `farm/` | **New.** The farm's events, the rules, and what they add up to. No screens. | `journal.dart` |
-| `app/` | **New.** The header, four pages, popups, sheets and every screen | `farm/` |
+| `farm/` | **New.** The farm's records, the rules, the checks and what they add up to. No screens, files or internet. | |
+| `store/` | **New.** Keeps the records and photos on the phone, one folder for each farm | `farm/`, `journal.dart` |
+| `account/` | **New.** Register, sign in, stay signed in, sign out, through Supabase | `supabase_flutter` |
+| `output/` | **New.** Turns a session report into Excel, Word or a PDF page | `farm/`, `workbook.dart` |
+| `app/` | **New.** The header, the pages Farm, Work and Herd, popups, sheets and every screen. Its start-up file connects the parts. | All of the above |
 | `features/activities/journal.dart` | Reused unchanged as the file on the phone | |
-| `output/` | **New.** Turns a session report into Excel, Word or a PDF page. No screens, no rules. | `farm/`, `workbook.dart` |
 | `features/activities/workbook.dart` | Its Excel writer is split from its session rows, so both sessions can use it. Current output stays the same. | |
 | `main.dart` | The Demo opens the new app. Development keeps the old one. | |
 | `demo/demo_app.dart`, `demo/demo_data.dart` | Removed when the Demo switches. `demo_tools.dart` stays while old pages import it. | |
 
-`farm/` never imports `app/`. Screens never write to the journal. The older pages and `ActivityBook` stay untouched for Development.
+`farm/` imports none of the others. It names what it needs as interfaces, and `store/` provides them. Screens never write to the journal. The older pages and `ActivityBook` stay untouched for Development.
 
 **Alternatives.** Extending `ActivityBook` was not enough. It holds sessions for one camp and knows no herd or groups. A database would search faster, but 100 cattle fit in memory, it adds a dependency and a schema, and the later sharing work may bring its own. The event list can be loaded into one then.
 
 ## Interfaces
 
-`farm/farm_events.dart` holds `FarmEvent`, with `id` (UUID), `seq`, `type`, `at` (recorded, UTC), `on` (the day it happened), `by`, `farm` and `data`. Types for this version:
+`farm/farm_events.dart` holds `FarmEvent` with `v` (version of its kind), `id` (UUID), `farm`, `person`, `device`, `n` (number on this phone), `seen` (last shared record this phone had, 0 for now), `on` (the day it happened), `at` (saved, UTC), `type` and `data`. Kinds for this version:
 
-| Type | Data |
+| Kind | Data |
 | --- | --- |
-| `farm.created`, `camp.added` | id, name |
-| `person.added`, `person.changed`, `person.removed` | person, name, PIN check value |
+| `farm.created`, `farm.renamed` | name, sample or not |
+| `person.added`, `person.changed` | name, photo file. Never the email or password. |
+| `camp.added` | camp, name |
 | `group.added`, `group.renamed`, `group.moved` | group, name or camp |
-| `cattle.added` | animal ID, tag, colour, sex, breed, group or none |
+| `cattle.added` | for each animal: ID, tag, tag colour, kind, breed, group or none |
+| `cattle.undone` | animals just added, only while nothing is recorded for them |
+| `cattle.breed-added` | animal, breed. Only where it was unknown. |
 | `cattle.grouped` | animals, group |
-| `session.started` | session, groups, animals, jobs, bottle |
-| `session.recorded`, `session.skipped` | session, animal, job, value or reason |
-| `session.corrected` | the event it corrects, new value or none, reason |
+| `product.saved` | product, version, name, use, dose on the label, lowest age, waiting days |
+| `session.started` | session, groups, animals, jobs, bottles |
+| `session.animal-added` | session, animal |
+| `session.recorded`, `session.skipped` | session, animal, job, value or reason. A dose carries a copy of product, batch, expiry and label dose. |
+| `session.corrected` | the record it corrects, new value or none, reason |
 | `session.finished`, `session.discarded` | session, reason for what was left |
+
+`farm/farm_store.dart` names the storage: `Future<List<FarmEvent>> read()`, `Future<void> add(FarmEvent)`, `Future<String> addPhoto(bytes)`. `store/phone_store.dart` implements it on `PhoneJournal`. A database can replace it later without touching another file.
 
 `farm/farm_book.dart` is the only writer.
 
-- `static Future<FarmBook> open(ActivityJournal journal)`
-- `createFarm(name, farmerName, pin)`, `addPerson`, `changePerson`, `removePerson`, `bool signIn(personId, pin)`, `signOut()`, `Person? get me`. Only creating the farm works while nobody is signed in.
+- `static Future<FarmBook> open(FarmStore store, {required String person, required String device})`
 - `FarmState get state`, and it is a `Listenable` that reports after each saved event.
-- One method per action: `addCamp`, `addGroup`, `renameGroup`, `moveGroup`, `addCattle(List<NewAnimal>)`, `groupCattle`, `startSession`, `record`, `skip`, `correct`, `finish`, `discard`. Each returns after the event is on the phone.
-- Everyone signed in may do everything. Every action passes through one private check in `FarmBook` that someone is signed in. Profiles with their own rights can be added there later.
+- One method per action: `addCamp`, `addGroup`, `renameGroup`, `moveGroup`, `addCattle(List<NewAnimal>)`, `undoCattle`, `addBreed`, `groupCattle`, `saveProduct`, `startSession`, `addToSession`, `record`, `skip`, `correct`, `finish`, `discard`. Each returns after the event is on the phone.
+- Every action passes one private `_may(person, action)`, which says yes for now. Profiles go there later.
 - A broken rule throws `FarmRule(message)` and saves nothing. A failed write throws `NotSaved`.
-- One user action is one journal line, also for many animals. It is saved whole or not at all.
+- One user action is one line, also for many animals. It is saved whole or not at all.
 
-`farm/farm_state.dart` answers questions only: `cattle`, `animal(id)`, `find(text)`, `groups`, `inGroup(id)`, `ungrouped`, `campOf(animal)`, `history(animal)`, `openSessions`, `session(id)`, `result(session, animal, job)`, `left(session)`.
+`farm/checks.dart` has `List<Check> checksFor(FarmState, Draft)`. A `Check` has a short text, a reason, and whether the value must be typed again. In this version: unusual weight, dose far from the label for this weight, animal younger than the label allows, same product given shortly before, expired bottle, and a tag that looks like another. A check never saves, changes or blocks.
+
+`account/account.dart` has `register`, `signIn`, `signOut`, and `Stream<Account?>`. `Account` has only an ID and an email. `app/start.dart` chooses what opens: register, the first minutes, or the farm.
+
+`farm/farm_state.dart` answers questions only: `cattle`, `animal(id)`, `find(text)`, `groups`, `inGroup(id)`, `ungrouped`, `campOf(animal)`, `history(animal)`, `products`, `openSessions`, `session(id)`, `result(session, animal, job)`, `left(session)`.
 
 `farm/session_report.dart` has `SessionReport.of(FarmState, sessionId)`: title, date, groups, camps, people, bottles, one row per animal, jobs, skips and corrections. It is the only source for all three outputs.
 
 `output/` has `sessionExcel(report)`, `sessionWord(report)` and `sessionPdf(report)`, each returning bytes, and `app/session_files.dart` has `SessionFiles(report)`, the buttons that make, save and print them.
 
-`farm/sample_farm.dart` has `seedSampleFarm(FarmBook)`, which writes the invented herd once, after the farm is made.
+`farm/sample_farm.dart` has `seedSampleFarm(FarmBook)`, which writes the invented herd once, into a farm marked as sample. Starting with own cattle opens a second, empty farm.
 
-`app/farm_look.dart` holds the theme, sizes and `EarTag`. `app/farm_parts.dart` has `FarmHeader`, `showCard`, `showChoice`, `ReasonPicker` and `NumberPad`. `app/farm_app.dart` has `FarmApp(book)` and one file per page: `farm_page.dart`, `work_page.dart`, `herd_page.dart`, `groups_page.dart`. Each page takes the `FarmBook`. Task 2 gives every page a plain first version, and later tasks fill in their own page.
+`app/farm_look.dart` holds the theme, sizes and `EarTag`. `app/farm_parts.dart` has `FarmHeader`, `showCard`, `showChoice`, `ReasonPicker` and `NumberPad`. `app/farm_app.dart` has `FarmApp(book)` and one file per page: `farm_page.dart`, `work_page.dart`, `herd_page.dart`. A group opens from the farm page, and groups and camps are made from the herd page. Each page takes the `FarmBook`. Task 2 gives every page a plain first version, and later tasks fill in their own page.
 
 `features/activities/workbook.dart` offers `Uint8List workbookOf(List<List<Object>> rows)`.
 
@@ -85,18 +97,17 @@ The truth is one file, only added to, in the app's private storage under `stockm
 - **Unknown event types stop the app with a clear message** instead of being ignored.
 - Every event already carries what sharing needs: a permanent ID, person, time and farm. Order between two phones is not solved here.
 
-- **A PIN is kept as a random salt and a PBKDF2 value,** never as typed. Four digits can still be guessed by someone who gets into the phone's files. This is a sign-in for invented data, not protection for a real farm.
-- **The last person can't be removed.** Anyone signed in can set a new PIN for someone else. If nobody remembers a PIN, start a new farm in this version.
-- **A removed person's name stays** on what they recorded.
-- **A session belongs to the farm, not to one sign-in.** If someone else signs in, they can carry on, and each result keeps its own recorder.
+- **An account can hold more than one farm,** and later a farm more than one account. `store/` keeps a small list on the phone of which account opens which farm.
+- **Signing out leaves the farm on the phone.** Another account on that phone doesn't see it.
+- **The last signed-in person can open the app without signal,** also when the sign-in has expired. The app then works as usual, because nothing needs the service.
+- **Android's automatic copy is off** for the Demo, in `stockman/android/app/src/demo/AndroidManifest.xml`. A copy restored on another phone would carry the same device ID, as if it were one phone.
 
-No server or schema change. `stockman/pubspec.yaml` and `stockman/pubspec.lock` gain three packages:
+No database change. The service only needs a [project for accounts](mvp-build-plan.md#sign-in). Its address and public key come from the ignored `stockman/.env`. `stockman/pubspec.yaml` and `stockman/pubspec.lock` gain two packages:
 
 | Package | Why | Version |
 | --- | --- | --- |
 | `pdf` | Draws the printed page | 3.12.0 |
 | `printing` | Opens the phone's own print window | 5.14.3, because later ones need a newer Flutter than 3.32.8 |
-| `crypto` | PBKDF2 for the PIN. Already used indirectly. | The locked 3.0.6 |
 
 Word needs no package. It is a zip of XML like the Excel file, made with `archive`. These versions fit the published limits, but a build with them has not been tried. The first task that adds them builds the Android app before going on. The app's own version becomes `1.0.0+4`, because a phone refuses a lower number. Records of the old Demo are not read. They are invented and stay in their own folder.
 
@@ -123,9 +134,9 @@ A computer test guards the first two with 1,000 events. The phone gives the real
 | Dose | Opens its own sheet with tag, product and batch | Widget test |
 | Unusual weight | More than 12% from the last weight must be typed again. This limit is an example from the design. | Model and widget tests |
 | Finish with work left | Shows the number, asks one reason and skips the rest | Model and widget tests |
-| An action while nobody is signed in | Refused by the farm record | Model test |
-| Three wrong PINs | Wait 30 seconds | Widget test |
-| The app comes back after closing | Asks who is there. The open session is still in place. | Widget test |
+| Registering or signing in without signal | Says that this step needs it. What was typed stays. | Widget test |
+| Opening later without signal, or with an expired sign-in | Opens the farm and any open session | Widget test, and on a phone |
+| A record from a newer version of the app | Stops with a message to update. Nothing is overwritten. | Model test |
 | No printer, or printing cancelled | Says so. The session stays finished. | Widget test, and on a phone |
 | Same tag again | Warns, then needs a deliberate choice | Model and widget tests |
 | Damaged full line | Stops with a message. Nothing is overwritten. | Model test |
@@ -137,7 +148,7 @@ A computer test guards the first two with 1,000 events. The phone gives the real
 | --- | --- | --- |
 | No single record of herd, groups, people and work | [Farm record](../../../../tasks/2026-12-23-farm-record.md) | F6 |
 | Old look, five tabs | [Look and pages](../../../../tasks/2026-12-23-look-and-pages.md) | F8 |
-| Demo users have no PIN | [Sign-in and people](../../../../tasks/2026-12-23-sign-in-and-people.md) | F10 |
+| The Demo has no account, and the older login leads to the online farm tables | [Sign-in and people](../../../../tasks/2026-12-23-sign-in-and-people.md) | F10 |
 | Herd is shown per camp and needs the server | [Herd and animal](../../../../tasks/2026-12-23-herd-and-animal.md) | F2 |
 | Groups cannot move | [Groups and camps](../../../../tasks/2026-12-23-groups-and-camps.md) | F3 |
 | A session covers one camp | [A session](../../../../tasks/2026-12-23-group-session.md) | F5 |
