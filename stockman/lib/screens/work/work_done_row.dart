@@ -17,6 +17,7 @@ import '../words/group_words.dart';
 import '../words/session_words.dart';
 import '../words/who_words.dart';
 import 'session_page.dart';
+import 'vet/visit_sheet.dart';
 
 /// One piece of finished work, with who did it and when. A tap opens it when it was a session.
 class WorkDoneRow extends StatelessWidget {
@@ -32,7 +33,11 @@ class WorkDoneRow extends StatelessWidget {
       day: dayWords(work.day, today: today),
       title: title,
       lines: [...lines, ?whoWords(farm, work.record, today: today)].where((line) => line.isNotEmpty).toList(),
-      onTap: work.session == null ? null : () => openSession(context, work.session!),
+      onTap: switch (work) {
+        WorkDone(:final session?) => () => openSession(context, session),
+        WorkDone(record: Record(kind: 'vet-visited', :final id)) => () => openVisit(context, id),
+        _ => null,
+      },
     );
   }
 

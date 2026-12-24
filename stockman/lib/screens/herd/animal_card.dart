@@ -18,6 +18,7 @@ import '../words/day_words.dart';
 import '../words/group_words.dart';
 import '../words/problem_words.dart';
 import 'animal_facts.dart';
+import '../work/vet/visit_sheet.dart';
 import 'animal_history.dart';
 import 'change_group.dart';
 import 'pick_breed.dart';
@@ -253,6 +254,7 @@ class _EventLine extends StatelessWidget {
               children: [
                 Text(event.title, style: Look.strong),
                 for (final line in event.lines) Text(line, style: Look.small),
+                if (event.visit case final visit?) VisitButton(visit),
               ],
             ),
           ),

@@ -108,6 +108,7 @@ Phone testPhone({
   Map<String, Uint8List>? saved,
   SendText? sendText,
   PickFile? pickFile,
+  TakePhoto? takePhoto,
   Account? account,
   FarmService? service,
   Clock? clock,
@@ -125,6 +126,7 @@ Phone testPhone({
       return true;
     },
     pickFile: pickFile ?? () async => null,
+    takePhoto: takePhoto ?? ({required camera}) async => null,
     sendText: sendText ?? (_) async => true,
   );
 }

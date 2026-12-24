@@ -30,6 +30,7 @@ void main() {
           newId: phone.newId,
           saveFile: save ?? phone.saveFile,
           pickFile: phone.pickFile,
+          takePhoto: phone.takePhoto,
           sendText: phone.sendText,
         ),
         openFarm: (_) async {},

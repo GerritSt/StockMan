@@ -32,7 +32,7 @@ class FormLine extends StatelessWidget {
           ),
       ],
     );
-    final large = MediaQuery.textScalerOf(context).scale(10) > 13;
+    final large = MediaQuery.textScalerOf(context).scale(10) > 11;
     return Container(
       constraints: const BoxConstraints(minHeight: 60),
       decoration: const BoxDecoration(
@@ -62,6 +62,7 @@ class FormField extends StatelessWidget {
     this.most = 40,
     this.number = false,
     this.capitals = false,
+    this.names = false,
     this.note,
     this.warning,
   });
@@ -74,6 +75,9 @@ class FormField extends StatelessWidget {
 
   /// For an ear tag, which is written in capitals.
   final bool capitals;
+
+  /// For the name of someone, such as Dr Sample.
+  final bool names;
 
   @override
   Widget build(BuildContext context) => FormLine(
@@ -90,7 +94,11 @@ class FormField extends StatelessWidget {
               controller: text,
               maxLength: most,
               autocorrect: false,
-              textCapitalization: capitals ? TextCapitalization.characters : TextCapitalization.sentences,
+              textCapitalization: switch (null) {
+                _ when capitals => TextCapitalization.characters,
+                _ when names => TextCapitalization.words,
+                _ => TextCapitalization.sentences,
+              },
               keyboardType: number ? const TextInputType.numberWithOptions(decimal: true) : null,
               decoration: InputDecoration(isDense: true, counterText: '', hintText: hint),
             ),

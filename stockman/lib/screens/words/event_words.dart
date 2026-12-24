@@ -6,12 +6,14 @@ import 'count_words.dart';
 import 'day_words.dart';
 import 'group_words.dart';
 import 'job_words.dart';
+import 'vet_words.dart';
 
 /// What a record of one of the other jobs says, as a title and small lines. Null for any other record.
 ///
 /// In the history of an [animal] it doesn't name that animal. On the Work page and in the news it does,
 /// and there is only one small line.
 (String, List<String>)? eventWords(Farm farm, Record record, {String? animal, required Day today}) {
+  if (_ofTheVet.contains(record.kind)) return visitWords(farm, record, animal: animal, today: today);
   if (!_kinds.contains(record.kind)) return null;
   final data = record.data, here = animal != null;
   final who = here ? '' : '${_who(farm, record)} ';
@@ -90,6 +92,8 @@ import 'job_words.dart';
   };
   return (_capital(title.trim()), lines.where((line) => line.isNotEmpty).toList());
 }
+
+const _ofTheVet = {'vet-visited', 'vet-report-added'};
 
 const _kinds = {
   'treated', 'check-answered', 'missing', 'found', 'reminder-set', 'attention-done', 'died', 'sold', //

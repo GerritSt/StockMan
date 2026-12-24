@@ -15,7 +15,8 @@ import '../words/question_words.dart';
 import '../words/who_words.dart';
 
 /// One thing that happened to the animal: the day, what, and small lines below it.
-typedef AnimalEvent = ({Day on, String title, List<String> lines});
+/// Of a visit of the vet it also has the ID, to open the report.
+typedef AnimalEvent = ({Day on, String title, List<String> lines, String? visit});
 
 /// Everything that happened to this animal, the oldest first. Work that was written down later stands on
 /// the day it was done.
@@ -33,6 +34,7 @@ List<AnimalEvent> historyOf(Farm farm, String animal, Day today) {
         ...lines,
         ?whoWords(farm, record, today: today),
       ],
+      visit: record.kind == 'vet-visited' && !undone ? record.id : null,
     );
     final later = events.indexWhere((other) => other.on.isAfter(record.on));
     events.insert(later < 0 ? events.length : later, event);

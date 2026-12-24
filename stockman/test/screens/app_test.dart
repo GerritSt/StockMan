@@ -27,12 +27,13 @@ Future<void> openApp(
   Future<void> Function(FarmBook book)? fill,
   bool sample = true,
   PickFile? pickFile,
+  TakePhoto? takePhoto,
 }) async {
   final files = MemoryFiles();
   final book = await openBook(await files.open(_me));
   await book.startFarm(name: 'Sample Farm', personName: 'Anna', sample: sample);
   await fill?.call(book);
-  final phone = testPhone(files: files, pickFile: pickFile);
+  final phone = testPhone(files: files, pickFile: pickFile, takePhoto: takePhoto);
   await files.remember(phone.account.user!.id, _me);
 
   await tester.pumpWidget(StockMan(key: UniqueKey(), phone: phone));

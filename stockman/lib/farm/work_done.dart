@@ -35,7 +35,17 @@ class WorkDone {
 }
 
 /// They say themselves what was done, in `screens/words/event_words.dart`.
-const _otherJobs = {'treated', 'missing', 'died', 'born', 'bought', 'sold', 'dipped', 'counted'};
+const _otherJobs = {
+  'treated',
+  'missing',
+  'died',
+  'born',
+  'bought',
+  'sold',
+  'dipped',
+  'counted',
+  'vet-visited',
+};
 
 extension WorkDoneOnFarm on Farm {
   /// Everything that was done on this farm, the newest first. Small changes to one animal stand in the

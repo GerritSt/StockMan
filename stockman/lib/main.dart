@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/widgets.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -33,6 +34,7 @@ Future<void> main() async {
         newId: const Uuid().v4,
         saveFile: _saveFile,
         pickFile: _pickFile,
+        takePhoto: _takePhoto,
         sendText: _sendText,
       ),
     ),
@@ -66,6 +68,17 @@ Future<bool> _saveFile(String name, Uint8List bytes) async =>
 Future<({String name, Uint8List bytes})?> _pickFile() async {
   final file = (await FilePicker.platform.pickFiles(withData: true))?.files.single;
   return file == null ? null : (name: file.name, bytes: file.bytes!);
+}
+
+/// Large enough to read a page of A4, and small enough to send to another phone.
+Future<Uint8List?> _takePhoto({required bool camera}) async {
+  final photo = await ImagePicker().pickImage(
+    source: camera ? ImageSource.camera : ImageSource.gallery,
+    maxWidth: 1600,
+    maxHeight: 1600,
+    imageQuality: 65,
+  );
+  return photo?.readAsBytes();
 }
 
 Future<bool> _sendText(String text) async {

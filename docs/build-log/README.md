@@ -72,3 +72,4 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | [Take over a session](take-over.md) | See how far someone else is with a session, and take it over. Never two people recording in one session. | 2026-12-24 |
 | [When two phones disagree](two-phones-one-herd.md) | See what others did while you had no signal. When you both changed the same thing, the app asks one plain question. | 2026-12-24 |
 | [The Work page](work-page.md) | Work shows everything that was done, with who and when, and a worker has a Work page of their own. | 2026-12-24 |
+| [Write down a visit of the vet](vet-visit.md) | Which vet came, what was done, the medicine with its days no slaughter, and the report as a photo now or later. It waits on its own branch. | 2026-12-25 |
