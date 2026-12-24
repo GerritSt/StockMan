@@ -11,12 +11,14 @@ updated: 2026-12-24
 The app opens with the simple header and three pages at the bottom.
 
 - **Farm** shows the photo, the name, how many cattle there are of each kind, and the groups with their camps. An empty farm shows the first step instead: add your cattle.
-- **Work** starts a new session. When you have one open, the same button goes on with it and says how far it is, such as "Continue Group 1, 1 of 3 done". Below it is what needs attention, and the last three sessions.
+- **Work** starts a new session. When you have one open, the same button goes on with it and says how far it is, such as "Continue Group 1, 1 of 11 done". Below it is what needs attention, and the last three sessions.
 - **Herd** lists every animal with its tag, kind, group and camp. A line on top shows cattle without a group. The three dots open new group and new camp.
 
 On every page you can search for a tag. Type 17, and tag 17 comes before 0017.
 
-In each pair, the design is on the left and the app on the right.
+![The app with the sample farm](pictures/look-and-pages-app.png)
+
+Beside the design it looks like this. In each pair, the design is on the left and the app on the right.
 
 ![The three pages beside the design](pictures/look-and-pages-beside-pages.png)
 
@@ -35,7 +37,7 @@ All in `stockman/lib/screens/`:
 
 ## How it was tested
 
-53 tests on the computer, all passed. New among them:
+177 tests on the computer, all passed. 25 of them are new for this task. Among those:
 
 - All pages, the popup and the sheets fit on a normal phone (360 wide) and a very small one (320 wide), also with letters 1.3 times as large.
 - 0451 typed with four fingers down at once reads 0451. A number typed right after **Add** goes to the next animal.
