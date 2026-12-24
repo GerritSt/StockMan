@@ -122,6 +122,9 @@ extension Cattle on Farm {
   });
 }
 
+/// What an animal can be.
+const animalKinds = ['cow', 'heifer', 'bull', 'steer', 'calf'];
+
 /// The other colours that a farm can add.
 const moreTagColours = ['orange', 'red', 'pink', 'purple', 'brown', 'black', 'grey'];
 
@@ -188,13 +191,13 @@ extension CattleActions on FarmBook {
 
   Record _adding(Farm farm, String animal) => farm.changes(animal, What.type).first.record;
 
-  /// Puts animals in a group, wherever they were before.
-  Future<void> sortInto(String group, List<String> animals) => save(Act.changeHerd, (farm) {
+  /// Puts animals in a group, wherever they were before. Without a [group] they are in none again.
+  Future<void> sortInto(String? group, List<String> animals) => save(Act.changeHerd, (farm) {
     if (animals.isEmpty) throw FarmProblem.empty;
-    if (![group, ...animals].every(farm.has)) throw FarmProblem.gone;
+    if (![?group, ...animals].every(farm.has)) throw FarmProblem.gone;
     return Entry(
       'cattle-sorted',
-      about: [...animals, group],
+      about: [...animals, ?group],
       changes: [for (final animal in animals) Change(animal, What.group, group)],
     );
   });

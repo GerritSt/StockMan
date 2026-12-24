@@ -72,6 +72,12 @@ void main() {
     expect(book.farm.breeds, ['Angus']);
   });
 
+  test('an animal can be taken out of a group again', () async {
+    await book.sortInto(null, [idOf('17')]);
+    expect(book.farm.animal(idOf('17'))!.group, isNull);
+    expect(book.farm.withoutGroup.map((animal) => animal.tag), contains('17'));
+  });
+
   test('a new tag keeps the animal and its history, and must be free', () async {
     final id = idOf('0017');
     await expectLater(book.changeTag(id, tag: '18', colour: 'blue'), throwsA(FarmProblem.tagInUse));
