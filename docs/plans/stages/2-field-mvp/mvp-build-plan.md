@@ -24,12 +24,12 @@ updated: 2026-12-23
 
 **On 24 December 2026 Gerrit chose profiles and a shared herd for this version,** knowing that the date may slip. The version grew from ten tasks to fourteen. The new part is [how two phones share one farm](../../../architecture/sharing.md).
 
-**The best way to protect the date is to start building now what is already agreed.** Twelve tasks do not need new screens. Two wait for the screens of profiles, joining and two phones.
+**Building starts after one yes for everything.** On 24 December Gerrit chose to wait for the [last screens](../../../design/mockups/2026-12-24-profiles-and-joining/README.md) instead of starting twelve tasks at once. The date now depends on that review: each day earlier is a day more for building.
 
 | When | What |
 | --- | --- |
-| Now | Gerrit reviews the plan. With his "Build it", twelve tasks can start. |
-| Until the evening of Sunday 27 December | Gerrit reviews the last screens. Then the other two tasks can start. |
+| As soon as Gerrit can, at the latest the evening of Sunday 27 December | He reviews the last screens |
+| Right after it | Small changes are worked in and he gives one "Build it" for all fourteen tasks |
 | Until Friday 1 January, evening | Building. Each piece can be tried on his phone. **Then building stops** and one fixed test copy is made. |
 | Saturday 2 January | The [fourteen checks](../../release.json), by an agent that built none of it, and by Gerrit with **two Android phones** |
 | Sunday 3 January | Repairs only |
@@ -205,8 +205,8 @@ The older screens keep working in the Development app until their replacement is
 
 ## To decide with Gerrit
 
-1. **"Build it" for the twelve tasks whose screens are agreed.** One yes covers the screens, the code design and these tasks. Bringing the checked code into development can be part of it.
-2. **The screens for profiles, joining and two phones,** by the evening of 27 December. A yes opens the last two tasks.
+1. **The [screens for profiles, joining and two phones](../../../design/mockups/2026-12-24-profiles-and-joining/README.md).**
+2. **"Build it" for all fourteen tasks,** after that. One yes covers the screens, the code design and the tasks. Bringing the checked code into development can be part of it.
 
 Two technical choices are made in the code design. Records stay in one plain file that is only added to, not a database. Old Demo sessions are left behind, because they are invented.
 

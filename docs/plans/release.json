@@ -7,9 +7,9 @@
   "approved": null,
   "codeDesign": "docs/plans/stages/2-field-mvp/mvp-code-design.md",
   "questions": [
-    "Does Gerrit say Build it for the 12 tasks whose screens are agreed, while the screens for profiles, joining and two phones are reviewed?",
-    "Will Gerrit set up the online project for accounts described in docs/plans/stages/2-field-mvp/mvp-build-plan.md?",
-    "Are the screens for profiles, joining and two phones right? They are being drawn. Needed by 27 December 2026."
+    "Are the screens for profiles, joining and two phones right? Gerrit is reviewing them in docs/design/mockups/2026-12-24-profiles-and-joining/README.md.",
+    "Does Gerrit say Build it for all fourteen tasks, after that review? On 24 December 2026 they chose to wait for the last screens.",
+    "Will Gerrit set up the online project described in docs/plans/stages/2-field-mvp/mvp-build-plan.md?"
   ],
   "checks": [
     {
