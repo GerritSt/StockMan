@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/breed.dart';
@@ -72,16 +74,18 @@ Future<String> startBoth(FarmBook book, {Label label = _label, String expires = 
   );
 }
 
-/// Opens the app on the Work page. The same [files] again are the same phone after closing the app.
+/// Opens the app on the Work page. The same [files] again are the same phone after closing the app. Files
+/// that are exported come into [saved].
 Future<MemoryStore> openWork(
   WidgetTester tester, {
   Future<void> Function(FarmBook book)? fill,
   MemoryFiles? files,
+  Map<String, Uint8List>? saved,
   Profile profile = Profile.farmer,
 }) async {
-  final reopened = files != null;
+  final reopened = files != null && files.stores.isNotEmpty;
   files ??= MemoryFiles();
-  final phone = testPhone(files: files);
+  final phone = testPhone(files: files, saved: saved);
   if (!reopened) {
     final book = await openBook(await files.open(_me));
     await book.startFarm(name: 'Sample Farm', personName: 'Anna', sample: true);

@@ -1,0 +1,122 @@
+import 'package:flutter/material.dart';
+
+import '../../farm/cattle.dart';
+import '../../farm/farm_book.dart';
+import '../../farm/jobs/job.dart';
+import '../../farm/sessions.dart';
+import '../farm_scope.dart';
+import '../look/choices.dart';
+import '../look/look.dart';
+import '../words/day_words.dart';
+import '../words/job_words.dart';
+import 'changed_results.dart';
+import 'dose_sheet.dart';
+import 'job_line.dart';
+import 'signs.dart';
+
+/// Where one job of an animal stands: done, skipped or still to do. What it said before stays below it.
+class JobState extends StatelessWidget {
+  const JobState(
+    this.session,
+    this.animal,
+    this.job, {
+    super.key,
+    required this.onDo,
+    required this.onSkip,
+    required this.onChange,
+  });
+
+  final Session session;
+  final Animal animal;
+  final Job job;
+
+  /// Null for someone who only looks, who then can't skip or change either.
+  final VoidCallback? onDo;
+  final VoidCallback onSkip, onChange;
+
+  @override
+  Widget build(BuildContext context) {
+    final book = FarmScope.of(context).book, name = jobResult(job.id), weight = job.partFor(Asks.weight);
+    final result = session.result(animal.id, job), skip = session.skip(animal.id, job);
+    final changes = [
+      for (final change in changedIn(book.farm, session))
+        if (change.animal == animal.id && change.job == job) '${change.was}: ${change.reason}',
+    ];
+    if (result != null) {
+      return JobLine(
+        name,
+        child: Outcome(
+          sign: const DoneSign(),
+          title: resultWords(job, result.data) ?? 'Given',
+          lines: [
+            if (weight != null && changes.isEmpty)
+              sinceLast(book, session, animal.id, job, result.data[weight] as int),
+            ...changes,
+          ],
+          onChange: onDo == null ? null : onChange,
+        ),
+      );
+    }
+    if (skip != null) {
+      return JobLine(
+        name,
+        child: Outcome(
+          sign: const SkippedSign(),
+          title: 'Skipped',
+          warns: true,
+          lines: [...changes, ?skip.reason],
+          onChange: onDo,
+        ),
+      );
+    }
+    return JobLine(
+      name,
+      action: onDo == null ? null : 'Skip',
+      onAction: onSkip,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          onDo != null && job.confirmed
+              ? _giveButton()
+              : Text('Not done', style: Look.plain.copyWith(color: Look.quiet)),
+          for (final change in changes) Text(change, style: Look.small.copyWith(fontSize: 14)),
+        ],
+      ),
+    );
+  }
+
+  Widget _giveButton() => OutlinedButton(
+    onPressed: onDo,
+    style: OutlinedButton.styleFrom(
+      foregroundColor: Look.text,
+      alignment: Alignment.centerLeft,
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+    ),
+    child: Row(
+      children: [
+        const TickBox(false),
+        const SizedBox(width: 10),
+        Expanded(child: Text('Give to ${tagWords(animal)}')),
+      ],
+    ),
+  );
+}
+
+/// The last weight from before this session, or what was gained since when there are [grams] now.
+String sinceLast(FarmBook book, Session session, String animal, Job job, int? grams) {
+  final last = book.farm
+      .results(animal, job)
+      .where((one) => one.latest.session != session.id && !one.latest.on.isAfter(session.day))
+      .lastOrNull;
+  if (last == null) return 'First ${jobResult(job.id).toLowerCase()}';
+  final today = book.today, on = last.latest.on, words = dayWords(on, today: today);
+  final near = on.daysUntil(today) < 2, day = near ? words.toLowerCase() : words;
+  if (grams == null) return '${resultWords(job, last.data)} ${near ? '' : 'on '}$day';
+  final gain = grams - (last.data[job.partFor(Asks.weight)] as int);
+  return '${gain < 0 ? '−' : '+'}${numberWords(gain.abs() / 1000)} ${job.unit} since $day';
+}
+
+extension JobParts on Job {
+  /// The name under which it saves what is asked, such as a weight. Null when the job does not ask that.
+  String? partFor(Asks asks) => parts.where((part) => part.asks == asks).firstOrNull?.name;
+}

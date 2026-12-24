@@ -1,6 +1,8 @@
 ---
 title: Skip, correct and finish a session
-status: todo
+status: done
+done: 2026-12-24
+actual: 0.5
 phase: Build
 who: Unclaimed
 estimate: 4
@@ -50,3 +52,9 @@ owns: stockman/lib/screens/work/finish_session.dart stockman/lib/screens/work/se
 **Before you finish.** Change only the files under `owns`. In `stockman/`, `dart format --line-length 110` changes nothing, `flutter analyze` is clean, and all tests pass with Flutter 3.32.8. Fill the [build log](../docs/build-log/README.md) page `docs/build-log/correct-and-finish.md` for Gerrit, in plain words. If something here is unclear or does not fit the code design, write Blocked with the question and stop.
 
 Understanding: (correct-worker-23dd7313) At the crush something goes wrong every day: a weight typed wrong, a dose ticked for the wrong animal, an animal that jumped the fence. The farmer sets it right in the same popup, with a reason, and the old value stays in view. Finishing counts what is done, skipped and not done, names the cattle that still have work, and needs one reason before it closes. To prevent: a finished session that hides unfinished work, or a correction that makes the older value disappear. Outside: changing the jobs of an open session. Accepted when one test does a whole session with mistakes and finds each of them in the report and the Excel file.
+
+Progress: Skip, change, take back, finish, the page after finishing, export without finishing, discard and the unknown tag are built and joined with session-files and add-by-tag. Smaller files were added in `screens/work/`. One fault in `farm/sessions.dart` was repaired, as agreed with the release thread: a dose that was taken back and then given after all lost the first record in the report.
+
+Evidence: Flutter 3.32.8, `flutter analyze` clean, 498 tests pass and 1 is skipped as before. One test does a whole session from the first tap to the Excel file, as farmer and as worker, with a weight corrected twice, a dose taken back and given later, a dose taken back for good, an unknown tag, a skipped animal and work left at the end, and the app closed in between. `old_farms_test.dart` is unchanged and passes. Small phones 320 and 360 wide with letters 1.3 times as large. Five faults put in on purpose were all caught. The screens stand beside the design in the build log. No phone was used.
+
+Next: take-over can start. `openRecord` and `JobState` show a session of someone else without buttons already. The photo with a name on it is a shared part now, `look/land_photo.dart`; `farm_page.dart` still has its own copy.
