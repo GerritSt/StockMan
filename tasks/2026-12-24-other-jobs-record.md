@@ -1,6 +1,6 @@
 ---
 title: The farm remembers the other common jobs
-status: todo
+status: in-progress
 phase: Build
 who: Unclaimed
 estimate: 4
@@ -45,3 +45,14 @@ owns: stockman/lib/screens/look/form_rows.dart stockman/lib/screens/look/undo_ba
 ## Understanding
 
 The farmer can later record fifteen more jobs. This part makes sure that the farm remembers each of them, before any page exists. The failure to prevent is that something counts that was undone, or lands on another animal. Pages are not part of it. It is accepted when each job can be saved, taken back and read after reopening, an older farm file still opens, and the history and the news name each job.
+
+## Evidence
+
+- All tests that run on the computer pass with Flutter 3.32.8, one is left out because it needs a local online service. `dart format` changes nothing and `flutter analyze` is clean.
+- `test/farm/jobs_test.dart`, `treatment_test.dart`, `in_and_out_test.dart` and `whole_group_test.dart` prove the rules of the code design. `farm_book_test.dart` tries each new action with a full phone and with each profile.
+- `test/old_farms/v1.jsonl` is unchanged and still opens. `v2.jsonl` has one of each new record.
+- [Build log](../docs/build-log/other-jobs-record.md).
+
+## Next
+
+Tasks 20 to 23 make the pages. They can be built at the same time. For a form use `look/form_rows.dart`, and after saving `look/undo_bar.dart` with `book.undo(record)`.
