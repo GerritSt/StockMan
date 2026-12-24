@@ -14,7 +14,7 @@
 | Understand the code | [How the code is laid out](stockman/README.md), and the [code design](docs/plans/stages/2-field-mvp/mvp-code-design.md) for what is fixed |
 | Test | [The test on 2 January](docs/plans/stages/2-field-mvp/test-on-2-january.md), with its fifteen checks, and [how a release is tested](docs/plans/release-stages.md#3-test) |
 
-**Next:** the fixed test copy is `test/v1.0.0-mvp.1`. Never push to it. The computer part of the checks found [no failure](docs/releases/v1.0.0-mvp.1.md). Gerrit does his [three steps](docs/plans/stages/2-field-mvp/before-4-january.md) and then the walk with two phones on 2 January. Repairs on 3 January, with `fix/first-weight` in the first round. Only invented cattle go in.
+**Next:** the fixed test copy is `test/v1.0.0-mvp.2`. Never push to it. The computer part of the checks found [no failure](docs/releases/v1.0.0-mvp.2.md). Gerrit does his [three steps](docs/plans/stages/2-field-mvp/before-4-january.md) and then the walk with two phones on 2 January. Repairs on 3 January. Only invented cattle go in.
 
 **Any agent platform.** Read [Continue StockMan](docs/development/parallel-agents.md). An ordinary worker finishes in its own task. This page changes only with designs and milestones.
 
