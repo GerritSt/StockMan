@@ -9,7 +9,10 @@ enum FarmProblem implements Exception {
   /// This tag is already on an animal in the herd.
   tagInUse,
 
-  /// Something has no name or tag yet.
+  /// There is already a group, camp or product with this name.
+  nameInUse,
+
+  /// Something is not filled in yet.
   empty,
 
   /// This group, animal or session is not there any more.
@@ -20,4 +23,16 @@ enum FarmProblem implements Exception {
 
   /// The session is finished, or someone else records in it.
   notYours,
+
+  /// There are still cattle in this group, or groups in this camp.
+  notEmpty,
+
+  /// Something was recorded for this animal, so it can't be undone any more.
+  inUse,
+
+  /// This animal already has a breed.
+  breedKnown,
+
+  /// A farm needs a farmer.
+  lastFarmer,
 }

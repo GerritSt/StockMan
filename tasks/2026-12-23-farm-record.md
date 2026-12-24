@@ -50,3 +50,6 @@ owns: stockman/lib/farm/record.dart stockman/lib/farm/farm.dart stockman/lib/far
 **Outside this task.** Screens, checks, finding disagreements, the session report, the other 15 jobs, loading lists and sending records.
 
 **Before you finish.** Change only the files under `owns`. In `stockman/`, `dart format --line-length 110` changes nothing, `flutter analyze` is clean, and all tests pass with Flutter 3.32.8. Fill the [build log](../docs/build-log/README.md) page `docs/build-log/farm-record.md` for Gerrit, in plain words. If something here is unclear or does not fit the code design, write Blocked with the question and stop.
+
+Understanding: A farmer's herd, groups, camps, bottles, people and sessions all come out of one list of records on the phone. I write every action that adds to that list and the questions that read it, so the screens only have to ask. The failure to prevent is a record that is lost, doubled or put on the wrong animal, so every action is tried done, reopened and with a phone that can't write. No screens, checks, questions between phones, report or sending.
+Progress: 24 December. All actions have their names and work in a first form, in cattle.dart, groups.dart, people.dart, medicine.dart and sessions.dart. Next are their tests and the sample farm.

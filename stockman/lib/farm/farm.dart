@@ -54,6 +54,18 @@ class Farm {
   /// What a thing has now, such as the group of an animal.
   Object? now(String of, String what) => _changes[(what, of)]?.lastOrNull?.to;
 
+  /// What a thing had when [record] was saved, as far as that phone knew. So a weight from before a move
+  /// still belongs to the old camp, also when the move reached the service first.
+  Object? then(Record record, String of, String what) {
+    final place = _places[original(record).id]!;
+    for (final standing in changes(of, what).reversed) {
+      if (standing._place <= place && (standing._place == place || record.knew(original(standing.record)))) {
+        return standing.to;
+      }
+    }
+    return null;
+  }
+
   /// Every change of this that still counts, the first one first.
   List<Standing> changes(String of, String what) => _changes[(what, of)] ?? const [];
 
