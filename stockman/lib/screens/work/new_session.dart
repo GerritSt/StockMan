@@ -227,8 +227,8 @@ class _JobTicks extends StatelessWidget {
               child: Container(
                 constraints: const BoxConstraints(minHeight: 50),
                 padding: const EdgeInsets.symmetric(horizontal: Look.boxSide),
-                decoration: const BoxDecoration(
-                  border: Border(bottom: _line, right: _line),
+                decoration: BoxDecoration(
+                  border: Border(bottom: _line, right: index.isEven ? _line : BorderSide.none),
                 ),
                 child: Row(
                   children: [
