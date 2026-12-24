@@ -43,6 +43,21 @@ void main() {
     await expectLater(book.addToSession(id, idOf('204')), throwsA(FarmProblem.alreadyDone));
   });
 
+  test('cattle without a group come along when that is asked, also on a farm without groups', () async {
+    const alone = NewAnimal(tag: '900', colour: 'blue', kind: 'Cow');
+    await book.addCattle(const [alone]);
+    final one = book.farm.groups.first.id;
+    Future<List<String>> tags({required List<String> groups, bool withoutGroup = false}) async {
+      final id = await book.startSession(groups: groups, withoutGroup: withoutGroup, jobs: const [weigh]);
+      return [for (final id in book.farm.session(id)!.animals) book.farm.animal(id)!.tag];
+    }
+
+    expect(await tags(groups: [one]), ['17', '0017', '18']);
+    expect(await tags(groups: [one], withoutGroup: true), ['17', '0017', '18', '900']);
+    expect(await tags(groups: [], withoutGroup: true), ['900']);
+    await expectLater(tags(groups: []), throwsA(FarmProblem.empty));
+  });
+
   test('a skip keeps its reason, and the job can still be done after all', () async {
     await book.skip(id, idOf('17'), const [weigh, vaccinate], reason: 'Needs review');
     expect(session().skip(idOf('17'), weigh)!.reason, 'Needs review');

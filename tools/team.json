@@ -1,7 +1,20 @@
 {
   "testEnvironment": "StockMan Demo, installed locally beside the Development app, with invented cattle",
   "buildBranch": "feature/ignus-version",
-  "open": ["stockman/test/first_slice_test.dart"],
+  "open": [
+    "stockman/lib/screens/words/",
+    "stockman/lib/screens/look/",
+    "stockman/lib/screens/work/dose_sheet.dart",
+    "stockman/lib/screens/work/bottle_form.dart",
+    "stockman/lib/screens/work/session_table.dart",
+    "stockman/lib/screens/work/session_search.dart",
+    "stockman/lib/screens/work/signs.dart",
+    "stockman/test/screens/words/",
+    "stockman/test/screens/look/",
+    "stockman/test/screens/app_test.dart",
+    "stockman/test/first_slice_test.dart",
+    "stockman/test/stand_ins.dart"
+  ],
   "living": [],
   "protected": []
 }

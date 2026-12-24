@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:stockman/farm/breed.dart';
 import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
@@ -71,6 +72,15 @@ void main() {
     expect(now.jobs.map((job) => (job.job, job.unit)), [('weigh', 'kg'), ('vaccinate', null)]);
     expect(now.bottles.map((one) => (one.product, one.batch, one.expires)), [('Sample', '007', '2027-06')]);
     expect(now.rows.map((row) => row.tag), ['17', '0017', '18']);
+  });
+
+  test('a row says what kind of animal it is, and its breed when that is known', () async {
+    await book.addBreed(idOf('17'), Breed.eighths({'Bonsmara': 5, 'Angus': 3}));
+    expect(report().rows.map((row) => (row.kind, row.breed)), [
+      ('heifer', 'Bonsmara × Angus'),
+      ('cow', ''),
+      ('cow', ''),
+    ]);
   });
 
   test('a corrected value stands with its reasons and all older ones', () async {
