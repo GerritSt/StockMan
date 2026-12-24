@@ -143,12 +143,7 @@ He asked for code that is "easy for me to understand therefore modular and in go
 
 ## What only Gerrit can do
 
-None of this holds up the other tasks. The steps are in the [plan](mvp-build-plan.md#sign-in).
-
-1. A new, empty Supabase project with **Confirm email** off, and its address and public key in the settings file on his laptop. Needed before anyone can sign in on a real phone.
-2. Paste the file of the farm service into that project, once task 2 is done.
-3. Look at the app on his own Android phone, and have a second Android phone ready for 2 January.
-4. Say yes before the app code goes into development, and before `main` changes.
+None of this holds up the other tasks. The steps, in order and with their guides, are in [What Gerrit does before 4 January](before-4-january.md).
 
 ## If time runs short
 

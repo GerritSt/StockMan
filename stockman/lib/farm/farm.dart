@@ -67,6 +67,11 @@ class Farm {
     return null;
   }
 
+  /// What this thing had just before the record, as far as that phone knew. Someone else can have changed the
+  /// same thing without it.
+  Object? before(Record record, String of, String what) =>
+      changes(of, what).where((one) => record.knew(one.record)).lastOrNull?.to;
+
   /// Every change of this that still counts, the first one first.
   List<Standing> changes(String of, String what) => _changes[(what, of)] ?? const [];
 

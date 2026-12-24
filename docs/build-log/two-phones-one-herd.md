@@ -84,6 +84,5 @@ Not tried on real phones, nor with the real online service.
 
 ## Still open
 
-- Under Done on the Work page, a move that two phones disagree on can say "from" with the camp the other person chose. The group's own history and the news say it right.
 - Try it with two real phones and the real online service.
 - A new colour of tag, a new name and changes in the medicine list are not told as news. They seemed too small.

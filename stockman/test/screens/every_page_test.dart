@@ -64,4 +64,44 @@ void main() {
       });
     }
   }
+
+  /// Anna and Ben put Group 2 in different camps. These pages then get rows that are not there otherwise.
+  const whileTheyDisagree = {
+    'work': ['Work'],
+    'farm': ['Farm'],
+    'group': ['Farm', 'Group 2'],
+    'question': ['Work', 'Where is Group 2?'],
+    'animal': ['Herd', '0017'],
+  };
+  for (final (width, height, text) in phones) {
+    testWidgets('the pages fit while two phones disagree, $width by $height with letters $text', (
+      tester,
+    ) async {
+      onPhone(tester, width: width, height: height, text: text);
+      final (anna, ben) = await farmOfTwo(tester, profile: Profile.foreman);
+      for (final (phone, camp) in [(anna, 'River'), (ben, 'Ridge')]) {
+        phone.service.noSignal = true;
+        await phone.pickUp(tester);
+        for (final step in ['Farm', 'Group 2', 'Move', camp, 'Move Group 2 to $camp']) {
+          await tapOn(tester, step);
+        }
+      }
+      for (final phone in [anna, ben]) {
+        phone.service.noSignal = false;
+        await phone.pickUp(tester);
+        for (var i = 0; i < 3; i++) {
+          await tester.pump(const Duration(seconds: 16));
+          await tester.pumpAndSettle();
+        }
+      }
+      for (final MapEntry(key: name, value: way) in whileTheyDisagree.entries) {
+        await ben.pickUp(tester);
+        for (final step in way) {
+          await tapOn(tester, step);
+        }
+        expect(tester.takeException(), isNull, reason: name);
+        await savePicture(tester, 'disagree-$name-${width.round()}-$text');
+      }
+    });
+  }
 }

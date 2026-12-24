@@ -34,7 +34,7 @@ const _seen = 'news-seen';
 const _only = 'only';
 
 /// What someone did in the app and not on the farm.
-const _aboutTheApp = {_seen, 'feedback-asked'};
+const _aboutTheApp = {_seen, 'feedback-asked', 'set-up-hidden'};
 
 /// Too small to tell. An app that doesn't know a new kind of record does show it.
 const _small = {

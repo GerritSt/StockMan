@@ -101,6 +101,47 @@ void main() {
     expect(find.text('You were taken off Sample Farm'), findsOneWidget);
     expect(find.text('Work'), findsNothing);
   });
+
+  testWidgets('two people move one group to two camps, and one of them says which it is', (tester) async {
+    onPhone(tester);
+    final (anna, ben) = await farmOfTwo(tester, profile: Profile.foreman);
+    for (final (phone, camp) in [(ben, 'Ridge'), (anna, 'River')]) {
+      phone.service.noSignal = true;
+      await phone.pickUp(tester);
+      await tapOn(tester, 'Farm');
+      await tapOn(tester, 'Group 2');
+      await tapOn(tester, 'Move');
+      await tapOn(tester, camp);
+      await tapOn(tester, 'Move Group 2 to $camp');
+    }
+
+    // Both get signal, and both are asked. Nothing was thrown away.
+    for (final phone in [ben, anna, ben]) {
+      phone.service.noSignal = false;
+      await phone.pickUp(tester);
+      await waitForSignal(tester);
+      await tapOn(tester, 'Work');
+      if (phone == anna) expect(find.text('Where is Group 2?'), findsOneWidget);
+    }
+    expect(find.text('Where is Group 2?'), findsOneWidget);
+    // Each moved it from the camp where they last knew it, not from the camp of the other.
+    expect(find.textContaining('from Valley'), findsNWidgets(2));
+    await tapOn(tester, 'Where is Group 2?');
+    await tapOn(tester, 'Ridge');
+    await tapOn(tester, 'Save the answer');
+    expect(find.text('Where is Group 2?'), findsNothing);
+    final his = _told(openFarm(tester).farm);
+
+    // Anna sees his answer, also after her app was closed.
+    await anna.pickUp(tester);
+    await waitForSignal(tester);
+    await anna.pickUp(tester);
+    await tapOn(tester, 'Work');
+    expect(find.text('Where is Group 2?'), findsNothing);
+    final farm = openFarm(tester).farm;
+    expect(_told(farm), his);
+    expect(farm.campName(farm.groups.firstWhere((group) => group.name == '2').camp), 'Ridge');
+  });
 }
 
 /// Everything a farm knows, so that two phones can be compared. A record that came twice shows too.

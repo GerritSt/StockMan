@@ -21,10 +21,14 @@ import '../stand_ins.dart';
 const _me = FarmOnPhone(farm: 'farm', person: 'anna', device: 'phone-a');
 
 /// Opens the app on a farm that is on the phone already. [fill] puts something in it first.
-Future<void> openApp(WidgetTester tester, {Future<void> Function(FarmBook book)? fill}) async {
+Future<void> openApp(
+  WidgetTester tester, {
+  Future<void> Function(FarmBook book)? fill,
+  bool sample = true,
+}) async {
   final files = MemoryFiles();
   final book = await openBook(await files.open(_me));
-  await book.startFarm(name: 'Sample Farm', personName: 'Anna', sample: true);
+  await book.startFarm(name: 'Sample Farm', personName: 'Anna', sample: sample);
   await fill?.call(book);
   final phone = testPhone(files: files);
   await files.remember(phone.account.user!.id, _me);
@@ -165,7 +169,7 @@ void main() {
 
   testWidgets('an empty farm says what comes first', (tester) async {
     onPhone(tester);
-    await openApp(tester);
+    await openApp(tester, sample: false);
     expect(find.text('No cattle yet'), findsOneWidget);
     expect(find.text('Groups and camps'), findsNothing);
     await savePicture(tester, 'look-and-pages-empty');
