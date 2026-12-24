@@ -7,7 +7,6 @@ import '../../farm/people.dart';
 import '../farm_scope.dart';
 import '../herd/add_cattle.dart';
 import '../herd/herd_page.dart';
-import '../herd/sort_cattle.dart';
 import '../look/choices.dart';
 import '../look/header.dart';
 import '../look/look.dart';
@@ -147,7 +146,7 @@ class _SetUp extends StatelessWidget {
             title: const Text('Put them in groups'),
             subtitle: const Text('If you work with groups'),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => openSortCattle(context),
+            onTap: () => openNewGroup(context),
           ),
       ],
     );
