@@ -14,7 +14,7 @@ outcome: The farmer invites someone with a code. Farmer, foreman and worker each
 contract: Fill the people page and joining with a code. Take what each profile may do from farm/people.dart only.
 acceptance: A farmer invites a worker, who types the code on another phone and sees the herd. The worker can start and work through a session and sees no way to add cattle, move a group or invite. A changed profile shows after the next contact. The last farmer cannot be removed.
 depends: 2026-12-23-sign-in-and-people 2026-12-24-share-between-phones
-owns: stockman/lib/screens/people/people_page.dart stockman/lib/screens/people/join_farm.dart stockman/lib/screens/app.dart stockman/test/screens/people/people_page_test.dart stockman/test/screens/people/join_farm_test.dart stockman/test/screens/profiles_test.dart docs/build-log/profiles-and-joining.md
+owns: stockman/lib/main.dart stockman/lib/screens/people/people_page.dart stockman/lib/screens/people/join_farm.dart stockman/lib/screens/app.dart stockman/test/screens/people/people_page_test.dart stockman/test/screens/people/join_farm_test.dart stockman/test/screens/profiles_test.dart docs/build-log/profiles-and-joining.md
 ---
 
 **Claim it only when the board says AVAILABLE.**
@@ -31,6 +31,7 @@ owns: stockman/lib/screens/people/people_page.dart stockman/lib/screens/people/j
 
 **Build.**
 
+- The Supabase version of the service in `main.dart`, so that the app really shares.
 - Inviting: pick a profile, show the code, and see who is on the farm.
 - Joining with a code, right after creating an account or later from the profile.
 - Which pages each profile gets and in which order, as drawn. Each page already hides its own buttons.

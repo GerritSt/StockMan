@@ -65,7 +65,7 @@ The old app leaves the project first. The new one is in `stockman/lib`, one fold
 
 **`may(profile, action)` in `farm/people.dart`** holds the [profiles table](../../../architecture/sharing.md#profiles) and is the only place for it. Screens ask it what to show.
 
-**Each screen has one way in,** a function such as `openAnimal(context, animalId)`, and gets the farm from `FarmScope.of(context)`. The slice makes all of them, with a plain page behind those that are not built yet. So a screen can be built before the one it opens.
+**Each screen has one way in,** a function such as `openAnimal(context, animalId)`, and gets the farm from `FarmScope.of(context)`. What the app needs from the phone and the internet comes from `AppScope.of(context).phone`. The slice makes nearly all of them, with a plain page behind those that are not built yet. So a screen can be built before the one it opens.
 
 **Behind an interface,** with a stand-in for tests: the storage, the account, the online service, the clock and the maker of IDs.
 
@@ -123,8 +123,8 @@ The older app's online tables are not touched. The service gets one file for a n
 
 | Package | Why | Version |
 | --- | --- | --- |
-| `pdf` | Draws the printed page | 3.12.0 |
-| `printing` | Opens the phone's own print window | 5.14.3, because later ones need a newer Flutter than 3.32.8 |
+| `pdf` | Draws the printed page | 3.11.3, because later ones need a newer Flutter than 3.32.8 |
+| `printing` | Opens the phone's own print window | 5.14.3 |
 
 Word needs no package. It is a zip of XML like the Excel file, made with `archive`. The app's version becomes `1.0.0+4`, because a phone refuses a lower number. Records of the old Demo are not read. They are invented.
 

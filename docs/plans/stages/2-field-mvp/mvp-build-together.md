@@ -106,7 +106,7 @@ flowchart LR
 3. **Read.** The task, [how the code is laid out](../../../../stockman/README.md) and the [code design](mvp-code-design.md). Open the screens it names. From task 4 on, read the first slice's code before writing any, and write yours the same way.
 4. **Say it back.** Add `Understanding:` to the task in your own words, before any code.
 5. **Build** only the files the task owns. Push your branch often with a `Progress:` line, so that others can see you are busy.
-6. **Prove it.** Run the task's tests and the whole app's tests. For screens, make pictures at 360 pixels and lay them beside the design.
+6. **Prove it.** Run the task's tests and the whole app's tests. For screens, make pictures at 360 pixels with `savePicture` in `stockman/test/pictures.dart`, look at them beside the design, and put them in the build log.
 7. **Write it down.** Fill `docs/build-log/<task>.md` as the [build log](../../../build-log/README.md) shows. Add `Evidence:` and `Next:` to the task, set `status: done`, add `done: YYYY-MM-DD` and `actual: <hours you worked>` to its header, and run `node tools/team.mjs ready`.
 8. **Bring it in.** Merge the latest `feature/ignus-version` into your branch, run the tests again and push your branch. When its checks on GitHub are green, push to `feature/ignus-version`, run `node tools/team.mjs log TASK_ID` and delete your branch.
 
@@ -136,6 +136,7 @@ He asked for code that is "easy for me to understand therefore modular and in go
 
 - **Flutter 3.32.8** is what GitHub uses. A cloud machine can download it from `storage.googleapis.com`.
 - **An Android file can't be made on every cloud machine.** GitHub builds one on `feature/ignus-version` when the packages or Android files change. The file for Ignus is made on Gerrit's laptop.
+- **Tests of screens** use `testPhone()` and `MemoryFiles` from `stockman/test/stand_ins.dart`. If your task needs another stand-in, put it beside your own tests.
 - **Only invented cattle, names and emails** in code, tests, pictures and logs. No keys.
 
 ## What only Gerrit can do

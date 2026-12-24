@@ -41,7 +41,7 @@ Each choice with its reason.
 What is missing, or "Nothing".
 ```
 
-Pictures of screens go in `docs/build-log/pictures/` in the page of that task.
+Pictures of screens go in `docs/build-log/pictures/`, and their name starts with the task, such as `farm-record-herd.png`. `savePicture` in `stockman/test/pictures.dart` makes them.
 
 ## Finished
 
