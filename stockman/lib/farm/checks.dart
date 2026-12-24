@@ -34,6 +34,11 @@ const _weightLimits = [
   (days: null, withTen: 0.49, withFewer: 0.49),
 ];
 
+/// A first weight above this must be typed twice, in grams. There is nothing to compare it with yet, and an
+/// extra digit would spoil the check on the next weight too. This number is a suggestion that was not
+/// checked on real herds.
+const _heaviestFirst = 1500000;
+
 /// How many animals before this one show how the group did since last time.
 const _animalsBefore = 10;
 
@@ -74,13 +79,13 @@ List<Check> checkTag(Farm farm, String tag) {
 
 String _plain(String tag) => tag.toUpperCase().replaceFirst(RegExp('^0+'), '');
 
-/// Gives `last`, the last weight in grams, `on`, its day, and `today`.
+/// Gives `last`, the last weight in grams, `on`, its day, and `today`. For a first weight it gives no facts.
 ///
 /// What is expected is the last weight, moved by what the ten animals before this one gained or lost. The
 /// middle one of those ten counts, so that one wrong weight can't pull it.
 Check? _unusualWeight(Farm farm, Session session, String animal, int grams) {
   final last = _weightBefore(farm, session, animal);
-  if (last == null) return null;
+  if (last == null) return grams > _heaviestFirst ? const Check(Looks.unusualWeight, typeAgain: true) : null;
   final row = _row(last, session);
   final changes = <double>[];
   for (final other in _weighedBefore(farm, session, animal)) {

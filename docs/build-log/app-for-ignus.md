@@ -48,5 +48,5 @@ These tests read almost like a story, so they are a good way to see what the app
 
 ## Still open
 
-- **A first weight that can't be right.** An animal without an earlier weight can get 4120 kg without a warning, because the check compares with an earlier weight. I suggest asking for it twice above 1500 kg. This needs Gerrit's yes.
+- **A first weight above 1500 kg has to be typed twice.** An animal without an earlier weight could get 4120 kg without a warning, because the check compares with an earlier weight. The 1500 kg is a suggestion that was not checked on real herds, and Gerrit has not answered it yet. The [code design](../plans/stages/2-field-mvp/mvp-code-design.md) still says there is no check. The number stands in one place, `_heaviestFirst` in `stockman/lib/farm/checks.dart`.
 - What only Gerrit can do is in [What Gerrit does before 4 January](../plans/stages/2-field-mvp/before-4-january.md).

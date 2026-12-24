@@ -7,6 +7,7 @@ String checkWords(Check check) {
   final facts = check.facts;
   String day() => dayWords(Day(facts['on'] as String), today: Day(facts['today'] as String));
   return switch (check.about) {
+    Looks.unusualWeight when facts.isEmpty => 'That is very heavy. Read the scale again.',
     Looks.unusualWeight => 'Far from ${_number(facts['last'])} kg. Read the scale again.',
     Looks.doseForAnimal when facts.isEmpty => 'No weight yet to work out the dose. Read the label.',
     Looks.doseForAnimal =>

@@ -57,9 +57,12 @@ void main() {
   );
 
   group('an unusual weight', () {
-    test('the first weight of an animal is never unusual', () async {
+    test('a first weight is typed twice only when it is very heavy', () async {
       final id = await weighed({}, finish: false);
-      expect(checkWeight(id, '20', 900), isEmpty);
+      expect(checkWeight(id, '20', 1500), isEmpty);
+      final check = checkWeight(id, '20', 1500.5).single;
+      expect((check.about, check.typeAgain), (Looks.unusualWeight, true));
+      expect(checkWords(check), 'That is very heavy. Read the scale again.');
     });
 
     // The agreed limits, each tried just inside and just outside, up and down.
