@@ -36,7 +36,7 @@ With many cattle the headings stand again on every page. These are 100 cattle in
 
 ## How it was tested
 
-All 252 tests of the app pass on the computer. 21 of them are new. Among those:
+All 278 tests of the app pass on the computer. 22 of them are new. One more test needs the online service and is skipped here. Among those:
 
 - The rehearsal with 0017 and 17 from the design brief, with the same weights, dose, skip and reason in all three files. 0017 keeps its zeros in Excel.
 - 100 cattle over several pages, and 1,000 cattle.
