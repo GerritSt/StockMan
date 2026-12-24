@@ -79,7 +79,7 @@ void main() {
     await tester.tap(find.byTooltip('More'));
     await tester.pumpAndSettle();
     await tap(tester, 'Excel', shows: find.text('Excel file saved'));
-    final zip = ZipDecoder().decodeBytes(saved['stockman-2027-01-04.xlsx']!);
+    final zip = ZipDecoder().decodeBytes(saved['Group 1, 4 January 2027.xlsx']!);
     final sheet = utf8.decode(zip.findFile('xl/worksheets/sheet1.xml')!.content);
     expect('348.5'.allMatches(sheet), hasLength(1));
     expect(sheet, contains('>0017<'));
