@@ -14,7 +14,7 @@ outcome: A person registers with email and password, signs in once, and starts w
 contract: Fill the account with its Supabase version, the start page, the account pages, the first minutes and the profile. Only account/ talks to the sign-in service.
 acceptance: A new person registers, tries the sample farm and later starts their own. The two farms stay apart. After closing, the app opens without signal, also when the sign-in has expired. After signing out, another account does not see the farm. Their name stands on what they record.
 depends: 2026-12-23-farm-record 2026-12-23-look-and-pages
-owns: stockman/lib/account/account.dart stockman/lib/account/supabase_account.dart stockman/lib/screens/start/start_page.dart stockman/lib/screens/start/account_pages.dart stockman/lib/screens/start/first_minutes.dart stockman/lib/screens/people/profile_page.dart stockman/test/account/account_test.dart stockman/test/screens/start/start_page_test.dart stockman/test/screens/start/account_pages_test.dart stockman/test/screens/start/first_minutes_test.dart stockman/test/screens/people/profile_page_test.dart docs/build-log/sign-in-and-people.md
+owns: stockman/lib/account/account.dart stockman/lib/account/supabase_account.dart stockman/lib/screens/start/start_page.dart stockman/lib/screens/start/account_pages.dart stockman/lib/screens/start/first_minutes.dart stockman/lib/screens/people/profile_page.dart stockman/test/account/account_test.dart stockman/test/screens/start/start_page_test.dart stockman/test/screens/start/account_pages_test.dart stockman/test/screens/start/first_minutes_test.dart stockman/test/screens/people/profile_page_test.dart stockman/test/account/stand_in_account.dart stockman/lib/main.dart docs/build-log/sign-in-and-people.md
 ---
 
 **Claim it only when the board says AVAILABLE.**
@@ -40,7 +40,7 @@ owns: stockman/lib/account/account.dart stockman/lib/account/supabase_account.da
 
 **Fixed.** Signal is needed once. After that nothing about signing in stands between a person and their farm.
 
-**You decide.** How the pages are built and how the last sign-in is kept on the phone. Write down in the build log what you chose and why.
+**You decide.** How the pages are built and how the last sign-in is kept on the phone. `OnePerson` goes away. Write down in the build log what you chose and why.
 
 **Failure to prevent.** Someone shut out of their own farm at the kraal because there is no signal.
 

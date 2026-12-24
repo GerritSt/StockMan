@@ -10,8 +10,7 @@
       "flutterMode": "debug",
       "toolArgs": [
         "--flavor",
-        "development",
-        "--dart-define-from-file=.env"
+        "development"
       ]
     },
     {
@@ -23,8 +22,7 @@
       "flutterMode": "debug",
       "toolArgs": [
         "--flavor",
-        "demo",
-        "--dart-define-from-file=.env"
+        "demo"
       ]
     }
   ]

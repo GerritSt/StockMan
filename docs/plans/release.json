@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "phase": "build",
   "goal": "On 4 January 2027 Ignus and a second person work through one small farm day on their own Android phones, on one herd of invented cattle, and nothing saved is lost or wrong.",
-  "decision": "Gerrit, 24 December 2026, 12:56 in South Africa: \"Ok my review is done, I don't understand enough of the architecture to realise if it good or not. I just want code that is easy for me to understand therefore modular and in good structure. Then you can start with the tasks. [...] Then you can start with the building. I am going afk now so you can coordinate and build as long as you like. Please just document propperly so that I can see what was done.\" This covers building the listed tasks. He did not speak about bringing app code into development, so it gathers on feature/ignus-version until he says yes to that.",
-  "approved": "f3dae7f682ab42c45923a9b1e67b0ef4ce9aeb92",
+  "decision": "Gerrit, 24 December 2026, 12:56 in South Africa: \"Ok my review is done, I don't understand enough of the architecture to realise if it good or not. I just want code that is easy for me to understand therefore modular and in good structure. Then you can start with the tasks. [...] Then you can start with the building. I am going afk now so you can coordinate and build as long as you like. Please just document propperly so that I can see what was done.\" This covers building the listed tasks. He did not speak about bringing app code into development, so it gathers on feature/ignus-version until he says yes to that. On the same day the release lead fitted file names in the open tasks and the version of the pdf package to the first slice. Nothing in scope, design or checks changed.",
+  "approved": "2a61e749fc4aafc6e1ded9a75577bef6a689a148",
   "codeDesign": "docs/plans/stages/2-field-mvp/mvp-code-design.md",
   "questions": [],
   "checks": [

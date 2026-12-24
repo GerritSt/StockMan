@@ -39,4 +39,5 @@ node_modules/
 *.png
 # Screenshots of design rounds are kept
 !docs/design/mockups/**/*.png
+!docs/build-log/pictures/*.png
 GUIs/
