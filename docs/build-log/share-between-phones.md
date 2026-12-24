@@ -30,7 +30,7 @@ In `stockman/lib/`:
 
 ## How it was tested
 
-24 new tests on the computer, all passed, together with all the older ones. Among them:
+27 new tests on the computer, all passed, together with all the older ones. Among them:
 
 - Two phones work without signal and come back, Anna first or Ben first, with and without lost replies. Both then show the same farm, with every record once.
 - 100 random stories in which signal and replies drop, the phone is full, and the app is closed in the middle of sending.
