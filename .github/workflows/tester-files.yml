@@ -6,7 +6,7 @@ name: Files for testers
 # another account has no secrets, so there it makes nothing.
 on:
   push:
-    branches: [development, 'test/**', 'fix/tester-files-trial']
+    branches: [development, 'test/**']
 permissions:
   contents: read
 concurrency:
