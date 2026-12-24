@@ -3,7 +3,7 @@ title: Estimating an animal's weight
 summary: What StockMan could estimate, how close it would be, and where that helps a farmer.
 status: draft
 share: false
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # Estimating an animal's weight
@@ -77,6 +77,19 @@ Each limit is set so that 3 of every 100 correct weights are interrupted. Mixed 
 - **The check helps and never proves a weight.** Confirming the tag still matters more, above all when the animals look alike.
 - **One fixed limit will not do.** The limit has to widen with the time since the last weighing. In [an earlier trial](../../design-lab/weight-estimates/trial.py) on similar animals, the 5% and 12% bands in the [weight recheck proposal](https://github.com/GerritSt/StockMan/blob/docs/design-weight-recheck/docs/research/recording-errors.md#testing-a-weight-prediction) interrupted 24–37% of correct entries at 60 days when used with the animal's own trend.
 - **If the whole group jumps by 15%,** suspect the scale, the units or the list before the animals.
+
+### A simple rule for the first version
+
+Added on 24 December 2026. [This trial](../../design-lab/weight-estimates/simple_rule.py) asks how often a fixed limit of 12% would stop a **correct** weight, on the same invented herds of growing animals.
+
+| Expected weight | 30 days since last weighing | 60 days | 120 days |
+| --- | --- | --- | --- |
+| Last weight plus the animal's own gain between its last two | 23% | 31% | 47% |
+| Last weight only | 11% | 31% | 61% |
+| **Last weight, moved by the middle change of the 10 animals before it** | **4%** | **12%** | **30%** |
+| Limit that would stop 3 in 100 with the last rule | 13% | 17% | 26% |
+
+All three caught about three in four swapped digits, so the simplest gain is fewer false stops. **Proposed:** use the last rule, with a limit of 12% up to 30 days, 17% up to 60 and 26% up to 120. After that, say nothing about small differences. Until ten animals are weighed there is only the last weight, which needs 17%, 27% and 49%. Gerrit said yes to typing a weight twice when it is more than 12% from expected. The wider limits after 30 days are a proposal.
 
 **Limits of these trials.** The results follow from the assumptions, so they rank the methods and say little about one farm. Adult weights, sex differences and how far a farm departs from the averages are guesses. The group step used all the other animals weighed that day. Early in a session there are only a few, so the first animals get a wider range. Earlier weights are assumed correct. Pregnancy, calving, illness and a change of camp are left out. A cow's weight depends heavily on the first two, so start with growing animals.
 
