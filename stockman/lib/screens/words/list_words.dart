@@ -80,6 +80,10 @@ String questionLine(ListQuestion question) {
 
 /// The answers to pick from: what is kept, what the farmer reads, and what it means.
 List<({String says, String title, String line})> answersTo(ListQuestion question) => switch (question.about) {
+  Asks.struck when question.rows.length == 1 => const [
+    (says: Says.leaveOut, title: 'It is gone', line: 'Leave it out'),
+    (says: Says.load, title: 'It is still here', line: 'Load it'),
+  ],
   Asks.struck => const [
     (says: Says.leaveOut, title: 'They are gone', line: 'Leave them out'),
     (says: Says.load, title: 'They are still here', line: 'Load them'),

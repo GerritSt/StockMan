@@ -14,6 +14,7 @@ flowchart LR
   screens --> farm["farm/ the rules and the diary"]
   farm --> storage["storage/ on the phone"]
   storage --> sharing["sharing/ to the other phone"]
+  input["input/ a farmer's Excel file"] --> farm
   farm --> output["output/ Excel, Word, print"]
 ```
 
@@ -27,6 +28,8 @@ flowchart LR
 | `lib/storage/` | The diary on the phone | Almost never |
 | `lib/sharing/` | The post between two phones | When phones send and fetch |
 | `lib/account/` | The front door | Registering and signing in |
+| `lib/input/` | The post tray | Which files of a farmer the app can open |
+| `lib/farm/list/` | How a farmer's own list is read | A heading that the app doesn't know yet, or what it asks about a row |
 | `lib/output/` | The paperwork | How Excel, Word or the printed page looks |
 | `test/` | The proof. It has the same folders. | Together with what it tests |
 

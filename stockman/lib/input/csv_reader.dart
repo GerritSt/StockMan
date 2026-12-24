@@ -14,7 +14,7 @@ List<ListRow> csvRows(List<int> bytes) {
   final rows = <ListRow>[];
   var cells = <String>[], cell = StringBuffer(), quoted = false, number = said == null ? 1 : 2;
   void endRow() {
-    cells.add('$cell'.trim());
+    cells.add(oneLine('$cell'));
     cell = StringBuffer();
     final row = ListRow(number++, cells);
     if (!row.isEmpty) rows.add(row);
@@ -36,7 +36,7 @@ List<ListRow> csvRows(List<int> bytes) {
       cell = StringBuffer();
       quoted = true;
     } else if (letter == sign) {
-      cells.add('$cell'.trim());
+      cells.add(oneLine('$cell'));
       cell = StringBuffer();
     } else if (letter == '\n' || letter == '\r') {
       if (letter == '\r' && at + 1 < text.length && text[at + 1] == '\n') at++;

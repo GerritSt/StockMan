@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/farm.dart';
+import '../../farm/list/list_animal.dart';
 import '../../farm/list/loads.dart';
 import '../../farm/record.dart';
 import '../farm_scope.dart';
@@ -40,10 +41,11 @@ class AnimalFacts extends StatelessWidget {
 
 /// Each with its name, such as Mother and 0042.
 List<(String, String)> factsOf(Farm farm, String animal) {
-  final born = farm.now(animal, What.born) as String?;
+  final born = farm.now(animal, What.born) as String?, details = {...farm.detailsOf(animal)};
+  final year = details.remove(Kept.born), unknown = details.remove(Kept.mother);
   return [
-    if (born != null) ('Born', bornWords(Day(born))),
-    if (motherWords(farm, animal) case final mother?) ('Mother', mother),
-    for (final MapEntry(key: name, :value) in farm.detailsOf(animal).entries) (name, value),
+    if (born != null) ('Born', bornWords(Day(born))) else if (year != null) ('Born', year),
+    if (motherWords(farm, animal) ?? unknown case final mother?) ('Mother', mother),
+    for (final MapEntry(key: name, :value) in details.entries) (name, value),
   ];
 }

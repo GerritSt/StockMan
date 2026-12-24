@@ -18,4 +18,6 @@ A farmer chooses an Excel or CSV file on the phone, says what each column is, se
 
 **Outside this task.** Old weights, changing cattle that are already in, PDF and photos, and every other job.
 
+**Built, and waiting for Gerrit's yes.** What was tested and decided is in the [build log](../docs/build-log/load-excel-list.md). A real phone and a real farmer's list still have to be tried.
+
 **Proof.** The quick start list in [how the field MVP is tested](../docs/plans/stages/2-field-mvp/field-mvp-testing.md): 100 invented cattle with double tags, an empty tag, 0017 and 17 and a row that can't be read, with Afrikaans and with English headings, loaded twice, taken back once, and after closing the app.

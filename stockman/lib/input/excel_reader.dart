@@ -145,7 +145,7 @@ class _SheetReader {
           value += more;
         case XmlEnd(name: 'c') when cell != null:
           final (pattern, crossed) = _styles.of(cell['s']);
-          final shown = _shown(cell['t'], value, text.take(), pattern).trim();
+          final shown = oneLine(_shown(cell['t'], value, text.take(), pattern));
           while (cells.length <= column) {
             cells.add('');
           }

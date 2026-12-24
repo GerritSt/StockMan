@@ -33,13 +33,15 @@ class _SheetTableState extends State<SheetTable> {
     super.dispose();
   }
 
-  /// Brings the column of the question into view, with a little of the one before it.
+  /// Brings the column of the question into view, with a little of the one before it. After the last
+  /// question the sheet starts at the tags again.
   void _follow(List<double> widths) {
     final draft = widget.draft, now = draft.question;
     if (now == _shown) return;
     _shown = now;
-    if (now == null) return;
-    final before = widths.take(draft.table.columns.indexOf(now)).fold(_numbers, (sum, width) => sum + width);
+    final before = now == null
+        ? 0.0
+        : widths.take(draft.table.columns.indexOf(now)).fold(_numbers, (sum, width) => sum + width);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!_sideways.hasClients) return;
       final to = min(max(before - 90, 0.0), _sideways.position.maxScrollExtent);

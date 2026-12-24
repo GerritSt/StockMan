@@ -266,6 +266,7 @@ void main() {
     await showHerd(tester, book);
     expect(find.text('5 without a group'), findsOneWidget);
     await tap(tester, find.text('Add cattle'));
+    await tap(tester, find.text('Type the tags'));
     expect(find.text('0 added'), findsOneWidget);
     await tap(tester, find.byType(BackButton));
     await tap(tester, find.text('Put in a group'));

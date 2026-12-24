@@ -33,6 +33,9 @@ class ListRow {
   bool get isEmpty => cells.every((cell) => cell.isEmpty);
 }
 
+/// The text of a cell on one line, without the spaces around it. A farmer can press Enter inside a cell.
+String oneLine(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
+
 /// Why a file can't be read. The sentence for the farmer is in `screens/words/`.
 enum ListProblem implements Exception {
   pdf,

@@ -20,10 +20,9 @@ FarmList readList(String name, List<int> bytes) {
   if (starts(const [0x50, 0x4B])) {
     try {
       sheets = excelSheets(bytes);
-    } on ListProblem {
-      rethrow;
     } catch (_) {
-      throw ListProblem.damaged;
+      // An Excel file that is cut off looks like any other file.
+      throw name.toLowerCase().endsWith('.xlsx') ? ListProblem.damaged : ListProblem.otherKind;
     }
   } else {
     // A photo or another file that is not text has signs that no text has.
