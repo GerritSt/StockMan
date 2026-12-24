@@ -142,7 +142,8 @@ class FarmSharing {
     if (_stopped) return;
     _problem = problem;
     _failed = problem == null ? 0 : _failed + 1;
-    if (problem != ServiceProblem.noSignal) _lastContact = book.clock();
+    final answered = problem != ServiceProblem.noSignal && problem != ServiceProblem.notSignedIn;
+    if (answered) _lastContact = book.clock();
     // Someone who never got anything was never on the farm, so that is not a removal.
     _removed = _shared && problem == ServiceProblem.notOnFarm;
     _changes.add(state);
