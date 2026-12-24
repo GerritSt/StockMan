@@ -49,6 +49,7 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | --- | --- | --- |
 | [Add cattle by tag, and sort them](add-by-tag.md) | Type tag after tag and each one is an animal at once, with the breed in eight parts. Cattle without a group can be typed or ticked into one. | 2026-12-24 |
 | [Clear out the old app](clear-old-app.md) | The old app is gone from the project. Its safe way of saving and its Excel writer stay. | 2026-12-24 |
+| [Skip, correct and finish a session](correct-and-finish.md) | Skip a job, change a weight, take back a dose, finish with one reason for what is left, or throw a session away. | 2026-12-24 |
 | [Checks and report](farm-answers.md) | The app notices an odd weight or dose, sees when two phones disagree, and sums up a session once for Excel, Word and print. | 2026-12-24 |
 | [Farm record](farm-record.md) | Cattle, groups, camps, bottles, people and sessions are kept in one list on the phone, with a sample farm of 100 cattle. | 2026-12-24 |
 | [Farm service](farm-service.md) | The online part of a shared farm. It passes records between phones, only for the people on that farm. | 2026-12-24 |
