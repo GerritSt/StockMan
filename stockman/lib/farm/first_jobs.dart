@@ -1,8 +1,10 @@
 import 'farm.dart';
 import 'farm_book.dart';
+import 'groups.dart';
 import 'jobs/vaccinate.dart';
 import 'jobs/weigh.dart';
 import 'people.dart';
+import 'record.dart';
 import 'sessions.dart';
 
 /// The three small jobs for someone who tries the sample farm, and the question that comes after them.
@@ -46,4 +48,9 @@ extension FirstJobActions on FarmBook {
   /// This person opened the question what they think, so it does not come back. It is written down, because
   /// otherwise it would return each time the app opens.
   Future<void> askedWhatYouThink() => save(Act.recordWork, (_) => const Entry(_asked));
+}
+
+extension GroupToTry on Farm {
+  /// Group 2 of the sample farm, also after someone gave it another name.
+  Group? get groupToTry => groups.where((group) => changes(group.id, What.name).first.to == '2').firstOrNull;
 }
