@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/cattle.dart';
-import '../../farm/problems.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../look/ear_tag.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
-import '../words/problem_words.dart';
+import '../look/save_button.dart';
 import 'dose_sheet.dart';
 import 'session_table.dart';
-import 'signs.dart';
 
 /// What a search finds: first in this session, then in the rest of the herd.
 class FoundInSession extends StatelessWidget {
@@ -66,46 +64,19 @@ class FoundInSession extends StatelessWidget {
 Future<bool?> askToAdd(BuildContext context, String sessionId, Animal animal) => showSheet(
   context,
   title: 'Add ${tagWords(animal)} to this session?',
-  builder: (_) => _AddAnimal(sessionId, animal),
-);
-
-class _AddAnimal extends StatefulWidget {
-  const _AddAnimal(this.sessionId, this.animal);
-
-  final String sessionId;
-  final Animal animal;
-
-  @override
-  State<_AddAnimal> createState() => _AddAnimalState();
-}
-
-class _AddAnimalState extends State<_AddAnimal> {
-  bool _busy = false;
-  String? _problem;
-
-  Future<void> _add() async {
-    setState(() => _busy = true);
-    try {
-      await FarmScope.of(context).book.addToSession(widget.sessionId, widget.animal.id);
-      if (mounted) Navigator.of(context).pop(true);
-    } on FarmProblem catch (problem) {
-      if (!mounted) return;
-      setState(() {
-        _busy = false;
-        _problem = problemWords(problem);
-      });
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => Column(
+  builder: (sheet) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Text('It stays in its own group.', style: Look.plain),
       const SizedBox(height: 12),
-      if (_problem != null) WarningLine(_problem!),
-      FilledButton(onPressed: _busy ? null : _add, child: Text('Add ${tagWords(widget.animal)}')),
-      TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Not now')),
+      SaveButton(
+        'Add ${tagWords(animal)}',
+        onSave: () async {
+          await FarmScope.of(context).book.addToSession(sessionId, animal.id);
+          if (sheet.mounted) Navigator.of(sheet).pop(true);
+        },
+      ),
+      TextButton(onPressed: () => Navigator.of(sheet).pop(), child: const Text('Not now')),
     ],
-  );
-}
+  ),
+);

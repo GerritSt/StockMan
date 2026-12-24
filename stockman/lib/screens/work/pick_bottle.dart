@@ -2,14 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../../farm/jobs/job.dart';
 import '../../farm/medicine.dart';
-import '../../farm/problems.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
+import '../look/save_button.dart';
 import '../words/job_words.dart';
-import '../words/problem_words.dart';
 import 'bottle_form.dart';
-import 'signs.dart';
 
 /// Picks a product that was used before or adds one, and compares the bottle with the real one. Gives
 /// the copy that goes into each dose, or null.
@@ -54,8 +52,7 @@ class _BottlePopupState extends State<_BottlePopup> {
 
   /// Null until something is chosen. It starts with the list, when there is one.
   _Asks? _step;
-  bool _matches = false, _busy = false;
-  String? _problem;
+  bool _matches = false;
 
   List<TextEditingController> get _fields => [_name, _batch, _dose, _perKg, _youngest, _noSlaughter];
 
@@ -76,10 +73,7 @@ class _BottlePopupState extends State<_BottlePopup> {
   }
 
   /// After any change the bottle must be compared again.
-  void _changed() => setState(() {
-    _matches = false;
-    _problem = null;
-  });
+  void _changed() => setState(() => _matches = false);
 
   void _fill(Product? product) {
     final label = product?.label, bottle = product?.lastBottle;
@@ -138,32 +132,21 @@ class _BottlePopupState extends State<_BottlePopup> {
 
   /// A new product or a changed label is saved first, so that it is in the list next time.
   Future<void> _use(Bottle bottle) async {
-    if (_busy) return;
-    setState(() => _busy = true);
-    try {
-      var product = bottle.product;
-      if (_product == null || _step == _Asks.label) {
-        product = await FarmScope.of(
-          context,
-        ).book.saveProduct(id: _product?.id, name: bottle.name, label: bottle.label);
-      }
-      if (!mounted) return;
-      Navigator.of(context).pop(
-        Bottle(
-          product: product,
-          name: bottle.name,
-          batch: bottle.batch,
-          expires: bottle.expires,
-          label: bottle.label,
-        ),
-      );
-    } on FarmProblem catch (problem) {
-      if (!mounted) return;
-      setState(() {
-        _busy = false;
-        _problem = problemWords(problem);
-      });
+    var product = bottle.product;
+    if (_product == null || _step == _Asks.label) {
+      final book = FarmScope.of(context).book;
+      product = await book.saveProduct(id: _product?.id, name: bottle.name, label: bottle.label);
     }
+    if (!mounted) return;
+    Navigator.of(context).pop(
+      Bottle(
+        product: product,
+        name: bottle.name,
+        batch: bottle.batch,
+        expires: bottle.expires,
+        label: bottle.label,
+      ),
+    );
   }
 
   @override
@@ -198,15 +181,15 @@ class _BottlePopupState extends State<_BottlePopup> {
 
   Widget _useButton(String kind) {
     final bottle = _bottle();
-    return FilledButton(
-      onPressed: bottle == null || !_matches || _busy ? null : () => _use(bottle),
-      child: Text(
-        bottle == null
-            ? 'Fill in the $kind bottle'
-            : _matches
-            ? 'Use this bottle'
-            : 'Compare the bottle',
-      ),
+    return SaveButton(
+      // A new button after each change, so that it doesn't show an old problem.
+      key: ValueKey(_matches),
+      bottle == null
+          ? 'Fill in the $kind bottle'
+          : _matches
+          ? 'Use this bottle'
+          : 'Compare the bottle',
+      onSave: bottle != null && _matches ? () => _use(bottle) : null,
     );
   }
 
@@ -269,7 +252,6 @@ class _BottlePopupState extends State<_BottlePopup> {
           ],
           if (bottle != null)
             CompareBottle(bottle, matches: _matches, onTap: () => setState(() => _matches = !_matches)),
-          if (_problem != null) WarningLine(_problem!),
           if (step == _Asks.sameBottle)
             TextButton(
               onPressed: () {

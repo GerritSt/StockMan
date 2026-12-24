@@ -6,17 +6,16 @@ import '../../farm/groups.dart';
 import '../../farm/jobs/all_jobs.dart';
 import '../../farm/jobs/job.dart';
 import '../../farm/medicine.dart';
-import '../../farm/problems.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../look/header.dart';
 import '../look/look.dart';
+import '../look/save_button.dart';
 import '../words/count_words.dart';
 import '../words/day_words.dart';
 import '../words/group_words.dart';
 import '../words/job_words.dart';
-import '../words/problem_words.dart';
 import 'pick_bottle.dart';
 import 'session_page.dart';
 import 'signs.dart';
@@ -42,8 +41,6 @@ class _NewSessionState extends State<_NewSession> {
 
   /// The bottle for each job that needs one. Each was compared with the real one.
   final _bottles = <Job, Bottle>{};
-  String? _problem;
-  bool _busy = false;
 
   /// In the order in which they are done at the crush.
   List<Job> get _chosen => allJobs.where(_jobs.contains).toList();
@@ -51,28 +48,18 @@ class _NewSessionState extends State<_NewSession> {
   void _tick<T>(Set<T> all, T one) => setState(() => all.contains(one) ? all.remove(one) : all.add(one));
 
   Future<void> _start() async {
-    if (_busy) return;
-    setState(() => _busy = true);
-    try {
-      final id = await FarmScope.of(context).book.startSession(
-        groups: _groups.nonNulls.toList(),
-        withoutGroup: _groups.contains(null),
-        jobs: _chosen,
-        bottles: {
-          for (final job in _chosen)
-            if (job.needsBottle) job.id: _bottles[job]!,
-        },
-      );
-      if (!mounted) return;
-      Navigator.of(context).pop();
-      await openSession(context, id);
-    } on FarmProblem catch (problem) {
-      if (!mounted) return;
-      setState(() {
-        _busy = false;
-        _problem = problemWords(problem);
-      });
-    }
+    final id = await FarmScope.of(context).book.startSession(
+      groups: _groups.nonNulls.toList(),
+      withoutGroup: _groups.contains(null),
+      jobs: _chosen,
+      bottles: {
+        for (final job in _chosen)
+          if (job.needsBottle) job.id: _bottles[job]!,
+      },
+    );
+    if (!mounted) return;
+    Navigator.of(context).pop();
+    await openSession(context, id);
   }
 
   Future<void> _pick(Job job) async {
@@ -119,13 +106,11 @@ class _NewSessionState extends State<_NewSession> {
         mainAxisSize: MainAxisSize.min,
         children: [
           const DoubleLine(),
-          if (_problem != null)
-            Padding(padding: const EdgeInsets.only(top: 8), child: WarningLine(_problem!)),
           SafeArea(
             minimum: const EdgeInsets.fromLTRB(Look.boxSide, 9, Look.boxSide, 9),
-            child: FilledButton(
-              onPressed: missing != null || _busy ? null : _start,
-              child: Text(missing ?? 'Start with ${cattleWords(cattle)}'),
+            child: SaveButton(
+              missing ?? 'Start with ${cattleWords(cattle)}',
+              onSave: missing == null ? _start : null,
             ),
           ),
         ],
