@@ -32,7 +32,7 @@ class FormLine extends StatelessWidget {
           ),
       ],
     );
-    final large = MediaQuery.textScalerOf(context).scale(10) > 13;
+    final large = MediaQuery.textScalerOf(context).scale(10) >= 12.5;
     return Container(
       constraints: const BoxConstraints(minHeight: 60),
       decoration: const BoxDecoration(

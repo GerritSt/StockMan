@@ -41,7 +41,10 @@ class JobButtons extends StatelessWidget {
         for (final job in jobsFor(FarmScope.of(context), animal))
           OutlinedButton(
             onPressed: () => onPicked(job),
-            style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8)),
+            style: OutlinedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+              iconSize: 24,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               spacing: 3,

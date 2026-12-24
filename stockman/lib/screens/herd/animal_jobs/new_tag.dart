@@ -71,20 +71,11 @@ class _NewTagFormState extends State<NewTagForm> {
           FormLine(
             'New number',
             warning: tag.isEmpty ? null : _lookTwice(farm, tag),
-            child: Row(
-              spacing: 10,
-              children: [
-                tag.isEmpty
-                    ? TagOutline(colour: Look.quiet, width: 56, line: 2)
-                    : EarTag(tag: tag, colour: colour, width: 56),
-                Expanded(
-                  child: TagColours(
-                    {...farm.tagColours, colour}.where(tagColours.containsKey).toList(),
-                    picked: colour,
-                    onPicked: (picked) => setState(() => _colour = picked),
-                  ),
-                ),
-              ],
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: tag.isEmpty
+                  ? const TagOutline(colour: Look.quiet, width: 56, line: 2)
+                  : EarTag(tag: tag, colour: colour, width: 56),
             ),
           ),
           if (!_isFirst)
@@ -96,6 +87,14 @@ class _NewTagFormState extends State<NewTagForm> {
                 onPicked: (reason) => setState(() => _reason = reason),
               ),
             ),
+          FormLine(
+            'Colour',
+            child: TagColours(
+              {...farm.tagColours, colour}.where(tagColours.containsKey).toList(),
+              picked: colour,
+              onPicked: (picked) => setState(() => _colour = picked),
+            ),
+          ),
         ],
       );
     },

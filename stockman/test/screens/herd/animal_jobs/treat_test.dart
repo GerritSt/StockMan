@@ -4,7 +4,6 @@ import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/medicine.dart';
-import 'package:stockman/farm/record.dart';
 import 'package:stockman/farm/record_store.dart';
 import 'package:stockman/farm/sessions.dart';
 import 'package:stockman/farm/treatment.dart';
@@ -137,7 +136,7 @@ void main() {
     final book = await farmWithMedicine(MemoryStore());
     await openCard(tester, book, '18');
     await tapOn(tester, 'Treat');
-    await tapOn(tester, 'Other');
+    await tapOn(tester, find.text('Other').first);
     expect(isOff(tester, 'Type the problem'), isTrue);
     await fill(tester, 'What is wrong', 'Swollen jaw');
     await tapOn(tester, 'None');

@@ -26,6 +26,7 @@ Future<Record?> lastLook(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         animal,
+        const SizedBox(height: 6),
         for (final MapEntry(key: name, value: words) in rows.entries) _Row(name, words),
         const SizedBox(height: 10),
         for (final warning in warnings)

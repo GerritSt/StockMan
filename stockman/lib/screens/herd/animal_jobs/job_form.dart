@@ -146,7 +146,7 @@ class _TitleLine extends StatelessWidget {
           icon: const Icon(Icons.arrow_back),
           onPressed: onBack,
         ),
-        Expanded(child: Text(words, style: Look.heading)),
+        Expanded(child: Text(words, style: Look.heading.copyWith(fontSize: 18))),
       ],
     ),
   );
