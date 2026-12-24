@@ -73,6 +73,31 @@ String choiceWords(String job, Object choice) => switch (choice) {
   _ => '$choice',
 };
 
+/// What was recorded, inside a sentence that doesn't name the job, such as "312 kg", "condition 2" or
+/// "pregnant, due Jun 2027".
+String resultInside(Job job, Data data) => switch ((job.id, resultWords(job, data))) {
+  (_, null) => '${jobInside(job.id)} given',
+  ('ear-tag' || 'condition' || 'inspect', final words?) => '${jobInside(job.id)} ${_small(words)}',
+  ('pregnancy', final words?) => data['state'] == Pregnancy.unsure ? 'pregnancy unsure' : _small(words),
+  (_, final words?) => words,
+};
+
+/// OK stays OK.
+String _small(String words) => words.startsWith('OK') ? words : words[0].toLowerCase() + words.substring(1);
+
+/// The shortest words for the table of a session, and whether they ask to look again.
+(String, bool)? cellWords(Job job, Data data) => switch (data['state']) {
+  CheckEarTag.damaged || CheckEarTag.missing => (choiceWords(job.id, data['state']!), true),
+  Pregnancy.pregnant => ('Yes', false),
+  Pregnancy.notPregnant => ('No', false),
+  Pregnancy.unsure => ('Unsure', true),
+  Inspect.checkAgain => ('Check', true),
+  _ => switch (resultShort(job, data)) {
+    null => null,
+    final words => (words, false),
+  },
+};
+
 /// What a job is called inside a sentence, such as "Skip pregnancy check for 0017".
 String jobInside(String job) => switch (job) {
   'pregnancy' => 'pregnancy check',
