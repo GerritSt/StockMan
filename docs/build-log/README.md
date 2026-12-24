@@ -55,5 +55,6 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | [Weigh and vaccinate in one session](group-session.md) | Pick the groups, the jobs and the bottle on one page, and record a weight and a dose for each animal. | 2026-12-24 |
 | [Find any animal and see its history](herd-and-animal.md) | The herd is one list you can sort, search and filter. A tap on an animal opens its card with everything that happened to it. | 2026-12-24 |
 | [Look and three pages](look-and-pages.md) | The app now looks like the design you approved, with a Farm, a Work and a Herd page. Every later screen is made from the same parts. | 2026-12-24 |
+| [Excel, Word and print](session-files.md) | One session comes out as an Excel file, a Word file or a printed A4 page, and all three say the same. | 2026-12-24 |
 | [Share between phones](share-between-phones.md) | Two phones on one farm send each other what was recorded, also after hours without signal. | 2026-12-24 |
 | [Account and start](sign-in-and-people.md) | Someone makes an account once, picks the sample farm or their own, and after that the app opens without signal. | 2026-12-24 |
