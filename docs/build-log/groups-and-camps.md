@@ -35,11 +35,12 @@ All in `stockman/lib/screens/farm/`:
 - `move_group.dart` is the page that moves a group.
 - `new_group.dart` has the small sheets for a new group, a new camp and a new name.
 - `pick_camp.dart` and `pick_cattle.dart` are for choosing a camp and ticking cattle. Other pages can use them too.
+- `../look/page_bar.dart` draws the buttons at the bottom.
 - `group_history.dart` writes the lines under "Done".
 
 ## How it was tested
 
-All 446 tests that run on the computer passed. One more needs a local copy of the online service and was left out. 34 tests are for this part:
+All 469 tests that run on the computer passed. One more needs a local copy of the online service and was left out. 35 tests are for this part:
 
 - Group 2 is renamed and moved. Its cattle show the new name and camp in the herd list, and an older weight keeps its old camp.
 - Two animals stay behind in another group, and nothing is saved when the phone can't write.
@@ -64,7 +65,7 @@ Not tried on a phone yet.
 - **Dam and dam are the same name.** The app does not make a second one.
 - **Session is hidden while you have a session open,** the same as on the Work page. It is also hidden for an empty group.
 - **Removing a group asks once,** because it can't be undone.
-- **The Farm, Work and Herd buttons are not at the bottom of a group's page.** The design does show them there. The back arrow takes you back.
+- **Farm, Work and Herd stay at the bottom of a group's page,** as in the design. They were missing at first and were added the same day. A tap goes straight to that page. The herd list of one group has them too.
 - **One test of the herd list was changed.** It expected "Not built yet" behind New camp, and now it expects the real sheet.
 
 ## Still open

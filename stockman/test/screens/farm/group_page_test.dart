@@ -5,6 +5,7 @@ import 'package:stockman/farm/groups.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/sessions.dart';
 import 'package:stockman/screens/look/look.dart';
+import 'package:stockman/screens/look/page_bar.dart';
 
 import '../../pictures.dart';
 import '../app_test.dart' show button, designFarm, goTo, joinAsWorker, openApp;
@@ -82,6 +83,46 @@ void main() {
     await tapOn(tester, find.text('See the cattle'));
     expect(find.text('0011'), findsOneWidget);
     expect(find.text('0014'), findsNothing, reason: 'that one is in Group 1');
+  });
+
+  testWidgets('Farm, Work and Herd stay at the bottom, and a tap opens that page', (tester) async {
+    bool standsOut(String page) => tester
+        .widget<Semantics>(
+          find
+              .ancestor(
+                of: find.descendant(of: find.byType(PageBar), matching: find.text(page)),
+                matching: find.byWidgetPredicate(
+                  (one) => one is Semantics && one.properties.selected != null,
+                ),
+              )
+              .first,
+        )
+        .properties
+        .selected!;
+
+    await openGroup(tester, 'Group 2');
+    expect(standsOut('Farm'), isTrue);
+    await tapOn(tester, find.text('See the cattle'));
+    expect(standsOut('Herd'), isTrue, reason: 'this is a part of the herd list');
+
+    // Straight to that page, not to what was open on top of it.
+    await goTo(tester, 'Work');
+    expect(find.byTooltip('Back'), findsNothing);
+    expect(standsOut('Work'), isTrue);
+    await goTo(tester, 'Farm');
+    expect(find.text('See the cattle'), findsNothing);
+    expect(find.text('Group 2'), findsOneWidget);
+
+    // A group made from the herd lies on top of the herd.
+    await goTo(tester, 'Herd');
+    await tapOn(tester, find.byTooltip('Groups and camps'));
+    await tapOn(tester, find.text('New group'));
+    await tapOn(tester, button('Make Group 7'));
+    await tapOn(tester, find.text('Later'));
+    expect(find.text('Group 7'), findsOneWidget);
+    expect(standsOut('Herd'), isTrue);
+    await goTo(tester, 'Herd');
+    expect(find.text('78 cattle'), findsOneWidget);
   });
 
   testWidgets('a session starts with the cattle of this group', (tester) async {

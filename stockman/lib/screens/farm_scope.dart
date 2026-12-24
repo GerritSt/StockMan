@@ -54,13 +54,26 @@ class AppScope extends InheritedWidget {
   bool updateShouldNotify(AppScope old) => phone != old.phone;
 }
 
+/// The three pages of a farm, with their buttons at the bottom.
+enum MainPage { farm, work, herd }
+
 /// Every screen inside a farm reaches it through this, and is drawn again when something changes.
 class FarmScope extends InheritedWidget {
-  const FarmScope._({required this.book, required this.sharing, required int change, required super.child})
-    : _change = change;
+  const FarmScope._({
+    required this.book,
+    required this.sharing,
+    required this.page,
+    required this.showPage,
+    required int change,
+    required super.child,
+  }) : _change = change;
 
   final FarmBook book;
   final FarmSharing sharing;
+
+  /// The one of the three pages that is open, also while something lies on top of it.
+  final MainPage page;
+  final ValueChanged<MainPage> showPage;
   final int _change;
 
   Farm get farm => book.farm;
@@ -71,7 +84,7 @@ class FarmScope extends InheritedWidget {
   static FarmScope of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<FarmScope>()!;
 
   @override
-  bool updateShouldNotify(FarmScope old) => book != old.book || _change != old._change;
+  bool updateShouldNotify(FarmScope old) => book != old.book || page != old.page || _change != old._change;
 }
 
 /// Puts an open farm above all its screens.
@@ -88,6 +101,7 @@ class OpenFarm extends StatefulWidget {
 
 class _OpenFarmState extends State<OpenFarm> {
   late final StreamSubscription<Farm> _listening;
+  MainPage _page = MainPage.farm;
   int _change = 0;
 
   @override
@@ -103,6 +117,12 @@ class _OpenFarmState extends State<OpenFarm> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      FarmScope._(book: widget.book, sharing: widget.sharing, change: _change, child: widget.child);
+  Widget build(BuildContext context) => FarmScope._(
+    book: widget.book,
+    sharing: widget.sharing,
+    page: _page,
+    showPage: (page) => setState(() => _page = page),
+    change: _change,
+    child: widget.child,
+  );
 }
