@@ -35,11 +35,9 @@ flutter build bundle --debug
 
 PowerShell users can create the example after entering `stockman/` with `if (!(Test-Path .env)) { Copy-Item .env.example .env }`. The example uses a reserved invalid host. Tests require no backend. Analyzer errors and warnings fail the check. Informational lints are reported.
 
-For interactive use set SUPABASE_URL and SUPABASE_ANON_KEY in the local .env for an isolated development project. Set GOOGLE_WEB_CLIENT_ID for Google sign-in, configure the Android OAuth client for the application and signing certificate, then run `flutter run --flavor development` on Android. The Android ID is com.svd.stockman. Mobile settings are packaged with the app. Never put privileged credentials in them. The deployed database schema and policies still need [verification](docs/architecture/data-model.md).
+For interactive use set SUPABASE_URL and SUPABASE_ANON_KEY in the local .env for an isolated development project, then run `flutter run --flavor development --dart-define-from-file=.env` on Android. The Android ID is com.svd.stockman. These settings are built into the app. Never put privileged credentials in them. The online functions and their guide are in [supabase/](supabase/README.md).
 
-For Maps, provide STOCKMAN_MAPS_ANDROID_KEY to the Gradle process. On iOS set `STOCKMAN_MAPS_IOS_KEY = your-development-value` in the ignored `ios/Flutter/Maps.local.xcconfig` and build with Xcode on macOS. Restrict each key to its intended app and SDK. Without configuration, skip map flows. Check sign-in, map rendering and native permissions on real devices before field use.
-
-The login page uses a generic icon when local artwork is absent. [Branding instructions](stockman/assets/images/README.md). Original launcher artwork and production signing need separate release review. A debug asset bundle does not certify Android or iOS packaging.
+[Branding instructions](stockman/assets/images/README.md). Original launcher artwork and production signing need separate release review. A debug asset bundle does not certify Android or iOS packaging.
 
 ## Collaboration hub
 
@@ -55,7 +53,7 @@ The explicit command works on both platforms. The build regenerates task and sha
 
 Follow [the disposable exercises](design-lab/README.md). They require Python 3.10+ and Docker on Linux for the PostgreSQL step. CI runs them separately from Flutter. Never point test scripts at a persistent database. See [the transition checklist](docs/architecture/transition.md) for a separate metadata-only review.
 
-For herd changes start at [HerdWorkspace](https://github.com/GerritSt/StockMan/blob/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/lib/src/herd/herd_workspace.dart). Inject a [HerdRepository](https://github.com/GerritSt/StockMan/blob/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/lib/src/herd/herd_repository.dart) in tests. The legacy adapter still lists farms for a person. Keep scoped data separate across logins. Run the suite with duplicate tags, a late response, an empty location, a rejected read and a lost save receipt. Do not reuse a user ID as an account ID.
+Start any change to the app at [how the code is laid out](stockman/README.md). Test farm rules with duplicate tags, a failed save, a restart and a record from a newer app.
 
 ## Review evidence
 
