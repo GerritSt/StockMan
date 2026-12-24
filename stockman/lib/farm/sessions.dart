@@ -83,6 +83,9 @@ class Session {
   bool toDo(String animal, Job job) =>
       isFor(animal, job) && result(animal, job) == null && skip(animal, job) == null;
 
+  /// The jobs that are done for this kind of animal.
+  Iterable<Job> jobsOf(String animal) => jobs.where((job) => isFor(animal, job));
+
   /// How many animals still have this job to do.
   int left(Job job) => animals.where((animal) => toDo(animal, job)).length;
 
