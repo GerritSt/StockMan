@@ -12,6 +12,10 @@ Two additional users share the West animal. The [Linux pair test](sync/test/pair
 
 Run `python3 design-lab/weight-estimates/trial.py` from the root. It needs numpy. It compares [ways to estimate a weight](../docs/research/weight-estimates.md) on invented herds and plants typing mistakes. [combined.py](weight-estimates/combined.py) does the same for type, age, own growth and the group together. Each takes about 20 seconds and writes no files.
 
+## The farm record
+
+Run `node design-lab/farm-record/model.mjs` from the root. It checks the idea behind [the farm record](../docs/architecture/farm-record.md). Two pretend phones record without contact and must end the same. It also times opening a large farm. It takes a few seconds and writes no files.
+
 ## Farm access
 
 Run `bash design-lab/postgres/run.sh` from the repo root with Python 3.10+ and Docker on Linux. It starts an isolated PostgreSQL 16 container with no published ports, runs [the test script](postgres/verify.sql) as a transaction and discards the container. No host database URL is read. The job fails if any expected denial unexpectedly succeeds.

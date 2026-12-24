@@ -8,6 +8,8 @@ updated: 2026-12-23
 
 # Database architecture
 
+**Since 24 December 2026,** [the farm record](farm-record.md) is the proposed model on the phone and the source this database is filled from. The tables below guide reports, owners and access on the online side.
+
 ## What the client expects
 
 These names come from [models](../../stockman/lib/src/models) and [providers](../../stockman/lib/src/providers). They do not establish which constraints or access policies are deployed.

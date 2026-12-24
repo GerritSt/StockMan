@@ -1,0 +1,128 @@
+---
+title: How StockMan is built and what it keeps
+summary: The layers of the app, the farm record behind every screen, and how sharing fits later without a rebuild.
+status: draft
+share: true
+updated: 2026-12-24
+---
+
+# How StockMan is built and what it keeps
+
+**For Gerrit's review. Nothing here is decided or approved for building.** On 24 December 2026 he asked for the code architecture and data model to be designed after the screens. This page is that design. The [code design for Ignus's version](../plans/stages/2-field-mvp/mvp-code-design.md) says which part of it is built first.
+
+## The short answer
+
+**The app keeps one growing list of what happened on the farm, and works everything else out from it.** "0017 weighed 348.5 kg." "Group 2 moved to Hill." Nothing in the list is ever changed or removed. The herd, the groups, the history, the checks and the Excel file are all read from that list.
+
+This suits StockMan for three reasons. A mistake stays visible with its reason. Saving needs no signal. Two phones can later share a farm by swapping the records the other does not have.
+
+## The choices that are hard to change later
+
+| | Choice | Recommended | Because |
+| --- | --- | --- | --- |
+| 1 | What is the truth? | **The list of what happened.** Today's herd is worked out from it. | If only today's values are kept, history and the reason for a change are gone for good. |
+| 2 | Who does a record belong to? | **The farm.** An account is only a way in. | Ignus's family will share one herd. Records tied to a login would have to be moved. |
+| 3 | Who has the last word once phones share? | **The online service puts records in order and checks access.** Phones keep working without it. If two phones disagree, a person is asked. | Phone clocks differ, so no phone can decide what came first. |
+| 4 | Do we build on the older app's online tables? | **No. Start clean beside them** when sharing is built. | They tie a farm to one login and put a camp on each animal. Both are the opposite of what was agreed. |
+
+**Easy to change later,** so chosen for speed now: the records are saved in one file on the phone, not in a database. Changing that means reading the file once into the new place.
+
+## The layers
+
+Each layer only knows the one below it.
+
+```mermaid
+flowchart TD
+  S["Screens"] --> F["Farm rules and checks"]
+  F --> R["Farm record"]
+  R --> P["Phone storage"]
+  R -.->|"later"| O["Sharing"]
+  S --> A["Account"]
+  F --> X["Excel, Word, print"]
+```
+
+| Layer | Its one job | It never |
+| --- | --- | --- |
+| **Screens** `app/` | Show the farm and pass on what the farmer does | Saves anything itself or decides a rule |
+| **Farm rules** `farm/` | Decide what is allowed, and answer questions such as "who is in Group 2?" | Knows about buttons, files or the internet |
+| **Checks** `farm/checks.dart` | Look at what is typed and what the farm already knows, and return a short warning with its reason | Blocks work that already happened, or fills in a dose |
+| **Farm record** | Add one record to the list, whole or not at all | Changes or removes one |
+| **Phone storage** `store/` | Keep the list and the photos on the phone | Knows what a cow is |
+| **Account** `account/` | Register, sign in, stay signed in | Holds herd records |
+| **Output** `output/` | Turn a finished session into Excel, Word or a page | Works out results of its own |
+
+**The checks have one home on purpose.** Gerrit wants the app to react to what it knows about the animal. When every check is a small rule in one place, a new one reaches all screens, and each can be tested without a phone.
+
+## What every record carries
+
+| Part | Example | Why it is there from the first day |
+| --- | --- | --- |
+| Its own ID | A long random number | Sending it twice does no harm |
+| Farm, person | The farm and Ignus | Who did it stays true after someone leaves |
+| Phone, number on that phone | Phone A, record 212 | Shows if one is missing |
+| **Last shared record this phone had seen** | None yet | The only way to tell later whether two people worked without knowing of each other |
+| Day it happened, time it was saved | 3 January, saved 4 January 06:12 | Work written down a day later still lands on the right day |
+| Kind and version of the record | Weighed, version 1 | Old records stay readable after the app changes |
+| What was recorded | 0017, 348,500 g | |
+
+The fourth row costs almost nothing now and can't be added to old records afterwards.
+
+## What the farm knows
+
+| Thing | What is kept | Rules |
+| --- | --- | --- |
+| **Person** | Name, photo, link to the account | Records point to the person, not the name, so a name can be removed when an account is deleted. |
+| **Farm** | Name, and whether it is a sample | The sample farm is a farm of its own and is never shared or mixed with real cattle. |
+| **Camp** | Name | A place. |
+| **Group** | Number or own name, camp since a date | A lasting set of cattle. Only a group has a camp. |
+| **Animal** | Permanent ID, kind, birth date if known, breed, parents if known | The ID never changes. Breed is set once and can only be added where it was unknown. |
+| **Tag** | Number as text, colour, from and until | A label on the animal. 0017 and 17 differ. A new tag keeps the history. |
+| **Place in a group** | Group, from and until | One group at a time. History shows the group and camp of that day. |
+| **Product** | Name, what it is for, dose on the label, lowest age, waiting days | Typed once and picked afterwards. A changed label becomes a new version. |
+| **Bottle** | Product, batch, expiry | Compared with the real bottle before use. |
+| **Session** | Groups, cattle, jobs and bottles at the start | The list is fixed at the start. An animal can be added, never dropped silently. |
+| **Result** | Session, animal, job, value or reason for a skip | A dose keeps its own copy of the product, batch and label dose of that day. |
+| **Correction** | Which result, new value, reason | Both stay. A dose taken back counts as not given. |
+
+Weights are whole grams and shares of a breed are exact fractions, so nothing is lost by rounding.
+
+**Not settled yet: how a breed is written down.** Gerrit picked between three ways in [design round 16](../design/mockups/2026-12-24-third-review/README.md). This page is filled in when that is recorded. Each of the three can be kept as a main breed plus a list of parts with an optional share, so the choice does not change the layers.
+
+The later jobs add their own kinds of record in the same way: treated, born, bought, sold, died, missing, counted, dipped, new tag and reminder. None needs a change to the ones above.
+
+## Saving without signal
+
+1. The farmer taps Save. The rules check it.
+2. One line is added to the farm's file and the phone confirms that it is written.
+3. Only then does the screen say it is saved. If writing fails, what was typed stays on the screen.
+4. If the phone dies while writing, the half line is dropped at the next start. Everything before it stays.
+
+Opening the app reads the list once. After that the farm is in memory, so searching and tapping don't wait for the file. Photos are separate files, and the list only holds their name.
+
+**Android's automatic copy to a Google account is switched off** for this version. A restored copy on a second phone would look like the same phone twice. Our own backup comes with sharing.
+
+## How sharing fits later
+
+1. Each phone sends the records the online service does not have. A repeat is recognised by its ID.
+2. The service checks the person's access, gives each record the next number and stores it.
+3. Each phone fetches what is new and works the farm out again, with its own unsent records on top.
+4. If two phones changed the same thing without knowing of each other, both records stay and the app asks a person. The [cases](../plans/stages/2-field-mvp/field-mvp.md#when-two-phones-change-the-herd) are already designed.
+
+**Tried on a computer, 24 December 2026.** A [small model](../../design-lab/farm-record/model.mjs) let two phones work without signal and reconnect in both orders, also with lost replies. Nothing was lost or doubled, both phones ended the same, and the one real disagreement was asked. This tests the idea, not an app or a real network. The [earlier experiment](sync.md) did the same for weights with two simulated phones and a real database.
+
+| Farm in the model | Records | File | Opened on the computer in |
+| --- | --- | --- | --- |
+| 100 cattle, 5 years | 10,100 | 2.6 MB | About 0.04 s |
+| 1,000 cattle, 5 years | 101,000 | 26 MB | About 0.4 s |
+
+A phone is slower, by how much is not measured. One file is ample for Ignus's farm. A database is worth it when a big farm opens too slowly, or when sharing is built.
+
+**Profiles** for farmer, foreman and worker fit in two places: one rule that asks whether this person may do this, and separate pages in the screens layer. The records stay as they are.
+
+**The database behind it.** The [earlier database design](data-model.md) stays the guide for reports, owners and access on the online side. What changes is how it is filled: from the numbered records, so that it can always be rebuilt.
+
+## What this costs
+
+- More design now than a simple table of cattle, and a rule for each kind of record.
+- A mistake in an old record can't be wiped, only corrected. Deleting an account removes the person's name and closes the farm. What the law asks for beyond that must be checked before the Beta.
+- Records are not locked with their own key on the phone. Android's own protection applies. Decide on more before real farm data.

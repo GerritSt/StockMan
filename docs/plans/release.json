@@ -8,6 +8,7 @@
   "codeDesign": "docs/plans/stages/2-field-mvp/mvp-code-design.md",
   "questions": [
     "What does the next design round settle about login, first start, products, breeds, the profile page and the bottom pages? Needed by 27 December 2026.",
+    "Does Gerrit agree with the four choices in docs/architecture/farm-record.md?",
     "Will Gerrit set up the online project for accounts described in docs/plans/stages/2-field-mvp/mvp-build-plan.md?",
     "Does Gerrit say Build it for the version in docs/plans/stages/2-field-mvp/mvp-build-plan.md?"
   ],
@@ -50,7 +51,7 @@
     },
     {
       "id": "F10",
-      "check": "Two people each sign in with a PIN without signal, and the right name stands on every record."
+      "check": "A person registers and signs in once with email and password, then opens the app and works without signal. The right person stands on every record."
     }
   ],
   "work": [
