@@ -8,6 +8,8 @@ updated: 2026-12-24
 
 # Building Ignus's version with several agents
 
+**The tasks below may still change.** Gerrit wants to discuss [code that lasts](../../../architecture/lasting-code.md) first.
+
 **Building starts with Gerrit's "Build it".** The board shows whether it was given: until then it says DESIGN, and nobody claims anything. This page is all an agent needs to begin.
 
 ## Start an agent

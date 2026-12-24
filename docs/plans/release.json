@@ -7,7 +7,8 @@
   "approved": null,
   "codeDesign": "docs/plans/stages/2-field-mvp/mvp-code-design.md",
   "questions": [
-    "Does Gerrit say Build it for all seventeen tasks?"
+    "Which of the choices in docs/architecture/lasting-code.md does Gerrit agree to? The code design and the tasks change with them.",
+    "Does Gerrit say Build it, once the code and the tasks are settled?"
   ],
   "checks": [
     {
