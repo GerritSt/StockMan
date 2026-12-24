@@ -77,15 +77,23 @@ extension WholeGroupActions on FarmBook {
     ],
   );
 
-  /// Puts the animals that were too many in the group where they were counted, which solves that count.
+  /// Puts the animals that were too many in the group where they were counted, which solves that count. One
+  /// that was missing is found by that, also when it belongs to this group already.
   Future<Record> keepWhereCounted(String group, List<String> animals) => save(Act.changeHerd, (farm) {
     if (animals.isEmpty) throw FarmProblem.empty;
     if (![group, ...animals].every(farm.has)) throw FarmProblem.gone;
+    final moved = [
+      for (final animal in animals)
+        if (farm.now(animal, What.group) != group) animal,
+    ];
     return Entry(
-      'cattle-sorted',
+      // Nobody moved when they all belong here. They were only missing.
+      moved.isEmpty ? 'found' : 'cattle-sorted',
       about: [...animals, group],
       changes: [
-        for (final animal in animals) Change(animal, What.group, group),
+        for (final animal in moved) Change(animal, What.group, group),
+        for (final animal in animals)
+          if (farm.now(animal, What.missing) != null) Change(animal, What.missing, null),
         Change(group, What.count, null),
       ],
     );
