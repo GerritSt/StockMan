@@ -1,16 +1,18 @@
 ---
 title: Code that lasts
 summary: Weak spots in the first code design, and five choices that keep the app easy to extend and safe to change.
-status: draft
+status: living
 share: true
 updated: 2026-12-24
 ---
 
 # Code that lasts
 
-**A proposal, not agreed yet.** On 24 December 2026 Gerrit asked to discuss the code before any building, "to be certain that things will be done in a propper longgevity coding manner". What he agreed that morning stays: [one growing list of what happened](farm-record.md), a herd that belongs to the farm, and [a service that puts records in order](sharing.md). This page looks at what that design would make hard later. If Gerrit agrees, the [code design](../plans/stages/2-field-mvp/mvp-code-design.md) and the tasks are changed to match.
+**Decided on 24 December 2026.** Gerrit agreed to choices 2, 3, 4 and 5. For choice 1 he said "I don't understand this well enough and therefore you can do as you recommend", so our recommendation holds, as it does for the way the tasks are cut. His measure for all of it: "I just want code that is easy for me to understand therefore modular and in good structure." The result is in the [code design](../plans/stages/2-field-mvp/mvp-code-design.md) and, in plain words, in [how the code is laid out](../../stockman/README.md).
 
-## Weak spots
+He had asked to discuss the code before any building, "to be certain that things will be done in a propper longgevity coding manner". What he agreed that morning stays: [one growing list of what happened](farm-record.md), a herd that belongs to the farm, and [a service that puts records in order](sharing.md). This page looks at what that design would make hard later.
+
+## Weak spots in the first design
 
 | Weak spot | What would happen |
 | --- | --- |
@@ -60,11 +62,11 @@ The old pages leave the project before the new ones are built. The file on the p
 
 ## What it means for the tasks
 
-Also a proposal. Gerrit asked for "mostly execution tasks", with room for an agent's own intuition.
+Gerrit asked for "mostly execution tasks", with room for an agent's own intuition.
 
-- **The old app goes out, then one agent builds one working slice:** pick 0017, save a weight, reopen the app, find it and send the Excel file. Every layer then exists once with its tests. It takes the place of the [frame](../../tasks/2026-12-24-farm-frame.md) with empty files, and the others copy it.
+- **The old app goes out, then one agent builds one working slice:** pick 0017, save a weight, reopen the app, find it and send the Excel file. Every layer then exists once with its tests. It takes the place of a frame with empty files, and the others [copy it](../../tasks/2026-12-24-first-slice.md).
 - **Every task says three things:** what it gets from the architecture, what is fixed, and what the agent decides. Fixed are what is saved, the order of safety steps and what the farmer sees. The rest of the work inside its own files is the agent's.
-- **Eighteen tasks instead of seventeen,** about as much work as before: 77 units against 79. The longest chain grows from 29 to 30.
+- **Eighteen tasks instead of seventeen,** about as much work as before.
 
 ## Tried
 

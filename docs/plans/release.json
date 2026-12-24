@@ -2,14 +2,11 @@
   "stage": "mvp",
   "version": "1.0.0",
   "phase": "design",
-  "goal": "Proposed: on 4 January 2027 Ignus and a second person work through one small farm day on their own Android phones, on one herd of invented cattle, and nothing saved is lost or wrong.",
+  "goal": "On 4 January 2027 Ignus and a second person work through one small farm day on their own Android phones, on one herd of invented cattle, and nothing saved is lost or wrong.",
   "decision": null,
   "approved": null,
   "codeDesign": "docs/plans/stages/2-field-mvp/mvp-code-design.md",
-  "questions": [
-    "Which of the choices in docs/architecture/lasting-code.md does Gerrit agree to? The code design and the tasks change with them.",
-    "Does Gerrit say Build it, once the code and the tasks are settled?"
-  ],
+  "questions": [],
   "checks": [
     {
       "id": "F1",
@@ -74,7 +71,15 @@
   ],
   "work": [
     {
-      "task": "2026-12-24-farm-frame",
+      "task": "2026-12-24-clear-old-app",
+      "check": "F6"
+    },
+    {
+      "task": "2026-12-24-farm-service",
+      "check": "F12"
+    },
+    {
+      "task": "2026-12-24-first-slice",
       "check": "F6"
     },
     {
@@ -84,10 +89,6 @@
     {
       "task": "2026-12-23-look-and-pages",
       "check": "F8"
-    },
-    {
-      "task": "2026-12-24-farm-service",
-      "check": "F12"
     },
     {
       "task": "2026-12-23-group-session",

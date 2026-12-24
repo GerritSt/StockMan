@@ -12,7 +12,7 @@ updated: 2026-12-21
 
 ## What the app checks
 
-Reviewed [the ActivityBook](../../stockman/lib/src/features/activities/activity_book.dart) and [session screen](../../stockman/lib/src/features/activities/session_view.dart) at 7d296d1. Weights must be positive with at most three decimal places. Product and batch must be present. The vaccination button names the animal and requires an explicit tap. An existing result needs a correction reason and a matching predecessor. A valid-looking number can still be wrong. Neither a tap nor a photo proves that a treatment was given.
+Reviewed [the ActivityBook](https://github.com/GerritSt/StockMan/blob/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/lib/src/features/activities/activity_book.dart) and [session screen](https://github.com/GerritSt/StockMan/blob/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/lib/src/features/activities/session_view.dart) at 7d296d1. Weights must be positive with at most three decimal places. Product and batch must be present. The vaccination button names the animal and requires an explicit tap. An existing result needs a correction reason and a matching predecessor. A valid-looking number can still be wrong. Neither a tap nor a photo proves that a treatment was given.
 
 ## Start with one recorder and a prepared list
 

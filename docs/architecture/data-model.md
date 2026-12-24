@@ -12,12 +12,12 @@ updated: 2026-12-23
 
 ## What the client expects
 
-These names come from [models](../../stockman/lib/src/models) and [providers](../../stockman/lib/src/providers). They do not establish which constraints or access policies are deployed.
+These names come from [models](https://github.com/GerritSt/StockMan/tree/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/lib/src/models) and [providers](https://github.com/GerritSt/StockMan/tree/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/lib/src/providers). They do not establish which constraints or access policies are deployed.
 
 | Relation | Observed behaviour | Decision or risk |
 | --- | --- | --- |
 | farmers, farms, camps | Auth user ID identifies a farmer. Farms use farmer_id and camps use farm_id. | Separate membership from ownership if several people work together. |
-| cattle | ID, tag string, colour, sex, breed mix, dates, status, farm_id, camp_id and optional [group_name](../../stockman/lib/src/models/cattle_profile.dart). Creation adds location separately. | Keep leading zeros. Confirm tag reuse, transfers and uniqueness scope with farmers. Preserve history on moves. |
+| cattle | ID, tag string, colour, sex, breed mix, dates, status, farm_id, camp_id and optional [group_name](https://github.com/GerritSt/StockMan/blob/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/lib/src/models/cattle_profile.dart). Creation adds location separately. | Keep leading zeros. Confirm tag reuse, transfers and uniqueness scope with farmers. Preserve history on moves. |
 | weight_logs, treatment_logs | cattle_id and calendar date, plus kg or treatment and dosage | Date and value are insufficient for deduplication. Preserve separate observations. |
 | pregnancies, calvings | Status on the animal, pregnancy records, cow_id and optional calf_id | Reconcile status names and distinguish a calving outcome from a live calf. |
 | cattle_documents | Metadata and paths into cattle-documents. Profile photos use profile-images. | Check scoped reads, upload failures, orphan cleanup and signed link expiry. |
@@ -101,7 +101,7 @@ Keep ownership independent. A change of owner within the same register can leave
 
 Validate permission to link both animals. Reject self-links, the same parent in both roles and any path from the proposed parent back to the child through current parent links. Serialize edits to a business's pedigree during this check so concurrent edits cannot create a cycle. Check known dates for impossible chronology. An authorised correction supersedes the previous link with a reason and rechecks the whole path. Apply read permissions at every step, including reverse lookups and counts. An inaccessible relative must reveal no identity or further relationships.
 
-The cow in a [calving](../../stockman/lib/src/models/calving.dart) records who gave birth. Keep the outcome even without a registered calf. A confirmed link can cite the calving as evidence. Never automatically turn a pregnancy, a shared camp or a birth record into genetic parentage. See the [family walkthrough](mvp-review.md#follow-a-family).
+The cow in a [calving](https://github.com/GerritSt/StockMan/blob/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/lib/src/models/calving.dart) records who gave birth. Keep the outcome even without a registered calf. A confirmed link can cite the calving as evidence. Never automatically turn a pregnancy, a shared camp or a birth record into genetic parentage. See the [family walkthrough](mvp-review.md#follow-a-family).
 
 **Later extensions.** Store treatment details in typed rows linked to observations. Keep recorded schedules separate from completed work. Link pregnancy checks, calving outcomes and zero or more registered calves. Model purchases, births, sales and deaths as effective-dated lifecycle events.
 

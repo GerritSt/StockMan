@@ -10,7 +10,7 @@ A change of manager must preserve the register and authorship. A move between ca
 
 ## Evidence and options
 
-The [current herd repository](../../stockman/lib/src/herd/herd_repository.dart) reads farms through a user ID. The [local history](../../stockman/lib/src/features/activities/animal_history.dart) groups one user's results by farm and animal. Neither establishes who owns the cattle. One account per cattle owner would split a mixed herd into separate jobs. Treating the account holder as the owner of every animal would misstate stock totals.
+The [current herd repository](https://github.com/GerritSt/StockMan/blob/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/lib/src/herd/herd_repository.dart) reads farms through a user ID. The [local history](https://github.com/GerritSt/StockMan/blob/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/lib/src/features/activities/animal_history.dart) groups one user's results by farm and animal. Neither establishes who owns the cattle. One account per cattle owner would split a mixed herd into separate jobs. Treating the account holder as the owner of every animal would misstate stock totals.
 
 ## Proposed first release
 

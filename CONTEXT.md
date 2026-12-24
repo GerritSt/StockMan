@@ -22,4 +22,4 @@
 
 The current app queries a person's farms directly. A location is scoped by user, farm and camp. Server-side grants in the [design lab](design-lab/README.md) have yet to replace the legacy link. Same-named camps can occur on different farms. Use IDs for every operation.
 
-The source of truth for implemented behaviour is [the client](stockman/lib/src). [Pilot stories](docs/product/prd.md) specify desired behaviour. [Decisions](docs/adr/README.md) separate proposals from commitments. If they disagree, document the gap before coding.
+The source of truth for implemented behaviour is [the client](https://github.com/GerritSt/StockMan/tree/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/lib/src). [Pilot stories](docs/product/prd.md) specify desired behaviour. [Decisions](docs/adr/README.md) separate proposals from commitments. If they disagree, document the gap before coding.

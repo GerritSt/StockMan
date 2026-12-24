@@ -3,8 +3,9 @@ import {release,releaseFile} from './release.mjs';
 import {randomUUID} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {readFileSync, readdirSync} from 'node:fs';
-import {resolve} from 'node:path';
+import {readFileSync, readdirSync, mkdtempSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const read = path => readFileSync(path, 'utf8').replaceAll('\r', '');
@@ -12,7 +13,10 @@ const git = (...args) => execFileSync('git', args, {encoding: 'utf8'}).replaceAl
 const paths = (...args) => git(...args).split('\0').filter(Boolean);
 const configPath = 'tools/team.json';
 const config = JSON.parse(readFileSync(new URL('./team.json',import.meta.url),'utf8'));
-const reference = 'refs/remotes/origin/development';
+// Finished app code gathers on one build branch until the owner lets it into development.
+const line = config.buildBranch || 'development';
+const lineName = line === 'development' ? 'Development' : line;
+const reference = 'refs/remotes/origin/' + line;
 const taskFile = id => 'tasks/' + id + '.md';
 const words = value => value === 'none' ? [] : value.split(/\s+/);
 const reserved = /^(?:AGENTS\.md|CLAUDE\.md|CONTRIBUTING\.md|CONTEXT\.md|README\.md|handoff\.md|tools\/team(?:\.test)?\.mjs|tools\/team\.json|tools\/check-project\.mjs|docs\/README\.md|docs\/development\/(?:parallel-agents|code-design-template)\.md|docs\/(?:adr|product|plans|architecture)\/.*|docs\/research\/README\.md|site\/.*|tasks\/.*|\.github\/.*)$/i;
@@ -114,10 +118,10 @@ function plan(rev) {
 export function assignments() { return plan().active; }
 
 function snapshot() {
-  const patterns = ['development','feature/team-*','fix/team-*','docs/team-*','docs/design-*','design/*','test/*'];
+  const patterns = [...new Set([line,'development']),'feature/team-*','fix/team-*','docs/team-*','docs/design-*','design/*','test/*'];
   git('fetch','--no-tags','--quiet','origin', ...patterns.map(p => 'refs/heads/' + p + ':refs/remotes/origin/' + p));
   const rev = git('rev-parse',reference);
-  assert.equal(at(rev,configPath).trim(),read(configPath).trim(),'Refresh the project configuration from development.');
+  assert.equal(at(rev,configPath).trim(),read(configPath).trim(),'Refresh the project configuration from ' + line + '.');
   const {tasks,active,milestone} = plan(rev);
   const refs = new Map(git('for-each-ref','--format=%(refname:strip=3) %(objectname)','refs/remotes/origin')
     .split('\n').map(line => line.split(' ')));
@@ -142,7 +146,7 @@ function snapshot() {
 
 export function board() {
   const {rev,tasks,refs,rows,milestone} = snapshot();
-  const lines = ['Development ' + rev + ' | pushed checkpoints only'];
+  const lines = [lineName + ' ' + rev + ' | pushed checkpoints only'];
   lines.push(...milestone.lines);
   for (const {state,t,detail} of rows)
     lines.push([state,t.id,t.story,t.title,t.branch,detail].filter(Boolean).join(' | '));
@@ -154,7 +158,7 @@ export function board() {
   const legacy = tasks.filter(t => !isTeam(t) && ['blocked','in_progress'].includes(t.status));
   if (legacy.length) lines.push('Other open records (check for overlap, no live claim implied):',
     ...legacy.map(t => [t.status,t.id,t.title].join(' | ')));
-  lines.push('Recently completed on development:');
+  lines.push('Recently completed on ' + line + ':');
   for (const t of tasks.filter(t => t.status === 'done').sort((a,b) => (b.done||'').localeCompare(a.done||'')).slice(0,12))
     lines.push([t.done,t.id,t.title].join(' | '));
   lines.push('Latest integrated changes:',git('log','-5','--format=%h %s',rev));
@@ -178,7 +182,7 @@ export function claim(label,id) {
     throw Error('Claim not confirmed. Check board and remote permissions before retrying. Do not edit or force-push.');
   }
   assert(git('ls-remote','origin',ref).split(/\s/)[0] === marker,'Claim changed. Stop and refresh board.');
-  return [title, 'Branch: ' + t.branch, 'Claim commit: ' + marker, 'Development: ' + rev,
+  return [title, 'Branch: ' + t.branch, 'Claim commit: ' + marker, lineName + ': ' + rev,
     'Use a separate checkout at this claim and read the task before coding.'].join('\n');
 }
 
@@ -211,7 +215,7 @@ export function brief(id) {
   if (!active.length) lines.push('None. Existing tasks without a team assignment do not grant parallel ownership.');
   if (task) lines.push('## Your story', stories().get(task.story), read(taskFile(task.id)).trim());
   if (task && milestone.code) lines.push('## Code design to build to (' + milestone.codeDesign + ')',milestone.code);
-  lines.push('Read CONTEXT.md, the full vision and product experience, relevant decisions, architecture and code. Explain the farm outcome, a failure to prevent, scope and proof before editing. Build to the code design. Claim only approved work. Verify the combined result before integrating to development.');
+  lines.push('Read CONTEXT.md, the full vision and product experience, relevant decisions, architecture and code. Explain the farm outcome, a failure to prevent, scope and proof before editing. Build to the code design. Claim only approved work. Verify the combined result before integrating to ' + line + '.');
   // Point readers to the pinned sources instead of broken relative links.
   return lines.join('\n\n').replace(/\[([^\]]+)\]\((?!https?:)[^)]+\)/g, '$1');
 }
@@ -230,7 +234,7 @@ export function verify(branch, ready = false) {
   const diff = (from,to) => paths('diff','--name-only','--no-renames','-z',from,to,'--');
   for (const path of diff(base,rev)) {
     if (releaseFile(path) || allowed.has(path) || path === t.design || path === milestone.codeDesign || (shared(path) && !path.startsWith('tasks/'))) {
-      throw Error('Development changed ' + path + '. Re-read the brief and merge development before continuing.');
+      throw Error(lineName + ' changed ' + path + '. Re-read the brief and merge ' + line + ' before continuing.');
     }
   }
   const changed = diff(base,'HEAD');
@@ -243,7 +247,7 @@ export function verify(branch, ready = false) {
   if (!ready && marker === git('rev-parse','HEAD') && !changed.length) return t.id;
   const local = parse(t.id,read(file));
   const finishing = local.status === 'done';
-  const header = finishing ? local.header.replace(/^status: done$/m,'status: todo').replace(/\ndone: \d{4}-\d\d-\d\d$/m,'') : local.header;
+  const header = finishing ? local.header.replace(/^status: done$/m,'status: todo').replace(/\ndone: \d{4}-\d\d-\d\d$/m,'').replace(/\nactual: [\d.]+$/m,'') : local.header;
   assert.equal(header,t.header,'Assignment changed. Reconcile with the published design.');
   assert(local.body.startsWith(t.body.trimEnd()), 'Preserve the issued task and append progress');
   const report = local.body.slice(t.body.trimEnd().length);
@@ -258,6 +262,34 @@ export function verify(branch, ready = false) {
   return t.id;
 }
 
+// Puts a finished task and its page in the build log on development, where the owner reads them. No app code.
+export function log(id) {
+  assert(line !== 'development','Without a build branch the task itself reaches development.');
+  const page = 'docs/build-log/' + id?.replace(/^\d{4}-\d\d-\d\d-/,'') + '.md', index = 'docs/build-log/README.md';
+  for (let attempt = 1; ; attempt++) {
+    git('fetch','--no-tags','--quiet','origin',...['development',line].map(b => 'refs/heads/' + b + ':refs/remotes/origin/' + b));
+    assert(parse(id,at(reference,taskFile(id))).status === 'done','Bring the finished task into ' + line + ' first.');
+    const target = git('rev-parse','refs/remotes/origin/development');
+    const folder = mkdtempSync(join(tmpdir(),'stockman-log-'));
+    try {
+      const env = {...process.env,GIT_INDEX_FILE:join(folder,'index')};
+      const run = (args,input) => execFileSync('git',args,{encoding:'utf8',env,input}).trim();
+      const put = (path,text) => run(['update-index','--add','--cacheinfo','100644,' + run(['hash-object','-w','--stdin'],text) + ',' + path]);
+      run(['read-tree',target]);
+      for (const path of [taskFile(id),page]) put(path,at(reference,path));
+      const pages = run(['ls-files','docs/build-log']).split('\n').filter(p => p.endsWith('.md') && p !== index);
+      const rows = pages.map(p => [p,run(['cat-file','blob',':' + p])]).map(([p,text]) =>
+        '| [' + text.match(/^title: (.+)$/m)[1] + '](' + p.split('/').at(-1) + ') | ' + text.match(/^summary: (.+)$/m)[1] + ' | ' + text.match(/^updated: (.+)$/m)[1] + ' |');
+      put(index,at(target,index).split('\n| Task | ')[0] + '\n| Task | What you get | Finished |\n| --- | --- | --- |\n' + rows.join('\n') + '\n');
+      const commit = git('commit-tree',run(['write-tree']),'-p',target,'-m','Log ' + id);
+      try {
+        git('push','--quiet','origin',commit + ':refs/heads/development');
+        return 'Logged ' + id + ' on development in ' + commit;
+      } catch (error) { if (attempt === 4) throw error; }
+    } finally { rmSync(folder,{recursive:true,force:true}); }
+  }
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   process.chdir(fileURLToPath(new URL('../',import.meta.url)));
   const [command = 'brief', id, requested] = process.argv.slice(2);
@@ -269,12 +301,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     }
     else if (command === 'board') console.log(board());
     else if (command === 'claim') console.log(claim(id,requested));
+    else if (command === 'log') console.log(log(id));
     else if (command === 'check') console.log(assignments().length + ' open team plans checked.');
     else if (command === 'verify' || command === 'ready') {
       const branch = git('branch','--show-current');
       assert(branch, 'Check out your assigned branch before verification.');
       console.log('Scope verified for ' + verify(branch, command === 'ready'));
-    } else throw Error('Usage: node tools/team.mjs [board | readiness | claim label [task-id] | brief [task-id] | check | verify | ready]');
+    } else throw Error('Usage: node tools/team.mjs [board | readiness | claim label [task-id] | brief [task-id] | check | verify | ready | log task-id]');
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

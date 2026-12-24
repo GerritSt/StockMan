@@ -1,0 +1,46 @@
+---
+title: Build log
+summary: What was built for Ignus's version, piece by piece, in plain words.
+status: living
+share: true
+updated: 2026-12-24
+---
+
+# Build log
+
+For Gerrit. Each piece that is finished gets one page here: what it does, how it was tested, what the agent decided, and what is still open. The newest news is also on the [board](../plans/stages/2-field-mvp/mvp-build-together.md#how-far-it-is). To find your way in the code, read [how the code is laid out](../../stockman/README.md).
+
+**The code itself waits for Gerrit's yes.** It gathers on [feature/ignus-version](https://github.com/GerritSt/StockMan/compare/development...feature/ignus-version) and has not been brought into development.
+
+## A page has these parts
+
+Agents copy this. About one screen long, no code words without an explanation.
+
+```
+---
+title: Farm record
+summary: One sentence for the table below.
+updated: 2026-12-30
+---
+
+# Farm record
+
+## What it does
+What a farmer can do now that was not possible before.
+
+## Where to look
+Two to five files, each with a few words.
+
+## How it was tested
+What was tried, and the result. What only a phone can show.
+
+## What I decided
+Each choice with its reason.
+
+## Still open
+What is missing, or "Nothing".
+```
+
+Pictures of screens go in `docs/build-log/pictures/` in the page of that task.
+
+## Finished

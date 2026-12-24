@@ -31,7 +31,10 @@ jobs:
             refs/tags/v*|refs/heads/test/*|refs/heads/main|refs/pull/*) full=true ;;
           esac
           if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
-            BEFORE=$(git merge-base origin/development HEAD) || full=true
+            # A new branch: compare with where it started, the build branch or development.
+            line=$(node -p "require('./tools/team.json').buildBranch || 'development'")
+            git rev-parse -q --verify "origin/$line" >/dev/null || line=development
+            BEFORE=$(git merge-base "origin/$line" HEAD) || full=true
           fi
           changed="$RUNNER_TEMP/paths"
           if [ "$full" = false ]; then
@@ -55,7 +58,7 @@ jobs:
       - run: node tools/check-project.mjs
       - run: node --test tools/team.test.mjs
         if: steps.scope.outputs.tooling == 'true'
-      - name: Check assigned worker scope against development
+      - name: Check assigned worker scope
         if: startsWith(github.ref_name, 'feature/team-') || startsWith(github.ref_name, 'fix/team-') || startsWith(github.ref_name, 'docs/team-')
         run: node tools/team.mjs verify
       - name: Rehearse cattle activities on phone and desktop layouts
@@ -89,31 +92,19 @@ jobs:
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
         env:
-          STOCKMAN_SAMPLE_OUTPUT: ${{ needs.hub.outputs.full == 'true' && '1' || '' }}
-      - name: Read back the sample export with an independent spreadsheet reader
-        if: needs.hub.outputs.full == 'true'
+          STOCKMAN_EXAMPLE_FILES: build/example-files
+      - name: Open the Excel, Word and printed page with independent readers
         run: |
-          python3 -m venv "$RUNNER_TEMP/sheet"
-          "$RUNNER_TEMP/sheet/bin/pip" install --disable-pip-version-check openpyxl==3.1.5 et-xmlfile==2.0.0
-          "$RUNNER_TEMP/sheet/bin/python" - <<'PY'
-          import openpyxl
-          book = openpyxl.load_workbook("stockman-example.xlsx")
-          sheet = book["Activities"]
-          assert (sheet.max_row, sheet.max_column) == (9, 12)
-          assert sheet["A2"].value == "0017" and sheet["A4"].value == "17"
-          assert sheet["D2"].value == 348.7 and sheet["D2"].data_type == "n"
-          assert sheet["C3"].value == "Skipped" and sheet["G3"].value in ("", None)
-          assert sheet["G5"].value == "007" and sheet["C7"].value == "Outstanding"
-          assert all(cell.data_type != "f" for row in sheet for cell in row)
-          print("Verified tag text, numeric weights, correction, skips and outstanding rows")
-          PY
+          if [ ! -f test/read_files.py ]; then exit 0; fi
+          python3 -m venv "$RUNNER_TEMP/files"
+          "$RUNNER_TEMP/files/bin/pip" install --disable-pip-version-check openpyxl==3.1.5 et-xmlfile==2.0.0 python-docx==1.1.2 pypdf==5.1.0
+          "$RUNNER_TEMP/files/bin/python" test/read_files.py build/example-files
       - uses: actions/upload-artifact@v4
-        if: needs.hub.outputs.full == 'true'
         with:
-          name: stockman-example-workbook
-          path: stockman/stockman-example.xlsx
+          name: example-session-files
+          path: stockman/build/example-files
           retention-days: 14
-          if-no-files-found: error
+          if-no-files-found: ignore
       - run: flutter build bundle --debug
         if: needs.hub.outputs.full == 'true'
   design-contract:

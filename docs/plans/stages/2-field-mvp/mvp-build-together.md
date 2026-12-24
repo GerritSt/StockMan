@@ -1,118 +1,152 @@
 ---
 title: Stage 2 · Building Ignus's version with several agents
 summary: The message that starts an agent, which tasks run side by side, and what an agent does when it is stuck.
-status: draft
+status: living
 share: true
 updated: 2026-12-24
 ---
 
 # Building Ignus's version with several agents
 
-**The tasks below may still change.** Gerrit wants to discuss [code that lasts](../../../architecture/lasting-code.md) first.
-
-**Building starts with Gerrit's "Build it".** The board shows whether it was given: until then it says DESIGN, and nobody claims anything. This page is all an agent needs to begin.
+**Gerrit said "start with the building" on 24 December 2026.** This page is all an agent needs to begin.
 
 ## Start an agent
 
-Give every agent the same message. It picks its own task.
+Give every agent the same message. It picks its own task. Gerrit prefers Opus 5.6 on high effort.
 
-> Continue StockMan. Work in GerritSt/StockMan on the development branch. Read docs/plans/stages/2-field-mvp/mvp-build-together.md first, then claim one available task, finish it and bring it into development. Then take the next one, until none is available.
+> Continue StockMan. Work in GerritSt/StockMan. Read docs/plans/stages/2-field-mvp/mvp-build-together.md on the development branch first and follow it. Claim one available task, finish it and bring it into feature/ignus-version. Then take the next one, until none is available.
 
-**Three agents is a good number.** By the size of the tasks, one agent would need 79 units of work, two 42, three 34 and eight 29. More than three gains little, because some tasks must wait for others. These are sizes, not hours.
+| When | Agents that can work at once |
+| --- | --- |
+| At the start | 2, on tasks 1 and 2 |
+| After task 3, the first slice | 3, on tasks 4 and 5 and what is left of 2 |
+| After tasks 4 and 5 | Up to 8 |
 
-**Start with two.** Only tasks 1 and 4 are open at first. The third can start when task 1 is done.
+Counted in the sizes of the tasks, one agent needs 81, two 44, three 38 and eight 31. More than four gains little. These are sizes, not hours.
+
+## Where the work goes
+
+| What | Where |
+| --- | --- |
+| **App code and the online service** | **`feature/ignus-version`.** Never on development, until Gerrit has said yes to it. |
+| Plans, designs and this page | development |
+| The build log | Written with the task. `node tools/team.mjs log TASK_ID` puts a copy on development, so Gerrit sees it after one `git pull`. |
+
+## How far it is
+
+Run `node tools/team.mjs board`. The finished pieces are in the [build log](../../../build-log/README.md).
 
 ## What waits for what
 
-An agent never has to work this out. Each task names what it waits for under `depends`, and `node tools/team.mjs board` shows it as WAITING, AVAILABLE or BUSY. A task opens by itself when the last one it waits for is finished on development.
+Each task names what it waits for under `depends`, and the board shows it as WAITING, AVAILABLE or BUSY. A task opens by itself when the last one it waits for is finished.
 
 ```mermaid
 flowchart LR
-  t1["1 Frame"] --> t2["2 Farm record"]
-  t1["1 Frame"] --> t3["3 Look and pages"]
-  t2["2 Farm record"] --> t5["5 A session"]
-  t3["3 Look and pages"] --> t5["5 A session"]
-  t2["2 Farm record"] --> t6["6 Share between phones"]
-  t4["4 Farm service"] --> t6["6 Share between phones"]
-  t2["2 Farm record"] --> t7["7 Account and start"]
-  t3["3 Look and pages"] --> t7["7 Account and start"]
-  t2["2 Farm record"] --> t8["8 Checks and report"]
-  t2["2 Farm record"] --> t9["9 Herd and animal"]
-  t3["3 Look and pages"] --> t9["9 Herd and animal"]
-  t3["3 Look and pages"] --> t10["10 Excel, Word and print"]
-  t2["2 Farm record"] --> t11["11 Add by tag"]
-  t3["3 Look and pages"] --> t11["11 Add by tag"]
-  t2["2 Farm record"] --> t12["12 Groups and camps"]
-  t3["3 Look and pages"] --> t12["12 Groups and camps"]
-  t5["5 A session"] --> t13["13 Correct and finish"]
-  t8["8 Checks and report"] --> t13["13 Correct and finish"]
-  t10["10 Excel, Word and print"] --> t13["13 Correct and finish"]
-  t11["11 Add by tag"] --> t13["13 Correct and finish"]
-  t8["8 Checks and report"] --> t14["14 Two phones disagree"]
-  t6["6 Share between phones"] --> t14["14 Two phones disagree"]
-  t12["12 Groups and camps"] --> t14["14 Two phones disagree"]
-  t7["7 Account and start"] --> t15["15 Profiles and joining"]
-  t6["6 Share between phones"] --> t15["15 Profiles and joining"]
-  t13["13 Correct and finish"] --> t16["16 Take over a session"]
-  t6["6 Share between phones"] --> t16["16 Take over a session"]
-  t9["9 Herd and animal"] --> t17["17 The app for Ignus"]
-  t14["14 Two phones disagree"] --> t17["17 The app for Ignus"]
-  t15["15 Profiles and joining"] --> t17["17 The app for Ignus"]
-  t16["16 Take over a session"] --> t17["17 The app for Ignus"]
+  t1["1 Clear out the old app"] --> t3["3 First working slice"]
+  t3["3 First working slice"] --> t4["4 Farm record"]
+  t3["3 First working slice"] --> t5["5 Look and pages"]
+  t4["4 Farm record"] --> t6["6 A session"]
+  t5["5 Look and pages"] --> t6["6 A session"]
+  t4["4 Farm record"] --> t7["7 Share between phones"]
+  t2["2 Farm service"] --> t7["7 Share between phones"]
+  t4["4 Farm record"] --> t8["8 Account and start"]
+  t5["5 Look and pages"] --> t8["8 Account and start"]
+  t4["4 Farm record"] --> t9["9 Checks and report"]
+  t4["4 Farm record"] --> t10["10 Herd and animal"]
+  t5["5 Look and pages"] --> t10["10 Herd and animal"]
+  t5["5 Look and pages"] --> t11["11 Excel, Word and print"]
+  t4["4 Farm record"] --> t12["12 Add by tag"]
+  t5["5 Look and pages"] --> t12["12 Add by tag"]
+  t4["4 Farm record"] --> t13["13 Groups and camps"]
+  t5["5 Look and pages"] --> t13["13 Groups and camps"]
+  t6["6 A session"] --> t14["14 Correct and finish"]
+  t9["9 Checks and report"] --> t14["14 Correct and finish"]
+  t11["11 Excel, Word and print"] --> t14["14 Correct and finish"]
+  t12["12 Add by tag"] --> t14["14 Correct and finish"]
+  t9["9 Checks and report"] --> t15["15 Two phones disagree"]
+  t7["7 Share between phones"] --> t15["15 Two phones disagree"]
+  t13["13 Groups and camps"] --> t15["15 Two phones disagree"]
+  t8["8 Account and start"] --> t16["16 Profiles and joining"]
+  t7["7 Share between phones"] --> t16["16 Profiles and joining"]
+  t14["14 Correct and finish"] --> t17["17 Take over a session"]
+  t7["7 Share between phones"] --> t17["17 Take over a session"]
+  t10["10 Herd and animal"] --> t18["18 The app for Ignus"]
+  t15["15 Two phones disagree"] --> t18["18 The app for Ignus"]
+  t16["16 Profiles and joining"] --> t18["18 The app for Ignus"]
+  t17["17 Take over a session"] --> t18["18 The app for Ignus"]
 ```
 
 | | Task | Waits for | Check |
 | --- | --- | --- | --- |
-| 1 | [Frame](../../../../tasks/2026-12-24-farm-frame.md) | nothing | F6 |
-| 2 | [Farm record](../../../../tasks/2026-12-23-farm-record.md) | 1 | F6 |
-| 3 | [Look and pages](../../../../tasks/2026-12-23-look-and-pages.md) | 1 | F8 |
-| 4 | [Farm service](../../../../tasks/2026-12-24-farm-service.md) | nothing | F12 |
-| 5 | [A session](../../../../tasks/2026-12-23-group-session.md) | 2, 3 | F5 |
-| 6 | [Share between phones](../../../../tasks/2026-12-24-share-between-phones.md) | 2, 4 | F11 |
-| 7 | [Account and start](../../../../tasks/2026-12-23-sign-in-and-people.md) | 2, 3 | F10 |
-| 8 | [Checks and report](../../../../tasks/2026-12-24-farm-answers.md) | 2 | F5 |
-| 9 | [Herd and animal](../../../../tasks/2026-12-23-herd-and-animal.md) | 2, 3 | F2 |
-| 10 | [Excel, Word and print](../../../../tasks/2026-12-23-session-files.md) | 3 | F9 |
-| 11 | [Add by tag](../../../../tasks/2026-12-23-add-by-tag.md) | 2, 3 | F4 |
-| 12 | [Groups and camps](../../../../tasks/2026-12-23-groups-and-camps.md) | 2, 3 | F3 |
-| 13 | [Correct and finish](../../../../tasks/2026-12-23-correct-and-finish.md) | 5, 8, 10, 11 | F7 |
-| 14 | [Two phones disagree](../../../../tasks/2026-12-24-two-phones-one-herd.md) | 8, 6, 12 | F14 |
-| 15 | [Profiles and joining](../../../../tasks/2026-12-24-profiles-and-joining.md) | 7, 6 | F13 |
-| 16 | [Take over a session](../../../../tasks/2026-12-24-take-over.md) | 13, 6 | F15 |
-| 17 | [The app for Ignus](../../../../tasks/2026-12-23-app-for-ignus.md) | 9, 14, 15, 16 | F1 |
+| 1 | [Clear out the old app](../../../../tasks/2026-12-24-clear-old-app.md) | nothing | F6 |
+| 2 | [Farm service](../../../../tasks/2026-12-24-farm-service.md) | nothing | F12 |
+| 3 | [First working slice](../../../../tasks/2026-12-24-first-slice.md) | 1 | F6 |
+| 4 | [Farm record](../../../../tasks/2026-12-23-farm-record.md) | 3 | F6 |
+| 5 | [Look and pages](../../../../tasks/2026-12-23-look-and-pages.md) | 3 | F8 |
+| 6 | [A session](../../../../tasks/2026-12-23-group-session.md) | 4, 5 | F5 |
+| 7 | [Share between phones](../../../../tasks/2026-12-24-share-between-phones.md) | 4, 2 | F11 |
+| 8 | [Account and start](../../../../tasks/2026-12-23-sign-in-and-people.md) | 4, 5 | F10 |
+| 9 | [Checks and report](../../../../tasks/2026-12-24-farm-answers.md) | 4 | F5 |
+| 10 | [Herd and animal](../../../../tasks/2026-12-23-herd-and-animal.md) | 4, 5 | F2 |
+| 11 | [Excel, Word and print](../../../../tasks/2026-12-23-session-files.md) | 5 | F9 |
+| 12 | [Add by tag](../../../../tasks/2026-12-23-add-by-tag.md) | 4, 5 | F4 |
+| 13 | [Groups and camps](../../../../tasks/2026-12-23-groups-and-camps.md) | 4, 5 | F3 |
+| 14 | [Correct and finish](../../../../tasks/2026-12-23-correct-and-finish.md) | 6, 9, 11, 12 | F7 |
+| 15 | [Two phones disagree](../../../../tasks/2026-12-24-two-phones-one-herd.md) | 9, 7, 13 | F14 |
+| 16 | [Profiles and joining](../../../../tasks/2026-12-24-profiles-and-joining.md) | 8, 7 | F13 |
+| 17 | [Take over a session](../../../../tasks/2026-12-24-take-over.md) | 14, 7 | F15 |
+| 18 | [The app for Ignus](../../../../tasks/2026-12-23-app-for-ignus.md) | 10, 15, 16, 17 | F1 |
 
-**Tasks that can run at the same time never own the same file.** This was checked for every pair. The first task makes all files and names, so nobody has to guess or invent one.
+**Tasks that can run at the same time never own the same file.** This was checked for every pair.
 
 ## How an agent works
 
-1. **Look.** `node tools/team.mjs board`. If nothing is AVAILABLE, say what is being waited for and stop.
+1. **Look.** `git fetch origin`, check out `feature/ignus-version` in a folder of your own and run `node tools/team.mjs board`. If nothing is AVAILABLE, say what is being waited for and stop.
 2. **Claim.** `node tools/team.mjs claim worker`. It takes the first available task and makes its branch. If another agent was faster, look again.
-3. **Read.** `node tools/team.mjs brief TASK_ID` prints the task with the [code design](mvp-code-design.md). Open the screens it names.
+3. **Read.** The task, [how the code is laid out](../../../../stockman/README.md) and the [code design](mvp-code-design.md). Open the screens it names. From task 4 on, read the first slice's code before writing any, and write yours the same way.
 4. **Say it back.** Add `Understanding:` to the task in your own words, before any code.
-5. **Build** only the files the task owns. Push often with a `Progress:` line, so that others can see you are busy.
-6. **Prove it.** Run the task's tests and the whole app's tests. Add `Evidence:` and `Next:`, mark it done and run `node tools/team.mjs ready`.
-7. **Bring it in.** Merge the latest development into your branch, run the tests again, wait for green checks on GitHub and push to development. Delete your branch.
+5. **Build** only the files the task owns. Push your branch often with a `Progress:` line, so that others can see you are busy.
+6. **Prove it.** Run the task's tests and the whole app's tests. For screens, make pictures at 360 pixels and lay them beside the design.
+7. **Write it down.** Fill `docs/build-log/<task>.md` as the [build log](../../../build-log/README.md) shows. Add `Evidence:` and `Next:` to the task, set `status: done`, add `done: YYYY-MM-DD` and `actual: <hours you worked>` to its header, and run `node tools/team.mjs ready`.
+8. **Bring it in.** Merge the latest `feature/ignus-version` into your branch, run the tests again and push your branch. When its checks on GitHub are green, push to `feature/ignus-version`, run `node tools/team.mjs log TASK_ID` and delete your branch.
 
-The full rules are in [Continue StockMan from any chat](../../../development/parallel-agents.md#execute-one-task). Gerrit's "Build it" covers bringing checked code from these tasks into development. It does not cover `main`, the stores, the online project or anything outside the list.
+The full rules are in [Continue StockMan from any chat](../../../development/parallel-agents.md#execute-one-task). Nothing here covers development, `main`, the stores, the real online project or anything outside the list.
+
+## Code that Gerrit can read
+
+He asked for code that is "easy for me to understand therefore modular and in good structure". So:
+
+- Plain names from the farm, small files, one subject for each.
+- The obvious way, not the clever one. No general solution for something that happens once.
+- A comment only where the reason is not evident.
+- Your task says what is fixed and what you decide. Decide it, and write it in the build log. Don't ask about small things.
 
 ## When something is in the way
 
 | Situation | What to do |
 | --- | --- |
-| The code design is unclear, or a name is missing | Write `Blocked:` with one question and stop. Do not invent it, because another agent may be inventing it too. |
-| You need a change in a file you don't own | The same. Name the file and the change. |
+| A saved record, a safety step or what the farmer sees would have to change | Write `Blocked:` with one question and stop. |
+| You need a small change in a file you don't own | Write `Blocked:` with the file and the change. If its owner is finished, the coordinator can allow it. |
 | Another task turns out to be wrong | Write it under `Next:` in your own task. Do not repair it quietly. |
-| Development moved while you worked | Merge it in, run the tests again and go on |
+| The build branch moved while you worked | Merge it in, run the tests again and go on |
 | A check on GitHub fails | Repair it before anything else. Every failed run sends Gerrit an email, so run the checks yourself first. |
 | Your own idea is better than the design | Write it under `Next:`. Build what is designed. |
 
 ## Good to know
 
 - **Flutter 3.32.8** is what GitHub uses. A cloud machine can download it from `storage.googleapis.com`.
-- **An Android file can't be made on every cloud machine.** GitHub builds one when `pubspec.yaml` or Android files change on development. Look at that run after tasks 1 and 17. The file for Ignus is made on Gerrit's laptop.
-- **Only invented cattle, names and emails** in code, tests and logs. No keys.
-- **Every button asks `may` first,** so a worker sees only what a worker may do.
+- **An Android file can't be made on every cloud machine.** GitHub builds one on `feature/ignus-version` when the packages or Android files change. The file for Ignus is made on Gerrit's laptop.
+- **Only invented cattle, names and emails** in code, tests, pictures and logs. No keys.
+
+## What only Gerrit can do
+
+None of this holds up the other tasks. The steps are in the [plan](mvp-build-plan.md#sign-in).
+
+1. A new, empty Supabase project with **Confirm email** off, and its address and public key in the settings file on his laptop. Needed before anyone can sign in on a real phone.
+2. Paste the file of the farm service into that project, once task 2 is done.
+3. Look at the app on his own Android phone, and have a second Android phone ready for 2 January.
+4. Say yes before the app code goes into development, and before `main` changes.
 
 ## If time runs short
 
-Building stops on Friday 1 January in the evening. The order in which work drops out is in the [plan](mvp-build-plan.md#what-can-wait-without-harm). Sharing can wait as a whole. Then tasks 6, 14, 15 and 16 stop. Task 17 is changed so that it goes on without them, and Gerrit approves that change.
+Building stops on Friday 1 January in the evening. The order in which work drops out is in the [plan](mvp-build-plan.md#what-can-wait-without-harm). Sharing can wait as a whole. Then tasks 7, 15, 16 and 17 stop. Task 18 is changed so that it goes on without them, and Gerrit approves that change.

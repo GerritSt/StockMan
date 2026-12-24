@@ -1,11 +1,10 @@
 name: Android review builds
 on:
   push:
-    branches: [feature/local-flutter, feature/full-demo, development]
+    branches: [feature/ignus-version, development]
     paths:
       - 'stockman/android/**'
       - 'stockman/lib/main.dart'
-      - 'stockman/lib/src/demo/**'
       - '.vscode/launch.json'
       - 'stockman/pubspec.*'
       - '.github/workflows/android-review.yml'
@@ -36,7 +35,7 @@ jobs:
           flutter pub get --enforce-lockfile
           analyzer="$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer"
           for flavor in demo development; do
-            flutter build apk --debug --flavor "$flavor" -t lib/main.dart
+            flutter build apk --debug --flavor "$flavor" --dart-define-from-file=.env -t lib/main.dart
             app="com.svd.stockman.$flavor"
             if [ "$flavor" = development ]; then app=com.svd.stockman; fi
             apk="build/app/outputs/flutter-apk/app-$flavor-debug.apk"
@@ -47,6 +46,7 @@ jobs:
             if [ "$flavor" = demo ]; then
               if grep -Fxq assets/flutter_assets/.env "$RUNNER_TEMP/entries"; then exit 1; fi
             else
-              grep -Fxq assets/flutter_assets/.env "$RUNNER_TEMP/entries"
+              # Only the older app keeps its settings in a file inside the app.
+              if grep -q 'path: .env' pubspec.yaml; then grep -Fxq assets/flutter_assets/.env "$RUNNER_TEMP/entries"; fi
             fi
           done

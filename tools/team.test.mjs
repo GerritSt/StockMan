@@ -349,3 +349,45 @@ test('testing pins a build, a failure allows only its repair, review needs every
   manifest(repo,r => delete r.candidate.branch);
   assert.throws(() => node(repo,'check'),/Name the fixed test branch/);
 });
+
+test('app code gathers on the build branch while the owner reads the log on development', t => {
+  const {repo,agents:[work]} = clones(t);
+  const config = JSON.parse(readFileSync(join(repo,'tools/team.json'),'utf8'));
+  writeFileSync(join(repo,'tools/team.json'),JSON.stringify({...config,buildBranch:'feature/version'}));
+  const issued = readFileSync(join(repo,task('capture')),'utf8');
+  writeFileSync(join(repo,task('capture')),issued.replace('owns: '+file('capture'),'owns: '+file('capture')+' docs/build-log/capture.md'));
+  mkdirSync(join(repo,'docs/build-log'));
+  writeFileSync(join(repo,'docs/build-log/README.md'),'# Build log\n\nWhat was built.\n');
+  commit(repo);
+  const release = JSON.parse(readFileSync(join(repo,'docs/plans/release.json'),'utf8'));
+  writeFileSync(join(repo,'docs/plans/release.json'),JSON.stringify({...release,approved:git(repo,'rev-parse','HEAD')}));
+  commit(repo);
+  git(repo,'push','origin','development','development:feature/version');
+  git(work,'fetch','origin');
+  git(work,'reset','--hard','origin/feature/version');
+  assert.match(node(work,'claim','builder',id('capture')),/feature\/version: /);
+  git(work,'fetch','origin');
+  git(work,'switch','--track','origin/'+branch('capture'));
+  writeFileSync(join(work,file('capture')),'// synthetic');
+  mkdirSync(join(work,'docs/build-log'),{recursive:true});
+  writeFileSync(join(work,'docs/build-log/capture.md'),'---\ntitle: Capture\nsummary: A tag can be saved.\nupdated: 2026-12-22\n---\n\nDone.\n');
+  const path = join(work,task('capture'));
+  writeFileSync(path,readFileSync(path,'utf8').replace('status: todo','status: done\ndone: 2026-12-22\nactual: 0.5')+
+    '\nUnderstanding: Save a tag.\nEvidence: Saved 0017.\nNext: Nothing.\n');
+  commit(work);
+  assert.match(node(work,'ready'),/Scope verified/);
+  assert.throws(() => node(work,'log',id('capture')),/Bring the finished task/);
+  git(work,'push','origin','HEAD:feature/version');
+  // Someone else changes development meanwhile. Both stay.
+  writeFileSync(join(repo,'docs/note.md'),'A plan.');
+  commit(repo);
+  git(repo,'push','origin','development');
+  assert.match(node(work,'log',id('capture')),/on development/);
+  git(repo,'fetch','origin');
+  const shown = p => git(repo,'show','origin/development:'+p);
+  assert.match(shown('docs/build-log/README.md'),/What was built\.\n\n\| Task .*\n.*\n\| \[Capture\]\(capture\.md\) \| A tag can be saved\. \| 2026-12-22 \|/);
+  assert.match(shown(task('capture')),/status: done/);
+  assert.equal(shown('docs/note.md'),'A plan.');
+  assert.equal(git(repo,'ls-tree','--name-only','origin/development',file('capture')),'');
+  assert.match(node(work,'board'),/Recently completed on feature\/version:\n.*capture/);
+});

@@ -4,7 +4,7 @@
 
 ## Why
 
-A farmer needs to find a cow's calves after weaning and trace an animal's ancestry after tags or groups change. The existing [calving record](../../stockman/lib/src/models/calving.dart) can identify the cow that gave birth and a calf. It cannot describe both genetic parents or an animal bought with known parents and no local birth record.
+A farmer needs to find a cow's calves after weaning and trace an animal's ancestry after tags or groups change. The existing [calving record](https://github.com/GerritSt/StockMan/blob/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/lib/src/models/calving.dart) can identify the cow that gave birth and a calf. It cannot describe both genetic parents or an animal bought with known parents and no local birth record.
 
 ## Proposed first version
 

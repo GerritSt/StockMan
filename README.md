@@ -14,7 +14,7 @@ A phone-first herd register for commercial beef farmers. The aim is to capture w
 
 | Start here | What you can do |
 | --- | --- |
-| [Try the Flutter MVP](docs/features/activity-mvp.md) · [Android sample builds](https://github.com/GerritSt/StockMan/actions/workflows/activity-sample.yml) | Select cattle, record jobs, resume and export to Excel. The sample uses invented animals. |
+| [How the code is laid out](stockman/README.md) · [What has been built](docs/build-log/README.md) | Read the new app's folders in plain words and follow each finished piece. |
 | [Activity trial](docs/features/activities.md) · [Downloadable sample](design-lab/activities/stockman-activities.html) | Download the HTML and open it locally. Combine jobs, change a template and review a sample worksheet. |
 | [Preview](https://gerritst.github.io/StockMan/) · [Review sheet](docs/design/feedback/field-review.md) | Try the mock-up with synthetic data and report a specific change. |
 | [Vision](docs/product/vision.md) · [Business requirements](docs/product/brd.md) · [Pilot stories](docs/product/prd.md) | Understand the customer, proposed trial and pass criteria. |
@@ -30,12 +30,12 @@ A phone-first herd register for commercial beef farmers. The aim is to capture w
 | --- | --- |
 | Business access | [Role examples](docs/architecture/access.md) and [PostgreSQL checks](design-lab/postgres/verify.sql) |
 | Interrupted field work | [Offline and replay lab](design-lab/README.md) |
-| Phone behaviour | [Herd workspace tests](stockman/test/herd_workspace_test.dart) and [registration tests](stockman/test/registration_test.dart) |
+| Phone behaviour | [Herd workspace tests](https://github.com/GerritSt/StockMan/blob/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/test/herd_workspace_test.dart) and [registration tests](https://github.com/GerritSt/StockMan/blob/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/test/registration_test.dart) |
 | Eventual cutover | [Schema inventory and recovery plan](docs/architecture/transition.md) |
 
 ## Repository map
 
-- [stockman/](stockman/) contains the Flutter product and Supabase client. Start in [lib/main.dart](stockman/lib/main.dart).
+- [stockman/](stockman/) contains the Flutter product and Supabase client. Start in [lib/main.dart](https://github.com/GerritSt/StockMan/blob/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/lib/main.dart).
 - [site/](site/README.md) contains the private project hub. It reads shared docs and tasks from this repository. Source files in Git are public, even when omitted from the hub.
 - [design-lab/](design-lab/README.md) contains isolated experiments and the [phone trial](design-lab/field/README.md). No lab dependency is installed in the Flutter product.
 - [gh-pages](https://github.com/GerritSt/StockMan/tree/gh-pages) hosts the static prototype. It is separate from both apps.

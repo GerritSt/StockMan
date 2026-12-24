@@ -55,7 +55,7 @@ The explicit command works on both platforms. The build regenerates task and sha
 
 Follow [the disposable exercises](design-lab/README.md). They require Python 3.10+ and Docker on Linux for the PostgreSQL step. CI runs them separately from Flutter. Never point test scripts at a persistent database. See [the transition checklist](docs/architecture/transition.md) for a separate metadata-only review.
 
-For herd changes start at [HerdWorkspace](stockman/lib/src/herd/herd_workspace.dart). Inject a [HerdRepository](stockman/lib/src/herd/herd_repository.dart) in tests. The legacy adapter still lists farms for a person. Keep scoped data separate across logins. Run the suite with duplicate tags, a late response, an empty location, a rejected read and a lost save receipt. Do not reuse a user ID as an account ID.
+For herd changes start at [HerdWorkspace](https://github.com/GerritSt/StockMan/blob/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/lib/src/herd/herd_workspace.dart). Inject a [HerdRepository](https://github.com/GerritSt/StockMan/blob/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/lib/src/herd/herd_repository.dart) in tests. The legacy adapter still lists farms for a person. Keep scoped data separate across logins. Run the suite with duplicate tags, a late response, an empty location, a rejected read and a lost save receipt. Do not reuse a user ID as an account ID.
 
 ## Review evidence
 

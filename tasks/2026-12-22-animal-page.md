@@ -30,7 +30,7 @@ Follow the [code design](../docs/plans/stages/1-alpha/alpha-code-design.md) and 
 - A typed value stays while another job is saved and never reaches the next animal. Back and Next animal ask first when something is unsaved.
 - A failed save keeps the entry and the present message.
 
-Keep corrections with their reason, entry history, animal history and read-only results. The existing [phone test](../stockman/test/widget_test.dart) expects the jump to vaccination. Update those steps and keep its other checks.
+Keep corrections with their reason, entry history, animal history and read-only results. The existing [phone test](https://github.com/GerritSt/StockMan/blob/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/test/widget_test.dart) expects the jump to vaccination. Update those steps and keep its other checks.
 
 **Outside this task.** The kg on the Save button, the cattle list, setup, Home, editing a session and any change to saved records.
 

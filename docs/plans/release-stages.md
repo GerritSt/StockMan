@@ -32,7 +32,7 @@ Every release runs Design, Build, Test and Review. Gerrit approves twice: Gate 1
 Gerrit agreed to these on 23 December 2026, so that one `git pull` on development shows him everything.
 
 - **Development holds all current work,** including designs, feedback and plans. Merge designs, plans, research and records there as soon as they are ready, even as drafts.
-- **App code needs his yes before it reaches development.** One yes can cover a named batch. "Build it" approves building, not the merge.
+- **App code needs his yes before it reaches development.** One yes can cover a named batch. "Build it" approves building, not the merge. Until then, code from several agents gathers on the one branch named as `buildBranch` in `tools/team.json`, and the board reads that branch.
 - **One short branch per piece of work,** from current development, with a plain name: `design/whole-session`, `docs/store-plan`, `feature/print-list` or `fix/export-dates`. Push it on the first commit. Merge it when done, then delete it. Never leave finished work on a branch, and never name a branch after a chat session.
 - **A test never holds development back.** The candidate sits on its own `test/<version>` branch, which does not move. A new candidate gets a new branch.
 - **Main is the released version** and changes only on his approval. Keep `dev` and `gh-pages`.

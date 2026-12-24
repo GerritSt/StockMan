@@ -1,14 +1,14 @@
 ---
 title: How two phones share one farm
 summary: The online service, joining with a code, profiles, and what happens when two phones disagree.
-status: draft
+status: living
 share: true
 updated: 2026-12-24
 ---
 
 # How two phones share one farm
 
-On 24 December 2026 Gerrit chose to have profiles and a shared herd in [Ignus's version](../plans/stages/2-field-mvp/mvp-build-plan.md#ignuss-version-on-4-january). This page is the design for it, on top of [the farm record](farm-record.md). **Building is not approved yet.** Only invented cattle may be shared with it.
+On 24 December 2026 Gerrit chose to have profiles and a shared herd in [Ignus's version](../plans/stages/2-field-mvp/mvp-build-plan.md#ignuss-version-on-4-january). This page is the design for it, on top of [the farm record](farm-record.md). Only invented cattle may be shared with it.
 
 ## The short answer
 
@@ -49,7 +49,7 @@ This follows Gerrit's rule of 23 December: farmer and foreman may do the same, a
 
 ## When two phones disagree
 
-Two records disagree when neither phone knew of the other's. Both stay. The farmer and the foreman are asked. Answering needs signal, and the first answer to reach the service counts. The other person then sees who answered.
+Two records disagree when they changed the same thing and neither phone knew of the other's. Both stay. The farmer and the foreman are asked. Answering needs signal, and the first answer to reach the service counts. The other person then sees who answered.
 
 | Both phones recorded | The question | Until then |
 | --- | --- | --- |

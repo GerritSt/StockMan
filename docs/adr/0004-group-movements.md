@@ -8,7 +8,7 @@ Cattle belong to groups. The farmer can move individual animals between groups a
 
 ## Why
 
-The [current profile](../../stockman/lib/src/models/cattle_profile.dart) stores a camp and an optional group name. A label alone gives the farmer no reliable way to move a group as a unit. Separately maintaining each animal's camp would introduce a second location that can disagree with the group's camp.
+The [current profile](https://github.com/GerritSt/StockMan/blob/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/lib/src/models/cattle_profile.dart) stores a camp and an optional group name. A label alone gives the farmer no reliable way to move a group as a unit. Separately maintaining each animal's camp would introduce a second location that can disagree with the group's camp.
 
 ## Proposed first rules
 

@@ -1,14 +1,14 @@
 ---
 title: Building the MVP foundation in small pieces
 summary: What Ignus gets on 4 January, with sign-in, print and Word, and what comes after.
-status: draft
+status: living
 share: true
 updated: 2026-12-24
 ---
 
 # Building the MVP foundation
 
-**Draft for Gerrit to decide on. Nothing here is approved for building.** On 23 December 2026 he asked for a good foundation first, "look, feel and flow and data capture and setup", and for a first version that Ignus can play with on 4 January 2027. The feature list stays adjustable until they have talked.
+**[Ignus's version](#ignuss-version-on-4-january) is being built** since Gerrit's yes on 24 December 2026. The pieces after it are a draft and not approved. On 23 December 2026 he asked for a good foundation first, "look, feel and flow and data capture and setup", and for a first version that Ignus can play with on 4 January 2027. The feature list stays adjustable until they have talked.
 
 **What the foundation gives.** On one phone, a farmer brings in the herd, sorts it into groups, and records any of the 17 jobs in the new design. Everything stays on the phone and survives a restart. It uses invented cattle in the Demo app, so it needs no store account, server or answer from Ignus.
 
@@ -22,20 +22,17 @@ updated: 2026-12-24
 
 ### What that does to 4 January
 
-**On 24 December 2026 Gerrit chose profiles and a shared herd for this version,** knowing that the date may slip. The version grew, and its work is now cut into seventeen smaller tasks so that several agents can build at once. The new part is [how two phones share one farm](../../../architecture/sharing.md).
+**On 24 December 2026 Gerrit chose profiles and a shared herd for this version,** knowing that the date may slip. The version grew, and its work is now cut into eighteen smaller tasks so that several agents can build at once. The new part is [how two phones share one farm](../../../architecture/sharing.md).
 
-**Building starts after one yes for everything.** On 24 December Gerrit chose to see the [last screens](../../../design/mockups/2026-12-24-profiles-and-joining/README.md) first, and reviewed them the same day. Each day earlier is a day more for building.
+**Gerrit gave one yes for everything on 24 December,** after reviewing the [last screens](../../../design/mockups/2026-12-24-profiles-and-joining/README.md) and the [code](../../../architecture/lasting-code.md). It covers building. Bringing the app code into development needs his yes again, so it gathers on a [branch of its own](mvp-build-together.md#where-the-work-goes).
 
 | When | What |
 | --- | --- |
-| Thursday 24 December | Gerrit reviewed the last screens. The code design and the tasks are ready. |
-| As soon as he can | One "Build it" for all seventeen tasks |
-| Until Friday 1 January, evening | Building. Each piece can be tried on his phone. **Then building stops** and one fixed test copy is made. |
+| Thursday 24 December | Gerrit reviewed the screens and the code design and said to start building. |
+| Until Friday 1 January, evening | Building. Each finished piece is in the [build log](../../../build-log/README.md). **Then building stops** and one fixed test copy is made. |
 | Saturday 2 January | The [fifteen checks](../../release.json), by an agent that built none of it, and by Gerrit with **two Android phones** |
 | Sunday 3 January | Repairs only |
 | Monday 4 January | On Ignus's phone and a second one |
-
-**If "Build it" comes only on 28 December,** four days are left for seventeen tasks. Then sharing will probably miss 4 January.
 
 ### What can wait without harm
 
@@ -128,7 +125,7 @@ Gerrit accepted [round 17](../../../design/mockups/2026-12-24-fourth-review/READ
 
 ### How it is built
 
-The [code design](mvp-code-design.md) says how the parts fit. **Seventeen tasks** carry it out, each written so that an AI agent without any other context can do it. [Building together](mvp-build-together.md) shows them, what waits for what, and the message that starts an agent.
+The [code design](mvp-code-design.md) says how the parts fit. **Eighteen tasks** carry it out, each written so that an AI agent without any other context can do it. [Building together](mvp-build-together.md) shows them, what waits for what, and the message that starts an agent.
 
 ## The pieces
 
@@ -186,7 +183,7 @@ The older screens keep working in the Development app until their replacement is
 
 ## To decide with Gerrit
 
-1. **"Build it" for all seventeen tasks.** One yes covers the screens, the code design and the tasks. Bringing the checked code into development can be part of it.
+1. **Bringing the app code into development,** once he has seen it. Then the live hub, which needs a yes for `main`.
 
 Two technical choices are made in the code design. Records stay in one plain file that is only added to, not a database. Old Demo sessions are left behind, because they are invented.
 

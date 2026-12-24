@@ -22,7 +22,7 @@ Follow the [code design](../docs/plans/stages/1-alpha/alpha-code-design.md) and 
 
 While a valid weight is typed, the button reads **Save 348.5 kg for 0017**. Reuse the existing parser to check the input, and one shared function to write the weight as text. Anything invalid removes the reading at once, so an old value can never be saved.
 
-Check 0017 beside 17, a decimal comma and point, up to three decimals, a corrected weight and a narrow phone with enlarged text. Update the button text in the existing [phone test](../stockman/test/widget_test.dart).
+Check 0017 beside 17, a decimal comma and point, up to three decimals, a corrected weight and a narrow phone with enlarged text. Update the button text in the existing [phone test](https://github.com/GerritSt/StockMan/blob/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/test/widget_test.dart).
 
 **Outside this task.** Warnings for unusual weights and any change to saved records.
 

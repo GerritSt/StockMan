@@ -14,7 +14,7 @@ The first build answers one question. Can the person at the crush leave with a c
 
 ### Sample downloads
 
-Use the latest successful development run on [Android builds](https://github.com/GerritSt/StockMan/actions/workflows/activity-sample.yml) for the debug APK. [StockMan checks](https://github.com/GerritSt/StockMan/actions/workflows/checks.yml) also supplies a separate example workbook made by the export test. Look under Artifacts. The downloads are ZIP files retained for 14 days. The workbook uses four invented cattle, with one corrected weight, a skipped vaccination and incomplete rows.
+**The app on this page has been replaced.** The new app is described in [How the code is laid out](../../stockman/README.md). This page stays as the record of the first trial. Its sample downloads have stopped. [StockMan checks](https://github.com/GerritSt/StockMan/actions/workflows/checks.yml) also supplies a separate example workbook made by the export test. Look under Artifacts. The downloads are ZIP files retained for 14 days. The workbook uses four invented cattle, with one corrected weight, a skipped vaccination and incomplete rows.
 
 ## Try it in five minutes
 

@@ -1,5 +1,6 @@
 {
   "testEnvironment": "StockMan Demo, installed locally beside the Development app, with invented cattle",
+  "buildBranch": "feature/ignus-version",
   "living": [],
   "protected": []
 }

@@ -1,14 +1,14 @@
 ---
 title: How StockMan is built and what it keeps
 summary: The layers of the app, the farm record behind every screen, and how sharing fits later without a rebuild.
-status: draft
+status: living
 share: true
 updated: 2026-12-24
 ---
 
 # How StockMan is built and what it keeps
 
-**Gerrit reviewed this page on 24 December 2026 and agreed to the choices below. Building is not approved.** He had asked for the code architecture and data model to be designed after the screens. The [code design for Ignus's version](../plans/stages/2-field-mvp/mvp-code-design.md) says which part of it is built first.
+**Gerrit reviewed this page on 24 December 2026 and agreed to the choices below.** He had asked for the code architecture and data model to be designed after the screens. The [code design for Ignus's version](../plans/stages/2-field-mvp/mvp-code-design.md) says which part of it is built first.
 
 ## The short answer
 
@@ -30,7 +30,7 @@ This suits StockMan for three reasons. A mistake stays visible with its reason. 
 1. **Agreed.** "The data capture and data quality should be a big priority for StockMan. In the future the app should change contextually based on the information that was captured."
 2. **The herd belongs to the farm,** "but different profiles should be able to login to the farm. In the end I want Ignus and his father to be able to work together on the MVP for their farm." He then chose to have both in [Ignus's version](sharing.md).
 3. **Agreed.** "Maybe ask the farmer and the foreman, and which ever one answers that is the answer."
-4. **Agreed.** "We can scrap the entire old app if necessary." The older pages stay until the new app has run at Ignus. Removing them is a task of its own after that, because it gives Ignus nothing now.
+4. **Agreed.** "We can scrap the entire old app if necessary." Later that day he agreed that the older pages [go first](lasting-code.md#5-the-old-app-goes-first).
 
 **Easy to change later,** so chosen for speed now: the records are saved in one file on the phone, not in a database. Changing that means reading the file once into the new place.
 
@@ -50,11 +50,11 @@ flowchart TD
 
 | Layer | Its one job | It never |
 | --- | --- | --- |
-| **Screens** `app/` | Show the farm and pass on what the farmer does | Saves anything itself or decides a rule |
+| **Screens** `screens/` | Show the farm and pass on what the farmer does | Saves anything itself or decides a rule |
 | **Farm rules** `farm/` | Decide what is allowed, and answer questions such as "who is in Group 2?" | Knows about buttons, files or the internet |
 | **Checks** `farm/checks.dart` | Look at what is typed and what the farm already knows, and return a short warning with its reason | Blocks work that already happened, or fills in a dose |
 | **Farm record** | Add one record to the list, whole or not at all | Changes or removes one |
-| **Phone storage** `store/` | Keep the list and the photos on the phone | Knows what a cow is |
+| **Phone storage** `storage/` | Keep the list and the photos on the phone | Knows what a cow is |
 | **Account** `account/` | Register, sign in, stay signed in | Holds herd records |
 | **Output** `output/` | Turn a finished session into Excel, Word or a page | Works out results of its own |
 
@@ -71,8 +71,9 @@ flowchart TD
 | Day it happened, time it was saved | 3 January, saved 4 January 06:12 | Work written down a day later still lands on the right day |
 | Kind and version of the record | Weighed, version 1 | Old records stay readable after the app changes |
 | What was recorded | 0017, 348,500 g | |
+| **What it changed** | The group of 0017 is now 2 | An older or newer app can work out the herd, also when it doesn't know this kind of record. [Why](lasting-code.md#1-a-record-says-what-happened-and-what-it-changed) |
 
-The fourth row costs almost nothing now and can't be added to old records afterwards.
+The fourth and the last row cost almost nothing now and can't be added to old records afterwards.
 
 ## What the farm knows
 
@@ -155,6 +156,6 @@ A phone is slower, by how much is not measured. One file is ample for Ignus's fa
 
 ## What this costs
 
-- More design now than a simple table of cattle, and a rule for each kind of record.
+- More design now than a simple table of cattle.
 - A mistake in an old record can't be wiped, only corrected. Deleting an account removes the person's name and closes the farm. What the law asks for beyond that must be checked before the Beta.
 - Records are not locked with their own key on the phone. Android's own protection applies. Decide on more before real farm data.

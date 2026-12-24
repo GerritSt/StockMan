@@ -70,8 +70,8 @@ For a breeder, try **“Which cows need following up?”** With 40 known exposed
 
 ## What exists in this draft
 
-- [Tag search](../../stockman/lib/src/herd/tag_lookup.dart) works on the existing validated camp response. [Widget tests](../../stockman/test/herd_workspace_test.dart) exercise selection, duplicate tags, camp changes and read counts. The initial product read still needs connectivity. Verify pagination, large herds, small screens and field legibility before relying on full coverage.
-- [Reconciliation](../../stockman/lib/src/herd/kraal_check.dart) is an isolated calculation with [synthetic cases](../../stockman/test/kraal_check_test.dart). It receives current validated observations by ID and a frozen optional list. It has no capture screen, authorisation layer, headcount-only counter, correction store or upload queue. It cannot determine whether another device has finished.
+- [Tag search](https://github.com/GerritSt/StockMan/blob/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/lib/src/herd/tag_lookup.dart) works on the existing validated camp response. [Widget tests](https://github.com/GerritSt/StockMan/blob/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/test/herd_workspace_test.dart) exercise selection, duplicate tags, camp changes and read counts. The initial product read still needs connectivity. Verify pagination, large herds, small screens and field legibility before relying on full coverage.
+- [Reconciliation](https://github.com/GerritSt/StockMan/blob/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/lib/src/herd/kraal_check.dart) is an isolated calculation with [synthetic cases](https://github.com/GerritSt/StockMan/blob/7c6c3ee1f4fec6a89e6ea28868f3967ed5bb8d01/stockman/test/kraal_check_test.dart). It receives current validated observations by ID and a frozen optional list. It has no capture screen, authorisation layer, headcount-only counter, correction store or upload queue. It cannot determine whether another device has finished.
 - Everything else above is proposed. The preview stays unchanged. See the [application architecture draft](../architecture/overview.md).
 
 ## Learn from a real job
