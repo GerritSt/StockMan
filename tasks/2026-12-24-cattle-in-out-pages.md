@@ -1,9 +1,11 @@
 ---
 title: Cattle in and out: birth, buy and sell
-status: todo
+status: done
+done: 2026-12-25
 phase: Build
 who: Unclaimed
 estimate: 3
+actual: 1
 order: 22
 created: 2026-12-24
 from: Gerrit asked on 24 December 2026 to add the other activities to Ignus's version
@@ -44,3 +46,7 @@ owns: stockman/lib/screens/herd/herd_page.dart stockman/lib/screens/herd/herd_fi
 Understanding: claimed by worker-392d239d. A farmer can write down a birth, a purchase and a sale, each on one page, and take it back with Undo. The herd changes at once and the history stays. It must not happen that an animal goes to the abattoir before its slaughter date without the farmer ticking that they know, or that a tag is used twice, also not the tag of an animal that left. A sale or purchase inside a session is not part of it. It is done when the acceptance above is shown by tests, on a normal and a very small phone, and the pages look like the final design.
 
 Progress: 25 December. The three pages, picking the mother, Add cattle and the filter work, with their own tests. Two other tasks open these pages, so this first part goes into the build branch early. Still to do: the build log and a last look.
+
+Evidence: `flutter analyze` is clean, `dart format --line-length 110` changes nothing, and all 822 tests pass at fe03a91, together with seven jobs in a session. The tests in `test/screens/herd/in_and_out/` save a birth of one, three and a stillborn calf, a purchase and a sale, and undo them. They refuse a tag twice, ask again for an abattoir when another early animal is added, keep everything typed when the phone is full, and open each page 320 pixels wide with letters 1.3 times as large. Pictures at 360 pixels were laid beside the final design. Not tried on a real phone. See the [build log](../docs/build-log/cattle-in-out-pages.md).
+
+Next: the animal's card and the Work page open these pages from their own tasks. For Gerrit and Ignus: should a heifer that calved become a cow by herself, and is 80 kg right for the warning about a calf's weight?
