@@ -35,7 +35,7 @@ jobs:
           "$tools/aapt2" dump badging "$RUNNER_TEMP/out/StockMan-Try.apk" | grep -E '^(package|application-label:|native-code|minSdk|targetSdk)'
       - name: Try it on an Android phone in the computer
         id: walk
-        # The next step then puts no file on the branch.
+        # The pictures on the branch show where it stopped.
         continue-on-error: true
         run: |
           sudo chown "$(id -un)" /dev/kvm
@@ -56,10 +56,9 @@ jobs:
           path: ${{ runner.temp }}/out
           retention-days: 30
       - name: Put the file on this branch
-        if: steps.walk.outcome == 'success'
         # A push with this token starts no new run.
         run: |
           mkdir -p try && cp "$RUNNER_TEMP/out/StockMan-Try.apk" try/ && cp "$RUNNER_TEMP"/out/pictures/*.png try/
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f try && git commit -m 'Put the try-out app where a phone can download it' && git push
+          git add -f try && git commit -m 'Put the try-out app where a phone can download it (walk: ${{ steps.walk.outcome }})' && git push

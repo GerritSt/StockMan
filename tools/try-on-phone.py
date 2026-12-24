@@ -24,7 +24,8 @@ def find(words, field=False):
     seen = []
     for _ in range(20):
         seen = boxes()
-        for said, x, y, is_field in seen:
+        # The buttons of the pages stand at the bottom, so the last one counts.
+        for said, x, y, is_field in seen if field else reversed(seen):
             if words in said and (is_field or not field):
                 return x, y
         time.sleep(1)
@@ -51,9 +52,12 @@ start()
 find('Create an account')
 picture('1-start')
 tap('Create an account')
-for field, typed in (('Your name', 'Tester'), ('Email', 'tester@example.com'), ('Password', 'invented1')):
-    tap(field, field=True)
+# Android says no names of fields here, so tap the first one and go on with the Tab key.
+tap('', field=True)
+for typed in ('Tester', 'tester@example.com', 'invented1'):
     adb('shell', 'input', 'text', typed)
+    time.sleep(1)
+    adb('shell', 'input', 'keyevent', 'KEYCODE_TAB')
 picture('2-account')
 tap('Create account')
 find('Try a sample farm')
