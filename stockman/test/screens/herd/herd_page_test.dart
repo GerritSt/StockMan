@@ -272,8 +272,8 @@ void main() {
     }
     await tap(tester, find.byTooltip('Groups and camps'));
     await tap(tester, find.text('New camp'));
-    expect(find.text('Not built yet'), findsOneWidget);
-    await tap(tester, find.byType(BackButton));
+    expect(find.text('Your camps'), findsOneWidget);
+    await tap(tester, find.text('Cancel'));
 
     await book.save(
       Act.changePeople,
