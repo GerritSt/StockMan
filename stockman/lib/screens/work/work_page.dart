@@ -17,6 +17,8 @@ import 'first_job_rows.dart';
 import 'new_session.dart';
 import 'others_at_work.dart';
 import 'session_page.dart';
+import 'vet/vet_visit_page.dart';
+import 'vet/visit_sheet.dart';
 import 'work_done_row.dart';
 import 'worker_page.dart';
 
@@ -42,6 +44,7 @@ class WorkPage extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(Look.boxSide, 14, Look.boxSide, 0),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: 10,
               children: [
                 for (final session in mine)
@@ -57,6 +60,12 @@ class WorkPage extends StatelessWidget {
                     onPressed: () => openNewSession(context),
                     child: const Text('Start new session'),
                   ),
+                if (scope.can(Act.recordWork))
+                  OutlinedButton.icon(
+                    onPressed: () => openVetVisit(context),
+                    icon: const Icon(vetSign),
+                    label: const Text('Vet\'s visit'),
+                  ),
               ],
             ),
           ),
@@ -65,6 +74,7 @@ class WorkPage extends StatelessWidget {
             builder: (waiting) => PartHeading('Needs attention', number: waiting == 0 ? null : waiting),
           ),
           const QuestionCards(),
+          const ReportsToCome(),
           const FirstJobRows(),
           CountWaiting(
             builder: (waiting) => waiting > 0

@@ -107,6 +107,7 @@ Phone testPhone({
   FarmFiles? files,
   Map<String, Uint8List>? saved,
   SendText? sendText,
+  TakePhoto? takePhoto,
   Account? account,
   FarmService? service,
   Clock? clock,
@@ -123,6 +124,7 @@ Phone testPhone({
       saved?[name] = bytes;
       return true;
     },
+    takePhoto: takePhoto ?? ({required camera}) async => null,
     sendText: sendText ?? (_) async => true,
   );
 }

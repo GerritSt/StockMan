@@ -14,7 +14,7 @@ const mayUse = {
 
 /// Packages and parts of Dart that only one folder needs.
 const packages = {
-  'farm': {'dart:async', 'dart:convert', 'dart:math'},
+  'farm': {'dart:async', 'dart:convert', 'dart:math', 'dart:typed_data'},
   'account': {'dart:async', 'dart:convert', 'dart:io', 'package:supabase_flutter/', 'package:path_provider/'},
   'storage': {'dart:async', 'dart:convert', 'dart:io', 'dart:typed_data'},
   'output': {'dart:convert', 'dart:typed_data', 'package:archive/', 'package:pdf/'},

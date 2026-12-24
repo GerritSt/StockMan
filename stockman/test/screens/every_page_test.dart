@@ -29,6 +29,7 @@ void main() {
   };
   const forWhoChangesTheHerd = {
     'earlier-work': ['Work', 'All earlier work'],
+    'vet-visit': ['Work', "Vet's visit"],
     'farm': ['Farm'],
     'group': ['Farm', 'Group 2'],
     'move': ['Farm', 'Group 2', 'Move'],
@@ -68,6 +69,7 @@ void main() {
   /// Anna and Ben put Group 2 in different camps. These pages then get rows that are not there otherwise.
   const whileTheyDisagree = {
     'work': ['Work'],
+    'vet-visit': ['Work', "Vet's visit"],
     'farm': ['Farm'],
     'group': ['Farm', 'Group 2'],
     'question': ['Work', 'Where is Group 2?'],

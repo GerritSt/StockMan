@@ -16,6 +16,7 @@ const _undoable = {
   'tag-changed': Act.recordWork,
   'born': Act.recordWork,
   'dipped': Act.recordWork,
+  'vet-visited': Act.recordWork,
   'counted': Act.recordWork,
   'bought': Act.changeHerd,
   'sold': Act.changeHerd,
