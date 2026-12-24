@@ -17,11 +17,12 @@ Future<void> openStockMan(
   required MemoryFiles files,
   Account? account,
   FarmService? service,
+  Clock? clock,
 }) async {
   await tester.pumpWidget(
     StockMan(
       key: UniqueKey(),
-      phone: testPhone(files: files, account: account, service: service),
+      phone: testPhone(files: files, account: account, service: service, clock: clock),
     ),
   );
   await tester.pumpAndSettle();

@@ -60,6 +60,8 @@ class _StartPageState extends State<StartPage> {
           // A farm that is here already opens. It is never held up by one that is not.
           if (here.isEmpty) return _show(_Shows.noAnswer);
         }
+        // What came now does not take the place of the farm that was open last.
+        if (here.isNotEmpty) await phone.files.remember(user.id, here.last);
       }
       if (_still(user)) await _openLast();
     } catch (_) {
@@ -95,7 +97,7 @@ class _StartPageState extends State<StartPage> {
     _Shows.noAnswer => _Message(
       title: 'Are you on a farm already?',
       lines: ['StockMan could not look for your farms.', problemWords(_problem!)],
-      onAgain: _look,
+      onAgain: () => _look(signedIn: true),
       goOn: TextButton(onPressed: _openLast, child: const Text('Go on without')),
     ),
     _Shows.firstMinutes => const FirstMinutes(),

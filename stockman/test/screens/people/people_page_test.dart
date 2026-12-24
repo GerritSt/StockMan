@@ -62,6 +62,17 @@ void main() {
     expect(await ben.files.of(ben.account.user!.id), isEmpty);
   });
 
+  testWidgets('a code is shown for one day, as long as it works', (tester) async {
+    final anna = await alone(tester);
+    final code = await makeCode(tester, 'Worker');
+    await anna.pickUp(tester, clock: () => DateTime(2027, 1, 5, 7));
+    await openPeoplePage(tester);
+    expect(find.text(code), findsOneWidget);
+    await anna.pickUp(tester, clock: () => DateTime(2027, 1, 5, 12));
+    await openPeoplePage(tester);
+    expect(find.text(code), findsNothing);
+  });
+
   testWidgets('without signal there is no code, and it can be tried again', (tester) async {
     final anna = await alone(tester);
     anna.service.noSignal = true;

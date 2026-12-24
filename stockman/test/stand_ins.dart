@@ -103,14 +103,20 @@ Future<FarmBook> smallFarm(RecordStore store) async {
 
 /// A phone for a test, with someone signed in. Files that the farmer saves come into [saved]. Without a
 /// [service] it has an online service of its own, where nobody shared a farm yet.
-Phone testPhone({FarmFiles? files, Map<String, Uint8List>? saved, Account? account, FarmService? service}) {
+Phone testPhone({
+  FarmFiles? files,
+  Map<String, Uint8List>? saved,
+  Account? account,
+  FarmService? service,
+  Clock? clock,
+}) {
   final at = DateTime.now().microsecondsSinceEpoch;
   final user = account ?? StandInAccount.signedIn();
   return Phone(
     account: user,
     files: files ?? MemoryFiles(),
     service: service ?? Online().as(user.user?.id ?? 'nobody'),
-    clock: slowClock(),
+    clock: clock ?? slowClock(),
     newId: easyIds('id-$at'),
     saveFile: (name, bytes) async {
       saved?[name] = bytes;

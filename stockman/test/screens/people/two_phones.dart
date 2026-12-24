@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/people.dart';
 
 import '../../account/stand_in_account.dart';
@@ -10,22 +11,23 @@ import '../start/open_app.dart';
 /// Someone with a phone of their own. The test shows one phone at a time, and [pickUp] changes to another.
 /// All phones of a test reach the same online service.
 class Someone {
-  Someone._(this.name, this.account, this.service);
+  Someone._(this.name, this.account, this.online, this.service);
 
   final String name;
   final StandInAccount account;
+  final Online online;
   final StandInService service;
   var files = MemoryFiles();
 
   static Future<Someone> withPhone(String name, Online online) async {
     final account = StandInAccount();
     await account.register(name: name, email: '${name.toLowerCase()}@example.com', password: 'sample-pass');
-    return Someone._(name, account, online.as(name));
+    return Someone._(name, account, online, online.as(name));
   }
 
   /// Opens the app on this phone, as if it was closed before.
-  Future<void> pickUp(WidgetTester tester) =>
-      openStockMan(tester, files: files, account: account, service: service);
+  Future<void> pickUp(WidgetTester tester, {Clock? clock}) =>
+      openStockMan(tester, files: files, account: account, service: service, clock: clock);
 }
 
 /// Goes back to the page with the buttons at the bottom.

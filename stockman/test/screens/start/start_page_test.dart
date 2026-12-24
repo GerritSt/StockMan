@@ -145,6 +145,30 @@ void main() {
       expect(openFarm(tester).farm.farmName, 'Doornhoek');
     });
 
+    testWidgets('a farm she joined elsewhere comes too, and the one she had open stays open', (tester) async {
+      final anna = await newPhone(tester);
+      await signIn(tester);
+      final account = anna.account.user!.id, own = await anna.files.of(account);
+      // Ben invites her to his farm, and she joins it on her other phone.
+      final ben = await Someone.withPhone('Ben', anna.online);
+      await ben.pickUp(tester);
+      await tap(tester, 'Try a sample farm');
+      final code = (await makeCode(tester, 'Worker')).replaceAll(' ', '');
+      final joined = await anna.service.joinFarm(code, person: 'anna-on-bens-farm');
+
+      await anna.account.signOut();
+      await anna.pickUp(tester);
+      await signIn(tester);
+      expect(openFarm(tester).farm.farmName, 'Doornhoek');
+      final now = {for (final farm in await anna.files.of(account)) farm.farm: farm.device};
+      expect(now, hasLength(3));
+      expect(now, contains(joined.farm));
+      // The farms that were here already were not fetched again.
+      for (final farm in own) {
+        expect(now[farm.farm], farm.device);
+      }
+    });
+
     testWidgets('a farm that is on the phone opens, also when the others can not be fetched', (tester) async {
       final anna = await newPhone(tester);
       anna.service.noSignal = true;

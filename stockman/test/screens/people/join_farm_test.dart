@@ -133,7 +133,8 @@ void main() {
     await join(tester, code);
     expect(openFarm(tester), same(book));
     expect(book.profile, Profile.farmer);
-    expect(find.text('Join the farm'), findsNothing);
+    expect(find.byType(BackButton), findsNothing);
+    expect(find.text('Sample Farm').hitTestable(), findsOneWidget);
   });
 
   for (final (width, height, text) in phones) {
