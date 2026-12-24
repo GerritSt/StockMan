@@ -48,6 +48,10 @@ updated: 2026-12-23
 
 **If building runs late,** first shrink [what the review added](#what-the-review-added). Then drop the first sorting into groups, then adding by tag, then everything on the farm page except totals and open work. The invented herd is already sorted, so Ignus can still play. **Never drop** the restart check, the separate dose step or the check that the files are right. If those fail on 3 January, Ignus gets the browser design to play with, and the app follows when it is right.
 
+### Profiles and a shared herd
+
+**Waiting for Gerrit.** On 24 December he wrote that profiles "might" be needed before 4 January, and that in the end Ignus and his father should work together on one farm. Three ways are in front of him: profiles only, which is our advice, profiles and a shared herd, or both after 4 January. The [profile pages](../3-beta/beta.md#profiles-for-farmer-foreman-and-worker) are being drawn meanwhile. If they come in, they are one separate task that can drop out alone.
+
 ### Sign-in
 
 **One account per person, with email and password.** Agreed by Gerrit for planning on 23 December 2026. In the [guided review](../../../design/mockups/2026-12-24-guided-review/README.md#result) on 23 December 2026 Gerrit asked for a login as modern apps have it, and saw no use for changing person on one phone. That replaces the name and PIN planned before.
@@ -68,7 +72,7 @@ updated: 2026-12-23
 
 ### What the review added
 
-**Under discussion.** The next round decides. All of these fit only if the design is settled by the evening of 27 December.
+**All of these are settled** in [round 17](../../../design/mockups/2026-12-24-fourth-review/README.md), the final design for this version. The last column says what goes first if building runs late.
 
 | New piece | Smallest version that is still good | If time runs short |
 | --- | --- | --- |
@@ -81,7 +85,7 @@ updated: 2026-12-23
 
 After these come sorting into groups and adding by tag, as below. Gerrit left this order to our recommendation on 23 December 2026.
 
-**Three pages at the bottom: Farm, Work and Herd.** Gerrit removed the Groups page the same day, because managing groups is not complex enough for a page of its own. Tapping a group on the farm page still opens it, and that page stays clean. Making groups and camps is proposed for the herd page. He confirms that in the next round.
+**Three pages at the bottom: Farm, Work and Herd.** Gerrit removed the Groups page the same day, because managing groups is not complex enough for a page of its own. Tapping a group on the farm page still opens it, and that page stays clean. Groups and camps are made under the three dots on the herd page. Gerrit said yes on 24 December.
 
 
 **The Excel list moves to right after 4 January.** Its check screen was not clear to Gerrit and must be drawn again.
@@ -117,11 +121,11 @@ The plan follows the [MVP design](../../../design/mockups/2026-12-23-mvp-design/
 | How a group works | Pieces 2 and 4 |
 | The printed page | Piece 13 only |
 
-Adding by tag, sign-in, and the printed page are being drawn now. Their tasks stay drafts until Gerrit has reviewed them.
+Gerrit accepted [round 17](../../../design/mockups/2026-12-24-fourth-review/README.md) as the final design for this version on 24 December 2026.
 
 ### How it is built
 
-The [code design](mvp-code-design.md) says how the parts fit. Each task below is written so that an AI agent without any other context can do it. **They are drafts.** They become final after the design review.
+The [code design](mvp-code-design.md) says how the parts fit. Each task below is written so that an AI agent without any other context can do it. They match the final design and wait for Gerrit's "Build it".
 
 | | Task | Waits for |
 | --- | --- | --- |
@@ -129,14 +133,14 @@ The [code design](mvp-code-design.md) says how the parts fit. Each task below is
 | 2 | [Look and pages](../../../../tasks/2026-12-23-look-and-pages.md) | |
 | 3 | [Sign-in and people](../../../../tasks/2026-12-23-sign-in-and-people.md) | 1, 2 |
 | 4 | [Herd and animal](../../../../tasks/2026-12-23-herd-and-animal.md) | 1, 2 |
-| 5 | [Groups and camps](../../../../tasks/2026-12-23-groups-and-camps.md) | 1, 2 |
+| 5 | [Groups and camps](../../../../tasks/2026-12-23-groups-and-camps.md) | 1, 2, 4 |
 | 6 | [A session](../../../../tasks/2026-12-23-group-session.md) | 1, 2 |
 | 7 | [Excel, Word and print](../../../../tasks/2026-12-23-session-files.md) | 1, 2 |
 | 8 | [Add by tag](../../../../tasks/2026-12-23-add-by-tag.md) | 4, 5 |
 | 9 | [Correct and finish](../../../../tasks/2026-12-23-correct-and-finish.md) | 6, 7, 8 |
 | 10 | [The app for Ignus](../../../../tasks/2026-12-23-app-for-ignus.md) | 3, 9 |
 
-Two agents can start at once, then five.
+Two agents can start at once, then four.
 
 ## The pieces
 
@@ -146,7 +150,7 @@ Each piece ends with something Gerrit can try on his phone. The size is a judgem
 
 | | Piece | What he can try | Needs | Size |
 | --- | --- | --- | --- | --- |
-| 1 | **Look and pages** | The simple header, the four pages Farm, Work, Herd and Groups, and the list, popup and sheet that every later screen uses | | Medium |
+| 1 | **Look and pages** | The simple header, the three pages Farm, Work and Herd, and the list, popup and sheet that every later screen uses | | Medium |
 | 2 | **One farm record** | Nothing new to see. Cattle, groups, camps and every job are kept in one place on the phone, with full history. | | Large |
 | 3 | **Herd and animal** | Find 0017 beside 17 in one herd list, open the card, see its history | 1, 2 | Medium |
 | 4 | **Groups and camps** | Make and rename a group, move it to another camp, give an animal another group | 3 | Medium |
@@ -194,9 +198,8 @@ The older screens keep working in the Development app until their replacement is
 
 ## To decide with Gerrit
 
-1. **Is the [MVP design](../../../design/mockups/2026-12-23-mvp-design/README.md) right,** including its [open questions](../../../design/mockups/2026-12-23-mvp-design/README.md#to-agree)?
-2. **Are the new screens right,** once drawn: adding by tag, sign-in, the printed page and Word?
-3. **"Build it",** after that review. One yes covers the screens, the code design and the ten tasks. Bringing the checked code into development can be part of it.
+1. **What does 4 January get of profiles and a shared herd?** See [profiles and a shared herd](#profiles-and-a-shared-herd). The screens and the code design are agreed.
+2. **"Build it",** after that. One yes covers the screens, the code design and the ten tasks. Bringing the checked code into development can be part of it.
 
 Two technical choices are made in the code design. Records stay in one plain file that is only added to, not a database. Old Demo sessions are left behind, because they are invented.
 

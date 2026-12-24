@@ -3,39 +3,41 @@ title: Keep the farm in one record on the phone
 status: todo
 phase: Build
 who: Unclaimed
-estimate: 6
+estimate: 8
 order: 1
 created: 2026-12-23
 from: Gerrit wants Ignus to play with a first version on 4 January 2027
 branch: feature/team-farm-record
 story: P3
-design: docs/design/mockups/2026-12-23-mvp-design/README.md
-outcome: Cattle, groups, camps, people and sessions are kept in one place on the phone and survive a restart.
-contract: Provide FarmBook, FarmState, FarmEvent, SessionReport and seedSampleFarm from the code design. Reuse journal.dart unchanged.
-acceptance: Every action in the interface works, survives a reopen and leaves nothing behind when its save fails. Every record names the person signed in. 1,000 events open within a second.
+design: docs/design/mockups/2026-12-24-fourth-review/README.md
+outcome: Cattle, groups, camps, products, people and sessions are kept in one place on the phone and survive a restart.
+contract: Provide FarmBook, FarmState, FarmEvent, FarmStore, PhoneStore, Breed, the checks, SessionReport and seedSampleFarm from the code design. Reuse journal.dart unchanged.
+acceptance: Every action in the interface works, survives a reopen and leaves nothing behind when its save fails. Every record names the farm and person. 1,000 events open within a second.
 depends: none
-owns: stockman/lib/src/farm/farm_events.dart stockman/lib/src/farm/farm_book.dart stockman/lib/src/farm/farm_state.dart stockman/lib/src/farm/session_report.dart stockman/lib/src/farm/sample_farm.dart stockman/test/farm_book_test.dart stockman/pubspec.yaml stockman/pubspec.lock
+owns: stockman/lib/src/farm/farm_events.dart stockman/lib/src/farm/farm_store.dart stockman/lib/src/farm/farm_book.dart stockman/lib/src/farm/farm_state.dart stockman/lib/src/farm/checks.dart stockman/lib/src/farm/breed.dart stockman/lib/src/farm/session_report.dart stockman/lib/src/farm/sample_farm.dart stockman/lib/src/store/phone_store.dart stockman/test/farm_book_test.dart stockman/test/farm_checks_test.dart stockman/test/phone_store_test.dart stockman/pubspec.yaml stockman/pubspec.lock
 ---
 
-**Draft.** Final after Gerrit has reviewed the design and said "Build it". Until then nobody claims it.
+**Ready, but waiting for Gerrit's "Build it".** Until then nobody claims it.
 
 **The app.** StockMan is a Flutter app for cattle farmers in South Africa. It is used outdoors, with one hand, often without signal. This task is part of the [first version for Ignus](../docs/plans/stages/2-field-mvp/mvp-build-plan.md#ignuss-version-on-4-january), a farmer who will play with it using invented cattle.
 
 **Read first,** in this order: the [code design](../docs/plans/stages/2-field-mvp/mvp-code-design.md), which names every file and function, then [how to claim and finish a task](../docs/development/parallel-agents.md#execute-one-task).
 
-**Look at.** The [MVP design](../docs/design/mockups/2026-12-23-mvp-design/README.md) shows the style and flow of the app.
+**Look at.** Nothing to draw here. The [final design](../docs/design/mockups/2026-12-24-fourth-review/README.md) shows how the records are used.
 
 **Build.**
 
-- The events, book, state and report exactly as named under Interfaces in the code design.
-- The packages `crypto`, `pdf` and `printing` at the versions the code design names. Build the Android Demo once with them before going on.
-- An invented farm with 100 cattle in 6 groups and camps, 0017 beside 17, 5 cattle without a group, and one earlier weighing. No real names or records.
-- A test for every action: done, reopened from the file, and with a failing save.
+- The events, storage, book, state, checks, breed and report exactly as named under Interfaces in the code design. Read [how StockMan is built](../docs/architecture/farm-record.md) for the reasons.
+- The packages `pdf` and `printing` at the versions the code design names. Build the Android Demo once with them before going on.
+- A sample farm with 100 made-up cattle in 6 groups and camps, 0017 beside 17, 5 cattle without a group, two earlier weighings, one vaccine used before and pure, mixed and unknown breeds. No real names or records.
+- A test for every action: done, reopened from the file, and with a failing save. Also with the last line cut off, and with a record from a newer version.
 - A test where Group 2 moves from Hill to Valley. A result from before the move still says Hill.
-- A test that every action is refused while nobody is signed in, and that the last person can't be removed.
+- A test for each limit of the unusual weight, with nine and with ten animals weighed before it, and for every other check.
+- Tests for breeds: eighths that make one whole, a part that is not known, no breed against "not sure", and a calf of two mixed parents.
+- A test that two farms on one phone never share a record.
 
 **Failure to prevent.** A record that is lost, doubled or attached to the wrong animal.
 
-**Outside this task.** Screens, the files themselves, the other 15 jobs, loading lists and sharing.
+**Outside this task.** Screens, the files themselves, the other 15 jobs, loading lists, profiles and sharing.
 
 **Before you finish.** Change only the files under `owns`. In `stockman/`, `dart format` changes nothing, `flutter analyze` is clean, and this task's tests and the older ones for the files you touched pass with Flutter 3.32.8. Say under Evidence what you ran and what only a phone can show. If something here is unclear or does not fit the code design, write Blocked with the question and stop.

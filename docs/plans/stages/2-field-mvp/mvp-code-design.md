@@ -8,7 +8,7 @@ updated: 2026-12-24
 
 # Code design for Ignus's version
 
-For the [4 January version](mvp-build-plan.md#ignuss-version-on-4-january). **A draft for Gerrit's review.** It is the first part of [how StockMan is built and what it keeps](../../../architecture/farm-record.md), which explains the layers, the records and how sharing fits later. Read that first. It holds Gerrit's answers from [design round 16](../../../design/mockups/2026-12-24-third-review/README.md#result). The new parts of [round 17](../../../design/mockups/2026-12-24-fourth-review/README.md), such as more tag colours and days no slaughter for vaccines, are proposed until he reviews them. The tasks are updated to match this page after that. Until then this page wins where a task differs.
+For the [4 January version](mvp-build-plan.md#ignuss-version-on-4-january). **A draft for Gerrit's review.** It is the first part of [how StockMan is built and what it keeps](../../../architecture/farm-record.md), which explains the layers, the records and how sharing fits later. Read that first. The screens are in [design round 17](../../../design/mockups/2026-12-24-fourth-review/README.md), which Gerrit accepted as the final design for this version on 24 December 2026. The ten tasks match this page.
 
 ## Goal
 
@@ -49,7 +49,7 @@ Everything is under `stockman/lib/src`.
 | `farm.colour-added` | a tag colour from the app's fixed list. Yellow, blue and green are there from the start. |
 | `person.added`, `person.changed` | name, photo file. Never the email or password. |
 | `camp.added` | camp, name |
-| `group.added`, `group.renamed`, `group.moved` | group, name or camp |
+| `group.added`, `group.renamed`, `group.moved`, `group.removed` | group, name or camp. Only an empty group can be removed. |
 | `cattle.added` | for each animal: ID, tag, tag colour, kind, breed or none, group or none |
 | `cattle.undone` | animals just added, only while nothing is recorded for them |
 | `cattle.breed-added` | animal, breed. Only where it was unknown. |
@@ -67,7 +67,7 @@ Everything is under `stockman/lib/src`.
 
 - `static Future<FarmBook> open(FarmStore store, {required String person, required String device})`
 - `FarmState get state`, and it is a `Listenable` that reports after each saved event.
-- One method per action: `addCamp`, `addGroup`, `renameGroup`, `moveGroup`, `addCattle(List<NewAnimal>)`, `undoCattle`, `addBreed`, `groupCattle`, `saveProduct`, `startSession`, `addToSession`, `record`, `skip`, `correct`, `finish`, `discard`. Each returns after the event is on the phone.
+- One method per action: `addCamp`, `addGroup`, `renameGroup`, `moveGroup`, `removeGroup`, `addColour`, `addCattle(List<NewAnimal>)`, `undoCattle`, `addBreed`, `groupCattle`, `saveProduct`, `startSession`, `addToSession`, `record`, `skip`, `correct`, `finish`, `discard`. Each returns after the event is on the phone.
 - Every action passes one private `_may(person, action)`, which says yes for now. Profiles go there, in this version or the next.
 - A broken rule throws `FarmRule(message)` and saves nothing. A failed write throws `NotSaved`.
 - One user action is one line, also for many animals. It is saved whole or not at all.
@@ -100,7 +100,7 @@ A check never saves, changes or blocks. A dose far from the label belongs to tre
 
 `account/account.dart` has `register`, `signIn`, `signOut`, and `Stream<Account?>`. `Account` has only an ID and an email. `app/start.dart` chooses what opens: register, the first minutes, or the farm.
 
-`farm/farm_state.dart` answers questions only: `cattle`, `animal(id)`, `find(text)`, `groups`, `inGroup(id)`, `ungrouped`, `campOf(animal)`, `history(animal)`, `products`, `openSessions`, `session(id)`, `result(session, animal, job)`, `left(session)`.
+`farm/farm_state.dart` answers questions only: `cattle`, `animal(id)`, `find(text)`, `groups`, `inGroup(id)`, `ungrouped`, `campOf(animal)`, `history(animal)`, `products`, `openSessions`, `session(id)`, `result(session, animal, job)`, `left(session)`, `colours`, `expectedWeight(session, animal)`, `noSlaughterUntil(animal)`.
 
 `farm/session_report.dart` has `SessionReport.of(FarmState, sessionId)`: title, date, groups, camps, people, bottles, one row per animal, jobs, skips and corrections. It is the only source for all three outputs.
 
@@ -108,7 +108,7 @@ A check never saves, changes or blocks. A dose far from the label belongs to tre
 
 `farm/sample_farm.dart` has `seedSampleFarm(FarmBook)`, which writes the invented herd once, into a farm marked as sample. Starting with own cattle opens a second, empty farm.
 
-`app/farm_look.dart` holds the theme, sizes and `EarTag`. `app/farm_parts.dart` has `FarmHeader`, `showCard`, `showChoice`, `ReasonPicker` and `NumberPad`. `app/farm_app.dart` has `FarmApp(book)` and one file per page: `farm_page.dart`, `work_page.dart`, `herd_page.dart`. A group opens from the farm page, and groups and camps are made from the herd page. Each page takes the `FarmBook`. Task 2 gives every page a plain first version, and later tasks fill in their own page.
+`app/farm_look.dart` holds the theme, sizes and `EarTag`. `app/farm_parts.dart` has `FarmHeader`, `showCard`, `showChoice`, `ReasonPicker` and `NumberPad`. `app/farm_app.dart` has `FarmApp(book)` and one file per page: `farm_page.dart`, `work_page.dart`, `herd_page.dart`. A group opens from the farm page in `group_page.dart`, and groups and camps are made under the three dots on the herd page. The other screens are `animal_card.dart`, `session_setup.dart`, `products.dart`, `session_page.dart`, `record_popup.dart`, `session_finish.dart`, `add_cattle.dart`, `breed_sheet.dart`, `sort_cattle.dart`, `account_pages.dart`, `first_minutes.dart` and `profile_page.dart`. Each page takes the `FarmBook`. Task 2 gives every page a plain first version, and later tasks fill in their own page.
 
 `features/activities/workbook.dart` offers `Uint8List workbookOf(List<List<Object>> rows)`.
 
