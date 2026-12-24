@@ -34,7 +34,6 @@ Never paste a key, a password or the settings file in a chat.
 | Question | What we suggest |
 | --- | --- |
 | **May the app code go into development?** It is on [feature/ignus-version](https://github.com/GerritSt/StockMan/compare/development...feature/ignus-version) now. | Yes, after the test of 2 January. |
-| **A first weight that can't be right.** An animal without an earlier weight can get 4120 kg without a warning, because the approved check compares with an earlier weight. | Ask for it twice above 1500 kg. |
 | **The page for testers in [Afrikaans](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/docs/testers/toets-stockman.md).** | Read it once as a native speaker. The words to look at are in [its task](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/tasks/2026-12-24-tester-files.md). |
 
 The live hub shows `main`. It changes only when you say yes to that as well.

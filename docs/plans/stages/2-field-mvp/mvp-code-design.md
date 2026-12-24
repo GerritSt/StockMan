@@ -75,7 +75,7 @@ The old app leaves the project first. The new one is in `stockman/lib`, one fold
 
 | Check | Rule |
 | --- | --- |
-| Unusual weight | Too far from what is expected, by the limits below. Without an earlier weight there is no check. |
+| Unusual weight | Too far from what is expected, by the limits below. Without an earlier weight, only one above 1500 kg must be typed again. Gerrit chose this on 24 December 2026. |
 | Dose for this animal | Works out ml from the label and the last weight, and shows that weight with its date. It never fills in the dose. |
 | Too young | Younger than the label's youngest age. Without a birth date it says that the age is not known. |
 | Given before | The same product within 14 days |
