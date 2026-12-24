@@ -1,6 +1,8 @@
 ---
 title: Weigh and vaccinate groups in one session
-status: todo
+status: done
+done: 2026-12-24
+actual: 0.5
 phase: Build
 who: Unclaimed
 estimate: 6
@@ -48,3 +50,11 @@ owns: stockman/lib/screens/work/new_session.dart stockman/lib/screens/work/pick_
 **Outside this task.** Corrections, skips, finishing and the other jobs. Do not show those jobs.
 
 **Before you finish.** Change only the files under `owns`. In `stockman/`, `dart format --line-length 110` changes nothing, `flutter analyze` is clean, and all tests pass with Flutter 3.32.8. Fill the [build log](../docs/build-log/README.md) page `docs/build-log/group-session.md` for Gerrit, in plain words. If something here is unclear or does not fit the code design, write Blocked with the question and stop.
+
+Understanding: (look-pages-ef746456) A farmer picks groups and jobs on one page, compares the vaccine bottle, and starts. The session is one table with a row for each animal, by tag, and a column for each job. A tap on an animal opens a popup with the number pad. Save names the weight and the tag. The dose has its own sheet with tag, product and batch, and is never one tap away from Save. A weight far from expected is typed a second time. To prevent: a dose by accident, a value on the next animal, and a typed weight that disappears when the popup closes. The table and popup only read what the job's file says, so a next job that is weighed or comes from a bottle needs no change there. Left out: skip, correct, finish, discard, changing jobs, and the other jobs of the design. Proof: tests as farmer and as worker, two fast taps at 320, 360, 390 and 412 pixels and with letters 1.3 times as large, reopening the app, and pictures beside the design.
+
+Progress: Session setup, bottle, table, popup and dose step built and merged with farm-answers. Smaller files were added in `screens/work/` as the release thread allowed.
+
+Evidence: Flutter 3.32.8, `flutter analyze` clean, 330 tests pass, 49 of them for these pages, as farmer and as worker. Twelve quick taps on Save give one weight and no dose at 320, 360, 390 and 412 pixels, each also with letters 1.3 times as large. A weight far from expected is typed again. Reopening the app goes on with the session. Seven faults put in on purpose: five were caught, and for two a second guard still prevented a double save. The screens stand beside the design in the build log. No phone was used.
+
+Next: correct-and-finish can start. It adds skip, change, the unknown tag, discard and finish. `openNewSession(context, groupId: ...)` is ready for the group page. The table row in `session_table.dart` is a small copy of the one in `herd_page.dart`, and could become one shared part.
