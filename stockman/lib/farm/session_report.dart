@@ -67,6 +67,8 @@ class SessionReport {
     return ReportRow(
       tag: animal?.tag ?? '',
       colour: animal?.colour ?? '',
+      kind: animal?.kind ?? '',
+      breed: animal?.breed?.name ?? '',
       group: group == null ? '' : farm.now(group, What.name) as String? ?? '',
       camp: farm.campName(place.camp),
       results: [for (final job in session.jobs) _result(session, id, job)],
@@ -144,11 +146,14 @@ class ReportRow {
     required this.tag,
     required this.colour,
     required this.results,
+    this.kind = '',
+    this.breed = '',
     this.group = '',
     this.camp = '',
   });
 
-  final String tag, colour, group, camp;
+  /// The [breed] is its short name, and empty when nobody filled it in.
+  final String tag, colour, kind, breed, group, camp;
 
   /// One for each of [SessionReport.jobs], in the same order.
   final List<ReportResult> results;
