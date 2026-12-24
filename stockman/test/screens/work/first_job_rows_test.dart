@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:stockman/farm/farm_book.dart';
+import 'package:stockman/farm/groups.dart';
+import 'package:stockman/farm/jobs/all_jobs.dart';
+import 'package:stockman/farm/jobs/vaccinate.dart';
+import 'package:stockman/farm/jobs/weigh.dart';
+import 'package:stockman/farm/medicine.dart';
 import 'package:stockman/farm/sessions.dart';
 import 'package:stockman/farm/take_over.dart';
 import 'package:stockman/screens/look/page_bar.dart';
@@ -20,6 +26,29 @@ void main() {
       await tap(tester, 'Start');
     }
     await tap(tester, 'Work');
+  }
+
+  /// Weighs, vaccinates, corrects and finishes, without the screens.
+  Future<void> doAllThree(FarmBook book) async {
+    const weigh = Weigh(), vaccinate = Vaccinate();
+    final product = book.farm.productsFor(vaccinate).first;
+    final bottle = Bottle(
+      product: product.id,
+      name: product.name,
+      batch: '007',
+      expires: '2027-06',
+      label: product.label,
+    );
+    final id = await book.startSession(
+      groups: [book.farm.groups[1].id],
+      jobs: allJobs,
+      bottles: {vaccinate.id: bottle},
+    );
+    final animal = book.farm.session(id)!.animals.first;
+    await book.record(id, animal, weigh, {Weigh.grams: 448000});
+    await book.record(id, animal, vaccinate, Vaccinate.dataOf(bottle));
+    await book.correct(id, animal, weigh, {Weigh.grams: 438000}, reason: 'Entered wrong');
+    await book.finishSession(id, reason: 'Only trying it out');
   }
 
   testWidgets('three small jobs wait on the sample farm, and finding 0017 ticks one off', (tester) async {
@@ -75,6 +104,45 @@ void main() {
     await tap(tester, 'Weigh and vaccinate Group 2');
     expect(find.text('New session'), findsNothing);
     expect(find.text('448'), findsOneWidget, reason: 'the weight that Anna saved');
+  });
+
+  testWidgets('after all three it asks once what they think, also after closing the app', (tester) async {
+    onPhone(tester);
+    final files = MemoryFiles(), account = await anna();
+    await openStockMan(tester, files: files, account: account);
+    await tap(tester, 'Try a sample farm');
+    await tap(tester, 'Work');
+    await doAllThree(openFarm(tester));
+    await tester.pumpAndSettle();
+    expect(find.text('Find 0017'), findsNothing);
+    expect(find.text('You tried all three'), findsOneWidget);
+    expect(find.text('1'), findsNWidgets(2), reason: 'beside the heading and on the button at the bottom');
+    await savePicture(tester, 'send-code-tell-us');
+
+    await tap(tester, 'Tell us what you think');
+    expect(find.text('Send feedback'), findsOneWidget);
+    await tap(tester, 'Cancel');
+    expect(find.text('Nothing needs attention'), findsOneWidget);
+    expect(find.text('1'), findsNothing);
+
+    await openStockMan(tester, files: files, account: account);
+    await tap(tester, 'Work');
+    expect(find.text('Nothing needs attention'), findsOneWidget);
+  });
+
+  testWidgets('with a full phone the question still opens, and the row stays', (tester) async {
+    onPhone(tester);
+    final files = MemoryFiles();
+    await openStockMan(tester, files: files, account: await anna());
+    await tap(tester, 'Try a sample farm');
+    await tap(tester, 'Work');
+    await doAllThree(openFarm(tester));
+    await tester.pumpAndSettle();
+    files.stores.values.single.fails = true;
+    await tap(tester, 'Tell us what you think');
+    expect(find.text('Send feedback'), findsOneWidget);
+    await tap(tester, 'Cancel');
+    expect(find.text('Tell us what you think'), findsOneWidget);
   });
 
   testWidgets('a farm of your own has no small jobs', (tester) async {

@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import '../../farm/first_jobs.dart';
 import '../../farm/groups.dart';
 import '../../farm/jobs/all_jobs.dart';
+import '../../farm/problems.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../herd/herd_page.dart';
 import '../look/look.dart';
+import '../people/feedback.dart';
 import 'count_waiting.dart';
 import 'new_session.dart';
 import 'session_page.dart';
@@ -33,10 +35,26 @@ class FirstJobRows extends StatelessWidget {
               'In the same session',
               onTap: () => _weighAndVaccinate(context),
             ),
+            FirstJob.tellUs => _Row(
+              'Tell us what you think',
+              'You tried all three',
+              onTap: () => _tellUs(context),
+            ),
           },
       ],
     ),
   );
+
+  /// The row goes as soon as the question is open. Feedback can always be sent from the profile.
+  Future<void> _tellUs(BuildContext context) async {
+    final book = FarmScope.of(context).book;
+    openFeedback(context);
+    try {
+      await book.askedWhatYouThink();
+    } on FarmProblem {
+      // The phone is full. The row stays, and what they type can still be sent.
+    }
+  }
 
   /// Goes on with the open session, or gets a new one ready.
   Future<void> _weighAndVaccinate(BuildContext context) {

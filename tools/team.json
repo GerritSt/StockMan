@@ -2,6 +2,7 @@
   "testEnvironment": "StockMan Demo, installed locally beside the Development app, with invented cattle",
   "buildBranch": "feature/ignus-version",
   "open": [
+    "stockman/lib/screens/work/count_waiting.dart",
     ".github/workflows/android-review.yml",
     "stockman/lib/screens/work/new_session.dart",
     "stockman/lib/screens/farm_scope.dart",

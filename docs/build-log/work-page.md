@@ -23,7 +23,7 @@ updated: 2026-12-24
 
 ## How it was tested
 
-- All 627 tests of the app passed on the computer. One more is skipped, because it needs a local copy of the online service.
+- All 630 tests of the app passed on the computer. One more is skipped, because it needs a local copy of the online service.
 - The list keeps its order when a move of last week is written down today. A session that was thrown away and cattle that were taken back are not in it.
 - With two phones, a worker sees under My work today only what they finished on their own phone.
 - Both pages fit on a phone of 320 pixels wide with letters 1.3 times as large.
