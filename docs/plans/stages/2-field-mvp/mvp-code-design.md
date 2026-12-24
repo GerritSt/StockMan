@@ -45,7 +45,7 @@ Everything is under `stockman/lib/src`.
 
 ## Interfaces
 
-`farm/farm_events.dart` holds `FarmEvent` with `v` (version of its kind), `id` (UUID), `farm`, `person`, `device`, `n` (number on this phone), `seen` (for each phone, the last number this phone already had, so only its own for now), `on` (the day it happened), `at` (saved, UTC), `type` and `data`. Kinds for this version:
+`farm/farm_events.dart` holds `FarmEvent` with `v` (version of its kind), `id` (UUID), `farm`, `person`, `device`, `n` (number on this phone), `seen` (for each phone, the last number this phone already had), `on` (the day it happened), `at` (saved, UTC), `type` and `data`. Kinds for this version:
 
 | Kind | Data |
 | --- | --- |
@@ -101,7 +101,7 @@ Everything is under `stockman/lib/src`.
 | 61 to 120 | 26% | 49% |
 | More than 120 | 49% | 49% |
 
-Gerrit agreed in round 14 to typing a weight twice above 12%. The wider limits are proposed. They come from [a trial on invented growing cattle](../../../research/weight-estimates.md#a-simple-rule-for-the-first-version), where they would stop about 3 correct weights in 100, and are not tested on a farm. The last row was not in the trial. It only catches a gross slip, such as an extra digit. The limits stand together in one place in the code, so they are easy to adjust.
+Gerrit agreed in round 14 to typing a weight twice above 12%. The wider limits are our choice, part of this plan. They come from [a trial on invented growing cattle](../../../research/weight-estimates.md#a-simple-rule-for-the-first-version), where they would stop about 3 correct weights in 100, and are not tested on a farm. The last row was not in the trial. It only catches a gross slip, such as an extra digit. The limits stand together in one place in the code, so they are easy to adjust.
 
 A check never saves, changes or blocks. A dose far from the label belongs to treating a sick animal, which comes later. **Refusing a tag that is already in the herd is a rule,** so it lives in `farm_book.dart`.
 
@@ -173,7 +173,7 @@ The older app's online tables are not touched. The service runs in a new [projec
 | `pdf` | Draws the printed page | 3.12.0 |
 | `printing` | Opens the phone's own print window | 5.14.3, because later ones need a newer Flutter than 3.32.8 |
 
-Word needs no package. It is a zip of XML like the Excel file, made with `archive`. These versions fit the published limits, but a build with them has not been tried. The first task that adds them builds the Android app before going on. The app's own version becomes `1.0.0+4`, because a phone refuses a lower number. Records of the old Demo are not read. They are invented and stay in their own folder.
+Word needs no package. It is a zip of XML like the Excel file, made with `archive`. These versions fit the published limits, but a build with them has not been tried. The first task adds them, and GitHub builds the Android app right after it. That must succeed before any screen uses them. The app's own version becomes `1.0.0+4`, because a phone refuses a lower number. Records of the old Demo are not read. They are invented and stay in their own folder.
 
 **Going back** means installing the older file, which Android allows only after removing the app. Invented records are lost then.
 
