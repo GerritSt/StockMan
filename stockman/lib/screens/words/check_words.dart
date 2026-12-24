@@ -12,6 +12,8 @@ String checkWords(Check check) {
     Looks.doseForAnimal when facts.isEmpty => 'No weight yet to work out the dose. Read the label.',
     Looks.doseForAnimal =>
       '${_number(facts['dose'])} ml for ${_number(facts['grams'])} kg, weighed ${_inside(day())}',
+    Looks.unusualDose =>
+      '${facts['more'] == true ? 'Much more' : 'Much less'} than the label. Type it again.',
     Looks.tooYoung when facts['months'] == null =>
       'The label says from ${_months(facts['youngest'])}. The age is not known.',
     Looks.tooYoung => 'The label says from ${_months(facts['youngest'])}. This one is ${facts['months']}.',

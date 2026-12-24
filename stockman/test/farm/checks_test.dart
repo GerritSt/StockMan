@@ -3,6 +3,7 @@ import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/checks.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
+import 'package:stockman/farm/jobs/dose.dart';
 import 'package:stockman/farm/jobs/vaccinate.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/medicine.dart';
@@ -174,7 +175,7 @@ void main() {
         session: id,
         animal: animal,
         job: vaccinate,
-        data: Vaccinate.dataOf(from),
+        data: Dose.dataOf(from),
       );
       expect(found.any((check) => check.typeAgain), isFalse);
       await book.discardSession(id, reason: 'Only a look');
@@ -192,7 +193,7 @@ void main() {
     test('the same product within 14 days', () async {
       daysAgo(14);
       final id = await session();
-      await book.record(id, idOf('20'), vaccinate, Vaccinate.dataOf(bottle()));
+      await book.record(id, idOf('20'), vaccinate, Dose.dataOf(bottle()));
       await book.finishSession(id, reason: 'Animal absent');
       daysAgo(0);
       expect((await checks(idOf('20'), bottle()))[Looks.givenBefore]!['on'], '2026-12-21');

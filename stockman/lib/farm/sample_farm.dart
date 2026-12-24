@@ -2,6 +2,7 @@ import 'breed.dart';
 import 'cattle.dart';
 import 'farm_book.dart';
 import 'groups.dart';
+import 'jobs/dose.dart';
 import 'jobs/vaccinate.dart';
 import 'jobs/weigh.dart';
 import 'medicine.dart';
@@ -59,13 +60,16 @@ extension SampleFarm on FarmBook {
         expires: book.today.plus(500).text.substring(0, 7),
         label: label,
       );
+      for (final (name, label) in _otherMedicine) {
+        await book.saveProduct(name: name, label: label);
+      }
       final session = await book.startSession(
         groups: groups,
         jobs: const [Vaccinate()],
         bottles: {'vaccinate': bottle},
       );
       for (final one in _herd.where((one) => one.group != 0)) {
-        await book.record(session, byTag[one.tag]!, const Vaccinate(), Vaccinate.dataOf(bottle));
+        await book.record(session, byTag[one.tag]!, const Vaccinate(), Dose.dataOf(bottle));
       }
       await book.finishSession(session);
 
@@ -84,6 +88,15 @@ extension SampleFarm on FarmBook {
     });
   }
 }
+
+/// Invented as well, so that nobody takes a dose from it.
+const _otherMedicine = [
+  ('Sample Wormer', Label(job: 'deworm', dose: 1000, perKg: 50, noSlaughter: 28)),
+  ('Sample LA', Label(job: Use.treat, dose: 1000, perKg: 50, noSlaughter: 14)),
+  ('Sample Eye', Label(job: Use.treat, dose: 5000, noSlaughter: 3)),
+  ('Sample Dip', Label(job: Use.dip, noSlaughter: 7)),
+  ('Sample Pour-on', Label(job: Use.dip)),
+];
 
 /// [kg] is the last weight, and [gain] about what it gains in six weeks. Group 0 is no group yet.
 typedef _One = ({String tag, String breed, String kind, String colour, int group, int kg, int gain});

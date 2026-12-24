@@ -1,0 +1,207 @@
+import '../../farm/attention.dart';
+import '../../farm/cattle.dart';
+import '../../farm/farm.dart';
+import '../../farm/record.dart';
+import 'count_words.dart';
+import 'day_words.dart';
+import 'group_words.dart';
+import 'job_words.dart';
+
+/// What a record of one of the other jobs says, as a title and small lines. Null for any other record.
+///
+/// In the history of an [animal] it doesn't name that animal. On the Work page and in the news it does,
+/// and there is only one small line.
+(String, List<String>)? eventWords(Farm farm, Record record, {String? animal, required Day today}) {
+  if (!_kinds.contains(record.kind)) return null;
+  final data = record.data, here = animal != null;
+  final who = here ? '' : '${_who(farm, record)} ';
+  Object? to(String what) => record.changes
+      .where((change) => change.what == what && (animal == null || change.of == animal))
+      .firstOrNull
+      ?.to;
+  String day(Object? on) => dayWords(Day(on! as String), today: today);
+  final until = switch (data['noSlaughter']) {
+    final int days when days > 0 => 'No slaughter until ${day(record.on.plus(days).text)}',
+    _ => null,
+  };
+
+  final (title, lines) = switch (record.kind) {
+    'treated' => (
+      '${who}treated, ${_small('${data['problem']}')}',
+      [
+        data['name'] == null ? 'No medicine' : '${mlWords(data['given']! as int)} ${data['name']}',
+        ?until,
+        if (to(What.check) case final Data check) 'Check again ${_inside(day(check['on']))}',
+      ],
+    ),
+    'check-answered' => (
+      '$who${_small('${data['why']}')}, ${checkAnswerWords('${data['now']}').toLowerCase()}',
+      [if (to(What.check) case final Data check) 'Check again ${_inside(day(check['on']))}'],
+    ),
+    'missing' => (
+      '${who}missing',
+      [
+        if (to(What.missing) case {'case': final String number}) 'Case $number',
+        if (record.changes.any((change) => change.what == What.count)) 'Not seen at a count',
+      ],
+    ),
+    'found' => ('${who}found', const <String>[]),
+    'reminder-set' => switch (to(What.reminder)) {
+      final Data reminder => (
+        '${who}reminder set',
+        ['${reminder['words']}, ${_inside(day(reminder['on']))}${_at(reminder['time'])}'],
+      ),
+      _ => ('${who}reminder set', const <String>[]),
+    },
+    'attention-done' => switch (data['what']) {
+      'reminder' => ('${who}reminder done', ['${data['words'] ?? ''}']),
+      'missing' => ('${who}still missing', const ['No more reminders']),
+      _ => ('${who}stays without a tag', const <String>[]),
+    },
+    'died' => (
+      '${who}died',
+      ['${causeWords('${data['cause']}')}${data['note'] == null ? '' : ', ${data['note']}'}'],
+    ),
+    'sold' => (
+      '${who}sold',
+      [
+        'To ${data['buyer']}${_price(data)}',
+        if (data['early'] case final List<Object?> early when animal == null || early.contains(animal))
+          'Before the slaughter date${animal == null ? ' of ${cattleWords(early.length)}' : ''}',
+      ],
+    ),
+    'returned' => ('${who}put back in the herd', const <String>[]),
+    'bought' => ('${who}bought', ['From ${data['from']}${_price(data)}']),
+    'born' => _birth(farm, record, animal),
+    'dipped' => (
+      here ? 'dipped' : '${_list(_groups(farm, data['groups']))} dipped',
+      [
+        [if (!here) cattleWords(data['cattle']! as int), '${data['name']}'].join(', '),
+        ?until,
+        if (!here && data['notDipped'] is List)
+          '${cattleWords((data['notDipped']! as List).length)} not dipped',
+      ],
+    ),
+    'counted' => (
+      '${_list(_groups(farm, record.about))} counted',
+      [countWords(data['counted']! as int, data['expected']! as int)],
+    ),
+    _ => ('', const <String>[]),
+  };
+  return (_capital(title.trim()), lines.where((line) => line.isNotEmpty).toList());
+}
+
+const _kinds = {
+  'treated', 'check-answered', 'missing', 'found', 'reminder-set', 'attention-done', 'died', 'sold', //
+  'returned', 'bought', 'born', 'dipped', 'counted',
+};
+
+(String, List<String>) _birth(Farm farm, Record record, String? animal) {
+  final calves = (record.data['calves']! as List).cast<Data>(), mother = record.about.first;
+  final note = record.data['note'] as String?;
+  final own = calves.where((calf) => calf['animal'] == animal).firstOrNull;
+  if (animal != null && own != null) {
+    return (
+      'born',
+      [
+        'Mother ${_tag(farm, mother)}',
+        if (own['grams'] case final int grams) '${numberWords(grams / 1000)} kg',
+      ],
+    );
+  }
+  final told = [
+    for (final calf in calves)
+      [
+        calfWords('${calf['sex']}'),
+        if (calf['dead'] == true) 'born dead' else if (calf['animal'] case final String id) _tag(farm, id),
+        if (calf['grams'] case final int grams) '${numberWords(grams / 1000)} kg',
+      ].join(', '),
+  ];
+  return (
+    animal != null
+        ? 'gave birth'
+        : '${calves.length == 1 ? 'Calf' : '${calves.length} calves'} of ${_tag(farm, mother)} born',
+    [...told.map(_capital), ?note],
+  );
+}
+
+/// A heifer calf or bull calf. [sex] is female or male.
+String calfWords(String sex) => switch (sex) {
+  'female' => 'heifer calf',
+  'male' => 'bull calf',
+  _ => 'calf',
+};
+
+/// Why an animal died, as it stands on its button.
+String causeWords(String cause) => switch (cause) {
+  'unknown' => 'Unknown',
+  'illness' => 'Illness',
+  'injury' => 'Injury',
+  'calving' => 'Calving',
+  'predator' => 'Predator',
+  _ => _capital(cause),
+};
+
+/// How an animal is when it is looked at again.
+String checkAnswerWords(String now) => switch (now) {
+  'better' => 'Better',
+  'same' => 'The same',
+  'worse' => 'Worse',
+  'none' => 'No check needed',
+  _ => _capital(now),
+};
+
+/// All 14 are there, 14 counted and 2 short, or 1 too many.
+String countWords(int counted, int expected) => switch (counted - expected) {
+  0 => 'All $counted are there',
+  < 0 => '$counted counted, ${expected - counted} short',
+  _ => '$counted counted, ${counted - expected} too many',
+};
+
+/// One thing that waits for someone, such as "Lame, check today" or "Missing since 14 Dec".
+String attentionWords(Attention one, {required Day today}) {
+  final day = one.on == null ? '' : _inside(dayWords(one.on!, today: today));
+  return switch (one.waits) {
+    Waits.check => '${_capital(one.words)}, check $day',
+    Waits.missing => 'Missing since $day',
+    Waits.reminder => one.on == today && one.time == null ? one.words : '${one.words}, $day${_at(one.time)}',
+    Waits.noTag => 'No tag yet',
+    Waits.wrongCount => 'Counted $day',
+  };
+}
+
+/// Whole rand, or with cents when there are any: R 14 500 or R 14 500.50.
+String priceWords(int cents) {
+  final rand = '${cents ~/ 100}'.replaceAllMapped(RegExp(r'\B(?=(\d{3})+$)'), (_) => ' ');
+  return cents % 100 == 0 ? 'R $rand' : 'R $rand.${'${cents % 100}'.padLeft(2, '0')}';
+}
+
+String _price(Data data) => data['cents'] == null ? '' : ', ${priceWords(data['cents']! as int)}';
+
+/// 0017, or 3 cattle.
+String _who(Farm farm, Record record) {
+  final cattle = record.about.where((id) => farm.now(id, What.type) == Type.animal).toList();
+  return cattle.length == 1 ? _tag(farm, cattle.single) : cattleWords(cattle.length);
+}
+
+String _tag(Farm farm, String animal) => switch (farm.animal(animal)?.tag) {
+  null || '' => 'no tag yet',
+  final tag => tag,
+};
+
+List<String> _groups(Farm farm, Object? groups) => [
+  for (final id in (groups! as List).cast<String>())
+    if (farm.now(id, What.type) == Type.group) groupTitle(farm.now(id, What.name) as String? ?? ''),
+];
+
+String _list(List<String> names) =>
+    names.length < 2 ? names.join() : '${names.sublist(0, names.length - 1).join(', ')} and ${names.last}';
+
+String _at(Object? time) => time == null ? '' : ' at $time';
+
+/// A day in the middle of a sentence.
+String _inside(String day) =>
+    const {'Today', 'Yesterday', 'Tomorrow'}.contains(day) ? day.toLowerCase() : day;
+
+String _small(String words) => words.isEmpty ? words : words[0].toLowerCase() + words.substring(1);
+String _capital(String words) => words.isEmpty ? words : words[0].toUpperCase() + words.substring(1);

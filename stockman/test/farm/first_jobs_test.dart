@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/first_jobs.dart';
 import 'package:stockman/farm/groups.dart';
-import 'package:stockman/farm/jobs/all_jobs.dart';
+import 'package:stockman/farm/jobs/dose.dart';
 import 'package:stockman/farm/jobs/vaccinate.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/medicine.dart';
@@ -28,7 +28,7 @@ void main() {
     final product = book.farm.productsFor(vaccinate).first;
     return book.startSession(
       groups: [book.farm.groups[1].id],
-      jobs: allJobs,
+      jobs: const [weigh, vaccinate],
       bottles: {
         vaccinate.id: Bottle(
           product: product.id,
@@ -57,7 +57,7 @@ void main() {
 
     await book.record(id, animal, weigh, {Weigh.grams: 448000});
     expect(firstJobs(book.farm, found: false, person: 'anna'), all, reason: 'the dose is still to do');
-    await book.record(id, animal, vaccinate, Vaccinate.dataOf(book.farm.session(id)!.bottle(vaccinate)!));
+    await book.record(id, animal, vaccinate, Dose.dataOf(book.farm.session(id)!.bottle(vaccinate)!));
     expect(firstJobs(book.farm, found: false, person: 'anna'), [FirstJob.correctAndFinish]);
 
     await book.correct(id, animal, weigh, {Weigh.grams: 438000}, reason: 'Entered wrong');
@@ -78,7 +78,7 @@ void main() {
     final book = await sampleFarm();
     final id = await startBoth(book), animal = book.farm.session(id)!.animals.first;
     await book.record(id, animal, weigh, {Weigh.grams: 448000});
-    await book.record(id, animal, vaccinate, Vaccinate.dataOf(book.farm.session(id)!.bottle(vaccinate)!));
+    await book.record(id, animal, vaccinate, Dose.dataOf(book.farm.session(id)!.bottle(vaccinate)!));
     await book.discardSession(id, reason: 'Started by mistake');
     expect(firstJobs(book.farm, found: false, person: 'anna'), all);
   });

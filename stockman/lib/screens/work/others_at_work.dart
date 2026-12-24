@@ -8,7 +8,6 @@ import '../../farm/take_over.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
-import '../words/job_words.dart';
 import '../words/session_words.dart';
 import 'session_page.dart';
 import 'take_over_bar.dart';
@@ -51,7 +50,7 @@ Future<bool> mayStart(BuildContext context, List<String> animals, List<Job> jobs
   final busy = farm.alsoBusyWith(animals, jobs, me: me).firstOrNull;
   if (busy == null) return true;
   final (session, both) = busy;
-  final same = session.jobs.where(jobs.contains).map((job) => jobTitle(job.id).toLowerCase()).join(' and ');
+  final same = jobsInLine(session.jobs.where(jobs.contains));
   final start = await showSheet<bool>(
     context,
     title: '${farm.personName(session.recorder)} is already busy with this',

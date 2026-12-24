@@ -41,3 +41,7 @@ owns: stockman/lib/screens/look/form_rows.dart stockman/lib/screens/look/undo_ba
 **Outside this task.** Pages. Tasks 20 to 23 make them.
 
 **Before you finish.** In `stockman/`, `dart format --line-length 110` changes nothing, `flutter analyze` is clean, and all tests pass with Flutter 3.32.8. Make pictures at 360 pixels and look at them beside the design. Fill the [build log](../docs/build-log/README.md) page `docs/build-log/other-jobs-record.md` for Gerrit, in plain words. If something here is unclear or does not fit the code design, write Blocked with the question and stop.
+
+## Understanding
+
+The farmer can later record fifteen more jobs. This part makes sure that the farm remembers each of them, before any page exists. The failure to prevent is that something counts that was undone, or lands on another animal. Pages are not part of it. It is accepted when each job can be saved, taken back and read after reopening, an older farm file still opens, and the history and the news name each job.

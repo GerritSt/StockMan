@@ -14,6 +14,7 @@ const appWords = FileWords(
   jobTitle: jobTitle,
   jobColumn: jobResult,
   jobDone: jobDone,
+  picked: pickedWords,
   groupTitle: groupTitle,
   animal: animalWords,
 );

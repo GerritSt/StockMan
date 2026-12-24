@@ -20,6 +20,13 @@ class Animal {
         _ => null,
       },
       left = farm.now(id, What.left) as String?,
+      sex = farm.now(id, What.sex) as String?,
+      mother = farm.now(id, What.mother) as String?,
+      father = farm.now(id, What.father) as String?,
+      missingSince = switch (farm.now(id, What.missing)) {
+        final Data missing => Day(missing['since'] as String),
+        _ => null,
+      },
       noSlaughterUntil = _latest(farm, id);
 
   final String id;
@@ -38,8 +45,15 @@ class Animal {
   final Breed? breed;
   final Day? born;
 
-  /// Why it is not in the herd any more. Null while it is.
+  /// Why it is not in the herd any more: sold, died or same. Null while it is.
   final String? left;
+
+  /// Of a calf that was born here: female or male, and the IDs of its parents when they are known.
+  final String? sex, mother, father;
+
+  /// It still belongs to the herd and to its group, but nobody knows where it is.
+  final Day? missingSince;
+  bool get isMissing => missingSince != null;
 
   /// The last day on which it may not be slaughtered, also when that day has passed.
   final Day? noSlaughterUntil;
@@ -92,10 +106,19 @@ extension Cattle on Farm {
       if (animal.group == null) animal,
   ];
 
+  /// Animals that were sold or died, the last one first. Their history stays.
+  List<Animal> get gone => worked('gone', () {
+    int place(String id) => records.indexOf(changes(id, What.left).last.record);
+    return [
+      for (final id in ever(Type.animal))
+        if (const {'sold', 'died'}.contains(now(id, What.left))) Animal(this, id),
+    ]..sort((a, b) => place(b.id).compareTo(place(a.id)));
+  });
+
   /// Cattle that wait for a tag, such as one that lost its own when two phones used the same.
   List<Animal> get withoutTag => [
     for (final animal in cattle)
-      if (animal.tag.isEmpty) animal,
+      if (animal.tag.isEmpty && now(animal.id, What.untagged) != true) animal,
   ];
 
   /// Animals whose tag has this text in it. The exact tag comes first.
@@ -109,6 +132,10 @@ extension Cattle on Farm {
   }
 
   bool tagInUse(String tag) => cattle.any((animal) => animal.tag == tag.trim());
+
+  /// Whether this tag belonged to an animal that was sold or died. Nobody else gets it, so that two histories
+  /// never mix.
+  bool tagHasLeft(String tag) => gone.any((animal) => animal.tag == tag.trim());
 
   /// The colours to pick from: those every farm starts with, then those this farm added.
   List<String> get tagColours => {
@@ -138,7 +165,7 @@ const moreTagColours = ['orange', 'red', 'pink', 'purple', 'brown', 'black', 'gr
 extension CattleActions on FarmBook {
   /// Adds animals in one go: all of them, or none when one tag is not free. Gives their IDs.
   Future<List<String>> addCattle(List<NewAnimal> animals) async {
-    final record = await save(Act.changeHerd, (farm) => _added(farm, animals));
+    final record = await save(Act.changeHerd, (farm) => cattleEntry(farm, animals));
     return record.about;
   }
 
@@ -146,25 +173,36 @@ extension CattleActions on FarmBook {
   Future<String> addCattleInSession(String session, NewAnimal animal) async {
     final record = await save(Act.addTagInSession, (farm) {
       sessionToRecordIn(session);
-      return _added(farm, [animal], session: session);
+      return cattleEntry(farm, [animal], session: session);
     });
     return record.about.single;
   }
 
-  Entry _added(Farm farm, List<NewAnimal> animals, {String? session}) {
+  /// The record of new cattle that come in, as [kind] says. It refuses a tag that is not free.
+  Entry cattleEntry(
+    Farm farm,
+    List<NewAnimal> animals, {
+    String kind = 'cattle-added',
+    Day? on,
+    Data data = const {},
+    String? session,
+  }) {
     if (animals.isEmpty) throw FarmProblem.empty;
     final tags = <String>{};
     for (final animal in animals) {
       final tag = animal.tag.trim();
       if (tag.isEmpty) throw FarmProblem.empty;
       if (farm.tagInUse(tag) || !tags.add(tag)) throw FarmProblem.tagInUse;
+      if (farm.tagHasLeft(tag)) throw FarmProblem.tagHasLeft;
       if (animal.group != null && !farm.has(animal.group!)) throw FarmProblem.gone;
     }
     final ids = [for (final _ in animals) newId()];
     return Entry(
-      'cattle-added',
+      kind,
+      on: on,
       about: ids,
       session: session,
+      data: data,
       changes: [
         for (final (index, animal) in animals.indexed) ...[
           Change(ids[index], What.type, Type.animal),
@@ -218,12 +256,13 @@ extension CattleActions on FarmBook {
   });
 
   /// A new tag, or the first one of an animal without a tag. Its history stays with the animal.
-  Future<void> changeTag(String animal, {required String tag, required String colour, String? reason}) =>
-      save(Act.changeHerd, (farm) {
+  Future<Record> changeTag(String animal, {required String tag, required String colour, String? reason}) =>
+      save(Act.recordWork, (farm) {
         final now = tag.trim();
         if (!farm.has(animal)) throw FarmProblem.gone;
         if (now.isEmpty) throw FarmProblem.empty;
         if (farm.cattle.any((other) => other.id != animal && other.tag == now)) throw FarmProblem.tagInUse;
+        if (farm.tagHasLeft(now)) throw FarmProblem.tagHasLeft;
         return Entry(
           'tag-changed',
           about: [animal],
