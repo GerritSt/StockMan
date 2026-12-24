@@ -18,3 +18,15 @@ String _date(Day day, Day today) {
   final words = '$date ${_months[month - 1]}';
   return today.text.startsWith('${day.text.substring(0, 4)}-') ? words : '$words $year';
 }
+
+/// The time on the clock of this phone, such as 14:05.
+String timeWords(DateTime at) {
+  final here = at.toLocal();
+  return '${'${here.hour}'.padLeft(2, '0')}:${'${here.minute}'.padLeft(2, '0')}';
+}
+
+/// When something was saved: 14:05 today, or 14 Dec at 14:05.
+String momentWords(DateTime at, {required Day today}) {
+  final day = Day.of(at.toLocal());
+  return day == today ? timeWords(at) : '${dayWords(day, today: today)} at ${timeWords(at)}';
+}

@@ -20,6 +20,7 @@ import 'package:stockman/sharing/farm_sharing.dart';
 
 import '../../pictures.dart';
 import '../../stand_ins.dart';
+import 'on_farm.dart' show tapOn, type;
 
 String idOf(FarmBook book, String tag) => book.farm.cattle.firstWhere((animal) => animal.tag == tag).id;
 
@@ -173,10 +174,11 @@ void main() {
     expect(find.text('Tag 18 went to another animal'), findsOneWidget);
     await tester.tap(find.widgetWithText(OutlinedButton, 'First tag'));
     await tester.pumpAndSettle();
-    expect(find.text('First tag'), findsOneWidget);
+    expect(find.text('Cow, was 18'), findsOneWidget);
 
-    await book.changeTag(cow, tag: '181', colour: 'blue');
-    await showCard(tester, book, cow);
+    await type(tester, '181');
+    await tester.pumpAndSettle();
+    await tapOn(tester, 'Save tag 181');
     expect(find.text('First tag 181'), findsOneWidget);
     await book.changeTag(cow, tag: '182', colour: 'blue', reason: 'Lost');
     await tester.pumpAndSettle();

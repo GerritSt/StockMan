@@ -108,6 +108,32 @@ class BoxButton extends StatelessWidget {
   );
 }
 
+/// One of a few answers below each other, with a small line. What is picked is dark.
+class PickOne extends StatelessWidget {
+  const PickOne(this.title, {super.key, required this.line, required this.picked, required this.onTap});
+
+  final String title, line;
+  final bool picked;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => _Tappable(
+    picked: picked,
+    solid: true,
+    onTap: onTap,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: Look.heading.copyWith(color: picked ? Colors.white : Look.text)),
+          Text(line, style: Look.small.copyWith(color: picked ? Colors.white : Look.quiet)),
+        ],
+      ),
+    ),
+  );
+}
+
 /// The square that shows whether something is ticked. What stands around it takes the tap.
 class TickBox extends StatelessWidget {
   const TickBox(this.ticked, {super.key});

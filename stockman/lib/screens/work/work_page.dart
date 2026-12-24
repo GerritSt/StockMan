@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/farm.dart';
-import '../../farm/groups.dart';
 import '../../farm/jobs/job.dart';
 import '../../farm/people.dart';
-import '../../farm/questions.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../herd/herd_page.dart';
@@ -14,10 +12,12 @@ import '../together/question_cards.dart';
 import '../together/what_changed.dart';
 import '../words/count_words.dart';
 import '../words/day_words.dart';
-import '../words/group_words.dart';
 import '../words/job_words.dart';
+import '../words/session_words.dart';
 import 'new_session.dart';
 import 'session_page.dart';
+
+export '../words/session_words.dart';
 
 /// Where work starts and goes on, what needs attention, and what was done.
 class WorkPage extends StatelessWidget {
@@ -27,6 +27,7 @@ class WorkPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), farm = scope.farm;
     final mine = farm.sessions.where((one) => one.open && one.recorder == scope.book.me.person);
+    final attention = attentionCount(scope);
     final done = farm.sessions.where((one) => !one.open).take(3);
     return Scaffold(
       appBar: const FarmHeader('Work', actions: [FindTagButton()]),
@@ -52,9 +53,9 @@ class WorkPage extends StatelessWidget {
             ),
           ),
           const WhatChanged(),
-          PartHeading('Needs attention', number: farm.questions.isEmpty ? null : farm.questions.length),
+          PartHeading('Needs attention', number: attention == 0 ? null : attention),
           const QuestionCards(),
-          if (farm.questions.isEmpty)
+          if (attention == 0)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: Look.side, vertical: 14),
               child: Text('Nothing needs attention', style: Look.plain.copyWith(color: Look.quiet)),
@@ -80,16 +81,6 @@ class WorkPage extends StatelessWidget {
   bool _has(Session session, String animal, Job job) => session.result(animal, job) != null;
 
   String _jobs(Session session) => session.jobs.map((job) => jobTitle(job.id).toLowerCase()).join(' and ');
-}
-
-/// A session is called after its groups: Group 1, Groups 1 and 2, or 4 groups. Cattle without a group can
-/// have a session too.
-String sessionName(Farm farm, Session session) {
-  final names = [for (final id in session.groups) farm.group(id)?.name ?? ''];
-  if (names.isEmpty) return 'Cattle without a group';
-  if (names.length == 1) return groupTitle(names.single);
-  if (names.length > 3 || names.any((name) => int.tryParse(name) == null)) return groupWords(names.length);
-  return 'Groups ${names.take(names.length - 1).join(', ')} and ${names.last}';
 }
 
 class _DoneRow extends StatelessWidget {

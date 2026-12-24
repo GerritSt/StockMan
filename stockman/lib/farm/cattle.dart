@@ -91,6 +91,12 @@ extension Cattle on Farm {
       if (animal.group == null) animal,
   ];
 
+  /// Cattle that wait for a tag, such as one that lost its own when two phones used the same.
+  List<Animal> get withoutTag => [
+    for (final animal in cattle)
+      if (animal.tag.isEmpty) animal,
+  ];
+
   /// Animals whose tag has this text in it. The exact tag comes first.
   List<Animal> find(String text) {
     final typed = text.trim();

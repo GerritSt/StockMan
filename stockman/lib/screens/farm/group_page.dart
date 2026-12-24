@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/cattle.dart';
 import '../../farm/groups.dart';
 import '../../farm/people.dart';
+import '../../farm/questions.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../herd/add_cattle.dart';
@@ -12,6 +13,8 @@ import '../look/header.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
+import '../together/camp_of.dart';
+import '../together/question_cards.dart';
 import '../words/count_words.dart';
 import '../words/group_words.dart';
 import '../work/new_session.dart';
@@ -144,6 +147,7 @@ class _GroupPage extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 16),
         children: [
           _Standing(group),
+          QuestionCards(about: groupId),
           const Divider(height: 1, color: Look.line),
           Padding(
             padding: const EdgeInsets.all(12),
@@ -233,8 +237,8 @@ class _Standing extends StatelessWidget {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(cattleWords(group.cattle.length), style: Look.heading),
-          camp.isEmpty ? Text('No camp', style: Look.small) : CampName(camp),
-          if (camp.isNotEmpty && group.since != null)
+          camp.isEmpty ? Text('No camp', style: Look.small) : CampOf(group),
+          if (camp.isNotEmpty && group.since != null && scope.farm.campsInQuestion(group.id).isEmpty)
             Text(sinceWords(group.since!, today: scope.book.today), style: Look.small),
         ],
       ),

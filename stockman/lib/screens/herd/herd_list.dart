@@ -7,6 +7,7 @@ import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../look/ear_tag.dart';
 import '../look/look.dart';
+import '../together/camp_of.dart';
 import '../words/animal_words.dart';
 import '../words/day_words.dart';
 import '../words/group_words.dart';
@@ -102,10 +103,7 @@ class HerdRow extends StatelessWidget {
           cells: [
             EarTag(tag: animal.tag, colour: animal.colour),
             _Cell(kindWords(animal.kind), small: animal.breed?.name),
-            _Cell(
-              group == null ? '–' : groupTitle(group.name),
-              below: group == null ? null : CampName(farm.campName(group.camp)),
-            ),
+            _Cell(group == null ? '–' : groupTitle(group.name), below: group == null ? null : CampOf(group)),
             _Cell(
               // The heading says Weight, so the number needs no unit.
               weight == null ? '–' : resultWords(const Weigh(), weight.data)!.replaceFirst(' kg', ''),

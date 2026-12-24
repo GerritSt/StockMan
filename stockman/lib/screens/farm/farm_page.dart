@@ -11,7 +11,7 @@ import '../look/choices.dart';
 import '../look/header.dart';
 import '../look/look.dart';
 import '../people/profile_page.dart';
-import '../together/question_cards.dart';
+import '../together/camp_of.dart';
 import '../together/what_changed.dart';
 import '../words/count_words.dart';
 import '../words/group_words.dart';
@@ -40,10 +40,9 @@ class FarmPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.only(bottom: 16),
         children: [
+          const WhatChanged(),
           _FarmPhoto(farm),
           if (farm.isSample) const _SampleStrip(),
-          const QuestionCards(),
-          const WhatChanged(),
           if (scope.can(Act.changeHerd)) _SetUp(farm),
           if (farm.cattle.isNotEmpty) _Kinds(farm.cattle),
           if (farm.groups.isNotEmpty) _Groups(farm),
@@ -209,7 +208,7 @@ class _Groups extends StatelessWidget {
                 groupTitle(group.name),
                 lines: [
                   Text(cattleWords(group.cattle.length), style: Look.small),
-                  CampName(farm.campName(group.camp)),
+                  CampOf(group),
                 ],
                 onTap: () => openGroup(context, group.id),
               ),

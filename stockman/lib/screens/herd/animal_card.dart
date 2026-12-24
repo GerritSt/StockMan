@@ -11,6 +11,7 @@ import '../../farm/record.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
+import '../together/camp_of.dart';
 import '../together/question_cards.dart';
 import '../words/animal_words.dart';
 import '../words/day_words.dart';
@@ -70,7 +71,7 @@ class _AnimalCardState extends State<_AnimalCard> {
           spacing: 8,
           children: [
             Text(group == null ? 'No group yet' : groupTitle(group.name), style: Look.small),
-            if (group != null) CampName(farm.campName(group.camp)),
+            if (group != null) CampOf(group),
           ],
         ),
         for (final check in checkTag(farm, animal.tag))
@@ -93,12 +94,18 @@ class _AnimalCardState extends State<_AnimalCard> {
           for (final notice in animalNotices(farm, animal, today))
             _NoticeLine(
               notice,
-              button: animal.tag.isEmpty && notice == noTagYet && mayChange
-                  ? OutlinedButton(
-                      onPressed: () => openFirstTag(context, animal.id),
-                      child: const Text('First tag'),
-                    )
-                  : null,
+              button: switch (notice) {
+                noTagYet when mayChange => OutlinedButton(
+                  onPressed: () => openFirstTag(context, animal.id),
+                  child: const Text('First tag'),
+                ),
+                _toCheck when scope.can(Act.answerQuestions) => OutlinedButton(
+                  onPressed: () =>
+                      openQuestion(context, farm.questions.firstWhere((one) => one.of.contains(animal.id))),
+                  child: const Text('Answer'),
+                ),
+                _ => null,
+              },
             ),
           if (mayChange)
             _GroupButton(groupButton(animal), onTap: () => setState(() => _changingGroup = true)),
@@ -114,12 +121,12 @@ class _AnimalCardState extends State<_AnimalCard> {
   }
 }
 
-const noTagYet = 'No tag yet';
+const noTagYet = 'No tag yet', _toCheck = 'To check, two phones disagree';
 
 /// What to look at before anything is done with this animal. The herd list shows the same.
 List<String> animalNotices(Farm farm, Animal animal, Day today) => [
   if (animal.tag.isEmpty) noTagYet,
-  if (farm.isInQuestion(animal.id)) 'To check, two phones disagree',
+  if (farm.isInQuestion(animal.id)) _toCheck,
   if (animal.mayNotBeSlaughtered(today))
     animal.noSlaughterUntil == today
         ? 'No slaughter today'
