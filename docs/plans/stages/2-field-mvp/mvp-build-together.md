@@ -126,7 +126,7 @@ He asked for code that is "easy for me to understand therefore modular and in go
 | Situation | What to do |
 | --- | --- |
 | A saved record, a safety step or what the farmer sees would have to change | Write `Blocked:` with one question and stop. |
-| You need a small change in a file you don't own | Write `Blocked:` with the file and the change. If its owner is finished, the coordinator can allow it. |
+| You need a small change in a file you don't own | First look whether it is open to every task, as said below. If not, write `Blocked:` with the file and the change. If its owner is finished, the coordinator can allow it. |
 | Another task turns out to be wrong | Write it under `Next:` in your own task. Do not repair it quietly. |
 | The build branch moved while you worked | Merge it in, run the tests again and go on |
 | A check on GitHub fails | Repair it before anything else. Every failed run sends Gerrit an email, so run the checks yourself first. |
@@ -137,7 +137,8 @@ He asked for code that is "easy for me to understand therefore modular and in go
 - **Flutter 3.32.8** is what GitHub uses. A cloud machine can download it from `storage.googleapis.com`.
 - **An Android file can't be made on every cloud machine.** GitHub builds one on `feature/ignus-version` when the packages or Android files change. The file for Ignus is made on Gerrit's laptop.
 - **Tests of screens** use `testPhone()` and `MemoryFiles` from `stockman/test/stand_ins.dart`. If your task needs another stand-in, put it beside your own tests.
-- **One test is open to every task:** `stockman/test/first_slice_test.dart` taps through several pages. Bring it in line with your own page and change nothing else in it.
+- **Some files are open to every task:** the words in `stockman/lib/screens/words/` with their tests, `stockman/test/stand_ins.dart`, and `stockman/test/first_slice_test.dart`, which taps through several pages. `open` in `tools/team.json` has the list. Add what your own part needs and leave the rest as it is.
+- **A page that gets too long** may be split. You may add a new file in a folder where you already own one, with its test, as long as no other task owns it. Tell the task that comes after yours under `Next:`.
 - **Only invented cattle, names and emails** in code, tests, pictures and logs. No keys.
 
 ## What only Gerrit can do

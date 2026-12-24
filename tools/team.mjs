@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readFileSync, readdirSync, mkdtempSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join, resolve} from 'node:path';
+import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const read = path => readFileSync(path, 'utf8').replaceAll('\r', '');
@@ -231,8 +231,14 @@ export function verify(branch, ready = false) {
     'No approved available plan for ' + branch);
   const base = git('merge-base',rev,'HEAD');
   const file = taskFile(t.id);
-  // Open files are tests that follow several screens. Every task may bring them in line with its own screen.
-  const allowed = new Set([...words(t.owns),file,...(config.open ?? [])]);
+  const allowed = new Set([...words(t.owns),file]);
+  // Small shared files, such as the words on the screens. Every task may add what its own part needs.
+  const open = listed(config.open);
+  // A page that grows too long is split. So a new file beside an owned one is fine, when no other task has it.
+  const folders = new Set(words(t.owns).map(path => dirname(path)).filter(folder => folder !== '.'));
+  const taken = new Set(active.filter(other => other !== t).flatMap(other => words(other.owns)));
+  const fresh = path => folders.has(dirname(path)) && !taken.has(path) && !shared(path) && !releaseFile(path) && !guarded(path) &&
+    !git('ls-tree','--name-only',rev,'--',path);
   const diff = (from,to) => paths('diff','--name-only','--no-renames','-z',from,to,'--');
   for (const path of diff(base,rev)) {
     if (releaseFile(path) || allowed.has(path) || path === t.design || path === milestone.codeDesign || (shared(path) && !path.startsWith('tasks/'))) {
@@ -242,7 +248,10 @@ export function verify(branch, ready = false) {
   const changed = diff(base,'HEAD');
   // Screenshots for the build log carry the name of the task.
   const picture = 'docs/build-log/pictures/' + slug(t.id) + '-';
-  for (const path of changed) assert(allowed.has(path) || (path.startsWith(picture) && path.endsWith('.png')), 'Outside assignment: ' + path);
+  for (const path of changed) {
+    const mine = allowed.has(path) || open(path) || fresh(path) || path.startsWith(picture) && path.endsWith('.png');
+    assert(mine,'Outside assignment: ' + path);
+  }
   const remote = 'refs/remotes/origin/' + branch;
   git('merge-base','--is-ancestor',remote,'HEAD');
   const marker = git('log','-1','--format=%H','--grep=^Claim ' + t.id + ' by ',remote,'--not',rev);
