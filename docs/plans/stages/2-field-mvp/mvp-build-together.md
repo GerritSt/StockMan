@@ -137,7 +137,7 @@ He asked for code that is "easy for me to understand therefore modular and in go
 - **Flutter 3.32.8** is what GitHub uses. A cloud machine can download it from `storage.googleapis.com`.
 - **An Android file can't be made on every cloud machine.** GitHub builds one on `feature/ignus-version` when the packages or Android files change. The file for Ignus is made on Gerrit's laptop.
 - **Tests of screens** use `testPhone()` and `MemoryFiles` from `stockman/test/stand_ins.dart`. If your task needs another stand-in, put it beside your own tests.
-- **Some files are open to every task:** the words in `stockman/lib/screens/words/` with their tests, `stockman/test/stand_ins.dart`, and `stockman/test/first_slice_test.dart`, which taps through several pages. `open` in `tools/team.json` has the list. Add what your own part needs and leave the rest as it is.
+- **Some files are open to every task:** the shared parts in `stockman/lib/screens/look/`, the words in `stockman/lib/screens/words/`, their tests, `stockman/test/stand_ins.dart`, and the two tests that tap through several pages. `open` in `tools/team.json` has the list. Add what your own part needs, push it early so that others can use it, and leave the rest as it is.
 - **A page that gets too long** may be split. You may add a new file in a folder where you already own one, with its test, as long as no other task owns it. Tell the task that comes after yours under `Next:`.
 - **Only invented cattle, names and emails** in code, tests, pictures and logs. No keys.
 
