@@ -4,6 +4,8 @@ status: done
 phase: Vision
 who: Codex, for Gerrit to review
 estimate: 4
+actual: 1.5
+review: 0.3
 order: 1
 created: 2026-12-17
 done: 2026-12-17

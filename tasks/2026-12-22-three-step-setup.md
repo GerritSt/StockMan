@@ -5,6 +5,7 @@ done: 2026-12-22
 phase: Build
 who: Unclaimed
 estimate: 2
+actual: 0.2
 order: 3
 created: 2026-12-22
 from: Gerrit asked for the missing Alpha screens before the phone test on 22 December 2026

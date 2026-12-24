@@ -4,6 +4,8 @@ status: done
 done: 2026-12-22
 who: Release design
 estimate: 2
+actual: 0.1
+review: 0.3
 phase: Design
 created: 2026-12-22
 from: Gerrit asked for a proper folder that defines each stage on 22 December 2026

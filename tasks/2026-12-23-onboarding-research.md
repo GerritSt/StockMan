@@ -4,6 +4,8 @@ status: in_progress
 who: Claude, for Gerrit's review
 phase: Design
 estimate: 1
+actual: 0.1
+review: 0.2
 created: 2026-12-23
 from: Gerrit asked on 23 December 2026 for quick and easy onboarding and which data stores South African farmers use
 ---

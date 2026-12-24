@@ -3,6 +3,8 @@ title: Set the MVP goal, its features and the path to a store Beta
 status: in_progress
 who: Release design
 estimate: 2
+actual: 0.6
+review: 0.6
 phase: Design
 created: 2026-12-23
 from: Gerrit asked on 23 December 2026 to settle the MVP goal and features and how they lead to a Beta on the app stores

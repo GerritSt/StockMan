@@ -4,6 +4,8 @@ status: in_progress
 phase: Design
 who: Claude
 estimate: 2
+actual: 0.5
+review: 1.5
 created: 2026-12-23
 from: Gerrit asked on 23 December 2026 to use design rounds on the Alpha screens
 ---

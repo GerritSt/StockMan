@@ -5,6 +5,8 @@ done: 2026-12-23
 phase: Design
 who: Claude
 estimate: 1
+actual: 0.1
+review: 0.1
 created: 2026-12-23
 from: Gerrit agreed on 23 December 2026 to save design artifacts per project
 ---

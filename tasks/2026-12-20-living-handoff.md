@@ -5,6 +5,8 @@ done: 2026-12-20
 phase: Design
 who: Codex, for review by Gerrit
 estimate: 1
+actual: 0.4
+review: 0.2
 created: 2026-12-20
 from: Gerrit wants a fresh chat to continue without a pasted brief
 ---

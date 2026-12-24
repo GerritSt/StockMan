@@ -5,6 +5,8 @@ done: 2026-12-22
 who: Alpha design
 phase: Design
 estimate: 2
+actual: 0.1
+review: 0.3
 created: 2026-12-22
 from: Gerrit asked for checks that are already open and for a measure on 22 December 2026
 ---

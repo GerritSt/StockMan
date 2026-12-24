@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-24",
  "project": {
   "name": "StockMan",
   "mark": "S",
@@ -122,6 +122,10 @@
   "Review page changes, then verify access, backup and shared records before using real data."
  ],
  "updates": [
+  {
+   "date": "2026-12-24",
+   "text": "Work now lists everything done on StockMan since January 2025, from the first code to the screens for the first farm version."
+  },
   {
    "date": "2026-12-21",
    "text": "The Home design leads with the farm overview when there is no open work. Otherwise, look for the camp, activity and progress in a short list, most recently used first. The design is ready to try in the local study."

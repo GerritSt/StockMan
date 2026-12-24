@@ -4,6 +4,8 @@ status: done
 done: 2026-12-21
 who: Project tooling
 estimate: 3
+actual: 0.8
+review: 0.4
 phase: Design
 created: 2026-12-21
 from: Gerrit requested a finite Alpha v1.0.0 on 21 December 2026

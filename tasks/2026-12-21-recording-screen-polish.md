@@ -5,6 +5,8 @@ done: 2026-12-22
 who: Alpha design
 phase: Design
 estimate: 2
+actual: 0.1
+review: 0.5
 created: 2026-12-21
 from: Gerrit chose to keep refining the Alpha design on 21 December 2026
 ---

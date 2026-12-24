@@ -5,6 +5,8 @@ done: 2026-12-19
 phase: Design
 who: Codex, reviewed by Gerrit
 estimate: 5
+actual: 0.6
+review: 0.4
 created: 2026-12-19
 from: Gerrit wants activities to be easy to change and extend without waiting for a workbook
 ---

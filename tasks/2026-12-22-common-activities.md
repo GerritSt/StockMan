@@ -4,6 +4,8 @@ status: in_progress
 who: Claude, reviewed by Gerrit
 phase: Design
 estimate: 3
+actual: 0.4
+review: 0.2
 created: 2026-12-22
 from: Gerrit asked for all the common activities to be ready on 22 December 2026
 ---

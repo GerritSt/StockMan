@@ -5,6 +5,8 @@ done: 2026-12-22
 who: Alpha design
 phase: Design
 estimate: 4
+actual: 0.3
+review: 0.6
 created: 2026-12-22
 from: Gerrit agreed to design the first group of gaps and asked for session editing on 22 December 2026
 ---

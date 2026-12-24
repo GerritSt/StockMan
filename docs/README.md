@@ -11,6 +11,7 @@
 | How should it work? | Start with [how StockMan is built and what it keeps](architecture/farm-record.md), a proposal. [Application](architecture/overview.md) and [activities](architecture/activities.md) describe the workflow. [Data model](architecture/data-model.md), [access](architecture/access.md) and [transition](architecture/transition.md) describe storage, permissions and migration. Check each document's status. |
 | How does a farm's own data get in? | [Loading, AI and the phases](architecture/farm-data-loading.md), a proposal, and [where farmers keep it](research/onboarding-farm-data.md) |
 | How do we prevent recording errors? | [Verification at the crush](features/verification.md) ranks methods by farmer value and development effort. [Decision 0009](adr/0009-farm-verification.md) sets the scope. |
+| How many hours did the work take? | [How the hours were estimated](development/project-hours.md) has the method and the first estimate of every task. |
 | What can I try? | [Flutter Activities](features/activity-mvp.md) and [phone setup](development/phone.md). Keep the [browser exercise](features/activities.md) and [sync lab results](architecture/sync.md) separate from product behaviour. |
 | What evidence supports it? | [Research by topic](research/README.md). Add sources, dates, uncertainties and what changed. Keep private records in the private KB. |
 | How should Alpha feel? | [Contextual Home, recording flow and expected results](design/brief.md) · [Open the local HTML study](design/mockups/alpha-session.html) |

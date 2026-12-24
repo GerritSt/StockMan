@@ -4,6 +4,8 @@ status: in_progress
 phase: Build
 who: Codex, reviewed by Gerrit
 estimate: 5
+actual: 1
+review: 0.2
 created: 2026-12-19
 from: Continue the cattle MVP while reviewing the database and application boundaries
 ---

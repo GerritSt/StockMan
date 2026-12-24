@@ -4,6 +4,8 @@ status: in_progress
 phase: Vision
 who: Claude, reviewed by Gerrit
 estimate: 2
+actual: 0.5
+review: 0.1
 order: 7
 created: 2026-12-17
 from: thread "Set up StockMan hub with questionnaire"

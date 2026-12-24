@@ -5,6 +5,8 @@ done: 2026-12-17
 phase: Vision
 who: Codex, for Gerrit to review
 estimate: 8
+actual: 1.5
+review: 0.4
 order: 1
 created: 2026-12-17
 from: Phased foundation review

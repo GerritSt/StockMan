@@ -5,6 +5,8 @@ done: 2026-12-22
 who: Workflow setup
 phase: Design
 estimate: 2
+actual: 0.2
+review: 0.2
 created: 2026-12-22
 from: Gerrit asked to update everything to the revised workflow on 22 December 2026
 ---
