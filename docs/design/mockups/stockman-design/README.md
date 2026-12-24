@@ -3,7 +3,7 @@ title: The StockMan design
 summary: The herd book design Gerrit saved on 23 December 2026, which stage it fits, how the whole app can take it over and what has no place in it yet.
 status: draft
 share: false
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # The StockMan design
@@ -12,7 +12,7 @@ updated: 2026-12-23
 
 Open [index.html](index.html) in a browser to try it. All cattle are made up. Screens: [opening page and list](1-home-and-list.png), [weight and dose](2-weight-and-dose.png), [a reason and the finished session](3-reason-and-finished.png).
 
-The newest screens, not yet agreed, are in the [fourth guided review](../2026-12-24-fourth-review/README.md).
+**The current screens, agreed by Gerrit on 24 December 2026,** are in the [fourth guided review](../2026-12-24-fourth-review/README.md). They are the final design for Ignus's version. This page keeps the thinking behind them, and where the two differ the review wins.
 
 ## The idea
 
@@ -59,7 +59,7 @@ Read from the Flutter code at [928d59a](https://github.com/GerritSt/StockMan/tre
 | Opening page with the open session | Not built. The app opens on My herd. | New. It matches the [Home](../../brief.md#contextual-home) Gerrit chose on 21 December. |
 | Sorting | No | New |
 | Gain since the last weighing | The last weight on this phone shows in the cattle register | Shown on the card |
-| Unusual weight read again | No | New. The limit is not agreed. |
+| Unusual weight read again | No | New. More than 12% from expected, agreed on 23 December. |
 | Photo of an animal | No | New. Photos need storage on the phone and later in the farm's account. |
 
 ## How the whole app takes it over
@@ -166,7 +166,7 @@ The agreed designs for editing and discarding an open session, the expired bottl
 
 **Settled on 23 December 2026:** a column heading reorders the list and hides nothing (“I agree with only reorder for now”). **To do** hides.
 
-**Still open:** the full list of reasons, the limit for an unusual weight, and whether the extra tap for each dose is too slow with a full herd.
+**Still open:** the full list of reasons, [wider limits](../../../research/weight-estimates.md#a-simple-rule-for-the-first-version) for an unusual weight after 30 days, and whether the extra tap for each dose is too slow with a full herd.
 
 ## What was checked
 

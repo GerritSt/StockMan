@@ -28,7 +28,7 @@ For a new screen or flow Gerrit tries working versions with the same features an
 | [24 December 2026, round 14](2026-12-24-guided-review/README.md) | One guided review: every screen for Ignus's version, the Excel list and the later stages, in 32 steps | Close. White background, one big tag, one table on paper and the Excel list as a sheet. No changing of person on one phone and no page for camps. Sign-in, breeds, medicine and a profile page need drawing |
 | [24 December 2026, round 15](2026-12-24-second-review/README.md) | Only what is new or changed, in 14 steps: account, first minutes, profile, breeds, medicine used before, groups on the Herd page and a clearer Excel check | Close. Account, first minutes, profile and medicine are good. The herd list should keep its columns, a breed needs a comparison, and cattle are added on one page with the big tag |
 | [24 December 2026, round 16](2026-12-24-third-review/README.md) | Three ways to record a breed, the herd list, adding cattle, doses from the label and checks that fit the animal, in 9 steps | Eight parts for the breed. All other steps good or yes, the whole design close |
-| [24 December 2026, round 17](2026-12-24-fourth-review/README.md) | The last changes for Ignus's version, what a medicine label says and a first page for a visit of the vet, in 4 steps | No view yet |
+| [24 December 2026, round 17](2026-12-24-fourth-review/README.md) | The last changes for Ignus's version, what a medicine label says and a first page for a visit of the vet, in 4 steps | All good. Final for Ignus's version, apart from profiles, which may join it |
 
 ## Save a design and its feedback
 
