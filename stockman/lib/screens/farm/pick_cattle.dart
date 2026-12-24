@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/cattle.dart';
-import '../../farm/groups.dart';
 import '../farm_scope.dart';
+import '../herd/herd_list.dart';
 import '../look/choices.dart';
 import '../look/ear_tag.dart';
 import '../look/header.dart';
 import '../look/look.dart';
-import '../words/animal_words.dart';
 import '../words/count_words.dart';
-import '../words/group_words.dart';
 
 /// Lets someone tick animals out of [cattle]. Gives their IDs, or null when they went back.
 ///
@@ -155,16 +153,15 @@ class _PickCattleState extends State<_PickCattle> {
           ),
         ),
         const Divider(height: 1, color: Look.line),
+        HerdHeadings(last: _atEnd(null)),
         Expanded(
           child: ListView.builder(
             itemCount: shown.length,
             itemBuilder: (context, index) {
               final animal = shown[index], ticked = _ticked.contains(animal.id);
-              return MergeSemantics(
-                child: Semantics(
-                  checked: ticked,
-                  child: CattleRow(animal, end: TickBox(ticked), onTap: () => _tick([animal], !ticked)),
-                ),
+              return Semantics(
+                checked: ticked,
+                child: HerdRow(animal, last: _atEnd(TickBox(ticked)), onTap: () => _tick([animal], !ticked)),
               );
             },
           ),
@@ -174,66 +171,8 @@ class _PickCattleState extends State<_PickCattle> {
   }
 }
 
-/// One animal in a list: its tag, the red line, its kind, and its group with the camp.
-class CattleRow extends StatelessWidget {
-  const CattleRow(this.animal, {super.key, required this.end, required this.onTap});
-
-  final Animal animal;
-
-  /// What stands at the end, such as a box to tick.
-  final Widget end;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final farm = FarmScope.of(context).farm;
-    final group = animal.group == null ? null : farm.group(animal.group!);
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 58),
-        padding: const EdgeInsets.only(right: 15),
-        decoration: const BoxDecoration(
-          border: Border(bottom: BorderSide(color: Look.line)),
-        ),
-        child: IntrinsicHeight(
-          child: Row(
-            children: [
-              Container(
-                width: Look.tagColumn,
-                alignment: Alignment.center,
-                padding: const EdgeInsets.symmetric(vertical: 5),
-                decoration: const BoxDecoration(
-                  border: Border(right: BorderSide(color: Look.tagLine)),
-                ),
-                child: EarTag(tag: animal.tag, colour: animal.colour),
-              ),
-              Expanded(
-                child: Center(child: Text(kindWords(animal.kind), style: Look.strong)),
-              ),
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      group == null ? 'No group yet' : groupTitle(group.name),
-                      style: group == null ? Look.small : Look.strong,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    if (group != null) CampName(farm.campName(group.camp)),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              end,
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
+/// As wide above the list as in each row, so that the columns stay under their headings.
+Widget _atEnd(Widget? box) => SizedBox(width: 44, child: Center(child: box));
 
 /// The ear tags of a few animals beside each other, and how many more there are.
 class TagsOf extends StatelessWidget {

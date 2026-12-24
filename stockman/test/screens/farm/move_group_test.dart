@@ -6,7 +6,7 @@ import 'package:stockman/farm/groups.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/record.dart';
 import 'package:stockman/farm/sessions.dart';
-import 'package:stockman/screens/farm/pick_cattle.dart';
+import 'package:stockman/screens/herd/herd_list.dart';
 import 'package:stockman/screens/look/choices.dart';
 
 import '../../pictures.dart';
@@ -133,9 +133,8 @@ void main() {
 
     storeOf(tester).fails = false;
     var saves = 0;
-    final listening = book.changes.listen((_) => saves++);
+    book.changes.listen((_) => saves++);
     await tapOn(tester, button('Move Group 2 to House'));
-    await listening.cancel();
     expect((campOf('2'), saves), ('House', 1));
   });
 
@@ -169,9 +168,9 @@ void main() {
     await tapOn(tester, find.byTooltip('Find a tag number'));
     await tester.enterText(find.byType(TextField), '17');
     await tester.pumpAndSettle();
-    final found = tester.widgetList<CattleRow>(find.byType(CattleRow)).map((row) => row.animal.tag);
+    final found = tester.widgetList<HerdRow>(find.byType(HerdRow)).map((row) => row.animal.tag);
     expect(found.take(2), ['17', '0017']);
-    await tapOn(tester, find.byType(CattleRow).first);
+    await tapOn(tester, find.byType(HerdRow).first);
     await tapOn(tester, find.byTooltip('Close search'));
     await savePicture(tester, 'groups-and-camps-who-stays');
     await tapOn(tester, button('1 animal stays behind'));

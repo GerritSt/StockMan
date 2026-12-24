@@ -6,7 +6,7 @@ import '../../farm/people.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../herd/add_cattle.dart';
-import '../herd/animal_card.dart';
+import '../herd/herd_page.dart';
 import '../look/choices.dart';
 import '../look/header.dart';
 import '../look/look.dart';
@@ -154,7 +154,7 @@ class _GroupPage extends StatelessWidget {
             ListTile(
               title: const Text('See the cattle', style: TextStyle(color: Look.main)),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => _openCattle(context, groupId),
+              onTap: () => openHerdOfGroup(context, groupId),
             )
           else if (mayChange)
             ListTile(
@@ -266,30 +266,4 @@ class _Action extends StatelessWidget {
       ],
     ),
   );
-}
-
-Future<void> _openCattle(BuildContext context, String groupId) =>
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => _CattleOf(groupId)));
-
-/// The cattle of one group. A tap opens the animal.
-class _CattleOf extends StatelessWidget {
-  const _CattleOf(this.groupId);
-
-  final String groupId;
-
-  @override
-  Widget build(BuildContext context) {
-    final group = FarmScope.of(context).farm.group(groupId), cattle = group?.cattle ?? const [];
-    return Scaffold(
-      appBar: FarmHeader(groupTitle(group?.name ?? '')),
-      body: ListView.builder(
-        itemCount: cattle.length,
-        itemBuilder: (context, index) => CattleRow(
-          cattle[index],
-          end: const Icon(Icons.chevron_right, color: Look.main),
-          onTap: () => openAnimal(context, cattle[index].id),
-        ),
-      ),
-    );
-  }
 }
