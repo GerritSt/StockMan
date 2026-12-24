@@ -16,6 +16,9 @@ String jobResult(String job) => switch (job) {
   _ => job,
 };
 
+/// What stands in a file when a job was done and there is no number or text to show.
+String jobDone(String job) => job == 'vaccinate' ? 'Given' : 'Done';
+
 /// What was recorded, such as 348.5 kg. Null when there is no more to say than that it was done.
 String? resultWords(Job job, Data data) => switch (resultShort(job, data)) {
   null => null,

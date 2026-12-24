@@ -2,28 +2,52 @@ import 'dart:typed_data';
 
 import '../farm/session_report.dart';
 import 'excel.dart';
+import 'report_table.dart';
 
-/// The session as an Excel file, with one row for each animal and job.
-///
-/// [title] gives the name of a job in words. The report itself has none.
-Uint8List sessionExcel(SessionReport report, {required String Function(String job) title}) => excelFile(
+/// The session as an Excel file, with one row for each animal and job, so that it can be sorted, filtered
+/// and added up. Every row stands on its own.
+Uint8List sessionExcel(SessionReport report, FileWords words) => excelFile(
   sheet: 'Session',
+  widths: const [10, 12, 12, 18, 14, 14, 12, 10, 6, 11, 28, 16, 20, 12, 10, 16, 12],
   rows: [
-    ['Tag', 'Tag colour', 'Job', 'Result', 'Unit', 'Status', 'Date'],
+    const [
+      'Tag', 'Tag colour', 'Animal', 'Breed', 'Group', 'Camp', 'Job', 'Result', 'Unit', 'Status', //
+      'Reason', 'Value before', 'Product', 'Batch', 'Expires', 'Recorded by', 'Date',
+    ],
     for (final row in report.rows)
-      for (final (index, result) in row.results.indexed)
-        [
-          row.tag,
-          row.colour,
-          title(report.jobs[index].job),
-          result.value ?? '',
-          result.value == null ? '' : report.jobs[index].unit ?? '',
-          switch (result.outcome) {
-            Outcome.done => 'Done',
-            Outcome.skipped => 'Skipped',
-            Outcome.left => 'Not done',
-          },
-          report.day.text,
-        ],
+      for (final (index, result) in row.results.indexed) _row(report, row, report.jobs[index], result, words),
   ],
 );
+
+List<Object> _row(SessionReport report, ReportRow row, ReportJob job, ReportResult result, FileWords words) =>
+    [
+      row.tag,
+      row.colour,
+      row.kind,
+      row.breed,
+      row.group,
+      row.camp,
+      words.jobTitle(job.job),
+      result.value ?? '',
+      result.value == null ? '' : job.unit ?? '',
+      switch (result.outcome) {
+        Outcome.done => 'Done',
+        Outcome.skipped => 'Skipped',
+        Outcome.left => 'Not done',
+      },
+      result.reason ?? '',
+      _before(job, result, words),
+      result.bottle?.product ?? '',
+      result.bottle?.batch ?? '',
+      result.bottle?.expires ?? '',
+      report.people.join(', '),
+      report.day.text,
+    ];
+
+/// What stood there before it was corrected. One number stays a number.
+Object _before(ReportJob job, ReportResult result, FileWords words) => switch (result.earlier) {
+  [final num one] => one,
+  final all => [
+    for (final value in all) value == null ? words.jobDone(job.job) : shownValue(value),
+  ].join(', '),
+};
