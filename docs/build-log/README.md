@@ -49,6 +49,7 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | --- | --- | --- |
 | [Add cattle by tag, and sort them](add-by-tag.md) | Type tag after tag and each one is an animal at once, with the breed in eight parts. Cattle without a group can be typed or ticked into one. | 2026-12-24 |
 | [The app for Ignus](app-for-ignus.md) | All pieces are together. A test does a whole small day in the app, on one phone and on two, and opens every page. | 2026-12-24 |
+| [A birth, buying cattle and selling cattle](cattle-in-out-pages.md) | Three pages with which cattle join and leave the herd. Each can be undone, and an abattoir asks about the slaughter date. | 2026-12-25 |
 | [Clear out the old app](clear-old-app.md) | The old app is gone from the project. Its safe way of saving and its Excel writer stay. | 2026-12-24 |
 | [Skip, correct and finish a session](correct-and-finish.md) | Skip a job, change a weight, take back a dose, finish with one reason for what is left, or throw a session away. | 2026-12-24 |
 | [Checks and report](farm-answers.md) | The app notices an odd weight or dose, sees when two phones disagree, and sums up a session once for Excel, Word and print. | 2026-12-24 |
