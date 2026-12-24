@@ -16,10 +16,13 @@ String jobResult(String job) => switch (job) {
   _ => job,
 };
 
-/// What was recorded, such as 348.5 kg. Empty when there is no more to say than that it was done.
-String resultWords(Job job, Data data) => [?resultShort(job, data), ?job.unit].join(' ');
+/// What was recorded, such as 348.5 kg. Null when there is no more to say than that it was done.
+String? resultWords(Job job, Data data) => switch (resultShort(job, data)) {
+  null => null,
+  final words => [words, ?job.unit].join(' '),
+};
 
-/// The same without its unit, for a column. Null when there is no more to say than that it was done.
+/// The same without its unit, for a column.
 String? resultShort(Job job, Data data) => switch (job.result(data)) {
   final num number => numberWords(number),
   final value => value?.toString(),

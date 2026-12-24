@@ -55,6 +55,6 @@ Understanding: (look-pages-ef746456) A farmer picks groups and jobs on one page,
 
 Progress: Session setup, bottle, table, popup and dose step built and merged with farm-answers. Smaller files were added in `screens/work/` as the release thread allowed.
 
-Evidence: Flutter 3.32.8, `flutter analyze` clean, 305 tests pass, 49 of them for these pages, as farmer and as worker. Twelve quick taps on Save give one weight and no dose at 320, 360, 390 and 412 pixels, each also with letters 1.3 times as large. A weight far from expected is typed again. Reopening the app goes on with the session. Seven faults put in on purpose: five were caught, and for two a second guard still prevented a double save. The screens stand beside the design in the build log. No phone was used.
+Evidence: Flutter 3.32.8, `flutter analyze` clean, 330 tests pass, 49 of them for these pages, as farmer and as worker. Twelve quick taps on Save give one weight and no dose at 320, 360, 390 and 412 pixels, each also with letters 1.3 times as large. A weight far from expected is typed again. Reopening the app goes on with the session. Seven faults put in on purpose: five were caught, and for two a second guard still prevented a double save. The screens stand beside the design in the build log. No phone was used.
 
 Next: correct-and-finish can start. It adds skip, change, the unknown tag, discard and finish. `openNewSession(context, groupId: ...)` is ready for the group page. The table row in `session_table.dart` is a small copy of the one in `herd_page.dart`, and could become one shared part.

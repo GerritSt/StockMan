@@ -44,7 +44,7 @@ The names of the jobs are in `stockman/lib/screens/words/job_words.dart`.
 
 ## How it was tested
 
-All 305 tests of the app pass on the computer. 49 of them are for these pages.
+All 330 tests of the app pass on the computer. 49 of them are for these pages.
 
 - Twelve very quick taps on Save give one weight and no dose. This was tried at 320, 360, 390 and 412 wide, each also with letters 1.3 times as large.
 - Two quick taps on "Give to 0011" give nothing.

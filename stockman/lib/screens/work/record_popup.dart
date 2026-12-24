@@ -239,10 +239,9 @@ class _RecordPopupState extends State<_RecordPopup> {
   Widget _notTyping(Farm farm, Session session, Job job, Animal animal, {required bool mayRecord}) {
     final result = session.result(animal.id, job), skip = session.skip(animal.id, job);
     if (result != null) {
-      final words = resultWords(job, result.data);
       return Outcome(
         sign: const DoneSign(),
-        title: words.isEmpty ? 'Given' : words,
+        title: resultWords(job, result.data) ?? 'Given',
         line: job.partFor(Asks.weight) == null
             ? ''
             : _sinceLast(farm, session, job, result.data[job.partFor(Asks.weight)] as int),
