@@ -60,7 +60,7 @@ void main() {
     book = await openBook(store);
     await book.removePerson('ben');
     final again = await joined(Profile.foreman);
-    expect(again.farm.people, containsAll(['anna', 'ben']));
+    expect(again.farm.people, ['anna', 'ben']);
     expect(again.profile, Profile.foreman);
   });
 

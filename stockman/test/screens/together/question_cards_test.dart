@@ -44,7 +44,8 @@ void main() {
       await two.connect(annaFirst ? anna : ben);
       for (final phone in [ben, anna]) {
         await two.show(tester, phone);
-        // On the Farm page the group has both camps.
+        // On the Farm page the group has both camps. A foreman starts on Work.
+        await tapOn(tester, 'Farm');
         expect(
           find.textContaining(RegExp(r'^(River or Valley|Valley or River)\?$')).hitTestable(),
           findsOneWidget,
@@ -70,6 +71,7 @@ void main() {
       expect(ben.farm.questions, isEmpty);
       expect(find.text('Anna answered: Group 1 is in Valley').hitTestable(), findsOneWidget);
       // Both moves and the answer stay in the history.
+      await tapOn(tester, 'Farm');
       await tapOn(tester, 'Group 1');
       for (final line in ['Group 1 moved to River', 'Group 1 moved to Valley', 'Group 1 is in Valley']) {
         expect(find.text(line), findsOneWidget);

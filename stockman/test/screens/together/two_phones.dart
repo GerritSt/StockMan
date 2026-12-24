@@ -53,13 +53,7 @@ class TwoPhones {
     Future<void> Function(FarmBook book)? fill,
   }) async {
     final two = TwoPhones();
-    if (fill == null) {
-      two.anna.book = await smallFarm(two.anna.store);
-    } else {
-      two.anna.book = await openBook(two.anna.store);
-      await two.anna.book.startFarm(name: 'Sample Farm', personName: 'Anna', sample: true);
-      await fill(two.anna.book);
-    }
+    await two.alone(fill);
     await two.join(two.ben, ben);
     // That Ben joined is news for Anna. The tests start after she read it.
     await two.anna.readNotices();
@@ -68,7 +62,24 @@ class TwoPhones {
   }
 
   /// Only Anna, on a farm that nobody else was invited to.
-  Future<void> alone() async => anna.book = await smallFarm(anna.store);
+  Future<void> alone([Future<void> Function(FarmBook book)? fill]) async {
+    anna.book = await openBook(anna.store);
+    // Not a sample farm, because that has small jobs of its own on the Work page.
+    await anna.book.startFarm(name: 'Sample Farm', personName: 'Anna', sample: false);
+    await (fill ?? _smallFarm)(anna.book);
+  }
+
+  /// 0017, 17 and 18 in Group 1 on Hill, and 204 in Group 2 in Valley.
+  static Future<void> _smallFarm(FarmBook book) async {
+    final one = await book.addGroup('1', camp: await book.addCamp('Hill'));
+    final two = await book.addGroup('2', camp: await book.addCamp('Valley'));
+    await book.addCattle([
+      NewAnimal(tag: '0017', colour: 'yellow', kind: 'cow', group: one),
+      NewAnimal(tag: '17', colour: 'yellow', kind: 'heifer', group: one),
+      NewAnimal(tag: '18', colour: 'blue', kind: 'cow', group: one),
+      NewAnimal(tag: '204', colour: 'green', kind: 'bull', group: two),
+    ]);
+  }
 
   /// Shows the farm on this phone, with its three pages.
   Future<void> show(

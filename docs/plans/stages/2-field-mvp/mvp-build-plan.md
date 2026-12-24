@@ -101,7 +101,7 @@ After these come sorting into groups and adding by tag, as below. Gerrit left th
 1. Gerrit's laptop builds one Demo file from the fixed copy. It installs beside the Development app and replaces an older Demo.
 2. **Best way: Gerrit connects the phone by cable and installs it from the laptop.** That avoids Android's checks on downloaded apps.
 3. **If they are not together,** Gerrit sends the file, for example on WhatsApp. Android asks Ignus to allow the install and may warn about an unknown developer. Send it by 2 January. Google starts [checking developers worldwide](https://developer.android.com/developer-verification) from 2027, and [one report](https://digitaltrends.com/phones/google-to-make-sideloading-harder-android-developer-checks-january) says an unchecked app then needs a 24-hour wait. We don't know when this reaches South Africa.
-4. **Every update comes from the same laptop.** Android refuses an update signed on another computer, and removing the app deletes its records.
+4. **Every update has the same key.** Android refuses an update that was signed with another one, and removing the app deletes its records. With [one key for StockMan](../../../development/signing-key.md), the laptop and GitHub can both make the file.
 
 A Demo file made for sharing has not been tried yet. It is part of the last task, and is first tried on Gerrit's phone.
 

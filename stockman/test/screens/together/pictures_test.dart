@@ -65,6 +65,7 @@ void main() {
     await two.connect();
     await two.show(tester, ben);
     await savePicture(tester, 'two-phones-one-herd-9');
+    await tapOn(tester, 'Farm');
     await scrollDown(tester);
     await tester.tap(find.text('Group 3').hitTestable());
     await tester.pumpAndSettle();

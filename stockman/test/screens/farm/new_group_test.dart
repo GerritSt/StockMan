@@ -49,6 +49,16 @@ void main() {
     expect(find.text('No camp'), findsOneWidget);
   });
 
+  testWidgets('the first group of a farm says that the camp may stay empty', (tester) async {
+    onPhone(tester);
+    await openApp(tester);
+    await goTo(tester, 'Herd');
+    await choose(tester, 'New group');
+    expect(field('Name of the camp, if any'), findsOneWidget);
+    await tapOn(tester, button('Make Group 1'));
+    expect(bookOf(tester).farm.groups.single.camp, isNull);
+  });
+
   testWidgets('a new group with a new camp is one save, and nothing stays behind when it fails', (
     tester,
   ) async {

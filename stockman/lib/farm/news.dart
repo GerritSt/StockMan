@@ -2,6 +2,7 @@ import 'farm.dart';
 import 'farm_book.dart';
 import 'people.dart';
 import 'record.dart';
+import 'take_over.dart';
 
 /// What the others did that this person has not looked at yet.
 class News {
@@ -35,6 +36,8 @@ const _only = 'only';
 /// Too small to tell. An app that doesn't know a new kind of record does show it.
 const _small = {
   _seen,
+  'session-asked',
+  'session-ask-stopped',
   'person-renamed',
   'photo-changed',
   'tag-colour-added',
@@ -93,7 +96,9 @@ extension FarmNews on Farm {
     return !starts &&
         record.changes.any(
           (change) => switch (change.what) {
-            What.profile || What.recorder => true,
+            What.profile => true,
+            // Two people can take the same session without signal. Only one of them got it.
+            What.recorder => whoRecords(change.of)?.since == record,
             What.left => now(change.of, What.profile) != null,
             _ => false,
           },
@@ -111,7 +116,8 @@ extension FarmNews on Farm {
     final taken = record.changes.where((change) => change.what == What.recorder).firstOrNull;
     if (taken == null) return null;
     final before = changes(taken.of, What.recorder).takeWhile((one) => one.record != record).lastOrNull;
-    return (session: taken.of, by: taken.to as String, from: before?.to as String? ?? '');
+    final by = taken.to as String, from = record.person == by ? before?.to as String? ?? '' : record.person;
+    return (session: taken.of, by: by, from: from);
   }
 }
 

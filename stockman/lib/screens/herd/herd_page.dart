@@ -6,6 +6,7 @@ import '../farm/group_page.dart';
 import '../farm_scope.dart';
 import '../look/header.dart';
 import '../look/look.dart';
+import '../look/page_bar.dart';
 import '../look/popup.dart';
 import 'add_cattle.dart';
 import 'herd_filter.dart';
@@ -77,6 +78,8 @@ class _HerdPageState extends State<HerdPage> {
       ),
       body: ListenableBuilder(listenable: _view, builder: (context, _) => _list(context, mayChange)),
       floatingActionButton: mayChange ? _AddCattle(_scroll) : null,
+      // Opened for one group, it lies on top of the pages below and needs their buttons itself.
+      bottomNavigationBar: widget.groupId == null ? null : const PageBar(at: MainPage.herd),
     );
   }
 

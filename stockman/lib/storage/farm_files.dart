@@ -16,26 +16,31 @@ class FarmFiles {
   Future<List<FarmOnPhone>> of(String account) async {
     final farms = <String, FarmOnPhone>{};
     for (final line in await _list(account).read()) {
-      final farm = FarmOnPhone(
-        farm: line['farm'] as String,
+      final farm = line['farm'] as String;
+      farms.remove(farm);
+      if (line['left'] == true) continue;
+      farms[farm] = FarmOnPhone(
+        farm: farm,
         person: line['person'] as String,
         device: line['device'] as String,
       );
-      farms
-        ..remove(farm.farm)
-        ..[farm.farm] = farm;
     }
     return farms.values.toList();
   }
 
   /// Puts a farm on this account's list, or at the end of it when it was there already.
-  Future<void> remember(String account, FarmOnPhone farm) async {
+  Future<void> remember(String account, FarmOnPhone farm) =>
+      _write(account, {'farm': farm.farm, 'person': farm.person, 'device': farm.device});
+
+  /// Takes a farm off this account's list, because this person is not on it any more. Its records stay on
+  /// the phone. Someone who joins again gets the farm from the service, in a new folder.
+  Future<void> forget(String account, FarmOnPhone farm) => _write(account, {'farm': farm.farm, 'left': true});
+
+  Future<void> _write(String account, Line line) async {
     await _folder.create(recursive: true);
     final list = _list(account);
     await list.read();
-    await list.add([
-      {'farm': farm.farm, 'person': farm.person, 'device': farm.device},
-    ]);
+    await list.add([line]);
   }
 
   /// The records of a farm. Two accounts on one phone have the same farm twice, each with its own files.

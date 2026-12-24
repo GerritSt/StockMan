@@ -8,7 +8,14 @@ import 'look.dart';
 /// Two quick taps save once. When it did not work, the reason stands above the button and it can be tapped
 /// again. What was typed stays, because nothing closes until [onSave] is done.
 class SaveButton extends StatefulWidget {
-  const SaveButton(this.words, {super.key, required this.onSave, this.whileBusy, this.warns = false});
+  const SaveButton(
+    this.words, {
+    super.key,
+    required this.onSave,
+    this.whileBusy,
+    this.quiet = false,
+    this.warns = false,
+  });
 
   /// What will be saved, such as "Move Group 2 to Dam". Or what is still missing, while [onSave] is null.
   final String words;
@@ -16,6 +23,9 @@ class SaveButton extends StatefulWidget {
 
   /// What it says meanwhile, when that can take long, such as with a weak signal.
   final String? whileBusy;
+
+  /// Only words, for something that is not the main button.
+  final bool quiet;
 
   /// For something that is hard to undo. It then looks less like the button to choose.
   final bool warns;
@@ -56,10 +66,10 @@ class _SaveButtonState extends State<SaveButton> {
             child: Text(problem, style: Look.strong.copyWith(color: Look.warning)),
           ),
         ),
-      if (widget.warns)
+      if (widget.quiet || widget.warns)
         TextButton(
           onPressed: _onPressed,
-          style: TextButton.styleFrom(foregroundColor: Look.warning),
+          style: TextButton.styleFrom(foregroundColor: widget.warns ? Look.warning : null),
           child: _words,
         )
       else

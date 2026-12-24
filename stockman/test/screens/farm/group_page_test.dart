@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/sessions.dart';
 import 'package:stockman/screens/look/look.dart';
+import 'package:stockman/screens/look/page_bar.dart';
 
 import '../../pictures.dart';
 import '../app_test.dart' show button, designFarm, goTo, joinAsWorker, openApp;
@@ -84,6 +86,64 @@ void main() {
     expect(find.text('0014'), findsNothing, reason: 'that one is in Group 1');
   });
 
+  testWidgets('Farm, Work and Herd stay at the bottom, and a tap opens that page', (tester) async {
+    bool standsOut(String page) => tester
+        .widget<Semantics>(
+          find
+              .ancestor(
+                of: find.descendant(of: find.byType(PageBar), matching: find.text(page)),
+                matching: find.byWidgetPredicate(
+                  (one) => one is Semantics && one.properties.selected != null,
+                ),
+              )
+              .first,
+        )
+        .properties
+        .selected!;
+
+    await openGroup(tester, 'Group 2');
+    expect(standsOut('Farm'), isTrue);
+    await tapOn(tester, find.text('See the cattle'));
+    expect(standsOut('Herd'), isTrue, reason: 'this is a part of the herd list');
+
+    // Straight to that page, not to what was open on top of it.
+    await goTo(tester, 'Work');
+    expect(find.byTooltip('Back'), findsNothing);
+    expect(standsOut('Work'), isTrue);
+    await goTo(tester, 'Farm');
+    expect(find.text('See the cattle'), findsNothing);
+    expect(find.text('Group 2'), findsOneWidget);
+
+    // A group made from the herd lies on top of the herd.
+    await goTo(tester, 'Herd');
+    await tapOn(tester, find.byTooltip('Groups and camps'));
+    await tapOn(tester, find.text('New group'));
+    await tapOn(tester, button('Make Group 7'));
+    await tapOn(tester, find.text('Later'));
+    expect(find.text('Group 7'), findsOneWidget);
+    expect(standsOut('Herd'), isTrue);
+    await goTo(tester, 'Herd');
+    expect(find.text('78 cattle'), findsOneWidget);
+  });
+
+  testWidgets('Back on the phone goes one page back, and never to a page the bar closed', (tester) async {
+    Future<bool> phoneBack() async {
+      final stays = await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      return stays;
+    }
+
+    await openGroup(tester, 'Group 2');
+    await tapOn(tester, find.text('See the cattle'));
+    expect(await phoneBack(), isTrue);
+    expect(find.text('See the cattle'), findsOneWidget);
+
+    await goTo(tester, 'Herd');
+    expect(find.text('78 cattle'), findsOneWidget);
+    expect(await phoneBack(), isFalse, reason: 'nothing lies on top, so the phone leaves the app');
+    expect(find.text('See the cattle'), findsNothing);
+  });
+
   testWidgets('a session starts with the cattle of this group', (tester) async {
     await openGroup(tester, 'Group 2');
     final two = book.farm.groups[1];
@@ -110,8 +170,33 @@ void main() {
     await tapOn(tester, button('Put 2 cattle in Group 2'));
     await tapOn(tester, button('Put in Group 2'));
     expect(book.farm.groups[1].cattle, hasLength(before + 2));
-    expect(find.text('2 cattle put in Group 2'), findsOneWidget);
+    // With those of the start of the farm, because that was the same day.
+    expect(find.text('${before + 2} cattle put in Group 2'), findsOneWidget);
     expect(find.text('${before + 2} cattle'), findsOneWidget);
+  });
+
+  testWidgets('cattle that came in one after another are one line', (tester) async {
+    NewAnimal tagged(String tag, String group) =>
+        NewAnimal(tag: tag, colour: 'blue', kind: 'cow', group: group);
+
+    await openGroup(
+      tester,
+      'Group 7',
+      also: (book) async {
+        final two = book.farm.groups[1], seven = await book.addGroup('7');
+        await book.addCattle([tagged('T-1', seven)]);
+        await book.addCattle([tagged('T-2', seven), tagged('T-3', two.id)]);
+        await book.sortInto(seven, [two.cattle.first.id]);
+        final wrong = await book.addCattle([tagged('T-4', seven)]);
+        await book.undoAdding(wrong.single);
+        await book.renameGroup(seven, 'Weaners');
+        await book.addCattle([tagged('T-5', seven)]);
+        await book.renameGroup(seven, '7');
+      },
+    );
+    expect(find.text('3 cattle put in Group 7'), findsOneWidget, reason: 'the wrong one was taken back');
+    expect(find.text('1 animal put in Weaners'), findsOneWidget, reason: 'the group had a new name by then');
+    expect(find.textContaining(' put in '), findsNWidgets(2));
   });
 
   testWidgets('only an empty group can be removed, after one question', (tester) async {
@@ -134,24 +219,30 @@ void main() {
     expect(find.text('Group 7 is removed'), findsOneWidget);
   });
 
+  /// A worker has no Farm page. So this is someone who becomes one while the group is open.
+  Future<void> becomeWorker(WidgetTester tester) async {
+    await joinAsWorker(book);
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('a worker sees the group and can start work, but changes nothing', (tester) async {
-    await openGroup(tester, 'Group 2', also: joinAsWorker);
+    await openGroup(tester, 'Group 2');
+    await becomeWorker(tester);
     expect(find.text('Session'), findsOneWidget);
     expect(find.text('See the cattle'), findsOneWidget);
     for (final words in ['Move', 'Add cattle', 'Rename']) {
       expect(find.text(words), findsNothing);
     }
+    // The bar has only the pages of a worker, also here.
+    expect(find.text('Farm'), findsNothing);
+    await goTo(tester, 'Herd');
+    expect(find.text('78 cattle'), findsOneWidget);
   });
 
   testWidgets('a worker can\'t remove an empty group', (tester) async {
-    await openGroup(
-      tester,
-      'Group 7',
-      also: (book) async {
-        await book.addGroup('7');
-        await joinAsWorker(book);
-      },
-    );
+    await openGroup(tester, 'Group 7', also: (book) => book.addGroup('7'));
+    expect(find.text('Remove this group'), findsOneWidget);
+    await becomeWorker(tester);
     expect(find.text('Remove this group'), findsNothing);
   });
 

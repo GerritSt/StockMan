@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/answers.dart';
 import 'package:stockman/farm/cattle.dart';
-import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/people.dart';
 import 'package:stockman/farm/questions.dart';
-import 'package:stockman/farm/record.dart';
 import 'package:stockman/farm/sessions.dart';
+import 'package:stockman/farm/take_over.dart';
+import 'package:stockman/screens/words/question_words.dart';
 
 import '../../pictures.dart';
 import 'two_phones.dart';
@@ -100,11 +100,9 @@ void main() {
     final two = await TwoPhones.start(), anna = two.anna;
     final session = await anna.book.startSession(groups: [anna.group('1').id], jobs: const [Weigh()]);
     await two.connect();
-    await two.ben.book.save(
-      Act.recordWork,
-      (_) => Entry('session-taken-over', session: session, changes: [Change(session, What.recorder, 'ben')]),
-    );
+    await two.ben.book.takeOver(session);
     await two.connect();
+    // Her phone gives it up by itself.
     await two.show(tester, anna);
     expect(find.text('Ben took over Group 1. What you saved is in it.').hitTestable(), findsOneWidget);
     await two.end(tester);
@@ -149,14 +147,12 @@ void main() {
 
     await two.show(tester, two.ben);
     expect(find.textContaining('to answer'), findsNothing);
-    // But the group doesn't pretend to be in one camp.
-    expect(
-      find.text('Valley or River?').hitTestable().evaluate().length +
-          find.text('River or Valley?').hitTestable().evaluate().length,
-      1,
-    );
     await tapOn(tester, 'Work');
     expect(find.text('Nothing needs attention'), findsOneWidget);
+    // But an animal of that group doesn't pretend to be in one camp.
+    await tapOn(tester, 'Herd');
+    await tapOn(tester, find.text('0017').hitTestable());
+    expect(find.text(campsWords(two.ben.farm, [river, valley])), findsWidgets);
     cara.book.close();
     await two.end(tester);
   });

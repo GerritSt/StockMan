@@ -34,7 +34,8 @@ extension People on Farm {
   bool get isSample => all(Type.farm).any((id) => now(id, What.sample) == true);
 
   /// The IDs of the people on the farm now.
-  Iterable<String> get people => all(Type.person);
+  /// Someone who left and joined again counts once.
+  Iterable<String> get people => all(Type.person).toSet();
 
   /// Also of someone who left, because their work stays.
   String personName(String person) => now(person, What.name) as String? ?? '';

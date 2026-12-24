@@ -7,6 +7,8 @@ on:
       - 'stockman/lib/main.dart'
       - '.vscode/launch.json'
       - 'stockman/pubspec.*'
+      - 'stockman/tool/**'
+      - 'tools/check-tester-file.sh'
       - '.github/workflows/android-review.yml'
 permissions:
   contents: read
@@ -50,3 +52,15 @@ jobs:
               if grep -q 'path: .env' pubspec.yaml; then grep -Fxq assets/flutter_assets/.env "$RUNNER_TEMP/entries"; fi
             fi
           done
+      - name: Make a file for testers with a key that lives only in this run
+        # The file for testers is a release build. It can fail where a debug build works.
+        run: |
+          printf 'SUPABASE_URL=https://stockman.example\nSUPABASE_ANON_KEY=made-up\n' > .env
+          if dart tool/tester_file.dart > "$RUNNER_TEMP/without" 2>&1; then echo 'It was made without a key'; exit 1; fi
+          grep -F 'The signing key is not set up' "$RUNNER_TEMP/without" || { cat "$RUNNER_TEMP/without"; exit 1; }
+          STOCKMAN_KEY_PASSWORD=$(openssl rand -hex 16)
+          STOCKMAN_KEY_FILE=$RUNNER_TEMP/made-up.jks
+          export STOCKMAN_KEY_PASSWORD STOCKMAN_KEY_FILE
+          keytool -genkeypair -keystore "$STOCKMAN_KEY_FILE" -storetype PKCS12 -alias stockman -keyalg RSA -validity 1 -dname CN=Check -storepass:env STOCKMAN_KEY_PASSWORD
+          dart tool/tester_file.dart
+          bash ../tools/check-tester-file.sh build/testers/StockMan-Demo-*.apk

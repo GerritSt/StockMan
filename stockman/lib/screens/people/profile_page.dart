@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/people.dart';
+import '../../sharing/farm_service.dart';
+import '../../sharing/farm_sharing.dart';
 import '../farm_scope.dart';
 import '../look/header.dart';
 import '../look/look.dart';
@@ -10,8 +12,25 @@ import '../start/start_farm.dart';
 import '../words/problem_words.dart';
 import '../words/profile_words.dart';
 import 'ask_name.dart';
+import 'feedback.dart';
 import 'join_farm.dart';
+import 'medicine_page.dart';
 import 'people_page.dart';
+
+/// The person in the header of a page, which opens their profile.
+class ProfileButton extends StatelessWidget {
+  const ProfileButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = FarmScope.of(context);
+    return IconButton(
+      tooltip: 'Your profile',
+      icon: PersonSign(scope.farm.personName(scope.book.me.person)),
+      onPressed: () => openProfile(context),
+    );
+  }
+}
 
 /// Your name, your farm and signing out.
 Future<void> openProfile(BuildContext context) =>
@@ -72,6 +91,15 @@ class _ProfilePageState extends State<_ProfilePage> {
                       askName(context, title: 'Name of the farm', now: farm.farmName, save: book.renameFarm),
           ),
           _Row(
+            'Medicine',
+            below: switch (medicineOf(farm).values.fold(0, (sum, products) => sum + products.length)) {
+              0 => 'None yet',
+              1 => '1 product you used before',
+              final products => '$products products you used before',
+            },
+            onTap: () => openMedicine(context),
+          ),
+          _Row(
             farm.isSample ? 'Go to my own farm' : 'Go to the sample farm',
             below: farm.isSample ? 'The sample farm stays here' : 'Your own farm stays here',
             onTap: () => _changeFarm(scope),
@@ -79,9 +107,17 @@ class _ProfilePageState extends State<_ProfilePage> {
           _Row('Join a farm', below: 'With the code someone gave you', onTap: () => openJoinFarm(context)),
           const PartHeading('StockMan'),
           _Row(
-            'Where are my records?',
-            below: shared ? 'On this phone and online' : 'Only on this phone',
-            onTap: () => _whereRecordsAre(context, shared: shared),
+            'Send feedback',
+            below: 'Tell us what is wrong or missing',
+            onTap: () => openFeedback(context),
+          ),
+          StreamBuilder(
+            stream: scope.sharing.changes,
+            builder: (context, _) => _Row(
+              'Where are my records?',
+              below: _whereInShort(scope.sharing.state),
+              onTap: () => _whereRecordsAre(context, shared: shared),
+            ),
           ),
           _Row('Sign out', arrow: false, onTap: () => _askSignOut(context)),
         ],
@@ -175,6 +211,13 @@ class _Row extends StatelessWidget {
       ),
     ),
   );
+}
+
+String _whereInShort(SharingState sharing) {
+  if (!sharing.shared) return 'Only on this phone';
+  // The farm itself goes on without signing in, so nothing else tells them.
+  if (sharing.problem == ServiceProblem.notSignedIn) return 'Not sent any more. Sign out and in again.';
+  return 'On this phone and online';
 }
 
 Future<void> _whereRecordsAre(BuildContext context, {required bool shared}) => showSheet(

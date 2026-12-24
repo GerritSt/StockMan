@@ -1,3 +1,5 @@
+import 'two_phones.dart';
+import 'package:stockman/sharing/farm_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/cattle.dart';
@@ -122,6 +124,7 @@ void main() {
 
   testWidgets('it says where the records are', (tester) async {
     await open(tester);
+    await scrollTo(tester, 'Only on this phone');
     expect(find.text('Only on this phone'), findsOneWidget);
     await tap(tester, 'Where are my records?');
     expect(find.textContaining('Another phone starts empty'), findsOneWidget);
@@ -165,4 +168,18 @@ void main() {
       if (width == 320 && text == 1.3) await savePicture(tester, 'sign-in-and-people-profile-small');
     });
   }
+
+  testWidgets('it says when nothing is sent any more because the sign-in was refused', (tester) async {
+    onPhone(tester);
+    final (anna, _) = await farmOfTwo(tester);
+    await openProfile(tester);
+    expect(find.text('On this phone and online'), findsOneWidget);
+    anna.service.problems.addAll({
+      for (final function in ['send', 'fetch']) function: ServiceProblem.notSignedIn,
+    });
+    await tester.pump(const Duration(seconds: 16));
+    await tester.pumpAndSettle();
+    expect(find.text('Not sent any more. Sign out and in again.'), findsOneWidget);
+    await savePicture(tester, 'profiles-and-joining-not-sent');
+  });
 }

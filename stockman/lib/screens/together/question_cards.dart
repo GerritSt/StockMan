@@ -27,10 +27,10 @@ class QuestionCards extends StatelessWidget {
     final scope = FarmScope.of(context), farm = scope.farm;
     return Column(
       children: [
-        for (final question in _questions(scope))
+        for (final question in questionsFor(scope))
           if (about == null || question.of.contains(about)) QuestionRow(question, button: about != null),
         if (about == null)
-          for (final animal in _withoutTag(scope))
+          for (final animal in withoutTagFor(scope))
             ListTile(
               leading: EarTag(tag: '', colour: animal.colour),
               title: const Text('No tag yet'),
@@ -48,13 +48,12 @@ class QuestionCards extends StatelessWidget {
   }
 }
 
-/// How many rows there are for this person. The badge on Work says the same.
-int attentionCount(FarmScope scope) => _questions(scope).length + _withoutTag(scope).length;
-
-List<Question> _questions(FarmScope scope) =>
+/// Only someone who may answer a question sees that there is one.
+List<Question> questionsFor(FarmScope scope) =>
     scope.can(Act.answerQuestions) ? scope.farm.questions : const [];
 
-List<Animal> _withoutTag(FarmScope scope) => [if (scope.can(Act.changeHerd)) ...scope.farm.withoutTag];
+/// Cattle that lost their tag to another one, for someone who may give them a new one.
+List<Animal> withoutTagFor(FarmScope scope) => [if (scope.can(Act.changeHerd)) ...scope.farm.withoutTag];
 
 /// One question, with who said something else.
 class QuestionRow extends StatelessWidget {

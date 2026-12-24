@@ -11,6 +11,7 @@ import '../herd/herd_page.dart';
 import '../look/choices.dart';
 import '../look/header.dart';
 import '../look/look.dart';
+import '../look/page_bar.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
 import '../together/camp_of.dart';
@@ -169,6 +170,7 @@ class _GroupPage extends StatelessWidget {
           GroupHistory(group),
         ],
       ),
+      bottomNavigationBar: const PageBar(),
     );
   }
 

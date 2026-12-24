@@ -8,9 +8,9 @@ import 'package:stockman/farm/news.dart';
 import 'package:stockman/farm/people.dart';
 import 'package:stockman/farm/problems.dart';
 import 'package:stockman/farm/questions.dart';
-import 'package:stockman/farm/record.dart';
 import 'package:stockman/farm/record_store.dart';
 import 'package:stockman/farm/sessions.dart';
+import 'package:stockman/farm/take_over.dart';
 
 import '../stand_ins.dart';
 
@@ -140,17 +140,38 @@ void main() {
   });
 
   test('a session that someone took over is told to everyone but the one who took it', () async {
+    final cara = await join('cara', Profile.worker);
     final session = await anna.startSession(groups: [one], jobs: [const Weigh()]);
     await connectBoth();
-    // How taking over saves it is up to that task. This record says who has the session now.
-    await ben.save(
-      Act.own,
-      (_) => Entry('taken-over', session: session, changes: [Change(session, What.recorder, 'ben')]),
-    );
+    await ben.takeOver(session);
     await connectBoth();
+    expect(workFor(anna), isEmpty, reason: 'that he asks is shown in the session itself');
+    await anna.giveUp(session);
+    await connectBoth();
+    await connect(cara);
+    for (final book in [anna, cara]) {
+      final notice = newsOf(book).notices.last;
+      expect(book.farm.takeover(notice), (session: session, by: 'ben', from: 'anna'));
+    }
+    expect(noticesFor(ben), ['person-joined'], reason: 'only that Cara came');
+  });
+
+  test('when two people take the session of someone who left, only the one who got it is told', () async {
+    final cara = await join('cara', Profile.foreman);
+    await connectBoth();
+    final session = await cara.startSession(groups: [one], jobs: [const Weigh()]);
+    await connect(cara);
+    await connectBoth();
+    await anna.removePerson('cara');
+    await connectBoth();
+    await anna.takeOver(session);
+    await ben.takeOver(session);
+    await connectBoth(ben);
+    expect(anna.farm.session(session)!.recorder, isNotEmpty);
+    expect(anna.farm.whoRecords(session)!.person, 'ben');
     final notice = newsOf(anna).notices.last;
-    expect(anna.farm.takeover(notice), (session: session, by: 'ben', from: 'anna'));
-    expect(noticesFor(ben), isEmpty);
+    expect(anna.farm.takeover(notice), (session: session, by: 'ben', from: 'cara'));
+    expect(newsOf(ben).notices.where((one) => ben.farm.takeover(one) != null), isEmpty);
   });
 
   group('an answer', () {

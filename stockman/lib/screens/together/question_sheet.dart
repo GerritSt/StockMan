@@ -83,7 +83,7 @@ class _AnswersState extends State<_Answers> {
         for (final (:choice, :title, :line) in answersTo(farm, question, today: scope.book.today))
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: PickOne(
+            child: PickBox(
               title,
               line: line,
               picked: choice == _picked,
