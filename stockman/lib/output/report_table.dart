@@ -43,6 +43,7 @@ class ReportTable {
       columns = _columns(report, words),
       rows = [for (final row in report.rows) _row(report, row, words)],
       average = _average(report),
+      onItsSide = report.jobs.length > 4,
       recordedBy = 'Recorded by ${_list(report.people)}';
 
   final String title, farm, day, count, camps, recordedBy;
@@ -57,6 +58,9 @@ class ReportTable {
 
   /// The last line. Null with fewer than two weights.
   final PaperAverage? average;
+
+  /// Whether the page lies on its side. More than four jobs would be too narrow on a page that stands up.
+  final bool onItsSide;
 }
 
 class PaperColumn {
@@ -111,7 +115,7 @@ String shownValue(ReportJob job, Object value, FileWords words) => switch (value
 List<PaperColumn> _columns(SessionReport report, FileWords words) => [
   const PaperColumn('Tag', 11),
   const PaperColumn('Animal', 23),
-  if (_severalGroups(report)) const PaperColumn('Group', 15),
+  if (_severalGroups(report)) const PaperColumn('Group', 18),
   for (final (index, job) in report.jobs.indexed)
     PaperColumn(
       [words.jobColumn(job.job), ?job.unit].join(', '),
