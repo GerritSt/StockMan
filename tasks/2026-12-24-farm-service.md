@@ -2,7 +2,7 @@
 title: Keep a shared farm online for its own people only
 status: done
 done: 2026-12-24
-actual: 0.7
+actual: 0.2
 phase: Build
 who: Unclaimed
 estimate: 5
