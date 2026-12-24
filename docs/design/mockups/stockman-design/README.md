@@ -12,7 +12,7 @@ updated: 2026-12-24
 
 Open [index.html](index.html) in a browser to try it. All cattle are made up. Screens: [opening page and list](1-home-and-list.png), [weight and dose](2-weight-and-dose.png), [a reason and the finished session](3-reason-and-finished.png).
 
-**The current screens, agreed by Gerrit on 24 December 2026,** are in the [fourth guided review](../2026-12-24-fourth-review/README.md). They are the final design for Ignus's version. This page keeps the thinking behind them, and where the two differ the review wins.
+**The current screens, agreed by Gerrit on 24 December 2026,** are in the [fourth guided review](../2026-12-24-fourth-review/README.md). They are the final design for Ignus's version. Profiles and one herd on several phones are added in [round 18](../2026-12-24-profiles-and-joining/README.md), which waits for Gerrit's review. This page keeps the thinking behind them, and where the two differ the review wins.
 
 ## The idea
 
