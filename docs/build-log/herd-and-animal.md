@@ -41,7 +41,7 @@ All in `stockman/lib/screens/herd/`:
 
 ## How it was tested
 
-All 476 tests of the app that run on the computer passed. 32 of them are for the herd list and the card:
+All 481 tests of the app that run on the computer passed. 32 of them are for the herd list and the card:
 
 - 0017 and 17 stay apart in the list, in the search and on the card, and a tap opens the right one.
 - With 100 cattle only the rows on the screen are drawn. Sorting and searching stay far below a tenth of a second.
@@ -72,7 +72,7 @@ Not tried on a phone yet. A phone must show how the list scrolls and how it read
 
 ## Still open
 
-- **Put in a group** above the list and **First tag** still open an empty page. Other tasks fill those.
+- **First tag** still opens an empty page. Another task fills it.
 - **New tag** for a lost or damaged tag comes later. The design for Ignus leaves it out.
 - An animal that got a new tag is not found by its old tag. The old tag does stand in its history.
 - Photos of animals come later.
