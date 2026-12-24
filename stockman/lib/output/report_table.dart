@@ -8,12 +8,16 @@ class FileWords {
     required this.jobTitle,
     required this.jobColumn,
     required this.jobDone,
+    required this.picked,
     required this.groupTitle,
     required this.animal,
   });
 
   /// Each gets the name as it is saved, such as weigh, and gives what the farmer reads.
   final String Function(String job) jobTitle, jobColumn, jobDone;
+
+  /// Gives such as "Pregnant, due Jun 2027" for what was picked.
+  final String Function(String job, Data picked) picked;
   final String Function(String name) groupTitle;
 
   /// Gives such as "Bonsmara cow".
@@ -39,6 +43,7 @@ class ReportTable {
       columns = _columns(report, words),
       rows = [for (final row in report.rows) _row(report, row, words)],
       average = _average(report),
+      onItsSide = report.jobs.length > 4,
       recordedBy = 'Recorded by ${_list(report.people)}';
 
   final String title, farm, day, count, camps, recordedBy;
@@ -53,6 +58,9 @@ class ReportTable {
 
   /// The last line. Null with fewer than two weights.
   final PaperAverage? average;
+
+  /// Whether the page lies on its side. More than four jobs would be too narrow on a page that stands up.
+  final bool onItsSide;
 }
 
 class PaperColumn {
@@ -97,14 +105,17 @@ class PaperCell {
   final bool noResult;
 }
 
-/// 348.5 and 312, never 312.0. A text stays as it is.
-String shownValue(Object value) =>
-    value is num && value == value.roundToDouble() ? '${value.round()}' : '$value';
+/// 348.5 and 312, never 312.0. What was picked is said in words.
+String shownValue(ReportJob job, Object value, FileWords words) => switch (value) {
+  final num number when number == number.roundToDouble() => '${number.round()}',
+  final Data picked => words.picked(job.job, picked),
+  _ => '$value',
+};
 
 List<PaperColumn> _columns(SessionReport report, FileWords words) => [
   const PaperColumn('Tag', 11),
   const PaperColumn('Animal', 23),
-  if (_severalGroups(report)) const PaperColumn('Group', 15),
+  if (_severalGroups(report)) const PaperColumn('Group', 18),
   for (final (index, job) in report.jobs.indexed)
     PaperColumn(
       [words.jobColumn(job.job), ?job.unit].join(', '),
@@ -131,8 +142,9 @@ PaperCell _result(SessionReport report, ReportJob job, ReportResult result, File
     switch (result.outcome) {
       Outcome.left => const PaperCell('Not done', noResult: true),
       Outcome.skipped => const PaperCell('Skipped', noResult: true),
+      Outcome.notAsked => const PaperCell('–', noResult: true),
       Outcome.done => PaperCell(switch ((result.value, result.bottle)) {
-        (final value?, _) => shownValue(value),
+        (final value?, _) => shownValue(job, value, words),
         // With one bottle, the line above the table already says which.
         (_, final bottle?) when report.bottles.length > 1 =>
           '${words.jobDone(job.job)}, batch ${bottle.batch}',
@@ -147,7 +159,7 @@ String? _note(ReportJob job, ReportResult result, FileWords words) {
   if (result.outcome != Outcome.skipped && !corrected && result.reason == null) return null;
   final before = [
     for (final value in result.earlier)
-      if (value != null) [shownValue(value), ?job.unit].join(' '),
+      if (value != null) [shownValue(job, value, words), ?job.unit].join(' '),
   ];
   final happened = [
     if (result.outcome != Outcome.done && corrected) 'taken back',

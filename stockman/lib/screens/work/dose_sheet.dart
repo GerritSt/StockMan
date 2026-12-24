@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/cattle.dart';
 import '../../farm/checks.dart';
 import '../../farm/jobs/job.dart';
-import '../../farm/jobs/vaccinate.dart';
+import '../../farm/jobs/dose.dart';
 import '../../farm/medicine.dart';
 import '../../farm/problems.dart';
 import '../../farm/sessions.dart';
@@ -72,7 +72,7 @@ class _DoseSheetState extends State<_DoseSheet> {
     try {
       await FarmScope.of(
         context,
-      ).book.record(widget.sessionId, widget.animal.id, widget.job, Vaccinate.dataOf(bottle, given: given));
+      ).book.record(widget.sessionId, widget.animal.id, widget.job, Dose.dataOf(bottle, given: given));
     } on FarmProblem catch (problem) {
       if (!mounted) return;
       setState(() {
@@ -98,7 +98,7 @@ class _DoseSheetState extends State<_DoseSheet> {
       session: widget.sessionId,
       animal: widget.animal.id,
       job: widget.job,
-      data: Vaccinate.dataOf(bottle),
+      data: Dose.dataOf(bottle),
     );
     final product = jobResult(widget.job.id);
     return PopScope(

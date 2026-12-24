@@ -1,5 +1,7 @@
 import 'farm.dart';
 import 'farm_book.dart';
+import 'jobs/all_jobs.dart';
+import 'jobs/dose.dart';
 import 'jobs/job.dart';
 import 'people.dart';
 import 'problems.dart';
@@ -7,14 +9,27 @@ import 'record.dart';
 
 /// Something from a bottle that this farm uses. Its label is typed once and picked afterwards.
 class Product {
-  Product._(this.id, this.name, this.label, (Bottle, Day)? last) : lastBottle = last?.$1, lastUsed = last?.$2;
+  const Product._(this.id, this.name, this.label, {this.lastBottle, this.lastUsed});
 
   final String id, name;
   final Label label;
 
-  /// The bottle that was picked last, and the day of that session.
+  /// The bottle that was picked last, if it was one for a session, and the last day it was used.
   final Bottle? lastBottle;
   final Day? lastUsed;
+}
+
+/// What a product is for when that is not a [Job] of a session. It stands in [Label.job] too.
+abstract final class Use {
+  static const treat = 'treat', dip = 'dip';
+
+  /// Everything a product can be for.
+  static final all = [
+    for (final job in allJobs)
+      if (job is Dose) job.id,
+    treat,
+    dip,
+  ];
 }
 
 /// What the farmer copied from a label. The app never makes up a part of it.
@@ -28,7 +43,7 @@ class Label {
       youngest = data['youngest'] as int?,
       noSlaughter = data['noSlaughter'] as int;
 
-  /// The ID of the job it is for, such as `vaccinate`.
+  /// What it is for: the ID of a job, such as `vaccinate`, or one of [Use].
   final String job;
 
   /// In thousandths of a ml, for each animal or for every [perKg] kg. Null when it is not filled in.
@@ -99,22 +114,31 @@ class Bottle {
 
 extension Medicine on Farm {
   /// The products for a job. The one that was used last comes first.
-  List<Product> productsFor(Job job) {
+  List<Product> productsFor(Job job) => productsTo(job.id);
+
+  /// The same for what a product is used to do: the ID of a job, or one of [Use].
+  List<Product> productsTo(String use) {
     final products = [
       for (final id in all(Type.product))
-        if (_product(id) case final product when product.label.job == job.id) product,
+        if (_product(id) case final product when product.label.job == use) product,
     ];
     return products..sort((a, b) => (b.lastUsed?.text ?? '').compareTo(a.lastUsed?.text ?? ''));
   }
 
   Product? product(String id) => has(id) ? _product(id) : null;
 
-  Product _product(String id) => Product._(
-    id,
-    now(id, What.name) as String,
-    Label.fromData(now(id, What.label) as Data),
-    history(id).map((record) => _picked(record, id)).nonNulls.lastOrNull,
-  );
+  Product _product(String id) {
+    final counts = history(id).where((record) => !wasTakenBack(record)).toList();
+    final picked = counts.map((record) => _picked(record, id)).nonNulls.lastOrNull;
+    final given = counts.where((record) => record.data[usedProduct] == id).lastOrNull?.on;
+    return Product._(
+      id,
+      now(id, What.name) as String,
+      Label.fromData(now(id, What.label) as Data),
+      lastBottle: picked?.$1,
+      lastUsed: given ?? picked?.$2,
+    );
+  }
 
   (Bottle, Day)? _picked(Record record, String product) {
     for (final bottle in bottlesIn(record).values) {
@@ -124,6 +148,9 @@ extension Medicine on Farm {
   }
 }
 
+/// Where a treatment and a dip say which product they used, by its ID.
+const usedProduct = 'product';
+
 /// The bottles that were picked in this record, by the ID of their job.
 Map<String, Bottle> bottlesIn(Record record) => {
   for (final MapEntry(key: job, value: bottle) in (record.data['bottles'] as Data? ?? const {}).entries)
@@ -131,6 +158,32 @@ Map<String, Bottle> bottlesIn(Record record) => {
 };
 
 extension MedicineActions on FarmBook {
+  /// The product with this name, to use it in a record. One that was never used here is added with [changes]
+  /// in that same record, so that it is in the list next time.
+  ({String id, List<Change> changes}) productCalled(
+    Farm farm,
+    String name, {
+    required String use,
+    required int noSlaughter,
+  }) {
+    final typed = name.trim();
+    if (typed.isEmpty) throw FarmProblem.empty;
+    for (final id in farm.all(Type.product)) {
+      if ((farm.now(id, What.name) as String).toLowerCase() == typed.toLowerCase()) {
+        return (id: id, changes: const []);
+      }
+    }
+    final id = newId();
+    return (
+      id: id,
+      changes: [
+        Change(id, What.type, Type.product),
+        Change(id, What.name, typed),
+        Change(id, What.label, Label(job: use, noSlaughter: noSlaughter).toData()),
+      ],
+    );
+  }
+
   /// Saves a new product, or a new label for the product with this [id]. Gives its ID.
   ///
   /// Everyone who records work may do this, because a new bottle turns up at the crush.

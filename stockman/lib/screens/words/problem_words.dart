@@ -7,6 +7,7 @@ String problemWords(Object problem) => switch (problem) {
   FarmProblem.notAllowed => 'You can\'t do this on this farm.',
   FarmProblem.notSaved => 'Not saved. Try again.',
   FarmProblem.tagInUse => 'This tag is already in the herd.',
+  FarmProblem.tagHasLeft => 'This tag was on an animal that left the herd. Use another.',
   FarmProblem.nameInUse => 'This name is already used.',
   FarmProblem.empty => 'Something is still missing.',
   FarmProblem.gone => 'This is not on the farm any more.',

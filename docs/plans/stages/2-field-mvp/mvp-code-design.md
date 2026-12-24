@@ -75,7 +75,7 @@ The old app leaves the project first. The new one is in `stockman/lib`, one fold
 
 | Check | Rule |
 | --- | --- |
-| Unusual weight | Too far from what is expected, by the limits below. Without an earlier weight there is no check. |
+| Unusual weight | Too far from what is expected, by the limits below. Without an earlier weight, only one above 1500 kg must be typed again. Gerrit chose this on 24 December 2026. |
 | Dose for this animal | Works out ml from the label and the last weight, and shows that weight with its date. It never fills in the dose. |
 | Too young | Younger than the label's youngest age. Without a birth date it says that the age is not known. |
 | Given before | The same product within 14 days |
@@ -100,6 +100,55 @@ Gerrit agreed to 12%, and on 24 December 2026 to the wider limits after 30, 60 a
 - **A breed** is a list of parts, each a breed or "not known" with a share as two whole numbers, that make exactly one. Or it is "not sure", without shares. A calf gets half of each parent.
 - **A session report** is plain data that a test can fill by hand: title, date, groups, camps, people, bottles, a row for each animal, jobs, skips and corrections. Excel, Word and print read only that.
 - **Files** are made as bytes in `output/`. Screens save, share or print them.
+
+## The other common jobs
+
+On 24 December 2026 at 23:51 in South Africa, after trying the app, Gerrit wrote: "I am not seeing the other activities in the ignus mvp, can you add those as wel". This part adds the other fifteen of the [seventeen common jobs](../../../design/common-activities.md) he chose on 23 December. Their screens are the ones he reviewed in [round 17](../../../design/mockups/2026-12-24-fourth-review/README.md). Moving a whole group is already built.
+
+**Three kinds of work, three places.**
+
+| Kind | Jobs | Where the code is |
+| --- | --- | --- |
+| In a session, one animal after another | Ear tags, condition, pregnancy, inspect, deworm | One file each in `farm/jobs/`, beside weigh and vaccinate |
+| One animal at any time | Treat, new tag, missing, death, and a reminder | `farm/treatment.dart` and `farm/attention.dart`, on the animal's card |
+| Cattle in and out, and whole groups | Birth, buy, sell, dip, count | `farm/in_and_out.dart` and `farm/whole_group.dart`, each with its own page |
+
+**A job in a session** says what is asked with `Part`. New kinds to ask are a **choice** out of a short list, a **month** and a **note**. A part can wait for an answer: the due month is asked only after Pregnant, the body part only after Check again. A job can also say for which kinds of cattle it is: pregnancy is for cows and heifers. For the others it is not to do, not counted and shown as a dash. Vaccinate and Deworm share one parent, `Dose`, and keep their own confirming step. All choices and a typed weight are saved with **one Save** that names them all and the tag. Each job stays its own record. They are saved together or not at all.
+
+**What can change** gets these words. They are saved for good.
+
+| Word | Of | What it holds |
+| --- | --- | --- |
+| `missing` | An animal | Since which day, the case number if there is one, and whether to stop asking. Empty when it is found. |
+| `check` | An animal | What to look at again, such as lame, and from which day. Empty when it is done. |
+| `reminder` | An animal | The farmer's own words, the day, and a time if there is one. Empty when it is done. |
+| `untagged` | An animal | It stays without a tag, so don't ask |
+| `sex`, `mother`, `father` | A calf | Female or male, and its parents by their ID |
+| `count` | A group | How many were counted, how many should be there, and the day. Empty when it is right or solved. |
+
+`left` was already there. It now also says sold and died.
+
+**Kinds of records.** `ear-tag`, `condition`, `pregnancy`, `inspect` and `deworm` for the jobs. `treated`, `check-answered`, `missing`, `found`, `reminder-set`, `attention-done`, `died`, `born`, `bought`, `sold`, `dipped`, `counted` and `returned` for the rest. What was typed stands in the record, such as cause, buyer and price. A price is whole cents.
+
+| Rule | |
+| --- | --- |
+| Undo | Straight after saving. It is a record that takes the first one back, so both stay in the history. It is refused when something else was recorded since for an animal that came in with it. |
+| No slaughter until | As with a vaccine: the latest day counts. A dip or treatment never makes it earlier. |
+| A treatment | A dose far from the label, more than a quarter, is typed twice. The dose for this animal is offered and never filled in. |
+| Selling | Shows the slaughter date of each animal. To an abattoir before that date needs a tick. It warns and doesn't block. |
+| Counting | Never changes the herd. The expected number shows only after saving. |
+| Birth weight | Stands with the birth. It is not compared with later weights. |
+| A tag of an animal that left | Is not given to another one, so two histories never mix |
+| An animal that dies, is sold or goes missing during an open session | Its jobs there are skipped with that reason |
+| A missing animal | Stays in the herd and in its group. It is left out of new sessions, dips and counts. |
+| Who may | A worker may do the work with the cattle: treat, dip, count, a birth, a new tag, missing, found, and reminders. Buying, selling, a death and putting back in the herd need a farmer or foreman. |
+| Put back in the herd | An animal that was sold or died by mistake can come back from its card, also later |
+
+**One list of what needs attention,** `farm.attention(today)`: checks and reminders that are due, missing cattle, cattle without a tag, and groups with a wrong count. The Work page and the card read the same list. A reminder shows in the app only. The phone does not ring.
+
+**The files** get the same columns. With more than four jobs, Word and print lie on their side.
+
+**What this version leaves out:** the vet's visit page, photos, places to inject, and sorting by more than one heading.
 
 ## Data
 
@@ -184,4 +233,5 @@ A computer test guards the first two. The phone gives the real answer.
 | Nobody sees what the other did | [Two phones disagree](../../../../tasks/2026-12-24-two-phones-one-herd.md) | F14 |
 | No invitations, everyone sees the same pages | [Profiles and joining](../../../../tasks/2026-12-24-profiles-and-joining.md) | F13 |
 | A session belongs to one phone for good | [Take over a session](../../../../tasks/2026-12-24-take-over.md) | F15 |
+| Only weighing and vaccinating | [The farm remembers the other jobs](../../../../tasks/2026-12-24-other-jobs-record.md), then [five jobs in a session](../../../../tasks/2026-12-24-session-jobs.md), [one animal at any time](../../../../tasks/2026-12-24-animal-jobs.md), [cattle in and out](../../../../tasks/2026-12-24-cattle-in-out-pages.md), [dip, count and attention](../../../../tasks/2026-12-24-dip-count-attention.md) and [all jobs on one day](../../../../tasks/2026-12-24-all-jobs-day.md) | F16 to F20 |
 | No file for sharing was tried | [The app for Ignus](../../../../tasks/2026-12-23-app-for-ignus.md) | F1 |

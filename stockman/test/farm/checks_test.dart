@@ -3,6 +3,7 @@ import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/checks.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
+import 'package:stockman/farm/jobs/dose.dart';
 import 'package:stockman/farm/jobs/vaccinate.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/medicine.dart';
@@ -57,9 +58,12 @@ void main() {
   );
 
   group('an unusual weight', () {
-    test('the first weight of an animal is never unusual', () async {
+    test('a first weight is typed twice only when it is very heavy', () async {
       final id = await weighed({}, finish: false);
-      expect(checkWeight(id, '20', 900), isEmpty);
+      expect(checkWeight(id, '20', 1500), isEmpty);
+      final check = checkWeight(id, '20', 1500.5).single;
+      expect((check.about, check.typeAgain), (Looks.unusualWeight, true));
+      expect(checkWords(check), 'That is very heavy. Read the scale again.');
     });
 
     // The agreed limits, each tried just inside and just outside, up and down.
@@ -171,7 +175,7 @@ void main() {
         session: id,
         animal: animal,
         job: vaccinate,
-        data: Vaccinate.dataOf(from),
+        data: Dose.dataOf(from),
       );
       expect(found.any((check) => check.typeAgain), isFalse);
       await book.discardSession(id, reason: 'Only a look');
@@ -189,7 +193,7 @@ void main() {
     test('the same product within 14 days', () async {
       daysAgo(14);
       final id = await session();
-      await book.record(id, idOf('20'), vaccinate, Vaccinate.dataOf(bottle()));
+      await book.record(id, idOf('20'), vaccinate, Dose.dataOf(bottle()));
       await book.finishSession(id, reason: 'Animal absent');
       daysAgo(0);
       expect((await checks(idOf('20'), bottle()))[Looks.givenBefore]!['on'], '2026-12-21');

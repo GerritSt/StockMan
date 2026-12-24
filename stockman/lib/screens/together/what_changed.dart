@@ -143,7 +143,7 @@ class _News extends StatelessWidget {
         for (final done in work.take(_lines))
           _Line(
             time: momentWords(done.record.at, today: book.today),
-            words: doneWords(farm, done),
+            words: doneWords(farm, done, today: book.today),
             by: people.length == 1 ? null : farm.personName(done.record.person),
           ),
         if (work.length > _lines)

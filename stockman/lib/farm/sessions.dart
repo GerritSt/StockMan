@@ -19,10 +19,18 @@ class Session {
       recorder = farm.whoRecords(id)?.person ?? '',
       groups = _list(farm, id, What.groups),
       animals = _list(farm, id, What.animals)..sort((a, b) => compareTags(_tag(farm, a), _tag(farm, b))),
-      jobs = [for (final job in _list(farm, id, What.jobs)) ?jobOf(job)] {
+      jobs = _inOrder(_list(farm, id, What.jobs)) {
+    for (final animal in animals) {
+      final kind = farm.now(animal, What.kind) as String? ?? '';
+      _notFor.addAll([
+        for (final job in jobs)
+          if (!job.isFor(kind)) (animal, job.id),
+      ]);
+    }
     for (final record in farm.history(id)) {
       _bottles.addAll(bottlesIn(record));
-      for (final MapEntry(key: job, value: animals) in _skippedIn(record).entries) {
+      final skipped = farm.wasTakenBack(record) ? const <String, List<String>>{} : _skippedIn(record, id);
+      for (final MapEntry(key: job, value: animals) in skipped.entries) {
         for (final animal in animals) {
           _skips[(animal, job)] = record;
         }
@@ -50,6 +58,7 @@ class Session {
   final _bottles = <String, Bottle>{};
   final _results = <(String animal, String job), Result>{};
   final _skips = <(String animal, String job), Record>{};
+  final _notFor = <(String animal, String job)>{};
 
   Day get day => started.on;
 
@@ -68,7 +77,14 @@ class Session {
   /// The record that skipped this job for this animal, with the reason. Null when it was done after all.
   Record? skip(String animal, Job job) => _skips[(animal, job.id)];
 
-  bool toDo(String animal, Job job) => result(animal, job) == null && skip(animal, job) == null;
+  /// Whether this job is done for this kind of animal. A bull has no pregnancy check.
+  bool isFor(String animal, Job job) => !_notFor.contains((animal, job.id));
+
+  bool toDo(String animal, Job job) =>
+      isFor(animal, job) && result(animal, job) == null && skip(animal, job) == null;
+
+  /// The jobs that are done for this kind of animal.
+  Iterable<Job> jobsOf(String animal) => jobs.where((job) => isFor(animal, job));
 
   /// How many animals still have this job to do.
   int left(Job job) => animals.where((animal) => toDo(animal, job)).length;
@@ -76,6 +92,12 @@ class Session {
   /// Lists only grow: an animal can be added to an open session, never dropped.
   static List<String> _list(Farm farm, String id, String what) => [
     ...{for (final standing in farm.changes(id, what)) ...(standing.to as List).cast<String>()},
+  ];
+
+  /// Also a job that was added later stands in its place at the crush.
+  static List<Job> _inOrder(List<String> ids) => [
+    for (final job in allJobs)
+      if (ids.contains(job.id)) job,
   ];
 
   static String _tag(Farm farm, String animal) => farm.now(animal, What.tag) as String? ?? '';
@@ -104,11 +126,15 @@ class Result {
   Data get data => job.read(latest.v, latest.data);
 }
 
-/// Which animals were skipped for which job, in one record.
-Map<String, List<String>> _skippedIn(Record record) => {
-  for (final MapEntry(key: job, value: animals) in (record.data['skipped'] as Data? ?? const {}).entries)
-    job: (animals as List).cast(),
+/// Which animals were skipped for which job of this session, in one record.
+Map<String, List<String>> _skippedIn(Record record, String session) => {
+  for (final skipped in [record.data['skipped'], (record.data[_elsewhere] as Data?)?[session]])
+    for (final MapEntry(key: job, value: animals) in (skipped as Data? ?? const {}).entries)
+      job: (animals as List).cast(),
 };
+
+/// The jobs that were skipped in each open session, because an animal was sold, died or went missing.
+const _elsewhere = 'skippedIn';
 
 extension Sessions on Farm {
   /// The newest session first. Discarded sessions are left out.
@@ -128,6 +154,23 @@ extension Sessions on Farm {
         if (Result(this, record) case final result when !result.takenBack) result,
   ];
 
+  /// What must be added to a record that takes these animals away: their jobs in open sessions are not to do
+  /// any more. The sessions belong in its `about`.
+  ({List<String> about, Data data}) skipsFor(List<String> animals) {
+    final skips = <String, Data>{};
+    for (final session in sessions.where((session) => session.open)) {
+      final jobs = {
+        for (final job in session.jobs)
+          job.id: [
+            for (final animal in animals)
+              if (session.animals.contains(animal) && session.toDo(animal, job)) animal,
+          ],
+      }..removeWhere((_, left) => left.isEmpty);
+      if (jobs.isNotEmpty) skips[session.id] = jobs;
+    }
+    return (about: skips.keys.toList(), data: skips.isEmpty ? const {} : {_elsewhere: skips});
+  }
+
   Result? lastWeight(String animal) => results(animal, const Weigh()).lastOrNull;
 }
 
@@ -146,7 +189,8 @@ extension SessionActions on FarmBook {
       final id = newId();
       final animals = [
         for (final animal in farm.cattle)
-          if (animal.group == null ? withoutGroup : groups.contains(animal.group)) animal.id,
+          if (!animal.isMissing && (animal.group == null ? withoutGroup : groups.contains(animal.group)))
+            animal.id,
       ];
       final noBottle = jobs.any((job) => _needsBottle(job) && bottles[job.id] == null);
       if (animals.isEmpty || jobs.isEmpty || noBottle) throw FarmProblem.empty;
@@ -187,6 +231,26 @@ extension SessionActions on FarmBook {
     );
   });
 
+  /// Adds jobs to an open session, with the bottle for each that needs one. A job is never taken away,
+  /// because its results stay.
+  Future<void> addJobs(String session, List<Job> jobs, {Map<String, Bottle> bottles = const {}}) =>
+      save(Act.recordWork, (farm) {
+        final now = sessionToRecordIn(session);
+        if (jobs.isEmpty || jobs.any((job) => _needsBottle(job) && bottles[job.id] == null)) {
+          throw FarmProblem.empty;
+        }
+        if (jobs.any(now.jobs.contains)) throw FarmProblem.alreadyDone;
+        return Entry(
+          'session-jobs-added',
+          about: [for (final bottle in bottles.values) bottle.product],
+          session: session,
+          data: _bottlesData(bottles),
+          changes: [
+            Change(session, What.jobs, [for (final job in jobs) job.id]),
+          ],
+        );
+      });
+
   /// Adds an animal of the herd that was not in the groups of this session.
   Future<void> addToSession(String session, String animal) => save(Act.recordWork, (farm) {
     final now = sessionToRecordIn(session);
@@ -198,17 +262,27 @@ extension SessionActions on FarmBook {
       session: session,
       changes: [
         Change(session, What.animals, [animal]),
+        // It stands in the crush, so it is found.
+        if (farm.animal(animal)!.isMissing) Change(animal, What.missing, null),
       ],
     );
   });
 
   /// Records one job for one animal, also after it was skipped. A second time needs a correction instead.
-  Future<void> record(String session, String animal, Job job, Data data) => save(Act.recordWork, (farm) {
-    final now = sessionToRecordIn(session);
-    if (!now.animals.contains(animal)) throw FarmProblem.gone;
-    if (now.result(animal, job) != null) throw FarmProblem.alreadyDone;
-    return _result(session, animal, job, data, today);
-  });
+  Future<void> record(String session, String animal, Job job, Data data) =>
+      recordAll(session, animal, {job: data});
+
+  /// Records several jobs for one animal in one go: all of them or none.
+  Future<void> recordAll(String session, String animal, Map<Job, Data> results) =>
+      saveAll(Act.recordWork, (farm) {
+        final now = sessionToRecordIn(session);
+        if (!now.animals.contains(animal)) throw FarmProblem.gone;
+        if (results.keys.any((job) => now.result(animal, job) != null)) throw FarmProblem.alreadyDone;
+        return [
+          for (final MapEntry(key: job, value: data) in results.entries)
+            _result(session, animal, job, data, today),
+        ];
+      });
 
   Entry _result(
     String session,
@@ -219,7 +293,7 @@ extension SessionActions on FarmBook {
     Record? corrects,
     String? reason,
   }) {
-    if (job.parts.any((part) => data[part.name] == null)) throw FarmProblem.empty;
+    if (!job.isComplete(data)) throw FarmProblem.empty;
     return Entry(
       job.id,
       v: job.v,

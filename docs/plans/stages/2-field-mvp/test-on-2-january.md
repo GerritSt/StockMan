@@ -41,7 +41,7 @@ Call this phone **A**. Write down its name and its Android version.
 
 ## An update
 
-16. Start a session on phone A, weigh one animal and leave the session open. Then install a newer file over the app, without removing it. **Re-run all jobs** on GitHub makes one from the same copy, with a higher number. The session must still be there. This is the rest of **F1**.
+16. Start a session with Group 2 on phone A. Type **4120** for one of your own ten. The app must ask you to type it again, because no animal is that heavy (**F5**). Go back, save **412**, and leave the session open. Then install a newer file over the app, without removing it. **Re-run all jobs** on GitHub makes one from the same copy, with a higher number. The session must still be there. This is the rest of **F1**.
 
 ## Two phones
 

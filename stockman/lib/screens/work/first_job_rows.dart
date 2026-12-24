@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../farm/farm.dart';
 import '../../farm/first_jobs.dart';
-import '../../farm/jobs/all_jobs.dart';
+import '../../farm/jobs/vaccinate.dart';
+import '../../farm/jobs/weigh.dart';
 import '../../farm/problems.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
@@ -67,7 +68,7 @@ class FirstJobRows extends StatelessWidget {
     final scope = FarmScope.of(context), farm = scope.farm;
     final open = farm.sessions.where((one) => one.open && one.recorder == scope.book.me.person).firstOrNull;
     if (open != null) return openSession(context, open.id);
-    return openNewSession(context, groupId: farm.groupToTry?.id, jobs: allJobs);
+    return openNewSession(context, groupId: farm.groupToTry?.id, jobs: const [Weigh(), Vaccinate()]);
   }
 }
 

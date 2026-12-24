@@ -1,14 +1,14 @@
 ---
 title: Common farm jobs on the first farm
 summary: Which 17 cattle jobs the first farm version covers, how each one works and what is not settled.
-status: draft
+status: living
 share: true
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Common farm jobs
 
-**Scope agreed, screens in draft.** On 23 December 2026 Gerrit chose all 17 jobs before the first farm starts. The day before he had asked to get all the common activities ready, because nobody knows yet which ones the first farm does most. The [study](https://claude.ai/artifact/VZBe88vmyZgSPAHP4hY5V3) ([source](mockups/common-activities.html)) lets you try all 17 with invented cattle. This is design only. No building is approved.
+**Being built.** On 23 December 2026 Gerrit chose all 17 jobs before the first farm starts. The day before he had asked to get all the common activities ready, because nobody knows yet which ones the first farm does most. The [study](https://claude.ai/artifact/VZBe88vmyZgSPAHP4hY5V3) ([source](mockups/common-activities.html)) lets you try all 17 with invented cattle. On 24 December 2026 he asked to add them to [the version for Ignus](../plans/stages/2-field-mvp/mvp-code-design.md#the-other-common-jobs), with the newer screens he reviewed in [round 17](mockups/2026-12-24-fourth-review/README.md). Where this page and those screens differ, the screens count.
 
 ## What the first farm version has
 

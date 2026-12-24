@@ -19,6 +19,9 @@ Future<void> openBottles(WidgetTester tester) async {
   await tap(tester, 'Start new session');
   await tap(tester, 'Group 2');
   await tap(tester, 'Vaccinate');
+  // With large letters the bottle comes below the bottom of the page.
+  final page = find.descendant(of: find.byType(ListView).last, matching: find.byType(Scrollable)).first;
+  await tester.scrollUntilVisible(find.text('Choose the bottle'), 100, scrollable: page);
   await tap(tester, 'Choose the bottle');
 }
 

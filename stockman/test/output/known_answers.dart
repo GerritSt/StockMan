@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:stockman/farm/jobs/all_jobs.dart';
 import 'package:stockman/farm/record.dart';
 import 'package:stockman/farm/session_report.dart';
 import 'package:stockman/output/report_table.dart';
@@ -14,6 +15,7 @@ const appWords = FileWords(
   jobTitle: jobTitle,
   jobColumn: jobResult,
   jobDone: jobDone,
+  picked: pickedWords,
   groupTitle: groupTitle,
   animal: animalWords,
 );
@@ -53,6 +55,65 @@ final knownAnswers = SessionReport(
       results: [
         ReportResult(Outcome.done, value: 312.0),
         ReportResult(Outcome.skipped, reason: 'Needs review'),
+      ],
+    ),
+  ],
+);
+
+/// All seven jobs in one session, with a cow, and a bull that has no pregnancy check.
+final sevenJobs = SessionReport(
+  farm: 'Sample Farm',
+  day: Day('2027-01-04'),
+  groups: const ['1', 'Speenkalwers'],
+  camps: const ['Hill', 'Valley'],
+  people: const ['Anna'],
+  jobs: [for (final job in allJobs) ReportJob(job.id, unit: job.unit)],
+  bottles: const [
+    ReportBottle(product: 'Sample Wormer', batch: 'W1', expires: '2027-08'),
+    ReportBottle(product: 'Sample Vaccine', batch: '007', expires: '2027-06'),
+  ],
+  rows: const [
+    ReportRow(
+      tag: '0017',
+      colour: 'blue',
+      kind: 'cow',
+      breed: 'Bonsmara',
+      group: '1',
+      camp: 'Hill',
+      results: [
+        ReportResult(Outcome.done, value: 351),
+        ReportResult(Outcome.done, value: {'state': 'damaged'}),
+        ReportResult(Outcome.done, value: 3, reason: 'Checked again', earlier: [4]),
+        ReportResult(Outcome.done, value: {'state': 'pregnant', 'due': '2027-06'}),
+        ReportResult(
+          Outcome.done,
+          value: {'state': 'check-again', 'part': 'hoof', 'note': 'limps on the left side'},
+        ),
+        ReportResult(
+          Outcome.done,
+          bottle: ReportBottle(product: 'Sample Wormer', batch: 'W1', expires: '2027-08'),
+        ),
+        ReportResult(
+          Outcome.done,
+          bottle: ReportBottle(product: 'Sample Vaccine', batch: '007', expires: '2027-06'),
+        ),
+      ],
+    ),
+    ReportRow(
+      tag: '204',
+      colour: 'green',
+      kind: 'bull',
+      breed: 'Bonsmara × Angus',
+      group: 'Speenkalwers',
+      camp: 'Valley',
+      results: [
+        ReportResult(Outcome.done, value: 812.5),
+        ReportResult(Outcome.done, value: {'state': 'readable'}),
+        ReportResult(Outcome.skipped, reason: 'Needs review'),
+        ReportResult(Outcome.notAsked),
+        ReportResult(Outcome.done, value: {'state': 'ok'}),
+        ReportResult(Outcome.left),
+        ReportResult(Outcome.left),
       ],
     ),
   ],
