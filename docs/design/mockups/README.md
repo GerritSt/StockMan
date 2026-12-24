@@ -29,7 +29,8 @@ For a new screen or flow Gerrit tries working versions with the same features an
 | [24 December 2026, round 15](2026-12-24-second-review/README.md) | Only what is new or changed, in 14 steps: account, first minutes, profile, breeds, medicine used before, groups on the Herd page and a clearer Excel check | Close. Account, first minutes, profile and medicine are good. The herd list should keep its columns, a breed needs a comparison, and cattle are added on one page with the big tag |
 | [24 December 2026, round 16](2026-12-24-third-review/README.md) | Three ways to record a breed, the herd list, adding cattle, doses from the label and checks that fit the animal, in 9 steps | Eight parts for the breed. All other steps good or yes, the whole design close |
 | [24 December 2026, round 17](2026-12-24-fourth-review/README.md) | The last changes for Ignus's version, what a medicine label says and a first page for a visit of the vet, in 4 steps | All good. Final for Ignus's version, apart from profiles, which may join it |
-| [24 December 2026, round 18](2026-12-24-profiles-and-joining/README.md) | Profiles and one herd on several phones: inviting with a code, what each person sees, two phones that disagree, taking over a session, and a first idea for joining one, in 5 steps | Waiting for his review |
+| [24 December 2026, round 18](2026-12-24-profiles-and-joining/README.md) | Profiles and one herd on several phones: inviting with a code, what each person sees, two phones that disagree, taking over a session, and a first idea for joining one, in 5 steps | The four steps for 4 January are good and final. In a shared session everyone does every job, with a small icon instead of a band |
+| [24 December 2026, round 19](2026-12-24-join-a-session/README.md) | Joining a session with one small icon beside Finish session, for a later stage, in 1 step | Waiting for his review, no hurry |
 
 ## Save a design and its feedback
 
