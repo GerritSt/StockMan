@@ -13,6 +13,7 @@ import 'package:stockman/farm/sessions.dart';
 import 'package:stockman/screens/app.dart';
 import 'package:stockman/screens/farm_scope.dart';
 import 'package:stockman/screens/look/ear_tag.dart';
+import 'package:stockman/screens/look/number_pad.dart';
 import 'package:stockman/screens/work/session_page.dart';
 import 'package:stockman/storage/farm_files.dart';
 
@@ -116,7 +117,7 @@ Future<void> tap(WidgetTester tester, String text) async {
 /// Types on StockMan's own keys.
 Future<void> type(WidgetTester tester, String number) async {
   for (final key in number.split('')) {
-    await tester.tap(find.widgetWithText(InkWell, key).hitTestable().last);
+    await tester.tap(find.descendant(of: find.byType(NumberPad), matching: find.text(key)));
   }
   await tester.pumpAndSettle();
 }
@@ -161,7 +162,7 @@ void main() {
 
       await tap(tester, 'Give to 0017');
       expect(find.text('Vaccine given to 0017?'), findsOneWidget);
-      expect(find.text('Sample Vaccine, 2 ml'), findsOneWidget);
+      expect(find.text('Sample Vaccine, 2\u00A0ml'), findsOneWidget);
       expect(find.text('007'), findsOneWidget);
       expect(find.text('until 25 Jan'), findsOneWidget);
       expect(saved(store, 'vaccinate'), 0);
@@ -340,12 +341,14 @@ void main() {
     await openTable(tester);
     await openAnimal(tester, '0011');
     await tap(tester, 'Give to 0011');
-    expect(find.text('9 ml for 438 kg, weighed on 12 Nov 2026'), findsOneWidget);
+    expect(find.text('9 ml for 438 kg, weighed 12 Nov 2026'), findsOneWidget);
     expect(canTap(tester, 'Fill in the dose'), isFalse);
     await savePicture(tester, 'group-session-dose-by-weight');
     await tap(tester, 'Use 9 ml');
     await tap(tester, 'Yes, vaccine given');
     expect(store.own.last.data[Vaccinate.given], 9000);
+    await tester.tap(find.byTooltip('Close'));
+    await tester.pumpAndSettle();
 
     await openAnimal(tester, '44');
     await tap(tester, 'Give to 44');
@@ -444,9 +447,12 @@ void main() {
           final id = await startBoth(book);
           await weigh(book, id, '17', 309);
           await weigh(book, id, 'N-02', 285.5);
-          await book.record(id, idOf(book, 'N-02'), const Vaccinate(), Vaccinate.dataOf(
-            book.farm.session(id)!.bottle(const Vaccinate())!,
-          ));
+          await book.record(
+            id,
+            idOf(book, 'N-02'),
+            const Vaccinate(),
+            Vaccinate.dataOf(book.farm.session(id)!.bottle(const Vaccinate())!),
+          );
         },
       );
       await tap(tester, 'Continue Group 2, 1 of 5 done');

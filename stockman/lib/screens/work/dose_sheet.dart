@@ -90,7 +90,7 @@ class _DoseSheetState extends State<_DoseSheet> {
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), farm = scope.farm;
     final bottle = farm.session(widget.sessionId)!.bottle(widget.job)!;
-    final byWeight = bottle.label.perKg != null;
+    final byWeight = bottle.label.perKg != null, dose = bottle.label.dose;
     final given = byWeight ? Label.doseFrom(_ml.text) : null;
     final checks = checkResult(
       farm,
@@ -121,7 +121,11 @@ class _DoseSheetState extends State<_DoseSheet> {
             ],
           ),
           const SizedBox(height: 8),
-          _Row(product, [bottle.name, _doseOnLabel(bottle.label)].nonNulls.join(', ')),
+          _Row(
+            product,
+            byWeight || dose == null ? bottle.name : '${bottle.name}, ${_together(mlWords(dose))}',
+          ),
+          if (byWeight) _Row('Dose', doseWords(bottle.label)),
           _Row('Batch', bottle.batch),
           _Row('Expires', monthWords(bottle.expires)),
           if (bottle.label.noSlaughter > 0)
@@ -155,12 +159,8 @@ class _DoseSheetState extends State<_DoseSheet> {
     );
   }
 
-  /// One dose is the same for each animal, or it goes by weight.
-  String? _doseOnLabel(Label label) => switch (label.dose) {
-    final dose? when label.perKg == null => mlWords(dose),
-    null => null,
-    _ => doseWords(label),
-  };
+  /// The number stays on one line with its unit.
+  static String _together(String words) => words.replaceAll(' ', '\u00A0');
 
   /// For a label with so many ml for every so many kg. The app offers a dose, and never fills it in.
   List<Widget> _dose(Check? worked) => [

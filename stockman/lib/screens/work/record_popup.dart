@@ -177,6 +177,7 @@ class _RecordPopupState extends State<_RecordPopup> {
                     ? _typing(farm, session, job, grams)
                     : _notTyping(farm, session, job, animal, mayRecord: mayRecord),
               ),
+            const SizedBox(height: 4),
           ],
         ),
       ),
@@ -219,17 +220,20 @@ class _RecordPopupState extends State<_RecordPopup> {
         ),
         if (_problem != null)
           WarningLine(_problem!)
-        else if (_unusual.length > 1)
-          WarningLine(
-            'First ${numberWords(_unusual[_unusual.length - 2] / 1000)}, then '
-            '${numberWords(_unusual.last / 1000)} ${job.unit}. Read the scale once more.',
-          )
-        else if (_check != null)
-          WarningLine(checkWords(_check!))
+        else if (typed.isEmpty && _check != null)
+          WarningLine(_unusualWords(job))
         else
           Text(_sinceLast(farm, session, job, grams), style: Look.small.copyWith(fontSize: 14)),
       ],
     );
+  }
+
+  /// Why the weight must be typed again.
+  String _unusualWords(Job job) {
+    if (_unusual.length == 1) return checkWords(_check!);
+    final [first, last] = _unusual.sublist(_unusual.length - 2);
+    return 'First ${numberWords(first / 1000)}, then ${numberWords(last / 1000)} ${job.unit}. '
+        'Read the scale once more.';
   }
 
   Widget _notTyping(Farm farm, Session session, Job job, Animal animal, {required bool mayRecord}) {
