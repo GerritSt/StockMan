@@ -59,7 +59,7 @@ The sentences are in `stockman/lib/screens/words/`, in `news_words.dart` and `qu
 
 ## How it was tested
 
-All 689 tests of the app pass, and one is skipped because it needs the real online service. Of these, 43 are for this part:
+All 697 tests of the app pass, and one is skipped because it needs the real online service. Of these, 43 are for this part:
 
 - Two phones and a stand-in for the online service. Both lose signal, both change the same thing, and either phone is the first to come back.
 - Both answer at the same moment. One answer counts on both phones, and the other person is told.
