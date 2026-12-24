@@ -7,6 +7,9 @@ import '../farm/record_store.dart';
 /// It keeps records in order and says who is on a farm. It never looks at what a record means. Every
 /// call can fail with a [ServiceProblem].
 abstract interface class FarmService {
+  /// The most records in one parcel, to the service and back.
+  static const parcel = 500;
+
   /// Puts a farm online, just before the first person is invited.
   Future<void> shareFarm({
     required String farm,
@@ -27,10 +30,10 @@ abstract interface class FarmService {
   /// Changes someone's profile, or removes them when [profile] is null.
   Future<void> changePerson(String farm, String person, Profile? profile);
 
-  /// Sends all of these or none. Sending them again does no harm.
+  /// Sends one parcel: all of it or nothing. Sending it again does no harm.
   Future<void> send(String farm, List<Record> records);
 
-  /// Gives what came after this number, in order.
+  /// Gives the next parcel after this number, in order. Ask again until nothing comes.
   Future<List<Received>> fetch(String farm, {required int after});
 }
 
@@ -58,7 +61,22 @@ class Member {
   final bool removed;
 }
 
-enum ServiceProblem implements Exception { noSignal, notOnFarm, wrongCode, tooManyCodes, lastFarmer, refused }
+enum ServiceProblem implements Exception {
+  /// No answer: no signal, too slow, or the service is down or paused.
+  noSignal,
+
+  /// The sign-in ran out or is gone. This says nothing about being on a farm.
+  notSignedIn,
+
+  /// This person is not on the farm, or not any more.
+  notOnFarm,
+  wrongCode,
+  tooManyCodes,
+  lastFarmer,
+
+  /// The service doesn't accept this. Trying the same again won't help.
+  refused,
+}
 
 /// An app without the address of the online service. Everything else works.
 class NoService implements FarmService {
