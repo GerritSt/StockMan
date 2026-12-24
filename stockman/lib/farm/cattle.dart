@@ -221,11 +221,12 @@ extension CattleActions on FarmBook {
         );
       });
 
-  /// Adds a colour to the ones to pick from. Once it is there, nothing more is saved.
+  /// Adds a colour to the ones to pick from. Once it is there, nothing more is saved. A
+  /// worker may need one for an unknown tag.
   Future<void> addTagColour(String colour) async {
     if (farm.tagColours.contains(colour)) return;
     await save(
-      Act.changeHerd,
+      Act.addTagInSession,
       (farm) => Entry('tag-colour-added', changes: [Change(me.farm, What.tagColour, colour)]),
     );
   }

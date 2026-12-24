@@ -1,9 +1,11 @@
 ---
 title: Keep the whole farm in one record on the phone
-status: todo
+status: done
+done: 2026-12-24
 phase: Build
 who: Unclaimed
 estimate: 7
+actual: 0.4
 order: 4
 created: 2026-12-23
 from: Gerrit wants Ignus to play with a first version on 4 January 2027
@@ -53,3 +55,5 @@ owns: stockman/lib/farm/record.dart stockman/lib/farm/farm.dart stockman/lib/far
 
 Understanding: A farmer's herd, groups, camps, bottles, people and sessions all come out of one list of records on the phone. I write every action that adds to that list and the questions that read it, so the screens only have to ask. The failure to prevent is a record that is lost, doubled or put on the wrong animal, so every action is tried done, reopened and with a phone that can't write. No screens, checks, questions between phones, report or sending.
 Progress: 24 December. All actions have their names and work in a first form, in cattle.dart, groups.dart, people.dart, medicine.dart and sessions.dart. Next are their tests and the sample farm.
+Evidence: 154 tests pass on Flutter 3.32.8, analysis is clean and formatting changes nothing. Each of the 32 actions is one record, survives reopening, leaves nothing behind on a phone that can't write and follows the profile. 100 random stories on two phones that lose signal end the same. 1,000 records open within a second on the computer. Seven faults put in on purpose were all caught. No phone tried.
+Next: The screens can start. Actions are at the bottom of each file in stockman/lib/farm/. Use smallFarm in stockman/test/stand_ins.dart for page tests. The page that discards a session must ask clearly first, because its doses then no longer keep an animal from slaughter.

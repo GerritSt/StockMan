@@ -77,9 +77,8 @@ class FarmBook {
   /// so a rule such as "this tag is free" is checked at the right moment. A broken rule or a failed save
   /// gives a [FarmProblem] and changes nothing.
   Future<Record> save(Act act, Entry Function(Farm farm) entry) => _inTurn(() async {
-    final wanted = entry(farm);
     if (!may(profile, act)) throw FarmProblem.notAllowed;
-    final record = _signed(wanted);
+    final record = _signed(entry(farm));
     await _keep([record]);
     return record;
   });
