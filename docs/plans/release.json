@@ -1,7 +1,7 @@
 {
   "stage": "mvp",
   "version": "1.0.0",
-  "phase": "build",
+  "phase": "test",
   "goal": "On 4 January 2027 Ignus and a second person work through one small farm day on their own Android phones, on one herd of invented cattle, and nothing saved is lost or wrong.",
   "decision": "Gerrit, 24 December 2026, 12:56 in South Africa: \"Ok my review is done, I don't understand enough of the architecture to realise if it good or not. I just want code that is easy for me to understand therefore modular and in good structure. Then you can start with the tasks. [...] Then you can start with the building. I am going afk now so you can coordinate and build as long as you like. Please just document propperly so that I can see what was done.\" This covers building the listed tasks. He did not speak about bringing app code into development, so it gathers on feature/ignus-version until he says yes to that. On the same day the release lead fitted file names in the open tasks and the version of the pdf package to the first slice. Later that day the joining task got the return of a shared farm to a new phone, which the approved plan already named without an owner. Nothing in scope, design or checks changed.",
   "approved": "e385a370deeb9f12ab79f0094c500ce5e8d4c931",
@@ -144,6 +144,11 @@
     }
   ],
   "blockers": [],
-  "candidate": null,
+  "candidate": {
+    "commit": "6016acfe35ca5f40db54c3a9a333331b9ee26982",
+    "build": "demo-1.0.0-mvp.1",
+    "branch": "test/v1.0.0-mvp.1",
+    "structure": "24 December 2026: built as the code design says, and no difference breaks a check. The folders, rules and limits are guarded by tests. Small differences for Review: two unused packages, and five files slightly over 300 lines. See docs/releases/v1.0.0-mvp.1.md."
+  },
   "results": []
 }
