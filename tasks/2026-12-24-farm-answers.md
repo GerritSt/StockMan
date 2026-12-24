@@ -1,9 +1,11 @@
 ---
 title: Check what is typed, find disagreements and sum up a session
-status: todo
+status: done
+done: 2026-12-24
 phase: Build
 who: Unclaimed
 estimate: 5
+actual: 0.3
 order: 9
 created: 2026-12-24
 from: Gerrit wants Ignus to play with a first version on 4 January 2027
@@ -45,3 +47,7 @@ owns: stockman/lib/farm/checks.dart stockman/lib/farm/questions.dart stockman/li
 **Outside this task.** Screens, files and saving.
 
 **Before you finish.** Change only the files under `owns`. In `stockman/`, `dart format --line-length 110` changes nothing, `flutter analyze` is clean, and all tests pass with Flutter 3.32.8. Fill the [build log](../docs/build-log/README.md) page `docs/build-log/farm-answers.md` for Gerrit, in plain words. If something here is unclear or does not fit the code design, write Blocked with the question and stop.
+
+Understanding: The farmer hears before saving when a weight, dose or tag looks wrong, is asked only when two phones really disagree, and gets one summary that hides nothing. The failures to prevent are a wrong value that passes quietly and a question nobody needed. I read Farm only and save nothing. Screens, files and saving an answer belong to others.
+Evidence: 199 tests pass on Flutter 3.32.8, analysis is clean and formatting changes nothing. Every weight limit is tried on both sides with nine and ten animals before it. The three questions are tried in both orders of reconnecting, also with two different answers. The known answers of the brief hold. Of seven faults put in, six were caught and a test was added for the seventh. The age that is not known is only said for calves, see the build log. No phone tried.
+Next: group-session shows each check with checkWords. Two phones disagree saves an answer with Question.answer or answerOneAnimal and the question's id. Session files read SessionReport, which now also has camps, the bottle of each dose and all earlier values.
