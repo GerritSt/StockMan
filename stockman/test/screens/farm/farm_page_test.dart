@@ -58,6 +58,24 @@ void main() {
     expect(farm.campName(group.camp), 'Ridge');
   });
 
+  testWidgets('cattle that still have no group stay on the list, until it is put away', (tester) async {
+    onPhone(tester);
+    await openApp(
+      tester,
+      fill: (book) async {
+        await book.addGroup('1');
+        await book.addCattle([const NewAnimal(tag: '17', colour: 'yellow', kind: 'heifer')]);
+      },
+    );
+    expect(find.text('1 without a group'), findsOneWidget);
+    await tapOn(tester, find.text('Put them in groups'));
+    expect(find.text('Tick them in the list'), findsOneWidget);
+    await tapOn(tester, find.text('Close'));
+    await tapOn(tester, find.text('Hide this list'));
+    expect(find.text('Set up the farm'), findsNothing);
+    expect(find.text('Group 1'), findsOneWidget);
+  });
+
   testWidgets('a worker sees the groups, and no step to set up the farm', (tester) async {
     onPhone(tester);
     await openApp(
