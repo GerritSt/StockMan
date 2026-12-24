@@ -74,6 +74,9 @@ void main() {
       for (final line in ['Group 1 moved to River', 'Group 1 moved to Valley', 'Group 1 is in Valley']) {
         expect(find.text(line), findsOneWidget);
       }
+      for (final small in ['From Hill\nAnna', 'From Hill\nBen', 'Two phones disagreed\nAnna']) {
+        expect(find.text(small), findsOneWidget);
+      }
       await two.end(tester);
     });
   }
@@ -190,7 +193,7 @@ void main() {
     expect(annaAnswered.hitTestable(), findsOneWidget);
     await tapOn(tester, 'Group 1');
     expect(find.text('A second answer'), findsOneWidget);
-    expect(find.text('It does not count, Anna was first'), findsOneWidget);
+    expect(find.text('Anna was first, so it does not count\nBen'), findsOneWidget);
     await two.end(tester);
   });
 

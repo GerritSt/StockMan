@@ -5,6 +5,7 @@ import 'package:stockman/screens/words/animal_words.dart';
 import 'package:stockman/screens/words/count_words.dart';
 import 'package:stockman/screens/words/day_words.dart';
 import 'package:stockman/screens/words/group_words.dart';
+import 'package:stockman/screens/words/question_words.dart';
 
 void main() {
   test('one animal is not one cattle', () {
@@ -45,5 +46,22 @@ void main() {
     String words(String day) => dayWords(Day(day), today: today);
     expect([words('2027-01-04'), words('2027-01-03'), words('2027-01-05')], ['Today', 'Yesterday', '5 Jan']);
     expect([words('2027-01-02'), words('2026-12-14')], ['2 Jan', '14 Dec 2026']);
+  });
+
+  test('a moment of today has only its time', () {
+    final at = DateTime(2026, 12, 24, 8, 5);
+    expect(momentWords(at, today: const Day('2026-12-24')), '08:05');
+    expect(momentWords(at, today: const Day('2026-12-26')), '24 Dec at 08:05');
+  });
+
+  test('names are put together as people say them', () {
+    expect(
+      [
+        namesWords(['Ben']),
+        namesWords(['Ben', 'Cara']),
+        namesWords(['Dam', 'Hill', 'House'], last: 'or'),
+      ],
+      ['Ben', 'Ben and Cara', 'Dam, Hill or House'],
+    );
   });
 }

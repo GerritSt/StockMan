@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../farm/farm.dart';
 import '../../farm/groups.dart';
+import '../../farm/people.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
@@ -50,7 +51,10 @@ class GroupHistory extends StatelessWidget {
     final id = group.id;
     final name = groupTitle(farm.then(record, id, What.name) as String? ?? '');
     final camp = farm.campName(farm.then(record, id, What.camp) as String?);
-    _Line line(String title, [String small = '']) => _Line(record.on, title, small, record.session);
+    // With one person on the farm, who did it says nothing.
+    final by = farm.people.length > 1 ? farm.personName(record.person) : '';
+    _Line line(String title, [String small = '']) =>
+        _Line(record.on, title, [small, by].where((words) => words.isNotEmpty).join('\n'), record.session);
 
     switch (record.kind) {
       case 'group-added':

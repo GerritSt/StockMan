@@ -137,7 +137,7 @@ class _News extends StatelessWidget {
       children: [
         if (questions.isNotEmpty) ...[
           const _Heading('To answer'),
-          for (final question in questions) QuestionRow(question),
+          for (final question in questions) QuestionRow(question, inSheet: true),
           const SizedBox(height: 14),
         ],
         if (work.isNotEmpty) _Heading(people.length == 1 ? 'What ${people.single} did' : 'What they did'),

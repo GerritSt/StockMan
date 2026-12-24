@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/news.dart';
+import '../../farm/people.dart';
 import '../../sharing/farm_service.dart';
 import '../../sharing/farm_sharing.dart';
 import '../farm_scope.dart';
@@ -69,6 +70,8 @@ class _Waiting extends StatelessWidget {
   Widget build(BuildContext context) {
     final book = FarmScope.of(context).book, farm = book.farm;
     final waiting = book.waiting.length, done = farm.summed(book.waiting), last = state.lastContact;
+    final others = farm.people.where((person) => person != book.me.person).toList();
+    final who = others.length == 1 ? farm.personName(others.single) : 'The others';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -79,7 +82,7 @@ class _Waiting extends StatelessWidget {
               ? 'Not sent yet. The app keeps trying.'
               : waiting == 0
               ? 'You can keep working. Everything is saved on this phone.'
-              : 'The others can\'t see ${waiting == 1 ? 'this' : 'these'} yet. '
+              : '$who can\'t see ${waiting == 1 ? 'this' : 'these'} yet. '
                     '${waiting == 1 ? 'It goes out by itself' : 'They go out by themselves'} once there is signal.',
         ),
         const SizedBox(height: 10),
@@ -89,10 +92,7 @@ class _Waiting extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: Text('and ${done.length - _lines} more', style: Look.small),
           ),
-        SheetLine(
-          'Last news from the farm',
-          right: last == null ? 'Before you opened the app' : momentWords(last, today: book.today),
-        ),
+        if (last != null) SheetLine('Last news from the farm', right: momentWords(last, today: book.today)),
         const SizedBox(height: 8),
         TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close')),
       ],
@@ -116,10 +116,7 @@ class SheetLine extends StatelessWidget {
     child: Row(
       children: [
         Expanded(child: Text(words, style: right == null ? Look.strong : Look.plain)),
-        if (right != null)
-          Flexible(
-            child: Text(right!, textAlign: TextAlign.end, style: Look.strong),
-          ),
+        if (right != null) Text(right!, style: Look.strong),
       ],
     ),
   );

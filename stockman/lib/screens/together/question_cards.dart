@@ -58,19 +58,24 @@ List<Animal> _withoutTag(FarmScope scope) => [if (scope.can(Act.changeHerd)) ...
 
 /// One question, with who said something else.
 class QuestionRow extends StatelessWidget {
-  const QuestionRow(this.question, {super.key, this.button = false});
+  const QuestionRow(this.question, {super.key, this.button = false, this.inSheet = false});
 
   final Question question;
 
   /// With a button that says Answer, where the row stands alone. Else an arrow.
   final bool button;
 
+  /// A sheet has space at its sides already.
+  final bool inSheet;
+
   @override
   Widget build(BuildContext context) {
     final farm = FarmScope.of(context).farm;
     void open() => openQuestion(context, question);
     return ListTile(
-      leading: const SizedBox(width: 50, child: Icon(Icons.sync_alt)),
+      contentPadding: inSheet ? EdgeInsets.zero : null,
+      horizontalTitleGap: inSheet ? 12 : null,
+      leading: SizedBox(width: inSheet ? 30 : 50, child: const Icon(Icons.sync_alt)),
       title: Text(questionWords(farm, question)),
       subtitle: Text(whoAsks(farm, question)),
       trailing: button

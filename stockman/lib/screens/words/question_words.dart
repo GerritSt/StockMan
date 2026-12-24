@@ -56,7 +56,7 @@ List<({String choice, String title, String line})> answersTo(
   final counts = farm.answer(answer.answers!)!;
   return counts == answer
       ? (answerWords(farm, answer), 'Two phones disagreed')
-      : ('A second answer', 'It does not count, ${farm.personName(counts.person)} was first');
+      : ('A second answer', '${farm.personName(counts.person)} was first, so it does not count');
 }
 
 /// What an answer says: Group 3 is in Dam.

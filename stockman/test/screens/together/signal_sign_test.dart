@@ -41,7 +41,10 @@ void main() {
 
     await tapOn(tester, cloud);
     expect(find.text('2 saved on this phone'), findsOneWidget);
-    expect(find.textContaining('can\'t see these yet'), findsOneWidget);
+    expect(
+      find.text('Ben can\'t see these yet. They go out by themselves once there is signal.'),
+      findsOneWidget,
+    );
     expect(find.text('Group 1 moved to Valley'), findsOneWidget);
     expect(find.text('River added'), findsOneWidget);
     expect(find.text('Last news from the farm'), findsOneWidget);

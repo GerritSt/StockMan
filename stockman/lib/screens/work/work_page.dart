@@ -34,6 +34,7 @@ class WorkPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.only(bottom: 16),
         children: [
+          const WhatChanged(),
           Padding(
             padding: const EdgeInsets.fromLTRB(Look.boxSide, 14, Look.boxSide, 0),
             child: Column(
@@ -52,7 +53,6 @@ class WorkPage extends StatelessWidget {
               ],
             ),
           ),
-          const WhatChanged(),
           PartHeading('Needs attention', number: attention == 0 ? null : attention),
           const QuestionCards(),
           if (attention == 0)
