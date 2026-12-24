@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/cattle.dart';
+import '../../farm/farm.dart';
 import '../../farm/groups.dart';
 import '../../farm/jobs/weigh.dart';
+import '../../farm/record.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../look/ear_tag.dart';
@@ -90,10 +92,17 @@ class HerdRow extends StatelessWidget {
   /// Something at the end of the row, such as a box to tick.
   final Widget? last;
 
+  /// Sold 24 Dec, or Died yesterday.
+  String _leftWords(Farm farm, Day today) {
+    final day = dayWords(farm.changes(animal.id, What.left).last.record.on, today: today);
+    return '${animal.left == 'sold' ? 'Sold' : 'Died'} ${day == 'Today' || day == 'Yesterday' ? day.toLowerCase() : day}';
+  }
+
   @override
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), farm = scope.farm, today = scope.book.today;
-    final group = animal.group == null ? null : farm.group(animal.group!);
+    // The group of an animal that left can stand in another camp by now.
+    final group = animal.group == null || animal.left != null ? null : farm.group(animal.group!);
     final weight = farm.lastWeight(animal.id);
     return MergeSemantics(
       child: InkWell(
@@ -110,7 +119,7 @@ class HerdRow extends StatelessWidget {
               small: weight == null ? null : dayWords(weight.latest.on, today: today),
             ),
           ],
-          notices: animalNotices(farm, animal, today),
+          notices: animal.left == null ? animalNotices(farm, animal, today) : [_leftWords(farm, today)],
           last: last,
         ),
       ),
