@@ -2,14 +2,14 @@
   "stage": "mvp",
   "version": "1.0.0",
   "phase": "design",
-  "goal": "Proposed: on 4 January 2027 Ignus works through one small farm day on their own Android phone with invented cattle, and nothing saved is lost or wrong.",
+  "goal": "Proposed: on 4 January 2027 Ignus and a second person work through one small farm day on their own Android phones, on one herd of invented cattle, and nothing saved is lost or wrong.",
   "decision": null,
   "approved": null,
   "codeDesign": "docs/plans/stages/2-field-mvp/mvp-code-design.md",
   "questions": [
-    "Are profiles, or a herd shared between two phones, part of the 4 January version?",
+    "Does Gerrit say Build it for the 12 tasks whose screens are agreed, while the screens for profiles, joining and two phones are reviewed?",
     "Will Gerrit set up the online project for accounts described in docs/plans/stages/2-field-mvp/mvp-build-plan.md?",
-    "Does Gerrit say Build it for the version in docs/plans/stages/2-field-mvp/mvp-build-plan.md?"
+    "Are the screens for profiles, joining and two phones right? They are being drawn. Needed by 27 December 2026."
   ],
   "checks": [
     {
@@ -51,6 +51,22 @@
     {
       "id": "F10",
       "check": "A person registers and signs in once with email and password, then opens the app and works without signal. The right person stands on every record."
+    },
+    {
+      "id": "F11",
+      "check": "Two phones work without signal, reconnect in either order and then show the same herd, with every record once."
+    },
+    {
+      "id": "F12",
+      "check": "Nobody can read or change a farm they are not on: a stranger, a removed person and someone without an account are refused."
+    },
+    {
+      "id": "F13",
+      "check": "A farmer invites a worker with a code. Farmer, foreman and worker each see their own pages and can do only what their profile allows."
+    },
+    {
+      "id": "F14",
+      "check": "When two phones disagree on a camp, a group or a tag, both ask, the first answer counts and both records stay in the history."
     }
   ],
   "work": [
@@ -93,6 +109,22 @@
     {
       "task": "2026-12-23-app-for-ignus",
       "check": "F1"
+    },
+    {
+      "task": "2026-12-24-farm-service",
+      "check": "F12"
+    },
+    {
+      "task": "2026-12-24-share-between-phones",
+      "check": "F11"
+    },
+    {
+      "task": "2026-12-24-profiles-and-joining",
+      "check": "F13"
+    },
+    {
+      "task": "2026-12-24-two-phones-one-herd",
+      "check": "F14"
     }
   ],
   "blockers": [],

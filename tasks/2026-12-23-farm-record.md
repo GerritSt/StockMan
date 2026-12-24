@@ -3,7 +3,7 @@ title: Keep the farm in one record on the phone
 status: todo
 phase: Build
 who: Unclaimed
-estimate: 8
+estimate: 10
 order: 1
 created: 2026-12-23
 from: Gerrit wants Ignus to play with a first version on 4 January 2027
@@ -11,10 +11,10 @@ branch: feature/team-farm-record
 story: P3
 design: docs/design/mockups/2026-12-24-fourth-review/README.md
 outcome: Cattle, groups, camps, products, people and sessions are kept in one place on the phone and survive a restart.
-contract: Provide FarmBook, FarmState, FarmEvent, FarmStore, PhoneStore, Breed, the checks, SessionReport and seedSampleFarm from the code design. Reuse journal.dart unchanged.
+contract: Provide FarmBook, FarmState, FarmEvent, FarmStore, PhoneStore, Breed, the checks, the profile rules, SessionReport and seedSampleFarm from the code design. Reuse journal.dart unchanged.
 acceptance: Every action in the interface works, survives a reopen and leaves nothing behind when its save fails. Every record names the farm and person. 1,000 events open within a second.
 depends: none
-owns: stockman/lib/src/farm/farm_events.dart stockman/lib/src/farm/farm_store.dart stockman/lib/src/farm/farm_book.dart stockman/lib/src/farm/farm_state.dart stockman/lib/src/farm/checks.dart stockman/lib/src/farm/breed.dart stockman/lib/src/farm/session_report.dart stockman/lib/src/farm/sample_farm.dart stockman/lib/src/store/phone_store.dart stockman/test/farm_book_test.dart stockman/test/farm_checks_test.dart stockman/test/phone_store_test.dart stockman/pubspec.yaml stockman/pubspec.lock
+owns: stockman/lib/src/farm/farm_events.dart stockman/lib/src/farm/farm_store.dart stockman/lib/src/farm/farm_book.dart stockman/lib/src/farm/farm_state.dart stockman/lib/src/farm/checks.dart stockman/lib/src/farm/breed.dart stockman/lib/src/farm/profile.dart stockman/lib/src/farm/questions.dart stockman/lib/src/farm/session_report.dart stockman/lib/src/farm/sample_farm.dart stockman/lib/src/store/phone_store.dart stockman/test/farm_book_test.dart stockman/test/farm_checks_test.dart stockman/test/phone_store_test.dart stockman/test/farm_questions_test.dart stockman/pubspec.yaml stockman/pubspec.lock
 ---
 
 **Ready, but waiting for Gerrit's "Build it".** Until then nobody claims it.
@@ -35,9 +35,11 @@ owns: stockman/lib/src/farm/farm_events.dart stockman/lib/src/farm/farm_store.da
 - A test for each limit of the unusual weight, with nine and with ten animals weighed before it, and for every other check.
 - Tests for breeds: eighths that make one whole, a part that is not known, no breed against "not sure", and a calf of two mixed parents.
 - A test that two farms on one phone never share a record.
+- Receiving records from another phone, and the three questions when two phones disagree. Bring over every case of the [model](../design-lab/farm-record/model.mjs), except two phones that link directly.
+- A test of every profile against every action in the [profiles table](../docs/architecture/sharing.md#profiles).
 
 **Failure to prevent.** A record that is lost, doubled or attached to the wrong animal.
 
-**Outside this task.** Screens, the files themselves, the other 15 jobs, loading lists, profiles and sharing.
+**Outside this task.** Screens, the files themselves, the other 15 jobs, loading lists, and sending or fetching records.
 
 **Before you finish.** Change only the files under `owns`. In `stockman/`, `dart format` changes nothing, `flutter analyze` is clean, and this task's tests and the older ones for the files you touched pass with Flutter 3.32.8. Say under Evidence what you ran and what only a phone can show. If something here is unclear or does not fit the code design, write Blocked with the question and stop.

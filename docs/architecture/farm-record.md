@@ -28,7 +28,7 @@ This suits StockMan for three reasons. A mistake stays visible with its reason. 
 **Gerrit's answers, 24 December 2026:**
 
 1. **Agreed.** "The data capture and data quality should be a big priority for StockMan. In the future the app should change contextually based on the information that was captured."
-2. **The herd belongs to the farm,** "but different profiles should be able to login to the farm. In the end I want Ignus and his father to be able to work together on the MVP for their farm." When this comes is still to be decided.
+2. **The herd belongs to the farm,** "but different profiles should be able to login to the farm. In the end I want Ignus and his father to be able to work together on the MVP for their farm." He then chose to have both in [Ignus's version](sharing.md).
 3. **Agreed.** "Maybe ask the farmer and the foreman, and which ever one answers that is the answer."
 4. **Agreed.** "We can scrap the entire old app if necessary." The older pages stay until the new app has run at Ignus. Removing them is a task of its own after that, because it gives Ignus nothing now.
 
@@ -79,7 +79,7 @@ The fourth row costs almost nothing now and can't be added to old records afterw
 | Thing | What is kept | Rules |
 | --- | --- | --- |
 | **Person** | Name, photo, link to the account, profile on this farm | Records point to the person, not the name, so a name can be removed when an account is deleted. |
-| **Farm** | Name, own list of tag colours, and whether it is a sample | The sample farm is a farm of its own and is never shared or mixed with real cattle. |
+| **Farm** | Name, own list of tag colours, and whether it is a sample | The sample farm is a farm of its own and is never mixed with real cattle. |
 | **Camp** | Name | A place. |
 | **Group** | Number or own name, camp since a date | A lasting set of cattle. Only a group has a camp. |
 | **Animal** | Permanent ID, kind, birth date if known, breed, parents if known | The ID never changes. The kind is cow, heifer, bull, steer or calf, and a calf is a heifer calf or a bull calf. Breed is set once and can only be added where it was unknown. |
@@ -128,7 +128,9 @@ Opening the app reads the list once. After that the farm is in memory, so search
 
 **Android's automatic copy to a Google account is switched off** for this version. A restored copy on a second phone would look like the same phone twice. Our own backup comes with sharing.
 
-## How sharing fits later
+## How sharing fits
+
+**Gerrit chose on 24 December to have it in Ignus's version.** The full design is in [how two phones share one farm](sharing.md).
 
 1. Each phone sends the records the online service does not have. A repeat is recognised by its ID.
 2. The service checks the person's access, gives each record the next number and stores it.

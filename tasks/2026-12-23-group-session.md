@@ -23,7 +23,7 @@ owns: stockman/lib/src/app/session_setup.dart stockman/lib/src/app/products.dart
 
 **Read first,** in this order: the [code design](../docs/plans/stages/2-field-mvp/mvp-code-design.md), which names every file and function, then [how to claim and finish a task](../docs/development/parallel-agents.md#execute-one-task).
 
-**Look at.** Open the [final design](../docs/design/mockups/2026-12-24-fourth-review/README.md) by its `index.html` in a browser. Under **All steps**, go through "Start a session", "Record in a session", "The order of the list", "An unusual weight", "Where the dose comes from", "Checks that fit the animal". That page wins over older design rounds. What it marks as later stays out.
+**Look at.** Open the [final design](../docs/design/mockups/2026-12-24-fourth-review/README.md) by its `index.html` in a browser. Under **All steps**, go through "Start a session", "Record in a session", "The order of the list", "An unusual weight", "Medicine used before", "Checks that fit the animal". That page wins over older design rounds. What it marks as later stays out.
 
 **Build.**
 

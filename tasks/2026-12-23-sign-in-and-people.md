@@ -23,7 +23,7 @@ owns: stockman/lib/src/account/account.dart stockman/lib/src/app/start.dart stoc
 
 **Read first,** in this order: the [code design](../docs/plans/stages/2-field-mvp/mvp-code-design.md), which names every file and function, then [how to claim and finish a task](../docs/development/parallel-agents.md#execute-one-task).
 
-**Look at.** Open the [final design](../docs/design/mockups/2026-12-24-fourth-review/README.md) by its `index.html` in a browser. Under **All steps**, go through "Create an account", "The first minutes", "Your profile". That page wins over older design rounds. What it marks as later stays out.
+**Look at.** Open the [final design](../docs/design/mockups/2026-12-24-fourth-review/README.md) by its `index.html` in a browser. Under **All steps**, go through "Create an account and sign in", "The first minutes", "Your profile". That page wins over older design rounds. What it marks as later stays out.
 
 **Build.**
 
@@ -36,6 +36,6 @@ owns: stockman/lib/src/account/account.dart stockman/lib/src/app/start.dart stoc
 
 **Failure to prevent.** Someone shut out of their own farm at the kraal because there is no signal.
 
-**Outside this task.** Profiles for farmer, foreman and worker, invitations, a forgotten password, a second phone, and any farm record online.
+**Outside this task.** Inviting and joining, which are [a task of their own](2026-12-24-profiles-and-joining.md), and a forgotten password.
 
 **Before you finish.** Change only the files under `owns`. In `stockman/`, `dart format` changes nothing, `flutter analyze` is clean, and this task's tests and the older ones for the files you touched pass with Flutter 3.32.8. Say under Evidence what you ran and what only a phone can show. If something here is unclear or does not fit the code design, write Blocked with the question and stop.

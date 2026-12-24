@@ -23,7 +23,7 @@ owns: stockman/lib/src/app/farm_app.dart stockman/lib/src/app/farm_look.dart sto
 
 **Read first,** in this order: the [code design](../docs/plans/stages/2-field-mvp/mvp-code-design.md), which names every file and function, then [how to claim and finish a task](../docs/development/parallel-agents.md#execute-one-task).
 
-**Look at.** Open the [final design](../docs/design/mockups/2026-12-24-fourth-review/README.md) by its `index.html` in a browser. Under **All steps**, go through "The farm page", "Record in a session", "The herd list". That page wins over older design rounds. What it marks as later stays out.
+**Look at.** Open the [final design](../docs/design/mockups/2026-12-24-fourth-review/README.md) by its `index.html` in a browser. Under **All steps**, go through "The farm page", "Record in a session", "Find an animal". That page wins over older design rounds. What it marks as later stays out.
 
 **Build.**
 

@@ -14,7 +14,7 @@ updated: 2026-12-23
 
 ## Ignus's version on 4 January
 
-**He plays with it, with invented cattle.** It is not the farm's test week. No real cattle go in, and nothing is shared between phones.
+**He plays with it, with invented cattle.** It is not the farm's test week. No real cattle go in. A second person can join the same farm on another Android phone.
 
 **He can work through one small day.** Register, sign in and start with a sample farm. Find 0017 beside 17. Rename a group and move it to another camp. Add his own made-up tags and sort them into groups. Weigh and vaccinate a group. Correct a weight, finish, and take the result as Excel, Word or paper.
 
@@ -22,51 +22,54 @@ updated: 2026-12-23
 
 ### What that does to 4 January
 
-**It fits if the next design round settles by 27 December.** Gerrit reviewed everything on 23 December, called it close and asked for another round. The version grew from eight tasks to ten, and the review [added more](#what-the-review-added). The date holds if two things are true:
+**On 24 December 2026 Gerrit chose profiles and a shared herd for this version,** knowing that the date may slip. The version grew from ten tasks to fourteen. The new part is [how two phones share one farm](../../../architecture/sharing.md).
 
-1. **All designs are settled at the latest by the evening of Sunday 27 December.** A later review moves Ignus's date by about as much. Shortening the test instead is not advised.
-2. **Only the [sign-in](#sign-in) is online.** Sharing a herd needs farm access rules and checks that one farm never sees another. That does not fit before 4 January.
+**The best way to protect the date is to start building now what is already agreed.** Twelve tasks do not need new screens. Two wait for the screens of profiles, joining and two phones.
 
 | When | What |
 | --- | --- |
-| Until Sunday 27 December | **The next design round.** Gerrit and the design work settle [what is under discussion](#what-the-review-added). |
-| By the same evening | **The code architecture and data model.** Gerrit asked for this step on 24 December. He reviews [how StockMan is built and what it keeps](../../../architecture/farm-record.md). It fits before the same date because it is written while the screens are finished. |
-| After the review, at the latest Monday 28 December | The tasks are made final and Gerrit gives his "Build it" |
-| From then to 1 January | Building. Each piece can be tried on his phone. |
-| Friday 1 January, evening | **Building stops.** One fixed test copy is made. |
-| Saturday 2 January | The [ten checks](../../release.json), by an agent that built none of it, and by Gerrit on a phone |
+| Now | Gerrit reviews the plan. With his "Build it", twelve tasks can start. |
+| Until the evening of Sunday 27 December | Gerrit reviews the last screens. Then the other two tasks can start. |
+| Until Friday 1 January, evening | Building. Each piece can be tried on his phone. **Then building stops** and one fixed test copy is made. |
+| Saturday 2 January | The [fourteen checks](../../release.json), by an agent that built none of it, and by Gerrit with **two Android phones** |
 | Sunday 3 January | Repairs only |
-| Monday 4 January | On Ignus's phone |
+| Monday 4 January | On Ignus's phone and a second one |
 
-### What must be in, and what moves out
+**If "Build it" comes only on 28 December,** four days are left for fourteen tasks. Then sharing will probably miss 4 January.
 
-| | Pieces |
-| --- | --- |
-| **Must be in** | Sign-in, 1 look and pages, 2 farm record, 3 herd and animal, 4 groups and camps, 5 add by tag, 7 a session with weigh and vaccinate, 8 skip, correct and finish, 13 Excel, Word and print |
-| **Moved out to protect the date** | 6 Excel loading, 9 more jobs in a session, 10 one animal any time, 11 cattle in and out, 12 dip and count. They come right after 4 January, the Excel list first. |
-| **Not in this version** | Two phones on one herd, statistics, photos, a real farm |
+### What can wait without harm
 
-**If building runs late,** first shrink [what the review added](#what-the-review-added). Then drop the first sorting into groups, then adding by tag, then everything on the farm page except totals and open work. The invented herd is already sorted, so Ignus can still play. **Never drop** the restart check, the separate dose step or the check that the files are right. If those fail on 3 January, Ignus gets the browser design to play with, and the app follows when it is right.
+**The app works on one phone without any sharing,** because a farm goes online only when someone is invited. So Ignus gets a good version on 4 January even if sharing needs more days.
 
-### Profiles and a shared herd
+If building runs late, drop work in this order:
 
-**Waiting for Gerrit.** On 24 December he wrote that profiles "might" be needed before 4 January, and that in the end Ignus and his father should work together on one farm. Three ways are in front of him: profiles only, which is our advice, profiles and a shared herd, or both after 4 January. The [profile pages](../3-beta/beta.md#profiles-for-farmer-foreman-and-worker) are being drawn meanwhile. If they come in, they are one separate task that can drop out alone.
+1. Handing over a session between phones
+2. The smaller parts of [what the review added](#what-the-review-added)
+3. **Sharing as a whole.** The button to invite is then left out, and it follows as an update.
+4. The first sorting into groups, then adding by tag
+
+**Never drop** the restart check, the separate dose step, the check that the files are right, or the check that one farm can't see another. If sharing fails that last one, it stays out.
+
+**Not in this version:** Excel loading, which comes right after 4 January, more jobs in a session, one animal at any time, cattle in and out, dip and count, statistics, photos of cattle, phones that link directly, and a real farm.
+
+**The second phone must be an Android phone.** An iPhone can't take part on 4 January, as explained [below](#getting-it-onto-his-phone).
 
 ### Sign-in
 
 **One account per person, with email and password.** Agreed by Gerrit for planning on 23 December 2026. In the [guided review](../../../design/mockups/2026-12-24-guided-review/README.md#result) on 23 December 2026 Gerrit asked for a login as modern apps have it, and saw no use for changing person on one phone. That replaces the name and PIN planned before.
 
 - **It fits before 4 January,** because the older app already registers and signs people in through Supabase, the online service it uses. The new screens can reuse that. It has not been tried against the live service for this version.
-- **Only the account is online.** The herd and all records stay on the phone. The new app does not use the older app's online tables, so no database change is needed.
+- **The herd stays on the phone until someone is invited.** The new app does not use the older app's online tables.
 - **Signal is needed once,** to register or sign in. After that the app opens without signal, also when the sign-in has expired. This must be tested on a phone.
-- **Each account has its own records on the phone.** Signing out leaves them there. A new phone starts empty, and the app says so.
+- **Each account has its own records on the phone.** Signing out leaves them there. A new phone gets a shared farm back after signing in. A farm that was never shared is not on it, and the app says so.
 - **Everyone may do everything.** Profiles for farmer, foreman and worker are proposed for the [Beta](../3-beta/beta.md#profiles-for-farmer-foreman-and-worker).
 
 **What it needs from Gerrit,** in the Supabase dashboard:
 
-1. **A new, empty project only for accounts.** Recommended over the older one, because nobody has checked who can read the farm tables there. It takes no farm data.
+1. **A new, empty project** for accounts and shared farms. Recommended over the older one, because nobody has checked who can read the farm tables there. It takes only invented cattle for now.
 2. **Switch off Confirm email** in that project while Ignus plays. The [built-in email service](https://supabase.com/docs/guides/auth/auth-smtp) sends only to members of the project's own team, and two messages an hour, so Ignus would never get the confirmation.
 3. **Put the project's address and public key** in the settings file on the laptop. They never go into Git or a chat.
+4. **Paste one file into the project,** once the [farm service](../../../../tasks/2026-12-24-farm-service.md) is built and checked. A short guide comes with it.
 
 **Two limits.** A forgotten password can't be reset by email until an email service is set up, so the version for Ignus offers no such link and Gerrit helps by hand. A free project [pauses after about a week with little use](https://supabase.com/docs/guides/platform/free-project-pausing). Check that it runs on 3 January. Records on the phone are not touched by a pause.
 
@@ -125,7 +128,7 @@ Gerrit accepted [round 17](../../../design/mockups/2026-12-24-fourth-review/READ
 
 ### How it is built
 
-The [code design](mvp-code-design.md) says how the parts fit. Each task below is written so that an AI agent without any other context can do it. They match the final design and wait for Gerrit's "Build it".
+The [code design](mvp-code-design.md) says how the parts fit. Each task below is written so that an AI agent without any other context can do it. They wait for Gerrit's "Build it".
 
 | | Task | Waits for |
 | --- | --- | --- |
@@ -138,9 +141,13 @@ The [code design](mvp-code-design.md) says how the parts fit. Each task below is
 | 7 | [Excel, Word and print](../../../../tasks/2026-12-23-session-files.md) | 1, 2 |
 | 8 | [Add by tag](../../../../tasks/2026-12-23-add-by-tag.md) | 4, 5 |
 | 9 | [Correct and finish](../../../../tasks/2026-12-23-correct-and-finish.md) | 6, 7, 8 |
-| 10 | [The app for Ignus](../../../../tasks/2026-12-23-app-for-ignus.md) | 3, 9 |
+| 10 | [Farm service](../../../../tasks/2026-12-24-farm-service.md) | |
+| 11 | [Share between phones](../../../../tasks/2026-12-24-share-between-phones.md) | 1, 10 |
+| 12 | [Profiles and joining](../../../../tasks/2026-12-24-profiles-and-joining.md), **waits for its screens** | 3, 5, 6, 8, 11 |
+| 13 | [Two phones, one herd](../../../../tasks/2026-12-24-two-phones-one-herd.md), **waits for its screens** | 9, 11, 12 |
+| 14 | [The app for Ignus](../../../../tasks/2026-12-23-app-for-ignus.md) | 3, 9, 11, 12, 13 |
 
-Two agents can start at once, then four.
+Three agents can start at once, then four or five. If sharing drops out, task 14 goes on without 11 to 13.
 
 ## The pieces
 
@@ -175,13 +182,13 @@ Pieces 1 and 2 can be built side by side. So can 5, 6 and 7, and later 10, 12 an
 
 ## What comes after
 
-1. **Sharing.** Online accounts, two phones on one farm, sending when there is signal, and handing over.
+1. **Sharing, made ready for real cattle.** The [open list](../../../architecture/sharing.md#before-real-farm-data) and phones that link directly.
 2. **Statistics.**
 3. **[Ready before other testers](field-mvp.md#ready-before-other-testers).**
 
 The [path to the stores](mvp-to-stores.md) still applies. No real cattle go in before sharing, backup and the [safety checks](field-mvp-testing.md#step-1--safety-with-invented-cattle) work.
 
-**This turns the earlier order around.** The plan had sharing first, because everything else is saved through it. The foundation now comes first, as Gerrit asked. The risk is that records must be changed later so that two phones can share them. Piece 2 limits that: from the first day every record gets its own permanent ID, the person, the time and the farm, and nothing is ever overwritten. A [separate experiment](../../../architecture/sync.md) already shared weights saved that way between two simulated phones.
+**Records are made for sharing** in piece 2: from the first day every record gets its own permanent ID, the person, the time and the farm, and nothing is ever overwritten. A [separate experiment](../../../architecture/sync.md) already shared weights saved that way between two simulated phones.
 
 ## What the app has today
 
@@ -198,8 +205,8 @@ The older screens keep working in the Development app until their replacement is
 
 ## To decide with Gerrit
 
-1. **What does 4 January get of profiles and a shared herd?** See [profiles and a shared herd](#profiles-and-a-shared-herd). The screens and the code design are agreed.
-2. **"Build it",** after that. One yes covers the screens, the code design and the ten tasks. Bringing the checked code into development can be part of it.
+1. **"Build it" for the twelve tasks whose screens are agreed.** One yes covers the screens, the code design and these tasks. Bringing the checked code into development can be part of it.
+2. **The screens for profiles, joining and two phones,** by the evening of 27 December. A yes opens the last two tasks.
 
 Two technical choices are made in the code design. Records stay in one plain file that is only added to, not a database. Old Demo sessions are left behind, because they are invented.
 
