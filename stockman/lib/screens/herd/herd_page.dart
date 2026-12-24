@@ -11,6 +11,8 @@ import '../look/popup.dart';
 import 'add_cattle.dart';
 import 'herd_filter.dart';
 import 'herd_list.dart';
+import 'in_and_out/birth.dart';
+import 'in_and_out/buy.dart';
 import 'sort_cattle.dart';
 
 /// Looks for a tag in the whole herd, from any page.
@@ -84,8 +86,8 @@ class _HerdPageState extends State<HerdPage> {
   }
 
   Widget _list(BuildContext context, bool mayChange) {
-    final farm = FarmScope.of(context).farm;
-    final cattle = _view.cattleOf(farm), alone = farm.withoutGroup.length;
+    final scope = FarmScope.of(context), farm = scope.farm;
+    final cattle = _view.cattleOf(farm, scope.book.today), alone = farm.withoutGroup.length;
     return Column(
       children: [
         _Count(_view, shown: cattle.length),
@@ -114,31 +116,38 @@ class _HerdPageState extends State<HerdPage> {
     );
   }
 
-  Future<void> _openGroupsAndCamps(BuildContext context) => showSheet(
-    context,
-    title: 'Groups and camps',
-    builder: (sheet) => Column(
-      children: [
-        for (final (name, sign, open) in [
-          ('New group', Icons.grid_view, openNewGroup),
-          ('New camp', Icons.place_outlined, openNewCamp),
-        ])
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            horizontalTitleGap: 16,
-            leading: Icon(sign),
-            title: Text(name, style: Look.strong.copyWith(fontSize: 18)),
-            onTap: () {
-              Navigator.of(sheet).pop();
-              open(context);
-            },
-          ),
-        const SizedBox(height: 8),
-        TextButton(onPressed: () => Navigator.of(sheet).pop(), child: const Text('Close')),
-      ],
-    ),
-  );
+  Future<void> _openGroupsAndCamps(BuildContext context) => _openChoice(context, 'Groups and camps', const [
+    ('New group', Icons.grid_view, openNewGroup),
+    ('New camp', Icons.place_outlined, openNewCamp),
+  ]);
 }
+
+/// A sheet with a few things to do, each with its sign. A tap closes the sheet and opens that page.
+Future<void> _openChoice(
+  BuildContext context,
+  String title,
+  List<(String, IconData, Future<void> Function(BuildContext context))> choices,
+) => showSheet(
+  context,
+  title: title,
+  builder: (sheet) => Column(
+    children: [
+      for (final (name, sign, open) in choices)
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          horizontalTitleGap: 16,
+          leading: Icon(sign),
+          title: Text(name, style: Look.strong.copyWith(fontSize: 18)),
+          onTap: () {
+            Navigator.of(sheet).pop();
+            open(context);
+          },
+        ),
+      const SizedBox(height: 8),
+      TextButton(onPressed: () => Navigator.of(sheet).pop(), child: const Text('Close')),
+    ],
+  ),
+);
 
 /// The herd while someone types a tag number. The exact tag comes first.
 class FindTagPage extends StatefulWidget {
@@ -197,6 +206,12 @@ class _AddCattle extends StatelessWidget {
 
   final ScrollController scroll;
 
+  Future<void> _askHow(BuildContext context) => _openChoice(context, 'Add cattle', const [
+    ('Type the tags', Icons.keyboard_outlined, openAddCattle),
+    ('Born here', Icons.add_circle_outline, openBirth),
+    ('Bought', Icons.download_outlined, openBuy),
+  ]);
+
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: scroll,
@@ -204,7 +219,7 @@ class _AddCattle extends StatelessWidget {
       tooltip: 'Add cattle',
       heroTag: null,
       isExtended: !scroll.hasClients || scroll.offset < 40,
-      onPressed: () => openAddCattle(context),
+      onPressed: () => _askHow(context),
       icon: const Icon(Icons.add),
       label: const Text('Add cattle'),
     ),
@@ -218,9 +233,14 @@ class _Count extends StatelessWidget {
   final HerdView view;
   final int shown;
 
+  /// 7 of 100 cattle. Those that left the herd are no part of it.
+  String _ofAll(int herd) {
+    if (view.gone) return shown == 1 ? ' animal' : ' cattle';
+    return '${view.filtered ? ' of $herd' : ''} ${herd == 1 ? 'animal' : 'cattle'}';
+  }
+
   @override
   Widget build(BuildContext context) {
-    final all = FarmScope.of(context).farm.cattle.length;
     return Container(
       constraints: const BoxConstraints(minHeight: 48),
       padding: const EdgeInsets.only(left: Look.side, right: 6),
@@ -234,26 +254,13 @@ class _Count extends StatelessWidget {
               TextSpan(
                 children: [
                   TextSpan(text: '$shown', style: Look.heading),
-                  TextSpan(text: '${view.filtered ? ' of $all' : ''} ${all == 1 ? 'animal' : 'cattle'}'),
+                  TextSpan(text: _ofAll(FarmScope.of(context).farm.cattle.length)),
                 ],
               ),
               style: Look.plain,
             ),
           ),
-          IconButton(
-            tooltip: 'Filter',
-            isSelected: view.filtered,
-            color: Look.main,
-            style: view.filtered
-                ? IconButton.styleFrom(
-                    backgroundColor: Look.main,
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                  )
-                : null,
-            icon: const Icon(Icons.filter_list),
-            onPressed: () => showSheet<void>(context, title: 'Filter', builder: (_) => FilterSheet(view)),
-          ),
+          FilterButton(view),
         ],
       ),
     );

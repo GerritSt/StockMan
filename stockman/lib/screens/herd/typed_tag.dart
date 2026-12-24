@@ -36,6 +36,14 @@ class TypedTag {
 
     final known = farm.cattle.where((animal) => animal.tag == text).firstOrNull;
     final into = group == null ? '' : groupTitle(farm.group(group)?.name ?? '');
+    if (known == null && farm.tagHasLeft(text)) {
+      return TypedTag._(
+        '$text left the herd, use another',
+        hint: 'It was sold or died',
+        warns: true,
+        isFine: false,
+      );
+    }
     if (known != null && (group == null || again != null)) {
       return TypedTag._(
         '$text is already in the herd',
@@ -89,6 +97,14 @@ class TypedTag {
 
   /// Whether the button does something.
   final bool isFine;
+}
+
+/// Why a new animal can't get this tag, or null when it can. [others] are the tags on the same page.
+String? tagRefused(Farm farm, String tag, {Iterable<String> others = const []}) {
+  if (tag.isEmpty) return null;
+  if (farm.tagInUse(tag)) return '$tag is already in the herd';
+  if (farm.tagHasLeft(tag)) return '$tag left the herd, use another';
+  return others.contains(tag) ? '$tag is entered twice' : null;
 }
 
 /// What to look at twice before this tag is added: 17 when 0017 is in the herd. They are different animals,
