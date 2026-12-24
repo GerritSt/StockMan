@@ -1,0 +1,23 @@
+import '../../account/account.dart';
+import '../../farm/problems.dart';
+import '../../sharing/farm_service.dart';
+
+/// What the farmer reads when something did not work.
+String problemWords(Object problem) => switch (problem) {
+  FarmProblem.notAllowed => 'You can\'t do this on this farm.',
+  FarmProblem.notSaved => 'Not saved. Try again.',
+  FarmProblem.tagInUse => 'This tag is already in the herd.',
+  FarmProblem.empty => 'Something is still missing.',
+  FarmProblem.gone => 'This is not on the farm any more.',
+  FarmProblem.alreadyDone => 'This was already recorded.',
+  FarmProblem.notYours => 'Someone else records in this session, or it is finished.',
+  AccountProblem.noSignal || ServiceProblem.noSignal => 'This needs signal. Try again.',
+  AccountProblem.wrongPassword => 'The email or password is wrong.',
+  AccountProblem.emailInUse => 'This email already has an account.',
+  AccountProblem.notReady => 'Signing in is not set up in this app.',
+  ServiceProblem.notOnFarm => 'You are not on this farm any more.',
+  ServiceProblem.wrongCode => 'This code does not work.',
+  ServiceProblem.tooManyCodes => 'Too many wrong codes. Wait an hour.',
+  ServiceProblem.lastFarmer => 'A farm needs a farmer.',
+  _ => 'Something went wrong. Try again.',
+};

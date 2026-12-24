@@ -1,0 +1,83 @@
+import 'dart:io';
+
+import '../farm/farm_book.dart';
+import '../farm/record.dart';
+import '../farm/record_store.dart';
+import 'phone_file.dart';
+import 'shared_file.dart';
+
+/// The farms on this phone. Each account has its own list, and each farm its own folder.
+class FarmFiles {
+  FarmFiles(this._folder);
+
+  final Directory _folder;
+
+  /// The farms that this account opened on this phone, the last one opened at the end.
+  Future<List<FarmOnPhone>> of(String account) async {
+    final farms = <String, FarmOnPhone>{};
+    for (final line in await _list(account).read()) {
+      final farm = FarmOnPhone(
+        farm: line['farm'] as String,
+        person: line['person'] as String,
+        device: line['device'] as String,
+      );
+      farms
+        ..remove(farm.farm)
+        ..[farm.farm] = farm;
+    }
+    return farms.values.toList();
+  }
+
+  /// Puts a farm on this account's list, or at the end of it when it was there already.
+  Future<void> remember(String account, FarmOnPhone farm) async {
+    await _folder.create(recursive: true);
+    final list = _list(account);
+    await list.read();
+    await list.add([
+      {'farm': farm.farm, 'person': farm.person, 'device': farm.device},
+    ]);
+  }
+
+  /// The records of a farm. Two accounts on one phone have the same farm twice, each with its own files.
+  Future<RecordStore> open(FarmOnPhone farm) async {
+    final folder = Directory('${_folder.path}/farms/${farm.farm}-${farm.device}');
+    await folder.create(recursive: true);
+    return FarmFile(folder);
+  }
+
+  PhoneFile _list(String account) => PhoneFile(File('${_folder.path}/farms-of-$account.jsonl'));
+}
+
+/// A farm on this phone, with who this account is on that farm and what the phone is called in its records.
+///
+/// The person and the device are made anew for each farm on each account. Two people who share one phone
+/// would otherwise count as one.
+class FarmOnPhone {
+  const FarmOnPhone({required this.farm, required this.person, required this.device});
+
+  final String farm, person, device;
+
+  Me get me => Me(farm: farm, person: person, device: device);
+}
+
+/// The two files of one farm: what this phone recorded, and what came from the online service.
+class FarmFile implements RecordStore {
+  FarmFile(Directory folder)
+    : _own = PhoneFile(File('${folder.path}/records.jsonl')),
+      _shared = SharedFile(File('${folder.path}/shared.jsonl'));
+
+  final PhoneFile _own;
+  final SharedFile _shared;
+
+  @override
+  Future<SavedRecords> read() async => SavedRecords(
+    own: [for (final line in await _own.read()) Record.fromLine(line)],
+    received: await _shared.read(),
+  );
+
+  @override
+  Future<void> add(Record record) => _own.add([record.toLine()]);
+
+  @override
+  Future<void> addReceived(List<Received> received) => _shared.add(received);
+}
