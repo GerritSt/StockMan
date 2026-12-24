@@ -48,3 +48,4 @@ Pictures of screens go in `docs/build-log/pictures/` in the page of that task.
 | Task | What you get | Finished |
 | --- | --- | --- |
 | [Clear out the old app](clear-old-app.md) | The old app is gone from the project. Its safe way of saving and its Excel writer stay. | 2026-12-24 |
+| [Farm service](farm-service.md) | The online part of a shared farm. It passes records between phones, only for the people on that farm. | 2026-12-24 |
