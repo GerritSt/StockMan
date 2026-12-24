@@ -148,6 +148,22 @@ void main() {
     expect(book.farm.withoutTag.single.breed!.name, 'Bonsmara');
   });
 
+  testWidgets('with many bulls the father is found by his tag, like the mother', (tester) async {
+    final book = await sampleFarm();
+    await book.addCattle([
+      for (var i = 1; i < 8; i++) NewAnimal(tag: 'S-0$i', colour: 'white', kind: 'bull'),
+    ]);
+    await openFor(tester, book, '0008');
+    await tapOn(tester, 'Heifer');
+    await tapOn(tester, find.widgetWithText(OutlinedButton, 'Not known'));
+    await tester.enterText(find.byType(TextField).last, 'S-03');
+    await tester.pumpAndSettle();
+    await tapOn(tester, 'Bull');
+    expect(find.text('S-03'), findsOneWidget);
+    await tapOn(tester, 'Save heifer calf for 0008');
+    expect(book.farm.withoutTag.single.father, tagged(book, 'S-03').id);
+  });
+
   testWidgets('a worker can record a birth', (tester) async {
     final book = await sampleFarm();
     await becomeWorker(book);

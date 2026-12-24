@@ -66,6 +66,7 @@ class _BirthPageState extends State<_BirthPage> {
   bool get _unsaved =>
       _mother != widget.motherId ||
       _father != null ||
+      _breedByHand != null ||
       _calves.length > 1 ||
       !_calves.first.isEmpty ||
       _note.text.trim().isNotEmpty;
