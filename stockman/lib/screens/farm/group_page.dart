@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../farm/attention.dart';
 import '../../farm/cattle.dart';
 import '../../farm/groups.dart';
 import '../../farm/people.dart';
@@ -8,17 +9,21 @@ import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../herd/add_cattle.dart';
 import '../herd/herd_page.dart';
-import '../look/choices.dart';
 import '../look/header.dart';
 import '../look/look.dart';
 import '../look/page_bar.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
+import '../look/sign_button.dart';
 import '../together/camp_of.dart';
 import '../together/question_cards.dart';
 import '../words/count_words.dart';
+import '../words/event_words.dart';
 import '../words/group_words.dart';
 import '../work/new_session.dart';
+import 'count.dart';
+import 'dip.dart';
+import 'find_who.dart';
 import 'group_history.dart';
 import 'move_group.dart';
 import 'new_group.dart';
@@ -149,11 +154,9 @@ class _GroupPage extends StatelessWidget {
         children: [
           _Standing(group),
           QuestionCards(about: groupId),
+          if (farm.countOf(groupId) case final count?) _WrongCount(groupId, count),
           const Divider(height: 1, color: Look.line),
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: BoxGrid(inRow: 3, gap: 7, children: _actions(context, group)),
-          ),
+          SignButtons(_actions(context, group)),
           const Divider(height: 1, color: Look.line),
           if (group.cattle.isNotEmpty)
             ListTile(
@@ -179,16 +182,20 @@ class _GroupPage extends StatelessWidget {
     // The same rule as on the Work page: first go on with the session that is open.
     final busy = scope.farm.sessions.any((one) => one.open && one.recorder == scope.book.me.person);
     return [
-      if (mayChange) _Action('Move', Icons.arrow_forward, () => openMoveGroup(context, group.id)),
+      if (mayChange) SignButton('Move', Icons.arrow_forward, () => openMoveGroup(context, group.id)),
+      if (scope.can(Act.recordWork)) ...[
+        if (group.cattle.isNotEmpty) SignButton('Dip', dipSign, () => openDip(context, group.id)),
+        SignButton('Count', countSign, () => openCount(context, group.id)),
+      ],
       if (scope.can(Act.recordWork) && !busy && group.cattle.isNotEmpty)
-        _Action(
+        SignButton(
           'Session',
           Icons.assignment_turned_in_outlined,
           () => openNewSession(context, groupId: group.id),
         ),
       if (mayChange) ...[
-        _Action('Add cattle', Icons.add, () => _openAddTo(context, group.id)),
-        _Action('Rename', Icons.edit_outlined, () => askNewName(context, group)),
+        SignButton('Add cattle', Icons.add, () => _openAddTo(context, group.id)),
+        SignButton('Rename', Icons.edit_outlined, () => askNewName(context, group)),
       ],
     ];
   }
@@ -248,32 +255,33 @@ class _Standing extends StatelessWidget {
   }
 }
 
-/// A button with a sign above its name.
-class _Action extends StatelessWidget {
-  const _Action(this.name, this.sign, this.onTap);
+/// Says that the last count was wrong, until someone found out who.
+class _WrongCount extends StatelessWidget {
+  const _WrongCount(this.groupId, this.count);
 
-  final String name;
-  final IconData sign;
-  final VoidCallback onTap;
+  final String groupId;
+  final Count count;
 
   @override
-  Widget build(BuildContext context) => OutlinedButton(
-    style: OutlinedButton.styleFrom(
-      padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 6),
-      minimumSize: const Size(48, 66),
-      foregroundColor: Look.text,
-    ),
-    onPressed: onTap,
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(sign, color: Look.main),
-        const SizedBox(height: 3),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(name, style: Look.strong.copyWith(fontSize: 14.5)),
-        ),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final scope = FarmScope.of(context);
+    return Container(
+      color: Look.warningTint,
+      padding: const EdgeInsets.fromLTRB(Look.side, 5, Look.boxSide, 5),
+      constraints: const BoxConstraints(minHeight: 50),
+      child: Row(
+        spacing: 8,
+        children: [
+          Expanded(
+            child: Text(
+              wrongCountWords(count, today: scope.book.today),
+              style: Look.strong.copyWith(color: Look.warning),
+            ),
+          ),
+          if (canFindWho(scope, count))
+            OutlinedButton(onPressed: () => findWho(context, groupId), child: const Text('Find who')),
+        ],
+      ),
+    );
+  }
 }

@@ -57,9 +57,11 @@ void main() {
     await tester.pump(const Duration(seconds: 9));
     await tester.pumpAndSettle();
     await tapOn(tester, 'No tag yet');
+    await tapOn(tester, 'First tag');
     await type(tester, '0451');
     await tester.pumpAndSettle();
     await savePicture(tester, 'two-phones-one-herd-8');
+    await tapOn(tester, find.byTooltip('Close').last);
     await tapOn(tester, find.byTooltip('Close'));
 
     await two.connect();

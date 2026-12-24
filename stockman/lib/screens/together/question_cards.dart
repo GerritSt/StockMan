@@ -1,59 +1,32 @@
 import 'package:flutter/material.dart';
 
-import '../../farm/cattle.dart';
 import '../../farm/people.dart';
 import '../../farm/questions.dart';
 import '../farm_scope.dart';
-import '../look/ear_tag.dart';
-import '../words/animal_words.dart';
 import '../words/question_words.dart';
-import 'first_tag.dart';
 import 'question_sheet.dart';
 
 export 'first_tag.dart';
 export 'question_sheet.dart';
 
-/// What two phones disagree on, one row for each question. Empty for someone who may not answer.
-///
-/// On the Work page this is everything, also cattle that lost their tag to another animal. A group page
-/// gives its group as [about].
+/// What two phones disagree on about one group, on its page. Empty for someone who may not answer.
 class QuestionCards extends StatelessWidget {
-  const QuestionCards({super.key, this.about});
+  const QuestionCards({super.key, required this.about});
 
-  final String? about;
+  final String about;
 
   @override
-  Widget build(BuildContext context) {
-    final scope = FarmScope.of(context), farm = scope.farm;
-    return Column(
-      children: [
-        for (final question in questionsFor(scope))
-          if (about == null || question.of.contains(about)) QuestionRow(question, button: about != null),
-        if (about == null)
-          for (final animal in withoutTagFor(scope))
-            ListTile(
-              leading: EarTag(tag: '', colour: animal.colour),
-              title: const Text('No tag yet'),
-              subtitle: Text(
-                [
-                  animalWords(animal.kind, animal.breed?.name ?? ''),
-                  if (lastTag(farm, animal.id) case final tag?) 'was $tag',
-                ].join(', '),
-              ),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => openFirstTag(context, animal.id),
-            ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Column(
+    children: [
+      for (final question in questionsFor(FarmScope.of(context)))
+        if (question.of.contains(about)) QuestionRow(question, button: true),
+    ],
+  );
 }
 
 /// Only someone who may answer a question sees that there is one.
 List<Question> questionsFor(FarmScope scope) =>
     scope.can(Act.answerQuestions) ? scope.farm.questions : const [];
-
-/// Cattle that lost their tag to another one, for someone who may give them a new one.
-List<Animal> withoutTagFor(FarmScope scope) => [if (scope.can(Act.changeHerd)) ...scope.farm.withoutTag];
 
 /// One question, with who said something else.
 class QuestionRow extends StatelessWidget {

@@ -40,3 +40,7 @@ owns: stockman/lib/screens/work/work_page.dart stockman/lib/screens/work/worker_
 **Outside this task.** The vet's visit.
 
 **Before you finish.** In `stockman/`, `dart format --line-length 110` changes nothing, `flutter analyze` is clean, and all tests pass with Flutter 3.32.8. Make pictures at 360 pixels and look at them beside the design. Fill the [build log](../docs/build-log/README.md) page `docs/build-log/dip-count-attention.md` for Gerrit, in plain words. If something here is unclear or does not fit the code design, write Blocked with the question and stop.
+
+Understanding: The farmer dips whole groups at once and counts a group, from the Work page or from the page of the group. Everything that waits stands in one list on the Work page, and the number on its button is the length of that same list. To prevent: a count that changes the herd by itself. So a count is only written down. An animal is marked missing or put in another group only after its tag was ticked and the farmer said yes, and that can be undone. Not part of it: the vet's visit, answering on the animal's card, and the pages for birth, buying and selling. Proof: widget tests of a dip of two groups, a short count, one too many, a missing animal that came back, a phone that can't write, and a worker, at 320 and 360 pixels, with pictures beside the design.
+
+Progress: The pages for dipping and counting, the tiles and the list are written. Tests are being finished.
