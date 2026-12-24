@@ -7,9 +7,19 @@ import 'popup.dart';
 /// Buttons side by side, of which one is picked. The first of each pair is what is picked, the second is
 /// what the farmer reads.
 class Choices<T> extends StatelessWidget {
-  const Choices(this.options, {super.key, required this.picked, required this.onPicked, this.inRow});
+  const Choices(
+    this.options, {
+    super.key,
+    this.small = const {},
+    required this.picked,
+    required this.onPicked,
+    this.inRow,
+  });
 
   final Map<T, String> options;
+
+  /// A small line under a choice, such as the camp under a group.
+  final Map<T, String> small;
   final T? picked;
   final ValueChanged<T> onPicked;
 
@@ -30,7 +40,13 @@ class Choices<T> extends StatelessWidget {
             constraints: const BoxConstraints(minHeight: 46),
             alignment: Alignment.center,
             padding: const EdgeInsets.all(4),
-            child: _words(words, picked: value == picked),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _words(words, picked: value == picked),
+                if (small[value] case final line?) _smallLine(line, picked: value == picked),
+              ],
+            ),
           ),
         ),
     ],
@@ -45,6 +61,13 @@ class Choices<T> extends StatelessWidget {
     // A single word gets smaller on a narrow phone. It is never cut in two.
     return words.contains(' ') ? text : FittedBox(fit: BoxFit.scaleDown, child: text);
   }
+
+  Widget _smallLine(String line, {required bool picked}) => Text(
+    line,
+    maxLines: 1,
+    overflow: TextOverflow.ellipsis,
+    style: Look.small.copyWith(fontSize: 13, color: picked ? Colors.white : Look.quiet),
+  );
 }
 
 /// A box with a name and small lines, such as a group with its cattle and camp.
