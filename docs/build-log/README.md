@@ -65,5 +65,6 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | [Excel, Word and print](session-files.md) | One session comes out as an Excel file, a Word file or a printed A4 page, and all three say the same. | 2026-12-24 |
 | [Share between phones](share-between-phones.md) | Two phones on one farm send each other what was recorded, also after hours without signal. | 2026-12-24 |
 | [Account and start](sign-in-and-people.md) | Someone makes an account once, picks the sample farm or their own, and after that the app opens without signal. | 2026-12-24 |
+| [The whole app on a very small phone](small-phones.md) | Every step on a narrow phone with large letters, from the first tag to the Excel file. Seven faults were repaired. | 2026-12-24 |
 | [Take over a session](take-over.md) | See how far someone else is with a session, and take it over. Never two people recording in one session. | 2026-12-24 |
 | [The Work page](work-page.md) | Work shows everything that was done, with who and when, and a worker has a Work page of their own. | 2026-12-24 |
