@@ -8,6 +8,7 @@ import 'medicine.dart';
 import 'people.dart';
 import 'problems.dart';
 import 'record.dart';
+import 'take_over.dart';
 
 /// Work on some groups on one day: which animals, which jobs, and what was done so far.
 class Session {
@@ -15,7 +16,7 @@ class Session {
     : started = farm.changes(id, What.type).first.record,
       open = farm.now(id, What.open) == true,
       discarded = farm.now(id, What.left) != null,
-      recorder = farm.now(id, What.recorder) as String? ?? '',
+      recorder = farm.whoRecords(id)?.person ?? '',
       groups = _list(farm, id, What.groups),
       animals = _list(farm, id, What.animals)..sort((a, b) => compareTags(_tag(farm, a), _tag(farm, b))),
       jobs = [for (final job in _list(farm, id, What.jobs)) ?jobOf(job)] {
@@ -128,14 +129,6 @@ extension Sessions on Farm {
   ];
 
   Result? lastWeight(String animal) => results(animal, const Weigh()).lastOrNull;
-
-  /// The session, when this person may record in it now.
-  Session openSession(String id, String person) {
-    final session = this.session(id);
-    if (session == null || session.discarded) throw FarmProblem.gone;
-    if (!session.open || session.recorder != person) throw FarmProblem.notYours;
-    return session;
-  }
 }
 
 extension SessionActions on FarmBook {
@@ -185,7 +178,7 @@ extension SessionActions on FarmBook {
 
   /// Goes on with another bottle. Doses that were given keep the bottle they came from.
   Future<void> changeBottle(String session, Job job, Bottle bottle) => save(Act.recordWork, (farm) {
-    farm.openSession(session, me.person);
+    sessionToRecordIn(session);
     return Entry(
       'bottle-changed',
       about: [bottle.product],
@@ -196,7 +189,7 @@ extension SessionActions on FarmBook {
 
   /// Adds an animal of the herd that was not in the groups of this session.
   Future<void> addToSession(String session, String animal) => save(Act.recordWork, (farm) {
-    final now = farm.openSession(session, me.person);
+    final now = sessionToRecordIn(session);
     if (!farm.has(animal)) throw FarmProblem.gone;
     if (now.animals.contains(animal)) throw FarmProblem.alreadyDone;
     return Entry(
@@ -211,7 +204,7 @@ extension SessionActions on FarmBook {
 
   /// Records one job for one animal, also after it was skipped. A second time needs a correction instead.
   Future<void> record(String session, String animal, Job job, Data data) => save(Act.recordWork, (farm) {
-    final now = farm.openSession(session, me.person);
+    final now = sessionToRecordIn(session);
     if (!now.animals.contains(animal)) throw FarmProblem.gone;
     if (now.result(animal, job) != null) throw FarmProblem.alreadyDone;
     return _result(session, animal, job, data, today);
@@ -243,7 +236,7 @@ extension SessionActions on FarmBook {
   /// Leaves jobs out for an animal, and says why.
   Future<void> skip(String session, String animal, List<Job> jobs, {required String reason}) =>
       save(Act.recordWork, (farm) {
-        final now = farm.openSession(session, me.person);
+        final now = sessionToRecordIn(session);
         if (!now.animals.contains(animal)) throw FarmProblem.gone;
         if (jobs.isEmpty || reason.trim().isEmpty) throw FarmProblem.empty;
         if (jobs.any((job) => now.result(animal, job) != null)) throw FarmProblem.alreadyDone;
@@ -290,13 +283,13 @@ extension SessionActions on FarmBook {
     if (reason.trim().isEmpty) throw FarmProblem.empty;
     final now = farm.session(session);
     if (now == null || now.discarded) throw FarmProblem.gone;
-    if (now.open) farm.openSession(session, me.person);
+    if (now.open) sessionToRecordIn(session);
     return now.lastResult(animal, job)?.latest ?? (throw FarmProblem.gone);
   }
 
   /// Closes a session. What is still to do is skipped with one [reason], so nothing is hidden.
   Future<void> finishSession(String session, {String? reason}) => save(Act.recordWork, (farm) {
-    final now = farm.openSession(session, me.person);
+    final now = sessionToRecordIn(session);
     final left = {
       for (final job in now.jobs)
         if (now.left(job) > 0) job.id: now.animals.where((animal) => now.toDo(animal, job)).toList(),
@@ -315,7 +308,7 @@ extension SessionActions on FarmBook {
   /// Throws an open session away because it was a mistake. Its results stay in the history and don't
   /// count: no weight, and no days without slaughter.
   Future<void> discardSession(String session, {required String reason}) => save(Act.recordWork, (farm) {
-    farm.openSession(session, me.person);
+    sessionToRecordIn(session);
     if (reason.trim().isEmpty) throw FarmProblem.empty;
     return Entry(
       'session-discarded',
