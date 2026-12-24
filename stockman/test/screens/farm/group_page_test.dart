@@ -125,6 +125,24 @@ void main() {
     expect(find.text('78 cattle'), findsOneWidget);
   });
 
+  testWidgets('Back on the phone goes one page back, and never to a page the bar closed', (tester) async {
+    Future<bool> phoneBack() async {
+      final stays = await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      return stays;
+    }
+
+    await openGroup(tester, 'Group 2', also: joinAsWorker);
+    await tapOn(tester, find.text('See the cattle'));
+    expect(await phoneBack(), isTrue);
+    expect(find.text('See the cattle'), findsOneWidget);
+
+    await goTo(tester, 'Herd');
+    expect(find.text('78 cattle'), findsOneWidget);
+    expect(await phoneBack(), isFalse, reason: 'nothing lies on top, so the phone leaves the app');
+    expect(find.text('See the cattle'), findsNothing);
+  });
+
   testWidgets('a session starts with the cattle of this group', (tester) async {
     await openGroup(tester, 'Group 2');
     final two = book.farm.groups[1];
