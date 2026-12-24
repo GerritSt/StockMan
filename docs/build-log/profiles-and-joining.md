@@ -49,7 +49,7 @@ What each profile may do stands in one place only: `may` in `stockman/lib/farm/p
 
 ## How it was tested
 
-All @TOTAL@ tests on the computer passed. 35 tests were added. Among those:
+All 552 tests on the computer passed. 35 tests were added. Among those:
 
 - Anna invites Ben as a worker. He joins, works through a session, and Anna sees it under his name.
 - Every page is opened as farmer, as foreman and as worker. A worker finds no button to add cattle, move a group or invite.
