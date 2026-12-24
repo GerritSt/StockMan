@@ -13,6 +13,8 @@
     "stockman/lib/screens/work/work_page.dart",
     "stockman/lib/storage/farm_files.dart",
     "stockman/test/storage/farm_files_test.dart",
+    "stockman/lib/farm/people.dart",
+    "stockman/test/farm/people_test.dart",
     "stockman/lib/farm/sessions.dart",
     "stockman/test/farm/sessions_test.dart",
     "stockman/test/pictures.dart",
