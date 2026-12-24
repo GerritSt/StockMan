@@ -1,3 +1,7 @@
+import 'package:stockman/sharing/farm_service.dart';
+import '../../sharing/stand_in_service.dart';
+import 'package:stockman/farm/cattle.dart';
+import '../people/two_phones.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/account/account.dart';
 import 'package:stockman/farm/groups.dart';
@@ -84,5 +88,75 @@ void main() {
     files.damaged = false;
     await tap(tester, 'Try again');
     expect(openFarm(tester).farm.farmName, 'Sample farm');
+  });
+
+  group('after signing in on another phone', () {
+    /// Anna shares her sample farm and her own farm. Then she takes a new phone.
+    Future<Someone> newPhone(WidgetTester tester) async {
+      final anna = await Someone.withPhone('Anna', Online());
+      await anna.pickUp(tester);
+      await tap(tester, 'Try a sample farm');
+      await makeCode(tester, 'Worker');
+      await backToFarm(tester);
+      await tester.tap(find.byTooltip('Your profile'));
+      await tester.pumpAndSettle();
+      await tap(tester, 'Go to my own farm');
+      await type(tester, 'Name of your farm', 'Doornhoek');
+      await tap(tester, 'Start');
+      await makeCode(tester, 'Worker');
+      await anna.account.signOut();
+      anna.files = MemoryFiles();
+      await anna.pickUp(tester);
+      return anna;
+    }
+
+    Future<void> signIn(WidgetTester tester) async {
+      await tap(tester, 'Sign in');
+      await type(tester, 'Email', 'anna@example.com');
+      await type(tester, 'Password', 'sample-pass');
+      await tap(tester, 'Sign in');
+    }
+
+    testWidgets('all her shared farms come back, and she is the same person', (tester) async {
+      final anna = await newPhone(tester);
+      await signIn(tester);
+      final book = openFarm(tester);
+      expect((book.farm.farmName, book.profile, book.farm.people.length), ('Doornhoek', Profile.farmer, 1));
+      expect(await anna.files.of(anna.account.user!.id), hasLength(2));
+
+      await tester.tap(find.byTooltip('Your profile'));
+      await tester.pumpAndSettle();
+      await tap(tester, 'Go to the sample farm');
+      expect(openFarm(tester).farm.cattle, hasLength(100));
+    });
+
+    testWidgets('when they can not be fetched it says so, and she can go on or try again', (tester) async {
+      final anna = await newPhone(tester);
+      anna.service.problems['fetch'] = ServiceProblem.noSignal;
+      await signIn(tester);
+      expect(find.text('Are you on a farm already?'), findsOneWidget);
+      expect(find.text('This needs signal. Try again.'), findsOneWidget);
+      await tap(tester, 'Go on without');
+      expect(find.text('How do you want to start?'), findsOneWidget);
+
+      await anna.pickUp(tester);
+      anna.service.problems.clear();
+      await tap(tester, 'Try again');
+      expect(openFarm(tester).farm.farmName, 'Doornhoek');
+    });
+
+    testWidgets('a farm that is on the phone opens, also when the others can not be fetched', (tester) async {
+      final anna = await newPhone(tester);
+      anna.service.noSignal = true;
+      await signIn(tester);
+      await tap(tester, 'Go on without');
+      await tap(tester, 'Start with my own cattle');
+      await type(tester, 'Name of your farm', 'Rietvlei');
+      await tap(tester, 'Start');
+      await anna.account.signOut();
+      await anna.pickUp(tester);
+      await signIn(tester);
+      expect(openFarm(tester).farm.farmName, 'Rietvlei');
+    });
   });
 }

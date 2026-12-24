@@ -5,17 +5,23 @@ import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/people.dart';
 import 'package:stockman/screens/app.dart';
 import 'package:stockman/screens/farm_scope.dart';
+import 'package:stockman/sharing/farm_service.dart';
 
 import '../../account/stand_in_account.dart';
 import '../../stand_ins.dart';
 
 /// Opens the whole app, as if it was closed before. Give the same [files] and [account] to come back to
 /// the same phone.
-Future<void> openStockMan(WidgetTester tester, {required MemoryFiles files, Account? account}) async {
+Future<void> openStockMan(
+  WidgetTester tester, {
+  required MemoryFiles files,
+  Account? account,
+  FarmService? service,
+}) async {
   await tester.pumpWidget(
     StockMan(
       key: UniqueKey(),
-      phone: testPhone(files: files, account: account),
+      phone: testPhone(files: files, account: account, service: service),
     ),
   );
   await tester.pumpAndSettle();

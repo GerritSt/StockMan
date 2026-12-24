@@ -85,6 +85,32 @@ class BoxButton extends StatelessWidget {
   );
 }
 
+/// One of a few boxes below each other, of which one is picked. A small [line] says what it means.
+class PickBox extends StatelessWidget {
+  const PickBox(this.title, {super.key, required this.line, required this.picked, required this.onTap});
+
+  final String title, line;
+  final bool picked;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => _Tappable(
+    picked: picked,
+    solid: true,
+    onTap: onTap,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(title, style: Look.heading.copyWith(fontSize: 17, color: picked ? Colors.white : null)),
+          Text(line, style: Look.small.copyWith(color: picked ? Look.tint : null)),
+        ],
+      ),
+    ),
+  );
+}
+
 /// The square that shows whether something is ticked. What stands around it takes the tap.
 class TickBox extends StatelessWidget {
   const TickBox(this.ticked, {super.key});
