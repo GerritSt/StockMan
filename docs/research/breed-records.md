@@ -29,8 +29,8 @@ Checked on 23 December 2026, after Gerrit asked whether breeds are stored as per
 
 ## What this means for StockMan
 
-1. Ask for the main breed and whether it is pure or a cross. That fits a register, a buyer and a farmer beside a race.
-2. Keep the shares behind it when they are known, so that a calf of two crosses is worked out and a stud farmer loses nothing.
+1. Gerrit chose **eight parts** on 24 December 2026: one tap for a pure breed, and shares in eighths for a mix. A part can be “not known”.
+2. Keep the shares exactly, so that a calf of two crosses is worked out and a stud farmer loses nothing.
 3. An export for a register or a buyer needs one name, such as “Bonsmara cross”.
 4. Gerrit does not want the breed of an animal to change once it is saved. NamLITS does allow it. A wrong breed found later needs an answer before the first farm relies on it.
 

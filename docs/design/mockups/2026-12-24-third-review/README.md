@@ -8,7 +8,7 @@ updated: 2026-12-24
 
 # Design round 16: the third guided review
 
-**Ready for Gerrit's review.** It starts from [round 15](../2026-12-24-second-review/README.md) and [Gerrit's answers](../2026-12-24-second-review/README.md#result). Open [index.html](index.html) in a browser. Design only. It does not approve building.
+**Reviewed by Gerrit on 24 December 2026.** Every step was good or yes, and the whole design close. What followed is in [round 17](../2026-12-24-fourth-review/README.md). It starts from [round 15](../2026-12-24-second-review/README.md) and [Gerrit's answers](../2026-12-24-second-review/README.md#result). Open [index.html](index.html) in a browser. Design only. It does not approve building.
 
 It asks about 9 steps, only what is new or changed. Everything else is settled and can still be opened under **All steps**.
 
@@ -73,4 +73,18 @@ The parts are in `src/`. Change a part there and run `node src/build.mjs`.
 
 ## Result
 
-No view yet.
+Reviewed on 24 December 2026, 09:26. **Eight parts** is the way to record a breed. Gerrit's words, step by step.
+
+| Step | Mark | What Gerrit wrote |
+| --- | --- | --- |
+| The breed of an animal | 3 Eight parts | “I think farmers would like the flexibility to add other colors for tags, so a simple plus button next to the tags would suffice. I also enjoy the breed adding concept of the eight parts” |
+| Add cattle, tag after tag | Good | |
+| The herd list | Good | |
+| Groups, camps and adding cattle | Yes | |
+| Where the dose comes from | Yes | |
+| More or less in an Excel list | Yes | “What I really wanted to know is how the backend will save this data and how the excess data could be used, as some farmers might document things that other don't. Should we just try and create data storage for all type of data points there can be. Feeding, rain fall etc. these type of data? is this for a upcoming product stage?” |
+| Checks that fit the animal | Good | “we need to do some research on how medicine product look. also how to document when a doctor comes do work and gives a report” |
+| A calf from mixed parents | Yes | |
+| The whole design | Close | |
+
+Gerrit marked the whole design close without saying what is missing.
