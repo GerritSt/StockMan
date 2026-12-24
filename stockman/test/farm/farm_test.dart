@@ -8,6 +8,7 @@ void main() {
     int n,
     List<Change> changes, {
     String kind = 'x',
+    List<String> about = const ['g'],
     String device = 'a',
     Map<String, int> seen = const {},
     String? corrects,
@@ -23,7 +24,7 @@ void main() {
     at: DateTime.utc(2027, 1, 4),
     kind: kind,
     v: 1,
-    about: const ['g'],
+    about: about,
     changes: changes,
     corrects: corrects,
     answers: answers,
@@ -95,6 +96,20 @@ void main() {
     final farm = Farm([one, one])..take(one);
     expect(farm.records, hasLength(1));
     expect(farm.all(Type.group), ['g']);
+  });
+
+  test('an animal that two phones added has one history', () {
+    final same = [const Change('b', What.sameAs, 'g'), const Change('b', What.left, 'same')];
+    final farm = Farm([
+      record(1, [group]),
+      record(2, const [Change('b', What.type, Type.group)], about: ['b']),
+      record(3, const []),
+      record(4, const [], about: ['b']),
+      record(5, same, about: ['g', 'b']),
+    ]);
+    expect(farm.history('g').map((one) => one.id), ['1', '2', '3', '4', '5']);
+    expect(farm.all(Type.group), ['g']);
+    expect(farm.history('b'), hasLength(3));
   });
 
   test('a thing that left is not on the farm, and its history stays', () {
