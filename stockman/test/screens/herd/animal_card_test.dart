@@ -195,6 +195,42 @@ void main() {
     expect(find.byType(OutlinedButton), findsNothing);
   });
 
+  testWidgets('one animal that two phones added has the history of both', (tester) async {
+    final book = await smallFarm(MemoryStore()), cow = idOf(book, '17'), twin = idOf(book, '18');
+    final session = await book.startSession(groups: [book.farm.groups.first.id], jobs: const [Weigh()]);
+    await book.record(session, twin, const Weigh(), {Weigh.grams: 305000});
+    await book.save(
+      Act.answerQuestions,
+      (_) => Entry(
+        'question-answered',
+        about: [cow, twin],
+        changes: [Change(twin, What.sameAs, cow), Change(twin, What.left, 'same')],
+      ),
+    );
+    await showCard(tester, book, cow);
+    expect(find.text('305 kg'), findsOneWidget);
+    expect(find.text('Was added twice'), findsOneWidget);
+    // Both were added in one go here, so that is told once.
+    expect(find.text('Joined the herd'), findsOneWidget);
+  });
+
+  testWidgets('older work names the person when there are more people on the farm', (tester) async {
+    final book = await openBook(MemoryStore());
+    await book.startFarm(name: 'Sample Farm', personName: 'Anna', sample: true);
+    await book.addSampleHerd();
+    await showCard(tester, book, idOf(book, '0017'));
+    expect(find.text('Anna'), findsNothing);
+    await book.save(
+      Act.changePeople,
+      (_) => const Entry(
+        'person-joined',
+        changes: [Change('ben', What.type, Type.person), Change('ben', What.name, 'Ben')],
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Anna'), findsNWidgets(5));
+  });
+
   testWidgets('something that a newer app recorded is not hidden', (tester) async {
     final book = await smallFarm(MemoryStore()), cow = idOf(book, '18');
     await book.save(Act.changeHerd, (_) => Entry('horns-removed', about: [cow]));

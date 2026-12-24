@@ -28,7 +28,9 @@ class _AnimalCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), farm = scope.farm, today = scope.book.today;
-    final animal = farm.animal(animalId)!;
+    final animal = farm.animal(animalId);
+    // Another phone may have taken back that it was added, while this card is open.
+    if (animal == null) return const SizedBox.shrink();
     final group = animal.group == null ? null : farm.group(animal.group!);
     return Popup(
       top: AnimalTop(

@@ -9,6 +9,8 @@ import 'package:stockman/farm/record.dart';
 import 'package:stockman/farm/sample_farm.dart';
 import 'package:stockman/farm/sessions.dart';
 import 'package:stockman/screens/farm_scope.dart';
+import 'package:stockman/screens/herd/herd_filter.dart';
+import 'package:stockman/screens/herd/herd_list.dart';
 import 'package:stockman/screens/herd/herd_page.dart';
 import 'package:stockman/screens/look/ear_tag.dart';
 import 'package:stockman/screens/look/look.dart';
@@ -166,14 +168,62 @@ void main() {
     expect(find.byTooltip('Add cattle'), findsOneWidget);
   });
 
-  test('sorting and finding stay far under 100 ms with 100 cattle', () async {
+  test('sorting by weight and finding a tag stay far under 100 ms with 100 cattle', () async {
     final farm = (await sampleFarm()).farm;
     final watch = Stopwatch()..start();
-    farm.find('17');
-    for (final animal in farm.cattle) {
-      farm.lastWeight(animal.id);
-    }
+    final byWeight = (HerdView()..sortBy(HerdColumn.weight)).cattleOf(farm);
+    final found = farm.find('17');
     expect(watch.elapsedMilliseconds, lessThan(100));
+    expect((byWeight.first.tag, found.first.tag), ('C-14', '17'));
+  });
+
+  testWidgets('one tag on two animals is marked, and the filter finds both', (tester) async {
+    onPhone(tester);
+    final book = await smallFarm(MemoryStore());
+    // Two phones can do this while they don't know of each other. One phone refuses it.
+    await book.save(
+      Act.changeHerd,
+      (_) => const Entry(
+        'cattle-added',
+        about: ['other'],
+        changes: [
+          Change('other', What.type, Type.animal),
+          Change('other', What.tag, '18'),
+          Change('other', What.colour, 'green'),
+          Change('other', What.kind, 'steer'),
+        ],
+      ),
+    );
+    await showHerd(tester, book);
+    expect(find.text('To check, two phones disagree'), findsNWidgets(2));
+    await tap(tester, find.byTooltip('Filter'));
+    await tap(tester, find.widgetWithText(OutlinedButton, 'Needs attention'));
+    await tap(tester, find.text('Show 2 cattle'));
+    expect(tags(tester), ['18', '18']);
+    // The tags are the same, so the colour and kind tell which one was opened.
+    await tap(tester, find.text('Steer'));
+    expect(find.text('No group yet'), findsOneWidget);
+  });
+
+  testWidgets('another page can use the rows to pick cattle', (tester) async {
+    final book = await smallFarm(MemoryStore());
+    final picked = <String>[];
+    await showHerd(
+      tester,
+      book,
+      page: Scaffold(
+        body: Column(
+          children: [
+            const HerdHeadings(last: SizedBox(width: 38)),
+            for (final animal in book.farm.cattle)
+              HerdRow(animal, onTap: () => picked.add(animal.tag), last: const SizedBox(width: 38)),
+          ],
+        ),
+      ),
+    );
+    await tap(tester, find.text('0017'));
+    expect(picked, ['0017']);
+    expect(find.text('0017, not 17'), findsNothing);
   });
 
   testWidgets('shows in the list until when an animal may not be slaughtered', (tester) async {

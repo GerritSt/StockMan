@@ -5,6 +5,7 @@ import '../../farm/farm.dart';
 import '../../farm/groups.dart';
 import '../../farm/jobs/weigh.dart';
 import '../../farm/questions.dart';
+import '../../farm/record.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
@@ -27,6 +28,8 @@ class HerdView extends ChangeNotifier {
   final _pickedKinds = <String>{};
   bool attention = false;
 
+  /// The IDs of the picked groups, also of one that was removed since.
+  Iterable<String> get groups => _groups;
   bool hasGroup(String id) => _groups.contains(id);
   bool hasKind(String kind) => _pickedKinds.contains(kind);
   bool get filtered => _groups.isNotEmpty || _pickedKinds.isNotEmpty || attention;
@@ -109,8 +112,11 @@ class FilterLabels extends StatelessWidget {
         spacing: 8,
         children: [
           if (view.attention) _label('Needs attention', view.tapAttention),
-          for (final group in FarmScope.of(context).farm.groups)
-            if (view.hasGroup(group.id)) _label(groupTitle(group.name), () => view.tapGroup(group.id)),
+          for (final group in view.groups)
+            _label(
+              groupTitle(FarmScope.of(context).farm.now(group, What.name) as String? ?? ''),
+              () => view.tapGroup(group),
+            ),
           for (final MapEntry(key: kind, value: words) in _kindNames.entries)
             if (view.hasKind(kind)) _label(words, () => view.tapKind(kind)),
         ],
