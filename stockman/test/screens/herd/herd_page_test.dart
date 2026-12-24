@@ -73,7 +73,7 @@ void main() {
     await tap(tester, heading('Kind'));
     expect(tags(tester).take(3), ['0008', '0011', '0017']);
     await tap(tester, heading('Kind'));
-    expect(tags(tester).take(3), ['C-11', 'C-14', '44']);
+    expect(tags(tester).take(3), ['0340', 'C-11', 'C-14']);
 
     await tap(tester, heading('Group'));
     expect(tags(tester).take(3), ['0008', '0011', '0014']);
