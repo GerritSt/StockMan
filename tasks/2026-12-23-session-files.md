@@ -46,3 +46,6 @@ owns: stockman/lib/output/excel.dart stockman/lib/output/session_excel.dart stoc
 **Outside this task.** Finishing the session, sending files to anyone, and reports for separate cattle owners.
 
 **Before you finish.** Change only the files under `owns`. In `stockman/`, `dart format --line-length 110` changes nothing, `flutter analyze` is clean, and all tests pass with Flutter 3.32.8. Fill the [build log](../docs/build-log/README.md) page `docs/build-log/session-files.md` for Gerrit, in plain words. If something here is unclear or does not fit the code design, write Blocked with the question and stop.
+
+Understanding: The farmer finishes a session and gets the same result on paper, in Word and in Excel, without typing anything again. The failures to prevent are three files that disagree and a file that hides work that is not done, skipped or corrected. All three read SessionReport only. Word and print share one table of text, so they can't differ. Excel keeps a row for each animal and job. Finishing a session and sending files stay outside.
+Progress: The three files and their buttons are made and tested. Comparing with the approved samples.

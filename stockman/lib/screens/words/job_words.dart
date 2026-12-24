@@ -4,3 +4,13 @@ String jobTitle(String job) => switch (job) {
   'vaccinate' => 'Vaccinate',
   _ => job,
 };
+
+/// Above the results of a job in Word and print.
+String jobColumn(String job) => switch (job) {
+  'weigh' => 'Weight',
+  'vaccinate' => 'Vaccine',
+  _ => jobTitle(job),
+};
+
+/// What stands in a file when a job was done and there is no number or text to show.
+String jobDone(String job) => job == 'vaccinate' ? 'Given' : 'Done';
