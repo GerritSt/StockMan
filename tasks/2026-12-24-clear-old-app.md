@@ -1,6 +1,8 @@
 ---
 title: Take the old app out and keep its two best parts
-status: todo
+status: done
+done: 2026-12-24
+actual: 0.3
 phase: Build
 who: Unclaimed
 estimate: 2
@@ -45,3 +47,9 @@ owns: stockman/lib/activity_sample.dart stockman/lib/main.dart stockman/lib/src/
 **Outside this task.** New screens and new records. The old app stays readable on `test/v1.0.0-alpha.2`.
 
 **Before you finish.** Change only the files under `owns`. In `stockman/`, `dart format --line-length 110` changes nothing, `flutter analyze` is clean, and all tests pass with Flutter 3.32.8. Fill the [build log](../docs/build-log/README.md) page `docs/build-log/clear-old-app.md` for Gerrit, in plain words. If something here is unclear or does not fit the code design, write Blocked with the question and stop.
+
+Understanding: Everything of the old app goes, so agents only read code that is meant to stay. Two parts move over with better tests: adding a line to a file without ever harming the lines before it, and writing an Excel sheet. The failure to prevent is losing the careful file handling. Proof: tests that stop the phone at every byte of a save.
+
+Evidence: Flutter 3.32.8. `flutter analyze` is clean and all 9 tests pass, among them a save stopped at every byte. The packages resolve with pdf 3.11.3 instead of 3.12.0, because the newer one asks for a newer Flutter. An Android build is made by GitHub on the build branch, not here.
+
+Next: The first slice puts the farm behind the start page. The code design's versions of `pdf` and `printing` are corrected with it.
