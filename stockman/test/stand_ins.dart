@@ -12,6 +12,8 @@ import 'package:stockman/screens/farm_scope.dart';
 import 'package:stockman/sharing/farm_service.dart';
 import 'package:stockman/storage/farm_files.dart';
 
+import 'account/stand_in_account.dart';
+
 /// Stand-ins for the phone and the internet, for every test that needs them.
 
 /// Keeps records in memory. Set [fails] to try a phone that can't write.
@@ -94,16 +96,16 @@ Future<FarmBook> smallFarm(RecordStore store) async {
   return book;
 }
 
-/// A phone for a test. Files that the farmer saves come into [saved].
+/// A phone for a test, with someone signed in. Files that the farmer saves come into [saved].
 Phone testPhone({
   FarmFiles? files,
   Map<String, Uint8List>? saved,
-  Account account = const OnePerson(),
+  Account? account,
   FarmService service = const NoService(),
 }) {
   final at = DateTime.now().microsecondsSinceEpoch;
   return Phone(
-    account: account,
+    account: account ?? StandInAccount.signedIn(),
     files: files ?? MemoryFiles(),
     service: service,
     clock: slowClock(),
