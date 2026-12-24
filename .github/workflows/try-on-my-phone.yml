@@ -1,9 +1,11 @@
 name: StockMan Try
 # Makes an app to look at StockMan on one phone, without the online project or the signing key, and puts it
-# on this branch, so that a phone can download it without a laptop. It has its own app ID.
+# on this branch in try/made-on-github. Claude then signs it with the key of StockMan Try, which never comes
+# in this repository, so that a new file installs over the last one. It has its own app ID.
 on:
   push:
     branches: [try/on-my-phone]
+    paths-ignore: ['try/**']
 permissions:
   contents: write
 concurrency:
@@ -58,7 +60,7 @@ jobs:
       - name: Put the file on this branch
         # A push with this token starts no new run.
         run: |
-          mkdir -p try && cp "$RUNNER_TEMP/out/StockMan-Try.apk" try/ && cp "$RUNNER_TEMP"/out/pictures/*.png try/
+          mkdir -p try/made-on-github && cp "$RUNNER_TEMP/out/StockMan-Try.apk" try/made-on-github/ && cp "$RUNNER_TEMP"/out/pictures/*.png try/
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f try && git commit -m 'Put the try-out app where a phone can download it (walk: ${{ steps.walk.outcome }})' && git push
+          git add -f try && git commit -m 'Keep the new try-out app until it is signed (walk: ${{ steps.walk.outcome }})' && git push
