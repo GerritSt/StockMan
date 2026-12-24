@@ -21,15 +21,16 @@ import 'pick_bottle.dart';
 import 'session_page.dart';
 import 'signs.dart';
 
-/// Picks the cattle, the jobs and the bottle of a new session, and opens it. The group with [groupId] is
-/// ticked at the start.
-Future<void> openNewSession(BuildContext context, {String? groupId}) =>
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => _NewSession(groupId)));
+/// Picks the cattle, the jobs and the bottle of a new session, and opens it. The group with [groupId]
+/// and the [jobs] are ticked at the start.
+Future<void> openNewSession(BuildContext context, {String? groupId, List<Job> jobs = const []}) =>
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => _NewSession(groupId, jobs)));
 
 class _NewSession extends StatefulWidget {
-  const _NewSession(this.groupId);
+  const _NewSession(this.groupId, this.jobs);
 
   final String? groupId;
+  final List<Job> jobs;
 
   @override
   State<_NewSession> createState() => _NewSessionState();
@@ -38,7 +39,7 @@ class _NewSession extends StatefulWidget {
 class _NewSessionState extends State<_NewSession> {
   /// The IDs of the groups. Null stands for the cattle without a group.
   late final _groups = <String?>{?widget.groupId};
-  final _jobs = <Job>{};
+  late final _jobs = {...widget.jobs};
 
   /// The bottle for each job that needs one. Each was compared with the real one.
   final _bottles = <Job, Bottle>{};

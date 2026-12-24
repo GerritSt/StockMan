@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../farm/farm.dart';
 import '../../farm/groups.dart';
 import '../../farm/people.dart';
-import '../../farm/questions.dart';
 import '../../farm/sessions.dart';
 import '../../farm/take_over.dart';
 import '../farm_scope.dart';
@@ -17,6 +16,8 @@ import '../words/count_words.dart';
 import '../words/day_words.dart';
 import '../words/group_words.dart';
 import '../words/job_words.dart';
+import 'count_waiting.dart';
+import 'first_job_rows.dart';
 import 'new_session.dart';
 import 'others_at_work.dart';
 import 'session_page.dart';
@@ -61,13 +62,19 @@ class WorkPage extends StatelessWidget {
           ),
           const OthersAtWork(),
           const WhatChanged(),
-          PartHeading('Needs attention', number: farm.questions.isEmpty ? null : farm.questions.length),
+          CountWaiting(
+            builder: (waiting) => PartHeading('Needs attention', number: waiting == 0 ? null : waiting),
+          ),
           const QuestionCards(),
-          if (farm.questions.isEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Look.side, vertical: 14),
-              child: Text('Nothing needs attention', style: Look.plain.copyWith(color: Look.quiet)),
-            ),
+          const FirstJobRows(),
+          CountWaiting(
+            builder: (waiting) => waiting > 0
+                ? const SizedBox.shrink()
+                : Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Look.side, vertical: 14),
+                    child: Text('Nothing needs attention', style: Look.plain.copyWith(color: Look.quiet)),
+                  ),
+          ),
           if (done.isNotEmpty) const PartHeading('Done'),
           for (final session in done)
             _DoneRow(

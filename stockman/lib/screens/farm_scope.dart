@@ -69,6 +69,7 @@ class FarmScope extends InheritedWidget {
     required this.sharing,
     required this.page,
     required this.showPage,
+    required this.seen,
     required int change,
     required super.child,
   }) : _change = change;
@@ -79,6 +80,9 @@ class FarmScope extends InheritedWidget {
   /// The page that is open, also while something lies on top of it.
   final MainPage page;
   final ValueChanged<MainPage> showPage;
+
+  /// The cattle whose card was opened since the farm was opened.
+  final ValueNotifier<Set<String>> seen;
   final int _change;
 
   Farm get farm => book.farm;
@@ -118,6 +122,7 @@ class _OpenFarmState extends State<OpenFarm> {
 
   /// Null until a button at the bottom was tapped.
   MainPage? _tapped;
+  final _seen = ValueNotifier(<String>{});
   int _change = 0;
 
   @override
@@ -129,6 +134,7 @@ class _OpenFarmState extends State<OpenFarm> {
   @override
   void dispose() {
     _listening.cancel();
+    _seen.dispose();
     super.dispose();
   }
 
@@ -141,6 +147,7 @@ class _OpenFarmState extends State<OpenFarm> {
       // Someone who becomes a worker while the farm is open loses the Farm page.
       page: pages.contains(_tapped) ? _tapped! : pages.first,
       showPage: (page) => setState(() => _tapped = page),
+      seen: _seen,
       change: _change,
       child: widget.child,
     );
