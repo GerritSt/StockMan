@@ -4,17 +4,17 @@
 
 ## Start here
 
-**A first version for Ignus on 4 January 2027 · Building.** On 24 December 2026 Gerrit reviewed the code design and said “Then you can start with the building”. App code gathers on `feature/ignus-version`. It goes into development only on Gerrit's yes.
+**A first version for Ignus on 4 January 2027 · Built, ready for its test.** On 24 December 2026 Gerrit reviewed the code design and said “Then you can start with the building”. App code gathers on `feature/ignus-version`. It goes into development only on Gerrit's yes.
 
 | You want to | Read |
 | --- | --- |
 | See what is finished | The [build log](docs/build-log/README.md), one short page for each piece |
 | Do Gerrit's own steps | [What Gerrit does before 4 January](docs/plans/stages/2-field-mvp/before-4-january.md) |
-| Build | [Building together](docs/plans/stages/2-field-mvp/mvp-build-together.md), then `node tools/team.mjs board` from `feature/ignus-version` |
+| Repair what a check found | [How a failure is repaired](docs/plans/release-stages.md#3-test). Nothing else is built now. |
 | Understand the code | [How the code is laid out](stockman/README.md), and the [code design](docs/plans/stages/2-field-mvp/mvp-code-design.md) for what is fixed |
-| Test | [The test plan](docs/plans/stages/2-field-mvp/field-mvp-testing.md) and the fifteen checks in [release.json](docs/plans/release.json) |
+| Test | [The test on 2 January](docs/plans/stages/2-field-mvp/test-on-2-january.md), with its fifteen checks, and [how a release is tested](docs/plans/release-stages.md#3-test) |
 
-**Next:** finish the last tasks, make one fixed test copy, and run the fifteen checks on 2 January by an agent that built none of it. Repairs on 3 January. Only invented cattle go in.
+**Next:** an agent that built none of it makes one fixed test copy from `feature/ignus-version` and does the computer part of the checks. Gerrit does the walk with two phones on 2 January. Repairs on 3 January. Only invented cattle go in.
 
 **Any agent platform.** Read [Continue StockMan](docs/development/parallel-agents.md). An ordinary worker finishes in its own task. This page changes only with designs and milestones.
 

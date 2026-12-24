@@ -11,7 +11,7 @@ updated: 2026-12-24
 This was the last piece. It joined all the others and went through the app the way a farmer would.
 
 - **The farm page is finished.** It has the farm, how many cattle there are of each kind, and each group with its camp. On a farm of one's own, **Set up the farm** stays until every animal has a group. Someone who doesn't use groups taps **Hide this list**.
-- **The file for the phone** can be made on the laptop or on GitHub. See [Put StockMan on an Android phone](../development/phone.md) and [App files for testers](../development/tester-files.md).
+- **The file for the phone** can be made on the laptop or on GitHub. See [Put StockMan on an Android phone](../development/phone.md) and [App files for testers](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/docs/development/tester-files.md).
 
 ![Every page of the app](pictures/app-for-ignus-pages.png)
 
