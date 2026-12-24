@@ -5,6 +5,8 @@ done: 2026-12-21
 phase: Build
 who: Codex, for Gerrit's review
 estimate: 2
+actual: 0.5
+review: 0.3
 created: 2026-12-21
 from: Product priorities and phone performance discussion
 ---

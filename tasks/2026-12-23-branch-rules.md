@@ -5,6 +5,8 @@ done: 2026-12-23
 phase: Design
 who: Claude
 estimate: 2
+actual: 0.2
+review: 0.2
 created: 2026-12-23
 from: Gerrit agreed on 23 December 2026 to change how branches are used
 ---

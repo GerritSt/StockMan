@@ -4,6 +4,8 @@ status: done
 done: 2026-12-23
 who: Release design
 estimate: 1.5
+actual: 0.1
+review: 0.1
 phase: Design
 created: 2026-12-22
 from: Gerrit named the first farm and asked that two people can work together on 22 December 2026

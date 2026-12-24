@@ -5,6 +5,8 @@ done: 2026-12-22
 phase: Design
 who: Claude
 estimate: 0.25
+actual: 0.1
+review: 0.3
 created: 2026-12-22
 from: Gerrit asked on 22 December 2026 to document the voice idea and called it a nice-to-have
 ---

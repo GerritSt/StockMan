@@ -4,6 +4,8 @@ status: in_progress
 who: Claude, for Gerrit's review
 phase: Design
 estimate: 2
+actual: 0.2
+review: 0.2
 created: 2026-12-22
 from: Gerrit asked on 22 December 2026 whether StockMan could estimate an animal's weight
 ---

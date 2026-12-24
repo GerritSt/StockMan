@@ -4,6 +4,8 @@ status: in_progress
 phase: Design
 who: Codex, reviewed by Gerrit
 estimate: 5
+actual: 0.7
+review: 0.2
 created: 2026-12-19
 from: Request to research commercial beef workflows and begin reversible implementation
 ---

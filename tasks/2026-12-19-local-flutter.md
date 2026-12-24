@@ -4,6 +4,8 @@ status: in_progress
 phase: Build
 who: Codex, reviewed by Gerrit
 estimate: 4
+actual: 1
+review: 1
 created: 2026-12-19
 from: Gerrit approved local development and quick phone reviews
 ---

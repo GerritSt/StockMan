@@ -5,6 +5,8 @@ done: 2026-12-21
 phase: Build
 who: Codex, reviewed by Gerrit
 estimate: 2
+actual: 1
+review: 0.3
 created: 2026-12-21
 from: Development sign-up review
 ---
