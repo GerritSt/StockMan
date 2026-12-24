@@ -60,6 +60,8 @@ const _nothing = ('', <String>[]);
         return ('Tag $before went to another animal', const []);
       case What.tag:
         return (first ? 'First tag $to' : 'New tag $to', [if (!first) 'Was $before', ?record.reason]);
+      case What.group when to == null:
+        return ('Taken out of ${group(before)}', const []);
       case What.group:
         return ('Put in ${group(to)}', [if (!first) 'From ${group(before)}']);
       case What.sameAs:
