@@ -1,72 +1,82 @@
 ---
-title: Try StockMan on Android from VS Code
-summary: Open the live checkout, run the demo and test a change without downloading another APK.
-status: draft
+title: Put StockMan on an Android phone
+summary: The settings file, trying a change on your own phone, and the one file for Ignus.
+status: living
 share: false
-updated: 2026-12-21
+updated: 2026-12-24
 ---
 
-# Run a phone review
+# Put StockMan on an Android phone
 
-## First run on Windows
+There are two ways. **Trying** puts the app on a phone by cable while you work on it. **The file for Ignus** is one app file that you make on your laptop and install or send.
 
-Use a Git checkout of `development`. A review snapshot can be missing the new screens. If your parent repository already has a StockMan submodule at `projects/stockman/repo`, copy the two launcher files from [tools/windows](../../tools/windows/) into `projects/stockman` once. Run **Start-StockMan.cmd** there. It checks the submodule, uses a fast-forward update, creates a missing .env from the example, fetches locked packages, lists devices and opens VS Code. Existing work or a different branch stops an update. No commit, pin change, software installation or backend setup is performed.
+Always use the same laptop. Android only takes an update that was made on the computer the app came from.
 
-For an existing checkout on a feature branch, open [StockMan.code-workspace](../../StockMan.code-workspace) directly. To prepare it without changing branches, run the local PowerShell launcher with `-SkipUpdate`. Use `-PrepareOnly` to stop before Flutter. The parent can show the newer checkout as a modified submodule. Keep the recorded revision unstaged. A routine submodule update can switch the project back to the reviewed revision.
+## Before the first time
 
-For a standalone checkout, run these commands from the project root in PowerShell.
+1. **The app needs the address of the online service,** because everyone signs in once. Do [Put it online](../../supabase/README.md#put-it-online) first. It takes about ten minutes.
+2. **Put that address in the settings file.** It is `stockman/.env` on your laptop. If it isn't there, copy `stockman/.env.example` and name the copy `.env`. Fill in two lines and leave the others.
 
-```powershell
-Set-Location stockman
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
-flutter doctor -v
-flutter pub get --enforce-lockfile
-flutter devices
-code ..\StockMan.code-workspace
-```
+   ```
+   SUPABASE_URL=the address of your project
+   SUPABASE_ANON_KEY=its publishable key
+   ```
 
-The project uses Flutter 3.32.8 and JDK 17 in CI. Install the Flutter extension in VS Code. In Android Studio use SDK Manager for missing SDK components. If Flutter flags Android licences, review them with `flutter doctor --android-licenses`. For a Windows symlink error, review Windows Developer Mode settings. If PowerShell blocks scripts, use the manual commands without changing your security policy.
+   Git leaves this file out. Never put the secret key in it, and never paste the file in a chat.
+3. **Let the phone accept the cable.** Switch on Developer options and USB debugging on the phone, connect it with a data cable, and accept the question about your computer.
 
-## Choose the phone
+## Two apps that stand side by side
 
-Enable Developer options and USB debugging on your Android phone. Unlock it, use a USB data cable and accept the prompt for your own computer. Select the phone in the VS Code status bar. If the phone is missing, run `flutter devices`, try another cable and check the manufacturer's USB driver.
-
-Open Run and Debug, select **StockMan - Demo** and press **F5**. Allow time for the first Gradle build. Once the app is running, save a small change in a Dart widget. Check for the updated screen without losing the current selection. If needed, use the hot reload button. Restart for startup changes. Stop and rebuild for Android configuration changes. [How the loop works](../research/local-flutter.md).
-
-| VS Code launch | Android application ID | Access |
+| | Name on the phone | Use it for |
 | --- | --- | --- |
-| StockMan - Development | com.svd.stockman | Sign in with a configured development backend. The example settings cannot authenticate. |
-| StockMan - Demo | com.svd.stockman.demo | Choose a fictional user. All data stays on this phone unless you export a copy. |
+| **Demo** | StockMan Demo | Ignus, and every test. Invented cattle only. |
+| Development | StockMan | Later, for a real farm |
 
-Open **StockMan.code-workspace**. Opening its parent folder skips the launch settings and can leave Flutter looking for an unflavoured APK. Stop debugging with **Shift + F5** before switching. Both launches run `lib/main.dart` in debug mode. Development is listed first. VS Code can remember your last choice. The two apps can coexist. If Android reports a signature conflict, stop and back up records before considering removal.
+Each has its own records. Both are the same app.
 
-### Development sign-in
+## Try it on your own phone
 
-If you see **Development needs setup**, stop the app. The example file uses a deliberately invalid host. In the ignored `stockman/.env` file set `SUPABASE_URL` to the development project origin and `SUPABASE_ANON_KEY` to the matching publishable or legacy anonymous client key. Use an active development project with the app schema. Keep secret and service-role keys out of the client. The separate sync experiment has a different schema.
+Open **StockMan.code-workspace** in VS Code, pick your phone at the bottom, choose **StockMan - Demo** under Run and Debug, and press **F5**. After a change in the code, save the file and the phone follows.
 
-Rebuild with **StockMan - Development** and **F5**. Hot reload does not replace the settings bundled in the APK. A downloaded review APK uses example settings. Use the local build for sign-in.
-
-Choose **Register** and enter an email and password. If prompted, open the confirmation link and return to StockMan to sign in. Otherwise the app opens automatically. StockMan creates the profile only after sign-in. If the connection drops during this step, select **Retry**. Google sign-in is shown only when a web client ID is configured.
-
-### Try the demo
-
-1. Choose **Johan** for full access. Open **Sample Farm / Ridge** and check that 0017 and 17 are distinct. Edit an animal. Try adding a farm and camp from Profile. Use a sample location in place of online maps. Reload the herd list after changing locations.
-2. Open Activities. Start Weigh and Vaccinate, select Ridge, confirm your list and save 348.5 kg for 0017. Leave vaccination outstanding. Pause and close the app. Reopen StockMan Demo, choose Johan and check the weight appears once. His history includes sessions from the earlier Activities demo on this installation.
-3. Use **Switch user** at the top. **Pieter** can manage camps and cattle. **Thabo** can inspect the herd and record activities. Both see Johan’s herd edits. Each person keeps their own activity history. No one needs a password. These roles are for testing only.
-4. Check the demo change log and live cattle counts. These previews cover the local farm register. Weighing and vaccination history remains in Activities. Shared sessions, cloud sync and production permissions are separate work.
-5. To start over, return to the chooser, select **Reset demo data** and confirm. Export any results first. Reset covers all three demo users and leaves Development alone.
-
-The isolated [Activities build](../features/activity-mvp.md) is a separate trial. The previous Offline installation, if present, retains its own data. The current Demo works without a connection. Test recovery by closing and reopening it, since hot reload preserves memory.
-
-### Terminal equivalents
-
-From `stockman/`, run one at a time. Add `-d DEVICE_ID` for multiple devices. Use `r` to reload, `R` to restart and `q` to stop. For diagnostics, append `--profile` or `--release` to the Development command.
+Or in PowerShell, in the folder `stockman`:
 
 ```powershell
-flutter run --flavor development
-flutter run --flavor demo
+flutter pub get --enforce-lockfile
+flutter run --flavor demo --dart-define-from-file=.env
 ```
 
-## Day to day
+**Careful with records you want to keep.** When the phone refuses an update, F5 and `flutter run` first remove the app, and its records with it. `flutter install` always does that. For a phone with records, use the way below.
 
-For a clean development checkout, rerun the launcher to fetch the latest integrated changes. For work in progress use the workspace directly. From the repository root, branch with `git switch -c feature/short-name` from current development. Save, test, commit the specific files and push the topic branch. Pulling remote changes is a separate step from hot reload. [Review rules](../../AGENTS.md) apply.
+## Make the file for Ignus
+
+In PowerShell, in the folder `stockman`:
+
+```powershell
+flutter build apk --release --flavor demo --dart-define-from-file=.env
+```
+
+The file is `stockman/build/app/outputs/flutter-apk/app-demo-release.apk`.
+
+**Install it by cable.** This keeps the records of an older version:
+
+```powershell
+adb install -r build/app/outputs/flutter-apk/app-demo-release.apk
+```
+
+If Windows does not know `adb`, it is in the folder `platform-tools` of the Android SDK. If the phone refuses the update, stop. Don't remove the app, because that deletes its records. Write down what it says.
+
+**Or send the file,** for example on WhatsApp. Android then asks to allow the install and may warn about an unknown developer.
+
+**Give every next version a higher number.** That is the number after the plus in `stockman/pubspec.yaml`, such as `1.0.0+5`.
+
+## See that it is right
+
+1. Open the app. If it says "Signing in is not set up in this app", the settings file was missing or still has the example address. Fill it in and make the file again.
+2. Make an account, open the sample farm and do the three small jobs under **Work**.
+3. Switch on flight mode, close the app and open it again. The farm must still be there.
+
+The checks for the whole first version are in [the test plan](../plans/stages/2-field-mvp/field-mvp-testing.md).
+
+## On a new Windows computer
+
+You need Git, Flutter 3.32.8, Android Studio with its SDK, and VS Code with the Flutter extension. `flutter doctor -v` says what is missing, and `flutter doctor --android-licenses` accepts Android's terms. The two files in [tools/windows](../../tools/windows/) go into `projects/stockman` of the knowledge base. **Start-StockMan.cmd** then fetches the newest `development`, prepares the packages and opens VS Code. With changes of your own or another branch open it stops and touches nothing.
