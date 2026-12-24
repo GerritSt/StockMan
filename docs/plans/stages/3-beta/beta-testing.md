@@ -3,7 +3,7 @@ title: Stage 3 · How Beta is tested
 summary: Repeat the safety checks on the store build, let a stranger try it, then open it to anyone.
 status: draft
 share: true
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # How Beta is tested
@@ -30,7 +30,7 @@ updated: 2026-12-23
 
 ## Store checklist
 
-All items are pending. Some are due earlier, for the [test channels of the field MVP](../2-field-mvp/mvp-to-stores.md#working-back-from-the-beta). Check the [platform evidence and links](../../../research/store-readiness.md) again when preparing a submission.
+All items are pending. Some are due earlier, for the [test channels of the field MVP](../2-field-mvp/mvp-to-stores.md#what-the-app-still-fails). Check the [platform evidence and links](../../../research/store-readiness.md) again when preparing a submission.
 
 - **Both platforms.** Confirm the publishing business, developer access, permanent IDs, signing and versioning. Keep demo and development data out of the public builds. Test the actual signed package on ordinary devices. Provide original artwork, accurate screenshots, description, age and content ratings, support and reviewer access with safe sample data.
 - **Privacy and accounts.** Inventory data sent by the app and its SDKs. Minimise permissions and explain their use. Publish the policy, complete the applicable privacy disclosures and test account deletion, including the Play web route. Explain which business records remain and why. Test that removing access keeps other users' records private.
