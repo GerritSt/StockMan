@@ -9,6 +9,9 @@
     "stockman/lib/screens/work/session_table.dart",
     "stockman/lib/screens/work/session_search.dart",
     "stockman/lib/screens/work/signs.dart",
+    "stockman/lib/farm/sessions.dart",
+    "stockman/test/farm/sessions_test.dart",
+    "stockman/test/pictures.dart",
     "stockman/test/screens/",
     "stockman/test/first_slice_test.dart",
     "stockman/test/stand_ins.dart"
