@@ -41,7 +41,7 @@ All in `stockman/lib/screens/herd/`:
 
 ## How it was tested
 
-All 506 tests of the app that run on the computer passed. 32 of them are for the herd list and the card:
+All 507 tests of the app that run on the computer passed. 32 of them are for the herd list and the card:
 
 - 0017 and 17 stay apart in the list, in the search and on the card, and a tap opens the right one.
 - With 100 cattle only the rows on the screen are drawn. Sorting and searching stay far below a tenth of a second.
