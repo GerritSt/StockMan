@@ -1,6 +1,7 @@
 {
   "testEnvironment": "StockMan Demo, installed locally beside the Development app, with invented cattle",
   "buildBranch": "feature/ignus-version",
+  "open": ["stockman/test/first_slice_test.dart"],
   "living": [],
   "protected": []
 }

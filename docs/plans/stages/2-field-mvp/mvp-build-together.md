@@ -137,6 +137,7 @@ He asked for code that is "easy for me to understand therefore modular and in go
 - **Flutter 3.32.8** is what GitHub uses. A cloud machine can download it from `storage.googleapis.com`.
 - **An Android file can't be made on every cloud machine.** GitHub builds one on `feature/ignus-version` when the packages or Android files change. The file for Ignus is made on Gerrit's laptop.
 - **Tests of screens** use `testPhone()` and `MemoryFiles` from `stockman/test/stand_ins.dart`. If your task needs another stand-in, put it beside your own tests.
+- **One test is open to every task:** `stockman/test/first_slice_test.dart` taps through several pages. Bring it in line with your own page and change nothing else in it.
 - **Only invented cattle, names and emails** in code, tests, pictures and logs. No keys.
 
 ## What only Gerrit can do

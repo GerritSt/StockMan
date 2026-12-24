@@ -231,7 +231,8 @@ export function verify(branch, ready = false) {
     'No approved available plan for ' + branch);
   const base = git('merge-base',rev,'HEAD');
   const file = taskFile(t.id);
-  const allowed = new Set([...words(t.owns),file]);
+  // Open files are tests that follow several screens. Every task may bring them in line with its own screen.
+  const allowed = new Set([...words(t.owns),file,...(config.open ?? [])]);
   const diff = (from,to) => paths('diff','--name-only','--no-renames','-z',from,to,'--');
   for (const path of diff(base,rev)) {
     if (releaseFile(path) || allowed.has(path) || path === t.design || path === milestone.codeDesign || (shared(path) && !path.startsWith('tasks/'))) {
