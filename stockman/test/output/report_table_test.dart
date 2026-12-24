@@ -123,7 +123,7 @@ void main() {
       [table.title, table.day, table.count, table.camps],
       ['Cattle', '31 December 2027', '1 animal', ''],
     );
-    expect(cellsOf(table).single, ['No tag', '', 'Done']);
+    expect(cellsOf(table).single, ['No tag', 'Animal', 'Done']);
     expect((table.average, table.recordedBy), (null, 'Recorded by Anna, Ben and Carl'));
   });
 }

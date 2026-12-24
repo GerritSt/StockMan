@@ -9,11 +9,15 @@ class FileWords {
     required this.jobColumn,
     required this.jobDone,
     required this.groupTitle,
+    required this.animal,
   });
 
   /// Each gets the name as it is saved, such as weigh, and gives what the farmer reads.
   final String Function(String job) jobTitle, jobColumn, jobDone;
   final String Function(String name) groupTitle;
+
+  /// Gives such as "Bonsmara cow".
+  final String Function(String kind, String breed) animal;
 }
 
 /// What stands on the paper, as text. Word and print both draw this and nothing else, so they are the same.
@@ -99,7 +103,7 @@ String shownValue(Object value) =>
 
 List<PaperColumn> _columns(SessionReport report, FileWords words) => [
   const PaperColumn('Tag', 11),
-  const PaperColumn('Animal', 21),
+  const PaperColumn('Animal', 23),
   if (_severalGroups(report)) const PaperColumn('Group', 15),
   for (final (index, job) in report.jobs.indexed)
     PaperColumn(
@@ -115,18 +119,13 @@ PaperRow _row(SessionReport report, ReportRow row, FileWords words) {
   ];
   return PaperRow([
     PaperCell(row.tag.isEmpty ? 'No tag' : row.tag),
-    PaperCell(_animal(row)),
+    PaperCell(words.animal(row.kind, row.breed)),
     if (_severalGroups(report)) PaperCell(row.group.isEmpty ? '' : words.groupTitle(row.group)),
     for (final (index, result) in row.results.indexed) _result(report, report.jobs[index], result, words),
   ], note: notes.isEmpty ? null : notes.join('. '));
 }
 
 bool _severalGroups(SessionReport report) => report.groups.length > 1;
-
-String _animal(ReportRow row) {
-  final words = [row.breed, row.kind].where((word) => word.isNotEmpty).join(' ');
-  return words.isEmpty ? '' : words[0].toUpperCase() + words.substring(1);
-}
 
 PaperCell _result(SessionReport report, ReportJob job, ReportResult result, FileWords words) =>
     switch (result.outcome) {

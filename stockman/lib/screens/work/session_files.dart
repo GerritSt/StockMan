@@ -7,6 +7,7 @@ import '../../output/session_pdf.dart';
 import '../../output/report_table.dart';
 import '../../output/session_word.dart';
 import '../farm_scope.dart';
+import '../words/animal_words.dart';
 import '../words/group_words.dart';
 import '../words/job_words.dart';
 
@@ -21,6 +22,7 @@ class SessionFiles extends StatelessWidget {
     jobColumn: jobColumn,
     jobDone: jobDone,
     groupTitle: groupTitle,
+    animal: animalWords,
   );
 
   @override

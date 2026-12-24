@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:stockman/farm/record.dart';
 import 'package:stockman/farm/session_report.dart';
 import 'package:stockman/output/report_table.dart';
+import 'package:stockman/screens/words/animal_words.dart';
 import 'package:stockman/screens/words/group_words.dart';
 import 'package:stockman/screens/words/job_words.dart';
 
@@ -14,6 +15,7 @@ const appWords = FileWords(
   jobColumn: jobColumn,
   jobDone: jobDone,
   groupTitle: groupTitle,
+  animal: animalWords,
 );
 
 const sample = ReportBottle(product: 'Sample', batch: '007', expires: '2027-06');

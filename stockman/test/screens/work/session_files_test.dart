@@ -17,7 +17,7 @@ void main() {
 
   /// Shows the buttons. [save] stands in for the phone's own window to save a file.
   Future<void> open(WidgetTester tester, {SaveFile? save, double width = 360, double text = 1}) async {
-    onPhone(tester, width: width, text: text);
+    onPhone(tester, width: width, height: 160, text: text);
     final phone = testPhone();
     await tester.pumpWidget(
       AppScope(
@@ -34,6 +34,7 @@ void main() {
         leaveFarm: () {},
         child: MaterialApp(
           theme: farmTheme(),
+          debugShowCheckedModeBanner: false,
           home: Scaffold(body: Center(child: SessionFiles(knownAnswers))),
         ),
       ),
