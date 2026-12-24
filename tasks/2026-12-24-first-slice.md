@@ -1,6 +1,8 @@
 ---
 title: Build one working slice through every layer
-status: todo
+status: done
+done: 2026-12-24
+actual: 0.5
 phase: Build
 who: Unclaimed
 estimate: 5
@@ -46,3 +48,9 @@ owns: stockman/lib/main.dart stockman/lib/storage/farm_files.dart stockman/lib/s
 **Outside this task.** The final look, other actions, checks and sharing itself.
 
 **Before you finish.** Change only the files under `owns`. In `stockman/`, `dart format --line-length 110` changes nothing, `flutter analyze` is clean, and all tests pass with Flutter 3.32.8. Fill the [build log](../docs/build-log/README.md) page `docs/build-log/first-slice.md` for Gerrit, in plain words. If something here is unclear or does not fit the code design, write Blocked with the question and stop.
+
+Understanding: Other agents will copy this code, so its shape matters more than its reach. One weight goes from the popup through the farm book into the file and out to Excel, and every screen has its way in. The failure to prevent is several ways of doing the same thing, and a record that can't be read in later years. Proof: the whole path on real files with a restart, and a test that guards the layers.
+
+Evidence: Flutter 3.32.8, `flutter analyze` clean, 28 tests pass. Three faults put in on purpose were caught: a correction in the wrong place, a failed save reported as saved, and a second weight for the same animal. Pictures at 360 pixels are in the build log. No phone was used.
+
+Next: farm-record and look-and-pages can start, side by side.
