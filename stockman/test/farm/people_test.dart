@@ -55,6 +55,15 @@ void main() {
     await expectLater(book.changeProfile('ben', Profile.farmer), throwsA(FarmProblem.gone));
   });
 
+  test('someone who was removed can join again as the same person', () async {
+    await joined(Profile.worker);
+    book = await openBook(store);
+    await book.removePerson('ben');
+    final again = await joined(Profile.foreman);
+    expect(again.farm.people, containsAll(['anna', 'ben']));
+    expect(again.profile, Profile.foreman);
+  });
+
   test('a farm keeps one farmer', () async {
     await joined(Profile.foreman);
     book = await openBook(store);

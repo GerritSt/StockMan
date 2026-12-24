@@ -1,22 +1,24 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/cattle.dart';
-import '../../farm/groups.dart';
 import '../../farm/people.dart';
 import '../farm/group_page.dart';
 import '../farm_scope.dart';
-import '../look/ear_tag.dart';
 import '../look/header.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
-import '../words/group_words.dart';
 import 'add_cattle.dart';
-import 'animal_card.dart';
+import 'herd_filter.dart';
+import 'herd_list.dart';
 import 'sort_cattle.dart';
 
 /// Looks for a tag in the whole herd, from any page.
 Future<void> openFindTag(BuildContext context) =>
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => const FindTagPage()));
+
+/// The herd with only the cattle of one group. The farmer can take that filter off again.
+Future<void> openHerdOfGroup(BuildContext context, String groupId) =>
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => HerdPage(groupId: groupId)));
 
 /// The sign in a header that opens it.
 class FindTagButton extends StatelessWidget {
@@ -31,14 +33,35 @@ class FindTagButton extends StatelessWidget {
 }
 
 /// The whole herd in one list.
-class HerdPage extends StatelessWidget {
-  const HerdPage({super.key});
+class HerdPage extends StatefulWidget {
+  const HerdPage({super.key, this.groupId});
+
+  /// Starts with only this group.
+  final String? groupId;
+
+  @override
+  State<HerdPage> createState() => _HerdPageState();
+}
+
+class _HerdPageState extends State<HerdPage> {
+  late final _view = HerdView(groupId: widget.groupId)..addListener(_toTop);
+  final _scroll = ScrollController();
+
+  /// Another order or filter starts at the first animal again.
+  void _toTop() {
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+  }
+
+  @override
+  void dispose() {
+    _view.dispose();
+    _scroll.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final scope = FarmScope.of(context), farm = scope.farm;
-    final cattle = farm.cattle, mayChange = scope.can(Act.changeHerd);
-    final alone = farm.withoutGroup.length;
+    final mayChange = FarmScope.of(context).can(Act.changeHerd);
     return Scaffold(
       appBar: FarmHeader(
         'Herd',
@@ -52,34 +75,39 @@ class HerdPage extends StatelessWidget {
             ),
         ],
       ),
-      body: Column(
-        children: [
-          _Count(cattle.length),
-          if (alone > 0 && mayChange)
-            ListTile(
-              contentPadding: const EdgeInsets.only(left: Look.side, right: 8),
-              title: Text('$alone without a group', style: Look.heading.copyWith(fontSize: 18)),
-              trailing: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text('Put in a group', style: Look.strong.copyWith(color: Look.main)),
-                  const SizedBox(width: 6),
-                  const Icon(Icons.chevron_right),
-                ],
+      body: ListenableBuilder(listenable: _view, builder: (context, _) => _list(context, mayChange)),
+      floatingActionButton: mayChange ? _AddCattle(_scroll) : null,
+    );
+  }
+
+  Widget _list(BuildContext context, bool mayChange) {
+    final farm = FarmScope.of(context).farm;
+    final cattle = _view.cattleOf(farm), alone = farm.withoutGroup.length;
+    return Column(
+      children: [
+        _Count(_view, shown: cattle.length),
+        if (_view.filtered) FilterLabels(_view),
+        Expanded(
+          child: CustomScrollView(
+            controller: _scroll,
+            slivers: [
+              if (alone > 0 && mayChange && !_view.filtered) SliverToBoxAdapter(child: _WithoutGroup(alone)),
+              PinnedHeaderSliver(
+                child: HerdHeadings(sortedBy: _view.column, turned: _view.turned, onSort: _view.sortBy),
               ),
-              onTap: () => openSortCattle(context),
-            ),
-          const _ColumnNames(),
-          Expanded(child: _HerdList(cattle)),
-        ],
-      ),
-      floatingActionButton: mayChange
-          ? FloatingActionButton.extended(
-              onPressed: () => openAddCattle(context),
-              icon: const Icon(Icons.add),
-              label: const Text('Add cattle'),
-            )
-          : null,
+              if (cattle.isEmpty)
+                const SliverToBoxAdapter(child: _Nothing('No cattle here'))
+              else
+                SliverList.builder(
+                  itemCount: cattle.length,
+                  itemBuilder: (context, index) => HerdRow(cattle[index]),
+                ),
+              // The last row can come out from behind the button.
+              const SliverToBoxAdapter(child: SizedBox(height: 84)),
+            ],
+          ),
+        ),
+      ],
     );
   }
 
@@ -134,11 +162,13 @@ class _FindTagPageState extends State<FindTagPage> {
       body: ListenableBuilder(
         listenable: _typed,
         builder: (context, _) {
-          final found = farm.find(_typed.text);
-          if (found.isNotEmpty) return _HerdList(found);
-          return Padding(
-            padding: const EdgeInsets.all(20),
-            child: Text('No ${_typed.text.trim()} here', style: Look.plain.copyWith(color: Look.quiet)),
+          final typed = _typed.text.trim();
+          // A keyboard starts with small letters, and b-04 must find B-04.
+          final found = {...farm.find(typed), ...farm.find(typed.toUpperCase())}.toList();
+          if (found.isEmpty) return _Nothing('No $typed here');
+          return ListView.builder(
+            itemCount: found.length,
+            itemBuilder: (context, index) => HerdRow(found[index]),
           );
         },
       ),
@@ -146,120 +176,105 @@ class _FindTagPageState extends State<FindTagPage> {
   }
 }
 
+class _Nothing extends StatelessWidget {
+  const _Nothing(this.words);
+
+  final String words;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(20),
+    child: Text(words, style: Look.plain.copyWith(color: Look.quiet)),
+  );
+}
+
+/// Floats over the list. It shrinks to a plus when the farmer scrolls down, so that it covers less.
+class _AddCattle extends StatelessWidget {
+  const _AddCattle(this.scroll);
+
+  final ScrollController scroll;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: scroll,
+    builder: (context, _) => FloatingActionButton.extended(
+      tooltip: 'Add cattle',
+      heroTag: null,
+      isExtended: !scroll.hasClients || scroll.offset < 40,
+      onPressed: () => openAddCattle(context),
+      icon: const Icon(Icons.add),
+      label: const Text('Add cattle'),
+    ),
+  );
+}
+
+/// How many cattle the list shows, and the button that opens the filter.
 class _Count extends StatelessWidget {
-  const _Count(this.cattle);
+  const _Count(this.view, {required this.shown});
 
-  final int cattle;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: double.infinity,
-    constraints: const BoxConstraints(minHeight: 48),
-    alignment: Alignment.centerLeft,
-    padding: const EdgeInsets.symmetric(horizontal: Look.side),
-    decoration: const BoxDecoration(
-      border: Border(bottom: BorderSide(color: Look.line)),
-    ),
-    child: Text.rich(
-      TextSpan(
-        children: [
-          TextSpan(text: '$cattle', style: Look.heading),
-          TextSpan(text: cattle == 1 ? ' animal' : ' cattle'),
-        ],
-      ),
-      style: Look.plain,
-    ),
-  );
-}
-
-class _HerdList extends StatelessWidget {
-  const _HerdList(this.cattle);
-
-  final List<Animal> cattle;
-
-  @override
-  Widget build(BuildContext context) => ListView.builder(
-    // The last row can come out from behind the button.
-    padding: const EdgeInsets.only(bottom: 84),
-    itemCount: cattle.length,
-    itemBuilder: (context, index) => _HerdRow(cattle[index]),
-  );
-}
-
-class _ColumnNames extends StatelessWidget {
-  const _ColumnNames();
-
-  @override
-  Widget build(BuildContext context) => _Columns(
-    height: 46,
-    tag: Text('Tag', style: Look.strong),
-    others: [
-      for (final name in ['Kind', 'Group'])
-        Text(name, style: Look.strong.copyWith(fontSize: 15, color: Look.quiet)),
-    ],
-  );
-}
-
-class _HerdRow extends StatelessWidget {
-  const _HerdRow(this.animal);
-
-  final Animal animal;
+  final HerdView view;
+  final int shown;
 
   @override
   Widget build(BuildContext context) {
-    final farm = FarmScope.of(context).farm;
-    final group = animal.group == null ? null : farm.group(animal.group!);
-    return InkWell(
-      onTap: () => openAnimal(context, animal.id),
-      child: _Columns(
-        height: 58,
-        tag: EarTag(tag: animal.tag, colour: animal.colour),
-        others: [
-          Text(_upper(animal.kind), style: Look.strong),
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(group == null ? '–' : groupTitle(group.name), style: Look.strong, maxLines: 1),
-              if (group != null) CampName(farm.campName(group.camp)),
-            ],
+    final all = FarmScope.of(context).farm.cattle.length;
+    return Container(
+      constraints: const BoxConstraints(minHeight: 48),
+      padding: const EdgeInsets.only(left: Look.side, right: 6),
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: Look.line)),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(text: '$shown', style: Look.heading),
+                  TextSpan(text: '${view.filtered ? ' of $all' : ''} ${all == 1 ? 'animal' : 'cattle'}'),
+                ],
+              ),
+              style: Look.plain,
+            ),
+          ),
+          IconButton(
+            tooltip: 'Filter',
+            isSelected: view.filtered,
+            color: Look.main,
+            style: view.filtered
+                ? IconButton.styleFrom(
+                    backgroundColor: Look.main,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  )
+                : null,
+            icon: const Icon(Icons.filter_list),
+            onPressed: () => showSheet<void>(context, title: 'Filter', builder: (_) => FilterSheet(view)),
           ),
         ],
       ),
     );
   }
-
-  String _upper(String kind) => kind.isEmpty ? 'Animal' : kind[0].toUpperCase() + kind.substring(1);
 }
 
-/// One line of the herd book: the tag, the red line, and the other columns.
-class _Columns extends StatelessWidget {
-  const _Columns({required this.height, required this.tag, required this.others});
+/// The line on top of the list while some cattle still have to be sorted.
+class _WithoutGroup extends StatelessWidget {
+  const _WithoutGroup(this.cattle);
 
-  final double height;
-  final Widget tag;
-  final List<Widget> others;
+  final int cattle;
 
   @override
-  Widget build(BuildContext context) => Container(
-    constraints: BoxConstraints(minHeight: height),
-    decoration: const BoxDecoration(
-      border: Border(bottom: BorderSide(color: Look.line)),
+  Widget build(BuildContext context) => ListTile(
+    contentPadding: const EdgeInsets.only(left: Look.side, right: 8),
+    title: Text('$cattle without a group', style: Look.heading.copyWith(fontSize: 18)),
+    trailing: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text('Put in a group', style: Look.strong.copyWith(color: Look.main)),
+        const SizedBox(width: 6),
+        const Icon(Icons.chevron_right),
+      ],
     ),
-    child: IntrinsicHeight(
-      child: Row(
-        children: [
-          Container(
-            width: Look.tagColumn,
-            alignment: Alignment.center,
-            padding: const EdgeInsets.symmetric(vertical: 5),
-            decoration: const BoxDecoration(
-              border: Border(right: BorderSide(color: Look.tagLine)),
-            ),
-            child: tag,
-          ),
-          for (final column in others) Expanded(child: Center(child: column)),
-        ],
-      ),
-    ),
+    onTap: () => openSortCattle(context),
   );
 }
