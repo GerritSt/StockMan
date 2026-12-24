@@ -25,10 +25,9 @@ String changesWords(Farm farm, List<Done> work) {
   if (done.session != null) return _sessionWords(farm, farm.session(done.session!));
   if (record.corrects != null) return ('${_cattle(farm.original(record))} taken back', 'Added by mistake');
   Object? to(String what) => record.changes.where((one) => one.what == what).firstOrNull?.to;
-  // What that phone knew. Someone else can have changed the same thing without it.
   String? before(String what) {
     final of = record.changes.firstWhere((one) => one.what == what).of;
-    return farm.changes(of, what).where((one) => record.knew(one.record)).lastOrNull?.to as String?;
+    return farm.before(record, of, what) as String?;
   }
 
   final name = '${to(What.name) ?? farm.now(record.about.firstOrNull ?? '', What.name) ?? ''}';

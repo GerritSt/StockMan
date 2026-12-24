@@ -64,7 +64,7 @@ const _nothing = ('', <String>[]);
 
   String group(Object? id) => groupTitle(farm.now(id! as String, What.name) as String? ?? '');
   for (final Change(:of, :what, :to) in record.changes.where((change) => own.contains(change.of))) {
-    final before = _before(farm, record, of, what);
+    final before = farm.before(record, of, what);
     final first = before == null || before == '';
     switch (what) {
       case What.type:
@@ -126,7 +126,3 @@ String _bottleWords(Data data) {
 
 String? _ignored(Farm farm, Record record) =>
     farm.wasDiscarded(record) ? 'Does not count, the session was discarded' : null;
-
-/// What this thing had just before the record, as far as that phone knew.
-Object? _before(Farm farm, Record record, String of, String what) =>
-    farm.changes(of, what).where((one) => record.knew(one.record)).lastOrNull?.to;

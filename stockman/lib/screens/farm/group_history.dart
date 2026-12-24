@@ -94,13 +94,13 @@ class GroupHistory extends StatelessWidget {
       case 'group-added':
         return line('$name made', camp.isEmpty ? '' : 'In $camp');
       case 'group-renamed':
-        final before = _before(farm, record, What.name);
+        final before = farm.before(record, group.id, What.name) as String?;
         return line(before == null ? 'Now $name' : '${groupTitle(before)} is now $name', 'New name');
       case 'question-answered':
         final (title, small) = answerHistory(farm, record);
         return line(title, small);
       case 'group-moved' when record.about.first == id:
-        final from = farm.campName(_before(farm, record, What.camp));
+        final from = farm.campName(farm.before(record, group.id, What.camp) as String?);
         final stayed = _stayed(record);
         return line(
           '$name moved to $camp',
@@ -126,10 +126,6 @@ class GroupHistory extends StatelessWidget {
 
   /// A move names the group, its new camp, and only when some stayed, the other group and those animals.
   int _stayed(Record move) => move.about.length > 3 ? move.about.length - 3 : 0;
-
-  /// What the group had just before this record, as far as that phone knew.
-  String? _before(Farm farm, Record record, String what) =>
-      farm.changes(group.id, what).where((one) => record.knew(one.record)).lastOrNull?.to as String?;
 }
 
 class _Line {

@@ -33,7 +33,7 @@ These tests read almost like a story, so they are a good way to see what the app
 - **One phone.** Make an account, open the sample farm, find 0017, rename a group and move it, add cattle, weigh and vaccinate. Halfway the app is closed and opened again without signal. Then correct a weight, finish, and make the Excel and Word files. Every record is still there once.
 - **Two phones.** A farmer moves a group while a worker weighs it, both without signal. After that both phones know the same, and the weights keep the camp the cattle stood in. When two people put one group in two camps, both are asked, and one answer settles it on both phones.
 - **Every page** was opened as farmer, foreman and worker, on a phone of 360 and one of 320 pixels wide, with normal and with larger letters. Everything fits.
-- TESTLINE
+- All 703 tests of the app passed on the computer. One more is skipped, because it needs a local copy of the online service.
 - **Nothing was tried on a real phone.** The checks for that are on the list for 2 January.
 
 ## What I decided
@@ -42,6 +42,7 @@ These tests read almost like a story, so they are a good way to see what the app
 - **Hiding that list counts for everyone on the farm,** because it is about the farm and not about one person.
 - **A message at the bottom goes away when you open another page.** It covered the main button there.
 - **The small job keeps its group.** After Group 2 was renamed, the job asked for a group that was not there any more.
+- **One place says what something was before a change.** Four pages each worked that out for themselves, and the Work page could name the camp that the other person had chosen.
 - **The build number in the code stays as it is.** Each file for testers gets the date and time as its number.
 - **There is no switch to hide sharing.** Sharing is ready in time, so nothing has to be hidden.
 

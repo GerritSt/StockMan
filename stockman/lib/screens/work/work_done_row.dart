@@ -60,8 +60,8 @@ class WorkDoneRow extends StatelessWidget {
       farm.cattle.where((animal) => farm.then(work.record, animal.id, What.group) == group).length;
 
   String? _fromCamp(Farm farm, String group) {
-    final before = farm.changes(group, What.camp).takeWhile((one) => one.record != work.record).lastOrNull;
-    return before == null ? null : 'from ${farm.campName(before.to as String?)}';
+    final before = farm.before(work.record, group, What.camp) as String?;
+    return before == null ? null : 'from ${farm.campName(before)}';
   }
 }
 

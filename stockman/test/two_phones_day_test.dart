@@ -124,6 +124,8 @@ void main() {
       if (phone == anna) expect(find.text('Where is Group 2?'), findsOneWidget);
     }
     expect(find.text('Where is Group 2?'), findsOneWidget);
+    // Each moved it from the camp where they last knew it, not from the camp of the other.
+    expect(find.textContaining('from Valley'), findsNWidgets(2));
     await tapOn(tester, 'Where is Group 2?');
     await tapOn(tester, 'Ridge');
     await tapOn(tester, 'Save the answer');
