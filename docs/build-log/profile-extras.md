@@ -30,7 +30,7 @@ All in `stockman/lib/screens/people/`:
 
 ## How it was tested
 
-NUMBER tests of the app passed on the computer. 16 of them are for this part:
+All 514 tests of the app passed on the computer. 16 of them are for this part:
 
 - A new product is saved once, and the same name can't be used twice, also not in capitals.
 - After a changed label, a dose that was given before keeps the old label.
