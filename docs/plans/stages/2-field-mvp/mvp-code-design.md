@@ -76,12 +76,23 @@ Everything is under `stockman/lib/src`.
 
 | Check | Rule |
 | --- | --- |
-| Unusual weight | More than 12% from what is expected. Expected is the last weight plus the animal's own gain per day between its last two weights. With one earlier weight it is that weight. With none there is no check. |
+| Unusual weight | Too far from what is expected, by the limits below. Without an earlier weight there is no check. |
 | Dose for this animal | Works out ml from the label and the last weight, and shows that weight with its date. It never fills in the dose. |
 | Too young | Younger than the label's youngest age. Without a birth date it says that the age is not known. |
 | Given before | The same product within 14 days |
 | Expired bottle | Warns and still allows the work |
 | Similar tag | Such as 0017 beside 17 |
+
+**What weight is expected.** Take the 10 animals weighed just before this one in the session whose last weighing falls in the same row below. For each, divide today's weight by its last weight. The middle of those ten, times this animal's last weight, is what is expected. With fewer than ten, the last weight itself is expected and the wider limit is used.
+
+| Days since the last weighing | Limit with ten animals before it | Limit with the last weight only |
+| --- | --- | --- |
+| Up to 30 | 12% | 17% |
+| 31 to 60 | 17% | 27% |
+| 61 to 120 | 26% | 49% |
+| More than 120 | 49% | 49% |
+
+Gerrit agreed in round 14 to typing a weight twice above 12%. The wider limits are proposed. They come from [a trial on invented growing cattle](../../../research/weight-estimates.md#a-simple-rule-for-the-first-version), where they would stop about 3 correct weights in 100, and are not tested on a farm. The last row was not in the trial. It only catches a gross slip, such as an extra digit. The limits stand together in one place in the code, so they are easy to adjust.
 
 A check never saves, changes or blocks. A dose far from the label belongs to treating a sick animal, which comes later. **Refusing a tag that is already in the herd is a rule,** so it lives in `farm_book.dart`.
 
@@ -146,7 +157,7 @@ A computer test guards the first two with 1,000 events. The phone gives the real
 | Save fails | The typed value stays, the screen says it was not saved | Widget test |
 | Two fast taps on Save | One weight. The dose button never appears under the finger. | Widget test at 320, 360, 390 and 412 px, and text at 1.3 times |
 | Dose | Opens its own sheet with tag, product and batch | Widget test |
-| Unusual weight | More than 12% from what is expected must be typed again. Gerrit marked this check good in round 16. | Model and widget tests |
+| Unusual weight | A weight beyond the limit under [Interfaces](#interfaces) must be typed again | Model and widget tests |
 | Finish with work left | Shows the number, asks one reason and skips the rest | Model and widget tests |
 | Registering or signing in without signal | Says that this step needs it. What was typed stays. | Widget test |
 | Opening later without signal, or with an expired sign-in | Opens the farm and any open session | Widget test, and on a phone |
