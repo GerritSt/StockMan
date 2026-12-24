@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/groups.dart';
 import 'package:stockman/farm/news.dart';
+import 'package:stockman/farm/people.dart';
 import 'package:stockman/screens/look/header.dart';
 import 'package:stockman/screens/look/look.dart';
 import 'package:stockman/sharing/farm_service.dart';
@@ -94,11 +95,14 @@ void main() {
   });
 
   testWidgets('a farm on one phone never shows it', (tester) async {
-    final two = TwoPhones()..anna.service.noSignal = true;
+    final two = TwoPhones();
     await two.alone();
     await two.show(tester, two.anna);
     await two.anna.book.addCamp('River');
-    await two.lookFor(two.anna);
+    // Not even when the signal went while Anna invited someone.
+    two.anna.service.problems['send'] = ServiceProblem.noSignal;
+    await expectLater(two.anna.sharing.invite(Profile.worker), throwsA(ServiceProblem.noSignal));
+    expect(two.anna.sharing.state.problem, isNotNull);
     await tester.pumpAndSettle();
     expect(cloud, findsNothing);
     await two.end(tester);

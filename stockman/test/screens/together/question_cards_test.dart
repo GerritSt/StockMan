@@ -51,6 +51,10 @@ void main() {
           findsOneWidget,
         );
         await tapOn(tester, 'Work');
+        // The news tells where the group was for the one who moved it, not where the other had put it.
+        await tapOn(tester, find.textContaining(RegExp(r'^\d changes? by')).hitTestable());
+        expect(find.text('From Hill'), findsOneWidget);
+        await tapOn(tester, 'Close');
         expect(find.text('Where is Group 1?').hitTestable(), findsOneWidget);
         expect(find.textContaining('both recorded this').hitTestable(), findsOneWidget);
       }
@@ -114,6 +118,8 @@ void main() {
 
     // The cow is still in the herd, and asks for a tag.
     expect(find.text('Cow, was 0450'), findsOneWidget);
+    // The heading and the button at the bottom count her.
+    expect(find.text('1').hitTestable(), findsNWidgets(2));
     await tapOn(tester, 'No tag yet');
     expect(isOff(tester, 'Type a tag'), isTrue);
     await type(tester, '0450');
