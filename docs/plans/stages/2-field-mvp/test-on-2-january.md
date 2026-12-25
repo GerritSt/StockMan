@@ -1,14 +1,16 @@
 ---
 title: Stage 2 · The test on 2 January
-summary: The fifteen checks of Ignus's version as one walk with two Android phones, and what the computer checks first.
+summary: The checks of Ignus's version as one walk with two Android phones, and what the computer checks first.
 status: living
 share: true
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # The test on 2 January
 
-Fifteen checks decide whether Ignus gets this version on 4 January. They are written down in the [release record](../../release.json) as F1 to F15. **Every one has to pass on the same file.**
+The checks F1 to F15 in the [release record](../../release.json) decide whether Ignus gets this version on 4 January. **Every one has to pass on the same file.**
+
+**There may be two files to choose from.** `mvp.2` weighs and vaccinates, and its computer test is done. A newer one has all seventeen common jobs. It gets five more checks, F16 to F20, which are steps 25 to 36 below. If one of those five fails, Ignus can still get `mvp.2`.
 
 - **An agent that built none of the app** first does everything a computer can do. It follows [how a release is tested](../../release-stages.md#3-test), makes the fixed copy and writes the report.
 - **Gerrit** then does the walk below, with two Android phones. Allow about an hour and a half.
@@ -27,7 +29,7 @@ Call this phone **A**. Write down its name and its Android version.
 | 2 | Create an account, then **Try a sample farm**. | 100 invented cattle and 6 groups. | F10 |
 | 3 | Search for **17**, then for **0017**. | 17 is an Angus heifer and 0017 a Bonsmara cow. Each has its own card. | F2 |
 | 4 | Open Group 1 on the Farm page and move it to another camp. Then give it another name. | It takes its 11 cattle along. The card of 0017 still says where it stood before. | F3 |
-| 5 | On Herd, tap **Add cattle** and type ten tags of your own. Also try 17 again, and 017. | Ten new cattle. 17 is refused, and 017 warns that 17 and 0017 are there too. | F4 |
+| 5 | On Herd, tap **Add cattle**, then **Type the tags** in the newer file, and type ten tags of your own. Also try 17 again, and 017. | Ten new cattle. 17 is refused, and 017 warns that 17 and 0017 are there too. | F4 |
 | 6 | Put those ten in Group 2. | The ones without a group go down by ten. | F4 |
 | 7 | Start a session with the renamed group, **Weigh** and **Vaccinate**, with **Sample Vaccine**. | It says how many cattle before you start. | F5 |
 | 8 | Weigh 0017 at **348.5**. Tap Save twice, as fast as you can. | The button said **Save 348.5 kg for 0017**. One weight is saved, and no dose. | F5 |
@@ -57,6 +59,25 @@ Phone **B** is the second one. Start with the file and an account with another n
 | 22 | Start a session on A and weigh two animals. Open that session on B. | B can look and can't record. | F15 |
 | 23 | On B, tap **Take over**, with the app open on A. | A stops recording in it. B goes on with both weights there. | F15 |
 | 24 | On A, take the other person off the farm. | B loses the farm once it has signal. What that person recorded stays on A. | F12 |
+
+## The other fifteen jobs
+
+Only for the newer file. **Do steps 25 to 35 on phone A straight after step 3,** before anything else changes the sample farm. Do step 36 after step 23, while both phones still share the farm. After every step, look at the button before you tap it: it must name the right animal or number of cattle.
+
+| | Do this | This must happen | Check |
+| --- | --- | --- | --- |
+| 25 | Start a session with Group 2 and tick all seven jobs. Choose the two bottles. | **Start with 5 cattle**. The table slides sideways, and the tag stays in view. | F16 |
+| 26 | Open 0042. Type **293**, then choose the ear tag, condition, pregnancy and inspection. Tap Save twice, fast. | The button says **Save 293 kg for 0042**, with the choices below it. Everything is saved once, and no dose. | F16 |
+| 27 | Give 0042 the dewormer and the vaccine. Open 44, a steer. | Each dose asks on its own. 44 is not asked about pregnancy. | F16 |
+| 28 | Finish the session, and make the Excel, the Word file and the print. | All three show the choices. The page lies on its side. | F16 |
+| 29 | On Work, tap 0203 under Needs attention and answer the check. | It goes off the list. | F17 |
+| 30 | Open 0017 and tap **Treat**. Choose Lame and Sample LA, and type **60** ml. | The app asks to type it again. Go back, use the dose it offers, and save. The card shows until when 0017 can't be slaughtered. | F17 |
+| 31 | Give 0014 a new tag, 140. Mark 0104 as missing. Record that 0034 died, and tap **Undo** straight after it. | 140 has the whole history of 0014. 0104 stands under Needs attention. 0034 is back. | F17 |
+| 32 | On Work, tap **Birth**, for 0301. Then **Buy cattle**, two heifers. | The calf is in Group 6 and its card says who the mother is. The herd has three more. | F18 |
+| 33 | Tap **Sell cattle**. Choose 0017 and an abattoir. Then go back without saving. | It warns about the slaughter date, and 0017 can't be sold without a tick. | F18 |
+| 34 | **Dip** Group 3, and leave one out. | The button counts one less. That one has no slaughter date. | F19 |
+| 35 | **Count** Group 3 and stop one short. Find who is missing. | It says 1 short only after you save. Nobody is missing before you say yes. | F19 |
+| 36 | Flight mode on both phones. On B, treat an animal. On A, sell the same one. Then switch flight mode off. | Both phones say it was sold, and its history shows the treatment too. | F20 |
 
 **Two things that are meant to be so.** One person who signs in on two phones counts as one, so both phones can record in the same session. And a phone that is switched off can't give its session up, so the other one waits.
 
