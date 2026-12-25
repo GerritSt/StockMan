@@ -40,12 +40,13 @@ class ListWeight {
   /// The same for the same cell of the same list.
   String get id => '$sheet:$row:$column';
 
-  ListWeight of(String animal) => ListWeight(
+  ListWeight of(String animal, {String? tag}) => ListWeight(
     sheet: sheet,
     row: row,
     column: column,
     heading: heading,
     text: text,
+    tag: tag ?? this.tag,
     animal: animal,
     grams: grams,
     on: on,

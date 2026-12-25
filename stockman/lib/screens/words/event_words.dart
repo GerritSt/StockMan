@@ -3,6 +3,8 @@ import '../../farm/cattle.dart';
 import '../../farm/details.dart';
 import '../../farm/farm.dart';
 import '../../farm/in_and_out.dart';
+import '../../farm/list/loads.dart';
+import '../../farm/list/old_weights.dart';
 import '../../farm/record.dart';
 import '../../farm/undo.dart';
 import '../../farm/weaning.dart';
@@ -96,6 +98,13 @@ import 'vet_words.dart';
       ],
     ),
     'weaned' => _weaning(farm, record, animal),
+    oldWeights => _oldWeight(farm, record, animal),
+    // The animals say it themselves, each on the day of its weighing.
+    weightsLoaded => (
+      here || weightsIn(record) == 0 ? '' : '${oldWeightsWords(weightsIn(record))} loaded',
+      ['From ${farm.fileOf(record)}, weighed on ${daysIn(record) == 1 ? '1 day' : '${daysIn(record)} days'}'],
+    ),
+    oldWeightWrong => (here ? '' : '${who}has a wrong old weight', [?record.reason]),
     'counted' => (
       '${_list(_groups(farm, record.about))} counted',
       [countWords(data['counted']! as int, data['expected']! as int)],
@@ -109,7 +118,16 @@ const _ofTheVet = {'vet-visited', 'vet-report-added'};
 
 const _kinds = {
   'treated', 'check-answered', 'missing', 'found', 'reminder-set', 'attention-done', 'died', 'sold', //
-  'returned', 'bought', 'born', 'dipped', 'counted', 'details-fixed', 'weaned',
+  'returned',
+  'bought',
+  'born',
+  'dipped',
+  'counted',
+  'details-fixed',
+  'weaned',
+  oldWeights,
+  weightsLoaded,
+  oldWeightWrong,
 };
 
 (String, List<String>) _fixed(Farm farm, Data data, {required bool here, required String who}) {
@@ -144,6 +162,17 @@ const _kinds = {
   final kind = record.changes.where((one) => own.contains(one.of) && one.what == What.kind).firstOrNull?.to;
   final weight = own.map((one) => weightWhenWeaned(record, one)).nonNulls.firstOrNull;
   return ('weaned', [kg(weight), if (kind != null) 'Now a $kind', where]);
+}
+
+/// Nobody knows who weighed it, so it says where the weight comes from.
+(String, List<String>) _oldWeight(Farm farm, Record record, String? animal) {
+  if (animal == null) return ('', const []);
+  final grams = [
+    animal,
+    ...farm.twins(animal),
+  ].map((one) => weightFromList(record, one)).nonNulls.firstOrNull;
+  if (grams == null) return ('', const []);
+  return ('weighed', ['${numberWords(grams / 1000)} kg', 'From your list, ${farm.fileOf(record)}']);
 }
 
 (String, List<String>) _birth(Farm farm, Record record, String? animal) {

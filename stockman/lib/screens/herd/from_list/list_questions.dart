@@ -13,13 +13,23 @@ import '../../look/popup.dart';
 import '../../words/count_words.dart';
 import '../../words/list_words.dart';
 import '../../words/problem_words.dart';
+import 'weight_questions.dart';
 
 /// One question about some rows of a list, with the answer when there is one.
 class QuestionAboutRows extends StatelessWidget {
-  const QuestionAboutRows(this.question, {super.key, this.answer, required this.onAnswer});
+  const QuestionAboutRows(
+    this.question, {
+    super.key,
+    this.answer,
+    this.monthFirst = false,
+    required this.onAnswer,
+  });
 
   final ListQuestion question;
   final String? answer;
+
+  /// How the dates of this list are read.
+  final bool monthFirst;
 
   /// Keeps the answer. When that fails, the sheet stays open and says why.
   final Future<void> Function(String answer) onAnswer;
@@ -28,7 +38,11 @@ class QuestionAboutRows extends StatelessWidget {
   Widget build(BuildContext context) => ListTile(
     contentPadding: const EdgeInsets.fromLTRB(Look.side, 4, 8, 4),
     title: Text(questionTitle(question)),
-    subtitle: Text(questionLine(question), maxLines: 2, overflow: TextOverflow.ellipsis),
+    subtitle: Text(
+      questionLine(question, today: FarmScope.of(context).book.today, monthFirst: monthFirst),
+      maxLines: 3,
+      overflow: TextOverflow.ellipsis,
+    ),
     trailing: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -42,16 +56,17 @@ class QuestionAboutRows extends StatelessWidget {
     onTap: () => showSheet<void>(
       context,
       title: questionTitle(question),
-      builder: (_) => _Answers(question, given: answer, onAnswer: onAnswer),
+      builder: (_) => _Answers(question, given: answer, monthFirst: monthFirst, onAnswer: onAnswer),
     ),
   );
 }
 
 class _Answers extends StatefulWidget {
-  const _Answers(this.question, {this.given, required this.onAnswer});
+  const _Answers(this.question, {this.given, required this.monthFirst, required this.onAnswer});
 
   final ListQuestion question;
   final String? given;
+  final bool monthFirst;
   final Future<void> Function(String answer) onAnswer;
 
   @override
@@ -62,13 +77,21 @@ class _AnswersState extends State<_Answers> {
   bool _busy = false;
   String? _problem;
 
-  Future<void> _pick(String answer) async {
+  /// Without an [answer] the farmer first picks a day.
+  Future<void> _pick(String? answer) async {
     // Two quick taps answer once.
     if (_busy) return;
     _busy = true;
     try {
-      await widget.onAnswer(answer);
-      if (mounted) Navigator.of(context).pop();
+      final says =
+          answer ??
+          (await pickWeighDay(
+            context,
+            widget.question.weights.first.heading,
+            monthFirst: widget.monthFirst,
+          ))?.text;
+      if (says != null) await widget.onAnswer(says);
+      if (mounted && says != null) Navigator.of(context).pop();
     } catch (problem) {
       if (mounted) setState(() => _problem = problemWords(problem));
     }
@@ -77,7 +100,7 @@ class _AnswersState extends State<_Answers> {
 
   @override
   Widget build(BuildContext context) {
-    final question = widget.question;
+    final question = widget.question, today = FarmScope.of(context).book.today;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 8,
@@ -92,8 +115,19 @@ class _AnswersState extends State<_Answers> {
               if (question.rows.length > 24) Text('and ${question.rows.length - 24} more'),
             ],
           ),
-        for (final (:says, :title, :line) in answersTo(question))
-          PickBox(title, line: line, picked: says == widget.given, onTap: () => _pick(says)),
+        if (question.isAboutWeights)
+          Text(
+            questionLine(question, today: today, monthFirst: widget.monthFirst),
+            style: Look.small,
+          ),
+        if (question.around.length > 1) WeightsAround(question.around),
+        for (final (:says, :title, :line) in answersTo(question, today: today, monthFirst: widget.monthFirst))
+          PickBox(
+            title,
+            line: line,
+            picked: widget.given != null && says == widget.given,
+            onTap: () => _pick(says),
+          ),
         TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close')),
       ],
     );
@@ -148,14 +182,15 @@ class ListQuestionsPage extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(Look.side, 14, Look.side, 8),
             child: Text(
-              open.isEmpty ? 'Every question is answered' : 'These rows wait until you answer',
+              open.isEmpty ? 'Every question is answered' : 'These wait until you answer',
               style: Look.small,
             ),
           ),
           for (final question in open)
             QuestionAboutRows(
               question,
-              onAnswer: (answer) => _answer(context, load!, question, answer, last: open.length == 1),
+              monthFirst: load!.plan.monthFirst,
+              onAnswer: (answer) => _answer(context, load, question, answer, last: open.length == 1),
             ),
         ],
       ),
@@ -172,7 +207,17 @@ class ListQuestionsPage extends StatelessWidget {
     final say = ScaffoldMessenger.of(context), pages = Navigator.of(context), page = ModalRoute.of(context);
     final added = await FarmScope.of(context).book.answerList(load.id, question, answer);
     say.showSnackBar(
-      SnackBar(content: Text(added == 0 ? 'Left out of the herd' : '${cattleWords(added)} added')),
+      SnackBar(
+        content: Text(
+          added.cattle + added.weights > 0
+              ? '${broughtWords(added.cattle, added.weights)} added'
+              : answer == Says.note
+              ? 'Kept as a note'
+              : question.isAboutWeights
+              ? 'Left out'
+              : 'Left out of the herd',
+        ),
+      ),
     );
     // With nothing left to answer the page has nothing to show. The sheet above it closes by itself.
     if (last && page != null && page.isActive) pages.removeRoute(page);

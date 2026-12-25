@@ -4,6 +4,7 @@ import '../../../farm/farm.dart';
 import '../../../farm/groups.dart';
 import '../../../farm/jobs/brand.dart';
 import '../../../farm/list/list_animal.dart';
+import '../../../farm/list/old_weights.dart';
 import '../../../farm/list/loads.dart';
 import '../../../farm/people.dart';
 import '../../../farm/record.dart';
@@ -114,7 +115,8 @@ FileSheet _weights(Farm farm) {
           weight.record.on.text,
           weight.grams / 1000,
           weight.gained == null ? '' : weight.gained! / 1000,
-          farm.personName(weight.record.person),
+          // Nobody knows who weighed it then.
+          weight.record.kind == oldWeights ? 'From your list' : farm.personName(weight.record.person),
         ],
   ];
   return FileSheet(

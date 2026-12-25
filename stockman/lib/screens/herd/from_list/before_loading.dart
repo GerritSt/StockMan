@@ -6,7 +6,9 @@ import '../../../farm/list/list_animal.dart';
 import '../../../farm/list/list_check.dart';
 import '../../../farm/list/list_groups.dart';
 import '../../../farm/list/load_list.dart';
+import '../../../farm/list/weight_check.dart';
 import '../../../farm/people.dart';
+import '../../../farm/record.dart';
 import '../../farm_scope.dart';
 import '../../look/header.dart';
 import '../../look/look.dart';
@@ -26,13 +28,13 @@ class BeforeLoadingPage extends StatelessWidget {
 
   final ListDraft draft;
 
-  Future<void> _load(BuildContext context, List<ListAnimal> rows, int cattle) async {
+  Future<void> _load(BuildContext context, List<ListAnimal> rows, String brought) async {
     final say = ScaffoldMessenger.of(context), pages = Navigator.of(context);
     await FarmScope.of(
       context,
     ).book.loadList(rows, file: draft.list.name, plan: draft.plan, answers: draft.answers);
     pages.popUntil((page) => page.isFirst);
-    say.showSnackBar(SnackBar(content: Text('${cattleWords(cattle)} loaded')));
+    say.showSnackBar(SnackBar(content: Text('$brought loaded')));
   }
 
   @override
@@ -40,21 +42,27 @@ class BeforeLoadingPage extends StatelessWidget {
     listenable: draft,
     builder: (context, _) {
       final scope = FarmScope.of(context), farm = scope.farm;
-      final rows = draft.rows(scope.book.today), check = ListCheck(farm, rows, answers: draft.answers);
+      final today = scope.book.today, check = draft.checkIn(farm, today), weights = check.weights;
       final ready = check.ready.length, waiting = check.waiting.length, open = check.unanswered.length;
+      final brought = broughtWords(ready, weights.ready.length);
+      final nothing = ready == 0 && weights.ready.isEmpty && weights.notes.isEmpty;
+      final weightsWait = weights.waiting.length + weights.withTheirRow.length;
       return Scaffold(
         appBar: const FarmHeader('Before you load'),
         body: ListView(
           padding: const EdgeInsets.only(bottom: 16),
           children: [
-            _Ready(check.ready),
+            _Ready(check),
             if (check.questions.isNotEmpty) PartHeading('To answer', number: open == 0 ? null : open),
             for (final question in check.questions)
               QuestionAboutRows(
                 question,
                 answer: draft.answers[question.key],
+                monthFirst: draft.monthFirst,
                 onAnswer: (answer) async => draft.answer(question.key, answer),
               ),
+            _Numbers('Old weights by day', weightsByDay(weights)),
+            _Numbers('Weights that stay out', weightsOutWords(weights)),
             _Numbers('Also read', alsoRead(farm, check)),
             _Numbers('Not in your list', notInList(check.ready)),
             if (notInList(check.ready).isNotEmpty)
@@ -68,13 +76,17 @@ class BeforeLoadingPage extends StatelessWidget {
           ],
         ),
         bottomNavigationBar: BottomButton(
-          line: ready > 0 && waiting > 0
+          line: nothing || waiting + weightsWait == 0
+              ? null
+              : weightsWait == 0
               ? '$waiting ${waiting == 1 ? 'row waits' : 'rows wait'} until you answer'
-              : null,
+              : '${[if (waiting > 0) waiting == 1 ? '1 row' : '$waiting rows', oldWeightsWords(weightsWait)].join(' and ')} ${waiting + weightsWait == 1 ? 'waits' : 'wait'} until you answer',
           SaveButton(
-            ready == 0 ? 'Nothing to load' : 'Load ${cattleWords(ready)}',
+            nothing ? 'Nothing to load' : (brought == '0 cattle' ? 'Load the notes' : 'Load $brought'),
             whileBusy: 'Loading',
-            onSave: ready == 0 || !scope.can(Act.changeHerd) ? null : () => _load(context, rows, ready),
+            onSave: nothing || !scope.can(Act.changeHerd)
+                ? null
+                : () => _load(context, draft.rows(today), brought),
           ),
         ),
       );
@@ -82,27 +94,49 @@ class BeforeLoadingPage extends StatelessWidget {
   );
 }
 
-/// How many cattle are ready, and what they are.
+/// How many cattle and old weights are ready, and what the cattle are.
 class _Ready extends StatelessWidget {
-  const _Ready(this.rows);
+  const _Ready(this.check);
 
-  final List<ListAnimal> rows;
+  final ListCheck check;
 
   @override
   Widget build(BuildContext context) {
+    final rows = check.ready, weights = check.weights.ready.length;
     final kinds = {
       for (final kind in [...animalKinds, '']) kind: rows.where((row) => row.kind == kind).length,
     }..removeWhere((_, n) => n == 0);
+    Widget number(int n, String words) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('$n', style: Look.heading.copyWith(fontSize: 46, height: 1)),
+        Text(words, style: Look.strong.copyWith(fontSize: 19)),
+      ],
+    );
+    final onlyWeights = rows.isEmpty && check.inHerd.isNotEmpty;
     return Padding(
       padding: const EdgeInsets.fromLTRB(Look.side, 18, Look.side, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('${rows.length}', style: Look.heading.copyWith(fontSize: 46, height: 1)),
-          Text(
-            rows.length == 1 ? 'animal is ready' : 'cattle are ready',
-            style: Look.strong.copyWith(fontSize: 19),
-          ),
+          if (weights == 0)
+            number(rows.length, rows.length == 1 ? 'animal is ready' : 'cattle are ready')
+          else
+            Wrap(
+              spacing: 40,
+              runSpacing: 14,
+              children: [
+                number(rows.length, onlyWeights ? 'new cattle' : (rows.length == 1 ? 'animal' : 'cattle')),
+                number(weights, weights == 1 ? 'old weight' : 'old weights'),
+              ],
+            ),
+          if (weights > 0 && onlyWeights) ...[
+            const SizedBox(height: 10),
+            Text(
+              'These cattle are in the herd already, so only their old weights come in.',
+              style: Look.small,
+            ),
+          ],
           const SizedBox(height: 14),
           Row(
             children: [
@@ -156,6 +190,33 @@ class _Numbers extends StatelessWidget {
         );
 }
 
+/// How many old weights load for each day, the last day first, with what they were on average. A column that got
+/// a wrong day stands out there.
+List<(String, String)> weightsByDay(WeightCheck weights) {
+  final byDay = <Day, List<int>>{};
+  for (final (animal: _, :on, :grams, weight: _) in weights.ready) {
+    (byDay[on] ??= []).add(grams);
+  }
+  final days = byDay.keys.toList()..sort((a, b) => b.text.compareTo(a.text));
+  String average(List<int> grams) => '${(grams.reduce((a, b) => a + b) / grams.length / 1000).round()} kg';
+  return [
+    for (final day in days.take(_daysShown))
+      (
+        bornWords(day),
+        byDay[day]!.length == 1
+            ? '1, ${average(byDay[day]!)}'
+            : '${byDay[day]!.length}, on average ${average(byDay[day]!)}',
+      ),
+    if (days.length > _daysShown)
+      (
+        '${days.length - _daysShown} earlier days',
+        '${[for (final day in days.skip(_daysShown)) byDay[day]!.length].reduce((a, b) => a + b)}',
+      ),
+  ];
+}
+
+const _daysShown = 8;
+
 /// What else was in the list: what comes along, what is kept in the farmer's own words, and which rows stay
 /// out and why. Every row of the list is in one of these numbers, so nothing disappears without a word.
 List<(String, String)> alsoRead(Farm farm, ListCheck check) {
@@ -173,7 +234,6 @@ List<(String, String)> alsoRead(Farm farm, ListCheck check) {
   int count(bool Function(ListAnimal row) test) => ready.where(test).length;
   return [
     for (final (name, n) in [
-      ('Weights, for later', count((row) => row.weights > 0)),
       ('With a mother', count((row) => row.mother.isNotEmpty)),
       for (final MapEntry(key: name, value: n) in groups.entries)
         (

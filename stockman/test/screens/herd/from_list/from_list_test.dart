@@ -21,6 +21,17 @@ void main() {
   };
 
   Future<void> tap(WidgetTester tester, String words) => tapOn(tester, find.text(words).last);
+
+  /// Taps the name above a column. The tags stay in view, so a column that is just in view stands behind them.
+  Future<void> tapName(WidgetTester tester, String words) async {
+    await tester.ensureVisible(find.text(words).last);
+    await tester.pumpAndSettle();
+    await tester.drag(find.text(words).last, const Offset(160, 0), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(words).last);
+    await tester.pumpAndSettle();
+  }
+
   FilledButton bottom(WidgetTester tester, String words) =>
       tester.widget<FilledButton>(find.widgetWithText(FilledButton, words));
 
@@ -66,9 +77,12 @@ void main() {
       await tester.enterText(find.byType(TextField), 'Dipped');
       await tester.pumpAndSettle();
       await tap(tester, 'Use this name');
-      expect(find.text('Every column has a name'), findsOneWidget);
+      // The heading of the weights is Gewig 12/11, and the app doesn't fill in the year.
+      expect(find.text('When was Gewig 12/11 weighed?'), findsOneWidget);
+      await tap(tester, '12 Nov 2026');
+      expect(find.text('Everything has an answer'), findsOneWidget);
       await picture('columns-done');
-      await tap(tester, 'Cow, bull or calf');
+      await tapName(tester, 'Cow, bull or calf');
       await picture('field');
       await tap(tester, 'Cancel');
       await tap(tester, 'The columns are right');
@@ -86,12 +100,12 @@ void main() {
       await tester.drag(find.byType(ListView).last, const Offset(0, -380));
       await tester.pumpAndSettle();
       await picture('also-read');
-      await tap(tester, 'Load 92 cattle');
+      await tap(tester, 'Load 92 cattle and 64 old weights');
 
       // Two calves without a tag can wait.
       final book = bookOf(tester);
       expect(book.farm.cattle, hasLength(92));
-      expect(find.text('92 cattle loaded'), findsWidgets);
+      expect(find.text('92 cattle and 64 old weights loaded'), findsWidgets);
       await tester.pump(const Duration(seconds: 5));
       await tester.pumpAndSettle();
       await tap(tester, 'Work');
@@ -120,7 +134,8 @@ void main() {
     await tester.enterText(find.byType(TextField), 'Dipped');
     await tester.pumpAndSettle();
     await tap(tester, 'Use this name');
-    await tap(tester, 'The columns are right');
+    // The day of the weights can wait.
+    await tap(tester, 'Go on, 1 can wait');
     await tap(tester, 'Load 90 cattle');
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();

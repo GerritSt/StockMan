@@ -46,22 +46,22 @@ extension OldWeights on Farm {
         if (one.kind == oldWeightWrong && one.corrects == null && !wasTakenBack(one))
           (one.data[_of], one.about.single): one,
     };
-  })[(original(record).id, animal)];
+  })[(original(record).id, _idIn(record, animal))];
+
+  /// Two phones may have added the same animal. Its weight stands under one of the two IDs.
+  String _idIn(Record record, String animal) =>
+      twins(animal).firstWhere((one) => weightFromList(original(record), one) != null, orElse: () => animal);
 }
 
 extension OldWeightActions on FarmBook {
   /// Takes one old weight back that was wrong in the list. The others of that day stay.
-  Future<Record> takeBackOldWeight(Record record, String animal, {required String reason}) =>
-      save(Act.changeHerd, (farm) {
-        if (reason.trim().isEmpty) throw FarmProblem.empty;
-        if (farm.wasTakenBack(record) || farm.oldWeightIn(record, animal) == null) {
-          throw FarmProblem.alreadyDone;
-        }
-        return Entry(
-          oldWeightWrong,
-          about: [animal],
-          data: {_of: farm.original(record).id},
-          reason: reason.trim(),
-        );
-      });
+  Future<Record> takeBackOldWeight(Record record, String animal, {required String reason}) => save(
+    Act.changeHerd,
+    (farm) {
+      if (reason.trim().isEmpty) throw FarmProblem.empty;
+      final id = farm._idIn(record, animal);
+      if (farm.wasTakenBack(record) || farm.oldWeightIn(record, id) == null) throw FarmProblem.alreadyDone;
+      return Entry(oldWeightWrong, about: [id], data: {_of: farm.original(record).id}, reason: reason.trim());
+    },
+  );
 }

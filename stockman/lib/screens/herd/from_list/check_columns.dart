@@ -1,17 +1,22 @@
 import 'package:flutter/material.dart';
 
+import '../../../farm/list/list_check.dart';
 import '../../../farm/list/list_table.dart';
+import '../../farm_scope.dart';
 import '../../look/choices.dart';
 import '../../look/header.dart';
 import '../../look/look.dart';
+import '../../look/word_button.dart';
 import '../../words/list_words.dart';
 import 'before_loading.dart';
 import 'list_draft.dart';
 import 'name_column.dart';
 import 'pick_sheets.dart';
 import 'sheet_table.dart';
+import 'weight_questions.dart';
 
-/// The farmer's own sheet with the app's names on top. It asks about one column at a time.
+/// The farmer's own sheet with the app's names on top. It asks one thing at a time: first what a column is, and
+/// then what is not clear about the old weights, each where it stands on the sheet.
 Future<void> openCheckColumns(BuildContext context, ListDraft draft) =>
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => CheckColumnsPage(draft)));
 
@@ -34,7 +39,10 @@ class CheckColumnsPage extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: draft,
     builder: (context, _) {
+      final scope = FarmScope.of(context), check = draft.checkIn(scope.farm, scope.book.today);
       final open = draft.table.columns.where(draft.isOpen).length;
+      // A question about weights can wait until after loading. What a column is can't.
+      final canWait = draft.weightQuestions(check).where((one) => !draft.answers.containsKey(one.key)).length;
       return Scaffold(
         appBar: const FarmHeader('Check the columns'),
         body: LayoutBuilder(
@@ -44,20 +52,28 @@ class CheckColumnsPage extends StatelessWidget {
               // On a small phone with large letters the question scrolls, so that the sheet stays in view.
               ConstrainedBox(
                 constraints: BoxConstraints(maxHeight: space.maxHeight * 0.62),
-                child: SingleChildScrollView(child: _Question(draft)),
+                child: _Strip(
+                  // The next question starts at its top again.
+                  key: ValueKey(draft.question?.key ?? draft.weightQuestion(check)?.key),
+                  child: _Question(draft, check),
+                ),
               ),
               Expanded(
-                child: SheetTable(draft, onColumn: (column) => openNameColumn(context, draft, column)),
+                child: SheetTable(draft, check, onColumn: (column) => openNameColumn(context, draft, column)),
               ),
+              if (draft.sheetNames.length > 1) _Sheets(draft, check),
             ],
           ),
         ),
         bottomNavigationBar: BottomButton(
           FilledButton(
             onPressed: open == 0 ? () => _goOn(context) : null,
-            child: Text(
-              open == 0 ? 'The columns are right' : '$open ${open == 1 ? 'column' : 'columns'} to answer',
-            ),
+            child: Text(switch ((open, canWait)) {
+              (0, 0) => 'The columns are right',
+              (0, final n) => 'Go on, $n can wait',
+              (1, _) => '1 column to answer',
+              (final n, _) => '$n columns to answer',
+            }),
           ),
         ),
       );
@@ -65,26 +81,62 @@ class CheckColumnsPage extends StatelessWidget {
   );
 }
 
-/// The question about one column, with the likely answers. When there is none left, it says so.
+/// Scrolls when the question doesn't fit. The bar at the side then says that there is more.
+class _Strip extends StatefulWidget {
+  const _Strip({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<_Strip> createState() => _StripState();
+}
+
+class _StripState extends State<_Strip> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scrollbar(
+    controller: _scroll,
+    thumbVisibility: true,
+    child: SingleChildScrollView(controller: _scroll, child: widget.child),
+  );
+}
+
+/// The question that stands above the sheet, with its answers. When there is none left, it says so.
 class _Question extends StatelessWidget {
-  const _Question(this.draft);
+  const _Question(this.draft, this.check);
 
   final ListDraft draft;
+  final ListCheck check;
 
   @override
   Widget build(BuildContext context) {
-    final column = draft.question;
+    final column = draft.question, asked = draft.asked;
+    final weights = draft.weightQuestions(check), now = draft.weightQuestion(check);
+    // The weights are only clear once every column has a name.
+    final all = asked.length + (column == null ? weights.length : 0);
+    String place(int at) => all == 1 ? 'One question' : 'Question ${at + 1} of $all';
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
       decoration: BoxDecoration(
-        color: column == null ? Look.tint : Look.warningTint,
+        color: column == null && now == null ? Look.tint : Look.warningTint,
         border: const Border(bottom: BorderSide(color: Look.line)),
       ),
-      child: column == null ? _done : _ask(context, column),
+      child: switch ((column, now)) {
+        (final column?, _) => _ask(context, column, place(asked.indexOf(column))),
+        (_, final now?) => WeightQuestion(draft, now, place: place(asked.length + weights.indexOf(now))),
+        _ => _done(weights.isNotEmpty),
+      },
     );
   }
 
-  Widget get _done => Row(
+  Widget _done(bool hadWeights) => Row(
     children: [
       const Icon(Icons.check_circle, color: Look.done, size: 32),
       const SizedBox(width: 12),
@@ -92,7 +144,7 @@ class _Question extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Every column has a name', style: Look.heading),
+            Text(hadWeights ? 'Everything has an answer' : 'Every column has a name', style: Look.heading),
             const Text('The green line shows how StockMan reads your sheet. Tap a name to change it.'),
           ],
         ),
@@ -100,19 +152,16 @@ class _Question extends StatelessWidget {
     ],
   );
 
-  Widget _ask(BuildContext context, ListColumn column) {
-    final asked = draft.asked, some = draft.table.valuesIn(column).toSet().take(4).join(', ');
+  Widget _ask(BuildContext context, ListColumn column, String place) {
+    final some = draft.table.valuesIn(column).toSet().take(4).join(', ');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          asked.length == 1 ? 'One question' : 'Question ${asked.indexOf(column) + 1} of ${asked.length}',
-          style: Look.small,
-        ),
+        Text(place, style: Look.small),
         Text(
           column.heading.isEmpty
               ? 'What is in the column without a name?'
-              : 'What is in the column ${column.heading}?',
+              : 'What is in the column ${headingWords(column)}?',
           style: Look.sheetTitle.copyWith(fontSize: 21),
         ),
         const SizedBox(height: 2),
@@ -128,9 +177,9 @@ class _Question extends StatelessWidget {
           gap: 5,
           children: [
             for (final use in draft.likelyFor(column))
-              _Answer(useWords(use), onTap: () => draft.setUse(column, use)),
-            _Answer('Give it my own name', onTap: () => openOwnName(context, draft, column)),
-            _Answer('Something else', onTap: () => openNameColumn(context, draft, column)),
+              AnswerButton(useWords(use), onTap: () => draft.setUse(column, use)),
+            AnswerButton('Give it my own name', onTap: () => openOwnName(context, draft, column)),
+            AnswerButton('Something else', onTap: () => openNameColumn(context, draft, column)),
           ],
         ),
       ],
@@ -138,19 +187,42 @@ class _Question extends StatelessWidget {
   }
 }
 
-class _Answer extends StatelessWidget {
-  const _Answer(this.words, {required this.onTap});
+/// The sheets of the file at the bottom, as in Excel.
+class _Sheets extends StatelessWidget {
+  const _Sheets(this.draft, this.check);
 
-  final String words;
-  final VoidCallback onTap;
+  final ListDraft draft;
+  final ListCheck check;
 
   @override
-  Widget build(BuildContext context) => OutlinedButton(
-    onPressed: onTap,
-    style: OutlinedButton.styleFrom(
-      backgroundColor: Look.background,
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-    ),
-    child: Text(words),
-  );
+  Widget build(BuildContext context) {
+    final shown = draft.shownSheet(check);
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        color: Look.tint,
+        border: Border(top: BorderSide(color: Look.line)),
+      ),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 6),
+        child: Row(
+          children: [
+            for (final name in draft.sheetNames)
+              Semantics(
+                selected: name == shown,
+                child: name == shown
+                    ? Container(
+                        constraints: const BoxConstraints(minHeight: 48),
+                        alignment: Alignment.center,
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        color: Look.background,
+                        child: Text(name, style: Look.heading.copyWith(color: Look.main)),
+                      )
+                    : WordButton(name, onPressed: () => draft.openSheet(name)),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
 }

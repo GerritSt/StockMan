@@ -49,7 +49,7 @@ class _HistorySectionState extends State<HistorySection> {
   /// A result of a session is put right there, and the line shows the way.
   bool _canFix(AnimalEvent event) {
     final book = FarmScope.of(context).book;
-    if (!book.farm.has(widget.animal.id)) return false;
+    if (!book.farm.has(widget.animal.id) || event.undone != null) return false;
     return jobOf(event.record.kind) != null ? event.record.session != null : book.mayTakeBack(event.record);
   }
 
@@ -110,7 +110,7 @@ class _HistorySectionState extends State<HistorySection> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SizedBox(
-                      width: 92,
+                      width: 100,
                       child: Text(
                         dayWords(event.on, today: FarmScope.of(context).book.today),
                         style: Look.plain.copyWith(color: Look.quiet),

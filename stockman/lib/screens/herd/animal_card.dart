@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/attention.dart';
 import '../../farm/cattle.dart';
 import '../../farm/in_and_out.dart';
+import '../../farm/list/old_weights.dart';
 import '../../farm/people.dart';
 import '../../farm/record.dart';
 import '../../farm/undo.dart';
@@ -166,11 +167,18 @@ class _AnimalCardState extends State<_AnimalCard> {
             animal,
             inSession: widget.inSession,
             onOpen: _forget,
-            onFixed: (record, said) => _stays(said, () => book.putBack(record)),
+            onFixed: (record, said) => _stays(said, () => _putRight(record)),
           ),
         ],
       ),
     );
+  }
+
+  /// What was taken back a moment ago counts again.
+  Future<void> _putRight(Record record) async {
+    final book = FarmScope.of(context).book;
+    final wrong = book.farm.oldWeightFoundWrong(record, widget.animalId);
+    wrong == null ? await book.putBack(record) : await book.undo(wrong);
   }
 
   Widget _form(AnimalJob job, OnCard card) => switch (job) {

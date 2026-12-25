@@ -64,7 +64,14 @@ class ListLoad {
   List<ListWeight> get waitingWeights => [
     for (final record in records)
       for (final weight in (record.data[listPart]! as Data)['waitingWeights'] as List? ?? const [])
-        ListWeight.fromData(weight as Data),
+        switch (ListWeight.fromData(weight as Data)) {
+          // Its tag can be another one by now.
+          final one when one.animal != null => one.of(
+            one.animal!,
+            tag: _farm.now(one.animal!, What.tag) as String? ?? '',
+          ),
+          final one => one,
+        },
   ];
 
   /// The groups that this load made.

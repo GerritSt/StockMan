@@ -3,6 +3,7 @@ import '../../farm/farm.dart';
 import '../../farm/groups.dart';
 import '../../farm/in_and_out.dart';
 import '../../farm/list/loads.dart';
+import '../../farm/list/old_weights.dart';
 import '../../farm/news.dart';
 import '../../farm/people.dart';
 import '../../farm/record.dart';
@@ -26,6 +27,7 @@ String changesWords(Farm farm, List<Done> work) {
   if (done.session != null) return _sessionWords(farm, farm.session(done.session!));
   final record = done.record, first = farm.original(record);
   if (record.corrects == null) return recordWords(farm, record, today);
+  if (first.kind == weightsLoaded) return ('${recordWords(farm, first, today).$1}, taken back', '');
   if (first.kind == 'cattle-added') return ('${_cattle(first)} taken back', 'Added by mistake');
   final counts = record.data.isNotEmpty || record.changes.isNotEmpty;
   return (

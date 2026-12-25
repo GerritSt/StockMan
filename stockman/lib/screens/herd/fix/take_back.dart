@@ -4,6 +4,7 @@ import '../../../farm/cattle.dart';
 import '../../../farm/checks.dart';
 import '../../../farm/farm.dart';
 import '../../../farm/jobs/all_jobs.dart';
+import '../../../farm/list/old_weights.dart';
 import '../../../farm/problems.dart';
 import '../../../farm/record.dart';
 import '../../../farm/undo.dart';
@@ -76,7 +77,9 @@ class _TakeBackState extends State<TakeBack> {
         ),
       ];
     }
-    final many = _cattleIn(farm), moves = record.kind == 'treated' && _reason == wrongAnimal;
+    // An old weight goes for this animal only, though the others of that day stand in the same record.
+    final many = record.kind == oldWeights ? 1 : _cattleIn(farm),
+        moves = record.kind == 'treated' && _reason == wrongAnimal;
     return [
       Text('What is wrong?', style: Look.small),
       Choices<String>(
@@ -117,7 +120,10 @@ class _TakeBackState extends State<TakeBack> {
   );
 
   Future<void> _takeBack() async {
-    await FarmScope.of(context).book.takeBackLater(widget.record, reason: _reason!);
+    final book = FarmScope.of(context).book, record = widget.record;
+    record.kind == oldWeights
+        ? await book.takeBackOldWeight(record, widget.animal.id, reason: _reason!)
+        : await book.takeBackLater(record, reason: _reason!);
     if (mounted) widget.onDone('It is taken back');
   }
 

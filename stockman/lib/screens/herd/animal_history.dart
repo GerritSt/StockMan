@@ -7,6 +7,7 @@ import '../../farm/jobs/brand.dart';
 import '../../farm/jobs/job.dart';
 import '../../farm/jobs/dose.dart';
 import '../../farm/list/loads.dart';
+import '../../farm/list/old_weights.dart';
 import '../../farm/people.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
@@ -37,13 +38,13 @@ List<AnimalEvent> historyOf(Farm farm, String animal, Day today) {
     final told = toldOf(farm, record, animal, today);
     if (told == null) continue;
     final (title, lines) = told;
-    final undone = undoneWords(farm, record);
+    final undone = undoneWords(farm, record, animal: animal);
     final event = (
       on: record.on,
       title: title,
       lines: [
         ...lines,
-        ?whoWords(farm, whoWrote(farm, record), today: today),
+        if (record.kind != oldWeights) ?whoWords(farm, whoWrote(farm, record), today: today),
       ],
       record: record,
       undone: undone,
@@ -68,9 +69,13 @@ Record whoWrote(Farm farm, Record record) => farm.movedFrom(record)?.first ?? re
 
 /// Undone, Taken back by Anna, wrong animal, or Moved to 17, wrong animal. Null when it counts, and for a job
 /// at the crush, which says so itself.
-String? undoneWords(Farm farm, Record record) {
-  if (jobOf(record.kind) != null || !farm.wasTakenBack(record)) return null;
-  final back = farm.latest(record), reason = back.reason?.toLowerCase();
+///
+/// Old weights stand in one record for many cattle, so one of them can be wrong for this [animal] alone.
+String? undoneWords(Farm farm, Record record, {String? animal}) {
+  if (jobOf(record.kind) != null) return null;
+  final wrong = animal == null ? null : farm.oldWeightFoundWrong(record, animal);
+  if (!farm.wasTakenBack(record) && wrong == null) return null;
+  final back = wrong ?? farm.latest(record), reason = back.reason?.toLowerCase();
   if (reason == null) return 'Undone';
   final moved = farm.movedTo(record),
       by = farm.people.length > 1 ? ' by ${farm.personName(back.person)}' : '';

@@ -3,16 +3,21 @@ import 'package:flutter/services.dart';
 
 import '../../../farm/list/list_table.dart';
 import '../../../farm/list/reading_plan.dart';
+import '../../../farm/list/weight_check.dart';
+import '../../farm_scope.dart';
 import '../../look/choices.dart';
 import '../../look/look.dart';
 import '../../look/popup.dart';
+import '../../look/word_button.dart';
 import '../../words/list_words.dart';
 import 'list_draft.dart';
+import 'sheet_table.dart';
+import 'weight_questions.dart';
 
 /// Everything that a column can be, to pick from.
 Future<void> openNameColumn(BuildContext context, ListDraft draft, ListColumn column) => showSheet(
   context,
-  title: column.heading.isEmpty ? 'What is this column?' : 'What is ${column.heading}?',
+  title: column.heading.isEmpty ? 'What is this column?' : 'What is ${headingWords(column)}?',
   builder: (sheet) {
     void pick(ColumnUse use) {
       draft.setUse(column, use);
@@ -29,6 +34,7 @@ Future<void> openNameColumn(BuildContext context, ListDraft draft, ListColumn co
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
+        if (now?.field == ListField.weight) _WeighedOn(draft, column),
         const SizedBox(height: 12),
         Choices<ColumnUse>(
           {
@@ -58,6 +64,39 @@ Future<void> openNameColumn(BuildContext context, ListDraft draft, ListColumn co
     );
   },
 );
+
+/// The day of a column with weights. The farmer can give it another one, also when the heading says one.
+class _WeighedOn extends StatelessWidget {
+  const _WeighedOn(this.draft, this.column);
+
+  final ListDraft draft;
+  final ListColumn column;
+
+  @override
+  Widget build(BuildContext context) {
+    final day = draft.dayOfColumn(column, FarmScope.of(context).book.today);
+    return Row(
+      children: [
+        Expanded(child: Text(day == null ? 'No day for the whole column' : 'Weighed on ${bornWords(day)}')),
+        WordButton(
+          day == null ? 'Pick a day' : 'Another day',
+          onPressed: () async {
+            final sheet = Navigator.of(context);
+            final picked = await pickWeighDay(
+              context,
+              column.heading,
+              monthFirst: draft.monthFirst,
+              now: day,
+            );
+            if (picked == null) return;
+            draft.answer(dayQuestion(column.key), picked.text);
+            sheet.pop();
+          },
+        ),
+      ],
+    );
+  }
+}
 
 /// Lets the farmer name a column that StockMan has no place for. It then stands on the animal under that name.
 Future<void> openOwnName(BuildContext context, ListDraft draft, ListColumn column) =>

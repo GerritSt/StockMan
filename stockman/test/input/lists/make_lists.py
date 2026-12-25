@@ -77,5 +77,38 @@ def english():
     (here / 'puntkomma.csv').write_bytes('\r\n'.join(small).encode('cp1252'))
 
 
+def weights():
+    """24 cattle with old weights in four columns, and a sheet with a row for each weighing. Six things in it
+    are not clear: a column with only a month, one without a day, two odd weights, two weights for 17 on one
+    day, and a tag that is not in the herd. It is the list of design round 27."""
+    tags = ('0011 0014 17 0017 0019 0021 0023 0027 0029 0033 0034 0042 0104 0105 0106 0107 0108 0109 0110 '
+            '0111 0112 0113 0114 0115').split()
+    book = Workbook()
+    herd = book.active
+    herd.title = 'Beeste'
+    herd.append(['Voorbeeldplaas, beeste 2026'])
+    herd.append(['Oormerk nr', 'Speengewig', 'Gewig 12/11/2025', 'Gewig Mrt 2026', 'Gewig 20/06/2026', 'Geslag',
+                 'Ras'])
+    for i, tag in enumerate(tags):
+        cow = i < 14 and tag != '17'
+        kg = (395 if cow else 285) + i * 37 % 60 + i % 5
+        last = {'0023': 3420, '0034': 43}.get(tag, kg + 31)
+        herd.append([tag, None if cow else 176 + i * 13 % 34, kg, 'siek' if tag == '0029' else kg + 14, last,
+                     'Koei' if cow else 'Vers', ['Bonsmara', 'Angus', 'Nguni'][i % 3]])
+    weighings = book.create_sheet('Weeg 2024')
+    weighings.append(['Nr', 'Datum', 'Kg'])
+    for day, less in [(date(2024, 8, 14), 62), (date(2024, 12, 3), 40)]:
+        for i, tag in enumerate(tags[:10]):
+            kg = (395 if i < 14 and tag != '17' else 285) + i * 37 % 60 + i % 5 - less
+            weighings.append([tag, day, 268 if tag == '17' and less == 62 else kg])
+        if less == 62:
+            weighings.append(['17', day, 286])
+        weighings.append(['0061', day, 352 if less == 62 else 371])
+    for row in weighings.iter_rows(min_row=2, min_col=2, max_col=2):
+        row[0].number_format = 'dd/mm/yyyy'
+    book.save(here / 'gewigte-2026.xlsx')
+
+
 afrikaans()
 english()
+weights()

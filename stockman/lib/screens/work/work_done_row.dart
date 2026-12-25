@@ -28,7 +28,9 @@ class WorkDoneRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), farm = scope.farm, today = scope.book.today;
-    final (title, lines) = eventWords(farm, work.record, today: today) ?? _told(farm);
+    final (title, lines) = work.load == null
+        ? eventWords(farm, work.record, today: today) ?? _told(farm)
+        : _told(farm);
     return DayRow(
       day: dayWords(work.day, today: today),
       title: title,
@@ -61,7 +63,10 @@ class WorkDoneRow extends StatelessWidget {
             : '${cattleWords(work.cattle)} put in $name',
         const [],
       ),
-      _ when work.load != null => ('${cattleWords(work.cattle)} loaded', ['From ${farm.fileOf(record)}']),
+      _ when farm.loadWith(record) != null => (
+        '${broughtWords(work.cattle, farm.loadWith(record)!.weights)} loaded',
+        ['From ${farm.fileOf(record)}'],
+      ),
       _ => ('${cattleWords(work.cattle)} added', [if (group != null) 'In $name']),
     };
   }

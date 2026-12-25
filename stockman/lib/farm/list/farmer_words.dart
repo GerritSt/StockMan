@@ -295,9 +295,7 @@ bool putsMonthFirst(Iterable<String> dates) {
 
   final numbers = RegExp(r'\d+').allMatches(heading).map((match) => match[0]!).toList();
   final words = plainWords(heading);
-  if (_wholeInside.firstMatch(heading) case final match?) {
-    if (dayOf(match[0]!.replaceAll(' ', '/'), monthFirst: monthFirst) case final day?) return whole(day);
-  }
+  if (dayOf(writtenDay(heading) ?? '', monthFirst: monthFirst) case final day?) return whole(day);
   if (_namedInside.allMatches(words).where((one) => _monthOf(one[2]!) != null).firstOrNull
       case final match?) {
     final month = _monthOf(match[2]!)!;
@@ -327,6 +325,9 @@ bool putsMonthFirst(Iterable<String> dates) {
   }
   return (day: null, near: null, misses: DayMisses.all);
 }
+
+/// The day in a heading, as the farmer wrote it. Null when it says no whole day.
+String? writtenDay(String heading) => _wholeInside.firstMatch(heading)?[0]?.replaceAll(' ', '/');
 
 /// What a heading leaves out of the day.
 enum DayMisses {

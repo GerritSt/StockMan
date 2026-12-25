@@ -2,6 +2,7 @@ import '../../../farm/farm.dart';
 import '../../../farm/jobs/all_jobs.dart';
 import '../../../farm/jobs/dose.dart';
 import '../../../farm/jobs/weigh.dart';
+import '../../../farm/list/old_weights.dart';
 import '../../../farm/people.dart';
 import '../../../farm/record.dart';
 import '../../../farm/records_out.dart';
@@ -24,7 +25,13 @@ const _notTold = {
   'tag-colour-added',
   'product-added',
   'product-changed',
-  'product-removed', 'list-answered', 'products-kept', 'bottle-changed', 'mark-changed', 'session-jobs-added',
+  'product-removed',
+  'list-answered',
+  'products-kept',
+  'bottle-changed',
+  'mark-changed',
+  'session-jobs-added',
+  oldWeightWrong,
   'session-animal-added', 'session-discarded',
 };
 
@@ -34,6 +41,8 @@ FileSheet everythingElse(Farm farm) {
   final told = <(int, Record, List<List<Object>>)>[];
   for (final (place, record) in farm.records.indexed) {
     if (record.corrects != null || _notTold.contains(record.kind)) continue;
+    // What only keeps the questions of a list says nothing.
+    if (record.kind == weightsLoaded && weightsIn(record) == 0) continue;
     final by = farm.personName(whoWrote(farm, record).person);
     final lines = [
       for (final (tag, what, more) in _tell(farm, record)) <Object>[tag, record.on.text, what, more, by],
@@ -71,14 +80,15 @@ List<_Line> _tell(Farm farm, Record record) {
     final cattle = cattleWords(session.animals.length);
     return [('', '${sessionName(farm, session)}, ${jobsWords(session)}', '$cattle. $now')];
   }
-  final undone = undoneWords(farm, record);
-  String more(List<String> lines) => [?undone, ...lines].where((line) => line.isNotEmpty).join('. ');
+  String more(List<String> lines, {String? animal}) =>
+      [?undoneWords(farm, record, animal: animal), ...lines].where((line) => line.isNotEmpty).join('. ');
   final lines = [
     // The cattle of a dip stand on the sheet with medicine.
     for (final animal in record.kind == 'dipped' ? const <String>{} : _animalsOf(farm, record))
       if (toldOf(farm, record, animal, _longAgo) case (final what, final said))
-        (farm.now(animal, What.tag) as String? ?? '', what, more(said)),
+        (farm.now(animal, What.tag) as String? ?? '', what, more(said, animal: animal)),
   ];
+  if (lines.isEmpty && record.kind == oldWeights) return const [];
   // A group that moved is one line, and those of it that stayed behind have their own.
   if (lines.isNotEmpty && record.kind != 'group-moved') return lines;
   final ofSession = record.session != null && lines.isEmpty;
@@ -103,6 +113,13 @@ bool _isElsewhere(Farm farm, Record record) {
 
 /// The animals that a record tells something about. An animal that was added on two phones counts once.
 Set<String> _animalsOf(Farm farm, Record record) {
+  // An old weight stands on the sheet with weights, unless it was found wrong.
+  if (record.kind == oldWeights) {
+    return {
+      for (final id in record.about)
+        if (farm.oldWeightFoundWrong(record, id) != null) farm.now(id, What.sameAs) as String? ?? id,
+    };
+  }
   // The mother of a weaned calf has no line of her own.
   final weaned = record.kind == 'weaned', skipped = record.data['skipped'];
   final about = {
