@@ -18,7 +18,7 @@ updated: 2026-12-25
 | 2 | **[Make the signing key](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/docs/development/signing-key.md)** and keep it in two places. | A phone only takes an update with the same key. If the key is lost, every tester has to remove the app and loses their records. |
 | 3 | **[Give GitHub the four secrets](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/docs/development/signing-key.md#4-give-it-to-github)** from steps 1 and 2. | Then GitHub can make the file for the phones. |
 
-**To sign in with Google**, do [these steps](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/supabase/README.md#let-people-sign-in-with-google) too. About ten minutes, and free. It can be done later too, without a new file. Until then the button doesn't show, and email and password work.
+**Done on 25 December: [sign in with Google](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/supabase/README.md#let-people-sign-in-with-google) is switched on.** The way from StockMan to Google's page was tried in a browser on a computer. Nobody has chosen an account yet, so step 2 of the [test](test-on-2-january.md) is the first real sign-in. It needs no new file. If it fails, email and password work.
 
 Never paste a key, a password or the settings file in a chat.
 

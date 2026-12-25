@@ -33,7 +33,7 @@ Call this phone **A**. Write down its name and its Android version.
 | | Do this | This must happen | Check |
 | --- | --- | --- | --- |
 | 1 | Install the file. If your older Demo is on it, remove that first. | **StockMan Demo** stands beside any other StockMan. | F1 |
-| 2 | Tap **Continue with Google** and choose your account, then **Try a sample farm**. The button shows only after the [Google steps](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/supabase/README.md#let-people-sign-in-with-google). Without them, tap **Create an account**. | You come back in StockMan with your own name. 100 invented cattle and 6 groups. | F10 |
+| 2 | Tap **Continue with Google** and go back without choosing. Tap it again and choose your account, then **Try a sample farm**. Google is [switched on since 25 December](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/supabase/README.md#let-people-sign-in-with-google). Its page names an address that ends in `supabase.co`, not StockMan. That is right. | The first time StockMan says **You did not choose a Google account**. The second time you come back in StockMan with your own name. 100 invented cattle and 6 groups. | F10 |
 | 3 | Search for **17**, then for **0017**. | 17 is an Angus heifer and 0017 a Bonsmara cow. Each has its own card. | F2 |
 | 4 | Open Group 1 on the Farm page and move it to another camp. Then give it another name. | It takes its 11 cattle along. The card of 0017 still says where it stood before. | F3 |
 | 5 | On Herd, tap the **+** (**Add cattle** in older copies), then **Type the tags** (not in `mvp.2`), and type ten tags of your own. Also try 17 again, and 017. | Ten new cattle. 17 is refused, and 017 warns that 17 and 0017 are there too. | F4 |

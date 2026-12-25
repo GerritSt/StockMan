@@ -34,7 +34,7 @@ In `stockman/lib/`:
 - **With Supabase's own sign-in program** on the computer: a new person, the same person again, the same address by email and by Google, and Cancel.
 - **On a simulated Android 13 phone,** from the tap on the button, through the browser and back: choosing, cancelling, going back without choosing, no signal, and opening again without signal. It also works when Android closes StockMan while the browser is open, which happens on phones with little memory.
 
-**Google's own page was played by a stand-in,** because the real one needs the settings below. So the first real try is still to come, on a phone.
+**Google's own page was played by a stand-in,** because the real one was not switched on yet. The first real sign-in is still to come, on a phone.
 
 ## What I decided
 
@@ -44,7 +44,8 @@ In `stockman/lib/`:
 
 ## Still open
 
-- **Google and Supabase must be switched on once.** The steps are under [Let people sign in with Google](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/supabase/README.md#let-people-sign-in-with-google).
+- **The first real sign-in, on a phone.** Google and Supabase are [switched on](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/supabase/README.md#let-people-sign-in-with-google) since 25 December. In a browser on a computer the online service sends you on to Google's page to choose an account. Nobody has chosen one yet, so whether the secret from Google is right shows only on 2 January.
+- **The app stays on Testing at Google.** Publishing asks for a web page and a privacy policy first. Google [lets everyone in](https://support.google.com/cloud/answer/15549945) on Testing too, because StockMan only asks for a name and an email address.
 - **Google's page says "to continue to" and the address of the Supabase project,** not StockMan. That needs our own web address, so it is for later.
 - **Before real farms use it, switch Confirm email on.** While it is off, someone can make an account with another person's email address. If that person later comes with Google, both are in the same account.
 - StockMan Try has no online service, so it has no Google button.
