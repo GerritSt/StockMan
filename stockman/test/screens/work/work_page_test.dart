@@ -4,8 +4,8 @@ import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
 import 'package:stockman/farm/people.dart';
 import 'package:stockman/farm/record.dart';
-import 'package:stockman/screens/together/question_cards.dart';
 import 'package:stockman/screens/together/what_changed.dart';
+import 'package:stockman/screens/work/attention_list.dart';
 import 'package:stockman/screens/work/work_done_row.dart';
 
 import '../../pictures.dart';
@@ -22,7 +22,7 @@ void main() {
     expect(button('Start new session'), findsOneWidget);
     // On top of the page, and without news it takes no room.
     expect(find.byType(WhatChanged, skipOffstage: false), findsWidgets);
-    expect(find.byType(QuestionCards), findsOneWidget);
+    expect(find.byType(AttentionList), findsOneWidget);
 
     await openWork(tester, fill: startBoth);
     expect(button('Continue Group 2, 0 of 5 done'), findsOneWidget);
@@ -39,6 +39,7 @@ void main() {
       final book = openFarm(tester), two = book.farm.groups[1].id;
       await book.moveGroup(two, camp: book.farm.camps.first);
       await tap(tester, 'Work');
+      await scrollTo(tester, 'All earlier work');
       expect(find.text('Group 2 moved to Dam'), findsOneWidget);
       expect(find.text('5 cattle, from Valley'), findsOneWidget);
       expect(find.textContaining('Anna, '), findsOneWidget);

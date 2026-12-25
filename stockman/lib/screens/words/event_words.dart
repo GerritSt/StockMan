@@ -2,6 +2,8 @@ import '../../farm/attention.dart';
 import '../../farm/cattle.dart';
 import '../../farm/farm.dart';
 import '../../farm/record.dart';
+import '../together/first_tag.dart' show lastTag;
+import 'animal_words.dart';
 import 'count_words.dart';
 import 'day_words.dart';
 import 'group_words.dart';
@@ -152,11 +154,17 @@ String checkAnswerWords(String now) => switch (now) {
 };
 
 /// All 14 are there, 14 counted and 2 short, or 1 too many.
-String countWords(int counted, int expected) => switch (counted - expected) {
-  0 => 'All $counted are there',
-  < 0 => '$counted counted, ${expected - counted} short',
-  _ => '$counted counted, ${counted - expected} too many',
-};
+String countWords(int counted, int expected) =>
+    counted == expected ? 'All $counted are there' : '$counted counted, ${offWords(counted, expected)}';
+
+/// How far a count is off, such as "2 short" or "1 too many".
+String offWords(int counted, int expected) =>
+    counted < expected ? '${expected - counted} short' : '${counted - expected} too many';
+
+/// A count that waits for someone, on the page of its group: "14 counted today, 1 short".
+String wrongCountWords(Count count, {required Day today}) =>
+    '${count.counted} counted ${_inside(dayWords(count.on, today: today))}, '
+    '${offWords(count.counted, count.expected)}';
 
 /// One thing that waits for someone, such as "Lame, check today" or "Missing since 14 Dec".
 String attentionWords(Attention one, {required Day today}) {
@@ -168,6 +176,29 @@ String attentionWords(Attention one, {required Day today}) {
     Waits.noTag => 'No tag yet',
     Waits.wrongCount => 'Counted $day',
   };
+}
+
+/// The same as a title with a small line below it, for the list of everything that waits.
+(String, String) attentionRow(Farm farm, Attention one, {required Day today}) {
+  final day = one.on == null ? '' : _inside(dayWords(one.on!, today: today));
+  switch (one.waits) {
+    case Waits.check:
+      return (_capital(one.words), 'Check $day');
+    case Waits.missing:
+      return ('Missing', 'Since $day');
+    case Waits.reminder:
+      return (one.words, 'Reminder, $day${_at(one.time)}');
+    case Waits.noTag:
+      final animal = farm.animal(one.of)!, before = lastTag(farm, one.of);
+      return (
+        'No tag yet',
+        [animalWords(animal.kind, animal.breed?.name ?? ''), if (before != null) 'was $before'].join(', '),
+      );
+    case Waits.wrongCount:
+      final count = farm.countOf(one.of)!, short = count.counted < count.expected;
+      final group = groupTitle(farm.now(one.of, What.name) as String? ?? '');
+      return ('$group ${short ? 'is' : 'has'} ${offWords(count.counted, count.expected)}', 'Counted $day');
+  }
 }
 
 /// Whole rand, or with cents when there are any: R 14 500 or R 14 500.50.

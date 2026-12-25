@@ -18,6 +18,9 @@ void main() {
     'new-session': ['Work', 'Start new session'],
     'bottles': ['Work', 'Start new session', 'Group 2', 'Vaccinate', 'Choose the bottle'],
     'bottle': ['Work', 'Start new session', 'Group 2', 'Vaccinate', 'Choose the bottle', 'Sample Vaccine'],
+    'dip': ['Work', 'Dip', 'Group 2', 'Other'],
+    'dip-sure': ['Work', 'Dip', 'Group 2', 'Sample Dip', 'Dip 5 cattle'],
+    'count': ['Work', 'Count', 'Group 2', 'Tap once for each animal'],
     'herd': ['Herd'],
     'filter': ['Herd', '(Filter)'],
     'animal': ['Herd', '0017'],
@@ -29,6 +32,9 @@ void main() {
   };
   const forWhoChangesTheHerd = {
     'earlier-work': ['Work', 'All earlier work'],
+    'move-from-work': ['Work', 'Move a group'],
+    'sell': ['Work', 'Sell cattle'],
+    'dip-of-group': ['Farm', 'Group 2', 'Dip'],
     'farm': ['Farm'],
     'group': ['Farm', 'Group 2'],
     'move': ['Farm', 'Group 2', 'Move'],
