@@ -1,12 +1,15 @@
 ---
 title: Small gaps in the herd, old tags, camps, Undo and Google
-status: todo
+status: done
+done: 2026-12-25
 phase: Build
 who: Claude, reviewed by Gerrit
 estimate: 2
 created: 2026-12-25
 from: Gerrit asked on 25 December 2026 to bring in the simple things that are still missing
 ---
+
+**In Ignus's version since 25 December 2026.** What was tested and decided is in the [build log](../docs/build-log/small-fixes.md). A real phone still has to try it.
 
 **Needs no design.** Agreed screens cover it. It is number 1 to 4 in [the simple features](../docs/plans/stages/2-field-mvp/simple-features.md#1--needs-no-design).
 

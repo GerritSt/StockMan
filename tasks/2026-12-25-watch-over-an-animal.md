@@ -1,12 +1,15 @@
 ---
 title: Watch over an animal, check again, first calf, and sold too early
-status: todo
+status: done
+done: 2026-12-25
 phase: Build
 who: Claude, reviewed by Gerrit
 estimate: 2.5
 created: 2026-12-25
 from: Gerrit asked on 25 December 2026 to bring in the simple things that are still missing
 ---
+
+**In Ignus's version since 25 December 2026.** What was tested and decided is in the [build log](../docs/build-log/small-fixes.md). A real phone still has to try it.
 
 **Needs no design.** It is number 5 to 7 in [the simple features](../docs/plans/stages/2-field-mvp/simple-features.md#1--needs-no-design).
 
