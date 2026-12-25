@@ -1,14 +1,14 @@
 ---
 title: "Design round 25: decide what is in your file"
 summary: Three ways to leave out, move and rename the columns and sheets of the file with all records.
-status: draft
+status: active
 share: false
 updated: 2026-12-25
 ---
 
 # Design round 25: decide what is in your file
 
-**Waits for Gerrit's review.** In [round 24](../2026-12-25-account-and-records/README.md#result) he picked **The file**, and asked for more:
+**Reviewed on 25 December 2026: Two parts.** [The result](#result) is below. In [round 24](../2026-12-25-account-and-records/README.md#result) he picked **The file**, and asked for more:
 
 > I think it would also be nice for a farmer to have the agility to edit, move or remove columns out of the file and also decide if they want the separate sheets. Just basically full control of what they export
 
@@ -43,3 +43,18 @@ Open [index.html](index.html) in a browser. Design only. It does not approve bui
 ## Checked
 
 A computer left out a column, moved one, renamed one, left out a sheet, made one sheet and saved, in all three versions at 390, 360 and 320 pixels wide. Nothing falls off the page.
+
+## Result
+
+**Reviewed by Gerrit on 25 December 2026.** Build **Two parts**. Edit means that only the heading gets another name.
+
+> Just allign the, change this column, and , leave this sheet out buttons just for some better UI visual.
+>
+> Maybe the one sheet option is not necessary, as I dont think that sheet is actually as useful.
+
+**What follows.**
+
+- **Change the columns** and **Leave this sheet out** stand on one line below the table, level with each other.
+- The choice between separate sheets and one sheet goes. The file always has separate sheets.
+
+**Broken on purpose.** Chips hides moving and renaming behind holding, though he wants actions in words. He passed it over.
