@@ -19,6 +19,7 @@ Future<void> openStockMan(
   FarmService? service,
   Clock? clock,
   SendText? sendText,
+  SendFile? sendFile,
   PickFile? pickFile,
   TakePhoto? takePhoto,
 }) async {
@@ -31,6 +32,7 @@ Future<void> openStockMan(
         service: service,
         clock: clock,
         sendText: sendText,
+        sendFile: sendFile,
         pickFile: pickFile,
         takePhoto: takePhoto,
       ),
