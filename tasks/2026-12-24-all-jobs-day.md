@@ -1,9 +1,11 @@
 ---
 title: All jobs on one farm day
-status: todo
+status: done
+done: 2026-12-25
 phase: Build
 who: Unclaimed
 estimate: 3
+actual: 2
 order: 24
 created: 2026-12-24
 from: Gerrit asked on 24 December 2026 to add the other activities to Ignus's version
@@ -41,3 +43,9 @@ owns: stockman/test/all_jobs_day_test.dart stockman/test/two_phones_day_test.dar
 **Outside this task.** New ideas. They go under Next.
 
 **Before you finish.** In `stockman/`, `dart format --line-length 110` changes nothing, `flutter analyze` is clean, and all tests pass with Flutter 3.32.8. Make pictures at 360 pixels and look at them beside the design. Fill the [build log](../docs/build-log/README.md) page `docs/build-log/all-jobs-day.md` for Gerrit, in plain words. If something here is unclear or does not fit the code design, write Blocked with the question and stop.
+
+Understanding: The jobs were built by four builders at the same time. The farmer uses them together on one day, and so do two people. The failure to prevent is parts that each work alone and not together. New ideas are not part of it. It is accepted when one test does all seventeen jobs on the real pages, closes the app and finds everything once, and when two phones without signal end the same.
+
+Evidence: `test/all_jobs_day_test.dart` does all seventeen jobs on the real pages, at 360 pixels and at 320 pixels with letters 1.3 times as large. The app is closed in the middle and at the end. `test/two_phones_day_test.dart` has two people who treat, dip, retag and lose the same cattle without signal. `farm_book_test.dart` plays 100 random stories with every action on two phones, and now also compares what waits and who left. `every_page_test.dart` opens the new pages for each profile on four sizes of phone. The sample farm has a birth, a sale, a treatment and pregnancy checks. All tests that run on the computer pass, one is left out because it needs a local online service. `dart format` changes nothing and `flutter analyze` is clean. [Build log](../docs/build-log/all-jobs-day.md).
+
+Next: Make a file for the phones from this copy, and test it. The steps for a phone are in the test of 2 January on development.

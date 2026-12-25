@@ -48,6 +48,7 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | Task | What you get | Finished |
 | --- | --- | --- |
 | [Add cattle by tag, and sort them](add-by-tag.md) | Type tag after tag and each one is an animal at once, with the breed in eight parts. Cattle without a group can be typed or ticked into one. | 2026-12-24 |
+| [One farm day with all seventeen jobs](all-jobs-day.md) | Every common job works on one day, after the app is closed, and between two phones without signal. | 2026-12-25 |
 | [Other jobs on the card of an animal](animal-jobs.md) | Open an animal anywhere and record a treatment, a new tag, missing, a death or a reminder. Each can be undone. | 2026-12-25 |
 | [The app for Ignus](app-for-ignus.md) | All pieces are together. A test does a whole small day in the app, on one phone and on two, and opens every page. | 2026-12-24 |
 | [A birth, buying cattle and selling cattle](cattle-in-out-pages.md) | Three pages with which cattle join and leave the herd. Each can be undone, and an abattoir asks about the slaughter date. | 2026-12-25 |
