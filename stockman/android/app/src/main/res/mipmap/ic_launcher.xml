@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A neutral ear tag for checkouts without locally supplied launcher art. -->
+<!-- The icon on Android 6 and 7, which don't cut it themselves. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="48dp" android:height="48dp"
-    android:viewportWidth="48" android:viewportHeight="48">
-    <path android:fillColor="#164C3A" android:pathData="M0,0H48V48H0Z"/>
-    <path android:fillColor="#DDF3AD" android:pathData="M19,9H29L36,17V36Q36,39 33,39H15Q12,39 12,36V17Z"/>
-    <path android:fillColor="#164C3A" android:pathData="M21,15a3,3 0,1 0,6 0a3,3 0,1 0,-6 0M30,21H21C16,21 16,29 21,29H27V31H18V34H27C32,34 32,26 27,26H21V24H30Z"/>
+    android:viewportWidth="72" android:viewportHeight="72">
+    <path android:fillColor="@color/dark_green" android:pathData="M16,2H56A14,14 0,0 1,70 16V56A14,14 0,0 1,56 70H16A14,14 0,0 1,2 56V16A14,14 0,0 1,16 2Z"/>
+    <group android:translateX="-18" android:translateY="-18">
+        <path android:fillColor="@color/bull" android:pathData="@string/bull_horns"/>
+        <path android:fillColor="@color/bull" android:pathData="@string/bull_head"/>
+    </group>
 </vector>
