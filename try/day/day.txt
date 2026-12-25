@@ -7,7 +7,7 @@ ok  death
 ok  move
 ok  dip
 ok  count
-STOPPED  birth  "0008" is not there. There is: ['Back', 'Birth', 'Calf\nTag\nWeight\nkg, if weighed', 'Another calf', 'Father', 'B-04\nBonsmara', 'B-07\nNguni', 'Not known', 'Breed\n½ not known, 5/16 Bonsmara, 3/16 Angus\nMother\n⅝ Bonsmara, ⅜ Angus\nFather\nNot known\nHalf of each share', 'Something else', 'Born', 'Today', 'Yesterday', 'Earlier', 'Choose heifer or bull']
+ok  birth
 ok  buy
 ok  sell
-STOPPED  after-closing  "Group 3 dipped" is not there. There is: ['Back', 'Earlier work', '16 Dec\nGroup 4 moved to Hill\n25 cattle, from Dam', '11 Dec\nGroup 2 moved to Valley\n5 cattle, from Hill', '9 Dec\n0126 sold\nTo Sample Auction', '7 Dec\nCalf of 0305 born\nHeifer calf, 0340, 34 kg', '4 Dec\nGroup 1 moved to Ridge\n9 cattle, from South', '25 Nov\nGroup 6 moved to South\n22 cattle, from House', '13 Nov\n6 groups, weigh\n95 cattle', '16 Oct\nGroup 5, condition and pregnancy\n24 cattle', '4 Sep\n6 groups, vaccinate\n95 cattle', '2 Jul\n6 groups, weigh\n95 cattle', '8 Jun\n100 cattle added']
+ok  after-closing
