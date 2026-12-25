@@ -3,7 +3,7 @@ title: The signing key
 summary: Make StockMan's one key on your laptop, keep it safe, and give it to GitHub. You do this once.
 status: living
 share: false
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # The signing key
@@ -21,21 +21,30 @@ updated: 2026-12-24
 
 Let your password manager make a password of **24 letters and numbers, without other signs**. Save it there as "StockMan signing key".
 
-Then, in PowerShell:
+Then open PowerShell. It doesn't matter in which folder. **First find `keytool.exe`,** the program that makes keys. It comes with Java and Android Studio, and doesn't stand in the same place on every laptop:
+
+```powershell
+$keytool = Get-ChildItem "C:\Program Files", "$env:LOCALAPPDATA\Programs", "$HOME\.jdks", "$HOME\.gradle", "C:\" -Filter keytool.exe -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
+if ($keytool) { "Found: $keytool" } else { "Not found" }
+```
+
+This can take a few minutes. PowerShell remembers the place until you close the window, so do steps 1 to 3 in one window, or run these lines again. If it says **Not found**, `flutter doctor -v` shows where Java is, in the line "Java binary at". `keytool.exe` is in the same folder.
+
+**Then make the key:**
 
 ```powershell
 mkdir "$HOME\stockman-key"
-& "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -keystore "$HOME\stockman-key\stockman.jks" -storetype PKCS12 -alias stockman -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=StockMan"
+& $keytool -genkeypair -keystore "$HOME\stockman-key\stockman.jks" -storetype PKCS12 -alias stockman -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=StockMan"
 ```
 
 It asks for the password twice. Nothing shows while you type or paste it. The key is now `stockman.jks` in the folder `stockman-key` of your own user folder. That is outside the project, and it stays there. Copy the lines as they are, because the app looks for the name `stockman`.
 
-If PowerShell can't find `keytool.exe`, `flutter doctor -v` shows where Java is, in the line "Java binary at". `keytool.exe` is in the same folder.
+If `mkdir` says that the folder exists already, go on. It does no harm.
 
 ## 2. Look at its sign
 
 ```powershell
-& "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -list -v -alias stockman -keystore "$HOME\stockman-key\stockman.jks" | Select-String "SHA256:"
+& $keytool -list -v -alias stockman -keystore "$HOME\stockman-key\stockman.jks" | Select-String "SHA256:"
 ```
 
 This long row of letters and numbers is the sign of your key. It isn't secret. You compare it with GitHub's in step 5.
