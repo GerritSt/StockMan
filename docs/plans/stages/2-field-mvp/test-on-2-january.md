@@ -10,7 +10,7 @@ updated: 2026-12-25
 
 The checks F1 to F15 in the [release record](../../release.json) decide whether Ignus gets this version on 4 January. **Every one has to pass on the same file.**
 
-**There are two files to choose from.** Take `mvp.3`, which has all seventeen common jobs. It gets five more checks, F16 to F20, which are steps 25 to 36 below. `mvp.2` weighs and vaccinates only. Use it when one of those five fails, or when the computer test of `mvp.3` finds a failure that can't be repaired in time.
+**There are two files to choose from.** Take `mvp.3`, which has all seventeen common jobs. It gets five more checks, F16 to F20, which are steps 25 to 36 below. `mvp.2` weighs and vaccinates only. Use it when one of those five fails on the phones. The computer test of `mvp.3` [found no failure](../../../releases/v1.0.0-mvp.3.md).
 
 - **An agent that built none of the app** first does everything a computer can do. It follows [how a release is tested](../../release-stages.md#3-test), makes the fixed copy and writes the report.
 - **Gerrit** then does the walk below, with two Android phones. Allow about an hour and a half.
@@ -71,13 +71,13 @@ Only for `mvp.3`. **Do steps 25 to 35 on phone A straight after step 3,** before
 | 27 | Give 0042 the dewormer and the vaccine. Open 44, a steer. | Each dose asks on its own. 44 is not asked about pregnancy. | F16 |
 | 28 | Finish the session, and make the Excel, the Word file and the print. | All three show the choices. The page lies on its side. | F16 |
 | 29 | On Work, tap 0203 under Needs attention and answer the check. | It goes off the list. | F17 |
-| 30 | Open 0017 and tap **Treat**. Choose Lame and Sample LA, and type **60** ml. | The app asks to type it again. Go back, use the dose it offers, and save. The card shows until when 0017 can't be slaughtered. | F17 |
+| 30 | Open 0017 and tap **Treat**. Choose Lame and Sample LA, and type **60** ml. | The app asks to type it again. Clear the 60, tap **Use 6.5 ml**, and save. The card shows until when 0017 can't be slaughtered. | F17 |
 | 31 | Give 0014 a new tag, 140. Mark 0104 as missing. Record that 0034 died, and tap **Undo** straight after it. | 140 has the whole history of 0014. 0104 stands under Needs attention. 0034 is back. | F17 |
 | 32 | On Work, tap **Birth**, for 0301. Then **Buy cattle**, two heifers. | The calf is in Group 6 and its card says who the mother is. The herd has three more. | F18 |
 | 33 | Tap **Sell cattle**. Choose 0017 and an abattoir. Then go back without saving. | It warns about the slaughter date, and 0017 can't be sold without a tick. | F18 |
 | 34 | **Dip** Group 3, and leave one out. | The button counts one less. That one has no slaughter date. | F19 |
 | 35 | **Count** Group 3 and stop one short. Find who is missing. | It says 1 short only after you save. Nobody is missing before you say yes. | F19 |
-| 36 | Flight mode on both phones. On B, treat an animal. On A, sell the same one. Then switch flight mode off. | Both phones say it was sold, and its history shows the treatment too. | F20 |
+| 36 | Flight mode on both phones. On B, treat an animal. On A, sell the same one. Then switch flight mode off. | Both phones say it was sold, and its history shows the treatment too. Searching no longer finds it. Look on Herd, under Filter, **Sold or dead**. | F20 |
 
 **Two things that are meant to be so.** One person who signs in on two phones counts as one, so both phones can record in the same session. And a phone that is switched off can't give its session up, so the other one waits.
 

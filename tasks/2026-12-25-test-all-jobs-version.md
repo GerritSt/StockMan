@@ -1,0 +1,17 @@
+---
+title: Test the version with all seventeen jobs by computer
+status: done
+done: 2026-12-25
+actual: 1
+phase: Testing
+who: Claude
+estimate: 3
+created: 2026-12-25
+from: Gerrit asked for the other common jobs in Ignus's version, and their test must be done by someone who built none of them
+---
+
+A fixed copy with all seventeen common jobs, everything a computer can check, the structure check and a report. No app code changed. Gerrit's walk with two phones on 2 January comes after this.
+
+Evidence: [test report](../docs/releases/v1.0.0-mvp.3.md) and [build log](../docs/build-log/test-mvp-1.md). No check failed. None of the twenty is passed yet, because each also needs a phone or Gerrit's online project. Two steps of the walk got clearer words.
+
+Next: Gerrit's [three steps](../docs/plans/stages/2-field-mvp/before-4-january.md), then **Re-run all jobs** for `mvp.3`, then the walk.
