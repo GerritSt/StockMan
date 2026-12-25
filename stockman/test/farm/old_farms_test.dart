@@ -17,14 +17,20 @@ import 'package:stockman/farm/jobs/deworm.dart';
 import 'package:stockman/farm/jobs/dose.dart';
 import 'package:stockman/farm/jobs/ear_tag.dart';
 import 'package:stockman/farm/jobs/inspect.dart';
-import 'package:stockman/farm/jobs/job.dart';
+import 'package:stockman/farm/jobs/job.dart' hide Asks;
 import 'package:stockman/farm/jobs/once.dart';
 import 'package:stockman/farm/jobs/pregnancy.dart';
 import 'package:stockman/farm/jobs/vaccinate.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
+import 'package:stockman/farm/list/list_animal.dart';
+import 'package:stockman/farm/list/list_check.dart';
+import 'package:stockman/farm/list/load_list.dart';
+import 'package:stockman/farm/list/loads.dart';
+import 'package:stockman/farm/list/old_weights.dart';
 import 'package:stockman/farm/medicine.dart';
 import 'package:stockman/farm/people.dart';
 import 'package:stockman/farm/record.dart';
+import 'package:stockman/farm/records_out.dart';
 import 'package:stockman/farm/sessions.dart';
 import 'package:stockman/farm/treatment.dart';
 import 'package:stockman/farm/undo.dart';
@@ -34,12 +40,13 @@ import 'package:stockman/farm/whole_group.dart';
 import 'package:stockman/storage/farm_files.dart';
 
 import '../stand_ins.dart';
+import 'list/lists.dart';
 
 /// Farms as older versions of the app saved them. Every version that someone got has one file in
 /// `test/old_farms/`, with each kind of record that it could write. Such a file is never changed again.
 ///
-/// Until version 3 is given to someone, its file may be made anew:
-/// `STOCKMAN_OLD_FARM=v3 flutter test test/farm/old_farms_test.dart`
+/// Until version 4 is given to someone, its file may be made anew:
+/// `STOCKMAN_OLD_FARM=v4 flutter test test/farm/old_farms_test.dart`
 void main() {
   const weigh = Weigh(), vaccinate = Vaccinate();
   final folder = Directory('test/old_farms');
@@ -48,7 +55,12 @@ void main() {
   if (making != null) {
     test('make $making', () async {
       final store = MemoryStore();
-      await const {'v1': _everythingOnce, 'v2': _otherJobsOnce, 'v3': _putRightOnce}[making]!(store);
+      await const {
+        'v1': _everythingOnce,
+        'v2': _otherJobsOnce,
+        'v3': _putRightOnce,
+        'v4': _oldWeightsOnce,
+      }[making]!(store);
       final lines = [for (final record in store.own) '${jsonEncode(record.toLine())}\n'];
       File('${folder.path}/$making.jsonl').writeAsStringSync(lines.join());
     });
@@ -168,6 +180,20 @@ void main() {
     expect(farm.records.map((record) => record.kind).toSet(), containsAll(_newInVersion3));
   });
 
+  test('version 4 says what it said when it was made', () async {
+    final farm = (await open(File('${folder.path}/v4.jsonl'))).farm;
+    List<String> weights(String tag) => [
+      for (final one in farm.weightsOut(farm.cattle.singleWhere((animal) => animal.tag == tag).id))
+        '${one.record.on.text} ${one.grams}',
+    ];
+    expect(weights('70'), ['2026-06-20 431500', '2026-03-14 402000', '2025-11-12 380000']);
+    expect(weights('71'), ['2026-03-14 330000'], reason: 'one was found wrong');
+    final load = farm.loads.single;
+    expect((load.file, load.weights, load.cattle.length), ('beeste.xlsx', 4, 2));
+    expect([for (final one in load.check.unanswered) one.key], ['odd:Koeie:3:gewig 2026 06 20']);
+    expect(farm.records.map((record) => record.kind).toSet(), containsAll(_newInVersion4));
+  });
+
   test('every kind of record of this version is in the newest files', () async {
     final store = MemoryStore();
     await _everythingOnce(store);
@@ -175,9 +201,12 @@ void main() {
     final other = MemoryStore();
     await _otherJobsOnce(other);
     expect(other.own.map((record) => record.kind).toSet(), containsAll(_newInVersion2));
+    final third = MemoryStore();
+    await _putRightOnce(third);
+    expect(third.own.map((record) => record.kind).toSet(), containsAll(_newInVersion3));
     final latest = MemoryStore();
-    await _putRightOnce(latest);
-    expect(latest.own.map((record) => record.kind).toSet(), containsAll(_newInVersion3));
+    await _oldWeightsOnce(latest);
+    expect(latest.own.map((record) => record.kind).toSet(), containsAll(_newInVersion4));
   });
 }
 
@@ -210,6 +239,31 @@ const _newInVersion3 = {
   'weaned', //
   'dehorn',
 };
+
+/// Version 4 brought the old weights of a farmer's list.
+const _newInVersion4 = {'weights-loaded', 'old-weights', 'old-weight-wrong'};
+
+/// A small farm with old weights: loaded with their cattle, answered later, left out and found wrong.
+Future<void> _oldWeightsOnce(MemoryStore store) async {
+  final book = await smallFarm(store);
+  const list = '''
+    Oormerk | Geslag | Ras | Gewig 12/11/2025 | Gewig Mrt 2026 | Gewig 2026-06-20 | Speengewig
+    70 | Koei | Angus | 380 | 402 | 431,5 | 190
+    71 | Koei | Angus | 350 | 330 | 3300 | 185''';
+  final table = tableOf(list), plan = planOf(table);
+  final load = await book.loadList(
+    readAnimals(table, plan, today: book.today),
+    file: 'beeste.xlsx',
+    plan: plan,
+    answers: {'day:speengewig': Says.leaveOut},
+  );
+  ListQuestion ask(Asks about) =>
+      book.farm.loads.single.check.unanswered.singleWhere((one) => one.about == about);
+  await book.answerList(load, ask(Asks.day), '2026-03-14');
+  final cow = book.farm.cattle.singleWhere((animal) => animal.tag == '71').id;
+  final wrong = book.farm.weightsOut(cow).last.record;
+  await book.takeBackOldWeight(wrong, cow, reason: 'Filled in wrong');
+}
 
 /// A small farm where everything was put right at least once.
 Future<void> _putRightOnce(MemoryStore store) async {

@@ -33,7 +33,7 @@ void main() {
     expect(sorted.gone, hasLength(4));
     expect(
       [for (final one in sorted.questions) one.about],
-      [Asks.struck, Asks.twice, Asks.noTag, Asks.noTag],
+      [Asks.struck, Asks.twice, Asks.noTag, Asks.noTag, Asks.day],
     );
     expect(sorted.questions[1].rows.map((row) => row.tag), ['0042', '0042']);
     expect([for (final row in sorted.noAnimal) row.tag], ['Totaal']);

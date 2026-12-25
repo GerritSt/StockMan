@@ -98,18 +98,21 @@ void main() {
       });
     }
 
-    test('the weight before is the one of the latest day, also when an older one was saved after it', () async {
-      daysAgo(20);
-      await weighed({for (var tag = 1; tag <= 20; tag++) tag: 300});
-      daysAgo(400);
-      await weighed({for (var tag = 1; tag <= 20; tag++) tag: 150});
-      daysAgo(0);
-      final last = book.farm.lastWeight(idOf('20'))!;
-      expect((last.data[Weigh.grams], last.latest.on), (300000, const Day('2026-12-15')));
-      final id = await weighed({}, finish: false);
-      expect(checkWeight(id, '20', 320), isEmpty);
-      expect(checkWeight(id, '20', 170).single.facts['last'], 300000);
-    });
+    test(
+      'the weight before is the one of the latest day, also when an older one was saved after it',
+      () async {
+        daysAgo(20);
+        await weighed({for (var tag = 1; tag <= 20; tag++) tag: 300});
+        daysAgo(400);
+        await weighed({for (var tag = 1; tag <= 20; tag++) tag: 150});
+        daysAgo(0);
+        final last = book.farm.lastWeight(idOf('20'))!;
+        expect((last.data[Weigh.grams], last.latest.on), (300000, const Day('2026-12-15')));
+        final id = await weighed({}, finish: false);
+        expect(checkWeight(id, '20', 320), isEmpty);
+        expect(checkWeight(id, '20', 170).single.facts['last'], 300000);
+      },
+    );
 
     test('one wrong weight among the ten hardly moves what is expected', () async {
       daysAgo(20);

@@ -209,6 +209,7 @@ const _ownHeadings = {
   'camp',
   'status since',
   'since last',
+  'by',
   'since last kg',
   'no slaughter until',
   'no slaughter up to and including',

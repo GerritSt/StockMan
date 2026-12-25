@@ -230,7 +230,14 @@ extension Sessions on Farm {
         final day = a.$2.latest.on.text.compareTo(b.$2.latest.on.text);
         return day != 0 ? day : a.$1.compareTo(b.$1);
       });
-    return [for (final (_, result) in byDay) result];
+    // Two phones can load the same list before they have signal. Then its weights count once.
+    final listed = <(Day, int?)>{};
+    return [
+      for (final (_, result) in byDay)
+        if (result.latest.kind != oldWeights ||
+            listed.add((result.latest.on, result.data[Weigh.grams] as int?)))
+          result,
+    ];
   }
 
   Result? _resultIn(Record record, String animal, Job job) {

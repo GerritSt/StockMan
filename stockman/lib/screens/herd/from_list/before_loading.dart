@@ -34,7 +34,9 @@ class BeforeLoadingPage extends StatelessWidget {
       context,
     ).book.loadList(rows, file: draft.list.name, plan: draft.plan, answers: draft.answers);
     pages.popUntil((page) => page.isFirst);
-    say.showSnackBar(SnackBar(content: Text('$brought loaded')));
+    say.showSnackBar(
+      SnackBar(content: Text(brought == 'the notes' ? 'The notes are loaded' : '$brought loaded')),
+    );
   }
 
   @override
@@ -44,8 +46,9 @@ class BeforeLoadingPage extends StatelessWidget {
       final scope = FarmScope.of(context), farm = scope.farm;
       final today = scope.book.today, check = draft.checkIn(farm, today), weights = check.weights;
       final ready = check.ready.length, waiting = check.waiting.length, open = check.unanswered.length;
-      final brought = broughtWords(ready, weights.ready.length);
-      final nothing = ready == 0 && weights.ready.isEmpty && weights.notes.isEmpty;
+      final onlyNotes = ready == 0 && weights.ready.isEmpty && weights.notes.isNotEmpty;
+      final brought = onlyNotes ? 'the notes' : broughtWords(ready, weights.ready.length);
+      final nothing = ready == 0 && weights.ready.isEmpty && !onlyNotes;
       final weightsWait = weights.waiting.length + weights.withTheirRow.length;
       return Scaffold(
         appBar: const FarmHeader('Before you load'),
@@ -82,7 +85,7 @@ class BeforeLoadingPage extends StatelessWidget {
               ? '$waiting ${waiting == 1 ? 'row waits' : 'rows wait'} until you answer'
               : '${[if (waiting > 0) waiting == 1 ? '1 row' : '$waiting rows', oldWeightsWords(weightsWait)].join(' and ')} ${waiting + weightsWait == 1 ? 'waits' : 'wait'} until you answer',
           SaveButton(
-            nothing ? 'Nothing to load' : (brought == '0 cattle' ? 'Load the notes' : 'Load $brought'),
+            nothing ? 'Nothing to load' : 'Load $brought',
             whileBusy: 'Loading',
             onSave: nothing || !scope.can(Act.changeHerd)
                 ? null

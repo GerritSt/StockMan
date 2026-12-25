@@ -407,6 +407,34 @@ void main() {
     }
   });
 
+  test('two phones that load the same weights without signal count them once', () async {
+    final service = <Received>[];
+    Future<void> connect(FarmBook book) async {
+      for (final record in book.unsent) {
+        service.add(Received(service.length + 1, record));
+      }
+      await book.receive([...service]);
+    }
+
+    await connect(book);
+    final other = await openBook(MemoryStore(), device: 'phone-ben', person: 'ben');
+    await connect(other);
+    await other.joinFarm(personName: 'Ben', profile: Profile.farmer);
+    await connect(other);
+    await connect(book);
+    const list = 'Tag | Weight 12/11/2025 | Weight 1/6/2026\n18 | 300 | 340';
+    await load(list);
+    await load(list, on: other);
+    for (final one in [book, other, book]) {
+      await connect(one);
+    }
+    for (final one in [book, other]) {
+      expect(weights('18', one), ['2026-06-01 340.0', '2025-11-12 300.0']);
+    }
+    await book.takeBackWeights(book.farm.loads.first.id);
+    expect(weights('18'), hasLength(2), reason: 'the other load still has them');
+  });
+
   test('when the phone can\'t save, neither the cattle nor the weights are there', () async {
     store.fails = true;
     await expectLater(load(_list), throwsA(anything));
