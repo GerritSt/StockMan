@@ -15,4 +15,4 @@ from: Gerrit wanted sign-in with Google first and then a fresh copy to try befor
 
 Evidence: [report](../docs/releases/v1.0.0-mvp.8.md). All 1,125 tests pass. The file opened on a phone in the computer, went over the file of `mvp.7`, and its Google button opened the browser. No app code changed.
 
-Next: Gerrit [puts it on his own phone](../docs/plans/stages/2-field-mvp/before-4-january.md#try-mvp8-on-your-own-phone).
+Next: Gerrit [puts it on his own phone](../docs/plans/stages/2-field-mvp/before-4-january.md#try-the-newest-copy-on-your-own-phone).

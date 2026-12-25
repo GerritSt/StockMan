@@ -6,7 +6,7 @@ updated: 2026-12-25
 
 # Old weights with the cattle list
 
-**This is in Ignus's version since 25 December.** Gerrit said "Bring old weights in". `mvp.8` doesn't have it, and the next copy does. It is **Your sheet**, which Gerrit picked on 25 December in [round 27](../design/mockups/2026-12-25-old-weights/README.md): "familiarity is best and easy to understand".
+**This is in Ignus's version since 25 December.** Gerrit said "Bring old weights in". `mvp.9` is the first copy that has it. It is **Your sheet**, which Gerrit picked on 25 December in [round 27](../design/mockups/2026-12-25-old-weights/README.md): "familiarity is best and easy to understand".
 
 ## What it does
 

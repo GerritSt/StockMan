@@ -6,20 +6,21 @@ updated: 2026-12-25
 
 # The test by computer
 
-**Nothing failed in `mvp.6`, the last copy that was tested this way.** It has all seventeen jobs, the three small repairs that you chose and sign-in with Google. An agent that built none of the app tried everything a computer can try. **`mvp.7` and `mvp.8` came after it.** `mvp.7` adds the Excel list and the visit of the vet, and `mvp.8` the [simple features](../plans/stages/2-field-mvp/simple-features.md). All their automatic tests pass, but this test by another agent was not repeated for them. The last copy, of 1 January, still needs that. None of the twenty checks is ticked off yet, because each also needs a phone or your own online project.
+**Nothing failed in `mvp.6`, the last copy that was tested this way.** It has all seventeen jobs, the three small repairs that you chose and sign-in with Google. An agent that built none of the app tried everything a computer can try. **`mvp.7`, `mvp.8` and `mvp.9` came after it.** `mvp.7` adds the Excel list and the visit of the vet, `mvp.8` the [simple features](../plans/stages/2-field-mvp/simple-features.md), and `mvp.9` the [old weights](old-weights.md). All their automatic tests pass, but this test by another agent was not repeated for them. The last copy, of 1 January, still needs that. None of the twenty checks is ticked off yet, because each also needs a phone or your own online project.
 
 ## What it does
 
-There are four fixed copies of the app. They don't change any more, and the file for the phones is made from them. So you test exactly what the computer tested.
+There are five fixed copies of the app. They don't change any more, and the file for the phones is made from them. So you test exactly what the computer tested.
 
-- **[mvp.8](https://github.com/GerritSt/StockMan/tree/test/v1.0.0-mvp.8)** has everything of 25 December. Take this one to try, until the copy of 1 January is there.
+- **[mvp.9](https://github.com/GerritSt/StockMan/tree/test/v1.0.0-mvp.9)** has everything of 25 December, with the old weights. Take this one to try, until the copy of 1 January is there.
+- **[mvp.8](https://github.com/GerritSt/StockMan/tree/test/v1.0.0-mvp.8)** is the same app without the old weights.
 - **[mvp.7](https://github.com/GerritSt/StockMan/tree/test/v1.0.0-mvp.7)** has everything of `mvp.6`, [loading a list from Excel](load-excel-list.md) and the [visit of the vet](vet-visit.md).
 - **[mvp.6](https://github.com/GerritSt/StockMan/tree/test/v1.0.0-mvp.6)** has all seventeen common jobs, the [three small repairs](three-small-repairs.md) and [sign-in with Google](google-sign-in.md). It stays ready if only the two newest parts fail. It replaces `mvp.3`, `mvp.4` and `mvp.5`.
 - **[mvp.2](https://github.com/GerritSt/StockMan/tree/test/v1.0.0-mvp.2)** only weighs and vaccinates. It stays ready for Ignus if one of the new jobs fails on the phones.
 
 ## Where to look
 
-- The full report of [mvp.8](../releases/v1.0.0-mvp.8.md), of [mvp.7](../releases/v1.0.0-mvp.7.md), of [mvp.6](../releases/v1.0.0-mvp.6.md) and of [mvp.2](../releases/v1.0.0-mvp.2.md), with every number.
+- The full report of [mvp.9](../releases/v1.0.0-mvp.9.md), of [mvp.8](../releases/v1.0.0-mvp.8.md), of [mvp.7](../releases/v1.0.0-mvp.7.md), of [mvp.6](../releases/v1.0.0-mvp.6.md) and of [mvp.2](../releases/v1.0.0-mvp.2.md), with every number.
 - [The test on 2 January](../plans/stages/2-field-mvp/test-on-2-january.md), which is your walk with two phones.
 
 ## How sign-in with Google was tested

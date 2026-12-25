@@ -10,7 +10,7 @@ updated: 2026-12-25
 
 The checks F1 to F15 in the [release record](../../release.json) decide whether Ignus gets this version on 4 January. **Every one has to pass on the same file.**
 
-**On 2 January, take the copy that is made on the evening of 1 January.** This page then names it. **Until then `mvp.8` is there to try,** with everything of 25 December but the old weights: steps 1 to 50 below fit it. It has all seventeen common jobs, sign-in with Google, loading a list from Excel, the visit of the vet and the simple features. The common jobs get five more checks, F16 to F20, which are steps 25 to 36 below. The newer parts are steps 37 to 50. [All its automatic tests pass](../../../releases/v1.0.0-mvp.8.md). Only a phone can show a real sign-in with Google, so step 2 matters.
+**On 2 January, take the copy that is made on the evening of 1 January.** This page then names it. **Until then `mvp.9` is there to try,** with everything of 25 December: all steps below fit it. It has all seventeen common jobs, sign-in with Google, loading a list from Excel, the visit of the vet, the simple features and old weights. The common jobs get five more checks, F16 to F20, which are steps 25 to 36 below. The newer parts are steps 37 to 53. [All its automatic tests pass](../../../releases/v1.0.0-mvp.9.md). Only a phone can show a real sign-in with Google, so step 2 matters.
 
 **Four older files stay ready.**
 
@@ -34,7 +34,7 @@ Call this phone **A**. Write down its name and its Android version.
 
 | | Do this | This must happen | Check |
 | --- | --- | --- | --- |
-| 1 | Install the file. If your older Demo is on it, remove that first. | **StockMan Demo** stands beside any other StockMan. | F1 |
+| 1 | Install the file. If a Demo from before 25 December is on it, remove that first. | **StockMan Demo** stands beside any other StockMan. | F1 |
 | 2 | Tap **Continue with Google** and go back without choosing. Tap it again and choose your account, then **Try a sample farm**. Google is [switched on since 25 December](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/supabase/README.md#let-people-sign-in-with-google). Its page names an address that ends in `supabase.co`, not StockMan. That is right. | The first time StockMan says **You did not choose a Google account**. The second time you come back in StockMan with your own name. 100 invented cattle and 6 groups. | F10 |
 | 3 | Search for **17**, then for **0017**. | 17 is an Angus heifer and 0017 a Bonsmara cow. Each has its own card. | F2 |
 | 4 | Open Group 1 on the Farm page and move it to another camp. Then give it another name. | It takes its 11 cattle along. The card of 0017 still says where it stood before. | F3 |
@@ -120,7 +120,7 @@ For `mvp.8` and later. A computer walks steps 41 to 46 in every test of the app,
 
 ## Old weights
 
-For copies after `mvp.8`. [Old weights](../../../build-log/old-weights.md) came into Ignus's version on the evening of 25 December, so the copy of 1 January has them. A computer walks these steps in every test of that version.
+For `mvp.9` and later. [Old weights](../../../build-log/old-weights.md) came into Ignus's version on the evening of 25 December. A computer walks these steps in every test of that version.
 
 **Do steps 51 to 53 on phone A straight after step 50.** First download the [list with invented old weights](https://github.com/GerritSt/StockMan/raw/development/docs/plans/stages/2-field-mvp/old-weights-for-2-january.xlsx) on phone A. It has eight rows, and one weight in it is wrong on purpose.
 
