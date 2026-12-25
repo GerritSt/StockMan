@@ -74,6 +74,7 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | [Seven jobs in one session](session-jobs.md) | Ear tags, condition, pregnancy, inspect and deworm stand beside weigh and vaccinate, with one Save. | 2026-12-25 |
 | [Share between phones](share-between-phones.md) | Two phones on one farm send each other what was recorded, also after hours without signal. | 2026-12-24 |
 | [Account and start](sign-in-and-people.md) | Someone makes an account once, picks the sample farm or their own, and after that the app opens without signal. | 2026-12-24 |
+| [Eight small fixes](small-fixes.md) | Old tags are found, camps can be changed, the dose stands in the files, and the app watches over checks, first calves and early sales. | 2026-12-25 |
 | [The whole app on a very small phone](small-phones.md) | Every step on a narrow phone with large letters, from the first tag to the Excel file. Seven faults were repaired. | 2026-12-24 |
 | [Take over a session](take-over.md) | See how far someone else is with a session, and take it over. Never two people recording in one session. | 2026-12-24 |
 | [Three small repairs](three-small-repairs.md) | A second tap can't choose another mother, a sold animal has no jobs to do on the other phone, and a line below a grey button can be read. | 2026-12-25 |

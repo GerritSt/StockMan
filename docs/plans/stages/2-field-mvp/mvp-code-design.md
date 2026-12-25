@@ -146,6 +146,8 @@ On 24 December 2026 at 23:51 in South Africa, after trying the app, Gerrit wrote
 
 **One list of what needs attention,** `farm.attention(today)`: checks and reminders that are due, missing cattle, cattle without a tag, and groups with a wrong count. The Work page and the card read the same list. A reminder shows in the app only. The phone does not ring.
 
+**Small fixes of 25 December 2026.** An inspection that says Check again sets `check` for the next day. The first calf sets `kind` of the mother to cow, in the record of the birth. A dose that arrives after a sale and reaches past it, `farm.soldTooEarly`, is told to everyone until they tap OK. No new word was needed.
+
 **The files** get the same columns. With more than four jobs, Word and print lie on their side.
 
 **What this version leaves out:** the vet's visit page, photos, places to inject, and sorting by more than one heading.
