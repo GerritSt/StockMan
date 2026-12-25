@@ -5,39 +5,18 @@ on:
 permissions:
   contents: read
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-        with: {ref: feature/app-icon, persist-credentials: false}
-      - uses: actions/setup-java@v4
-        with: {distribution: temurin, java-version: '17'}
-      - uses: subosito/flutter-action@v2
-        with: {channel: stable, flutter-version: '3.32.8'}
-      - working-directory: stockman
-        run: |
-          cp .env.example .env
-          flutter pub get --enforce-lockfile > /dev/null
-          flutter build apk --debug --flavor demo --dart-define-from-file=.env -t lib/main.dart
-          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 | sort -V | tail -1)
-          "$tools/aapt2" dump badging build/app/outputs/flutter-apk/app-demo-debug.apk | grep -E "^application" | sort -u
-      - uses: actions/upload-artifact@v4
-        with: {name: icon-app, path: stockman/build/app/outputs/flutter-apk/app-demo-debug.apk, retention-days: 1}
   phone:
-    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    permissions: {contents: write}
+    permissions: {contents: write, actions: read}
     strategy:
       fail-fast: false
-      max-parallel: 1
       matrix: {api: [33, 24]}
     steps:
       - uses: actions/checkout@v4
         with: {ref: fix/tester-files-trial}
       - uses: actions/download-artifact@v4
-        with: {name: icon-app, path: '${{ runner.temp }}/app'}
+        with: {name: icon-app, path: '${{ runner.temp }}/app', run-id: 51856927826, github-token: '${{ github.token }}'}
       - name: Show the icon
         continue-on-error: true
         shell: bash {0}
@@ -59,4 +38,4 @@ jobs:
           adb shell am start -n com.svd.stockman.demo/com.example.stockman.MainActivity > /dev/null; sleep 0.4; shot opening1; shot opening2
           sleep 25; shot open; echo "crashes: $(adb logcat -d -b crash | grep -c com.svd.stockman)"
           git config user.name trial; git config user.email trial@users.noreply.github.com
-          git add shots && git commit -q -m "Pictures of the icon on Android ${{ matrix.api }} [skip ci]" && git push -q origin HEAD:fix/tester-files-trial
+          git add -f shots && git commit -q -m "Pictures of the icon on Android ${{ matrix.api }} [skip ci]" && for i in 1 2 3; do git pull -q --rebase origin fix/tester-files-trial; git push -q origin HEAD:fix/tester-files-trial && break; sleep 3; done
