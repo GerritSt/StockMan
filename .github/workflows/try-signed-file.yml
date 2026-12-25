@@ -1,0 +1,29 @@
+name: StockMan Try, the signed file
+# Installs the file that Gerrit downloads on an Android phone in the computer, over the one before it when
+# both are on the branch, and walks through it.
+on:
+  push:
+    branches: [try/on-my-phone]
+    paths: ['try/*.apk']
+permissions:
+  contents: read
+jobs:
+  phone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo chown "$(id -un)" /dev/kvm
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"; mkdir -p "$ANDROID_AVD_HOME" "$RUNNER_TEMP/pictures"
+          S="$ANDROID_HOME/cmdline-tools/latest/bin"; image='system-images;android-33;google_apis;x86_64'
+          (yes || true) | "$S/sdkmanager" "$image" emulator platform-tools > /dev/null 2>&1
+          echo no | "$S/avdmanager" create avd -n p -k "$image" -d pixel_2 -p "$ANDROID_AVD_HOME/p.avd" > /dev/null 2>&1
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          [ -f "$ANDROID_AVD_HOME/p.ini" ] || printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-33\n' "$ANDROID_AVD_HOME/p.avd" > "$ANDROID_AVD_HOME/p.ini"
+          nohup emulator -avd p -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/emu.log" 2>&1 &
+          for i in $(seq 80); do [ "$(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done
+          for file in $(ls try/*.apk | sort -V); do echo "$file"; adb install -r "$file"; done
+          python3 tools/try-on-phone.py "$RUNNER_TEMP/pictures"
