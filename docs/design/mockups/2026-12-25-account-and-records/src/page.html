@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StockMan account and records</title>
+<meta name="claude:search" content="Working phone screens for a cattle record app, in two parts: your account, and taking all your records out in one Excel file. Each part has three versions. Switch between them, do the same few jobs in each, then mark which one you prefer. A clickable prototype with an invented farm.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+{{base}}
+.bar{flex-wrap:wrap}.parts{display:grid;grid-template-columns:1fr 1fr;flex:1}.parts button{min-height:44px;font-weight:500;font-size:16px;color:var(--soft);border-bottom:2px solid var(--line)}.parts [aria-pressed=true]{background:none;color:var(--ink);font-weight:700;border-color:var(--on)}
+.vers{flex:1;grid-template-columns:auto auto auto}.vers button{padding:0 5px;font-size:14.5px;white-space:nowrap}#ph{height:calc(100svh - 118px)}.lnk2{min-height:46px;padding:0 4px;font-weight:500;font-size:14.5px;text-decoration:underline;white-space:nowrap}
+@media(min-width:760px){.lnk2{display:none}#ph{height:min(780px,calc(100svh - 142px))}}
+.page{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column}.page .in{flex:1;overflow-y:auto;overscroll-behavior:contain}
+#ph .hd .back{width:44px;height:48px;margin-left:-12px;display:grid;place-items:center}#ph .hd small{font-size:15px;font-weight:500;color:var(--quiet)}
+.u{min-height:48px;padding:0 8px;font-weight:500;color:var(--main);font-size:16px;text-decoration:underline;text-underline-offset:3px;text-align:center}.u.w{color:var(--warn)}
+.ln{grid-template-columns:60px 1fr auto}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{min-height:48px;padding:0 14px;border:1px solid var(--edge);border-radius:12px;background:#fff;font-weight:500}.chip[aria-pressed=true]{background:var(--main);color:#fff;border-color:var(--main)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);background:#e6eadf;gap:1px;border-block:1px solid #e6eadf}.pad button{min-height:50px;background:#fff;font-size:23px;font-weight:500}.pad button:active{background:var(--tint)}
+.page>.toast{position:static;margin:0 10px 10px;flex:none}
+.nr{font-style:normal;margin-right:4px}@media(max-width:350px){.nr{display:none}.vers button{font-size:13.5px}}
+@media(max-height:690px){.one svg.tg{width:74px;height:68px}.pad button{min-height:42px}.kg{font-size:30px}.one b.n{margin-top:0;font-size:18px}.tile{min-height:52px}}
+
+.dl{height:4px;border-block:1px solid var(--main);flex:none}#ph .toast{z-index:12;pointer-events:none}
+.ph{font-weight:700;padding:22px 18px 8px}
+.rw{display:flex;align-items:center;gap:8px;width:100%;min-height:60px;padding:6px 8px 6px 18px;border-bottom:1px solid var(--rule);text-align:left}.rw>span{flex:1}.rw b{display:block;font-size:18px;line-height:1.3}.rw small{display:block;color:var(--quiet);font-size:14.5px;line-height:1.35}.rw em{font-style:normal;color:var(--quiet);max-width:130px;text-align:right}.rw svg{color:var(--quiet);flex:none}.rw u{width:20px}.rw.op{background:var(--pick);border-bottom:0}
+.wd{font-style:normal;font-weight:500;color:var(--main);text-decoration:underline;text-underline-offset:3px;padding:0 10px;white-space:nowrap}
+.who{display:flex;align-items:center;gap:16px;width:100%;padding:18px 8px 18px 18px;text-align:left}.who>span{flex:1}.who b{display:block;font-size:22px;line-height:1.2;overflow-wrap:anywhere}.who small{color:var(--quiet);font-size:14.5px}
+.me{width:var(--s);height:var(--s);border-radius:50%;background:var(--main);color:#fff;font-style:normal;font-weight:700;font-size:calc(var(--s)*.42);display:grid;place-items:center;flex:none}
+.ln2{display:grid;grid-template-columns:112px 1fr auto;gap:8px;align-items:center;min-height:56px;padding:4px 10px 4px 18px;border-bottom:1px solid var(--rule)}.ln2 span{color:var(--quiet);font-size:15px;line-height:1.25}.ln2 b{font-weight:500;overflow-wrap:anywhere}.ln2.op{background:var(--pick);border-bottom:0}
+.fold{border-block:1px solid var(--rule);animation:fade .2s;background:#fff}.fold .ln2:last-of-type{border-bottom:0}.wds{display:flex;flex-wrap:wrap;gap:4px 10px;padding:4px 10px 8px;border-top:1px solid var(--rule)}
+.ed{padding:6px 18px 16px}.apart{padding:26px 10px 80px}.u.l{padding-left:0}
+.fl{display:block;color:var(--quiet);font-size:14.5px}.fl input{display:block;width:100%;height:54px;margin-top:5px;border:1px solid var(--edge);border-radius:12px;background:#fff;padding:0 14px;font-size:18px;color:var(--text);user-select:text;-webkit-user-select:text}
+.pf{display:block;width:100%;min-height:62px;text-align:left;border:1px solid var(--edge);border-radius:12px;background:#fff;padding:7px 14px;margin-bottom:8px}.pf small{display:block;color:var(--quiet);font-size:14px;line-height:1.3}.pf b{font-size:18px;line-height:1.35}.pf i{font-style:normal;font-weight:400;color:#8a927f}.rgt{text-align:right}
+.sm{color:var(--quiet);font-size:14.5px;margin-top:8px}.gs b{display:block;margin-top:10px}.t.w{color:var(--warn);margin-top:4px}
+.sheet.ct{text-align:center}.sheet.ct .me{margin:0 auto 8px}.sheet.ct h2{margin:0}.tls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.tl{min-height:76px;border:1px solid var(--edge);border-radius:12px;display:grid;justify-items:center;align-content:center;gap:4px;font-weight:500;font-size:15.5px;padding:6px}.tl svg{color:var(--main)}
+.lead{padding:14px 18px}.lead.sm{margin:0}.tw{overflow-x:auto;background:#fff;border-bottom:1px solid var(--rule);user-select:none}.rw.op+.tw{padding:0 0 12px 18px;background:var(--pick)}.tw table{border-collapse:collapse;font-size:15px;white-space:nowrap;background:#fff}.tw th,.tw td{border:1px solid var(--rule);padding:9px 11px;text-align:left}.tw th{background:var(--tint);font-weight:500}.tw td.n{text-align:right}.tw td:first-child,.tw th:first-child{position:sticky;left:0;background:#fff;font-weight:700}.tw th:first-child{background:var(--tint)}.tw .hi td{background:#fbf6df}
+.xl .tw{min-height:240px}.xl .sm{padding:0 14px}.fn{display:flex;gap:8px;align-items:center;padding:11px 14px;font-weight:500;color:var(--main)}.fn svg{flex:none}
+.tabs{display:flex;overflow-x:auto;border-top:1px solid var(--rule);background:var(--tint);flex:none}.tabs button{flex:1 0 auto;min-height:48px;padding:0 13px;font-weight:500;color:var(--quiet);border-right:1px solid var(--rule)}.tabs [aria-pressed=true]{background:#fff;color:var(--main);font-weight:700;box-shadow:inset 0 3px var(--main)}
+.inl{border-top:1px solid var(--rule);margin:0 -18px}.end{padding:90px 24px;text-align:center}.end h2{font-size:26px;margin-bottom:6px}
+.page .foot{padding-bottom:6px}
+</style></head><body><div class="wrap"><div class="left"><div class="bar"><div class="parts" id="parts"></div><div style="flex-basis:100%;height:0"></div><div class="vers" id="vers"></div><button class="lnk2" id="goj">What to try</button></div><div id="ph"></div></div>
+<div class="side" id="side"><h1 id="ttl"></h1><p id="about"></p>
+<ul id="todo"></ul><button class="lnk" id="again">Start this version again</button>
+<h2>Your picks</h2>
+<div class="q" data-q="work"><p>Which would you rather work with?</p><div></div></div>
+<div class="q" data-q="look"><p>Which one looks best?</p><div></div></div>
+<div class="q" data-q="farm"><p>Which would work best for farmers?</p><div></div></div>
+<div class="q" id="which"><p>Who may take the records out?</p><div style="grid-template-columns:1fr 1fr"></div></div>
+<div class="q"><p><label for="why">Why, or what should change?</label></p><textarea id="why" maxlength="1500"></textarea></div>
+<button class="act" id="other"></button><button class="act" id="copy">Copy my picks</button><p class="soft" id="note" role="status"></p>
+<p class="soft" style="margin-top:28px">Anna, her farm and all numbers are made up. No password is typed on this page. Someone who came with Google sees “Google” at Sign in with, and no password line.</p></div></div>
+<script>
+{{script}}
+</script></body></html>

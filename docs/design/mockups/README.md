@@ -35,6 +35,7 @@ For a new screen or flow Gerrit tries working versions with the same features an
 | [25 December 2026, round 21](2026-12-25-animal-card-settled/README.md) | The settled card: Fix details, Fix history, and moving a treatment to the right animal | Nearly. The small buttons are plain underlined words again. [Built](../../build-log/fix-an-animal.md) |
 | [25 December 2026, round 22](2026-12-25-calves/README.md) | Three ways to wean calves, and three to brand, castrate and dehorn at the crush | The crush: columns, with all three jobs, because a familiar feel is best. Weaning: two pens for himself, the list for farmers, settled in round 23 |
 | [25 December 2026, round 23](2026-12-25-weaning-list/README.md) | The weaning list in two parts, Going and Staying, beside the two pens | The list, without changes |
+| [25 December 2026, round 24](2026-12-25-account-and-records/README.md) | Three ways to show your account, and three to take all records out in one Excel file | Waiting for his review |
 
 ## Save a design and its feedback
 

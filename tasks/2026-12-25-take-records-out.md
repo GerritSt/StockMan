@@ -8,7 +8,7 @@ created: 2026-12-25
 from: Gerrit asked on 25 December 2026 to bring in the simple things that are still missing
 ---
 
-**Waits for Gerrit's pick** in design round C. The plan stands in [the simple features](../docs/plans/stages/2-field-mvp/simple-features.md#take-your-records-out). Don't build it before.
+**Waits for Gerrit's pick** in [design round 24](../docs/design/mockups/2026-12-25-account-and-records/README.md). The plan stands in [the simple features](../docs/plans/stages/2-field-mvp/simple-features.md#take-your-records-out). Don't build it before.
 
 **Build.** One Excel file with a sheet for the cattle, one for weights, one for medicine with slaughter dates, and one for everything else. Saved or sent like the file of a session. Cattle that were sold or died are in it, and say so.
 
