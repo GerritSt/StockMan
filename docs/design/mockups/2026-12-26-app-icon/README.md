@@ -1,7 +1,7 @@
 ---
 title: "The app's icon: Gerrit's bull, made for a phone"
 summary: The logo Gerrit drew beside the icon made from it, big, as big as on a phone, and in one colour.
-status: active
+status: agreed
 share: false
 updated: 2026-12-26
 ---
@@ -32,4 +32,4 @@ On Android 13 and Android 7, each on a phone in the computer, the phone drew the
 
 ## Result
 
-Waiting for his review. It is in Ignus's version already, because he said "everything can go into his version".
+**Reviewed by Gerrit on 26 December 2026: "Keep the new icon".** He could also have his logo exactly as he drew it. The icon is in Ignus's version, and goes into the next app file.
