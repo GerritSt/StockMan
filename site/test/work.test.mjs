@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseTask, tokensOf, workFor } from "../src/work/tasks.js";
+import { missingTime, parseTask, tokensOf, workFor } from "../src/work/tasks.js";
 import { route } from "../src/worker.js";
 import { resetKeyCache } from "../src/lib/access.js";
 import { env as makeEnv } from "./fake-env.mjs";
@@ -31,6 +31,8 @@ test("a task file parses: front matter, body, id and created from the file name,
   assert.equal(tokensOf("250k"), 250000);
   assert.equal(parseTask(file({ title: "x", status: "todo            # todo | done" })).status, "todo", "a trailing # comment is ignored");
   assert.equal(parseTask(file({ title: "x", status: "doing" })).status, "in_progress");
+  assert.equal(parseTask(file({ title: "x", time: "measured" })).time, "measured");
+  assert.equal(parseTask(file({ title: "x", time: "a guess" })).time, "", "only measured or estimated");
 });
 
 test("next: `order` sets the order within a phase; without it, by due date, then created, then file name", () => {
@@ -48,20 +50,22 @@ test("work: now (blocked last), next in stage order, done newest first; dropped 
   assert.deepEqual(w.now.map(t => t.title), ["Vision doc", "Waiting on Ivan"]);
   assert.deepEqual(w.next.map(t => t.title), ["BRD", "Mock-up"]);
   assert.deepEqual(w.done.map(t => t.title), ["Hub online", "Recorded", "Old idea"]);
-  assert.deepEqual(w.byPhase, [{ phase: "Vision", done: 2, total: 5, work: 5, review: 0 }, { phase: "Design", done: 1, total: 2, work: 2.5, review: 0 }]);
+  assert.deepEqual(w.byPhase, [{ phase: "Vision", done: 2, total: 5, work: 4, review: 0 }, { phase: "Design", done: 1, total: 2, work: 2.5, review: 0 }]);
 });
 
-test("the actual defaults to the estimate on done tasks, marked; only confirmed tasks count for estimate against actual", () => {
+test("the estimate never stands in for the time a done task took; only confirmed tasks count for estimate against actual", () => {
   const w = workFor(T, stages);
   const by = Object.fromEntries(w.done.map(t => [t.title, t]));
   assert.deepEqual([by["Hub online"].hours, by["Hub online"].basis], [3, "confirmed"]);
-  assert.deepEqual([by["Old idea"].hours, by["Old idea"].basis], [1, "estimate"]);
+  assert.deepEqual([by["Old idea"].hours, by["Old idea"].basis], [0, "none"]);
+  assert.deepEqual(missingTime(T).map(t => t.title), ["Old idea"]);
   assert.deepEqual([by["Recorded"].hours, by["Recorded"].basis], [2.5, "recorded"]);
   assert.equal(T[2].actual, 1, "spent is read as the actual");
   const t = w.totals;
-  assert.equal(t.spent, 3 + 1 + 2.5 + 1);
-  assert.equal(t.unconfirmed, 3.5);
-  assert.equal(t.toConfirm, 2);
+  assert.equal(t.spent, 3 + 2.5 + 1);
+  assert.equal(t.unconfirmed, 2.5);
+  assert.equal(t.toConfirm, 1);
+  assert.equal(t.noTime, 1);
   assert.equal(t.noEstimate, 1);
   assert.equal(t.left, 3 + 3 + 6);
   assert.deepEqual(t.accuracy, { estimate: 2, actual: 3, tasks: 1 });
@@ -90,7 +94,7 @@ test("every done task is in the list, however many there are", () => {
 test("without numbers, hours, estimates and tokens are stripped", () => {
   const w = workFor(T, stages, { numbers: false });
   assert.equal(w.totals, null);
-  for (const t of [...w.now, ...w.next, ...w.done]) for (const k of ["estimate", "actual", "review", "confirmed", "hours", "basis", "tokens"]) assert.ok(!(k in t), k);
+  for (const t of [...w.now, ...w.next, ...w.done]) for (const k of ["estimate", "actual", "time", "review", "confirmed", "hours", "basis", "tokens"]) assert.ok(!(k in t), k);
 });
 
 test("/api/state: everyone gets the list, hours only for owners and WORK_VIEWERS; switches WORK_LIST and WORK_NUMBERS", async () => {
@@ -105,7 +109,7 @@ test("/api/state: everyone gets the list, hours only for owners and WORK_VIEWERS
   assert.equal(s.me.worker, false);
   assert.equal(s.work.numbers, false);
   assert.ok(!("hours" in s.work.done[0]) && !("estimate" in s.work.done[0]));
-  assert.equal((await get({}, "owner@x.co")).work.totals.spent, 7.5);
+  assert.equal((await get({}, "owner@x.co")).work.totals.spent, 6.5);
   assert.equal((await get({ WORK_VIEWERS: "pat@partner.example" }, "pat@partner.example")).work.numbers, true);
   assert.equal((await get({ WORK_NUMBERS: "everyone" }, "pat@partner.example")).work.numbers, true);
   assert.equal((await get({ WORK_LIST: "viewers" }, "pat@partner.example")).work, undefined);

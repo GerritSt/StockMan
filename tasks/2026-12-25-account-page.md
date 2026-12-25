@@ -4,6 +4,8 @@ status: done
 phase: Build
 who: Claude, designed with Gerrit
 estimate: 3
+actual: 0.2
+time: measured
 created: 2026-12-25
 done: 2026-12-25
 from: Gerrit asked on 25 December 2026 for an "account page"

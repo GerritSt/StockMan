@@ -17,7 +17,11 @@ for (const name of tasks) {
   assert(field('title') && field('who') && Number(field('estimate')) > 0, name);
   assert(phases.has(field('phase')), name + ' unknown phase');
   assert(['todo','in_progress','done','blocked','dropped'].includes(field('status')), name);
-  if (field('status') === 'done') assert(field('done'), name + ' missing completion date');
+  if (field('status') === 'done') {
+    assert(field('done'), name + ' missing completion date');
+    assert(Number(field('actual')) > 0, name + ' is done without the hours it really took. Add actual, see site/README.md#tasks');
+    if (field('done') >= '2026-12-25') assert(['measured','estimated'].includes(field('time')), name + ' needs time: measured or estimated');
+  }
 }
 const docs = readdirSync('docs', {recursive: true}).filter(p => p.endsWith('.md')).map(p => 'docs/' + p);
 const slugs = new Set();

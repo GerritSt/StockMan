@@ -4,6 +4,8 @@ status: done
 phase: Design
 who: Claude, reviewed by Gerrit
 estimate: 0.5
+actual: 0.5
+time: estimated
 review: 0.4
 created: 2026-12-23
 done: 2026-12-24

@@ -6,6 +6,7 @@ phase: Build
 who: Claude, for review by Gerrit
 estimate: 1
 actual: 0.7
+time: measured
 created: 2026-12-25
 from: The computer test of v1.0.0-mvp.3, and a walk through StockMan Try on a simulated phone
 ---

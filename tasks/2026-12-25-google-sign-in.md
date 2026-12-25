@@ -4,6 +4,8 @@ status: in_progress
 phase: Build
 who: Claude, for review by Gerrit
 estimate: 3
+actual: 1.3
+time: measured
 created: 2026-12-25
 from: Gerrit, 25 December 2026, "I would also like to enable Google sign-in so that we can really quickly, easily sign in"
 ---

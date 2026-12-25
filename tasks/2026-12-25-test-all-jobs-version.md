@@ -3,6 +3,7 @@ title: Test the version with all seventeen jobs by computer
 status: done
 done: 2026-12-25
 actual: 2.3
+time: measured
 phase: Testing
 who: Claude
 estimate: 3

@@ -4,6 +4,8 @@ status: done
 phase: Vision
 who: Claude and Codex, for Gerrit to read
 estimate: 2
+actual: 2
+time: estimated
 review: 0.7
 created: 2026-12-17
 done: 2026-12-21

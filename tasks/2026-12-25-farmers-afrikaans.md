@@ -4,6 +4,8 @@ status: in_progress
 who: Claude, reviewed by Gerrit
 phase: Design
 estimate: 24
+actual: 0.3
+time: measured
 created: 2026-12-25
 from: Gerrit asked on 25 December 2026 how to translate the app with the dialect farmers use, in a way that can be refined
 ---

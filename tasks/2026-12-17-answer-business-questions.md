@@ -4,6 +4,8 @@ status: done
 phase: Is there a business?
 who: Ignus and Gerrit
 estimate: 2
+actual: 2
+time: estimated
 order: 1
 created: 2026-12-17
 from: thread "Set up StockMan hub with questionnaire"

@@ -4,6 +4,8 @@ status: done
 phase: Build
 who: Gerrit
 estimate: 10
+actual: 10
+time: estimated
 created: 2026-01-09
 done: 2026-01-10
 from: Written on 24 December 2026, when Gerrit asked for hours on all work
