@@ -1,16 +1,16 @@
 ---
 title: Fix an animal's details
 status: todo
-phase: Design
+phase: Build
 who: Claude, designed with Gerrit
 estimate: 5
 created: 2026-12-25
 from: Gerrit asked on 25 December 2026 for "fixing details"
 ---
 
-**Waits for Gerrit's pick** in [design round 20](../docs/design/mockups/2026-12-25-fix-an-animal/README.md). The plan stands in [the simple features](../docs/plans/stages/2-field-mvp/simple-features.md#fix-an-animals-details). Don't build it before.
+**Settled** in [design round 21](../docs/design/mockups/2026-12-25-animal-card-settled/README.md). The plan stands in [the simple features](../docs/plans/stages/2-field-mvp/simple-features.md#fix-an-animals-details).
 
-**Build.** From the card of an animal: change its kind, male or female, breed, birth date, mother, father and tag colour. Old and new stand beside each other before saving. One record, `details-fixed`, with every change in it. The history says "Breed was Angus, now Bonsmara".
+**Build.** **Fix details** on the card shows a **Change** button on every line. Until then only **Add** shows, where something is missing. Press and hold opens a line at once. From there: change its kind, male or female, breed, birth date, mother, father and tag colour. Old and new stand beside each other before saving. One record, `details-fixed`, with every change in it. The history says "Breed was Angus, now Bonsmara".
 
 **Rules.** Farmer and foreman, unless Gerrit chooses otherwise. A mother is a cow or heifer and a father a bull. Neither is the animal itself or one of its own calves, and an older birth date of the child warns. When the other phone changed the same thing, the last one received counts and the history shows both.
 

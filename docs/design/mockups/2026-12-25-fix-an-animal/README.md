@@ -8,7 +8,7 @@ updated: 2026-12-25
 
 # Design round 20: put right what is wrong about an animal
 
-**Waiting for Gerrit's picks.** This is round A of the [simple features](../../../plans/stages/2-field-mvp/simple-features.md#2--needs-a-small-design). Gerrit agreed to that plan on 25 December 2026. Open [index.html](index.html) in a browser. Design only. It does not approve building.
+**Reviewed on 25 December 2026.** [The result](#result) is below. This is round A of the [simple features](../../../plans/stages/2-field-mvp/simple-features.md#2--needs-a-small-design). Gerrit agreed to that plan on 25 December 2026. Open [index.html](index.html) in a browser. Design only. It does not approve building.
 
 ## The job
 
@@ -55,4 +55,17 @@ Each version was run through all four jobs in a browser at 360 and 320 pixels wi
 
 ## Result
 
-Not yet reviewed.
+**Reviewed by Gerrit on 25 December 2026.** Version 1, the card, to work with and for looks. Version 3, the full page, for farmers.
+
+> The card looks good. I just think keeping the change buttons available the entire time is visual clutter. Maybe a small pencil button next to details that enables editing. I do think the add button is fine to have as some details are important and the farmer should be reminded to add those. Then also pressing and holding should also enable editing. I just realized that some farmers may really be non technical and then actual words for actions is better and also if its available to easily see and understand
+
+| He said | What it becomes |
+| --- | --- |
+| Change buttons all the time are clutter | One button, **Fix details**, shows them |
+| A small pencil, but words are better for farmers who are not technical | The words, with the pencil beside them |
+| Add may stay | It does, only where something is missing |
+| Press and hold | Opens the line, beside the button |
+
+On a treatment for the wrong animal he said: "Yes, offer to move it".
+
+Version 3 broke "simple over complete" on purpose. The settled card is in [round 21](../2026-12-25-animal-card-settled/README.md).
