@@ -8,6 +8,7 @@ import '../look/ear_tag.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
+import '../look/word_button.dart';
 import '../words/animal_words.dart';
 import 'dose_sheet.dart';
 import 'session_table.dart';
@@ -81,17 +82,17 @@ class FoundInSession extends StatelessWidget {
                 final was? => Text('Was $was'),
                 null => null,
               },
-              trailing: Text('Add', style: Look.strong.copyWith(color: Look.main)),
+              trailing: WordButton('Add', label: 'Add ${tagWords(animal)}', onPressed: () => onAdd!(animal)),
               onTap: () => onAdd!(animal),
             ),
         ],
         if (typed.isNotEmpty && onAddNew != null && !found.any((animal) => animal.tag == typed))
           Align(
             alignment: Alignment.centerLeft,
-            child: TextButton.icon(
+            child: WordButton(
+              'Add $typed as a new animal',
+              sign: Icons.add,
               onPressed: () => onAddNew!(typed),
-              icon: const Icon(Icons.add),
-              label: Text('Add $typed as a new animal'),
             ),
           ),
       ],

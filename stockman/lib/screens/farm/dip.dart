@@ -200,20 +200,11 @@ class _DipPageState extends State<_DipPage> {
     );
   }
 
-  Widget _leftLine(_Dip dip) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    spacing: 6,
-    children: [
-      if (dip.left.isNotEmpty) TagsOf(dip.left),
-      OutlinedButton(
-        style: OutlinedButton.styleFrom(
-          alignment: Alignment.centerLeft,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-        ),
-        onPressed: () => _pickLeft(dip.here),
-        child: Text(dip.left.isEmpty ? 'Nobody' : 'Change'),
-      ),
-    ],
+  Widget _leftLine(_Dip dip) => PickLine.of(
+    dip.left.isEmpty ? null : TagsOf(dip.left),
+    none: 'Nobody',
+    what: 'who was not dipped',
+    onPick: () => _pickLeft(dip.here),
   );
 }
 

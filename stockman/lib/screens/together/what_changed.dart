@@ -8,6 +8,7 @@ import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
+import '../look/word_button.dart';
 import '../words/day_words.dart';
 import '../words/news_words.dart';
 import '../words/problem_words.dart';
@@ -91,10 +92,7 @@ class _NoticeStrip extends StatelessWidget {
   Widget build(BuildContext context) => _Strip(
     children: [
       Expanded(child: Text(words)),
-      TextButton(
-        onPressed: onOk,
-        child: const Text('OK', style: TextStyle(decoration: TextDecoration.underline)),
-      ),
+      WordButton('OK', onPressed: onOk),
     ],
   );
 }

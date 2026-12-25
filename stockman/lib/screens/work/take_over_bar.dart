@@ -8,6 +8,7 @@ import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
+import '../look/word_button.dart';
 import '../words/problem_words.dart';
 import '../words/session_words.dart';
 
@@ -40,9 +41,9 @@ class TakeOverBar extends StatelessWidget {
             ),
           ),
           if (waiting)
-            TextButton(onPressed: () => _stopWaiting(context), child: const Text('Stop waiting'))
+            WordButton('Stop waiting', onPressed: () => _stopWaiting(context))
           else if (session.recorder != book.me.person)
-            TextButton(onPressed: () => _askTakeOver(context, session), child: const Text('Take over')),
+            WordButton('Take over', onPressed: () => _askTakeOver(context, session)),
         ],
       ),
     );

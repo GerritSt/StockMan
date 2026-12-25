@@ -17,6 +17,7 @@ import '../../look/header.dart';
 import '../../look/look.dart';
 import '../../look/save_button.dart';
 import '../../look/undo_bar.dart';
+import '../../look/word_button.dart';
 import '../../words/count_words.dart';
 import '../../words/vet_words.dart';
 import 'confirm_medicine.dart';
@@ -230,16 +231,10 @@ class _VetVisitPageState extends State<VetVisitPage> {
 
   Widget get _whichCattle => FormLine(
     'Cattle',
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 6,
-      children: [
-        if (_cattle.isNotEmpty) TagsOf([for (final id in _cattle) ?_farm.animal(id)]),
-        OutlinedButton(
-          onPressed: _pick,
-          child: Text(_cattle.isEmpty ? 'Choose the cattle' : 'Change the cattle'),
-        ),
-      ],
+    child: PickLine.of(
+      _cattle.isEmpty ? null : TagsOf([for (final id in _cattle) ?_farm.animal(id)]),
+      what: 'the cattle',
+      onPick: _pick,
     ),
   );
 
@@ -270,9 +265,13 @@ class _VetVisitPageState extends State<VetVisitPage> {
       children: [
         if (_photo case final photo?) ...[
           ReportPhoto(photo, height: 150),
-          OutlinedButton(
-            onPressed: () => setState(() => _photo = _report = null),
-            child: const Text('Take it away'),
+          Align(
+            alignment: Alignment.centerRight,
+            child: WordButton(
+              'Remove',
+              label: 'Remove the photo',
+              onPressed: () => setState(() => _photo = _report = null),
+            ),
           ),
         ] else ...[
           OutlinedButton.icon(

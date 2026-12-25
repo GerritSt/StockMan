@@ -7,6 +7,7 @@ import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../look/ear_tag.dart';
 import '../look/look.dart';
+import '../look/word_button.dart';
 import '../words/job_words.dart';
 import 'job_choices.dart';
 import 'session_order.dart';
@@ -82,11 +83,7 @@ class SessionTable extends StatelessWidget {
           alignment: Alignment.centerLeft,
           child: Padding(
             padding: const EdgeInsets.all(6),
-            child: TextButton.icon(
-              onPressed: onAdd,
-              icon: const Icon(Icons.add),
-              label: const Text('Add cattle'),
-            ),
+            child: WordButton('Add cattle', sign: Icons.add, onPressed: onAdd),
           ),
         ),
     ],

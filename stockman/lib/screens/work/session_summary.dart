@@ -6,6 +6,7 @@ import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../look/ear_tag.dart';
 import '../look/look.dart';
+import '../look/word_button.dart';
 import '../words/animal_words.dart';
 import '../words/job_words.dart';
 import 'changed_results.dart';
@@ -80,7 +81,7 @@ class SessionSummary extends StatelessWidget {
                     ),
                   ),
               if (notDone.length > shown.length)
-                TextButton(onPressed: onMore, child: Text('${notDone.length - shown.length} more')),
+                WordButton('${notDone.length - shown.length} more', onPressed: onMore),
             ],
           ),
         ],

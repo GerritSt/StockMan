@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../../account/account.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
+import '../look/word_button.dart';
 import 'form_page.dart';
 import 'google_button.dart';
 
@@ -158,9 +159,9 @@ class _AccountFormState extends State<_AccountForm> {
       button: _isNew ? 'Create account' : 'Sign in',
       missing: _missing,
       onDone: _send,
-      below: TextButton(
+      below: WordButton(
+        _isNew ? 'I already have an account' : 'Create an account',
         onPressed: () => setState(() => _isNew = !_isNew),
-        child: Text(_isNew ? 'I already have an account' : 'Create an account'),
       ),
       fields: [
         if (_isNew)
@@ -184,9 +185,9 @@ class _AccountFormState extends State<_AccountForm> {
           longest: 60,
           hidden: !_showPassword,
           fillIn: _isNew ? AutofillHints.newPassword : AutofillHints.password,
-          beside: OutlinedButton(
+          beside: WordButton(
+            _showPassword ? 'Hide' : 'Show',
             onPressed: () => setState(() => _showPassword = !_showPassword),
-            child: Text(_showPassword ? 'Hide' : 'Show'),
           ),
         ),
       ],

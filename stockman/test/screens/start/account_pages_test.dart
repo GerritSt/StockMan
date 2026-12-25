@@ -161,6 +161,8 @@ void main() {
       tester.view.viewInsets = const FakeViewPadding(bottom: 270 * 2);
       account.problem = AccountProblem.serviceDown;
       await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Create account'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Create account'));
       await tester.pumpAndSettle();
       expect(find.textContaining('does not work right now').hitTestable(), findsOneWidget);

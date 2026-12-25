@@ -7,7 +7,7 @@ import '../look/save_button.dart';
 
 /// A page that asks for something, with one button at the bottom. The button says what is still [missing].
 /// When [onDone] fails it says why, and what was typed stays.
-class FormPage extends StatelessWidget {
+class FormPage extends StatefulWidget {
   const FormPage({
     super.key,
     required this.title,
@@ -27,45 +27,64 @@ class FormPage extends StatelessWidget {
   final Widget? below;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: FarmHeader(title),
-    body: AutofillGroup(
-      // Only an account that works is worth keeping. The page says so itself.
-      onDisposeAction: AutofillContextAction.cancel,
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(Look.side, 14, Look.side, 14),
-        children: [
-          ...fields,
-          if (below != null)
-            Transform.translate(
-              // The words of the button stand below the fields, not its edge.
-              offset: const Offset(-12, 0),
-              child: Align(alignment: Alignment.centerLeft, child: below),
-            ),
-        ],
-      ),
-    ),
-    bottomNavigationBar: Padding(
-      // The button stays above the keyboard.
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+  State<FormPage> createState() => _FormPageState();
+}
+
+class _FormPageState extends State<FormPage> {
+  /// Keeps what the button says went wrong, also when it moves between the bottom and the fields.
+  final _button = GlobalKey();
+
+  @override
+  Widget build(BuildContext context) {
+    // With large letters and the keyboard open there is no room left for a button that stays.
+    final room = MediaQuery.sizeOf(context).height - MediaQuery.viewInsetsOf(context).bottom;
+    final scrolls = room / MediaQuery.textScalerOf(context).scale(1) < 330;
+    final FormPage(:title, :fields, :missing, :below) = widget;
+    final button = SaveButton(
+      key: _button,
+      missing ?? widget.button,
+      whileBusy: 'One moment',
+      onSave: missing == null ? widget.onDone : null,
+    );
+    return Scaffold(
+      appBar: FarmHeader(title),
+      body: AutofillGroup(
+        // Only an account that works is worth keeping. The page says so itself.
+        onDisposeAction: AutofillContextAction.cancel,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(Look.side, 14, Look.side, 14),
           children: [
-            const DoubleLine(),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Look.boxSide, vertical: 9),
-              child: SaveButton(
-                missing ?? button,
-                whileBusy: 'One moment',
-                onSave: missing == null ? onDone : null,
+            ...fields,
+            if (scrolls) ...[button, const SizedBox(height: 6)],
+            if (below != null)
+              Transform.translate(
+                // The words of the button stand below the fields, not its edge.
+                offset: const Offset(-8, 0),
+                child: Align(alignment: Alignment.centerLeft, child: below),
               ),
-            ),
           ],
         ),
       ),
-    ),
-  );
+      bottomNavigationBar: scrolls
+          ? null
+          : Padding(
+              // The button stays above the keyboard.
+              padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+              child: SafeArea(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const DoubleLine(),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: Look.boxSide, vertical: 9),
+                      child: button,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+    );
+  }
 }
 
 /// A field with its name above it, and sometimes a button [beside] it.

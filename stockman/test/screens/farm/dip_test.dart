@@ -51,7 +51,7 @@ void main() {
       if (width == 360 && text == 1) await savePicture(tester, 'dip-count-attention-dip');
       if (width == 320 && text == 1.3) await savePicture(tester, 'dip-count-attention-dip-small');
 
-      await tap(tester, 'Nobody');
+      await tap(tester, 'Choose');
       await tapOn(tester, find.text('0011'));
       await tap(tester, '1 animal not dipped');
       await tap(tester, 'Dip 4 cattle');

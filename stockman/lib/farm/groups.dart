@@ -99,7 +99,7 @@ extension GroupActions on FarmBook {
   ///
   /// Those that [stay] behind go to another group in the same go: the existing group [stayIn], or a new
   /// one called [stayInNew], which stands in the camp that the others leave.
-  Future<void> moveGroup(
+  Future<Record> moveGroup(
     String group, {
     required String camp,
     List<String> stay = const [],

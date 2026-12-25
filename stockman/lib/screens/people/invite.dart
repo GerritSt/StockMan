@@ -178,7 +178,7 @@ class _ShowCodeState extends State<_ShowCode> {
         const SizedBox(height: 4),
         SaveButton(
           'Take the code back',
-          quiet: true,
+          warns: true,
           whileBusy: 'One moment',
           onSave: () => _takeBack(scope),
         ),

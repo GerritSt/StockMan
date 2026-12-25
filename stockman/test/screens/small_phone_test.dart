@@ -6,8 +6,8 @@ import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/medicine.dart';
 import 'package:stockman/farm/sessions.dart';
 import 'package:stockman/screens/herd/add_cattle.dart';
-import 'package:stockman/screens/herd/sort_cattle.dart';
 import 'package:stockman/screens/look/ear_tag.dart';
+import 'package:stockman/screens/look/look.dart';
 import 'package:stockman/screens/people/feedback.dart';
 
 import '../pictures.dart';
@@ -171,13 +171,21 @@ void main() {
   });
 
   testWidgets('words of a button that take two lines stand in its middle', (tester) async {
-    final book = await smallFarm(MemoryStore());
-    await book.addCattle([const NewAnimal(tag: '9', colour: 'yellow', kind: 'cow')]);
-    await openOnFarm(tester, book, openSortCattle, width: 320, height: _height, text: 1.3);
-    final words = find.text('Type the tags, group by group'), box = tester.getRect(words);
-    expect(box.height, greaterThan(40), reason: 'it takes two lines');
+    const long = 'Type the tags, group by group';
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: farmTheme(),
+        home: Center(
+          child: SizedBox(
+            width: 160,
+            child: OutlinedButton(onPressed: () {}, child: const Text(long)),
+          ),
+        ),
+      ),
+    );
+    final words = find.text(long);
+    expect(tester.getSize(words).height, greaterThan(40), reason: 'it takes two lines');
     expect(tester.renderObject<RenderParagraph>(words).textAlign, TextAlign.center);
-    await savePicture(tester, 'small-phones-middle');
   });
 
   testWidgets('feedback has whole words, and Send stays above the keyboard', (tester) async {

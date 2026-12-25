@@ -8,7 +8,7 @@ import '../farm_scope.dart';
 import '../look/header.dart';
 import '../look/look.dart';
 import '../look/page_bar.dart';
-import '../look/popup.dart';
+import '../look/ways.dart';
 import 'add_cattle.dart';
 import 'from_list/choose_file.dart';
 import 'herd_filter.dart';
@@ -122,39 +122,12 @@ class _HerdPageState extends State<HerdPage> {
     );
   }
 
-  Future<void> _openGroupsAndCamps(BuildContext context) => _openChoice(context, 'Groups and camps', [
+  Future<void> _openGroupsAndCamps(BuildContext context) => openWays(context, 'Groups and camps', [
     ('New group', Icons.grid_view, openNewGroup),
     ('New camp', Icons.place_outlined, openNewCamp),
     if (FarmScope.of(context).farm.camps.isNotEmpty) ('Change a camp', Icons.edit_outlined, openChangeCamp),
   ]);
 }
-
-/// A sheet with a few things to do, each with its sign. A tap closes the sheet and opens that page.
-Future<void> _openChoice(
-  BuildContext context,
-  String title,
-  List<(String, IconData, Future<void> Function(BuildContext context))> choices,
-) => showSheet(
-  context,
-  title: title,
-  builder: (sheet) => Column(
-    children: [
-      for (final (name, sign, open) in choices)
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          horizontalTitleGap: 16,
-          leading: Icon(sign),
-          title: Text(name, style: Look.strong.copyWith(fontSize: 18)),
-          onTap: () {
-            Navigator.of(sheet).pop();
-            open(context);
-          },
-        ),
-      const SizedBox(height: 8),
-      TextButton(onPressed: () => Navigator.of(sheet).pop(), child: const Text('Close')),
-    ],
-  ),
-);
 
 /// The herd while someone types a tag number. The exact tag comes first.
 class FindTagPage extends StatefulWidget {
@@ -210,13 +183,13 @@ class _Nothing extends StatelessWidget {
   );
 }
 
-/// Floats over the list. It shrinks to a plus when the farmer scrolls down, so that it covers less.
+/// Floats over the list as only a plus, so that it covers as little of the list as it can.
 class AddCattleButton extends StatelessWidget {
   const AddCattleButton(this.scroll, {super.key});
 
   final ScrollController scroll;
 
-  Future<void> _askHow(BuildContext context) => _openChoice(context, 'Add cattle', [
+  Future<void> _askHow(BuildContext context) => openWays(context, 'Add cattle', [
     for (final (name, sign, open) in const [
       ('Type the tags', Icons.keyboard_outlined, openAddCattle),
       ('From an Excel list', Icons.table_chart_outlined, openChooseFile),
@@ -236,15 +209,13 @@ class AddCattleButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => !FarmScope.of(context).can(Act.changeHerd)
       ? const SizedBox.shrink()
-      : ListenableBuilder(
-          listenable: scroll,
-          builder: (context, _) => FloatingActionButton.extended(
+      : SizedBox.square(
+          dimension: 52,
+          child: FloatingActionButton(
             tooltip: 'Add cattle',
             heroTag: null,
-            isExtended: !scroll.hasClients || scroll.offset < 40,
             onPressed: () => _askHow(context),
-            icon: const Icon(Icons.add),
-            label: const Text('Add cattle'),
+            child: const Icon(Icons.add, size: 26),
           ),
         );
 }

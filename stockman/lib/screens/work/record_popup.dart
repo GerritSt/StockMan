@@ -18,6 +18,7 @@ import '../look/last_look.dart' show quickTapRest;
 import '../look/look.dart';
 import '../look/number_pad.dart';
 import '../look/popup.dart';
+import '../look/word_button.dart';
 import '../words/animal_words.dart';
 import '../words/check_words.dart';
 import '../words/job_words.dart';
@@ -421,10 +422,7 @@ class _RecordPopupState extends State<_RecordPopup> {
             if (changing && _session.result(widget.animalId, job) != null)
               Align(
                 alignment: Alignment.centerLeft,
-                child: TextButton(
-                  onPressed: () => _takeBack(job),
-                  child: Text('Remove ${jobInside(job.id)}'),
-                ),
+                child: WordButton('Remove ${jobInside(job.id)}', onPressed: () => _takeBack(job)),
               ),
           ],
         ),
@@ -436,11 +434,16 @@ class _RecordPopupState extends State<_RecordPopup> {
     decoration: const BoxDecoration(
       border: Border(top: BorderSide(color: Look.line)),
     ),
-    child: TextButton.icon(
-      onPressed: _somethingElse,
-      style: TextButton.styleFrom(alignment: Alignment.centerLeft, padding: const EdgeInsets.all(12)),
-      icon: const Icon(Icons.add),
-      label: Text('Something else for ${tagWords(_animal)}'),
+    child: Align(
+      alignment: Alignment.centerLeft,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+        child: WordButton(
+          'Something else for ${tagWords(_animal)}',
+          sign: Icons.add,
+          onPressed: _somethingElse,
+        ),
+      ),
     ),
   );
 

@@ -115,12 +115,12 @@ class _Line extends StatelessWidget {
 
 /// One animal with its tag, what it is, its group and its camp.
 class ParentRow extends StatelessWidget {
-  const ParentRow(this.animal, {super.key, required this.onTap, this.boxed = false});
+  const ParentRow(this.animal, {super.key, this.onTap, this.boxed = false});
 
   final Animal animal;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
-  /// As a button on the page, instead of a row in the list.
+  /// On the page itself, instead of a row in the list.
   final bool boxed;
 
   @override
@@ -128,14 +128,9 @@ class ParentRow extends StatelessWidget {
     final farm = FarmScope.of(context).farm;
     final group = animal.group == null ? null : farm.group(animal.group!);
     return ListTile(
-      contentPadding: EdgeInsets.fromLTRB(boxed ? 10 : Look.boxSide, 4, 8, 4),
+      contentPadding: boxed ? EdgeInsets.zero : const EdgeInsets.fromLTRB(Look.boxSide, 4, 8, 4),
       horizontalTitleGap: boxed ? 10 : 24,
-      shape: boxed
-          ? RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: const BorderSide(color: Look.edge),
-            )
-          : null,
+      shape: boxed ? const Border() : null,
       leading: EarTag(tag: animal.tag, colour: animal.colour, width: boxed ? 46 : 50),
       title: Text(animalWords(animal.kind, animal.breed?.name ?? '')),
       subtitle: Wrap(
@@ -145,7 +140,6 @@ class ParentRow extends StatelessWidget {
           if (group != null) CampOf(group),
         ],
       ),
-      trailing: boxed ? const Icon(Icons.chevron_right) : null,
       onTap: onTap,
     );
   }

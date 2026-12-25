@@ -35,7 +35,7 @@ void main() {
     final before = all().length;
     await savePicture(tester, 'profile-extras-medicine');
 
-    await tester.tap(find.byTooltip('Add a product'));
+    await tester.tap(find.text('Add a product'));
     await tester.pumpAndSettle();
     await savePicture(tester, 'profile-extras-add-product');
     expect(mainButton(tester), ('Enter the name', false));

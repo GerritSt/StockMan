@@ -43,7 +43,7 @@ void main() {
   }
 
   final changesHerd = [
-    find.text('Add cattle'),
+    find.byTooltip('Add cattle'),
     find.byTooltip('Groups and camps'),
     find.text('Put in a group'),
     find.text('Add your cattle'),
@@ -68,7 +68,7 @@ void main() {
         await goTo(tester, page);
         if (page == 'Work') expect(find.text('Start new session'), findsOneWidget);
         if (page == 'Herd') {
-          expect(find.text('Add cattle'), may ? findsOneWidget : findsNothing);
+          expect(find.byTooltip('Add cattle'), may ? findsOneWidget : findsNothing);
           expect(find.byTooltip('Groups and camps'), may ? findsOneWidget : findsNothing);
           await savePicture(tester, 'profiles-and-joining-${profile.name}-herd');
         }

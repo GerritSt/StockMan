@@ -4,11 +4,15 @@ import '../../farm/cattle.dart';
 import '../../farm/farm.dart';
 import '../../farm/groups.dart';
 import '../../farm/record.dart';
+import '../../farm/undo.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
+import '../look/form_rows.dart';
 import '../look/header.dart';
+import '../look/leave_page.dart';
 import '../look/look.dart';
 import '../look/save_button.dart';
+import '../look/undo_bar.dart';
 import '../words/count_words.dart';
 import '../words/day_words.dart';
 import '../words/group_words.dart';
@@ -33,8 +37,6 @@ String sinceWords(Day since, {required Day today}) => switch (since.daysUntil(to
   final days => '$days days',
 };
 
-enum _When { today, yesterday, earlier }
-
 class _MoveGroup extends StatefulWidget {
   const _MoveGroup(this.group);
 
@@ -53,7 +55,6 @@ class _MoveGroupState extends State<_MoveGroup> {
   String? _stayIn;
   final _newName = TextEditingController();
 
-  _When _when = _When.today;
   Day? _earlier;
 
   @override
@@ -73,28 +74,7 @@ class _MoveGroupState extends State<_MoveGroup> {
   Farm get _farm => FarmScope.of(context).farm;
   Day get _today => FarmScope.of(context).book.today;
 
-  Day? get _day => switch (_when) {
-    _When.today => _today,
-    _When.yesterday => _today.plus(-1),
-    _When.earlier => _earlier,
-  };
-
-  Future<void> _pickWhen(_When when) async {
-    if (when != _When.earlier) return setState(() => _when = when);
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: _date(_earlier ?? _today),
-      firstDate: _date(_today.plus(-5 * 365)),
-      lastDate: _date(_today),
-    );
-    if (picked == null || !mounted) return;
-    setState(() {
-      _when = when;
-      _earlier = Day.of(picked);
-    });
-  }
-
-  static DateTime _date(Day day) => DateTime.parse(day.text);
+  Day get _day => _earlier ?? _today;
 
   Future<void> _pickStay(Group group) async {
     final stay = await pickCattle(
@@ -133,7 +113,7 @@ class _MoveGroupState extends State<_MoveGroup> {
         if (wrongGroupName(_farm, _newName.text) case final wrong?) return wrong;
       }
     }
-    if (group.since case final since? when group.camp != null && since.isAfter(_day!)) {
+    if (group.since case final since? when group.camp != null && since.isAfter(_day)) {
       return 'It came to ${campNow(_farm, group)} ${_onDay(since)}';
     }
     return null;
@@ -148,11 +128,13 @@ class _MoveGroupState extends State<_MoveGroup> {
   Future<void> _save(Group group) async {
     final title = groupTitle(group.name), camp = _camp.nameIn(_farm);
     final stay = [for (final animal in _stay(group)) animal.id];
-    final messenger = ScaffoldMessenger.of(context);
+    final messenger = ScaffoldMessenger.of(context), page = Navigator.of(context);
+    final book = FarmScope.of(context).book;
     // A new camp and the move are saved together, or neither of them.
-    await FarmScope.of(context).book.saveTogether((draft) async {
+    late Record moved;
+    await book.saveTogether((draft) async {
       final to = await _camp.saveIn(draft);
-      await draft.moveGroup(
+      moved = await draft.moveGroup(
         group.id,
         camp: to!,
         stay: stay,
@@ -161,59 +143,58 @@ class _MoveGroupState extends State<_MoveGroup> {
         on: _day,
       );
     });
-    messenger.showSnackBar(SnackBar(content: Text('$title moved to $camp')));
-    if (mounted) Navigator.of(context).pop();
+    page.pop();
+    showUndo(messenger, '$title moved to $camp', () => book.undo(moved));
   }
 
   @override
   Widget build(BuildContext context) {
     final farm = _farm, group = _group == null ? null : farm.group(_group!);
-    return Scaffold(
-      appBar: const FarmHeader('Move a group'),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: ListView(
+    return ListenableBuilder(
+      listenable: Listenable.merge([_camp, _newName]),
+      builder: (context, _) {
+        final missing = _missing(group);
+        return LeavePage(
+          what: 'The move',
+          unsaved: _camp.nameIn(farm).isNotEmpty || _ticked.isNotEmpty,
+          child: Scaffold(
+            appBar: const FarmHeader('Move a group'),
+            body: SafeArea(
+              child: Column(
                 children: [
-                  _Part('Group', _groups(farm, group)),
-                  _Part('To camp', CampPicker(_camp, without: group?.camp)),
-                  if (group != null && group.cattle.isNotEmpty) ...[
-                    _Part('Stay behind', _staying(group)),
-                    if (_stay(group).isNotEmpty) _Part('In group', _stayingIn(farm, group)),
-                  ],
-                  _Part('When', _whenChoices()),
+                  Expanded(
+                    child: ListView(
+                      children: [
+                        FormLine(
+                          'Group',
+                          note: group == null ? null : _standing(farm, group),
+                          child: PickGroups.one(picked: _group, onPicked: _pickGroup),
+                        ),
+                        FormLine('To camp', child: CampPicker(_camp, without: group?.camp)),
+                        if (group != null && group.cattle.isNotEmpty) ...[
+                          FormLine('Stay behind', child: _staying(group)),
+                          if (_stay(group).isNotEmpty) FormLine('In group', child: _stayingIn(farm, group)),
+                        ],
+                        WhenLine(today: _today, day: _day, onDay: (day) => setState(() => _earlier = day)),
+                      ],
+                    ),
+                  ),
+                  const DoubleLine(),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Look.boxSide, vertical: 8),
+                    child: SaveButton(
+                      missing ?? 'Move ${groupTitle(group!.name)} to ${_camp.nameIn(farm)}',
+                      onSave: missing == null ? () => _save(group!) : null,
+                    ),
+                  ),
                 ],
               ),
             ),
-            const DoubleLine(),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Look.boxSide, vertical: 8),
-              child: ListenableBuilder(
-                listenable: Listenable.merge([_camp, _newName]),
-                builder: (context, _) {
-                  final missing = _missing(group);
-                  return SaveButton(
-                    missing ?? 'Move ${groupTitle(group!.name)} to ${_camp.nameIn(farm)}',
-                    onSave: missing == null ? () => _save(group!) : null,
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
-
-  Widget _groups(Farm farm, Group? group) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    spacing: 6,
-    children: [
-      PickGroups.one(picked: _group, onPicked: _pickGroup),
-      if (group != null) Text(_standing(farm, group), style: Look.small),
-    ],
-  );
 
   /// 5 cattle, in Valley for 14 days.
   String _standing(Farm farm, Group group) {
@@ -224,20 +205,11 @@ class _MoveGroupState extends State<_MoveGroup> {
     return '$cattle, in ${campNow(farm, group)} $long';
   }
 
-  Widget _staying(Group group) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    spacing: 6,
-    children: [
-      if (_stay(group).isNotEmpty) TagsOf(_stay(group)),
-      OutlinedButton(
-        style: OutlinedButton.styleFrom(
-          alignment: Alignment.centerLeft,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-        ),
-        onPressed: () => _pickStay(group),
-        child: Text(_stay(group).isEmpty ? 'Nobody' : 'Change'),
-      ),
-    ],
+  Widget _staying(Group group) => PickLine.of(
+    _stay(group).isEmpty ? null : TagsOf(_stay(group)),
+    none: 'Nobody',
+    what: 'who stays behind',
+    onPick: () => _pickStay(group),
   );
 
   /// Only groups that stand in the camp that the others leave, because these cattle don't walk.
@@ -258,34 +230,5 @@ class _MoveGroupState extends State<_MoveGroup> {
       if (_stayIn == null) GroupNameField(_newName),
       if (group.camp != null) Text('Stays in ${campNow(farm, group)}', style: Look.small),
     ],
-  );
-
-  Widget _whenChoices() => Choices(
-    const {_When.today: 'Today', _When.yesterday: 'Yesterday', _When.earlier: 'Earlier'},
-    small: {if (_earlier != null) _When.earlier: dayWords(_earlier!, today: _today)},
-    picked: _when,
-    onPicked: _pickWhen,
-  );
-}
-
-/// One part of the page: what it is about at the left, and the choice at the right.
-class _Part extends StatelessWidget {
-  const _Part(this.title, this.child);
-
-  final String title;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.fromLTRB(16, 7, Look.boxSide, 7),
-    decoration: const BoxDecoration(
-      border: Border(bottom: BorderSide(color: Look.line)),
-    ),
-    child: Row(
-      children: [
-        SizedBox(width: 78, child: Text(title, style: Look.heading)),
-        Expanded(child: child),
-      ],
-    ),
   );
 }

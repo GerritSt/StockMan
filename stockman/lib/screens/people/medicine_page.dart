@@ -26,16 +26,7 @@ class _MedicinePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final medicine = medicineOf(FarmScope.of(context).farm);
     return Scaffold(
-      appBar: FarmHeader(
-        'Medicine',
-        actions: [
-          IconButton(
-            tooltip: 'Add a product',
-            icon: const Icon(Icons.add),
-            onPressed: () => openProduct(context),
-          ),
-        ],
-      ),
+      appBar: const FarmHeader('Medicine'),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 20),
         children: [
@@ -48,27 +39,25 @@ class _MedicinePage extends StatelessWidget {
               ),
             ),
           for (final MapEntry(key: use, value: products) in medicine.entries) ...[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(Look.side, 14, Look.side, 6),
-              child: Text(jobTitle(use), style: Look.heading),
-            ),
+            PartHeading(jobTitle(use)),
             for (final product in products) ...[
               ProductRow(product, onTap: () => openProduct(context, product)),
               const Divider(height: 1, color: Look.line),
             ],
           ],
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-              child: TextButton.icon(
-                onPressed: () => openProduct(context),
-                icon: const Icon(Icons.add),
-                label: const Text('Add a product'),
-              ),
-            ),
-          ),
         ],
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const DoubleLine(),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Look.boxSide, vertical: 9),
+              child: FilledButton(onPressed: () => openProduct(context), child: const Text('Add a product')),
+            ),
+          ],
+        ),
       ),
     );
   }

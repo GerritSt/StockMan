@@ -4,6 +4,7 @@ import '../../farm/record.dart';
 import '../words/day_words.dart';
 import 'choices.dart';
 import 'look.dart';
+import 'word_button.dart';
 
 /// One line of a form: what is asked on the left, and what the farmer fills in on the right.
 class FormLine extends StatelessWidget {
@@ -47,6 +48,62 @@ class FormLine extends StatelessWidget {
                 Expanded(child: answer),
               ],
             ),
+    );
+  }
+}
+
+/// What was picked, with Choose or Change beside it as an underlined word. [picked] is null while nothing is, and
+/// then [none] stands there.
+class PickLine extends StatelessWidget {
+  PickLine(String? picked, {super.key, this.small, this.none = 'Not chosen', required this.what, this.onPick})
+    : isPicked = picked != null,
+      child = picked == null ? null : Text(picked, style: Look.heading);
+
+  /// With something else than words, such as the tags of cattle. It is null while nothing is picked.
+  const PickLine.of(
+    this.child, {
+    super.key,
+    this.small,
+    this.none = 'Not chosen',
+    required this.what,
+    this.onPick,
+  }) : isPicked = child != null;
+
+  final bool isPicked;
+  final Widget? child;
+
+  /// A small line below, such as the month that a bottle expires.
+  final Widget? small;
+  final String none;
+
+  /// Says to a screen reader what is chosen, such as "the bottle".
+  final String what;
+
+  /// Null when there is nothing else to choose.
+  final VoidCallback? onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final word = isPicked ? 'Change' : 'Choose';
+    // A screen reader reads the answer apart from what stands around it, and then the button.
+    return Semantics(
+      container: true,
+      child: Row(
+        children: [
+          // A long question, such as Not dipped, almost reaches the answer.
+          const SizedBox(width: 6),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                child ?? Text(none, style: Look.plain.copyWith(color: Look.quiet)),
+                if (small case final small? when isPicked) small,
+              ],
+            ),
+          ),
+          if (onPick case final onPick?) WordButton(word, label: '$word $what', onPressed: onPick),
+        ],
+      ),
     );
   }
 }

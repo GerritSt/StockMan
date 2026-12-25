@@ -10,6 +10,7 @@ import '../../look/choices.dart';
 import '../../look/form_rows.dart';
 import '../../look/last_look.dart';
 import '../../look/popup.dart';
+import '../../look/word_button.dart';
 import '../../words/check_words.dart';
 import '../../words/day_words.dart';
 import '../../words/job_words.dart';
@@ -224,10 +225,13 @@ class _TreatFormState extends State<TreatForm> {
       ),
       if (offered != null && _ml != offered && !typeAgain)
         Padding(
-          padding: const EdgeInsets.fromLTRB(96, 6, 14, 6),
-          child: OutlinedButton(
-            onPressed: () => _dose.text = numberWords(offered / 1000),
-            child: Text('Use ${mlWords(offered)}'),
+          padding: const EdgeInsets.fromLTRB(88, 0, 6, 0),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: WordButton(
+              'Use ${mlWords(offered)}',
+              onPressed: () => _dose.text = numberWords(offered / 1000),
+            ),
           ),
         ),
       if (typeAgain) FormField('Dose again', _doseAgain, unit: 'ml', number: true, most: 6),

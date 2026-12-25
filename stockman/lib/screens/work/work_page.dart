@@ -8,6 +8,7 @@ import '../farm_scope.dart';
 import '../herd/herd_page.dart';
 import '../look/header.dart';
 import '../look/look.dart';
+import '../look/word_button.dart';
 import '../people/profile_page.dart';
 import '../together/what_changed.dart';
 import '../words/session_words.dart';
@@ -68,10 +69,7 @@ class WorkPage extends StatelessWidget {
           if (done.length > 3)
             Padding(
               padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
-              child: TextButton(
-                onPressed: () => openEarlierWork(context),
-                child: const Text('All earlier work'),
-              ),
+              child: WordButton('All earlier work', onPressed: () => openEarlierWork(context)),
             ),
         ],
       ),

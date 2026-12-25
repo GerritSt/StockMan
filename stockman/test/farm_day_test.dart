@@ -65,7 +65,7 @@ void main() {
 
     // Two tags of their own, sorted into the group afterwards.
     await tapOn(tester, 'Herd');
-    await tapOn(tester, 'Add cattle');
+    await tapOn(tester, find.byTooltip('Add cattle'));
     await tapOn(tester, 'Type the tags');
     await typeKeys(tester, '0900');
     await tapOn(tester, 'Add 0900 as a new cow');
@@ -86,7 +86,7 @@ void main() {
     // Weigh and vaccinate them.
     await tapOn(tester, 'Work');
     await tapOn(tester, 'Weigh and vaccinate Weaners');
-    await tapOn(tester, 'Choose the bottle');
+    await tapOn(tester, 'Choose');
     await tapOn(tester, 'Sample Vaccine');
     await tapOn(tester, 'It matches the bottle');
     await tapOn(tester, 'Use this bottle');

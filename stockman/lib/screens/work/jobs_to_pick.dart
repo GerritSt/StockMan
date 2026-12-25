@@ -5,6 +5,7 @@ import '../../farm/jobs/job.dart';
 import '../../farm/medicine.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
+import '../look/form_rows.dart';
 import '../look/look.dart';
 import '../words/day_words.dart';
 import '../words/job_words.dart';
@@ -72,33 +73,19 @@ class BottleButton extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => OutlinedButton(
-    onPressed: onTap,
-    style: OutlinedButton.styleFrom(
-      foregroundColor: Look.text,
-      minimumSize: const Size(48, 64),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-    ),
-    child: Row(
-      children: [
-        Expanded(
-          child: Column(
+  Widget build(BuildContext context) => PickLine(
+    bottle == null ? null : '${bottle!.name}, batch ${bottle!.batch}',
+    small: bottle == null
+        ? null
+        : Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(switch (bottle) {
-                null => 'Choose the bottle',
-                final bottle => '${bottle.name}, batch ${bottle.batch}',
-              }),
-              if (bottle != null)
-                Text(monthWords(bottle!.expires), style: Look.small.copyWith(fontWeight: FontWeight.w400)),
-              if (bottle != null && bottle!.expired(FarmScope.of(context).book.today))
-                const WarningLine('Expired'),
+              Text(monthWords(bottle!.expires), style: Look.small),
+              if (bottle!.expired(FarmScope.of(context).book.today)) const WarningLine('Expired'),
             ],
           ),
-        ),
-        bottle == null ? const Icon(Icons.chevron_right) : const DoneSign(),
-      ],
-    ),
+    what: 'the bottle',
+    onPick: onTap,
   );
 }
 

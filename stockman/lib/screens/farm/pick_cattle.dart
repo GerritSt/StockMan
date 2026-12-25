@@ -8,6 +8,7 @@ import '../look/choices.dart';
 import '../look/ear_tag.dart';
 import '../look/header.dart';
 import '../look/look.dart';
+import '../look/word_button.dart';
 import '../words/count_words.dart';
 
 /// Lets someone tick animals out of [cattle]. Gives their IDs, or null when they went back.
@@ -157,9 +158,9 @@ class _PickCattleState extends State<_PickCattle> {
             children: [
               Expanded(child: Text(cattleWords(shown.length), style: Look.strong)),
               if (shown.isNotEmpty && widget.tickAll)
-                TextButton(
+                WordButton(
+                  all ? 'Tick none' : 'Tick these ${shown.length}',
                   onPressed: () => _tick(shown, !all),
-                  child: Text(all ? 'Tick none' : 'Tick these ${shown.length}'),
                 ),
               if (_canFilter && !_finding) FilterButton(_view),
             ],

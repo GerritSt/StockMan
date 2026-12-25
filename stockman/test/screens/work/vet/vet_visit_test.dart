@@ -83,7 +83,7 @@ void main() {
       await tap(tester, 'Advice');
       await tap(tester, 'Advice');
       expect(find.text('Medicine given'), findsNothing);
-      await tap(tester, 'Choose the cattle');
+      await tap(tester, 'Choose');
       await tapOn(tester, find.text('0011').last);
       await tapOn(tester, find.text('0017').last);
       await picture('cattle');

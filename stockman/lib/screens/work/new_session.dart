@@ -13,6 +13,7 @@ import '../look/choices.dart';
 import '../look/header.dart';
 import '../look/look.dart';
 import '../look/save_button.dart';
+import '../look/word_button.dart';
 import '../together/camp_of.dart';
 import '../words/count_words.dart';
 import '../words/group_words.dart';
@@ -152,9 +153,9 @@ class _NewSessionState extends State<_NewSession> {
         'Which cattle',
         button: all.isEmpty
             ? null
-            : TextButton(
+            : WordButton(
+                everything ? 'None' : 'All cattle',
                 onPressed: () => setState(() => everything ? _groups.clear() : _groups.addAll(all)),
-                child: Text(everything ? 'None' : 'All cattle'),
               ),
       ),
       if (all.isEmpty)

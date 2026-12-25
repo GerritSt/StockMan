@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../look/look.dart';
+import '../look/word_button.dart';
 
 /// One job in the popup of an animal: its name on the left, and what is done or to do beside it.
 class JobLine extends StatelessWidget {
@@ -91,14 +92,10 @@ class Outcome extends StatelessWidget {
       final narrow = space.maxWidth < MediaQuery.textScalerOf(context).scale(200);
       final change = onChange == null
           ? null
-          : TextButton(
-              onPressed: onChange,
-              style: TextButton.styleFrom(
-                padding: narrow
-                    ? const EdgeInsets.only(right: 12)
-                    : const EdgeInsets.symmetric(horizontal: 6),
-              ),
-              child: const Text('Change'),
+          : Transform.translate(
+              // Below the result its first letter stands under the words, not the edge of the button.
+              offset: Offset(narrow ? -8 : 0, 0),
+              child: WordButton('Change', onPressed: onChange),
             );
       return Row(
         children: [

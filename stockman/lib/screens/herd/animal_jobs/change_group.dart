@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../farm/cattle.dart';
 import '../../../farm/groups.dart';
 import '../../farm/new_group.dart';
+import '../../farm/pick_groups.dart';
 import '../../farm_scope.dart';
 import '../../look/choices.dart';
 import '../../look/form_rows.dart';
@@ -55,13 +56,13 @@ class _ChangeGroupFormState extends State<ChangeGroupForm> {
       children: [
         FormLine(
           'Put in',
-          note: picked?.camp == null ? null : '${groupTitle(picked!.name)} is in ${campNow(farm, picked)}',
           child: Choices<String>(
             {
               for (final group in farm.groups)
                 if (group.id != animal.group) group.id: groupTitle(group.name),
               _new: 'New group',
             },
+            small: campsUnder(farm),
             inRow: 2,
             picked: picked?.id,
             onPicked: (group) => group == _new ? _newGroup() : setState(() => _picked = group),

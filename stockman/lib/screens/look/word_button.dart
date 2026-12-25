@@ -8,7 +8,9 @@ class WordButton extends StatelessWidget {
   const WordButton(this.words, {super.key, required this.onPressed, this.sign, this.label});
 
   final String words;
-  final VoidCallback onPressed;
+
+  /// Null while it can't be tapped. The word is then quiet, without a line under it.
+  final VoidCallback? onPressed;
   final IconData? sign;
 
   /// What a screen reader says, when the word alone doesn't tell which line it belongs to.
@@ -27,8 +29,8 @@ class WordButton extends StatelessWidget {
             words,
             semanticsLabel: label,
             style: Look.strong.copyWith(
-              color: Look.main,
-              decoration: TextDecoration.underline,
+              color: onPressed == null ? Look.quiet : Look.main,
+              decoration: onPressed == null ? null : TextDecoration.underline,
               decorationColor: Look.main,
             ),
           ),

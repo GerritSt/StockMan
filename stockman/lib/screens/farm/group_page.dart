@@ -5,7 +5,9 @@ import '../../farm/cattle.dart';
 import '../../farm/groups.dart';
 import '../../farm/people.dart';
 import '../../farm/questions.dart';
+import '../../farm/record.dart';
 import '../../farm/sessions.dart';
+import '../../farm/undo.dart';
 import '../../farm/weaning.dart';
 import '../farm_scope.dart';
 import '../herd/add_cattle.dart';
@@ -16,6 +18,9 @@ import '../look/page_bar.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
 import '../look/sign_button.dart';
+import '../look/undo_bar.dart';
+import '../look/ways.dart';
+import '../look/word_button.dart';
 import '../together/camp_of.dart';
 import '../together/question_cards.dart';
 import '../words/count_words.dart';
@@ -56,40 +61,18 @@ Future<void> openNewGroup(BuildContext context) async {
 /// Asks how to say which cattle belong in a group: by typing the tags, or by ticking them.
 Future<void> _openAddTo(BuildContext context, String groupId) {
   final name = groupTitle(FarmScope.of(context).farm.group(groupId)?.name ?? '');
-  return showSheet(
-    context,
-    title: 'Which cattle are in $name?',
-    builder: (sheet) {
-      void close() => Navigator.of(sheet).pop();
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 8,
-        children: [
-          FilledButton(
-            onPressed: () {
-              close();
-              openAddCattle(context, groupId: groupId);
-            },
-            child: const Text('Type the tags'),
-          ),
-          OutlinedButton(
-            onPressed: () {
-              close();
-              _tickInto(context, groupId);
-            },
-            child: const Text('Tick them in the list'),
-          ),
-          TextButton(onPressed: close, child: const Text('Later')),
-        ],
-      );
-    },
-  );
+  return openWays(context, 'Which cattle are in $name?', [
+    ('Type the tags', Icons.keyboard_outlined, (context) => openAddCattle(context, groupId: groupId)),
+    ('Tick them in the list', Icons.check_box_outlined, (context) => _tickInto(context, groupId)),
+  ], close: 'Later');
 }
 
 /// Ticks cattle from the rest of the herd and puts them in this group.
 Future<void> _tickInto(BuildContext context, String groupId) async {
   final farm = FarmScope.of(context).farm, name = groupTitle(farm.group(groupId)?.name ?? '');
-  await pickCattle(
+  final messenger = ScaffoldMessenger.of(context), book = FarmScope.of(context).book;
+  Record? sorted;
+  final put = await pickCattle(
     context,
     title: 'Add cattle',
     cattle: [
@@ -97,14 +80,18 @@ Future<void> _tickInto(BuildContext context, String groupId) async {
         if (animal.group != groupId) animal,
     ],
     button: (n) => n == 0 ? 'Tick the cattle' : 'Put ${cattleWords(n)} in $name',
-    confirm: (list, ticked) async =>
-        await showSheet<bool>(
-          list,
-          title: 'Put ${cattleWords(ticked.length)} in $name?',
-          builder: (_) => _PutIn(groupId, ticked),
-        ) ??
-        false,
+    confirm: (list, ticked) async {
+      sorted = await showSheet<Record>(
+        list,
+        title: 'Put ${cattleWords(ticked.length)} in $name?',
+        builder: (_) => _PutIn(groupId, ticked),
+      );
+      return sorted != null;
+    },
   );
+  if (sorted case final sorted? when put != null) {
+    showUndo(messenger, '${cattleWords(put.length)} put in $name', () => book.undo(sorted));
+  }
 }
 
 /// The last look before cattle go to a group.
@@ -125,8 +112,8 @@ class _PutIn extends StatelessWidget {
         SaveButton(
           'Put in ${groupTitle(group?.name ?? '')}',
           onSave: () async {
-            await scope.book.sortInto(groupId, animals);
-            if (context.mounted) Navigator.of(context).pop(true);
+            final sorted = await scope.book.sortInto(groupId, animals);
+            if (context.mounted) Navigator.of(context).pop(sorted);
           },
         ),
         TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
@@ -283,8 +270,7 @@ class _WrongCount extends StatelessWidget {
               style: Look.strong.copyWith(color: Look.warning),
             ),
           ),
-          if (canFindWho(scope, count))
-            OutlinedButton(onPressed: () => findWho(context, groupId), child: const Text('Find who')),
+          if (canFindWho(scope, count)) WordButton('Find who', onPressed: () => findWho(context, groupId)),
         ],
       ),
     );

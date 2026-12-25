@@ -13,6 +13,7 @@ import '../../look/choices.dart';
 import '../../look/form_rows.dart';
 import '../../look/look.dart';
 import '../../look/undo_bar.dart';
+import '../../look/word_button.dart';
 import '../../words/event_words.dart';
 import '../../words/group_words.dart';
 import '../pick_breed.dart';
@@ -181,9 +182,11 @@ class _BirthPageState extends State<_BirthPage> {
 
   Widget _motherButton(Farm farm, Animal? mother) {
     void pick() => _pick('Mother', mothersOf(farm), (id) => _mother = id);
-    return mother == null
-        ? _LeftButton('Choose the mother', onTap: pick)
-        : ParentRow(mother, boxed: true, onTap: pick);
+    return PickLine.of(
+      mother == null ? null : ParentRow(mother, boxed: true),
+      what: 'the mother',
+      onPick: pick,
+    );
   }
 
   Widget _anotherCalf() => Container(
@@ -192,10 +195,10 @@ class _BirthPageState extends State<_BirthPage> {
     ),
     alignment: Alignment.centerLeft,
     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
-    child: TextButton.icon(
+    child: WordButton(
+      'Another calf',
+      sign: Icons.add,
       onPressed: () => setState(() => _calves.add(CalfOnPage(_redraw))),
-      icon: const Icon(Icons.add),
-      label: const Text('Another calf'),
     ),
   );
 
@@ -221,12 +224,20 @@ class _BirthPageState extends State<_BirthPage> {
       );
     }
     void pick() => _pick('Father', bulls, (id) => _father = id);
-    if (father == null) return _LeftButton('Not known', onTap: pick);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ParentRow(father, boxed: true, onTap: pick),
-        TextButton(onPressed: () => _parentsAre(() => _father = null), child: const Text('Not known')),
+        PickLine.of(
+          father == null ? null : ParentRow(father, boxed: true),
+          none: 'Not known',
+          what: 'the father',
+          onPick: pick,
+        ),
+        if (father != null)
+          Align(
+            alignment: Alignment.centerRight,
+            child: WordButton('Not known', onPressed: () => _parentsAre(() => _father = null)),
+          ),
       ],
     );
   }
@@ -241,22 +252,4 @@ class _BirthPageState extends State<_BirthPage> {
       onChange: () => _pickBreed(breed),
     );
   }
-}
-
-/// A button for something that is not chosen yet, with its words where the answer will stand.
-class _LeftButton extends StatelessWidget {
-  const _LeftButton(this.words, {required this.onTap});
-
-  final String words;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => OutlinedButton(
-    style: OutlinedButton.styleFrom(
-      alignment: Alignment.centerLeft,
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-    ),
-    onPressed: onTap,
-    child: Text(words),
-  );
 }

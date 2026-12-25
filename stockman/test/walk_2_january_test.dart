@@ -39,7 +39,7 @@ void main() {
 
       // 37. Load the list. The app asks about one column, and leaves out 0017.
       await tapOn(tester, 'Herd');
-      await tapOn(tester, 'Add cattle');
+      await tapOn(tester, find.byTooltip('Add cattle'));
       await tapOn(tester, 'From an Excel list');
       await tapOn(tester, 'Choose a file on this phone');
       expect(find.text('What is in the column Gedip?'), findsOneWidget);
@@ -64,7 +64,7 @@ void main() {
       await openApp();
       expect(farm().cattle, hasLength(before + 8));
       await tapOn(tester, 'Herd');
-      await tapOn(tester, 'Add cattle');
+      await tapOn(tester, find.byTooltip('Add cattle'));
       await tapOn(tester, 'From an Excel list');
       await tapOn(tester, 'Take it back');
       await tapOn(tester, 'Take it back');
@@ -80,7 +80,7 @@ void main() {
       await tester.enterText(find.widgetWithText(TextField, 'Name of the vet'), 'Dr Sample');
       await tester.pumpAndSettle();
       await tapOn(tester, 'Sick animal');
-      await tapOn(tester, 'Choose the cattle');
+      await tapOn(tester, 'Choose');
       await tapOn(tester, '0042');
       await tapOn(tester, '44');
       await tapOn(tester, 'Use 2 cattle');

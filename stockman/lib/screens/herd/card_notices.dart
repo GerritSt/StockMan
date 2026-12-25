@@ -9,6 +9,7 @@ import '../../farm/questions.dart';
 import '../../farm/record.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
+import '../look/word_button.dart';
 import '../together/question_cards.dart';
 import '../words/day_words.dart';
 import '../words/event_words.dart';
@@ -64,19 +65,16 @@ class CardNotices extends StatelessWidget {
             attentionWords(one, today: today),
             button: !scope.can(Act.recordWork) || one.waits == Waits.noTag && one.quiet
                 ? null
-                : OutlinedButton(
-                    onPressed: () => onAnswer(one),
-                    child: Text(one.waits == Waits.check ? 'Check' : 'Update'),
-                  ),
+                : WordButton(one.waits == Waits.check ? 'Check' : 'Update', onPressed: () => onAnswer(one)),
           ),
         if (farm.isInQuestion(animal.id))
           NoticeLine(
             _toCheck,
             button: scope.can(Act.answerQuestions)
-                ? OutlinedButton(
+                ? WordButton(
+                    'Answer',
                     onPressed: () =>
                         openQuestion(context, farm.questions.firstWhere((one) => one.of.contains(animal.id))),
-                    child: const Text('Answer'),
                   )
                 : null,
           ),

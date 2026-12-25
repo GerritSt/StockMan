@@ -9,6 +9,7 @@ import '../../look/header.dart';
 import '../../look/look.dart';
 import '../../look/popup.dart';
 import '../../look/save_button.dart';
+import '../../look/word_button.dart';
 import '../../words/count_words.dart';
 import '../../words/day_words.dart';
 import '../../words/list_words.dart';
@@ -135,7 +136,7 @@ class _LoadRow extends StatelessWidget {
         '${cattleWords(load.cattle.length)}, ${day == 'Today' || day == 'Yesterday' ? day.toLowerCase() : day}',
       ),
       trailing: mayTake
-          ? OutlinedButton(onPressed: () => _takeBack(context), child: const Text('Take it back'))
+          ? WordButton('Take it back', label: 'Take ${load.file} back', onPressed: () => _takeBack(context))
           : Text('In use', style: Look.small),
     );
   }

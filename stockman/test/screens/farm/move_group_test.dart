@@ -44,7 +44,7 @@ void main() {
 
   /// Ticks these in the list of who stays behind, and goes back to the move.
   Future<void> letStay(WidgetTester tester, List<String> tags, String words) async {
-    await tapOn(tester, find.text('Nobody'));
+    await tapOn(tester, find.text('Choose'));
     expect(find.text('Who stays behind?'), findsOneWidget);
     for (final tag in tags) {
       await tapOn(tester, find.text(tag));
@@ -93,6 +93,12 @@ void main() {
     expect(group('7').cattle.map((animal) => animal.tag), ['0011', '17']);
     expect(group('2').cattle.map((animal) => animal.tag), isNot(contains('17')));
     expect(find.text('From Valley. 2 cattle stayed behind'), findsOneWidget);
+    await savePicture(tester, 'groups-and-camps-moved');
+
+    await tapOn(tester, find.text('Undo'));
+    expect(find.text('Undone'), findsWidgets);
+    expect((campOf('2'), book.farm.groups.any((one) => one.name == '7')), ('Valley', false));
+    expect(group('2').cattle.map((animal) => animal.tag), containsAll(['0011', '17']));
   });
 
   testWidgets('they can also go to a group that shares the camp, and to no other', (tester) async {
@@ -110,7 +116,7 @@ void main() {
   testWidgets('not everyone can stay behind', (tester) async {
     await openMove(tester);
     await tapOn(tester, find.text('Dam'));
-    await tapOn(tester, find.text('Nobody'));
+    await tapOn(tester, find.text('Choose'));
     final all = group('2').cattle.length;
     await tapOn(tester, find.text('Tick these $all'));
     await tapOn(tester, button('$all cattle stay behind'));
@@ -136,6 +142,42 @@ void main() {
     book.changes.listen((_) => saves++);
     await tapOn(tester, button('Move Group 2 to House'));
     expect((campOf('2'), saves), ('House', 1));
+
+    // The camp itself stays, because it is there.
+    await tapOn(tester, find.text('Undo'));
+    expect((campOf('2'), book.farm.camps.length), ('Valley', 8));
+  });
+
+  testWidgets('going back asks first, once something was filled in', (tester) async {
+    await openMove(tester);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Move a group'), findsNothing, reason: 'nothing was filled in');
+
+    await tapOn(tester, find.text('Move'));
+    await tapOn(tester, find.text('Dam'));
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('The move is not saved'), findsOneWidget);
+    await tapOn(tester, find.text('Keep recording'));
+    expect(button('Move Group 2 to Dam').hitTestable(), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tapOn(tester, find.text('Close without saving'));
+    expect((find.text('Move a group').evaluate().length, campOf('2')), (0, 'Valley'));
+  });
+
+  testWidgets('Undo says so when the group moved on in the meantime', (tester) async {
+    await openMove(tester);
+    await tapOn(tester, find.text('Dam'));
+    await tapOn(tester, button('Move Group 2 to Dam'));
+    await book.moveGroup(
+      group('2').id,
+      camp: book.farm.camps.firstWhere((camp) => campOf('3') == book.farm.campName(camp)),
+    );
+    await tapOn(tester, find.text('Undo'));
+    expect(find.text('Undone'), findsNothing);
+    expect(campOf('2'), campOf('3'));
   });
 
   testWidgets('a move can be written down later, but not before the group came there', (tester) async {
@@ -164,7 +206,7 @@ void main() {
         book.farm.cattle.singleWhere((animal) => animal.tag == '0017').id,
       ]),
     );
-    await tapOn(tester, find.text('Nobody'));
+    await tapOn(tester, find.text('Choose'));
     await tapOn(tester, find.byTooltip('Find a tag number'));
     await tester.enterText(find.byType(TextField), '17');
     await tester.pumpAndSettle();

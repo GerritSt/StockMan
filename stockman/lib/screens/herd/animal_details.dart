@@ -4,6 +4,7 @@ import '../../farm/breed.dart';
 import '../../farm/cattle.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
+import '../look/form_rows.dart';
 import '../look/look.dart';
 import '../words/animal_words.dart';
 import '../words/problem_words.dart';
@@ -83,29 +84,21 @@ class PickBreedButton extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => OutlinedButton(
-    onPressed: () => _pick(context),
-    style: OutlinedButton.styleFrom(padding: const EdgeInsets.fromLTRB(12, 5, 6, 5)),
-    child: Row(
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (title != null) Text(title!, style: Look.small.copyWith(height: 1.2)),
-              Text(
-                details.breed == null ? 'Choose' : breedWords(details.breed!),
-                style: Look.heading.copyWith(height: 1.2),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ],
-          ),
-        ),
-        const Icon(Icons.chevron_right),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final breed = details.breed == null ? null : breedWords(details.breed!);
+    final line = PickLine(breed, what: 'the breed', onPick: () => _pick(context));
+    if (title == null) return line;
+    return Semantics(
+      container: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title!, style: Look.small.copyWith(height: 1.2)),
+          line,
+        ],
+      ),
+    );
+  }
 }
 
 /// The tag colours of the farm. One that is added with the plus stays for the next time.

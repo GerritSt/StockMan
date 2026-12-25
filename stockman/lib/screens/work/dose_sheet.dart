@@ -12,6 +12,7 @@ import '../look/ear_tag.dart';
 import '../look/last_look.dart' show quickTapRest;
 import '../look/look.dart';
 import '../look/popup.dart';
+import '../look/word_button.dart';
 import '../words/animal_words.dart';
 import '../words/check_words.dart';
 import '../words/day_words.dart';
@@ -176,9 +177,12 @@ class _DoseSheetState extends State<_DoseSheet> {
         child: Text(checkWords(worked), style: Look.small),
       ),
     if (worked?.facts['dose'] case final int dose when Label.doseFrom(_ml.text) != dose)
-      OutlinedButton(
-        onPressed: () => setState(() => _ml.text = numberWords(dose / 1000)),
-        child: Text('Use ${mlWords(dose)}'),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: WordButton(
+          'Use ${mlWords(dose)}',
+          onPressed: () => setState(() => _ml.text = numberWords(dose / 1000)),
+        ),
       ),
     const SizedBox(height: 6),
   ];

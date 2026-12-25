@@ -7,6 +7,7 @@ import '../../farm_scope.dart';
 import '../../look/choices.dart';
 import '../../look/form_rows.dart';
 import '../../look/look.dart';
+import '../../look/word_button.dart';
 import '../animal_details.dart';
 import '../typed_tag.dart';
 
@@ -147,7 +148,7 @@ class CalfLines extends StatelessWidget {
     child: Row(
       children: [
         Expanded(child: Text('Calf $number', style: Look.heading.copyWith(fontSize: 18))),
-        if (onRemove != null) TextButton(onPressed: onRemove, child: const Text('Remove')),
+        if (onRemove != null) WordButton('Remove', label: 'Remove calf $number', onPressed: onRemove),
       ],
     ),
   );

@@ -33,7 +33,7 @@ void main() {
       await tap(tester, 'Vaccinate');
       expect(canTap(tester, 'Choose the vaccine bottle'), isFalse);
 
-      await tap(tester, 'Choose the bottle');
+      await tap(tester, 'Choose');
       await tap(tester, 'Sample Vaccine');
       expect(canTap(tester, 'Compare the bottle'), isFalse);
       await tap(tester, 'It matches the bottle');

@@ -67,14 +67,14 @@ void main() {
         await tapOn(tester, job);
       }
       // The wormer is new on this phone, and the vaccine was used before.
-      await tapOn(tester, find.text('Choose the bottle').first);
+      await tapOn(tester, find.text('Choose').first);
       await tapOn(tester, 'Sample Wormer');
       await fillIn(tester, 'Batch', 'W1');
       await pick(tester, 'Month', 'Jun');
       await pick(tester, 'Year', '2028');
       await tapOn(tester, 'It matches the bottle');
       await tapOn(tester, 'Use this bottle');
-      await tapOn(tester, 'Choose the bottle');
+      await tapOn(tester, 'Choose');
       await tapOn(tester, 'Sample Vaccine');
       await tapOn(tester, 'It matches the bottle');
       await tapOn(tester, 'Use this bottle');
@@ -164,7 +164,7 @@ void main() {
 
       // 15 to 17. A calf is born, two cattle are bought and one is sold.
       await tapOn(tester, 'Birth');
-      await tapOn(tester, find.widgetWithText(OutlinedButton, 'Choose the mother'));
+      await tapOn(tester, 'Choose');
       await tester.enterText(find.byType(TextField).last, '0008');
       await tester.pumpAndSettle();
       await tapOn(tester, find.text('0008').last);

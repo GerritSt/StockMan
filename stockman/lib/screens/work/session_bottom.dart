@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../farm/sessions.dart';
 import '../look/look.dart';
+import '../look/word_button.dart';
 
 /// Says that the animal that was open last is ready, while the farmer looks for the next one. A tap
 /// opens it again, for when something was wrong.
@@ -96,7 +97,7 @@ class SessionProgress extends StatelessWidget {
                   style: Look.plain,
                 ),
               ),
-              if (onFinish != null) TextButton(onPressed: onFinish, child: const Text('Finish session')),
+              if (onFinish != null) WordButton('Finish session', onPressed: onFinish),
             ],
           ),
         ),

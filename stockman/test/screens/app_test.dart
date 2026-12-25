@@ -192,7 +192,7 @@ void main() {
     await goTo(tester, 'Work');
     expect(button('Start new session'), findsOneWidget);
     await goTo(tester, 'Herd');
-    expect(find.text('Add cattle'), findsNothing);
+    expect(find.byTooltip('Add cattle'), findsNothing);
     expect(find.byTooltip('Groups and camps'), findsNothing);
     expect(find.text('Put in a group'), findsNothing);
   });

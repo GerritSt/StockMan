@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../farm_scope.dart';
 import '../look/header.dart';
 import '../look/look.dart';
+import '../look/word_button.dart';
 import '../people/join_farm.dart';
 import '../words/problem_words.dart';
 import 'form_page.dart';
@@ -66,7 +67,7 @@ class _FirstMinutesState extends State<FirstMinutes> {
           Text('You can change between farms in your profile.', style: Look.small),
           Align(
             alignment: Alignment.centerRight,
-            child: TextButton(onPressed: account.signOut, child: const Text('Sign out')),
+            child: WordButton('Sign out', onPressed: account.signOut),
           ),
         ],
       ),

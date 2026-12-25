@@ -64,7 +64,11 @@ class _PersonSheetState extends State<_PersonSheet> {
           onSave: picked == now || stays ? null : () => _change(scope, picked),
         ),
         const SizedBox(height: 4),
-        TextButton(onPressed: _takeOff, child: Text('Take $name off the farm')),
+        TextButton(
+          onPressed: _takeOff,
+          style: TextButton.styleFrom(foregroundColor: Look.warning),
+          child: Text('Take $name off the farm'),
+        ),
         TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close')),
       ],
     );

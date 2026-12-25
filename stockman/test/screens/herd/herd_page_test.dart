@@ -168,10 +168,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('N-05').hitTestable(), findsOneWidget);
     expect(tags(tester).length, inInclusiveRange(8, 20));
-    // The headings stay, and Add cattle is only a plus now.
+    // The headings stay. Add cattle is only a plus, with its name for a screen reader.
     expect(heading('Weight').hitTestable(), findsOneWidget);
     expect(find.text('Add cattle').hitTestable(), findsNothing);
-    expect(find.byTooltip('Add cattle'), findsOneWidget);
+    final plus = tester.getSize(find.byTooltip('Add cattle'));
+    expect(plus.shortestSide, inInclusiveRange(48, 56), reason: 'easy to hit, and small');
   });
 
   test('sorting by weight and finding a tag stay far under 100 ms with 100 cattle', () async {
@@ -271,7 +272,7 @@ void main() {
     final book = await sampleFarm();
     await showHerd(tester, book);
     expect(find.text('5 without a group'), findsOneWidget);
-    await tap(tester, find.text('Add cattle'));
+    await tap(tester, find.byTooltip('Add cattle'));
     await savePicture(tester, 'cattle-in-out-pages-add');
     await tap(tester, find.text('Type the tags'));
     expect(find.text('0 added'), findsOneWidget);
@@ -289,9 +290,10 @@ void main() {
       (_) => Entry('profile-changed', changes: [Change('anna', What.profile, Profile.worker.name)]),
     );
     await tester.pumpAndSettle();
-    for (final words in ['Add cattle', '5 without a group', 'Put in a group']) {
+    for (final words in ['5 without a group', 'Put in a group']) {
       expect(find.text(words), findsNothing);
     }
+    expect(find.byTooltip('Add cattle'), findsNothing);
     expect(find.byTooltip('Groups and camps'), findsNothing);
     await tap(tester, heading('Weight'));
     await tap(tester, find.text('C-14'));

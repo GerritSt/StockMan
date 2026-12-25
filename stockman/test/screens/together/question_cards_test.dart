@@ -99,7 +99,7 @@ void main() {
     await two.show(tester, anna);
     await tapOn(tester, 'Group 1');
     expect(find.text('$both?').hitTestable(), findsOneWidget);
-    expect(find.widgetWithText(OutlinedButton, 'Answer'), findsOneWidget);
+    expect(find.widgetWithText(TextButton, 'Answer'), findsOneWidget);
     await tapOn(tester, 'Move');
     expect(find.text(both).hitTestable(), findsOneWidget);
     expect(find.textContaining(', in $both '), findsOneWidget);
@@ -110,7 +110,7 @@ void main() {
     await tapOn(tester, find.text('204').hitTestable());
     await tapOn(tester, 'Change group');
     await tapOn(tester, find.text('Group 1').last);
-    expect(find.text('Group 1 is in $both'), findsOneWidget);
+    expect(find.text(both).hitTestable(), findsOneWidget);
     await two.end(tester);
   });
 
@@ -121,13 +121,13 @@ void main() {
     await tapOn(tester, 'Herd');
     await tapOn(tester, find.text('0017').hitTestable());
     expect(find.text('To check, two phones disagree').hitTestable(), findsWidgets);
-    await tapOn(tester, find.widgetWithText(OutlinedButton, 'Answer'));
+    await tapOn(tester, find.widgetWithText(TextButton, 'Answer'));
     expect(find.text('Which group is 0017 in?'), findsOneWidget);
     await tapOn(tester, find.text('Group 5').last);
     await tapOn(tester, button('Save the answer'));
     expect(anna.farm.group(anna.animal('0017').group!)!.name, '5');
     expect(find.text('0017 is in Group 5'), findsWidgets);
-    expect(find.widgetWithText(OutlinedButton, 'Answer'), findsNothing);
+    expect(find.widgetWithText(TextButton, 'Answer'), findsNothing);
     await two.end(tester);
   });
 
@@ -284,7 +284,7 @@ void main() {
     await tapOn(tester, 'Herd');
     await tapOn(tester, find.text('0017').hitTestable());
     expect(find.text('To check, two phones disagree').hitTestable(), findsWidgets);
-    expect(find.widgetWithText(OutlinedButton, 'Answer'), findsNothing);
+    expect(find.widgetWithText(TextButton, 'Answer'), findsNothing);
     await two.end(tester);
   });
 

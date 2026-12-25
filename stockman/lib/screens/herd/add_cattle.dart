@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/cattle.dart';
 import '../../farm/groups.dart';
 import '../../farm/people.dart';
+import '../farm/pick_groups.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../look/ear_tag.dart';
@@ -110,8 +111,9 @@ class _AddCattlePageState extends State<AddCattlePage> {
                     child: const Text('Type the tag again'),
                   )
                 : FilledButton(onPressed: () => close(() => _list.save(row)), child: const Text('Try again')),
-            OutlinedButton(
+            TextButton(
               onPressed: () => close(() => _list.remove(row)),
+              style: TextButton.styleFrom(foregroundColor: Look.warning),
               child: Text(row.isNew ? 'Remove it' : 'Take it out of $group'),
             ),
             TextButton(onPressed: () => Navigator.of(sheet).pop(), child: const Text('Close')),
@@ -148,6 +150,7 @@ class _AddCattlePageState extends State<AddCattlePage> {
           children: [
             Choices(
               {for (final group in FarmScope.of(context).farm.groups) group.id: groupTitle(group.name)},
+              small: campsUnder(FarmScope.of(context).farm),
               inRow: 3,
               picked: _group,
               onPicked: (group) => change(() => _group = group),
@@ -175,13 +178,17 @@ class _AddCattlePageState extends State<AddCattlePage> {
     final tags = _list.unsaved.map((row) => row.tag).join(', ');
     final leave = await showSheet<bool>(
       context,
-      title: '$tags not saved',
+      title: '$tags ${_list.unsaved.length == 1 ? 'is' : 'are'} not saved',
       builder: (sheet) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 8,
         children: [
-          FilledButton(onPressed: () => Navigator.of(sheet).pop(false), child: const Text('Stay here')),
-          OutlinedButton(onPressed: () => Navigator.of(sheet).pop(true), child: const Text('Leave without')),
+          FilledButton(onPressed: () => Navigator.of(sheet).pop(false), child: const Text('Keep recording')),
+          TextButton(
+            onPressed: () => Navigator.of(sheet).pop(true),
+            style: TextButton.styleFrom(foregroundColor: Look.warning),
+            child: const Text('Close without saving'),
+          ),
         ],
       ),
     );

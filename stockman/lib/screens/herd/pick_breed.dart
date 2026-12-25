@@ -8,6 +8,7 @@ import '../look/choices.dart';
 import '../look/ear_tag.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
+import '../look/word_button.dart';
 import '../words/animal_words.dart';
 import 'eighths.dart';
 
@@ -21,7 +22,7 @@ Future<Breed?> pickBreed(BuildContext context, {Breed? now, String title = 'Bree
       listenable: eighths,
       builder: (_, _) => Visibility.maintain(
         visible: eighths.value.isNotEmpty,
-        child: TextButton(onPressed: eighths.clear, child: const Text('Clear')),
+        child: WordButton('Clear', onPressed: eighths.clear),
       ),
     ),
     builder: (_) => _BreedSheet(eighths),

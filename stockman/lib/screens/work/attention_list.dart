@@ -11,6 +11,7 @@ import '../look/ear_tag.dart';
 import '../look/header.dart';
 import '../look/look.dart';
 import '../look/page_bar.dart';
+import '../look/word_button.dart';
 import '../together/question_cards.dart';
 import '../words/event_words.dart';
 import 'first_job_rows.dart';
@@ -71,10 +72,10 @@ class AttentionList extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: TextButton(
+                child: WordButton(
+                  'Show all ${rows.length}',
                   onPressed: () =>
                       Navigator.of(context).push(MaterialPageRoute(builder: (_) => const _AttentionPage())),
-                  child: Text('Show all ${rows.length}'),
                 ),
               ),
             ),

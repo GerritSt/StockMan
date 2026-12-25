@@ -83,7 +83,7 @@ void main() {
     await savePicture(tester, 'cattle-in-out-pages-sell-3');
 
     // One more that is too early asks again.
-    await tapOn(tester, 'Change the cattle');
+    await tapOn(tester, 'Change');
     await tapOn(tester, '0014');
     await tapOn(tester, 'Use 3 cattle');
     expect(isOff(tester, 'Check the slaughter date'), isTrue);

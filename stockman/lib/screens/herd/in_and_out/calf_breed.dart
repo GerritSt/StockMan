@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../farm/breed.dart';
 import '../../look/look.dart';
+import '../../look/word_button.dart';
 import '../../words/animal_words.dart';
 
 /// The breed of a calf as it follows from its parents, with a button for when it is something else.
@@ -34,7 +35,10 @@ class CalfBreed extends StatelessWidget {
         Text('Half of each share', style: Look.small),
       ],
       const SizedBox(height: 2),
-      OutlinedButton(onPressed: onChange, child: const Text('Something else')),
+      Align(
+        alignment: Alignment.centerRight,
+        child: WordButton('Change', label: 'Change breed', onPressed: onChange),
+      ),
     ],
   );
 

@@ -169,20 +169,10 @@ class _SellPageState extends State<_SellPage> {
       lines: [
         FormLine(
           'Cattle',
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 6,
-            children: [
-              if (cattle.isNotEmpty) TagsOf(cattle),
-              OutlinedButton(
-                style: OutlinedButton.styleFrom(
-                  alignment: Alignment.centerLeft,
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                ),
-                onPressed: () => _pick(farm),
-                child: Text(cattle.isEmpty ? 'Choose the cattle' : 'Change the cattle'),
-              ),
-            ],
+          child: PickLine.of(
+            cattle.isEmpty ? null : TagsOf(cattle),
+            what: 'the cattle',
+            onPick: () => _pick(farm),
           ),
         ),
         if (dates.isNotEmpty) _SlaughterDates(dates),

@@ -7,6 +7,7 @@ import '../../../farm/cattle.dart';
 import '../../../farm/people.dart';
 import '../../../farm/record.dart';
 import '../../../farm/undo.dart';
+import '../../farm/pick_groups.dart';
 import '../../farm_scope.dart';
 import '../../look/choices.dart';
 import '../../look/ear_tag.dart';
@@ -15,6 +16,7 @@ import '../../look/last_look.dart';
 import '../../look/look.dart';
 import '../../look/popup.dart';
 import '../../look/undo_bar.dart';
+import '../../look/word_button.dart';
 import '../../words/animal_words.dart';
 import '../../words/count_words.dart';
 import '../../words/day_words.dart';
@@ -160,9 +162,9 @@ class _BuyPageState extends State<_BuyPage> {
         if (farm.groups.isNotEmpty)
           FormLine(
             'Group',
-            note: group?.camp == null ? null : '${groupTitle(group!.name)} is in ${campNow(farm, group)}',
             child: Choices(
               {for (final one in farm.groups) one.id: groupTitle(one.name)},
+              small: campsUnder(farm),
               inRow: 3,
               picked: group?.id,
               // A second tap takes it off, because an animal can wait for a group.
@@ -228,10 +230,7 @@ class _BoughtRow extends StatelessWidget {
       horizontalTitleGap: 14,
       leading: EarTag(tag: tag, colour: details.colour, width: 46),
       title: Text(animalWords(details.kind, details.breed?.name ?? '')),
-      trailing: TextButton(
-        onPressed: onRemove,
-        child: Text('Remove', semanticsLabel: 'Remove $tag'),
-      ),
+      trailing: WordButton('Remove', label: 'Remove $tag', onPressed: onRemove),
     );
   }
 }

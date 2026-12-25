@@ -18,7 +18,8 @@ class FarmHeader extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) => _bar(
-    title: Text(title),
+    // A long title gets smaller with large letters. It is never cut off.
+    title: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(title)),
     actions: [const SignalSign(), ...actions, const SizedBox(width: 6)],
     line: line,
   );

@@ -10,6 +10,11 @@ import '../words/group_words.dart';
 import '../words/question_words.dart';
 import 'new_group.dart';
 
+/// The camp of every group, for the small line under its name. It stands there wherever a group is picked.
+Map<String, String> campsUnder(Farm farm) => {
+  for (final group in farm.groups) group.id: group.camp == null ? 'No camp' : campNow(farm, group),
+};
+
 /// All groups of the farm with their camps, to pick one or several from.
 class PickGroups extends StatelessWidget {
   /// Only one can be picked.
@@ -29,13 +34,11 @@ class PickGroups extends StatelessWidget {
     final farm = FarmScope.of(context).farm;
     if (farm.groups.isEmpty) return _NoGroups(onMade: onPicked);
     final names = {for (final group in farm.groups) group.id: groupTitle(group.name)};
-    final camps = {for (final group in farm.groups) group.id: _campOrNone(farm, group)};
+    final camps = campsUnder(farm);
     return many
         ? ManyChoices(names, small: camps, inRow: 3, picked: picked, onTap: onPicked)
         : Choices(names, small: camps, inRow: 3, picked: picked.firstOrNull, onPicked: onPicked);
   }
-
-  String _campOrNone(Farm farm, Group group) => group.camp == null ? 'No camp' : campNow(farm, group);
 }
 
 /// A new farm can start with cattle that are in no group.

@@ -15,12 +15,12 @@ import '../look/look.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
 import '../look/undo_bar.dart';
-import '../look/word_button.dart';
 import '../words/animal_words.dart';
 import '../words/count_words.dart';
 import '../words/group_words.dart';
 import '../words/question_words.dart';
 import 'new_group.dart';
+import 'pick_groups.dart';
 import 'wean_parts.dart';
 import 'wean_weight.dart';
 
@@ -111,10 +111,7 @@ class _WeanPageState extends State<_WeanPage> {
                     ? 'They stay in ${groupTitle(group.name)}'
                     : groupTitle(group.name),
             },
-            small: {
-              for (final group in _farm.groups)
-                group.id: group.camp == null ? 'No camp' : campNow(_farm, group),
-            },
+            small: campsUnder(_farm),
             inRow: 2,
             picked: _to,
             onPicked: Navigator.of(sheet).pop,
@@ -219,23 +216,12 @@ class _WeanPageState extends State<_WeanPage> {
 
   Widget _line(String title, Group? group, VoidCallback? onPick) => FormLine(
     title,
-    child: Row(
-      children: [
-        Expanded(
-          child: Text(
-            group == null
-                ? 'Not chosen'
-                : [groupTitle(group.name), if (group.camp != null) campNow(_farm, group)].join(', '),
-            style: group == null ? Look.plain.copyWith(color: Look.quiet) : Look.heading,
-          ),
-        ),
-        if (onPick != null)
-          WordButton(
-            group == null ? 'Choose' : 'Change',
-            label: '${group == null ? 'Choose' : 'Change'} ${title.toLowerCase()} which group',
-            onPressed: onPick,
-          ),
-      ],
+    child: PickLine(
+      group == null
+          ? null
+          : [groupTitle(group.name), if (group.camp != null) campNow(_farm, group)].join(', '),
+      what: '${title.toLowerCase()} which group',
+      onPick: onPick,
     ),
   );
 }

@@ -21,8 +21,8 @@ Future<void> openBottles(WidgetTester tester) async {
   await tap(tester, 'Vaccinate');
   // With large letters the bottle comes below the bottom of the page.
   final page = find.descendant(of: find.byType(ListView).last, matching: find.byType(Scrollable)).first;
-  await tester.scrollUntilVisible(find.text('Choose the bottle'), 100, scrollable: page);
-  await tap(tester, 'Choose the bottle');
+  await tester.scrollUntilVisible(find.text('Choose'), 100, scrollable: page);
+  await tap(tester, 'Choose');
 }
 
 Future<void> fillIn(WidgetTester tester, String name, String text) async {

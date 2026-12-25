@@ -46,7 +46,7 @@ void main() {
     expect(find.text('Group 1'), findsOneWidget, reason: 'only where it is now, and not to pick');
     expect(isOff(tester, 'Choose the group'), isTrue);
     await tapOn(tester, 'Group 2');
-    expect(find.text('Group 2 is in Valley'), findsOneWidget);
+    expect(find.text('Valley'), findsOneWidget, reason: 'the camp stands below the group');
     expect(groupOf(book, '0017'), '1', reason: 'nothing is saved before the button');
 
     await tapOn(tester, 'Put 0017 in Group 2');

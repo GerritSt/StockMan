@@ -25,11 +25,11 @@ void main() {
   ) async {
     final book = await sampleFarm(), before = book.farm.cattle.length;
     await openOnFarm(tester, book, openBirth);
-    expect(button('Choose the mother'), findsOneWidget);
+    expect(find.text('Choose the mother'), findsWidgets);
     await savePicture(tester, 'cattle-in-out-pages-birth-0');
 
     // 17 is a heifer, and 0017 another animal.
-    await tapOn(tester, find.widgetWithText(OutlinedButton, 'Choose the mother'));
+    await tapOn(tester, find.text('Choose').first);
     await tester.enterText(find.byType(TextField).last, '17');
     await tester.pumpAndSettle();
     await savePicture(tester, 'cattle-in-out-pages-mother');
@@ -64,7 +64,7 @@ void main() {
     tester,
   ) async {
     await openOnFarm(tester, await sampleFarm(), openBirth);
-    await tapOn(tester, find.widgetWithText(OutlinedButton, 'Choose the mother'));
+    await tapOn(tester, find.text('Choose').first);
     final field = tester.getCenter(find.byType(TextField).last);
     await tester.tapAt(field);
     tester.view.viewInsets = FakeViewPadding(bottom: 280 * tester.view.devicePixelRatio);
@@ -72,7 +72,7 @@ void main() {
     await tester.tapAt(field);
     await tester.pumpAndSettle();
     expect(find.text('Mother'), findsNWidgets(2));
-    expect(button('Choose the mother'), findsOneWidget);
+    expect(find.text('Choose the mother'), findsWidgets);
   });
 
   testWidgets('three calves: one with a tag, one without yet and one born dead', (tester) async {
@@ -152,7 +152,7 @@ void main() {
     await openFor(tester, book, '0008');
     await tapOn(tester, 'Heifer');
     expect(find.text('½ Bonsmara, ½ not known'), findsOneWidget);
-    await tapOn(tester, 'Something else');
+    await tapOn(tester, find.text('Change').last);
     await tapOn(tester, 'Clear');
     await tapOn(tester, 'Nguni');
     await tapOn(tester, 'Use Nguni');
@@ -170,7 +170,7 @@ void main() {
     ]);
     await openFor(tester, book, '0008');
     await tapOn(tester, 'Heifer');
-    await tapOn(tester, find.widgetWithText(OutlinedButton, 'Not known'));
+    await tapOn(tester, find.text('Choose').last);
     await tester.enterText(find.byType(TextField).last, 'S-03');
     await tester.pumpAndSettle();
     await tapOn(tester, 'Bull');
@@ -225,7 +225,7 @@ void main() {
   testWidgets('it fits on a very small phone with large letters', (tester) async {
     final book = await sampleFarm();
     await openOnFarm(tester, book, openBirth, width: 320, height: 600, text: 1.3);
-    await tapOn(tester, find.widgetWithText(OutlinedButton, 'Choose the mother'));
+    await tapOn(tester, find.text('Choose').first);
     await savePicture(tester, 'cattle-in-out-pages-small-mother');
     await tapOn(tester, '0008');
     await tapOn(tester, 'Heifer');

@@ -37,7 +37,7 @@ void main() {
     await openApp(tester, pickFile: pick, fill: fill);
     await tester.tap(find.text('Herd').last);
     await tester.pumpAndSettle();
-    await tap(tester, 'Add cattle');
+    await tapOn(tester, find.byTooltip('Add cattle'));
     await savePicture(tester, 'load-excel-list-add-${width.round()}');
     await tap(tester, 'From an Excel list');
   }
@@ -143,7 +143,7 @@ void main() {
     expect(book.farm.cattle, hasLength(33));
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
-    await tap(tester, 'Add cattle');
+    await tapOn(tester, find.byTooltip('Add cattle'));
     await tap(tester, 'From an Excel list');
     await savePicture(tester, 'load-excel-list-loaded');
     await tap(tester, 'Take it back');

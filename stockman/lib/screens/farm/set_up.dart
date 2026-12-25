@@ -8,6 +8,7 @@ import '../farm_scope.dart';
 import '../herd/from_list/how_to_add.dart';
 import '../herd/sort_cattle.dart';
 import '../look/look.dart';
+import '../look/word_button.dart';
 import 'group_page.dart';
 
 /// What is left to set up on a farm of one's own: adding cattle, and putting them in groups.
@@ -33,7 +34,7 @@ class SetUp extends StatelessWidget {
             noGroups ? 'If you work with groups' : '${farm.withoutGroup.length} without a group',
             onTap: () => noGroups ? openNewGroup(context) : openSortCattle(context),
           ),
-          TextButton(onPressed: scope.book.hideSetUp, child: const Text('Hide this list')),
+          WordButton('Hide this list', onPressed: scope.book.hideSetUp),
         ],
       ],
     );
