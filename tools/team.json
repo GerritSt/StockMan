@@ -2,6 +2,7 @@
   "testEnvironment": "StockMan Demo, installed locally beside the Development app, with invented cattle",
   "buildBranch": "feature/ignus-version",
   "open": [
+    "stockman/test/farm/sample_farm_test.dart",
     "stockman/test/two_phones_day_test.dart",
     "stockman/test/output/report_table_test.dart",
     "stockman/test/output/session_word_test.dart",
