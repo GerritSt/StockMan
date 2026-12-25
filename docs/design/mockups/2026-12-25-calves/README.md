@@ -8,7 +8,7 @@ updated: 2026-12-25
 
 # Design round 22: wean calves, and brand, castrate and dehorn
 
-**Waiting for Gerrit's review.** This is round B of the [simple features](../../../plans/stages/2-field-mvp/simple-features.md#2--needs-a-small-design). Open [index.html](index.html) in a browser and switch between **Weaning** and **At the crush** at the top. Design only. It does not approve building.
+**Reviewed on 25 December 2026.** [The result](#result) is below. This is round B of the [simple features](../../../plans/stages/2-field-mvp/simple-features.md#2--needs-a-small-design). Open [index.html](index.html) in a browser and switch between **Weaning** and **At the crush** at the top. Design only. It does not approve building.
 
 ## Weaning
 
@@ -60,3 +60,24 @@ Four things to do in each version: the mark is KB3 and a brand, 032 gets all thr
 ## Checked
 
 Every version was run through all its jobs in a browser at 390, 360 and 320 pixels wide. All were done in each, with no errors and nothing wider than the screen. Not tried on a real phone.
+
+## Result
+
+**Reviewed by Gerrit on 25 December 2026.**
+
+| | Work with | Looks | For farmers |
+| --- | --- | --- | --- |
+| **Weaning** | Two pens | Two pens | List |
+| **At the crush** | Columns | No pick | Columns |
+
+On weaning:
+
+> The familiar feel and continuous UX throughout all activities and screens is good design
+
+On the crush, with **all three** jobs:
+
+> I think if just keep as familiar feel as possible it is best
+
+**What follows.** Columns is being built, with all three jobs. The picks for weaning point two ways, so Gerrit is asked whether it becomes the list, with the calves split into going and staying, or the two pens. The new screens after this one stay close to what is there.
+
+**Broken on purpose.** Two pens and Tap tags have no button for the action itself: you tap the calf. Tap tags also saves a job that can't be undone in real life at once, without a last look.

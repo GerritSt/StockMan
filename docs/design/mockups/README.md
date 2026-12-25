@@ -33,7 +33,7 @@ For a new screen or flow Gerrit tries working versions with the same features an
 | [24 December 2026, round 19](2026-12-24-join-a-session/README.md) | Joining a session with one small icon beside Finish session, for a later stage, in 1 step | Waiting for his review, no hurry |
 | [25 December 2026, round 20](2026-12-25-fix-an-animal/README.md) | Three ways to fix an animal's details and take back an earlier entry, with four mistakes on 0017 to put right | The card to work with and for looks, the full page for farmers. Change buttons only after a tap on one button in words |
 | [25 December 2026, round 21](2026-12-25-animal-card-settled/README.md) | The settled card: Fix details, Fix history, and moving a treatment to the right animal | Nearly. The small buttons are plain underlined words again. [Built](../../build-log/fix-an-animal.md) |
-| [25 December 2026, round 22](2026-12-25-calves/README.md) | Three ways to wean calves, and three to brand, castrate and dehorn at the crush | Waiting for his review |
+| [25 December 2026, round 22](2026-12-25-calves/README.md) | Three ways to wean calves, and three to brand, castrate and dehorn at the crush | The crush: columns, with all three jobs, because a familiar feel is best. Weaning: two pens for himself, the list for farmers, still to settle |
 
 ## Save a design and its feedback
 

@@ -8,7 +8,7 @@ updated: 2026-12-25
 
 # The simple features still missing
 
-**Gerrit asked for this on 25 December 2026:** "we can also bring in simple things such weaning, branding, fixing details, account page etc. Identify these simple things that still needs designing and tasks... We can continue with improvements until 2 Jan". So weaning and branding move from after launch into the field MVP. Gerrit agreed the same day: "Yes I agree with the plan". The eight without a design [are built](../../../build-log/small-fixes.md). Round A is settled and [built](../../../build-log/fix-an-animal.md). [Round B](../../../design/mockups/2026-12-25-calves/README.md) waits for his picks.
+**Gerrit asked for this on 25 December 2026:** "we can also bring in simple things such weaning, branding, fixing details, account page etc. Identify these simple things that still needs designing and tasks... We can continue with improvements until 2 Jan". So weaning and branding move from after launch into the field MVP. Gerrit agreed the same day: "Yes I agree with the plan". The eight without a design [are built](../../../build-log/small-fixes.md). Round A is settled and [built](../../../build-log/fix-an-animal.md). [Round B](../../../design/mockups/2026-12-25-calves/README.md) is reviewed: the crush becomes columns with all three jobs, and weaning is still to settle.
 
 ## What "until 2 January" means
 
