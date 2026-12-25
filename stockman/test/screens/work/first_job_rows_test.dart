@@ -54,7 +54,8 @@ void main() {
   testWidgets('three small jobs wait on the sample farm, and finding 0017 ticks one off', (tester) async {
     onPhone(tester);
     await openWork(tester);
-    expect(find.text('3'), findsNWidgets(2), reason: 'beside the heading and on the button at the bottom');
+    // With the lame animal of the sample farm there are four.
+    expect(find.text('4'), findsNWidgets(2), reason: 'beside the heading and on the button at the bottom');
     await savePicture(tester, 'first-jobs-work');
 
     await tap(tester, 'Find 0017');
@@ -68,7 +69,7 @@ void main() {
     await tester.tap(find.byTooltip('Close search'));
     await tester.pumpAndSettle();
     expect(find.text('Find 0017'), findsNothing);
-    expect(find.text('2'), findsNWidgets(2));
+    expect(find.text('3'), findsNWidgets(2));
   });
 
   testWidgets('the second one gets a session of Group 2 with both jobs ready', (tester) async {
@@ -85,7 +86,7 @@ void main() {
     await openWork(tester);
     await tap(tester, 'Farm');
     await tap(tester, 'Group 2');
-    expect(find.descendant(of: find.byType(PageBar).last, matching: find.text('3')), findsOneWidget);
+    expect(find.descendant(of: find.byType(PageBar).last, matching: find.text('4')), findsOneWidget);
   });
 
   phoneTest('after Ben took over the session of Anna, the small job goes on with that one', (tester) async {
@@ -116,18 +117,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Find 0017'), findsNothing);
     expect(find.text('You tried all three'), findsOneWidget);
-    expect(find.text('1'), findsNWidgets(2), reason: 'beside the heading and on the button at the bottom');
+    expect(find.text('2'), findsNWidgets(2), reason: 'only the lame animal waits as well');
     await savePicture(tester, 'send-code-tell-us');
 
     await tap(tester, 'Tell us what you think');
     expect(find.text('Send feedback'), findsOneWidget);
     await tap(tester, 'Cancel');
-    expect(find.text('Nothing needs attention'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Tell us what you think'), findsNothing);
+    expect(find.text('1'), findsNWidgets(2));
 
     await openStockMan(tester, files: files, account: account);
     await tap(tester, 'Work');
-    expect(find.text('Nothing needs attention'), findsOneWidget);
+    expect(find.text('Needs attention'), findsOneWidget);
+    expect(find.text('Tell us what you think'), findsNothing);
   });
 
   testWidgets('with a full phone the question still opens, and the row stays', (tester) async {

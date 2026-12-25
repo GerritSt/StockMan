@@ -9,7 +9,7 @@ import 'package:stockman/farm/sessions.dart';
 import 'day_steps.dart';
 import 'pictures.dart';
 import 'screens/people/two_phones.dart';
-import 'screens/start/open_app.dart' show openFarm;
+import 'screens/start/open_app.dart' show openFarm, scrollTo;
 
 /// A farmer and a worker do the small day on two phones. The app is opened on one phone at a time, and in
 /// between the other one is in a pocket. Only the online service is a stand-in.
@@ -88,9 +88,10 @@ void main() {
     await anna.pickUp(tester);
     await waitForSignal(tester);
     await tapOn(tester, 'Work');
+    expect(find.textContaining('Ben is busy'), findsNothing);
+    await scrollTo(tester, 'Group 2, weigh');
     expect(find.text('Group 2, weigh'), findsWidgets);
     expect(find.textContaining('Ben, '), findsWidgets);
-    expect(find.textContaining('Ben is busy'), findsNothing);
 
     // Ben leaves the farm. What he recorded stays.
     await openPeoplePage(tester);
