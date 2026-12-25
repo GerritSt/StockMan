@@ -30,9 +30,10 @@ class SaveEntered extends StatelessWidget {
   Widget build(BuildContext context) {
     final all = entered.unsaved;
     final more = {...all}..remove(entered.weightJob);
+    final canSave = all.isNotEmpty && !entered.misses && saved == null;
     final below = saved == null && all.length > 1 ? Entered.wordsOf(more) : '';
     return FilledButton(
-      onPressed: all.isEmpty || entered.misses || saved != null ? null : onSave,
+      onPressed: canSave ? onSave : null,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -41,7 +42,8 @@ class SaveEntered extends StatelessWidget {
             Text(
               _capital(below),
               textAlign: TextAlign.center,
-              style: Look.small.copyWith(color: Colors.white),
+              // On the grey button the colour of its own words.
+              style: Look.small.copyWith(color: canSave ? Colors.white : Look.quiet),
             ),
         ],
       ),

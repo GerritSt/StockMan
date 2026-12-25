@@ -60,6 +60,21 @@ void main() {
     expect(book.farm.cattle, hasLength(before));
   });
 
+  testWidgets('a second tap where the field was never chooses an animal, also when the keyboard is up', (
+    tester,
+  ) async {
+    await openOnFarm(tester, await sampleFarm(), openBirth);
+    await tapOn(tester, find.widgetWithText(OutlinedButton, 'Choose the mother'));
+    final field = tester.getCenter(find.byType(TextField).last);
+    await tester.tapAt(field);
+    tester.view.viewInsets = FakeViewPadding(bottom: 280 * tester.view.devicePixelRatio);
+    await tester.pumpAndSettle();
+    await tester.tapAt(field);
+    await tester.pumpAndSettle();
+    expect(find.text('Mother'), findsNWidgets(2));
+    expect(button('Choose the mother'), findsOneWidget);
+  });
+
   testWidgets('three calves: one with a tag, one without yet and one born dead', (tester) async {
     final book = await sampleFarm(), before = book.farm.cattle.length;
     await openFor(tester, book, '0008');

@@ -1,23 +1,45 @@
 ---
 title: The test by computer
 summary: Someone who built none of the app tried it on a fixed copy and found no failure. The phones come on 2 January.
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # The test by computer
 
-**Nothing failed.** An agent that built none of the app tried everything a computer can try. None of the fifteen checks is ticked off yet, because each also needs a phone or your own online project.
+**Nothing failed, also not in the new version with all seventeen jobs.** An agent that built none of the app tried everything a computer can try. None of the twenty checks is ticked off yet, because each also needs a phone or your own online project.
 
 ## What it does
 
-There is now one fixed copy of the app, [test/v1.0.0-mvp.2](https://github.com/GerritSt/StockMan/tree/test/v1.0.0-mvp.2). It does not change any more. It replaces a first copy of the same evening, because you chose that a very heavy first weight must be typed twice. The tests were done again on the new copy. The file for the phones is made from it, so you test exactly what the computer tested.
+There are two fixed copies of the app. They don't change any more, and the file for the phones is made from them. So you test exactly what the computer tested.
+
+- **[mvp.3](https://github.com/GerritSt/StockMan/tree/test/v1.0.0-mvp.3)** has all seventeen common jobs. Take this one on 2 January.
+- **[mvp.2](https://github.com/GerritSt/StockMan/tree/test/v1.0.0-mvp.2)** only weighs and vaccinates. It stays ready for Ignus if one of the new jobs fails on the phones.
 
 ## Where to look
 
-- The [full report](../releases/v1.0.0-mvp.2.md), with every number.
+- The full report of [mvp.3](../releases/v1.0.0-mvp.3.md) and of [mvp.2](../releases/v1.0.0-mvp.2.md), with every number.
 - [The test on 2 January](../plans/stages/2-field-mvp/test-on-2-january.md), which is your walk with two phones.
 
-## How it was tested
+## How the seventeen jobs were tested
+
+- **The new steps of your walk.** Steps 25 to 36, in the whole app. Each step did what the page says. The older steps were played again too, and still work.
+
+  ![Seven jobs in one session, from the start to the finish](pictures/test-mvp-3-seven-jobs.png)
+
+  ![A check, a treatment, a new tag, a missing cow and a death](pictures/test-mvp-3-other-jobs.png)
+
+  ![A birth, a purchase, a sale, a dip and a count](pictures/test-mvp-3-in-and-out.png)
+
+- **A sale on one phone and a treatment on the other.** Both phones had no signal. Afterwards both said that the animal was sold, and both showed the treatment in its history.
+- **1,200 invented farms with all seventeen jobs.** Three phones each did 110 random things. They always ended the same, and every undo put the farm back exactly as it was.
+- **An older farm file.** A farm made with `mvp.2`, with a session still open, went on in the new app without losing anything.
+- **2,000 cattle instead of 100.** Everything still worked. One Save took less than half a second on the test computer.
+
+  ![2,000 cattle in one session, and some small moments](pictures/test-mvp-3-big-list.png)
+
+- **Is the code still easy to follow?** Each new job has its own file with a farm name, such as `dip`. Two files have grown too long and are worth splitting later. [The guide](https://github.com/GerritSt/StockMan/blob/test/v1.0.0-mvp.3/stockman/README.md) covers all the jobs.
+
+## How the first version was tested
 
 - **Your walk, played on the computer.** Steps 2 to 14 and 17 to 24, in the whole app, with the real sign-in program and a local copy of the online service. Each step did what the page says.
 
@@ -43,11 +65,12 @@ There is now one fixed copy of the app, [test/v1.0.0-mvp.2](https://github.com/G
 
 ## What I decided
 
+- **Six small points wait until after 4 January.** None of them breaks a check, and a repair now would need a new copy and all the tests again.
 - **No check is marked as passed.** The computer part went well for all that it can cover, but a tick means that it also worked on the phones.
-- **Everything that runs by itself was tested again,** although only one check in the app changed. The comparison with the design was not, because no other screen changed.
+- **For `mvp.2`, everything that runs by itself was tested again,** although only one check in the app had changed.
 
 ## Still open
 
 - The file for the phones. It needs your [three steps](../plans/stages/2-field-mvp/before-4-january.md) first.
 - Your walk on 2 January. If a step fails, tell the agent its number.
-- Four small points for after 4 January, in the [report](../releases/v1.0.0-mvp.2.md#for-after-4-january).
+- Small points for after 4 January: [six new ones](../releases/v1.0.0-mvp.3.md#for-after-4-january) and [four older ones](../releases/v1.0.0-mvp.2.md#for-after-4-january). The first to repair is an animal that was sold while it was in someone else's session. The session doesn't say so yet.

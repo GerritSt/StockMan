@@ -40,6 +40,15 @@ class Session {
       _results[key] = Result(farm, record, before: _results[key]);
       _skips.remove(key);
     }
+    // Another phone can take an animal away without knowing of this session.
+    for (final animal in animals) {
+      final gone = _whyGone(farm, animal);
+      if (gone == null) continue;
+      _skips.addAll({
+        for (final job in jobs)
+          if (toDo(animal, job)) (animal, job.id): gone,
+      });
+    }
   }
 
   final String id;
@@ -99,6 +108,13 @@ class Session {
     for (final job in allJobs)
       if (ids.contains(job.id)) job,
   ];
+
+  /// The record that says that an animal was sold, died or is missing now.
+  static Record? _whyGone(Farm farm, String animal) {
+    final how = farm.now(animal, What.left);
+    if (how == 'sold' || how == 'died') return farm.changes(animal, What.left).last.record;
+    return farm.now(animal, What.missing) == null ? null : farm.changes(animal, What.missing).last.record;
+  }
 
   static String _tag(Farm farm, String animal) => farm.now(animal, What.tag) as String? ?? '';
 }
