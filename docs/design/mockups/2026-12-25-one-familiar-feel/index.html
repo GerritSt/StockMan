@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StockMan, one familiar feel</title>
+<meta name="claude:search" content="A review page for the phone screens of a cattle record app: ten differences between screens, each with a picture of now and after, a choice to agree or leave it, and a place for a note. Two larger ideas for later stand at the end. Made for reading on a phone.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141713);--ink:light-dark(#1d2414,#f1f3ee);--soft:light-dark(#5d6650,#aab1a3);--line:light-dark(#d7ded0,#3b4137);--on:light-dark(#354422,#c5dba4);--onink:light-dark(#fff,#1a2210);--tint:light-dark(#eef2e7,#20261c);--edge:light-dark(#aeb9a0,#59634f);--warn:light-dark(#8a4b00,#f0b978)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}button,textarea{font:inherit;color:inherit}button{background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #2f7df6;outline-offset:2px}[hidden]{display:none!important}
+header,main,footer{max-width:940px;margin:auto;padding-inline:16px}
+header{padding-top:26px;padding-bottom:22px}h1{font-size:34px;line-height:1.05;font-weight:900;color:var(--on);margin-bottom:12px}
+header p+p{margin-top:8px}.soft{color:var(--soft);font-size:15.5px}
+section{border-top:4px double var(--on);padding:20px 0 26px}
+h2{font-size:23px;line-height:1.18;font-weight:700}
+h2 span{color:var(--soft);font-weight:500;margin-right:6px}section>p{margin-top:8px;max-width:62ch}
+.fix{font-weight:500}.size{color:var(--soft);font-size:15px}.first{color:var(--warn)}
+.pair{display:grid;gap:12px;margin:14px 0 4px}.pair+.pair{margin-top:10px}
+figure{margin:0}figcaption{font-size:15px;font-weight:700;margin-bottom:5px}figure img{display:block;width:100%;max-width:440px;height:auto;border:1px solid var(--edge);border-radius:12px;background:#fff}
+.now figcaption{color:var(--soft)}
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;max-width:440px}
+.ask button,.big{min-height:54px;border:1.5px solid var(--edge);border-radius:12px;font-weight:500}
+[aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on)!important}
+label{display:block;margin-top:12px;font-size:15.5px;color:var(--soft)}
+textarea{display:block;width:100%;max-width:440px;min-height:50px;margin-top:5px;padding:11px 12px;border:1px solid var(--edge);border-radius:12px;background:var(--bg);color:var(--ink);font-size:16px;field-sizing:content}
+.big{padding:0 18px;margin-top:16px;width:100%;max-width:440px}
+.part{padding:30px 0 14px}.part h2{font-size:27px;font-weight:900;color:var(--on)}.part p{margin-top:6px;max-width:62ch}
+footer{border-top:4px double var(--on);padding-top:20px;padding-bottom:110px}footer p+p{margin-top:8px}
+.bar{position:fixed;inset:auto 0 0;background:var(--tint);border-top:1px solid var(--edge);z-index:5}.bar div{max-width:940px;margin:auto;padding:9px 16px;display:flex;align-items:center;gap:12px;min-height:58px}
+.bar span{flex:1;font-size:15.5px;line-height:1.25}.bar b{display:block;font-size:17px}.bar button{min-height:44px;border:0;font-weight:500;text-decoration:underline;text-underline-offset:3px;padding:0 6px}
+@media(min-width:760px){.pair{grid-template-columns:1fr 1fr;max-width:900px}}
+</style></head><body>
+<header>
+<h1>Ten things that don’t match</h1>
+<p>I looked at every screen of StockMan beside the newer ones. Say for each fix whether you want it. The first four matter most on the farm.</p>
+<p class="soft">Nothing has changed in the app. The After pictures come from a trial copy on my computer. All ten can be ready before the evening of Friday 1 January.</p>
+<button class="big" id="all">Yes to all ten</button>
+</header>
+<main id="list"></main>
+<footer>
+<p><b>That was all.</b> Your answers are saved as you tap. Tell Claude in the chat when you are done.</p>
+<button class="big" id="tell" hidden>Tell Claude I’m done</button>
+<button class="big" id="copy">Copy my answers</button>
+<p class="soft" id="note" role="status"></p>
+<p class="soft">The new account page and the Excel file match the rest already, apart from one long title that fix 8 puts right. I saw the screens on a computer at two phone sizes, not on a real phone.</p>
+</footer>
+<div class="bar"><div><span role="status"><b id="count"></b><i id="state" style="font-style:normal"></i></span><button id="next">Next open one</button></div></div>
+<script>
+{
+// id, title, what is wrong, the fix, size, pictures (each a pair)
+const FIX=[
+['slaughter','The last day without slaughter can be misread','“Until 18 Jan” sounds as if the 18th is fine. The app blocks the 18th too.','Say “up to and including 18 Jan” everywhere: the card, treating, dipping, the vet, selling, the history and the Excel file.','Small',[['slaughter','The card of an animal']]],
+['small','Small actions look different everywhere','In this box Skip is underlined, and Change is not. In more than 30 places such a word is plain, or stands in a box.','Underline them all, so you can see what you can tap. What saves something stays a full button.','Small',[['small','Working through a group']]],
+['pick','Choosing something has five looks','It is a box, a wide button or a box with an arrow, and it differs from page to page.','Show what you chose, with Choose or Change beside it, as when you wean calves. This is for selling, buying, dipping, moving, a birth, the vet, breeds and bottles.','Medium',[['pick','Sell cattle']]],
+['move','Moving a group has no Undo, and an older form','It gets cramped with large letters. It also closes without asking when you already filled something in.','Give it the same form as the other jobs, let it ask before it closes, and add Undo. Ticking cattle into a group gets Undo too.','Medium',[['move','Large letters on a small phone'],['undo','After you moved a group']]],
+['brown','What takes something away looks like Close','“Take Anna off the farm” looks the same as Close, right above it.','Make it brown, like Discard session is now. The same for taking a code back and removing a tag you just typed.','Small',[['brown','Someone on the farm']]],
+['ways','The same kind of question looks different','Add cattle on the Herd page gives a list with signs. Other questions like it give large buttons.','Use the list with signs for all of them.','Small',[['ways','Adding cattle to a group']]],
+['med','Medicine adds things in another way than People','It has a bare + at the top and a small line at the end of the list.','One full button at the bottom, as on People, and the same headings as other pages.','Small',[['med','Medicine, top and bottom']]],
+['signin','Large letters don’t fit on small phones','Long titles are cut off. When you make an account, the keyboard leaves half of the password field hidden.','Make a long title smaller until it fits, and let the button scroll along with the fields.','Small',[['signin','Creating an account, above the keyboard']]],
+['camp','Groups show their camp only sometimes','Dip, count, move and wean show the camp below each group. Buying, changing a group and adding cattle don’t.','Always show the camp.','Small',[['camp','Change group']]],
+['tidy','Small tidying','Rows in Needs attention don’t start in one line. New session misses the line under its title. Words in text boxes stand wide apart. Some buttons say “Enter”, others “Type”.','Make these the same everywhere, together with a few like them.','Small',[['tidy','Needs attention']]]];
+const LATER=[
+['float','Add cattle floats over the herd list','It covers a row, and no other page has a button like it.','float','The Herd page'],
+['groups','Groups are picked in two ways','New session has large boxes with a tick. Dip, count and move have small boxes, three beside each other.','groups','New session, and Dip below it']];
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const H={'slaughter':310,'small':550,'pick-b':460,'pick-a':350,'move':562,'undo':120,'brown':360,'ways-b':490,'ways-a':520,'med':806,'signin':754,'camp':570,'tidy':660,'float':560,'groups':606};
+const pic=(f,cap,alt,cls)=>{const g=el('figure',cls),i=el('img');i.src=`img/${f}.webp`;i.width=720;i.height=H[f]||H[f.slice(0,-2)];i.alt=alt;i.loading='lazy';g.append(el('figcaption','',cap),i);return g};
+const KEY='one-feel';let A={v:{},n:{},at:0};try{A=Object.assign(A,JSON.parse(localStorage['stockman-'+KEY]))}catch{}
+const ALL=[...FIX.map(f=>f[0]),...LATER.map(f=>f[0])];
+const ask=(id,yes,no,name)=>{const d=el('div','ask');d.dataset.id=id;for(const [v,t] of [['yes',yes],['no',no]]){const b=el('button','',t);b.dataset.v=v;b.setAttribute('aria-label',`${t}: ${name}`);d.append(b)}const l=el('label','','A note, if you like');const t=el('textarea');t.id='n-'+id;t.rows=1;t.maxLength=600;l.htmlFor=t.id;return [d,l,t]};
+FIX.forEach(([id,title,now,fix,size,pics],k)=>{const s=el('section');s.id=id;const h=el('h2');h.append(el('span','',k+1),title);s.append(h,el('p','',now));for(const [f,where] of pics){const p=el('div','pair');p.append(pic(f+'-b',`Now, ${where[0].toLowerCase()+where.slice(1)}`,`${title}, as it is now`,'now'),pic(f+'-a','After',`${title}, after the fix`));s.append(p)}s.append(el('p','fix',fix),el('p','size',`${size} fix${k<4?', matters most':''}`),...ask(id,'Yes, do it','Leave it',title));$('list').append(s)});
+const pt=el('div','part');pt.append(el('h2','','Two bigger ones for later'),el('p','','These change how a page works, so they wait until after your test on 2 January. You would get a plan first, and then three working versions.'));$('list').append(pt);
+LATER.forEach(([id,title,now,f,where])=>{const s=el('section');s.id=id;const p=el('div','pair');p.append(pic(f,where,title));s.append(el('h2','',title),el('p','',now),p,...ask(id,'Make a plan','Leave it',title));$('list').append(s)});
+const text=()=>'StockMan, one feel. '+ALL.map((id,k)=>`${k<10?k+1:id=='float'?'Floating button':'Picking groups'}: ${A.v[id]||'open'}${A.n[id]?' ('+A.n[id].trim()+')':''}`).join('. ');
+const show=()=>{for(const b of document.querySelectorAll('.ask button'))b.setAttribute('aria-pressed',A.v[b.parentNode.dataset.id]==b.dataset.v);const n=ALL.filter(i=>A.v[i]).length;$('count').textContent=n==ALL.length?'All answered':`${n} of ${ALL.length} answered`;$('next').textContent=n==ALL.length?'To the end':'Next open one';const open=FIX.filter(f=>!A.v[f[0]]).length;$('all').textContent=open==10?'Yes to all ten':'Yes to the rest';$('all').hidden=!open};
+const notes=()=>{for(const i of ALL)$('n-'+i).value=A.n[i]||''};
+let doc=null,busy=0,again=0,wait;const st=t=>{$('state').textContent=t};
+async function save(){A.at=Date.now();try{localStorage['stockman-'+KEY]=JSON.stringify(A)}catch{}if(!doc)return st('Copy your answers at the end');if(busy){again=1;return}busy=1;st('Saving');try{await doc.set({page:'One familiar feel',answers:A.v,notes:A.n,at:A.at,text:text()});st('Saved')}catch{st('Not saved. Copy your answers at the end')}busy=0;if(again){again=0;save()}}
+$('list').addEventListener('click',e=>{const b=e.target.closest('.ask button');if(!b)return;const id=b.parentNode.dataset.id;if(A.v[id]==b.dataset.v)delete A.v[id];else A.v[id]=b.dataset.v;show();save()});
+$('list').addEventListener('input',e=>{if(e.target.id?.startsWith('n-')){const i=e.target.id.slice(2);if(e.target.value.trim())A.n[i]=e.target.value;else delete A.n[i];clearTimeout(wait);wait=setTimeout(save,600)}});
+$('all').onclick=()=>{for(const f of FIX)A.v[f[0]]||='yes';show();save()};
+$('next').onclick=()=>{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,o=ALL.find(i=>!A.v[i]);(o?$(o):document.querySelector('footer')).scrollIntoView({behavior:calm?'auto':'smooth'})};
+$('copy').onclick=()=>navigator.clipboard.writeText(text()).then(()=>{$('note').textContent='Copied. Paste it in the chat.'},()=>{$('note').textContent=text()});
+show();notes();st(ALL.some(i=>A.v[i])?'Kept on this phone':'');
+if(window.claude?.use){claude.use('db').then(async db=>{if(!db)return;const d=db.doc('reviews/'+KEY),s=await d.get();doc=d;const o=s.exists?s.data():null;if(o&&(o.at||0)>A.at){A={v:{...o.answers},n:{...o.notes},at:o.at};show();notes();st('Saved')}else if(A.at)save()}).catch(()=>st('Copy your answers at the end'));
+claude.use('room').then(async room=>{const can=await room?.canSendToClaudeSession?.().catch(()=>'off');$('tell').hidden=can!=='available';const deliver='userActivation' in MessageEvent.prototype?'send':'stage';$('tell').onclick=()=>{$('note').textContent='';room.sendToClaudeSession({done:'One familiar feel',text:text()},{deliver}).then(()=>{$('note').textContent='Check the channel.'}).catch(()=>{$('note').textContent='This may not have reached Claude.'})}}).catch(()=>{})}
+}
+</script></body></html>
