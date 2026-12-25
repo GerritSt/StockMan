@@ -3,7 +3,7 @@ title: Common farm jobs on the first farm
 summary: Which 17 cattle jobs the first farm version covers, how each one works and what is not settled.
 status: living
 share: true
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # Common farm jobs
@@ -22,7 +22,9 @@ updated: 2026-12-24
 | Treat, pregnancy check | Production | **Field MVP** |
 | Birth, buy, move (also between groups), new tag, missing | First after launch | **Field MVP** |
 
-**Still later.** Weaning can be recorded as a weighing and a move until it gets its own page. Branding, bulls and mating, artificial insemination, castration, dehorning, disease tests, transport papers, feed, water and grazing keep their agreed stage. See the [activity list](../research/livestock-activities.md).
+**Next.** On 25 December 2026 Gerrit asked for weaning and branding too. They are planned with castrating and dehorning in the [simple features](../plans/stages/2-field-mvp/simple-features.md).
+
+**Still later.** Bulls and mating, artificial insemination, disease tests, transport papers, feed, water and grazing keep their agreed stage. See the [activity list](../research/livestock-activities.md).
 
 **What it costs.** Twelve jobs move forward, so the first farm starts later. Ten of the seventeen need their own page. Full breeding management stays out. Births and pregnancy checks enter only in this simple form. The farm's own register stays the official record.
 

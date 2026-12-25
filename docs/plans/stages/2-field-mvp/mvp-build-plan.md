@@ -3,7 +3,7 @@ title: Building the MVP foundation in small pieces
 summary: What Ignus gets on 4 January, with sign-in, print and Word, and what comes after.
 status: living
 share: true
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # Building the MVP foundation
@@ -159,6 +159,8 @@ Each piece ends with something Gerrit can try on his phone. The size is a judgem
 Pieces 1 and 2 can be built side by side. So can 5, 6 and 7, and later 10, 12 and 13.
 
 ## What comes after
+
+**Before 2 January:** Gerrit asked on 25 December 2026 for the [simple features](simple-features.md) that are still missing. The last one goes in on the evening of 1 January.
 
 1. **Sharing, made ready for real cattle.** The [open list](../../../architecture/sharing.md#before-real-farm-data) and phones that link directly.
 2. **Statistics.**
