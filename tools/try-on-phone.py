@@ -35,9 +35,18 @@ def screen():
 
 
 def matches(parts, words, first):
-    lines = [one for one in parts if words in one[0].split('\n')] or [one for one in parts if words in one[0]]
-    # What lies on top comes last.
-    return (lines[0] if first else lines[-1]) if lines else None
+    """The part that says exactly this, or a row of cattle that starts with this tag, or one that has it in it."""
+    parts = [one for one in parts if not one[3]]
+    for fits in (
+        lambda said: words in said.split('\n'),
+        lambda said: said.startswith(f'{words}, '),
+        lambda said: words in said,
+    ):
+        found = [one for one in parts if fits(one[0])]
+        if found:
+            # What lies on top comes last.
+            return found[0] if first else found[-1]
+    return None
 
 
 def see(words, first=False, scroll=True, patience=8):
@@ -66,12 +75,14 @@ def tap(*all_words, first=False):
 
 def write(words, above=None):
     """Types in the first field, or in the one just above these words."""
+    # The page or sheet with the field may still be moving.
+    time.sleep(1.5)
     parts = []
     for _ in range(6):
         parts = screen()
         fields = [one for one in parts if one[3]]
         if above:
-            line = matches([one for one in parts if not one[3]], above, True)
+            line = matches(parts, above, True)
             fields = sorted((one for one in fields if line and one[2] < line[2]), key=lambda one: -one[2])
         if fields:
             touch(*fields[0][1:3])
@@ -240,8 +251,11 @@ def sell():
 
 def after_closing():
     """Work shows what was done, and the numbers of the herd are right."""
-    for words in ('sold', 'bought', 'born'):
+    tap('All earlier work')
+    for words in ('0011 sold', '0450 bought', 'born', 'Group 3 dipped', '0034 died', '0021 treated'):
         see(words, patience=12)
+    picture('all-work')
+    to_work()
     tap('Herd')
     see('100 cattle', scroll=False)
 
