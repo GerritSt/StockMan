@@ -9,8 +9,11 @@ import 'package:stockman/farm/farm.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
 import 'package:stockman/farm/people.dart';
+import 'package:stockman/farm/photo_file.dart';
+import 'package:stockman/farm/photos.dart';
 import 'package:stockman/farm/record.dart';
 import 'package:stockman/farm/record_store.dart';
+import 'package:stockman/farm/undo.dart';
 import 'package:stockman/sharing/farm_service.dart';
 import 'package:stockman/sharing/farm_sharing.dart';
 import 'package:stockman/sharing/supabase_service.dart';
@@ -220,6 +223,139 @@ void main() {
     }
   });
 
+  group('photos', () {
+    final photo = File('test/farm/photos/herd-with-place.jpg').readAsBytesSync();
+    List<String> kindsOnline() => [
+      for (final text in online.recordsOf('farm')) (jsonDecode(text) as Data)['kind']! as String,
+    ];
+    String cow(Person person) => person.farm.cattle.first.id;
+
+    test('go after everything else, one in each contact, and reach the other phone', () async {
+      await together();
+      final before = kindsOnline().length;
+      anna.service.noSignal = true;
+      await anna.book.addPhoto(cow(anna), photo);
+      await anna.book.addPhoto('farm', photo);
+      await anna.book.addCamp('River');
+      await expectLater(anna.sharing.contact(), throwsA(ServiceProblem.noSignal));
+      anna.service.noSignal = false;
+      await anna.sharing.contact();
+      expect(kindsOnline().skip(before), ['camp-added', photoAdded]);
+      expect(anna.sharing.state.waiting, 1);
+      // This save makes contact by itself.
+      await anna.book.addCamp('Dam');
+      await anna.sharing.contact();
+      expect(kindsOnline().skip(before), ['camp-added', photoAdded, 'camp-added', photoAdded]);
+      await ben.sharing.contact();
+      expectSame(before + 4);
+      expect(ben.farm.photosOf(cow(ben)).single.bytes, anna.farm.photosOf(cow(anna)).single.bytes);
+      expect(ben.farm.farmPhoto!.bytes, withoutPlace(photo));
+    });
+
+    test('that never get through leave everything else working', () async {
+      await together();
+      final before = kindsOnline().length;
+      await anna.book.addPhoto(cow(anna), photo);
+      anna.service.tooHeavy = 5000;
+      for (final camp in ['River', 'Dam']) {
+        await anna.book.addCamp(camp);
+        await ben.book.addCamp('$camp 2');
+        await ben.sharing.contact();
+        await expectLater(anna.sharing.contact(), throwsA(ServiceProblem.noSignal));
+        expect(anna.farm.camps.map(anna.farm.campName), contains('$camp 2'));
+      }
+      expect(kindsOnline().skip(before), isNot(contains(photoAdded)));
+      expect(kindsOnline().skip(before), hasLength(4));
+      expect(anna.sharing.state.waiting, 1);
+      anna.service.tooHeavy = null;
+      await anna.sharing.contact();
+      await ben.sharing.contact();
+      expectSame(before + 5);
+    });
+
+    test('a photo that was removed before it was sent stays removed on both phones', () async {
+      await together();
+      anna.service.noSignal = true;
+      final taken = await anna.book.addPhoto(cow(anna), photo);
+      await anna.book.takeBackLater(taken, reason: 'Photo removed');
+      await anna.book.addPhoto('farm', photo);
+      await anna.book.removePhotos('farm');
+      await expectLater(anna.sharing.contact(), throwsA(ServiceProblem.noSignal));
+      anna.service.noSignal = false;
+      for (var i = 0; i < 4; i++) {
+        await anna.sharing.contact();
+        await ben.sharing.contact();
+        for (final person in [anna, ben]) {
+          if (i == 3 || person == anna) expect(person.farm.photosOf(cow(person)), isEmpty);
+          if (i == 3 || person == anna) expect(person.farm.farmPhoto, isNull);
+        }
+      }
+      expect(anna.sharing.state.waiting, 0);
+    });
+
+    timed('send themselves one after another, and the code does not wait for them', (tester) async {
+      for (var i = 0; i < 3; i++) {
+        await anna.book.addPhoto(cow(anna), photo);
+      }
+      expect(await anna.sharing.invite(Profile.worker), hasLength(8));
+      expect(kindsOnline(), isNot(contains(photoAdded)));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump();
+      expect(kindsOnline().where((kind) => kind == photoAdded), hasLength(3));
+      expect(anna.sharing.state.waiting, 0);
+    });
+
+    test('a service that only gives full parcels still works after hours without signal', () async {
+      await together();
+      final before = kindsOnline().length;
+      for (final person in [anna, ben]) {
+        person.service.onlyFullParcels = true;
+      }
+      for (var tries = 1; tries <= 4; tries++) {
+        ben.service.noSignal = true;
+        for (var i = 0; i < tries; i++) {
+          await expectLater(ben.sharing.contact(), throwsA(ServiceProblem.noSignal));
+        }
+        ben.service.noSignal = false;
+        await anna.book.addCamp('Camp $tries');
+        await anna.sharing.contact();
+        for (var i = 0; i < 3 && ben.farm.records.length < before + tries; i++) {
+          await ben.sharing.contact().catchError((_) {});
+        }
+        expect(ben.farm.records, hasLength(before + tries));
+      }
+    });
+
+    test('with weak signal the farm comes in smaller parcels, and what came is kept', () async {
+      for (var i = 0; i < 12; i++) {
+        await anna.book.addPhoto(cow(anna), photo);
+      }
+      final code = await anna.sharing.invite(Profile.worker);
+      while (anna.sharing.state.waiting > 0) {
+        await anna.sharing.contact();
+      }
+      await ben.service.joinFarm(code, person: 'ben');
+      await ben.open();
+      // Not even two photos get through at once.
+      ben.service.tooHeavy = 30000;
+      await ben.sharing.fetchFarm();
+      expect(ben.farm.records, hasLength(anna.farm.records.length));
+      expect(ben.farm.photosOf(cow(ben)), hasLength(12));
+
+      // Someone who has the farm gets on from try to try, without waiting in between.
+      for (var i = 0; i < 6; i++) {
+        await anna.book.addPhoto('farm', photo);
+        await anna.sharing.contact();
+      }
+      for (var i = 0; i < 6 && ben.farm.records.length < anna.farm.records.length; i++) {
+        await ben.sharing.contact().catchError((_) {});
+      }
+      expect(ben.farm.records, hasLength(anna.farm.records.length));
+    });
+  });
+
   group('contact', () {
     /// How often Anna's phone fetched in this time. Every contact ends with a fetch that brings nothing.
     Future<int> contacts(WidgetTester tester, Duration time) async {
@@ -406,12 +542,13 @@ void main() {
     late SupabaseClient client;
     late SupabaseService service;
     late (int, String) answer;
-    late String asked;
+    late String asked, query;
     setUp(() async {
       // Flutter's tests block the internet. This server is in the test itself.
       HttpOverrides.global = null;
       server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       server.listen((request) async {
+        query = request.uri.query;
         asked = '${request.uri.path.split('/').last} ${await utf8.decodeStream(request)}';
         request.response.statusCode = answer.$1;
         request.response.headers.contentType = ContentType.json;
@@ -468,6 +605,10 @@ void main() {
       expect(asked, 'fetch_records {"p_farm":"f","p_after":6}');
       expect(received.number, 7);
       expect(received.record.toLine(), record.toLine());
+      expect(query, '');
+      await service.fetch('f', after: 6, most: 25);
+      expect(query, 'order=nr.asc.nullslast&limit=25');
+      expect(asked, 'fetch_records {"p_farm":"f","p_after":6}');
     });
 
     test('knows what each error means', () async {
@@ -590,5 +731,6 @@ class _Answers extends NoService {
   final List<Received> received;
 
   @override
-  Future<List<Received>> fetch(String farm, {required int after}) async => received;
+  Future<List<Received>> fetch(String farm, {required int after, int most = FarmService.parcel}) async =>
+      received;
 }

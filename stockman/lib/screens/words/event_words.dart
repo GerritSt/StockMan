@@ -5,6 +5,7 @@ import '../../farm/farm.dart';
 import '../../farm/in_and_out.dart';
 import '../../farm/list/loads.dart';
 import '../../farm/list/old_weights.dart';
+import '../../farm/photos.dart';
 import '../../farm/record.dart';
 import '../../farm/undo.dart';
 import '../../farm/weaning.dart';
@@ -104,6 +105,7 @@ import 'vet_words.dart';
         tr('From {seller}{price}{forAll}', {'seller': data['from'], 'price': _price(data), 'forAll': forAll}),
       ],
     ),
+    photoAdded => (tr('{who}photo added', {'who': who}), const <String>[]),
     'born' => _birth(farm, record, animal),
     'dipped' => (
       here ? tr('dipped') : tr('{groups} dipped', {'groups': listWords(_groups(farm, data['groups']))}),
@@ -148,6 +150,7 @@ const _kinds = {
   'counted',
   'details-fixed',
   'weaned',
+  photoAdded,
   oldWeights,
   weightsLoaded,
   oldWeightWrong,

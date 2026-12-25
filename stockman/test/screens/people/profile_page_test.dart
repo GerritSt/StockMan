@@ -208,7 +208,7 @@ void main() {
   });
 
   testWidgets('a worker can not rename the farm', (tester) async {
-    onPhone(tester);
+    onPhone(tester, height: 900);
     await open(tester);
     final me = openFarm(tester).me.person;
     await openFarm(tester).save(
@@ -255,7 +255,7 @@ void main() {
   }
 
   testWidgets('it says when nothing is sent any more because the sign-in was refused', (tester) async {
-    onPhone(tester);
+    onPhone(tester, height: 900);
     final (anna, _) = await farmOfTwo(tester);
     await openProfile(tester);
     expect(find.text('On this phone and online'), findsOneWidget);

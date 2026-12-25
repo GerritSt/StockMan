@@ -13,7 +13,7 @@ class SupabaseService implements FarmService {
 
   final SupabaseClient _client;
 
-  /// How long to wait for an answer before it counts as no signal.
+  /// How long to wait for an answer before it counts as no signal. Something heavy gets more.
   final Duration patience;
 
   @override
@@ -63,24 +63,41 @@ class SupabaseService implements FarmService {
       _call('change_person', {'p_farm': farm, 'p_person': person, 'p_profile': profile?.name}, _nothing);
 
   @override
-  Future<void> send(String farm, List<Record> records) => _call('send_records', {
-    'p_farm': farm,
-    'p_records': [for (final record in records) record.toLine()],
-  }, (answer) => answer as int);
+  Future<void> send(String farm, List<Record> records) => _call(
+    'send_records',
+    {
+      'p_farm': farm,
+      'p_records': [for (final record in records) record.toLine()],
+    },
+    (answer) => answer as int,
+    // A photo can take a minute or more.
+    patience: records.any((one) => one.data['photo'] is String) ? patience * 4 : patience,
+  );
 
   @override
-  Future<List<Received>> fetch(String farm, {required int after}) => _call(
+  Future<List<Received>> fetch(String farm, {required int after, int most = FarmService.parcel}) => _call(
     'fetch_records',
     {'p_farm': farm, 'p_after': after},
     (answer) => [
       for (final row in _rows(answer)) Received(row['nr'] as int, Record.fromLine(row['body'] as Data)),
     ],
+    // The function itself always gives a full parcel, so the service is asked to cut it.
+    most: most < FarmService.parcel ? most : null,
+    patience: most == 1 ? patience * 4 : patience,
   );
 
   /// Calls one function and turns everything that can go wrong into a [ServiceProblem].
-  Future<T> _call<T>(String function, Data facts, T Function(Object? answer) read) async {
+  Future<T> _call<T>(
+    String function,
+    Data facts,
+    T Function(Object? answer) read, {
+    int? most,
+    Duration? patience,
+  }) async {
     try {
-      return read(await _client.rpc<Object?>(function, params: facts).timeout(patience));
+      final asked = _client.rpc<Object?>(function, params: facts);
+      final cut = most == null ? asked : asked.order('nr', ascending: true).limit(most);
+      return read(await cut.timeout(patience ?? this.patience));
     } on PostgrestException catch (error) {
       throw _problem(error);
     } on AuthRetryableFetchException {

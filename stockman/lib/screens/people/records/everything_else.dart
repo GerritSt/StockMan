@@ -4,6 +4,7 @@ import '../../../farm/jobs/dose.dart';
 import '../../../farm/jobs/weigh.dart';
 import '../../../farm/list/old_weights.dart';
 import '../../../farm/people.dart';
+import '../../../farm/photos.dart';
 import '../../../farm/record.dart';
 import '../../../farm/records_out.dart';
 import '../../../farm/sessions.dart';
@@ -23,6 +24,9 @@ const _notTold = {
   'session-given-up',
   'person-renamed',
   'photo-changed',
+  // An Excel file has no place for a photo.
+  photoAdded,
+  photoRemoved,
   'tag-colour-added',
   'product-added',
   'product-changed',

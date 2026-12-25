@@ -11,7 +11,11 @@ void main() {
     for (final match in RegExp('$before(.*?)$after').allMatches(text)) match[1]!,
   ];
 
-  final bull = inside(read('$res/values/bull.xml'), '<string name="bull_[a-z]+" translatable="false">', '</string>');
+  final bull = inside(
+    read('$res/values/bull.xml'),
+    '<string name="bull_[a-z]+" translatable="false">',
+    '</string>',
+  );
 
   test('Android draws the same bull as the picture of it', () {
     final picture = inside(read('assets/icon/stockman.svg'), 'fill="#DDD7CB" d="', '"');

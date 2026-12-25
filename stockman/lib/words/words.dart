@@ -53,7 +53,7 @@ const readyAnswers = {
   'Filled in wrong', 'Did not happen', 'Entered twice',
   'Started by mistake', 'Only trying it out',
   'Missing', 'Sold', 'Died',
-  'Hoof', 'Udder', 'Inspected',
+  'Hoof', 'Udder', 'Inspected', 'Photo removed',
 };
 
 /// With a capital in front. The one of ’n koei goes on the word behind it: ’n Koei.

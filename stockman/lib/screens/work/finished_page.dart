@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../farm/photos.dart';
 import '../../farm/session_report.dart';
 import '../../farm/sessions.dart';
 import '../../words/words.dart';
@@ -32,6 +33,7 @@ class _FinishedPage extends StatelessWidget {
       body: ListView(
         children: [
           LandPhoto(
+            photo: scope.farm.farmPhoto?.bytes,
             title: sessionName(scope.farm, session),
             line: '${cattleWords(session.animals.length)}, ${dayInside(day)}',
           ),

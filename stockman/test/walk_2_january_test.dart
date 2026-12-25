@@ -29,7 +29,7 @@ void main() {
         files: files,
         account: account,
         pickFile: () async => (name: 'walk-2-january.xlsx', bytes: list),
-        takePhoto: ({required camera}) async => photo,
+        takePhoto: ({required camera, required longest}) async => photo,
       );
       Farm farm() => openFarm(tester).farm;
       Animal tagged(String tag) => farm().cattle.firstWhere((one) => one.tag == tag);

@@ -18,6 +18,7 @@ String problemWords(Object problem) => switch (problem) {
   FarmProblem.inUse => tr('Something was already recorded for it.'),
   FarmProblem.breedKnown => tr('The breed is already known.'),
   FarmProblem.photoTooLarge => tr('This photo is too large. Take it again.'),
+  FarmProblem.photoNotRead => tr('This photo can\'t be used. Choose another one.'),
   FarmProblem.lastFarmer => tr('A farm needs a farmer.'),
   AccountProblem.noSignal || ServiceProblem.noSignal => tr('This needs signal. Try again.'),
   AccountProblem.wrongPassword => tr('The email or password is wrong.'),

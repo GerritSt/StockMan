@@ -3,6 +3,7 @@ import 'afrikaans/herd.dart';
 import 'afrikaans/list.dart';
 import 'afrikaans/medicine.dart';
 import 'afrikaans/people.dart';
+import 'afrikaans/photos.dart';
 import 'afrikaans/start.dart';
 import 'afrikaans/words.dart';
 import 'afrikaans/work.dart';
@@ -23,5 +24,6 @@ const afrikaans = {
   ...workInAfrikaans,
   ...peopleInAfrikaans,
   ...startInAfrikaans,
+  ...photosInAfrikaans,
   if (medicineIsChecked) ...medicineInAfrikaans,
 };

@@ -46,8 +46,9 @@ typedef SaveFile = Future<bool> Function(String name, Uint8List bytes);
 /// Asks the person to choose a file, and reads it. Null when they changed their mind.
 typedef PickFile = Future<({String name, Uint8List bytes})?> Function();
 
-/// Lets the person take a photo with the [camera], or choose one. Null when they changed their mind.
-typedef TakePhoto = Future<Uint8List?> Function({required bool camera});
+/// Lets the person take a photo with the [camera], or choose one. It is made smaller, to [longest] dots on its
+/// longest side. Null when they changed their mind.
+typedef TakePhoto = Future<Uint8List?> Function({required bool camera, required int longest});
 
 /// Asks the person how to send a text, such as with WhatsApp or email. False when they changed their mind.
 typedef SendText = Future<bool> Function(String text);

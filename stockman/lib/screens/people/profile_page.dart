@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/people.dart';
+import '../../farm/photos.dart';
 import '../../sharing/farm_service.dart';
 import '../../sharing/farm_sharing.dart';
 import '../../words/words.dart';
@@ -8,9 +9,11 @@ import '../farm_scope.dart';
 import '../look/header.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
+import '../photos/farm_photo.dart';
 import '../start/first_minutes.dart';
 import '../start/pick_language.dart';
 import '../start/start_farm.dart';
+import '../words/photo_words.dart';
 import '../words/problem_words.dart';
 import '../words/profile_words.dart';
 import 'ask_name.dart';
@@ -27,10 +30,10 @@ class ProfileButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scope = FarmScope.of(context);
+    final scope = FarmScope.of(context), me = scope.book.me.person;
     return IconButton(
       tooltip: tr('Your profile'),
-      icon: PersonSign(scope.farm.personName(scope.book.me.person)),
+      icon: PersonSign(scope.farm.personName(me), photo: scope.farm.facePhoto(me)?.bytes),
       onPressed: () => openProfile(context),
     );
   }
@@ -93,6 +96,11 @@ class _ProfilePageState extends State<_ProfilePage> {
                     now: farm.farmName,
                     save: book.renameFarm,
                   ),
+          ),
+          _Row(
+            photoOfFarmWords,
+            below: farm.farmPhoto == null ? tr('Add your own') : tr('Your own photo'),
+            onTap: scope.can(Act.changeHerd) ? () => openFarmPhoto(context) : null,
           ),
           _Row(
             tr('Medicine'),

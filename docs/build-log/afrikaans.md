@@ -40,13 +40,15 @@ Gerrit can also choose on his [word page](https://github.com/GerritSt/StockMan/b
 
 ## How it was tested
 
-All 1,200 tests of the app passed on the computer. New ones:
+All tests of the app passed on the computer. New ones:
 
 - Every text of the app has its Afrikaans, with the same numbers and names in it.
 - Every page opens in Afrikaans for a farmer, a foreman and a worker, also on a very small phone with letters 1.3 times as large.
 - The same work in both languages gives the same records.
 - The Excel file of a farm in Afrikaans loads into an empty farm, which then has the same herd.
 - What nobody checked about medicine stays in English.
+
+The photos of cattle, the farm and people were built at the same time, and have their Afrikaans too.
 
 Not tried on a phone yet, and no farmer has read it.
 

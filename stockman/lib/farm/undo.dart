@@ -3,6 +3,7 @@ import 'farm.dart';
 import 'farm_book.dart';
 import 'list/old_weights.dart';
 import 'people.dart';
+import 'photos.dart';
 import 'problems.dart';
 import 'record.dart';
 
@@ -28,6 +29,7 @@ const _undoable = {
   'breed-added': Act.changeHerd,
   'details-fixed': Act.changeHerd,
   'weaned': Act.changeHerd,
+  photoAdded: Act.recordWork,
   oldWeights: Act.changeHerd,
   oldWeightWrong: Act.changeHerd,
 };
@@ -138,7 +140,8 @@ extension Undo on FarmBook {
         on: first.on,
         about: first.about,
         session: first.session,
-        data: {...first.data, _again: true},
+        // The first record still has the photo, and it is too heavy to send twice.
+        data: {...first.data, _again: true}..remove('photo'),
         changes: [
           for (final change in first.changes)
             if (farm.now(change.of, What.type) != Type.product) change,

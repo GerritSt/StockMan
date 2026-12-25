@@ -33,8 +33,9 @@ abstract interface class FarmService {
   /// Sends one parcel: all of it or nothing. Sending it again does no harm.
   Future<void> send(String farm, List<Record> records);
 
-  /// Gives the next parcel after this number, in order. Ask again until nothing comes.
-  Future<List<Received>> fetch(String farm, {required int after});
+  /// Gives the next parcel after this number, in order. Ask again until nothing comes. With weak signal, ask for
+  /// [most] records at once, because photos make a full parcel heavy.
+  Future<List<Received>> fetch(String farm, {required int after, int most = parcel});
 }
 
 /// A farm that this account is on.

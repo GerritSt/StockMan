@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 
 import '../../words/words.dart';
@@ -92,9 +94,12 @@ AppBar _bar({required Widget title, required List<Widget> actions, bool line = t
 
 /// A person as a circle with the first letter of the name.
 class PersonSign extends StatelessWidget {
-  const PersonSign(this.name, {super.key, this.size = 34, this.colour = Look.main});
+  const PersonSign(this.name, {super.key, this.photo, this.size = 34, this.colour = Look.main});
 
   final String name;
+
+  /// Their own photo, which takes the place of the letter.
+  final Uint8List? photo;
   final double size;
   final Color colour;
 
@@ -104,6 +109,22 @@ class PersonSign extends StatelessWidget {
     height: size,
     alignment: Alignment.center,
     decoration: BoxDecoration(color: colour, shape: BoxShape.circle),
+    child: switch (photo) {
+      final photo? => ClipOval(
+        child: Image.memory(
+          photo,
+          width: size,
+          height: size,
+          fit: BoxFit.cover,
+          gaplessPlayback: true,
+          errorBuilder: (_, _, _) => _letter,
+        ),
+      ),
+      null => _letter,
+    },
+  );
+
+  Widget get _letter => Center(
     child: Text(
       name.trim().isEmpty ? '?' : name.trim().characters.first.toUpperCase(),
       textScaler: TextScaler.noScaling,
