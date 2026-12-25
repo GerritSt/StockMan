@@ -8,7 +8,7 @@ updated: 2026-12-25
 
 # What Gerrit does before 4 January
 
-**The app is built, with [all seventeen common jobs](../../../build-log/all-jobs-day.md).** The copy to use is `mvp.6`. It has the [three small repairs](../../../build-log/three-small-repairs.md) that you chose and [sign-in with Google](../../../build-log/google-sign-in.md). Its computer test [found no failure](../../../build-log/test-mvp-1.md). An older copy, `mvp.2`, only weighs and vaccinates, and was tested the same way. Ignus gets that one if a new job fails on the phones. What the app can do is in the [build log](../../../build-log/README.md). These steps are left for you, because they need your accounts, your key or your phones.
+**The app is built, with [all seventeen common jobs](../../../build-log/all-jobs-day.md).** The copy to use is `mvp.7`. It also [loads a cattle list from Excel](../../../build-log/load-excel-list.md) and has the [visit of the vet](../../../build-log/vet-visit.md), which you asked for on 25 December. [All its automatic tests pass](../../../releases/v1.0.0-mvp.7.md). Two older copies stay ready, and [no computer test found a failure](../../../build-log/test-mvp-1.md) in them. `mvp.6` is the same app without those two parts. `mvp.2` only weighs and vaccinates. What the app can do is in the [build log](../../../build-log/README.md). These steps are left for you, because they need your accounts, your key or your phones.
 
 ## Before 2 January, on your laptop
 
@@ -24,12 +24,14 @@ Never paste a key, a password or the settings file in a chat.
 
 **Your phone has an older StockMan Demo.** It was signed with another key, so it has to be removed once, and its records go with it. Do that just before you install the new file.
 
-**The fixed copy is already there.** So after setting the secrets, open [the run of `mvp.6` on GitHub](https://github.com/GerritSt/StockMan/actions/runs/51742954262) and choose **Re-run all jobs**. Only if the older copy is needed, do the same with [the run of `mvp.2`](https://github.com/GerritSt/StockMan/actions/runs/51668447459).
+**The fixed copy is already there.** So after setting the secrets, open [the run of `mvp.7` on GitHub](https://github.com/GerritSt/StockMan/actions/runs/51756025044) and choose **Re-run all jobs**. Only if an older copy is needed, do the same with [the run of `mvp.6`](https://github.com/GerritSt/StockMan/actions/runs/51742954262) or [the run of `mvp.2`](https://github.com/GerritSt/StockMan/actions/runs/51668447459).
+
+**A later copy may replace `mvp.7`,** when some of the [simple features](simple-features.md) come in before 2 January. This page then names it. Your key and secrets stay the same, and GitHub makes that file by itself.
 
 ## On 2 January, with two Android phones
 
 1. Download the file from GitHub, as [App files for testers](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/docs/development/tester-files.md#get-it-to-a-tester) says, and put it on both phones.
-2. Follow [the test on 2 January](test-on-2-january.md), step by step. The computer part of `mvp.6` is [done](../../../releases/v1.0.0-mvp.6.md), and no check failed.
+2. Follow [the test on 2 January](test-on-2-january.md), step by step. Download the [list with invented cattle](https://github.com/GerritSt/StockMan/raw/development/docs/plans/stages/2-field-mvp/cattle-list-for-2-january.xlsx) on phone A first, for step 37.
 
 ## What waits for your answer
 

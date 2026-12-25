@@ -10,7 +10,14 @@ updated: 2026-12-25
 
 The checks F1 to F15 in the [release record](../../release.json) decide whether Ignus gets this version on 4 January. **Every one has to pass on the same file.**
 
-**There are two files to choose from.** Take `mvp.6`, which has all seventeen common jobs and sign-in with Google. It gets five more checks, F16 to F20, which are steps 25 to 36 below. `mvp.2` weighs and vaccinates only. Use it when one of those five fails on the phones. The computer test of `mvp.6` [found no failure](../../../releases/v1.0.0-mvp.6.md). Only a phone can show Google's real page, so step 2 matters.
+**Take `mvp.7`.** It has all seventeen common jobs, sign-in with Google, loading a list from Excel and the visit of the vet. The common jobs get five more checks, F16 to F20, which are steps 25 to 36 below. The two newest parts are steps 37 to 40. [All its automatic tests pass](../../../releases/v1.0.0-mvp.7.md). Only a phone can show Google's real page, so step 2 matters.
+
+**Two older files stay ready.**
+
+| When this fails on the phones | Use |
+| --- | --- |
+| Only the Excel list or the visit of the vet, steps 37 to 40 | `mvp.6`, the same app without those two |
+| One of the other fifteen jobs, steps 25 to 36 | `mvp.2`, which only weighs and vaccinates |
 
 - **An agent that built none of the app** first does everything a computer can do. It follows [how a release is tested](../../release-stages.md#3-test), makes the fixed copy and writes the report.
 - **Gerrit** then does the walk below, with two Android phones. Allow about an hour and a half.
@@ -29,7 +36,7 @@ Call this phone **A**. Write down its name and its Android version.
 | 2 | Tap **Continue with Google** and choose your account, then **Try a sample farm**. The button shows only after the [Google steps](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/supabase/README.md#let-people-sign-in-with-google). Without them, tap **Create an account**. | You come back in StockMan with your own name. 100 invented cattle and 6 groups. | F10 |
 | 3 | Search for **17**, then for **0017**. | 17 is an Angus heifer and 0017 a Bonsmara cow. Each has its own card. | F2 |
 | 4 | Open Group 1 on the Farm page and move it to another camp. Then give it another name. | It takes its 11 cattle along. The card of 0017 still says where it stood before. | F3 |
-| 5 | On Herd, tap **Add cattle**, then **Type the tags** (only in `mvp.6`), and type ten tags of your own. Also try 17 again, and 017. | Ten new cattle. 17 is refused, and 017 warns that 17 and 0017 are there too. | F4 |
+| 5 | On Herd, tap **Add cattle**, then **Type the tags** (not in `mvp.2`), and type ten tags of your own. Also try 17 again, and 017. | Ten new cattle. 17 is refused, and 017 warns that 17 and 0017 are there too. | F4 |
 | 6 | Put those ten in Group 2. | The ones without a group go down by ten. | F4 |
 | 7 | Start a session with the renamed group, **Weigh** and **Vaccinate**, with **Sample Vaccine**. | It says how many cattle before you start. | F5 |
 | 8 | Weigh 0017 at **348.5**. Tap Save twice, as fast as you can. | The button said **Save 348.5 kg for 0017**. One weight is saved, and no dose. | F5 |
@@ -62,7 +69,7 @@ Phone **B** is the second one. Start with the file and **Create an account**, wi
 
 ## The other fifteen jobs
 
-Only for `mvp.6`. **Do steps 25 to 35 on phone A straight after step 3,** before anything else changes the sample farm. Do step 36 after step 23, while both phones still share the farm. After every step, look at the button before you tap it: it must name the right animal or number of cattle.
+Not for `mvp.2`. **Do steps 25 to 35 on phone A straight after step 3,** before anything else changes the sample farm. Do step 36 after step 23, while both phones still share the farm. After every step, look at the button before you tap it: it must name the right animal or number of cattle.
 
 | | Do this | This must happen | Check |
 | --- | --- | --- | --- |
@@ -78,6 +85,17 @@ Only for `mvp.6`. **Do steps 25 to 35 on phone A straight after step 3,** before
 | 34 | **Dip** Group 3, and leave one out. | The button counts one less. That one has no slaughter date. | F19 |
 | 35 | **Count** Group 3 and stop one short. Find who is missing. | It says 1 short only after you save. Nobody is missing before you say yes. | F19 |
 | 36 | Flight mode on both phones. On B, treat an animal. On A, sell the same one. Then switch flight mode off. | Both phones say it was sold, and its history shows the treatment too. Searching no longer finds it. Look on Herd, under Filter, **Sold or dead**. | F20 |
+
+## An Excel list and the vet
+
+Only for `mvp.7`. **Do steps 37 to 39 on phone A straight after step 35,** still on the sample farm. Do step 40 after step 36. First download the [list with invented cattle](https://github.com/GerritSt/StockMan/raw/development/docs/plans/stages/2-field-mvp/cattle-list-for-2-january.xlsx) on phone A. It has ten rows, with some mistakes in it on purpose.
+
+| | Do this | This must happen |
+| --- | --- | --- |
+| 37 | On Herd, tap **Add cattle**, **From an Excel list**, and choose the file. It asks what **Gedip** is. Tap **Give it my own name**, then **Use this name**. Tap **The columns are right** and load. | The button says **Load 6 cattle**. 0017 stays out, because it is in the herd already. The herd has six more. |
+| 38 | On Work, tap **2 questions about your file**. 0706 is two different animals. The row without a tag stays out. Then go to **Add cattle**, **From an Excel list**, and tap **Take it back**. | The herd first has eight more. After taking it back it is as it was before step 37. |
+| 39 | On Work, tap **Vet's visit**. Type a name for the vet and choose **Sick animal**. Choose 0042 and 44, **Sample LA** and **Comes later**, and save. | It asks **Medicine given to 2 cattle?** and saves only after your yes. Both cards show until when there is no slaughter. The report waits under Needs attention. |
+| 40 | Both phones have signal. On B, tap that report and take a photo of a page with small writing. On A, open the card of 0042 and tap **Report**. | You can read the page on both phones, and it no longer waits on either. |
 
 **Two things that are meant to be so.** One person who signs in on two phones counts as one, so both phones can record in the same session. And a phone that is switched off can't give its session up, so the other one waits.
 
