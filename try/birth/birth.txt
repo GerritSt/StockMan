@@ -1,1 +1,1 @@
-STOPPED  birth  "0008" is not there. There is: ['The birth is not saved', 'Keep recording', 'Close without saving', 'Scrim']
+STOPPED  birth  No field above "Tag colour". There is: ['Back', 'Birth', 'Calf\nTag\nWeight\nkg, if weighed', 'Another calf', 'Father', 'B-04\nBonsmara', 'B-07\nNguni', 'Not known', 'Breed\n½ Bonsmara, ½ not known\nMother\nBonsmara\nFather\nNot known\nHalf of each share', 'Something else', 'Born', 'Today', 'Yesterday', 'Earlier', 'Save heifer calf for 0008']
