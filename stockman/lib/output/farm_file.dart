@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'dart:typed_data';
 
 import 'excel.dart';
@@ -44,5 +43,7 @@ Uint8List farmExcel(List<FileSheet> sheets) => excelBook([
 ]);
 
 /// Wide enough for what stands in it, and not so wide that a long note pushes the rest away.
-int _wide(String heading, Iterable<String> cells) =>
-    cells.fold(heading.length, (wide, cell) => max(wide, cell.length)).clamp(6, 48) + 2;
+int _wide(String heading, Iterable<String> cells) {
+  final longest = cells.fold(heading.length, (wide, cell) => cell.length > wide ? cell.length : wide);
+  return longest.clamp(6, 48) + 2;
+}

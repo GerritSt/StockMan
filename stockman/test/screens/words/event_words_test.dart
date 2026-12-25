@@ -91,7 +91,7 @@ void main() {
       from: 'A neighbour',
       cents: 2500050,
     );
-    expect(inHistory(idOf('901')), 'Bought | From A neighbour, R 25 000.50');
+    expect(inHistory(idOf('901')), 'Bought | From A neighbour, R 25 000.50 for 2 cattle');
     expect(inNews(), '2 cattle bought | From A neighbour, R 25 000.50');
 
     await book.treat(cow, problem: 'Eye', medicine: 'Sample Eye', given: 5000, noSlaughter: 3);
