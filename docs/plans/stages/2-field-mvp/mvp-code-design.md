@@ -168,12 +168,14 @@ The older app's online tables are not touched. The service gets one file for a n
 
 **The online address and public key** stand in the ignored `stockman/.env` on the laptop and are given while building with `--dart-define-from-file=.env`. The app reads them with `String.fromEnvironment`. The file itself is never inside the app.
 
-**Packages.** `stockman/pubspec.yaml` and `stockman/pubspec.lock` lose those for maps, location, Google sign-in, links, the number wheel and settings files, which nothing uses. They gain two:
+**Packages.** `stockman/pubspec.yaml` and `stockman/pubspec.lock` lose those for maps, location, the old Google sign-in, links, the number wheel and settings files, which nothing uses. They gain two:
 
 | Package | Why | Version |
 | --- | --- | --- |
 | `pdf` | Draws the printed page | 3.11.3, because later ones need a newer Flutter than 3.32.8 |
 | `printing` | Opens the phone's own print window | 5.14.3 |
+
+`url_launcher` and `app_links` were already in the app through Supabase. Only `account/phone_browser.dart` uses them, to open Google's page in the browser and to hear when the person comes back. Gerrit asked for Google sign-in on 25 December 2026.
 
 Word needs no package. It is a zip of XML like the Excel file, made with `archive`. The app's version becomes `1.0.0+4`, because a phone refuses a lower number. Records of the old Demo are not read. They are invented.
 
