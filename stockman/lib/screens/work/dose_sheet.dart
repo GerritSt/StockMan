@@ -207,9 +207,6 @@ class _Row extends StatelessWidget {
   );
 }
 
-/// The tag in a sentence. An animal can be in the herd before it has one.
-String tagWords(Animal animal) => animal.tag.isEmpty ? 'this animal' : animal.tag;
-
 /// What it is, such as Bonsmara cow.
 String kindOf(Animal animal) => animalWords(animal.kind, switch (animal.breed) {
   final breed? when !breed.isNotSure => breed.name,

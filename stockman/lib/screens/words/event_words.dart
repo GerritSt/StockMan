@@ -5,6 +5,7 @@ import '../../farm/farm.dart';
 import '../../farm/in_and_out.dart';
 import '../../farm/record.dart';
 import '../../farm/undo.dart';
+import '../../farm/weaning.dart';
 import 'animal_words.dart';
 import 'count_words.dart';
 import 'day_words.dart';
@@ -91,6 +92,7 @@ import 'vet_words.dart';
           '${cattleWords((data['notDipped']! as List).length)} not dipped',
       ],
     ),
+    'weaned' => _weaning(farm, record, animal),
     'counted' => (
       '${_list(_groups(farm, record.about))} counted',
       [countWords(data['counted']! as int, data['expected']! as int)],
@@ -104,7 +106,7 @@ const _ofTheVet = {'vet-visited', 'vet-report-added'};
 
 const _kinds = {
   'treated', 'check-answered', 'missing', 'found', 'reminder-set', 'attention-done', 'died', 'sold', //
-  'returned', 'bought', 'born', 'dipped', 'counted', 'details-fixed',
+  'returned', 'bought', 'born', 'dipped', 'counted', 'details-fixed', 'weaned',
 };
 
 (String, List<String>) _fixed(Farm farm, Data data, {required bool here, required String who}) {
@@ -121,6 +123,24 @@ const _kinds = {
     here ? 'details corrected' : '${who}corrected',
     [fixedWords(farm, detail, data['was'], data['now'])],
   );
+}
+
+(String, List<String>) _weaning(Farm farm, Record record, String? animal) {
+  final data = record.data, groups = _groups(farm, {data['from'], data['to']}.toList());
+  final where = groups.length == 1 ? 'In ${groups.first}' : '${groups.first} to ${groups.last}';
+  if (animal == null) return ('${calvesWords(data['cattle']! as int)} weaned', [where]);
+  final own = {animal, ...farm.twins(animal)};
+  String kg(int? grams) => grams == null ? '' : '${numberWords(grams / 1000)} kg';
+  final calves = [for (final one in own) ...weanedFrom(record, one)];
+  if (calves.isNotEmpty) {
+    return (
+      '${calves.length == 1 ? 'calf' : 'calves'} ${_list([for (final calf in calves) _tag(farm, calf)])} weaned',
+      [for (final calf in calves) kg(weightWhenWeaned(record, calf))],
+    );
+  }
+  final kind = record.changes.where((one) => own.contains(one.of) && one.what == What.kind).firstOrNull?.to;
+  final weight = own.map((one) => weightWhenWeaned(record, one)).nonNulls.firstOrNull;
+  return ('weaned', [kg(weight), if (kind != null) 'Now a $kind', where]);
 }
 
 (String, List<String>) _birth(Farm farm, Record record, String? animal) {

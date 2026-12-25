@@ -6,6 +6,7 @@ import '../../farm/groups.dart';
 import '../../farm/people.dart';
 import '../../farm/questions.dart';
 import '../../farm/sessions.dart';
+import '../../farm/weaning.dart';
 import '../farm_scope.dart';
 import '../herd/add_cattle.dart';
 import '../herd/herd_page.dart';
@@ -28,6 +29,7 @@ import 'group_history.dart';
 import 'move_group.dart';
 import 'new_group.dart';
 import 'pick_cattle.dart';
+import 'wean.dart';
 
 export 'change_camp.dart' show openChangeCamp;
 export 'new_group.dart' show openNewCamp;
@@ -194,6 +196,8 @@ class _GroupPage extends StatelessWidget {
           Icons.assignment_turned_in_outlined,
           () => openNewSession(context, groupId: group.id),
         ),
+      if (mayChange && scope.farm.calvesIn(group.id).isNotEmpty)
+        SignButton('Wean', weanSign, () => openWean(context, group.id)),
       if (mayChange) ...[
         SignButton('Add cattle', Icons.add, () => _openAddTo(context, group.id)),
         SignButton('Rename', Icons.edit_outlined, () => askNewName(context, group)),

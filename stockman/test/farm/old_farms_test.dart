@@ -29,6 +29,7 @@ import 'package:stockman/farm/sessions.dart';
 import 'package:stockman/farm/treatment.dart';
 import 'package:stockman/farm/undo.dart';
 import 'package:stockman/farm/vet_visit.dart';
+import 'package:stockman/farm/weaning.dart';
 import 'package:stockman/farm/whole_group.dart';
 import 'package:stockman/storage/farm_files.dart';
 
@@ -162,6 +163,8 @@ void main() {
       ('steer', 'KB3', '{mark: KB3}'),
     );
     expect(session.left(const Castrate()), 0);
+    final weaned = tagged('062');
+    expect((weaned.kind, farm.lastWeight(weaned.id)!.data[Weigh.grams]), ('heifer', 214500));
     expect(farm.records.map((record) => record.kind).toSet(), containsAll(_newInVersion3));
   });
 
@@ -197,7 +200,14 @@ const _newInVersion2 = {
 
 /// Version 3 brought the vet's visit, what puts an animal and its history right, and the jobs that are done once.
 const _newInVersion3 = {
-  'vet-visited', 'vet-report-added', 'details-fixed', 'products-kept', 'mark-changed', 'brand', 'castrate', //
+  'vet-visited',
+  'vet-report-added',
+  'details-fixed',
+  'products-kept',
+  'mark-changed',
+  'brand',
+  'castrate',
+  'weaned', //
   'dehorn',
 };
 
@@ -237,6 +247,11 @@ Future<void> _putRightOnce(MemoryStore store) async {
   await book.record(session, bull, const Brand(), book.farm.session(session)!.mark!.toData());
   await book.record(session, bull, const Castrate(), OnceJob.done);
   await book.record(session, bull, const Dehorn(), OnceJob.done);
+
+  final herd = book.farm.groups.first.id, weaners = await book.addGroup('Weaners');
+  await book.addCattle([NewAnimal(tag: '61', colour: 'blue', kind: 'cow', group: herd)]);
+  await book.recordBirth(idOf('61'), const [NewCalf(sex: NewCalf.female, tag: '062')]);
+  await book.wean([WeanedCalf(idOf('062'), grams: 214500)], from: herd, to: weaners);
 }
 
 /// A small farm where every action of the other jobs was done at least once.

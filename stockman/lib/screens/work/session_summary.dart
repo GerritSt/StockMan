@@ -6,9 +6,9 @@ import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../look/ear_tag.dart';
 import '../look/look.dart';
+import '../words/animal_words.dart';
 import '../words/job_words.dart';
 import 'changed_results.dart';
-import 'dose_sheet.dart';
 
 /// What came of a session: how many for each job, which cattle were not done, and what was changed.
 /// Finishing shows it before and after, so nothing is hidden.

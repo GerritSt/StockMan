@@ -111,22 +111,51 @@ String _plain(String tag) => tag.toUpperCase().replaceFirst(RegExp('^0+'), '');
 /// middle one of those ten counts, so that one wrong weight can't pull it.
 Check? _unusualWeight(Farm farm, Session session, String animal, int grams) {
   final last = _weightBefore(farm, session, animal);
-  if (last == null) return grams > _heaviestFirst ? const Check(Looks.unusualWeight, typeAgain: true) : null;
-  final row = _row(last, session);
+  if (last == null) return _firstWeight(grams);
+  final row = _row(last, session.day);
   final changes = <double>[];
   for (final other in _weighedBefore(farm, session, animal)) {
     final before = _weightBefore(farm, session, other);
-    if (before == null || _row(before, session) != row) continue;
+    if (before == null || _row(before, session.day) != row) continue;
     changes.add(_grams(session.result(other, const Weigh())!) / _grams(before));
     if (changes.length == _animalsBefore) break;
   }
-  final enough = changes.length == _animalsBefore;
+  return _farFrom(last, grams, changes, session.day);
+}
+
+/// The same for a weight outside a session, when a calf is weaned. [others] are the other calves that were
+/// weighed so far, with their grams, the last one first.
+Check? checkWeight(
+  Farm farm, {
+  required String animal,
+  required int grams,
+  required Map<String, int> others,
+  required Day day,
+}) {
+  final last = farm.lastWeight(animal);
+  if (last == null) return _firstWeight(grams);
+  final row = _row(last, day), changes = <double>[];
+  for (final MapEntry(key: other, value: weighed) in others.entries) {
+    final before = farm.lastWeight(other);
+    if (other == animal || before == null || _row(before, day) != row) continue;
+    changes.add(weighed / _grams(before));
+    if (changes.length == _animalsBefore) break;
+  }
+  return _farFrom(last, grams, changes, day);
+}
+
+Check? _firstWeight(int grams) =>
+    grams > _heaviestFirst ? const Check(Looks.unusualWeight, typeAgain: true) : null;
+
+/// Whether this is far from the [last] weight, moved by the [changes] of the animals before it.
+Check? _farFrom(Result last, int grams, List<double> changes, Day day) {
+  final row = _row(last, day), enough = changes.length == _animalsBefore;
   final expected = _grams(last) * (enough ? _middle(changes) : 1);
   final limit = expected * (enough ? row.withTen : row.withFewer);
   if ((grams - expected).abs() <= limit) return null;
   return Check(
     Looks.unusualWeight,
-    facts: {'last': _grams(last), 'on': last.latest.on.text, 'today': session.day.text},
+    facts: {'last': _grams(last), 'on': last.latest.on.text, 'today': day.text},
     typeAgain: true,
   );
 }
@@ -147,8 +176,8 @@ Iterable<String> _weighedBefore(Farm farm, Session session, String animal) {
   return order.reversed;
 }
 
-({int? days, double withTen, double withFewer}) _row(Result last, Session session) {
-  final days = last.latest.on.daysUntil(session.day);
+({int? days, double withTen, double withFewer}) _row(Result last, Day day) {
+  final days = last.latest.on.daysUntil(day);
   return _weightLimits.firstWhere((row) => row.days == null || days <= row.days!);
 }
 
@@ -173,13 +202,13 @@ List<Check> _dose(Farm farm, Session session, Animal animal, Bottle bottle) => [
 Check? _tooYoung(Day today, Animal animal, Label label) {
   final youngest = label.youngest, born = animal.born;
   if (youngest == null || born == null && animal.kind != 'calf') return null;
-  final months = born == null ? null : _months(born, today);
+  final months = born == null ? null : wholeMonths(born, today);
   if (months != null && months >= youngest) return null;
   return Check(Looks.tooYoung, facts: {'youngest': youngest, 'months': months});
 }
 
 /// Whole months, as people count an age.
-int _months(Day from, Day to) {
+int wholeMonths(Day from, Day to) {
   final [y1, m1, d1] = [for (final part in from.text.split('-')) int.parse(part)];
   final [y2, m2, d2] = [for (final part in to.text.split('-')) int.parse(part)];
   return (y2 - y1) * 12 + m2 - m1 - (d2 < d1 ? 1 : 0);

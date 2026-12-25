@@ -26,6 +26,7 @@ const _undoable = {
   'group-moved': Act.changeHerd,
   'breed-added': Act.changeHerd,
   'details-fixed': Act.changeHerd,
+  'weaned': Act.changeHerd,
 };
 
 /// The animal that a treatment was first written down for, and the ID of that record.

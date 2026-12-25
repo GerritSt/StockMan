@@ -8,6 +8,7 @@ import '../look/ear_tag.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
+import '../words/animal_words.dart';
 import 'dose_sheet.dart';
 import 'session_table.dart';
 import 'sliding_columns.dart';

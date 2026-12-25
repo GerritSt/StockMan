@@ -39,6 +39,7 @@ void main() {
     'earlier-work': ['Work', 'All earlier work'],
     'move-from-work': ['Work', 'Move a group'],
     'dip-of-group': ['Farm', 'Group 2', 'Dip'],
+    'wean': ['Work', 'Wean'],
     'vet-visit': ['Work', "Vet's visit"],
     'farm': ['Farm'],
     'group': ['Farm', 'Group 2'],

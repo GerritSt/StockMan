@@ -127,8 +127,9 @@ class _TakeBackState extends State<TakeBack> {
     if (mounted) widget.onDone('The treatment is on ${book.farm.animal(to)!.tag} now');
   }
 
-  /// A dip or a purchase is one record for many.
+  /// A dip, a purchase or a weaning is one record for many. The mothers of weaned calves don't count.
   int _cattleIn(Farm farm) =>
+      widget.record.data['cattle'] as int? ??
       widget.record.about.where((id) => farm.now(id, What.type) == Type.animal).length;
 
   /// Tags that look alike come first, because that is how a treatment gets on the wrong animal. Then its own

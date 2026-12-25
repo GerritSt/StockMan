@@ -4,6 +4,7 @@ import '../../farm/people.dart';
 import '../farm/count.dart';
 import '../farm/dip.dart';
 import '../farm/move_group.dart';
+import '../farm/wean.dart';
 import '../farm_scope.dart';
 import '../herd/in_and_out/birth.dart';
 import '../herd/in_and_out/buy.dart';
@@ -29,6 +30,7 @@ class WorkTiles extends StatelessWidget {
         SignButton('Birth', Icons.add_circle_outline, () => openBirth(context)),
       ],
       if (herd) ...[
+        SignButton('Wean', weanSign, () => openWean(context)),
         SignButton('Buy cattle', Icons.file_download_outlined, () => openBuy(context)),
         SignButton('Sell cattle', Icons.file_upload_outlined, () => openSell(context)),
         SignButton('Vet\'s visit', vetSign, () => openVetVisit(context)),

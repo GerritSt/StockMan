@@ -18,6 +18,7 @@ import '../look/last_look.dart' show quickTapRest;
 import '../look/look.dart';
 import '../look/number_pad.dart';
 import '../look/popup.dart';
+import '../words/animal_words.dart';
 import '../words/check_words.dart';
 import '../words/job_words.dart';
 import '../words/problem_words.dart';

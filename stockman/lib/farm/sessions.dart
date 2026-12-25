@@ -11,6 +11,7 @@ import 'people.dart';
 import 'problems.dart';
 import 'record.dart';
 import 'take_over.dart';
+import 'weaning.dart';
 
 /// Work on some groups on one day: which animals, which jobs, and what was done so far.
 class Session {
@@ -150,7 +151,12 @@ class Session {
 /// What was recorded for one animal and one job, with its corrections.
 class Result {
   /// A dose that was taken back and then given has a result [before] this one.
-  Result(Farm farm, Record record, {Result? before})
+  Result(Farm farm, Record record, {Result? before}) : this._(farm, record, null, before);
+
+  /// The weight of one animal that was weighed when it was weaned, outside a session.
+  Result.weaned(Farm farm, Record record, String animal) : this._(farm, record, animal, null);
+
+  Result._(Farm farm, Record record, this._weanedCalf, Result? before)
     : latest = farm.latest(record),
       earlier = [
         ...?before?.earlier,
@@ -164,10 +170,15 @@ class Result {
   /// What it said before, the first one first.
   final List<Record> earlier;
 
+  final String? _weanedCalf;
+
   bool get takenBack => latest.corrects != null && latest.data.isEmpty;
 
-  Job get job => jobOf(latest.kind)!;
-  Data get data => job.read(latest.v, latest.data);
+  Job get job => _weanedCalf == null ? jobOf(latest.kind)! : const Weigh();
+  Data get data => switch (_weanedCalf) {
+    final calf? => {Weigh.grams: weightWhenWeaned(latest, calf)},
+    null => job.read(latest.v, latest.data),
+  };
 }
 
 /// Which animals were skipped for which job of this session in one record, each time with the record that
@@ -208,9 +219,17 @@ extension Sessions on Farm {
   /// The results of one animal for one job that count, the first one first.
   List<Result> results(String animal, Job job) => [
     for (final record in history(animal))
-      if (record.kind == job.id && record.corrects == null && !wasDiscarded(record))
-        if (Result(this, record) case final result when !result.takenBack) result,
+      if (record.corrects == null && !wasDiscarded(record))
+        if (_resultIn(record, animal, job) case final result? when !result.takenBack) result,
   ];
+
+  Result? _resultIn(Record record, String animal, Job job) {
+    if (record.kind == job.id) return Result(this, record);
+    if (job is! Weigh) return null;
+    // Two phones may have added the same animal.
+    final weighed = [animal, ...twins(animal)].where((one) => weightWhenWeaned(record, one) != null);
+    return weighed.isEmpty ? null : Result.weaned(this, record, weighed.first);
+  }
 
   /// What must be added to a record that takes these animals away: their jobs in open sessions are not to do
   /// any more. The sessions belong in its `about`.

@@ -45,6 +45,7 @@ const _otherJobs = {
   'dipped',
   'counted',
   'vet-visited',
+  'weaned',
 };
 
 extension WorkDoneOnFarm on Farm {
