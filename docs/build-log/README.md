@@ -64,6 +64,7 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | [Weigh and vaccinate in one session](group-session.md) | Pick the groups, the jobs and the bottle on one page, and record a weight and a dose for each animal. | 2026-12-24 |
 | [Rename a group and move it to another camp](groups-and-camps.md) | A group has its own page. You can make a group, rename it, put cattle in it and move the whole group to another camp. | 2026-12-24 |
 | [Find any animal and see its history](herd-and-animal.md) | The herd is one list you can sort, search and filter. A tap on an animal opens its card with everything that happened to it. | 2026-12-24 |
+| [Load a cattle list from Excel](load-excel-list.md) | Load a whole herd from an Excel or CSV file, check it first, answer what is not clear, and take it back when it was wrong. | 2026-12-25 |
 | [Look and three pages](look-and-pages.md) | The app now looks like the design you approved, with a Farm, a Work and a Herd page. Every later screen is made from the same parts. | 2026-12-24 |
 | [The farm remembers the other common jobs](other-jobs-record.md) | The other fifteen jobs can be saved, undone and told back. The pages for them come next. | 2026-12-24 |
 | [Medicine and feedback in the profile](profile-extras.md) | The profile shows the medicine you used before and lets you send feedback from your phone. | 2026-12-24 |
@@ -79,3 +80,4 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | [The test by computer](test-mvp-1.md) | Someone who built none of the app tried it on a fixed copy and found no failure. The phones come on 2 January. | 2026-12-25 |
 | [When two phones disagree](two-phones-one-herd.md) | See what others did while you had no signal. When you both changed the same thing, the app asks one plain question. | 2026-12-24 |
 | [The Work page](work-page.md) | Work shows everything that was done, with who and when, and a worker has a Work page of their own. | 2026-12-24 |
+| [Write down a visit of the vet](vet-visit.md) | Which vet came, what was done, the medicine with its days no slaughter, and the report as a photo now or later. | 2026-12-25 |

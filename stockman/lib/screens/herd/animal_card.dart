@@ -15,6 +15,8 @@ import '../look/undo_bar.dart';
 import '../words/animal_words.dart';
 import '../words/day_words.dart';
 import '../words/problem_words.dart';
+import 'animal_facts.dart';
+import '../work/vet/visit_sheet.dart';
 import 'animal_history.dart';
 import 'animal_jobs/change_group.dart';
 import 'animal_jobs/check.dart';
@@ -166,6 +168,7 @@ class _AnimalCardState extends State<_AnimalCard> {
             // Once it is known it stays.
             onAdd: inHerd && mayChange && (animal.breed?.isNotSure ?? true) ? () => _addBreed(animal) : null,
           ),
+          AnimalFacts(animal.id),
           for (final event in historyOf(farm, animal.id, today).reversed) _EventLine(event),
         ],
       ),
@@ -235,6 +238,7 @@ class _EventLine extends StatelessWidget {
               children: [
                 Text(event.title, style: Look.strong),
                 for (final line in event.lines) Text(line, style: Look.small),
+                if (event.visit case final visit?) VisitButton(visit),
               ],
             ),
           ),

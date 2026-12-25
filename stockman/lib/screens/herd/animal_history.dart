@@ -4,6 +4,7 @@ import '../../farm/groups.dart';
 import '../../farm/jobs/all_jobs.dart';
 import '../../farm/jobs/job.dart';
 import '../../farm/jobs/dose.dart';
+import '../../farm/list/loads.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
 import '../words/animal_words.dart';
@@ -14,7 +15,8 @@ import '../words/question_words.dart';
 import '../words/who_words.dart';
 
 /// One thing that happened to the animal: the day, what, and small lines below it.
-typedef AnimalEvent = ({Day on, String title, List<String> lines});
+/// Of a visit of the vet it also has the ID, to open the report.
+typedef AnimalEvent = ({Day on, String title, List<String> lines, String? visit});
 
 /// Everything that happened to this animal, the oldest first. Work that was written down later stands on
 /// the day it was done.
@@ -32,6 +34,7 @@ List<AnimalEvent> historyOf(Farm farm, String animal, Day today) {
         ...lines,
         ?whoWords(farm, record, today: today),
       ],
+      visit: record.kind == 'vet-visited' && !undone ? record.id : null,
     );
     final later = events.indexWhere((other) => other.on.isAfter(record.on));
     events.insert(later < 0 ? events.length : later, event);
@@ -73,7 +76,8 @@ const _nothing = ('', <String>[]);
     final first = before == null || before == '';
     switch (what) {
       case What.type:
-        return ('Joined the herd', const []);
+        final row = farm.rowOf(record, animal);
+        return ('Joined the herd', [if (row != null) 'From ${row.file}, ${row.sheet}, row ${row.row}']);
       case What.breed:
         return ('Breed added', [breedWords(Breed.fromData(to)!)]);
       case What.tag when to == '':

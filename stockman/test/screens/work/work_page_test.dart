@@ -79,6 +79,12 @@ void main() {
   testWidgets('a finished session opens to look at, with its files', (tester) async {
     onPhone(tester);
     await openWork(tester);
+    await tester.scrollUntilVisible(
+      find.text('Group 2, weigh'),
+      120,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     expect(find.text('Group 2, weigh'), findsOneWidget);
     await tap(tester, 'Group 2, weigh');
     expect(find.text('438'), findsOneWidget);

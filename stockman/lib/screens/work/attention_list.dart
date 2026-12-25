@@ -6,6 +6,7 @@ import '../../farm/people.dart';
 import '../farm_scope.dart';
 import '../farm/group_page.dart';
 import '../herd/animal_card.dart';
+import '../herd/from_list/list_questions.dart';
 import '../look/ear_tag.dart';
 import '../look/header.dart';
 import '../look/look.dart';
@@ -13,6 +14,7 @@ import '../look/page_bar.dart';
 import '../together/question_cards.dart';
 import '../words/event_words.dart';
 import 'first_job_rows.dart';
+import 'vet/visit_sheet.dart';
 
 /// One kind of thing that waits, such as missing cattle, with a row for each.
 typedef Waiting = ({String title, List<Widget> rows});
@@ -26,6 +28,8 @@ List<Waiting> waitingFor(FarmScope scope) {
   final waiting = scope.farm.attention(scope.book.today);
   return [
     (title: 'Two phones disagree', rows: [for (final question in questionsFor(scope)) QuestionRow(question)]),
+    (title: 'Your list', rows: [for (final load in openListsFor(scope)) ListQuestionRow(load)]),
+    (title: 'Reports of the vet', rows: [for (final visit in reportsToCome(scope)) ReportToCome(visit)]),
     (title: 'To try', rows: [for (final job in firstJobsOf(scope)) FirstJobRow(job)]),
     for (final waits in Waits.values)
       (

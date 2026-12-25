@@ -1,0 +1,123 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../../../farm/list/list_table.dart';
+import '../../../farm/list/reading_plan.dart';
+import '../../look/choices.dart';
+import '../../look/look.dart';
+import '../../look/popup.dart';
+import '../../words/list_words.dart';
+import 'list_draft.dart';
+
+/// Everything that a column can be, to pick from.
+Future<void> openNameColumn(BuildContext context, ListDraft draft, ListColumn column) => showSheet(
+  context,
+  title: column.heading.isEmpty ? 'What is this column?' : 'What is ${column.heading}?',
+  builder: (sheet) {
+    void pick(ColumnUse use) {
+      draft.setUse(column, use);
+      Navigator.of(sheet).pop();
+    }
+
+    final now = draft.isOpen(column) ? null : draft.useOf(column);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          draft.table.valuesIn(column).toSet().take(3).join(', '),
+          style: Look.small,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+        const SizedBox(height: 12),
+        Choices<ColumnUse>(
+          {
+            for (final field in ListField.values) ColumnUse(field): useWords(ColumnUse(field)),
+            ColumnUse.leftOut: useWords(ColumnUse.leftOut),
+          },
+          small: {
+            for (final field in ListField.values)
+              if (draft.holds(field, except: column) case final other?)
+                ColumnUse(field): 'Now ${other.heading.isEmpty ? 'another one' : other.heading}',
+          },
+          inRow: 2,
+          picked: now,
+          onPicked: pick,
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton(
+          onPressed: () {
+            Navigator.of(sheet).pop();
+            openOwnName(context, draft, column);
+          },
+          child: Text(now?.ownName == null ? 'My own name' : 'My own name: ${now!.ownName}'),
+        ),
+        const SizedBox(height: 4),
+        TextButton(onPressed: () => Navigator.of(sheet).pop(), child: const Text('Cancel')),
+      ],
+    );
+  },
+);
+
+/// Lets the farmer name a column that StockMan has no place for. It then stands on the animal under that name.
+Future<void> openOwnName(BuildContext context, ListDraft draft, ListColumn column) =>
+    showSheet(context, title: 'Your own name', builder: (_) => _OwnName(draft, column));
+
+class _OwnName extends StatefulWidget {
+  const _OwnName(this.draft, this.column);
+
+  final ListDraft draft;
+  final ListColumn column;
+
+  @override
+  State<_OwnName> createState() => _OwnNameState();
+}
+
+class _OwnNameState extends State<_OwnName> {
+  late final _typed = TextEditingController(
+    text: widget.draft.useOf(widget.column).ownName ?? widget.column.heading.characters.take(24).string,
+  );
+
+  @override
+  void dispose() {
+    _typed.dispose();
+    super.dispose();
+  }
+
+  void _use() {
+    widget.draft.setUse(widget.column, ColumnUse.own(_typed.text.trim()));
+    Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: _typed,
+    builder: (context, _) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          widget.draft.table.valuesIn(widget.column).toSet().take(3).join(', '),
+          style: Look.small,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+        const SizedBox(height: 10),
+        Semantics(
+          label: 'Name of this column',
+          child: TextField(
+            controller: _typed,
+            autofocus: true,
+            textCapitalization: TextCapitalization.sentences,
+            inputFormatters: [LengthLimitingTextInputFormatter(24)],
+            style: Look.plain.copyWith(fontSize: 18),
+            decoration: const InputDecoration(hintText: 'Such as Dipped'),
+          ),
+        ),
+        const SizedBox(height: 10),
+        FilledButton(onPressed: _typed.text.trim().isEmpty ? null : _use, child: const Text('Use this name')),
+        const SizedBox(height: 4),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+      ],
+    ),
+  );
+}

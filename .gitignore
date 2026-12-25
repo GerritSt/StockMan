@@ -42,4 +42,6 @@ node_modules/
 # Screenshots of design rounds are kept
 !docs/design/mockups/**/*.png
 !docs/build-log/pictures/*.png
+# The invented report that a test shows
+!stockman/test/screens/work/vet/report.png
 GUIs/
