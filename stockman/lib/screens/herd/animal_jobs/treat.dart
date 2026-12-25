@@ -5,6 +5,7 @@ import '../../../farm/farm.dart';
 import '../../../farm/medicine.dart';
 import '../../../farm/record.dart';
 import '../../../farm/treatment.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/choices.dart';
 import '../../look/form_rows.dart';
@@ -94,41 +95,43 @@ class _TreatFormState extends State<TreatForm> {
         ? save()
         : showSheet<Record>(
             context,
-            title: 'Medicine given to ${card.who}?',
+            title: tr('Medicine given to {who}?', {'who': card.who}),
             builder: (_) => LastLook(
               top: AnimalInSheet(card.animal),
               facts: [
-                ('Problem', _problemWords),
-                ('Medicine', medicine),
-                ('Dose', mlWords(_ml!)),
+                (tr('Problem'), said(_problemWords)),
+                (tr('Medicine'), medicine),
+                (tr('Dose'), mlWords(_ml!)),
                 (
-                  'No slaughter',
+                  tr('No slaughter'),
                   _days == 0
-                      ? '0 days'
+                      ? tr('0 days')
                       : lastDayWords(_day.plus(_days!), today: FarmScope.of(context).book.today),
                 ),
-                ('Check again', _checkAgain == 0 ? 'No' : day(_today.plus(_checkAgain!))),
-                if (_day != _today) ('Given', day(_day)),
+                (tr('Check again'), _checkAgain == 0 ? tr('No') : day(_today.plus(_checkAgain!))),
+                if (_day != _today) (tr('Given'), day(_day)),
               ],
               warnings: warnings,
-              button: warnings.isEmpty ? 'Yes, medicine given' : 'Yes, given anyway',
+              button: warnings.isEmpty ? tr('Yes, medicine given') : tr('Yes, given anyway'),
               onSave: save,
             ),
           ));
-    if (record != null && mounted) card.onSaved(record, '${card.who} treated');
+    if (record != null && mounted) card.onSaved(record, tr('{who} treated', {'who': card.who}));
   }
 
   String? _missing({required bool typeAgain, required String medicine}) {
-    if (_problem == null) return 'Choose the problem';
-    if (_problemWords.isEmpty) return 'Type the problem';
-    if (_medicine == null) return 'Choose the medicine';
+    if (_problem == null) return tr('Choose the problem');
+    if (_problemWords.isEmpty) return tr('Type the problem');
+    if (_medicine == null) return tr('Choose the medicine');
     if (_medicine != _none) {
-      if (medicine.isEmpty) return 'Type the medicine';
-      if (_ml == null) return 'Enter the dose';
-      if (typeAgain && Label.doseFrom(_doseAgain.text) != _ml) return 'Type ${mlWords(_ml!)} again';
-      if (_days == null) return 'Enter the days no slaughter';
+      if (medicine.isEmpty) return tr('Type the medicine');
+      if (_ml == null) return tr('Enter the dose');
+      if (typeAgain && Label.doseFrom(_doseAgain.text) != _ml) {
+        return tr('Type {ml} again', {'ml': mlWords(_ml!)});
+      }
+      if (_days == null) return tr('Enter the days no slaughter');
     }
-    return _checkAgain == null ? 'Choose when to check again' : null;
+    return _checkAgain == null ? tr('Choose when to check again') : null;
   }
 
   @override
@@ -146,51 +149,57 @@ class _TreatFormState extends State<TreatForm> {
     final typeAgain = checks.any((check) => check.typeAgain);
     return JobForm(
       widget.card,
-      title: 'Treat',
+      title: tr('Treat'),
       filledIn: _problem != null || _medicine != null || _checkAgain != null || _day != _today,
       missing: _missing(typeAgain: typeAgain, medicine: medicine),
       button: _medicine == _none
-          ? 'Save ${_problemWords.toLowerCase()} for $who'
-          : '${mlWords(_ml ?? 0)} $medicine for $who',
+          ? tr('Save {problem} for {who}', {'problem': said(_problemWords).toLowerCase(), 'who': who})
+          : tr('{ml} {medicine} for {who}', {'ml': mlWords(_ml ?? 0), 'medicine': medicine, 'who': who}),
       onSave: () => _save(_medicine == _none ? null : medicine, checks),
       children: [
         FormLine(
-          'Problem',
+          tr('Problem'),
           child: Choices<String>(
-            const {'Lame': 'Lame', 'Eye': 'Eye', 'Wound': 'Wound', 'Cough': 'Cough', _other: 'Other'},
+            {
+              'Lame': tr('Lame'),
+              'Eye': tr('Eye'),
+              'Wound': tr('Wound'),
+              'Cough': tr('Cough'),
+              _other: tr('Other'),
+            },
             inRow: 3,
             picked: _problem,
             onPicked: (problem) => setState(() => _problem = problem),
           ),
         ),
-        if (_problem == _other) FormField('What is wrong', _ownProblem),
+        if (_problem == _other) FormField(tr('What is wrong'), _ownProblem),
         FormLine(
-          'Medicine',
+          tr('Medicine'),
           child: Choices<String>(
             {
               for (final product in farm.productsTo(Use.treat)) product.id: product.name,
-              _other: 'Other',
-              _none: 'None',
+              _other: tr('Other'),
+              _none: tr('None'),
             },
             inRow: 2,
             picked: _medicine,
             onPicked: (medicine) => _pickMedicine(farm, medicine),
           ),
         ),
-        if (_medicine == _other) FormField('Name', _ownMedicine, hint: 'As on the bottle'),
+        if (_medicine == _other) FormField(tr('Name'), _ownMedicine, hint: tr('As on the bottle')),
         if (_medicine != null && _medicine != _none) ...[
           ..._doseLines(product, checks, typeAgain: typeAgain),
           FormField(
-            'No slaughter',
+            tr('No slaughter'),
             _noSlaughter,
-            unit: 'days',
+            unit: tr('days'),
             number: true,
             most: 3,
-            note: (_days ?? 0) == 0
-                ? null
-                : 'U${lastDayWords(_day.plus(_days!), today: _today).substring(1)}',
+            note: (_days ?? 0) == 0 ? null : capital(lastDayWords(_day.plus(_days!), today: _today)),
             warning: switch (product?.label.noSlaughter) {
-              final int label when _days != null && _days! < label => 'The label says $label days',
+              final int label when _days != null && _days! < label => tr('The label says {label} days', {
+                'label': label,
+              }),
               _ => null,
             },
           ),
@@ -209,13 +218,13 @@ class _TreatFormState extends State<TreatForm> {
     final offered = label?.perKg == null ? label?.dose : worked?.facts['dose'] as int?;
     return [
       FormField(
-        'Dose',
+        tr('Dose'),
         _dose,
         unit: 'ml',
         number: true,
         most: 6,
         note: [
-          if (label?.dose != null) '${doseWords(label!)} on the label',
+          if (label?.dose != null) tr('{dose} on the label', {'dose': doseWords(label!)}),
           if (worked != null) checkWords(worked),
         ].join('\n').orNull,
         warning: [
@@ -229,12 +238,12 @@ class _TreatFormState extends State<TreatForm> {
           child: Align(
             alignment: Alignment.centerLeft,
             child: WordButton(
-              'Use ${mlWords(offered)}',
+              tr('Use {ml}', {'ml': mlWords(offered)}),
               onPressed: () => _dose.text = numberWords(offered / 1000),
             ),
           ),
         ),
-      if (typeAgain) FormField('Dose again', _doseAgain, unit: 'ml', number: true, most: 6),
+      if (typeAgain) FormField(tr('Dose again'), _doseAgain, unit: 'ml', number: true, most: 6),
     ];
   }
 }

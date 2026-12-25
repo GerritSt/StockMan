@@ -4,6 +4,7 @@ import '../../farm/farm.dart';
 import '../../farm/groups.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/day_row.dart';
 import '../words/count_words.dart';
@@ -60,9 +61,15 @@ class GroupHistory extends StatelessWidget {
         together = goesOn ? together + came : came;
         before = record;
         lines.add(
-          _Line(record.on, '${cattleWords(together)} put in ${_nameThen(farm, record)}', [
-            ?whoWords(farm, record, today: today),
-          ], null),
+          _Line(
+            record.on,
+            tr('{cattle} put in {nameThen}', {
+              'cattle': cattleWords(together),
+              'nameThen': _nameThen(farm, record),
+            }),
+            [?whoWords(farm, record, today: today)],
+            null,
+          ),
         );
       } else if (record.about.contains(group.id)) {
         before = null;
@@ -93,10 +100,15 @@ class GroupHistory extends StatelessWidget {
 
     switch (record.kind) {
       case 'group-added':
-        return line('$name made', camp.isEmpty ? '' : 'In $camp');
+        return line(tr('{name} made', {'name': name}), camp.isEmpty ? '' : tr('In {camp}', {'camp': camp}));
       case 'group-renamed':
         final before = farm.before(record, group.id, What.name) as String?;
-        return line(before == null ? 'Now $name' : '${groupTitle(before)} is now $name', 'New name');
+        return line(
+          before == null
+              ? tr('Now {name}', {'name': name})
+              : tr('{group} is now {name}', {'group': groupTitle(before), 'name': name}),
+          tr('New name'),
+        );
       case 'question-answered':
         final (title, small) = answerHistory(farm, record);
         return line(title, small);
@@ -104,16 +116,19 @@ class GroupHistory extends StatelessWidget {
         final from = farm.campName(farm.before(record, group.id, What.camp) as String?);
         final stayed = _stayed(record);
         return line(
-          '$name moved to $camp',
+          tr('{name} moved to {camp}', {'name': name, 'camp': camp}),
           [
-            if (from.isNotEmpty) 'From $from',
-            if (stayed > 0) '${cattleWords(stayed)} stayed behind',
+            if (from.isNotEmpty) tr('From {from}', {'from': from}),
+            if (stayed > 0) tr('{cattle} stayed behind', {'cattle': cattleWords(stayed)}),
           ].join('. '),
         );
       case 'group-moved':
         // This is the group in which the others stayed behind.
         final moved = groupTitle(farm.then(record, record.about.first, What.name) as String? ?? '');
-        return line('${cattleWords(_stayed(record))} stayed behind', 'From $moved');
+        return line(
+          tr('{cattle} stayed behind', {'cattle': cattleWords(_stayed(record))}),
+          tr('From {moved}', {'moved': moved}),
+        );
       case 'session-started':
         final session = farm.session(record.session!)!;
         return line(
@@ -124,7 +139,7 @@ class GroupHistory extends StatelessWidget {
         if (eventWords(farm, record, today: today) case (final title, final lines)) {
           return _Line(record.on, title, [...lines, ?whoWords(farm, record, today: today)], null);
         }
-        return line('Update the app to see this');
+        return line(tr('Update the app to see this'));
     }
   }
 

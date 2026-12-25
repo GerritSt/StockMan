@@ -4,6 +4,7 @@ import '../../farm/jobs/job.dart';
 import '../../farm/jobs/once.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
+import '../../words/words.dart';
 import '../words/job_words.dart';
 
 /// Something in a session that was corrected or taken back, with the reason.
@@ -23,20 +24,20 @@ class ChangedResult {
 
   /// For the line of the animal itself: Was 448 kg, or Tick removed.
   String get was => switch (from) {
-    _ when job is OnceJob && to == null => 'Not ${onceWords(job, null)}',
-    null => 'Tick removed',
-    final from when to == null => '$from removed',
-    final from => 'Was $from',
+    _ when job is OnceJob && to == null => tr('Not {job}', {'job': onceWords(job, null)}),
+    null => tr('Tick removed'),
+    final from when to == null => tr('{from} removed', {'from': from}),
+    final from => tr('Was {from}', {'from': from}),
   };
 
   /// For a list: 448 kg to 438 kg, Condition: 4 to 3, or Vaccine not given.
   String get words {
     final name = job.unit == null ? '${jobResult(job.id)}: ' : '';
     return switch (from) {
-      _ when job is OnceJob && to == null => 'Not ${onceWords(job, null)}',
-      null => '${jobResult(job.id)} not given',
-      final from when to == null => '$name$from removed',
-      final from => '$name$from to $to',
+      _ when job is OnceJob && to == null => tr('Not {job}', {'job': onceWords(job, null)}),
+      null => tr('{job} not given', {'job': jobResult(job.id)}),
+      final from when to == null => tr('{name}{from} removed', {'name': name, 'from': from}),
+      final from => tr('{name}{from} to {to}', {'name': name, 'from': from, 'to': to}),
     };
   }
 }

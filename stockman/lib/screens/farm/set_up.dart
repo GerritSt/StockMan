@@ -4,6 +4,7 @@ import '../../farm/cattle.dart';
 import '../../farm/groups.dart';
 import '../../farm/people.dart';
 import '../../farm/set_up.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../herd/from_list/how_to_add.dart';
 import '../herd/sort_cattle.dart';
@@ -22,19 +23,21 @@ class SetUp extends StatelessWidget {
     final empty = farm.cattle.isEmpty, noGroups = farm.groups.isEmpty;
     return Column(
       children: [
-        const PartHeading('Set up the farm'),
+        PartHeading(tr('Set up the farm')),
         _Step(
-          empty ? 'Add your cattle' : 'Add more cattle',
-          empty ? 'Type the tags, or load a list' : '${farm.cattle.length} in the herd',
+          empty ? tr('Add your cattle') : tr('Add more cattle'),
+          empty ? tr('Type the tags, or load a list') : tr('{n} in the herd', {'n': farm.cattle.length}),
           onTap: () => openHowToAdd(context),
         ),
         if (!empty) ...[
           _Step(
-            'Put them in groups',
-            noGroups ? 'If you work with groups' : '${farm.withoutGroup.length} without a group',
+            tr('Put them in groups'),
+            noGroups
+                ? tr('If you work with groups')
+                : tr('{n} without a group', {'n': farm.withoutGroup.length}),
             onTap: () => noGroups ? openNewGroup(context) : openSortCattle(context),
           ),
-          WordButton('Hide this list', onPressed: scope.book.hideSetUp),
+          WordButton(tr('Hide this list'), onPressed: scope.book.hideSetUp),
         ],
       ],
     );

@@ -65,6 +65,15 @@ class MemoryFiles implements FarmFiles {
   Future<void> forget(String account, FarmOnPhone farm) async =>
       _farms[account]?.removeWhere((one) => one.farm == farm.farm);
 
+  /// The code of the language that was chosen, such as af.
+  String? chosenLanguage;
+
+  @override
+  Future<String?> language() async => chosenLanguage;
+
+  @override
+  Future<void> keepLanguage(String code) async => chosenLanguage = code;
+
   final choices = <String, Map<String, Object?>>{};
 
   @override

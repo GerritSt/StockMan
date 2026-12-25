@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/people.dart';
+import '../../words/words.dart';
 import '../farm/count.dart';
 import '../farm/dip.dart';
 import '../farm/move_group.dart';
@@ -23,17 +24,17 @@ class WorkTiles extends StatelessWidget {
     final scope = FarmScope.of(context);
     final work = scope.can(Act.recordWork), herd = scope.can(Act.changeHerd);
     return SignButtons([
-      if (herd) SignButton('Move a group', Icons.arrow_forward, () => openMoveGroup(context)),
+      if (herd) SignButton(tr('Move a group'), Icons.arrow_forward, () => openMoveGroup(context)),
       if (work) ...[
-        SignButton('Dip', dipSign, () => openDip(context)),
-        SignButton('Count', countSign, () => openCount(context)),
-        SignButton('Birth', Icons.add_circle_outline, () => openBirth(context)),
+        SignButton(tr('Dip'), dipSign, () => openDip(context)),
+        SignButton(tr('Count'), countSign, () => openCount(context)),
+        SignButton(tr('Birth'), Icons.add_circle_outline, () => openBirth(context)),
       ],
       if (herd) ...[
-        SignButton('Wean', weanSign, () => openWean(context)),
-        SignButton('Buy cattle', Icons.file_download_outlined, () => openBuy(context)),
-        SignButton('Sell cattle', Icons.file_upload_outlined, () => openSell(context)),
-        SignButton('Vet\'s visit', vetSign, () => openVetVisit(context)),
+        SignButton(tr('Wean'), weanSign, () => openWean(context)),
+        SignButton(tr('Buy cattle'), Icons.file_download_outlined, () => openBuy(context)),
+        SignButton(tr('Sell cattle'), Icons.file_upload_outlined, () => openSell(context)),
+        SignButton(tr('Vet\'s visit'), vetSign, () => openVetVisit(context)),
       ],
     ]);
   }

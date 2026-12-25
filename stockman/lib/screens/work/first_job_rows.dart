@@ -7,6 +7,7 @@ import '../../farm/jobs/vaccinate.dart';
 import '../../farm/jobs/weigh.dart';
 import '../../farm/problems.dart';
 import '../../farm/sessions.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../herd/herd_page.dart';
 import '../look/look.dart';
@@ -30,18 +31,22 @@ class FirstJobRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => switch (job) {
-    FirstJob.find0017 => _Row('Find 0017', 'There is also a 17', onTap: () => openFindTag(context)),
+    FirstJob.find0017 => _Row(tr('Find 0017'), tr('There is also a 17'), onTap: () => openFindTag(context)),
     FirstJob.weighAndVaccinate => _Row(
-      'Weigh and vaccinate ${_group(FarmScope.of(context).farm)}',
-      'Type any weights',
+      tr('Weigh and vaccinate {group}', {'group': _group(FarmScope.of(context).farm)}),
+      tr('Type any weights'),
       onTap: () => _weighAndVaccinate(context),
     ),
     FirstJob.correctAndFinish => _Row(
-      'Correct one weight and finish',
-      'In the same session',
+      tr('Correct one weight and finish'),
+      tr('In the same session'),
       onTap: () => _weighAndVaccinate(context),
     ),
-    FirstJob.tellUs => _Row('Tell us what you think', 'You tried all three', onTap: () => _tellUs(context)),
+    FirstJob.tellUs => _Row(
+      tr('Tell us what you think'),
+      tr('You tried all three'),
+      onTap: () => _tellUs(context),
+    ),
   };
 
   /// The row goes as soon as the question is open. Feedback can always be sent from the profile.
@@ -57,7 +62,7 @@ class FirstJobRow extends StatelessWidget {
 
   String _group(Farm farm) => switch (farm.groupToTry) {
     final group? => groupTitle(group.name),
-    null => 'a group',
+    null => tr('a group'),
   };
 
   /// Goes on with the open session, or gets a new one ready.

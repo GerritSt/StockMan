@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../words/words.dart';
 import '../look/look.dart';
 import '../words/job_words.dart';
 import 'entered.dart';
@@ -40,7 +41,7 @@ class SaveEntered extends StatelessWidget {
           Text(_words(), textAlign: TextAlign.center),
           if (below.isNotEmpty)
             Text(
-              _capital(below),
+              capital(below),
               textAlign: TextAlign.center,
               // On the grey button the colour of its own words.
               style: Look.small.copyWith(color: canSave ? Colors.white : Look.quiet),
@@ -52,18 +53,21 @@ class SaveEntered extends StatelessWidget {
 
   String _words() {
     final all = entered.unsaved, before = entered.savedGrams;
-    if (saved != null) return '${_capital(saved!)} saved for $tag';
-    if (entered.misses) return 'Choose what to check again';
+    if (saved != null) return tr('{capital} saved for {tag}', {'capital': capital(saved!), 'tag': tag});
+    if (entered.misses) return tr('Choose what to check again');
     if (all.isNotEmpty) {
       // The button names the weight when there is one, and otherwise all the checks.
       final named = all.containsKey(entered.weightJob) ? [entered.weightJob!] : all.keys;
       final changes = named.every(entered.wasSaved);
-      return '${changes ? 'Change to' : 'Save'} ${entered.sum(all)} for $tag';
+      return tr(changes ? 'Change to {sum} for {tag}' : 'Save {sum} for {tag}', {
+        'sum': entered.sum(all),
+        'tag': tag,
+      });
     }
-    if (!typing) return 'Save checks';
-    if (before != null && entered.grams == before) return '${numberWords(before / 1000)} kg is already saved';
-    return '${before == null ? 'Save' : 'Change'} ${jobInside(entered.weightJob!.id)}';
+    if (!typing) return tr('Save checks');
+    if (before != null && entered.grams == before) {
+      return tr('{number} kg is already saved', {'number': numberWords(before / 1000)});
+    }
+    return '${before == null ? tr('Save') : tr('Change')} ${jobInside(entered.weightJob!.id)}';
   }
-
-  static String _capital(String words) => words[0].toUpperCase() + words.substring(1);
 }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/cattle.dart';
 import '../../farm/people.dart';
 import '../../farm/sessions.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
@@ -15,7 +16,7 @@ import 'typed_tag.dart';
 Future<String?> openUnknownTag(BuildContext context, {required String tag, required String sessionId}) =>
     showSheet(
       context,
-      title: 'Add $tag?',
+      title: tr('Add {tag}?', {'tag': tag}),
       builder: (_) => _UnknownTag(tag: tag, sessionId: sessionId),
     );
 
@@ -54,9 +55,12 @@ class _UnknownTagState extends State<_UnknownTag> {
             child: Text(warning, style: Look.strong.copyWith(color: Look.warning)),
           ),
         DetailsForm(_details, onChanged: (details) => setState(() => _details = details)),
-        SaveButton('Add ${widget.tag} and record', onSave: scope.can(Act.addTagInSession) ? _add : null),
+        SaveButton(
+          tr('Add {tag} and record', {'tag': widget.tag}),
+          onSave: scope.can(Act.addTagInSession) ? _add : null,
+        ),
         const SizedBox(height: 4),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Cancel'))),
       ],
     );
   }

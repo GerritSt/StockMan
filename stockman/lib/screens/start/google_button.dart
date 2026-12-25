@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../words/problem_words.dart';
@@ -59,14 +60,14 @@ class _GoogleButtonState extends State<GoogleButton> {
                 style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: Look.text),
                 onPressed: _busy ? null : _signIn,
                 child: _busy
-                    ? const Text('One moment')
-                    : const Row(
+                    ? Text(tr('One moment'))
+                    : Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           // The sign of Google in its own colours, as Google asks.
                           Image(image: AssetImage('assets/images/google_g.png'), width: 22, height: 22),
                           SizedBox(width: 12),
-                          Flexible(child: Text('Continue with Google')),
+                          Flexible(child: Text(tr('Continue with Google'))),
                         ],
                       ),
               ),

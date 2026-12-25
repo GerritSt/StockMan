@@ -8,6 +8,7 @@ import '../../farm/jobs/brand.dart';
 import '../../farm/jobs/job.dart';
 import '../../farm/medicine.dart';
 import '../../farm/sessions.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../look/header.dart';
@@ -84,13 +85,13 @@ class _NewSessionState extends State<_NewSession> {
 
   /// What is still missing, as the words on the button. Null when the session can start.
   String? _missing() {
-    if (_groups.isEmpty) return 'Choose the cattle';
-    if (_jobs.isEmpty) return 'Choose the jobs';
+    if (_groups.isEmpty) return tr('Choose the cattle');
+    if (_jobs.isEmpty) return tr('Choose the jobs');
     for (final job in _chosen) {
       if (job.needsBottle && _bottles[job] == null) {
-        return 'Choose the ${jobInside(job.id)} bottle';
+        return tr('Choose the {job} bottle', {'job': jobInside(job.id)});
       }
-      if (job.needsMark && _mark == null) return 'Type the mark of the farm';
+      if (job.needsMark && _mark == null) return tr('Type the mark of the farm');
     }
     return null;
   }
@@ -100,15 +101,15 @@ class _NewSessionState extends State<_NewSession> {
     final farm = FarmScope.of(context).farm;
     final missing = _missing();
     return Scaffold(
-      appBar: const FarmHeader('New session', line: false),
+      appBar: FarmHeader(tr('New session'), line: false),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 18),
         children: [
           ..._whichCattle(farm),
-          const _Heading('Jobs'),
+          _Heading(tr('Jobs')),
           JobTicks(picked: _jobs, onTap: (job) => _tick(_jobs, job)),
           if (_chosen.any((job) => job.needsMark)) ...[
-            const _Heading('Mark of the farm'),
+            _Heading(tr('Mark of the farm')),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: Look.boxSide),
               child: MarkField(_mark, onChanged: (mark) => setState(() => _mark = mark)),
@@ -116,7 +117,7 @@ class _NewSessionState extends State<_NewSession> {
           ],
           for (final job in _chosen)
             if (job.needsBottle) ...[
-              _Heading('${jobResult(job.id)} bottle'),
+              _Heading(capital(tr('{job} bottle', {'job': small(jobResult(job.id))}))),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Look.boxSide),
                 child: BottleButton(_bottles[job], onTap: () => _pick(job)),
@@ -131,7 +132,7 @@ class _NewSessionState extends State<_NewSession> {
           SafeArea(
             minimum: const EdgeInsets.fromLTRB(Look.boxSide, 9, Look.boxSide, 9),
             child: SaveButton(
-              missing ?? 'Start with ${cattleWords(_cattle.length)}',
+              missing ?? tr('Start with {cattle}', {'cattle': cattleWords(_cattle.length)}),
               onSave: missing == null ? _start : null,
             ),
           ),
@@ -150,18 +151,18 @@ class _NewSessionState extends State<_NewSession> {
     final everything = all.every(_groups.contains);
     return [
       _Heading(
-        'Which cattle',
+        tr('Which cattle'),
         button: all.isEmpty
             ? null
             : WordButton(
-                everything ? 'None' : 'All cattle',
+                everything ? tr('None') : tr('All cattle'),
                 onPressed: () => setState(() => everything ? _groups.clear() : _groups.addAll(all)),
               ),
       ),
       if (all.isEmpty)
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: Look.side),
-          child: Text('No cattle yet', style: Look.plain.copyWith(color: Look.quiet)),
+          child: Text(tr('No cattle yet'), style: Look.plain.copyWith(color: Look.quiet)),
         ),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: Look.boxSide),
@@ -181,7 +182,7 @@ class _NewSessionState extends State<_NewSession> {
                 ),
             if (alone > 0)
               BoxButton(
-                'No group yet',
+                tr('No group yet'),
                 ticked: _groups.contains(null),
                 lines: [Text(cattleWords(alone), style: Look.small)],
                 onTap: () => _tick(_groups, null),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/jobs/brand.dart';
 import '../../farm/jobs/job.dart';
 import '../../farm/sessions.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../look/look.dart';
@@ -61,7 +62,7 @@ class _MarkFieldState extends State<MarkField> {
       Expanded(
         flex: 3,
         child: Choices<bool>(
-          const {false: 'Brand', true: 'Tattoo'},
+          {false: tr('Brand'), true: tr('Tattoo')},
           picked: _tattoo,
           onPicked: (tattoo) {
             setState(() => _tattoo = tattoo);
@@ -75,7 +76,7 @@ class _MarkFieldState extends State<MarkField> {
 
 /// Puts another mark in the place of one that was typed wrong, for the animals that still come.
 Future<void> openChangeMark(BuildContext context, String sessionId) =>
-    showSheet(context, title: 'Mark of the farm', builder: (_) => _ChangeMark(sessionId));
+    showSheet(context, title: tr('Mark of the farm'), builder: (_) => _ChangeMark(sessionId));
 
 class _ChangeMark extends StatefulWidget {
   const _ChangeMark(this.sessionId);
@@ -108,15 +109,20 @@ class _ChangeMarkState extends State<_ChangeMark> {
         if (done > 0)
           Text(
             done == 1
-                ? 'The one that is done keeps ${_was?.text}. Tap Change on it when that is wrong too.'
-                : 'The $done that are done keep ${_was?.text}. Tap Change on each one when that is wrong too.',
+                ? tr('The one that is done keeps {text}. Tap Change on it when that is wrong too.', {
+                    'text': _was?.text,
+                  })
+                : tr('The {done} that are done keep {text}. Tap Change on each one when that is wrong too.', {
+                    'done': done,
+                    'text': _was?.text,
+                  }),
             style: Look.small,
           ),
         SaveButton(
-          mark == null ? 'Type the mark' : 'Use ${mark.text} from now on',
+          mark == null ? tr('Type the mark') : tr('Use {text} from now on', {'text': mark.text}),
           onSave: mark == null || mark == _was ? null : _save,
         ),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Cancel'))),
       ],
     );
   }

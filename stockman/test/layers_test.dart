@@ -4,17 +4,19 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Each folder in lib may only use these others. The reasons are in docs/plans/stages/2-field-mvp/mvp-code-design.md.
 const mayUse = {
+  'words': <String>{},
   'farm': <String>{},
   'account': <String>{},
   'storage': {'farm'},
-  'output': {'farm'},
+  'output': {'farm', 'words'},
   'input': {'farm'},
   'sharing': {'farm', 'storage'},
-  'screens': {'farm', 'account', 'storage', 'input', 'output', 'sharing'},
+  'screens': {'words', 'farm', 'account', 'storage', 'input', 'output', 'sharing'},
 };
 
 /// Packages and parts of Dart that only one folder needs.
 const packages = {
+  'words': <String>{},
   'farm': {'dart:async', 'dart:convert', 'dart:math', 'dart:typed_data'},
   'account': {
     'dart:async',
@@ -37,6 +39,8 @@ const packages = {
     'dart:math',
     'dart:typed_data',
     'package:flutter/',
+    // Only for app.dart, which gives the calendar and the clock their Afrikaans.
+    'package:flutter_localizations/',
     'package:image_picker/',
     'package:printing/',
   },

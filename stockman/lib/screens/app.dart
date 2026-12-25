@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 import '../farm/farm_book.dart';
 import '../farm/people.dart';
 import '../sharing/farm_sharing.dart';
 import '../storage/farm_files.dart';
+import '../words/words.dart';
 import 'farm/farm_page.dart';
 import 'farm_scope.dart';
 import 'herd/herd_page.dart';
@@ -63,6 +65,18 @@ class _StockManState extends State<StockMan> {
     _change(book, sharing);
   }
 
+  /// Nothing that is open closes. A phone that can't remember it asks again next time.
+  void _changeLanguage(Language to) {
+    language = to;
+    void drawAgain(Element part) {
+      part.markNeedsBuild();
+      part.visitChildren(drawAgain);
+    }
+
+    drawAgain(context as Element);
+    widget.phone.files.keepLanguage(to.code).catchError((_) {});
+  }
+
   void _leave() => _change(null, null);
 
   /// Closing the last farm also stops sharing it. Two farms are never open at once.
@@ -94,12 +108,17 @@ class _StockManState extends State<StockMan> {
       phone: widget.phone,
       openFarm: _open,
       leaveFarm: _leave,
+      changeLanguage: _changeLanguage,
       child: MaterialApp(
         // Another farm starts with fresh pages, so nothing of the last one stays open.
         key: ValueKey(book),
         title: 'StockMan',
         debugShowCheckedModeBanner: false,
         theme: farmTheme(),
+        // The words of Flutter itself, such as those of the calendar.
+        locale: language == Language.afrikaans ? const Locale('af') : const Locale('en', 'US'),
+        supportedLocales: const [Locale('en', 'US'), Locale('af')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
         // The farm stands above every page and popup.
         builder: (_, pages) {
           if (book == null || sharing == null) return pages!;

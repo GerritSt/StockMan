@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/cattle.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../herd/herd_filter.dart';
 import '../herd/herd_list.dart';
@@ -122,7 +123,7 @@ class _PickCattleState extends State<_PickCattle> {
             widget.title,
             actions: [
               IconButton(
-                tooltip: 'Find a tag number',
+                tooltip: tr('Find a tag number'),
                 icon: const Icon(Icons.search),
                 onPressed: () => _find(true),
               ),
@@ -159,7 +160,7 @@ class _PickCattleState extends State<_PickCattle> {
               Expanded(child: Text(cattleWords(shown.length), style: Look.strong)),
               if (shown.isNotEmpty && widget.tickAll)
                 WordButton(
-                  all ? 'Tick none' : 'Tick these ${shown.length}',
+                  all ? tr('Tick none') : tr('Tick these {n}', {'n': shown.length}),
                   onPressed: () => _tick(shown, !all),
                 ),
               if (_canFilter && !_finding) FilterButton(_view),
@@ -209,7 +210,8 @@ class TagsOf extends StatelessWidget {
     crossAxisAlignment: WrapCrossAlignment.center,
     children: [
       for (final animal in cattle.take(_atMost)) EarTag(tag: animal.tag, colour: animal.colour, width: 44),
-      if (cattle.length > _atMost) Text('and ${cattle.length - _atMost} more', style: Look.small),
+      if (cattle.length > _atMost)
+        Text(tr('and {n} more', {'n': cattle.length - _atMost}), style: Look.small),
     ],
   );
 }

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../words/words.dart';
+
 /// Colours, sizes and text for the whole app. No page picks its own.
 ///
 /// They come from docs/design/mockups/2026-12-24-fourth-review/src/look.css.
@@ -197,7 +199,7 @@ class CampName extends StatelessWidget {
       : Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.place_outlined, size: 16, color: Look.quiet, semanticLabel: 'Camp'),
+            Icon(Icons.place_outlined, size: 16, color: Look.quiet, semanticLabel: tr('Camp')),
             const SizedBox(width: 2),
             Flexible(
               child: Text(name, style: Look.small, maxLines: 1, overflow: TextOverflow.ellipsis),

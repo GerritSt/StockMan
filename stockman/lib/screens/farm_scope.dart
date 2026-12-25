@@ -10,6 +10,7 @@ import '../farm/people.dart';
 import '../sharing/farm_service.dart';
 import '../sharing/farm_sharing.dart';
 import '../storage/farm_files.dart';
+import '../words/words.dart';
 
 /// What the app needs from the phone and the internet. `main.dart` gives the real ones, a test gives
 /// stand-ins.
@@ -61,12 +62,16 @@ class AppScope extends InheritedWidget {
     required this.phone,
     required this.openFarm,
     required this.leaveFarm,
+    required this.changeLanguage,
     required super.child,
   });
 
   final Phone phone;
   final Future<void> Function(FarmOnPhone farm) openFarm;
   final VoidCallback leaveFarm;
+
+  /// Draws every page again in this language, and remembers it on the phone.
+  final ValueChanged<Language> changeLanguage;
 
   static AppScope of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<AppScope>()!;
 

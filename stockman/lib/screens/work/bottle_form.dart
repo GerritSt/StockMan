@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/medicine.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../look/look.dart';
@@ -34,13 +35,14 @@ class CompareBottle extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(bottle.name, style: large),
-                Text('Batch ${bottle.batch}', style: large),
+                Text(tr('Batch {batch}', {'batch': bottle.batch}), style: large),
                 Text(monthWords(bottle.expires), style: large),
                 Text(doseWords(label), style: large),
-                if (label.youngest != null) Text('From ${monthsWords(label.youngest!)}', style: large),
+                if (label.youngest != null)
+                  Text(tr('From {months}', {'months': monthsWords(label.youngest!)}), style: large),
                 if (label.noSlaughter > 0) Text(slaughterWords(label.noSlaughter), style: large),
                 if (bottle.expired(FarmScope.of(context).book.today))
-                  const WarningLine('This bottle has expired. Check with your vet.'),
+                  WarningLine(tr('This bottle has expired. Check with your vet.')),
               ],
             ),
           ),
@@ -55,7 +57,7 @@ class CompareBottle extends StatelessWidget {
                   children: [
                     TickBox(matches),
                     const SizedBox(width: 12),
-                    Expanded(child: Text('It matches the bottle', style: Look.strong)),
+                    Expanded(child: Text(tr('It matches the bottle'), style: Look.strong)),
                   ],
                 ),
               ),
@@ -140,7 +142,7 @@ class BatchAndExpiry extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final field = BottleField('Batch', batch, most: 20);
+    final field = BottleField(tr('Batch'), batch, most: 20);
     // On a narrow phone or with large text the month needs a line of its own.
     final narrow = MediaQuery.sizeOf(context).width < MediaQuery.textScalerOf(context).scale(350);
     if (narrow) return Column(spacing: 10, children: [field, _expires()]);
@@ -158,13 +160,13 @@ class BatchAndExpiry extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     spacing: 4,
     children: [
-      Text('Expires', style: Look.strong.copyWith(fontSize: 14.5)),
+      Text(tr('Expires'), style: Look.strong.copyWith(fontSize: 14.5)),
       FieldPair(
-        _menu('Month', month, onMonth, {
+        _menu(tr('Month'), month, onMonth, {
           for (var one = 1; one <= 12; one++)
             one: monthWords('2000-${'$one'.padLeft(2, '0')}').substring(0, 3),
         }),
-        _menu('Year', year, onYear, {
+        _menu(tr('Year'), year, onYear, {
           for (var one = firstYear; one < firstYear + 8; one++) one: '$one',
           // An old bottle keeps its year.
           ?year: '$year',
@@ -209,10 +211,10 @@ class ProductRow extends StatelessWidget {
           if (bottle != null)
             Text.rich(
               TextSpan(
-                text: 'Batch ${bottle.batch}, ',
+                text: tr('Batch {batch}, ', {'batch': bottle.batch}),
                 children: [
                   TextSpan(
-                    text: '${old ? 'expired' : 'expires'} ${monthWords(bottle.expires)}',
+                    text: '${old ? tr('expired') : tr('expires')} ${monthWords(bottle.expires)}',
                     style: old ? const TextStyle(color: Look.warning, fontWeight: FontWeight.w500) : null,
                   ),
                 ],

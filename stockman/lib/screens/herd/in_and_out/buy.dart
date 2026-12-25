@@ -7,6 +7,7 @@ import '../../../farm/cattle.dart';
 import '../../../farm/people.dart';
 import '../../../farm/record.dart';
 import '../../../farm/undo.dart';
+import '../../../words/words.dart';
 import '../../farm/pick_groups.dart';
 import '../../farm_scope.dart';
 import '../../look/choices.dart';
@@ -73,19 +74,20 @@ class _BuyPageState extends State<_BuyPage> {
 
   /// Why the typed tag can't be added yet.
   String? _notYet(Farm farm) =>
-      tagRefused(farm, _tag, others: _tags) ?? (_details.kind.isEmpty ? 'Choose the kind for $_tag' : null);
+      tagRefused(farm, _tag, others: _tags) ??
+      (_details.kind.isEmpty ? tr('Choose the kind for {tag}', {'tag': _tag}) : null);
 
   String? _missing(FarmScope scope) {
     if (!scope.can(Act.changeHerd)) return notOnThisFarm;
     // A tag that was typed and not added would be forgotten.
-    if (_tag.isNotEmpty) return _notYet(scope.farm) ?? 'Tap Add for $_tag';
-    if (_bought.isEmpty) return 'Add the cattle';
+    if (_tag.isNotEmpty) return _notYet(scope.farm) ?? tr('Tap Add for {tag}', {'tag': _tag});
+    if (_bought.isEmpty) return tr('Add the cattle');
     // Another phone can have used one of these tags since it was added here.
     if (_tags.map((tag) => tagRefused(scope.farm, tag)).nonNulls.firstOrNull case final refused?) {
       return refused;
     }
-    if (_from.text.trim().isEmpty) return 'Enter who you bought from';
-    if (_price.text.trim().isNotEmpty && centsOf(_price.text) == null) return 'Check the price';
+    if (_from.text.trim().isEmpty) return tr('Enter who you bought from');
+    if (_price.text.trim().isNotEmpty && centsOf(_price.text) == null) return tr('Check the price');
     return null;
   }
 
@@ -99,15 +101,15 @@ class _BuyPageState extends State<_BuyPage> {
   Future<void> _lastLook() async {
     final messenger = ScaffoldMessenger.of(context), book = FarmScope.of(context).book;
     final group = FarmScope.of(context).farm.group(_group ?? '');
-    final into = group == null ? '' : ' to ${groupTitle(group.name)}';
+    final into = group == null ? '' : tr(' to {group}', {'group': groupTitle(group.name)});
     final who = _bought.length == 1 ? _bought.single.tag : cattleWords(_bought.length);
     final record = await showSheet<Record>(
       context,
-      title: 'Add ${cattleWords(_bought.length)}?',
+      title: tr('Add {cattle}?', {'cattle': cattleWords(_bought.length)}),
       builder: (sheet) => LastLook(
         top: TagsInSheet([for (final one in _bought) (one.tag, one.details.colour)]),
         facts: _facts(FarmScope.of(sheet)),
-        button: 'Yes, add ${_bought.length == 1 ? who : 'them'}',
+        button: _bought.length == 1 ? tr('Yes, add {who}', {'who': who}) : tr('Yes, add them'),
         onSave: () => book.buyCattle(
           [for (final one in _bought) one.details.withTag(one.tag, group: group?.id)],
           from: _from.text,
@@ -117,25 +119,25 @@ class _BuyPageState extends State<_BuyPage> {
       ),
     );
     if (record == null || !mounted) return;
-    showUndo(messenger, '$who added$into', () => book.undo(record));
+    showUndo(messenger, tr('{who} added{into}', {'who': who, 'into': into}), () => book.undo(record));
     Navigator.of(context).pop();
   }
 
   List<(String, String)> _facts(FarmScope scope) {
     final farm = scope.farm, group = farm.group(_group ?? ''), now = farm.cattle.length;
     return [
-      ('Bought from', _from.text.trim()),
-      if (group != null) ('Group', _standing(farm, group)),
-      if (centsOf(_price.text) case final cents?) ('Total price', priceWords(cents)),
-      ('When', dayWords(_day, today: scope.book.today)),
-      ('Cattle in the herd', '$now to ${now + _bought.length}'),
+      (tr('Bought from'), _from.text.trim()),
+      if (group != null) (tr('Group'), _standing(farm, group)),
+      if (centsOf(_price.text) case final cents?) (tr('Total price'), priceWords(cents)),
+      (tr('When'), dayWords(_day, today: scope.book.today)),
+      (tr('Cattle in the herd'), tr('{now} to {n}', {'now': now, 'n': now + _bought.length})),
     ];
   }
 
   /// Group 1, in Ridge.
   String _standing(Farm farm, Group group) {
     final camp = campNow(farm, group), title = groupTitle(group.name);
-    return camp.isEmpty ? title : '$title, in $camp';
+    return camp.isEmpty ? title : tr('{title}, in {camp}', {'title': title, 'camp': camp});
   }
 
   @override
@@ -143,25 +145,27 @@ class _BuyPageState extends State<_BuyPage> {
     final scope = FarmScope.of(context), farm = scope.farm, today = scope.book.today;
     final group = farm.group(_group ?? '');
     return FormPage(
-      'Buy cattle',
-      what: 'The purchase',
+      tr('Buy cattle'),
+      what: tr('The purchase'),
       unsaved: _bought.isNotEmpty || [_typed, _from, _price].any((field) => field.text.trim().isNotEmpty),
       missing: _missing(scope),
       button: () {
         final who = _bought.length == 1 ? _bought.single.tag : cattleWords(_bought.length);
-        return group == null ? 'Add $who' : 'Add $who to ${groupTitle(group.name)}';
+        return group == null
+            ? tr('Add {who}', {'who': who})
+            : tr('Add {who} to {group}', {'who': who, 'group': groupTitle(group.name)});
       },
       onSave: _lastLook,
       lines: [
-        FormLine('Cattle', warning: _tagLine(farm), child: _nextAnimal(farm)),
-        FormLine('Breed', child: PickBreedButton(_details, onChanged: _change)),
-        FormLine('Tag colour', child: PickTagColour(_details, onChanged: _change)),
+        FormLine(tr('Cattle'), warning: _tagLine(farm), child: _nextAnimal(farm)),
+        FormLine(tr('Breed'), child: PickBreedButton(_details, onChanged: _change)),
+        FormLine(tr('Tag colour'), child: PickTagColour(_details, onChanged: _change)),
         for (final one in _bought)
           _BoughtRow(one, key: ValueKey(one.tag), onRemove: () => setState(() => _bought.remove(one))),
-        FormField('Bought from', _from),
+        FormField(tr('Bought from'), _from),
         if (farm.groups.isNotEmpty)
           FormLine(
-            'Group',
+            tr('Group'),
             child: Choices(
               {for (final one in farm.groups) one.id: groupTitle(one.name)},
               small: campsUnder(farm),
@@ -171,7 +175,7 @@ class _BuyPageState extends State<_BuyPage> {
               onPicked: (id) => setState(() => _group = _group == id ? null : id),
             ),
           ),
-        FormField('Total price', _price, before: 'R', number: true, most: 11, hint: 'If known'),
+        FormField(tr('Total price'), _price, before: 'R', number: true, most: 11, hint: tr('If known')),
         WhenLine(today: today, day: _day, onDay: (day) => setState(() => _when = day)),
       ],
     );
@@ -201,12 +205,12 @@ class _BuyPageState extends State<_BuyPage> {
               autocorrect: false,
               textCapitalization: TextCapitalization.characters,
               onSubmitted: (_) => _add(),
-              decoration: const InputDecoration(isDense: true, counterText: '', hintText: 'Tag number'),
+              decoration: InputDecoration(isDense: true, counterText: '', hintText: tr('Tag number')),
             ),
           ),
           OutlinedButton(
             onPressed: _tag.isEmpty || _notYet(farm) != null ? null : _add,
-            child: const Text('Add'),
+            child: Text(tr('Add')),
           ),
         ],
       ),
@@ -230,7 +234,7 @@ class _BoughtRow extends StatelessWidget {
       horizontalTitleGap: 14,
       leading: EarTag(tag: tag, colour: details.colour, width: 46),
       title: Text(animalWords(details.kind, details.breed?.name ?? '')),
-      trailing: WordButton('Remove', label: 'Remove $tag', onPressed: onRemove),
+      trailing: WordButton(tr('Remove'), label: tr('Remove {tag}', {'tag': tag}), onPressed: onRemove),
     );
   }
 }

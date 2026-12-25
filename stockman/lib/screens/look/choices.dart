@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../words/words.dart';
 import 'ear_tag.dart';
 import 'look.dart';
 import 'popup.dart';
@@ -203,7 +204,7 @@ class TagColours extends StatelessWidget {
   Future<void> _another(BuildContext context) async {
     final colour = await showSheet<String>(
       context,
-      title: 'Another tag colour',
+      title: tr('Another tag colour'),
       builder: (context) => Column(
         children: [
           BoxGrid(
@@ -227,7 +228,7 @@ class TagColours extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Back')),
+          TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Back'))),
         ],
       ),
     );
@@ -243,7 +244,7 @@ class TagColours extends StatelessWidget {
         Semantics(
           button: true,
           selected: colour == picked,
-          label: '${_words(colour)} tag',
+          label: tr('{words} tag', {'words': _words(colour)}),
           child: _place(
             picked: colour == picked,
             onTap: () => onPicked(colour),
@@ -253,7 +254,7 @@ class TagColours extends StatelessWidget {
       if (colours.length < tagColours.length)
         Semantics(
           button: true,
-          label: 'Another tag colour',
+          label: tr('Another tag colour'),
           child: _place(
             onTap: () => _another(context),
             child: const TagOutline(colour: Look.quiet, plus: true),
@@ -280,7 +281,7 @@ class TagColours extends StatelessWidget {
     ),
   );
 
-  static String _words(String colour) => '${colour[0].toUpperCase()}${colour.substring(1)}';
+  static String _words(String colour) => capital(tr(colour));
 }
 
 /// Boxes of the same width beside each other, and in each row of the same height.

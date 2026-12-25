@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../words/words.dart';
+
 /// The colours an ear tag can have: the tag itself, its edge and its number.
 const tagColours = <String, TagColour>{
   'blue': TagColour(Color(0xFFBFD6E4), Color(0xFF7FA6BC), Color(0xFF17303F)),
@@ -49,8 +51,10 @@ class EarTag extends StatelessWidget {
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
-                none ? 'No tag' : tag,
-                semanticsLabel: none ? 'No tag' : '$tag, $colour tag',
+                none ? tr('No tag') : tag,
+                semanticsLabel: none
+                    ? tr('No tag')
+                    : tr('{tag}, {colour} tag', {'tag': tag, 'colour': tr(colour)}),
                 textScaler: TextScaler.noScaling,
                 style: TextStyle(
                   fontSize: size * _letters / 60,

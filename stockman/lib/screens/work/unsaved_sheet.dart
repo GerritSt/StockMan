@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../words/words.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
 
@@ -12,7 +13,7 @@ Future<bool?> askUnsaved(
   required bool canSave,
 }) => showSheet(
   context,
-  title: 'Not saved for $tag',
+  title: tr('Not saved for {tag}', {'tag': tag}),
   builder: (sheet) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     spacing: 6,
@@ -21,13 +22,13 @@ Future<bool?> askUnsaved(
       const SizedBox(height: 4),
       FilledButton(
         onPressed: canSave ? () => Navigator.of(sheet).pop(true) : null,
-        child: Text('Save for $tag'),
+        child: Text(tr('Save for {tag}', {'tag': tag})),
       ),
-      TextButton(onPressed: () => Navigator.of(sheet).pop(), child: const Text('Keep recording')),
+      TextButton(onPressed: () => Navigator.of(sheet).pop(), child: Text(tr('Keep recording'))),
       TextButton(
         onPressed: () => Navigator.of(sheet).pop(false),
         style: TextButton.styleFrom(foregroundColor: Look.warning),
-        child: const Text('Close without saving'),
+        child: Text(tr('Close without saving')),
       ),
     ],
   ),

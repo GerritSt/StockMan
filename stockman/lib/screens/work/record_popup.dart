@@ -12,6 +12,7 @@ import '../../farm/problems.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
 import '../../farm/take_over.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../herd/animal_card.dart';
 import '../look/last_look.dart' show quickTapRest;
@@ -316,7 +317,7 @@ class _RecordPopupState extends State<_RecordPopup> {
     final save = await askUnsaved(
       context,
       tag: tagWords(_animal),
-      typed: typed[0].toUpperCase() + typed.substring(1),
+      typed: capital(typed),
       canSave: _entered.unsaved.isNotEmpty && !_entered.misses,
     );
     if (!mounted || save == null) return;
@@ -411,7 +412,7 @@ class _RecordPopupState extends State<_RecordPopup> {
     final changing = _changing == job;
     return JobLine(
       jobResult(job.id),
-      action: changing ? 'Keep' : 'Skip',
+      action: changing ? tr('Keep') : tr('Skip'),
       onAction: () => changing ? setState(() => _forget(job)) : _skip(job),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 2),
@@ -422,7 +423,10 @@ class _RecordPopupState extends State<_RecordPopup> {
             if (changing && _session.result(widget.animalId, job) != null)
               Align(
                 alignment: Alignment.centerLeft,
-                child: WordButton('Remove ${jobInside(job.id)}', onPressed: () => _takeBack(job)),
+                child: WordButton(
+                  tr('Remove {job}', {'job': jobInside(job.id)}),
+                  onPressed: () => _takeBack(job),
+                ),
               ),
           ],
         ),
@@ -439,7 +443,7 @@ class _RecordPopupState extends State<_RecordPopup> {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
         child: WordButton(
-          'Something else for ${tagWords(_animal)}',
+          tr('Something else for {tag}', {'tag': tagWords(_animal)}),
           sign: Icons.add,
           onPressed: _somethingElse,
         ),
@@ -461,8 +465,8 @@ class _RecordPopupState extends State<_RecordPopup> {
       warning: _problem ?? (typed.isEmpty ? _twice.words : null),
       below: before == null
           ? sinceLast(_book, _session, widget.animalId, job, _entered.grams)
-          : 'Was ${resultWords(job, before.data)}',
-      action: before != null ? 'Remove' : (skipped ? null : 'Skip'),
+          : tr('Was {result}', {'result': resultWords(job, before.data)}),
+      action: before != null ? tr('Remove') : (skipped ? null : tr('Skip')),
       onAction: () => before != null ? _takeBack(job) : _skip(job),
     );
   }
@@ -470,9 +474,9 @@ class _RecordPopupState extends State<_RecordPopup> {
   String _progress() {
     final jobs = _session.jobsOf(widget.animalId), all = jobs.length;
     final left = jobs.where(_toDo).length;
-    if (left == 0) return 'All done';
-    if (left < all) return '${all - left} of $all jobs done';
-    return left == 1 ? '1 job to do' : '$left jobs to do';
+    if (left == 0) return tr('All done');
+    if (left < all) return tr('{left} of {all} jobs done', {'left': all - left, 'all': all});
+    return left == 1 ? tr('1 job to do') : tr('{left} jobs to do', {'left': left});
   }
 }
 

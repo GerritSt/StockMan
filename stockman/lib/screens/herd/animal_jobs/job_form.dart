@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../farm/cattle.dart';
 import '../../../farm/record.dart';
+import '../../../words/words.dart';
 import '../../look/look.dart';
 import '../../look/popup.dart';
 import '../../look/save_button.dart';
@@ -22,7 +23,7 @@ class OnCard {
   final void Function(Record record, String said) onSaved;
 
   /// The tag, or "this animal" while it has none.
-  String get who => animal.tag.isEmpty ? 'this animal' : animal.tag;
+  String get who => animal.tag.isEmpty ? tr('this animal') : animal.tag;
 }
 
 /// The frame of every job on the card of an animal: a title with an arrow back, the lines to fill in, and
@@ -63,16 +64,16 @@ class JobForm extends StatelessWidget {
     FocusManager.instance.primaryFocus?.unfocus();
     final leave = await showSheet<bool>(
       context,
-      title: 'Not saved for ${card.who}',
+      title: tr('Not saved for {who}', {'who': card.who}),
       builder: (sheet) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          FilledButton(onPressed: () => Navigator.of(sheet).pop(false), child: const Text('Keep recording')),
+          FilledButton(onPressed: () => Navigator.of(sheet).pop(false), child: Text(tr('Keep recording'))),
           const SizedBox(height: 4),
           TextButton(
             onPressed: () => Navigator.of(sheet).pop(true),
             style: TextButton.styleFrom(foregroundColor: Look.warning),
-            child: const Text('Close without saving'),
+            child: Text(tr('Close without saving')),
           ),
         ],
       ),
@@ -130,7 +131,7 @@ class _TitleLine extends StatelessWidget {
     child: Row(
       children: [
         IconButton(
-          tooltip: 'Back to the card',
+          tooltip: tr('Back to the card'),
           color: Look.main,
           icon: const Icon(Icons.arrow_back),
           onPressed: onBack,

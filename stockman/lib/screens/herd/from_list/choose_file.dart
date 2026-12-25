@@ -4,6 +4,7 @@ import '../../../farm/list/load_list.dart';
 import '../../../farm/list/loads.dart';
 import '../../../farm/people.dart';
 import '../../../input/read_list.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/header.dart';
 import '../../look/look.dart';
@@ -69,14 +70,14 @@ class _ChooseFilePageState extends State<ChooseFilePage> {
               Navigator.of(sheet).pop();
               _choose();
             },
-            child: const Text('Choose another file'),
+            child: Text(tr('Choose another file')),
           ),
           OutlinedButton(
             onPressed: () {
               Navigator.of(sheet).pop();
               openAddCattle(context);
             },
-            child: const Text('Type the tags'),
+            child: Text(tr('Type the tags')),
           ),
         ],
       ),
@@ -87,7 +88,7 @@ class _ChooseFilePageState extends State<ChooseFilePage> {
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), loads = scope.farm.loads;
     return Scaffold(
-      appBar: const FarmHeader('Choose the file'),
+      appBar: FarmHeader(tr('Choose the file')),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 16),
         children: [
@@ -99,19 +100,19 @@ class _ChooseFilePageState extends State<ChooseFilePage> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: Text(
-                    'An Excel or CSV file with one row for each animal. Your file stays as it is.',
+                    tr('An Excel or CSV file with one row for each animal. Your file stays as it is.'),
                     style: Look.small,
                   ),
                 ),
                 const SizedBox(height: 14),
                 FilledButton(
                   onPressed: _busy || !scope.can(Act.changeHerd) ? null : _choose,
-                  child: Text(_busy ? 'One moment' : 'Choose a file on this phone'),
+                  child: Text(_busy ? tr('One moment') : tr('Choose a file on this phone')),
                 ),
               ],
             ),
           ),
-          if (loads.isNotEmpty) const PartHeading('Loaded'),
+          if (loads.isNotEmpty) PartHeading(tr('Loaded')),
           for (final load in loads) _LoadRow(load),
         ],
       ),
@@ -136,27 +137,30 @@ class _LoadRow extends StatelessWidget {
       title: Text(load.file),
       subtitle: Text(
         '${broughtWords(load.cattle.length, load.weights)}, '
-        '${day == 'Today' || day == 'Yesterday' ? day.toLowerCase() : day}',
+        '${dayInside(day)}',
       ),
       trailing: mayTake
-          ? WordButton('Take it back', label: 'Take ${load.file} back', onPressed: () => _takeBack(context))
-          : Text('In use', style: Look.small),
+          ? WordButton(
+              tr('Take it back'),
+              label: tr('Take {file} back', {'file': load.file}),
+              onPressed: () => _takeBack(context),
+            )
+          : Text(tr('In use'), style: Look.small),
     );
   }
 
   Future<void> _takeBack(BuildContext context) {
     final book = FarmScope.of(context).book, say = ScaffoldMessenger.of(context);
     final cattle = load.cattle.length, weights = load.weights;
-    final leave = '${cattleWords(cattle)} ${cattle == 1 ? 'leaves' : 'leave'} the herd again.';
     // With only cattle or only weights there is nothing to choose.
     final isChoice = cattle > 0 && load.weightRecords.isNotEmpty;
     return showSheet(
       context,
-      title: 'Take ${load.file} back?',
+      title: tr('Take {file} back?', {'file': load.file}),
       builder: (sheet) {
         Future<void> take(Future<void> Function(String load) work) async {
           await work(load.id);
-          say.showSnackBar(const SnackBar(content: Text('Taken back')));
+          say.showSnackBar(SnackBar(content: Text(tr('Taken back'))));
           if (sheet.mounted) Navigator.of(sheet).pop();
         }
 
@@ -165,29 +169,46 @@ class _LoadRow extends StatelessWidget {
           spacing: 8,
           children: [
             Text(switch (isChoice) {
-              true when load.canTakeBack => 'Your file stays as it is, and you can load it again.',
-              true =>
-                'Something was recorded for these cattle, so they stay in the herd. Their old weights can go. '
-                    'Your file stays as it is.',
-              _ when cattle > 0 => '$leave Your file stays as it is.',
-              _ =>
-                '${oldWeightsWords(weights)} ${weights == 1 ? 'goes' : 'go'}. The cattle stay. Your file stays as it is.',
+              true when load.canTakeBack => tr('Your file stays as it is, and you can load it again.'),
+              true => tr(
+                'Something was recorded for these cattle, so they stay in the herd. Their old weights can go. Your file stays as it is.',
+              ),
+              _ when cattle > 0 => tr(
+                cattle == 1
+                    ? '{cattle} leaves the herd again. Your file stays as it is.'
+                    : '{cattle} leave the herd again. Your file stays as it is.',
+                {'cattle': cattleWords(cattle)},
+              ),
+              _ => tr(
+                weights == 1
+                    ? '{weights} goes. The cattle stay. Your file stays as it is.'
+                    : '{weights} go. The cattle stay. Your file stays as it is.',
+                {'weights': oldWeightsWords(weights)},
+              ),
             }),
             if (isChoice)
               SaveButton(
-                weights == 0 ? 'Only the old weights' : 'Only the ${oldWeightsWords(weights)}',
+                weights == 0
+                    ? tr('Only the old weights')
+                    : tr('Only the {oldWeights}', {'oldWeights': oldWeightsWords(weights)}),
                 outlined: load.canTakeBack,
                 onSave: () => take(book.takeBackWeights),
               ),
             if (load.canTakeBack) ...[
-              if (isChoice) Text(leave, style: Look.small),
+              if (isChoice)
+                Text(
+                  tr(cattle == 1 ? '{cattle} leaves the herd again.' : '{cattle} leave the herd again.', {
+                    'cattle': cattleWords(cattle),
+                  }),
+                  style: Look.small,
+                ),
               SaveButton(
-                isChoice ? 'The cattle and their weights' : 'Take it back',
+                isChoice ? tr('The cattle and their weights') : tr('Take it back'),
                 outlined: isChoice,
                 onSave: () => take(book.takeBackLoad),
               ),
             ],
-            TextButton(onPressed: () => Navigator.of(sheet).pop(), child: const Text('Keep them')),
+            TextButton(onPressed: () => Navigator.of(sheet).pop(), child: Text(tr('Keep them'))),
           ],
         );
       },

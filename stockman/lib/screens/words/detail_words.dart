@@ -3,17 +3,18 @@ import '../../farm/cattle.dart';
 import '../../farm/details.dart';
 import '../../farm/farm.dart';
 import '../../farm/record.dart';
+import '../../words/words.dart';
 import 'animal_words.dart';
 import 'day_words.dart';
 import 'list_words.dart';
 
 String detailTitle(Detail detail) => switch (detail) {
-  Detail.kind => 'Kind',
-  Detail.breed => 'Breed',
-  Detail.born => 'Born',
-  Detail.mother => 'Mother',
-  Detail.father => 'Father',
-  Detail.colour => 'Tag colour',
+  Detail.kind => tr('Kind'),
+  Detail.breed => tr('Breed'),
+  Detail.born => tr('Born'),
+  Detail.mother => tr('Mother'),
+  Detail.father => tr('Father'),
+  Detail.colour => tr('Tag colour'),
 };
 
 /// What is known, such as Heifer calf, ⅝ Bonsmara, ⅜ Angus, or Sep 2021. Null when nobody knows it.
@@ -22,7 +23,7 @@ String? detailWords(Farm farm, Detail detail, Object? value) => switch ((detail,
   (Detail.breed, final breed) => breedWords(Breed.fromData(breed)!),
   (Detail.born, final String born) => _born(born),
   (Detail.mother || Detail.father, final String parent) => _tag(farm, parent),
-  (_, final String word) => '${word[0].toUpperCase()}${word.substring(1)}',
+  (_, final String word) => capital(tr(word)),
   _ => '$value',
 };
 
@@ -33,28 +34,37 @@ String _born(String born) {
 }
 
 String _tag(Farm farm, String animal) => switch (farm.animal(animal)?.tag) {
-  null || '' => 'No tag yet',
+  null || '' => tr('No tag yet'),
   final tag => tag,
 };
 
 /// Breed was Angus, now Bonsmara.
 String fixedWords(Farm farm, Detail detail, Object? was, Object? now) {
   final before = detailWords(farm, detail, was), after = detailWords(farm, detail, now);
-  return '${detailTitle(detail)} was ${before ?? 'not known'}, now ${after ?? 'not known'}';
+  return tr('{detail} was {before}, now {after}', {
+    'detail': detailTitle(detail),
+    'before': before ?? tr('not known'),
+    'after': after ?? tr('not known'),
+  });
 }
 
 /// What the button saves, in a whole sentence: 0017 is a cow.
 String sayDetail(Farm farm, String who, Detail detail, Object? to) {
   final words = detailWords(farm, detail, to);
-  if (words == null) return '${detailTitle(detail)} of $who is not known';
+  if (words == null) return tr('{detail} of {who} is not known', {'detail': detailTitle(detail), 'who': who});
   return switch (detail) {
-    Detail.kind => '$who is a ${words.toLowerCase()}',
-    Detail.breed when Breed.fromData(to)!.isNotSure => 'The breed of $who is mixed, not sure',
-    Detail.breed => '$who is $words',
-    Detail.born => '$who was born ${(to! as String).length == 10 ? 'on' : 'in'} $words',
-    Detail.mother => '$words is the mother of $who',
-    Detail.father => '$words is the father of $who',
-    Detail.colour => '$who has a ${words.toLowerCase()} tag',
+    Detail.kind => tr('{who} is a {kind}', {'who': who, 'kind': words.toLowerCase()}),
+    Detail.breed when Breed.fromData(to)!.isNotSure => tr('The breed of {who} is mixed, not sure', {
+      'who': who,
+    }),
+    Detail.breed => tr('{who} is {breed}', {'who': who, 'breed': words}),
+    Detail.born =>
+      (to! as String).length == 10
+          ? tr('{who} was born on {day}', {'who': who, 'day': words})
+          : tr('{who} was born in {month}', {'who': who, 'month': words}),
+    Detail.mother => tr('{parent} is the mother of {who}', {'parent': words, 'who': who}),
+    Detail.father => tr('{parent} is the father of {who}', {'parent': words, 'who': who}),
+    Detail.colour => tr('{who} has a {colour} tag', {'who': who, 'colour': words.toLowerCase()}),
   };
 }
 
@@ -76,22 +86,27 @@ List<String> oddDetails(Farm farm, String animal, Detail detail, Object? to) {
     case Detail.kind when calves.isNotEmpty:
       final wasMother = calves.any((calf) => farm.now(calf, What.mother) == animal);
       final fits = wasMother ? const {'cow', 'heifer'} : const {'bull'};
-      return [if (!fits.contains(to)) 'It is the ${wasMother ? 'mother' : 'father'} of $calfTags'];
+      return [
+        if (!fits.contains(to))
+          wasMother
+              ? tr('It is the mother of {calves}', {'calves': calfTags})
+              : tr('It is the father of {calves}', {'calves': calfTags}),
+      ];
     case Detail.mother || Detail.father when to != null:
       final own = born(animal), parent = born(to);
       return [
         if (own != null && parent != null && before(own, parent))
-          '${_tag(farm, to as String)} was born later',
+          tr('{tag} was born later', {'tag': _tag(farm, to as String)}),
       ];
     case Detail.born when to != null:
       final day = to as String;
       return [
         for (final parent in [farm.now(animal, What.mother), farm.now(animal, What.father)].nonNulls)
           if (born(parent) case final older? when before(day, older))
-            '${_tag(farm, parent as String)} was born later',
+            tr('{tag} was born later', {'tag': _tag(farm, parent as String)}),
         for (final calf in calves)
           if (born(calf) case final young? when before(young, day))
-            'Its calf ${_tag(farm, calf)} was born earlier',
+            tr('Its calf {tag} was born earlier', {'tag': _tag(farm, calf)}),
       ];
     default:
       return const [];

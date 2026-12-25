@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../output/farm_file.dart';
 import '../../../output/file_choice.dart';
+import '../../../words/words.dart';
 import '../../look/count_heading.dart';
 import '../../look/header.dart';
 import '../../look/look.dart';
@@ -31,7 +32,7 @@ class _ColumnsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: FarmHeader('Columns of ${sheet.name}', line: false),
+    appBar: FarmHeader(tr('Columns of {name}', {'name': sheet.name}), line: false),
     body: ValueListenableBuilder(
       valueListenable: choice,
       builder: (context, choice, _) {
@@ -42,7 +43,7 @@ class _ColumnsPage extends StatelessWidget {
           slivers: [
             SliverMainAxisGroup(
               slivers: [
-                PinnedHeaderSliver(child: CountHeading('In the file', inIt.length)),
+                PinnedHeaderSliver(child: CountHeading(tr('In the file'), inIt.length)),
                 SliverList.list(
                   children: [
                     for (final (at, one) in inIt.indexed)
@@ -65,13 +66,13 @@ class _ColumnsPage extends StatelessWidget {
             ),
             SliverMainAxisGroup(
               slivers: [
-                PinnedHeaderSliver(child: CountHeading('Left out', leftOut.length)),
+                PinnedHeaderSliver(child: CountHeading(tr('Left out'), leftOut.length)),
                 SliverList.list(
                   children: [
                     if (leftOut.isEmpty)
                       Padding(
                         padding: const EdgeInsets.all(Look.boxSide),
-                        child: Text('Nothing is left out', style: Look.plain.copyWith(color: Look.quiet)),
+                        child: Text(tr('Nothing is left out'), style: Look.plain.copyWith(color: Look.quiet)),
                       ),
                     for (final one in leftOut)
                       _Line(
@@ -79,8 +80,8 @@ class _ColumnsPage extends StatelessWidget {
                         example: _exampleOf(one.column),
                         buttons: [
                           WordButton(
-                            'Put in',
-                            label: 'Put ${one.heading} in',
+                            tr('Put in'),
+                            label: tr('Put {heading} in', {'heading': one.heading}),
                             onPressed: () => onChange(choice.withColumn(sheet, one.column, isIn: true)),
                           ),
                         ],
@@ -102,7 +103,7 @@ class _ColumnsPage extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: Look.boxSide, vertical: 9),
             child: FilledButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('See the file'),
+              child: Text(tr('See the file')),
             ),
           ),
         ],
@@ -115,9 +116,9 @@ class _ColumnsPage extends StatelessWidget {
     final at = sheet.columns.indexOf(column);
     final value = sheet.rows.map((row) => row[at]).where((value) => value != '').firstOrNull;
     return switch (value) {
-      null => 'Empty in every line',
-      final num number => 'Such as ${numberWords(number)}',
-      final words => 'Such as $words',
+      null => tr('Empty in every line'),
+      final num number => tr('Such as {number}', {'number': numberWords(number)}),
+      final words => tr('Such as {words}', {'words': words}),
     };
   }
 
@@ -145,7 +146,7 @@ class NoTagLine extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(Look.boxSide, 10, Look.boxSide, 6),
       child: Text(
-        'Without the tag nobody can see which animal a line is about.',
+        tr('Without the tag nobody can see which animal a line is about.'),
         style: Look.strong.copyWith(color: Look.warning),
       ),
     );
@@ -172,11 +173,15 @@ class _InFile extends StatelessWidget {
     one,
     example: example,
     buttons: [
-      WordButton('Rename', label: 'Rename ${one.heading}', onPressed: onRename),
-      _arrow(Icons.keyboard_arrow_up, 'Move ${one.heading} up', onUp),
-      _arrow(Icons.keyboard_arrow_down, 'Move ${one.heading} down', onDown),
+      WordButton(tr('Rename'), label: tr('Rename {heading}', {'heading': one.heading}), onPressed: onRename),
+      _arrow(Icons.keyboard_arrow_up, tr('Move {heading} up', {'heading': one.heading}), onUp),
+      _arrow(Icons.keyboard_arrow_down, tr('Move {heading} down', {'heading': one.heading}), onDown),
       if (onLeaveOut != null)
-        WordButton('Leave out', label: 'Leave ${one.heading} out', onPressed: onLeaveOut!),
+        WordButton(
+          tr('Leave out'),
+          label: tr('Leave {heading} out', {'heading': one.heading}),
+          onPressed: onLeaveOut!,
+        ),
     ],
   );
 
@@ -212,7 +217,7 @@ class _Line extends StatelessWidget {
       children: [
         Text(one.heading, style: Look.strong),
         Text(
-          renamed ? 'Was ${one.column.heading}' : example,
+          renamed ? tr('Was {heading}', {'heading': one.column.heading}) : example,
           style: Look.small,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,

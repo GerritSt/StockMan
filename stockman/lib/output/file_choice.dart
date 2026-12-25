@@ -13,10 +13,10 @@ class FileChoice {
   /// Everything in it, as StockMan makes it.
   static const whole = FileChoice._({});
 
-  /// By the name of the sheet.
+  /// By the ID of the sheet.
   final Map<String, _SheetChoice> _sheets;
 
-  _SheetChoice _of(FileSheet sheet) => _sheets[sheet.name] ?? const _SheetChoice();
+  _SheetChoice _of(FileSheet sheet) => _sheets[sheet.id] ?? const _SheetChoice();
 
   bool hasSheet(FileSheet sheet) => !_of(sheet).out;
 
@@ -70,6 +70,7 @@ class FileChoice {
     final columns = columnsOf(sheet).where((one) => one.isIn).toList();
     final places = [for (final one in columns) sheet.columns.indexOf(one.column)];
     return FileSheet(
+      id: sheet.id,
       name: sheet.name,
       says: sheet.says,
       columns: [for (final one in columns) FileColumn(one.column.id, one.heading)],
@@ -106,7 +107,7 @@ class FileChoice {
     return _with(sheet, _of(sheet).but(order: [for (final one in columns) one.column.id]));
   }
 
-  FileChoice _with(FileSheet sheet, _SheetChoice choice) => FileChoice._({..._sheets, sheet.name: choice});
+  FileChoice _with(FileSheet sheet, _SheetChoice choice) => FileChoice._({..._sheets, sheet.id: choice});
 
   /// How the phone keeps it. The words in here stay as they are.
   Map<String, Object?> toData() => {

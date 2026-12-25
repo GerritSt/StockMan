@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/cattle.dart';
 import '../../farm/jobs/job.dart';
 import '../../farm/sessions.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/ear_tag.dart';
 import '../look/look.dart';
@@ -52,7 +53,10 @@ class FoundInSession extends StatelessWidget {
         if (here.isEmpty)
           Padding(
             padding: const EdgeInsets.all(20),
-            child: Text('$typed is not in this session', style: Look.plain.copyWith(color: Look.quiet)),
+            child: Text(
+              tr('{typed} is not in this session', {'typed': typed}),
+              style: Look.plain.copyWith(color: Look.quiet),
+            ),
           )
         else ...[
           SlidingColumns(
@@ -73,16 +77,20 @@ class FoundInSession extends StatelessWidget {
           ),
         ],
         if (others.isNotEmpty && onAdd != null) ...[
-          const PartHeading('In other groups'),
+          PartHeading(tr('In other groups')),
           for (final animal in others)
             ListTile(
               leading: EarTag(tag: animal.tag, colour: animal.colour),
               title: Text(kindOf(animal)),
               subtitle: switch (farm.foundBy(animal, typed)) {
-                final was? => Text('Was $was'),
+                final was? => Text(tr('Was {was}', {'was': was})),
                 null => null,
               },
-              trailing: WordButton('Add', label: 'Add ${tagWords(animal)}', onPressed: () => onAdd!(animal)),
+              trailing: WordButton(
+                tr('Add'),
+                label: tr('Add {tag}', {'tag': tagWords(animal)}),
+                onPressed: () => onAdd!(animal),
+              ),
               onTap: () => onAdd!(animal),
             ),
         ],
@@ -90,7 +98,7 @@ class FoundInSession extends StatelessWidget {
           Align(
             alignment: Alignment.centerLeft,
             child: WordButton(
-              'Add $typed as a new animal',
+              tr('Add {typed} as a new animal', {'typed': typed}),
               sign: Icons.add,
               onPressed: () => onAddNew!(typed),
             ),
@@ -103,25 +111,25 @@ class FoundInSession extends StatelessWidget {
 /// Asks whether an animal of another group joins the session today. Gives true when it did.
 Future<bool?> askToAdd(BuildContext context, String sessionId, Animal animal) => showSheet(
   context,
-  title: 'Add ${tagWords(animal)} to this session?',
+  title: tr('Add {tag} to this session?', {'tag': tagWords(animal)}),
   builder: (sheet) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Text(
         animal.isMissing
-            ? 'It is marked as missing. This marks it as found, and it stays in its own group.'
-            : 'It stays in its own group.',
+            ? tr('It is marked as missing. This marks it as found, and it stays in its own group.')
+            : tr('It stays in its own group.'),
         style: Look.plain,
       ),
       const SizedBox(height: 12),
       SaveButton(
-        'Add ${tagWords(animal)}',
+        tr('Add {tag}', {'tag': tagWords(animal)}),
         onSave: () async {
           await FarmScope.of(context).book.addToSession(sessionId, animal.id);
           if (sheet.mounted) Navigator.of(sheet).pop(true);
         },
       ),
-      TextButton(onPressed: () => Navigator.of(sheet).pop(), child: const Text('Not now')),
+      TextButton(onPressed: () => Navigator.of(sheet).pop(), child: Text(tr('Not now'))),
     ],
   ),
 );

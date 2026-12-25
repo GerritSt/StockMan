@@ -1,15 +1,18 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/people.dart';
+import 'package:stockman/words/words.dart';
 
+import '../afrikaans.dart';
 import '../day_steps.dart';
 import '../pictures.dart';
 import 'people/two_phones.dart';
 import 'start/open_app.dart' show phones;
 
-/// Opens every page as farmer, foreman and worker, on a normal and a very small phone. A test of Flutter
-/// fails by itself when something doesn't fit.
+/// Opens every page as farmer, foreman and worker, on a normal and a very small phone, in both languages. A test
+/// of Flutter fails by itself when something doesn't fit.
 void main() {
   setUpAll(loadFonts);
+  tearDown(() => language = Language.english);
 
   /// The way to each page: what to tap, one after another. Each way starts on the page with the buttons.
   const forEveryone = {
@@ -65,29 +68,36 @@ void main() {
     'invite': ['Work', '(Your profile)', 'People', 'Invite someone'],
   };
 
-  for (final profile in Profile.values) {
+  for (final (spoken, profile) in [
+    for (final spoken in Language.values)
+      for (final profile in Profile.values) (spoken, profile),
+  ]) {
     for (final (width, height, text) in phones) {
-      testWidgets('every page of a ${profile.name} fits, $width by $height with letters $text', (
-        tester,
-      ) async {
-        onPhone(tester, width: width, height: height, text: text);
-        final (_, ben) = await farmOfTwo(tester, profile: profile);
-        ben.service.noSignal = true;
-        final ways = {
-          ...forEveryone,
-          if (profile != Profile.worker) ...forWhoChangesTheHerd,
-          if (profile == Profile.farmer) ...forFarmers,
-        };
-        for (final MapEntry(key: name, value: way) in ways.entries) {
-          await ben.pickUp(tester);
-          for (final step in way) {
-            final sign = step.startsWith('(') ? step.substring(1, step.length - 1) : null;
-            await tapOn(tester, sign == null ? step : find.byTooltip(sign));
+      testWidgets(
+        'every page of a ${profile.name} fits in ${spoken.title}, $width by $height with letters $text',
+        (tester) async {
+          onPhone(tester, width: width, height: height, text: text);
+          final (_, ben) = await farmOfTwo(tester, profile: profile);
+          ben.service.noSignal = true;
+          language = spoken;
+          final ways = {
+            ...forEveryone,
+            if (profile != Profile.worker) ...forWhoChangesTheHerd,
+            if (profile == Profile.farmer) ...forFarmers,
+          };
+          for (final MapEntry(key: name, value: way) in ways.entries) {
+            await ben.pickUp(tester);
+            for (final step in way) {
+              final sign = step.startsWith('(') ? step.substring(1, step.length - 1) : null;
+              await tapOn(tester, sign == null ? inThisLanguage(step) : find.byTooltip(inThisLanguage(sign)));
+            }
+            expect(tester.takeException(), isNull, reason: name);
+            expect(leftInEnglish(tester), isEmpty, reason: name);
+            final picture = 'every-page-${profile.name}-$name-${width.round()}-$text';
+            await savePicture(tester, spoken == Language.english ? picture : 'afrikaans/$picture');
           }
-          expect(tester.takeException(), isNull, reason: name);
-          await savePicture(tester, 'every-page-${profile.name}-$name-${width.round()}-$text');
-        }
-      });
+        },
+      );
     }
   }
 

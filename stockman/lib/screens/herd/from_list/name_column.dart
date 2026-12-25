@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../../../farm/list/list_table.dart';
 import '../../../farm/list/reading_plan.dart';
 import '../../../farm/list/weight_check.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/choices.dart';
 import '../../look/look.dart';
@@ -17,7 +18,9 @@ import 'weight_questions.dart';
 /// Everything that a column can be, to pick from.
 Future<void> openNameColumn(BuildContext context, ListDraft draft, ListColumn column) => showSheet(
   context,
-  title: column.heading.isEmpty ? 'What is this column?' : 'What is ${headingWords(column)}?',
+  title: column.heading.isEmpty
+      ? tr('What is this column?')
+      : tr('What is {heading}?', {'heading': headingWords(column)}),
   builder: (sheet) {
     void pick(ColumnUse use) {
       draft.setUse(column, use);
@@ -44,7 +47,9 @@ Future<void> openNameColumn(BuildContext context, ListDraft draft, ListColumn co
           small: {
             for (final field in ListField.values)
               if (draft.holds(field, except: column) case final other?)
-                ColumnUse(field): 'Now ${other.heading.isEmpty ? 'another one' : other.heading}',
+                ColumnUse(field): other.heading.isEmpty
+                    ? tr('Now another one')
+                    : tr('Now {heading}', {'heading': other.heading}),
           },
           inRow: 2,
           picked: now,
@@ -56,10 +61,14 @@ Future<void> openNameColumn(BuildContext context, ListDraft draft, ListColumn co
             Navigator.of(sheet).pop();
             openOwnName(context, draft, column);
           },
-          child: Text(now?.ownName == null ? 'My own name' : 'My own name: ${now!.ownName}'),
+          child: Text(
+            now?.ownName == null
+                ? tr('My own name')
+                : tr('My own name: {ownName}', {'ownName': now!.ownName}),
+          ),
         ),
         const SizedBox(height: 4),
-        TextButton(onPressed: () => Navigator.of(sheet).pop(), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.of(sheet).pop(), child: Text(tr('Cancel'))),
       ],
     );
   },
@@ -77,9 +86,13 @@ class _WeighedOn extends StatelessWidget {
     final day = draft.dayOfColumn(column, FarmScope.of(context).book.today);
     return Row(
       children: [
-        Expanded(child: Text(day == null ? 'No day for the whole column' : 'Weighed on ${bornWords(day)}')),
+        Expanded(
+          child: Text(
+            day == null ? tr('No day for the whole column') : tr('Weighed on {day}', {'day': bornWords(day)}),
+          ),
+        ),
         WordButton(
-          day == null ? 'Pick a day' : 'Another day',
+          day == null ? tr('Pick a day') : tr('Another day'),
           onPressed: () async {
             final sheet = Navigator.of(context);
             final picked = await pickWeighDay(
@@ -100,7 +113,7 @@ class _WeighedOn extends StatelessWidget {
 
 /// Lets the farmer name a column that StockMan has no place for. It then stands on the animal under that name.
 Future<void> openOwnName(BuildContext context, ListDraft draft, ListColumn column) =>
-    showSheet(context, title: 'Your own name', builder: (_) => _OwnName(draft, column));
+    showSheet(context, title: tr('Your own name'), builder: (_) => _OwnName(draft, column));
 
 class _OwnName extends StatefulWidget {
   const _OwnName(this.draft, this.column);
@@ -142,20 +155,20 @@ class _OwnNameState extends State<_OwnName> {
         ),
         const SizedBox(height: 10),
         Semantics(
-          label: 'Name of this column',
+          label: tr('Name of this column'),
           child: TextField(
             controller: _typed,
             autofocus: true,
             textCapitalization: TextCapitalization.sentences,
             inputFormatters: [LengthLimitingTextInputFormatter(24)],
             style: Look.plain.copyWith(fontSize: 18),
-            decoration: const InputDecoration(hintText: 'Such as Dipped'),
+            decoration: InputDecoration(hintText: tr('Such as Dipped')),
           ),
         ),
         const SizedBox(height: 10),
-        FilledButton(onPressed: _typed.text.trim().isEmpty ? null : _use, child: const Text('Use this name')),
+        FilledButton(onPressed: _typed.text.trim().isEmpty ? null : _use, child: Text(tr('Use this name'))),
         const SizedBox(height: 4),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Cancel'))),
       ],
     ),
   );

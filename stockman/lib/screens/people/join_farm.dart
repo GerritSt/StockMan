@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../../farm/cattle.dart';
 import '../../farm/farm.dart';
 import '../../farm/people.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
@@ -34,8 +35,8 @@ class _JoinPageState extends State<_JoinPage> {
 
   String? get _missing {
     final left = 8 - _code.text.replaceAll(' ', '').length;
-    if (left == 8) return 'Type the code';
-    if (left > 0) return left == 1 ? '1 more digit' : '$left more digits';
+    if (left == 8) return tr('Type the code');
+    if (left > 0) return left == 1 ? tr('1 more digit') : tr('{left} more digits', {'left': left});
     return null;
   }
 
@@ -61,15 +62,15 @@ class _JoinPageState extends State<_JoinPage> {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: _code,
     builder: (context, _) => FormPage(
-      title: 'Join a farm',
-      button: 'Join the farm',
+      title: tr('Join a farm'),
+      button: tr('Join the farm'),
       missing: _missing,
       onDone: _join,
       fields: [
-        ExcludeSemantics(child: Text('Code', style: Look.strong.copyWith(fontSize: 15))),
+        ExcludeSemantics(child: Text(tr('Code'), style: Look.strong.copyWith(fontSize: 15))),
         const SizedBox(height: 5),
         Semantics(
-          label: 'Code',
+          label: tr('Code'),
           child: TextField(
             controller: _code,
             autofocus: true,
@@ -106,14 +107,14 @@ class _FourAndFour extends TextInputFormatter {
 /// Says which farm it is, before it opens. Closing this opens the farm too.
 Future<void> _showFarm(BuildContext context, Farm farm, Profile profile) => showSheet(
   context,
-  title: 'You are on ${farm.farmName}',
+  title: tr('You are on {farmName}', {'farmName': farm.farmName}),
   builder: (context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       for (final (what, value) in [
-        ('You are the', profileWords(profile)),
-        ('People', '${farm.people.length}'),
-        ('Cattle', '${farm.cattle.length}'),
+        (tr('You are the'), profileWords(profile)),
+        (tr('People'), '${farm.people.length}'),
+        (tr('Cattle'), '${farm.cattle.length}'),
       ])
         Container(
           padding: const EdgeInsets.symmetric(vertical: 10),
@@ -128,7 +129,7 @@ Future<void> _showFarm(BuildContext context, Farm farm, Profile profile) => show
           ),
         ),
       const SizedBox(height: 10),
-      FilledButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Open the farm')),
+      FilledButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Open the farm'))),
     ],
   ),
 );

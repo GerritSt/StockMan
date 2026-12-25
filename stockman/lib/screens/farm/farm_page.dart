@@ -4,6 +4,7 @@ import '../../farm/cattle.dart';
 import '../../farm/farm.dart';
 import '../../farm/groups.dart';
 import '../../farm/people.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../herd/herd_page.dart';
 import '../look/choices.dart';
@@ -32,7 +33,7 @@ class FarmPage extends StatelessWidget {
         actions: [
           const FindTagButton(),
           IconButton(
-            tooltip: 'Your profile',
+            tooltip: tr('Your profile'),
             icon: PersonSign(farm.personName(scope.book.me.person)),
             onPressed: () => openProfile(context),
           ),
@@ -58,7 +59,7 @@ class FarmPage extends StatelessWidget {
   }
 
   static String _count(Farm farm) => [
-    farm.cattle.isEmpty ? 'No cattle yet' : cattleWords(farm.cattle.length),
+    farm.cattle.isEmpty ? tr('No cattle yet') : cattleWords(farm.cattle.length),
     if (farm.groups.isNotEmpty) groupWords(farm.groups.length),
   ].join(', ');
 }
@@ -72,7 +73,7 @@ class _SampleStrip extends StatelessWidget {
     alignment: Alignment.center,
     padding: const EdgeInsets.symmetric(horizontal: Look.side, vertical: 9),
     child: Text(
-      'Sample farm, nothing here is real',
+      tr('Sample farm, nothing here is real'),
       textAlign: TextAlign.center,
       style: Look.strong.copyWith(fontSize: 15.5, color: Look.main),
     ),
@@ -85,12 +86,12 @@ class _Kinds extends StatelessWidget {
 
   final List<Animal> cattle;
 
-  static const _names = {
-    'cow': 'Cows',
-    'heifer': 'Heifers',
-    'bull': 'Bulls',
-    'steer': 'Steers',
-    'calf': 'Calves',
+  static Map<String, String> get _names => {
+    'cow': tr('Cows'),
+    'heifer': tr('Heifers'),
+    'bull': tr('Bulls'),
+    'steer': tr('Steers'),
+    'calf': tr('Calves'),
   };
 
   @override
@@ -124,7 +125,7 @@ class _Groups extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      const PartHeading('Groups and camps'),
+      PartHeading(tr('Groups and camps')),
       Padding(
         padding: const EdgeInsets.fromLTRB(Look.boxSide, 12, Look.boxSide, 0),
         child: BoxGrid(

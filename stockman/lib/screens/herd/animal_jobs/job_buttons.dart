@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../farm/cattle.dart';
 import '../../../farm/people.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/choices.dart';
 import '../../look/ear_tag.dart';
@@ -83,13 +84,13 @@ class JobButtons extends StatelessWidget {
 
 /// The words on the button of a job.
 String jobButtonWords(AnimalJob job, Animal animal) => switch (job) {
-  AnimalJob.treat => 'Treat',
-  AnimalJob.newTag => animal.tag.isEmpty ? 'First tag' : 'New tag',
-  AnimalJob.changeGroup => animal.group == null ? 'Put in a group' : 'Change group',
-  AnimalJob.remind => 'Remind me',
-  AnimalJob.birth => 'Birth',
-  AnimalJob.sell => 'Sell',
-  AnimalJob.missing => 'Missing',
-  AnimalJob.death => 'Death',
-  AnimalJob.check => 'Check',
+  AnimalJob.treat => tr('Treat'),
+  AnimalJob.newTag => animal.tag.isEmpty ? tr('First tag') : tr('New tag'),
+  AnimalJob.changeGroup => animal.group == null ? tr('Put in a group') : tr('Change group'),
+  AnimalJob.remind => tr('Remind me'),
+  AnimalJob.birth => tr('Birth'),
+  AnimalJob.sell => tr('Sell'),
+  AnimalJob.missing => tr('Missing'),
+  AnimalJob.death => tr('Death'),
+  AnimalJob.check => tr('Check'),
 };

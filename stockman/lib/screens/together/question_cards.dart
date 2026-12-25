@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../farm/people.dart';
 import '../../farm/questions.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/word_button.dart';
 import '../words/question_words.dart';
@@ -50,7 +51,7 @@ class QuestionRow extends StatelessWidget {
       leading: SizedBox(width: inSheet ? 30 : 50, child: const Icon(Icons.sync_alt)),
       title: Text(questionWords(farm, question)),
       subtitle: Text(whoAsks(farm, question)),
-      trailing: button ? WordButton('Answer', onPressed: open) : const Icon(Icons.chevron_right),
+      trailing: button ? WordButton(tr('Answer'), onPressed: open) : const Icon(Icons.chevron_right),
       onTap: open,
     );
   }

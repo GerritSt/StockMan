@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/sessions.dart';
+import '../../words/words.dart';
 import '../look/look.dart';
 import '../look/word_button.dart';
 
@@ -42,7 +43,7 @@ class LastDone extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Text(
-              'Change',
+              tr('Change'),
               style: Look.strong.copyWith(
                 color: Colors.white,
                 decoration: TextDecoration.underline,
@@ -58,12 +59,14 @@ class LastDone extends StatelessWidget {
   String _outcome() {
     final jobs = session.jobsOf(animal).length;
     final skipped = session.jobsOf(animal).where((job) => session.result(animal, job) == null).length;
-    if (skipped == jobs) return 'skipped';
-    if (skipped > 0) return '${jobs - skipped} done, $skipped skipped';
+    if (skipped == jobs) return tr('skipped');
+    if (skipped > 0) {
+      return tr('{done} done, {skipped} skipped', {'done': jobs - skipped, 'skipped': skipped});
+    }
     return switch (jobs) {
-      1 => 'done',
-      2 => 'both jobs done',
-      _ => 'all $jobs jobs done',
+      1 => tr('done'),
+      2 => tr('both jobs done'),
+      _ => tr('all {jobs} jobs done', {'jobs': jobs}),
     };
   }
 }
@@ -91,13 +94,13 @@ class SessionProgress extends StatelessWidget {
                   TextSpan(
                     children: [
                       TextSpan(text: '$done', style: Look.heading),
-                      TextSpan(text: ' of $all done'),
+                      TextSpan(text: tr(' of {all} done', {'all': all})),
                     ],
                   ),
                   style: Look.plain,
                 ),
               ),
-              if (onFinish != null) WordButton('Finish session', onPressed: onFinish),
+              if (onFinish != null) WordButton(tr('Finish session'), onPressed: onFinish),
             ],
           ),
         ),

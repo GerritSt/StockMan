@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../words/words.dart';
 import '../words/problem_words.dart';
 import 'look.dart';
 
@@ -20,11 +21,11 @@ void showUndo(ScaffoldMessengerState messenger, String words, Future<void> Funct
   say(
     words,
     action: SnackBarAction(
-      label: 'Undo',
+      label: tr('Undo'),
       onPressed: () async {
         try {
           await undo();
-          say('Undone');
+          say(tr('Undone'));
         } catch (problem) {
           say(problemWords(problem));
         }
@@ -57,7 +58,7 @@ class SavedBar extends StatelessWidget {
             TextButton(
               onPressed: onUndo,
               style: TextButton.styleFrom(foregroundColor: const Color(0xFFC5DBA4)),
-              child: const Text('Undo'),
+              child: Text(tr('Undo')),
             ),
           ],
         ),

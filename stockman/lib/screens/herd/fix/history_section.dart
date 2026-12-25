@@ -4,6 +4,7 @@ import '../../../farm/cattle.dart';
 import '../../../farm/jobs/all_jobs.dart';
 import '../../../farm/record.dart';
 import '../../../farm/undo.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/fix_line.dart';
 import '../../look/look.dart';
@@ -61,8 +62,8 @@ class _HistorySectionState extends State<HistorySection> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         FixHeading(
-          'History',
-          button: 'Fix history',
+          tr('History'),
+          button: tr('Fix history'),
           fixing: _fixing,
           hints: _hints,
           onTap: events.any(_canFix)
@@ -133,8 +134,8 @@ class _HistorySectionState extends State<HistorySection> {
             ),
             if (open || _fixing && canFix)
               WordButton(
-                open ? 'Close' : 'Wrong',
-                label: '${open ? 'Close' : 'Wrong'}, ${event.title}',
+                open ? tr('Close') : tr('Wrong'),
+                label: '${open ? tr('Close') : tr('Wrong')}, ${event.title}',
                 onPressed: () => _toggle(id),
               ),
           ],

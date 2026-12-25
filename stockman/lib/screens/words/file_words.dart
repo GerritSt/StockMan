@@ -1,6 +1,7 @@
 import '../../farm/record.dart';
 import '../../output/farm_file.dart';
 import '../../output/file_choice.dart';
+import '../../words/words.dart';
 import 'day_words.dart';
 
 /// Such as "Sample Farm, 25 Dec 2026". A farm can have a sign in its name that a file can't have.
@@ -17,9 +18,10 @@ String fileSays(FileChoice choice, List<FileSheet> sheets) {
   ];
   final leftOut = [for (final sheet in inIt) ...choice.columnsOf(sheet).where((one) => !one.isIn)].length;
   return [
-    inIt.length == 1 ? '1 sheet' : '${inIt.length} sheets',
-    if (gone.isNotEmpty) 'without ${gone.join(' and ')}',
-    if (leftOut > 0) leftOut == 1 ? '1 column left out' : '$leftOut columns left out',
-    if (gone.isEmpty && leftOut == 0) 'with everything in it',
+    inIt.length == 1 ? tr('1 sheet') : tr('{n} sheets', {'n': inIt.length}),
+    if (gone.isNotEmpty) tr('without {gone}', {'gone': listWords(gone)}),
+    if (leftOut > 0)
+      leftOut == 1 ? tr('1 column left out') : tr('{leftOut} columns left out', {'leftOut': leftOut}),
+    if (gone.isEmpty && leftOut == 0) tr('with everything in it'),
   ].join(', ');
 }

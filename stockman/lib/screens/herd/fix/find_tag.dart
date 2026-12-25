@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../farm/cattle.dart';
+import '../../../words/words.dart';
 import '../../look/choices.dart';
 import '../../look/ear_tag.dart';
 import '../../look/look.dart';
@@ -52,11 +53,11 @@ class _FindTagState extends State<FindTag> {
         autocorrect: false,
         textCapitalization: TextCapitalization.characters,
         onChanged: (_) => setState(() {}),
-        decoration: const InputDecoration(isDense: true, hintText: 'Type the tag'),
+        decoration: InputDecoration(isDense: true, hintText: tr('Type the tag')),
       ),
       const SizedBox(height: 8),
       if (_found.isEmpty)
-        Text('Nothing here with this tag', style: Look.small)
+        Text(tr('Nothing here with this tag'), style: Look.small)
       else
         BoxGrid(inRow: 3, children: [for (final animal in _found) _box(animal)]),
     ],

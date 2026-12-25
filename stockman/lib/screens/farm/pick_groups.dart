@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/farm.dart';
 import '../../farm/groups.dart';
 import '../../farm/people.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../look/look.dart';
@@ -12,7 +13,7 @@ import 'new_group.dart';
 
 /// The camp of every group, for the small line under its name. It stands there wherever a group is picked.
 Map<String, String> campsUnder(Farm farm) => {
-  for (final group in farm.groups) group.id: group.camp == null ? 'No camp' : campNow(farm, group),
+  for (final group in farm.groups) group.id: group.camp == null ? tr('No camp') : campNow(farm, group),
 };
 
 /// All groups of the farm with their camps, to pick one or several from.
@@ -57,9 +58,9 @@ class _NoGroups extends StatelessWidget {
     spacing: 12,
     crossAxisAlignment: WrapCrossAlignment.center,
     children: [
-      Text('No groups yet', style: Look.plain.copyWith(color: Look.quiet)),
+      Text(tr('No groups yet'), style: Look.plain.copyWith(color: Look.quiet)),
       if (FarmScope.of(context).can(Act.changeHerd))
-        OutlinedButton(onPressed: () => _make(context), child: const Text('New group')),
+        OutlinedButton(onPressed: () => _make(context), child: Text(tr('New group'))),
     ],
   );
 }

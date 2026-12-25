@@ -4,6 +4,7 @@ import '../../farm/cattle.dart';
 import '../../farm/farm.dart';
 import '../../farm/farm_book.dart';
 import '../../farm/groups.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/ear_tag.dart';
 import '../look/look.dart';
@@ -158,10 +159,10 @@ class TagRowTile extends StatelessWidget {
   }
 
   String _note(Farm farm) {
-    if (!row.isSaved) return 'Saving';
-    if (row.tagBefore != null) return 'Changed from ${row.tagBefore}';
+    if (!row.isSaved) return tr('Saving');
+    if (row.tagBefore != null) return tr('Changed from {tagBefore}', {'tagBefore': row.tagBefore});
     final group = row.group == null ? '' : groupTitle(farm.group(row.group!)?.name ?? '');
-    if (!row.isNew) return 'Now in $group';
-    return group.isEmpty ? 'Added' : 'Added to $group';
+    if (!row.isNew) return tr('Now in {group}', {'group': group});
+    return group.isEmpty ? tr('Added') : tr('Added to {group}', {'group': group});
   }
 }

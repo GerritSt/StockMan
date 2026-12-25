@@ -7,6 +7,7 @@ import '../../farm/jobs/dose.dart';
 import '../../farm/medicine.dart';
 import '../../farm/problems.dart';
 import '../../farm/sessions.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/ear_tag.dart';
 import '../look/last_look.dart' show quickTapRest;
@@ -29,7 +30,7 @@ Future<void> openDose(
   required Job job,
 }) => showSheet(
   context,
-  title: '${jobResult(job.id)} given to ${tagWords(animal)}?',
+  title: tr('{job} given to {tag}?', {'job': jobResult(job.id), 'tag': tagWords(animal)}),
   builder: (_) => _DoseSheet(sessionId, animal, job),
 );
 
@@ -124,12 +125,12 @@ class _DoseSheetState extends State<_DoseSheet> {
             product,
             byWeight || dose == null ? bottle.name : '${bottle.name}, ${_together(mlWords(dose))}',
           ),
-          if (byWeight) _Row('Dose', doseWords(bottle.label)),
-          _Row('Batch', bottle.batch),
-          _Row('Expires', monthWords(bottle.expires)),
+          if (byWeight) _Row(tr('Dose'), doseWords(bottle.label)),
+          _Row(tr('Batch'), bottle.batch),
+          _Row(tr('Expires'), monthWords(bottle.expires)),
           if (bottle.label.noSlaughter > 0)
             _Row(
-              'No slaughter',
+              tr('No slaughter'),
               lastDayWords(scope.book.today.plus(bottle.label.noSlaughter), today: scope.book.today),
             ),
           const SizedBox(height: 10),
@@ -142,16 +143,16 @@ class _DoseSheetState extends State<_DoseSheet> {
             onPressed: _resting || byWeight && given == null ? null : () => _save(bottle, given),
             child: Text(
               _saved
-                  ? 'Saved'
+                  ? tr('Saved')
                   : byWeight && given == null
-                  ? 'Fill in the dose'
-                  : 'Yes, ${product.toLowerCase()} given',
+                  ? tr('Fill in the dose')
+                  : tr('Yes, {product} given', {'product': product.toLowerCase()}),
             ),
           ),
           const SizedBox(height: 4),
           TextButton(
             onPressed: _resting ? null : () => Navigator.of(context).pop(),
-            child: const Text('Not yet'),
+            child: Text(tr('Not yet')),
           ),
         ],
       ),
@@ -168,7 +169,7 @@ class _DoseSheetState extends State<_DoseSheet> {
       // The worked out dose and the buttons below it stay above the keyboard.
       scrollPadding: const EdgeInsets.fromLTRB(20, 20, 20, 190),
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
-      decoration: const InputDecoration(labelText: 'Dose given', suffixText: 'ml'),
+      decoration: InputDecoration(labelText: tr('Dose given'), suffixText: 'ml'),
       onChanged: (_) => setState(() => _problem = null),
     ),
     if (worked != null)
@@ -180,7 +181,7 @@ class _DoseSheetState extends State<_DoseSheet> {
       Align(
         alignment: Alignment.centerLeft,
         child: WordButton(
-          'Use ${mlWords(dose)}',
+          tr('Use {ml}', {'ml': mlWords(dose)}),
           onPressed: () => setState(() => _ml.text = numberWords(dose / 1000)),
         ),
       ),

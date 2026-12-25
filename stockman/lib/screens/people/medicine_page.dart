@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../farm/farm.dart';
 import '../../farm/medicine.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/header.dart';
 import '../look/look.dart';
@@ -26,7 +27,7 @@ class _MedicinePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final medicine = medicineOf(FarmScope.of(context).farm);
     return Scaffold(
-      appBar: const FarmHeader('Medicine'),
+      appBar: FarmHeader(tr('Medicine')),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 20),
         children: [
@@ -34,7 +35,7 @@ class _MedicinePage extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(Look.side, 20, Look.side, 8),
               child: Text(
-                'What you use is kept here, so you type it only once.',
+                tr('What you use is kept here, so you type it only once.'),
                 style: Look.plain.copyWith(color: Look.quiet),
               ),
             ),
@@ -54,7 +55,7 @@ class _MedicinePage extends StatelessWidget {
             const DoubleLine(),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: Look.boxSide, vertical: 9),
-              child: FilledButton(onPressed: () => openProduct(context), child: const Text('Add a product')),
+              child: FilledButton(onPressed: () => openProduct(context), child: Text(tr('Add a product'))),
             ),
           ],
         ),

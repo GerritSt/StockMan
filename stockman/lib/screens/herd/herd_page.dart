@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/cattle.dart';
 import '../../farm/groups.dart';
 import '../../farm/people.dart';
+import '../../words/words.dart';
 import '../farm/group_page.dart';
 import '../farm_scope.dart';
 import '../look/header.dart';
@@ -31,7 +32,7 @@ class FindTagButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => IconButton(
-    tooltip: 'Find a tag number',
+    tooltip: tr('Find a tag number'),
     icon: const Icon(Icons.search),
     onPressed: () => openFindTag(context),
   );
@@ -73,12 +74,12 @@ class _HerdPageState extends State<HerdPage> {
     final mayChange = FarmScope.of(context).can(Act.changeHerd);
     return Scaffold(
       appBar: FarmHeader(
-        'Herd',
+        tr('Herd'),
         actions: [
           const FindTagButton(),
           if (mayChange)
             IconButton(
-              tooltip: 'Groups and camps',
+              tooltip: tr('Groups and camps'),
               icon: const Icon(Icons.more_vert),
               onPressed: () => _openGroupsAndCamps(context),
             ),
@@ -107,7 +108,7 @@ class _HerdPageState extends State<HerdPage> {
                 child: HerdHeadings(sortedBy: _view.column, turned: _view.turned, onSort: _view.sortBy),
               ),
               if (cattle.isEmpty)
-                const SliverToBoxAdapter(child: _Nothing('No cattle here'))
+                SliverToBoxAdapter(child: _Nothing(tr('No cattle here')))
               else
                 SliverList.builder(
                   itemCount: cattle.length,
@@ -122,10 +123,11 @@ class _HerdPageState extends State<HerdPage> {
     );
   }
 
-  Future<void> _openGroupsAndCamps(BuildContext context) => openWays(context, 'Groups and camps', [
-    ('New group', Icons.grid_view, openNewGroup),
-    ('New camp', Icons.place_outlined, openNewCamp),
-    if (FarmScope.of(context).farm.camps.isNotEmpty) ('Change a camp', Icons.edit_outlined, openChangeCamp),
+  Future<void> _openGroupsAndCamps(BuildContext context) => openWays(context, tr('Groups and camps'), [
+    (tr('New group'), Icons.grid_view, openNewGroup),
+    (tr('New camp'), Icons.place_outlined, openNewCamp),
+    if (FarmScope.of(context).farm.camps.isNotEmpty)
+      (tr('Change a camp'), Icons.edit_outlined, openChangeCamp),
   ]);
 }
 
@@ -157,7 +159,7 @@ class _FindTagPageState extends State<FindTagPage> {
           final typed = _typed.text.trim();
           // A keyboard starts with small letters, and b-04 must find B-04.
           final found = {...farm.find(typed), ...farm.find(typed.toUpperCase())}.toList();
-          if (found.isEmpty) return _Nothing('No $typed here');
+          if (found.isEmpty) return _Nothing(tr('No {typed} here', {'typed': typed}));
           return ListView.builder(
             itemCount: found.length,
             itemBuilder: (context, index) => HerdRow(
@@ -189,12 +191,12 @@ class AddCattleButton extends StatelessWidget {
 
   final ScrollController scroll;
 
-  Future<void> _askHow(BuildContext context) => openWays(context, 'Add cattle', [
-    for (final (name, sign, open) in const [
-      ('Type the tags', Icons.keyboard_outlined, openAddCattle),
-      ('From an Excel list', Icons.table_chart_outlined, openChooseFile),
-      ('Born here', Icons.add_circle_outline, openBirth),
-      ('Bought', Icons.download_outlined, openBuy),
+  Future<void> _askHow(BuildContext context) => openWays(context, tr('Add cattle'), [
+    for (final (name, sign, open) in [
+      (tr('Type the tags'), Icons.keyboard_outlined, openAddCattle),
+      (tr('From an Excel list'), Icons.table_chart_outlined, openChooseFile),
+      (tr('Born here'), Icons.add_circle_outline, openBirth),
+      (tr('Bought'), Icons.download_outlined, openBuy),
     ])
       (name, sign, (context) => _thenToTop(context, open)),
   ]);
@@ -212,7 +214,7 @@ class AddCattleButton extends StatelessWidget {
       : SizedBox.square(
           dimension: 52,
           child: FloatingActionButton(
-            tooltip: 'Add cattle',
+            tooltip: tr('Add cattle'),
             heroTag: null,
             onPressed: () => _askHow(context),
             child: const Icon(Icons.add, size: 26),
@@ -229,8 +231,8 @@ class _Count extends StatelessWidget {
 
   /// 7 of 100 cattle. Those that left the herd are no part of it.
   String _ofAll(int herd) {
-    if (view.gone) return shown == 1 ? ' animal' : ' cattle';
-    return '${view.filtered ? ' of $herd' : ''} ${herd == 1 ? 'animal' : 'cattle'}';
+    if (view.gone) return ' ${shown == 1 ? tr('animal') : tr('cattle')}';
+    return '${view.filtered ? tr(' of {herd}', {'herd': herd}) : ''} ${herd == 1 ? tr('animal') : tr('cattle')}';
   }
 
   @override
@@ -270,11 +272,14 @@ class _WithoutGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListTile(
     contentPadding: const EdgeInsets.only(left: Look.side, right: 8),
-    title: Text('$cattle without a group', style: Look.heading.copyWith(fontSize: 18)),
+    title: Text(
+      tr('{cattle} without a group', {'cattle': cattle}),
+      style: Look.heading.copyWith(fontSize: 18),
+    ),
     trailing: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text('Put in a group', style: Look.strong.copyWith(color: Look.main)),
+        Text(tr('Put in a group'), style: Look.strong.copyWith(color: Look.main)),
         const SizedBox(width: 6),
         const Icon(Icons.chevron_right),
       ],

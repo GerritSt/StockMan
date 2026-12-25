@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/farm.dart';
 import '../../farm/people.dart';
 import '../../farm/sessions.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
@@ -24,7 +25,7 @@ bool _isOnlyFarmer(Farm farm, String person) =>
     farm.profileOf(person) == Profile.farmer &&
     farm.people.where((one) => farm.profileOf(one) == Profile.farmer).length == 1;
 
-const _needsFarmer = 'A farm needs a farmer. Make someone else farmer first.';
+String get _needsFarmer => tr('A farm needs a farmer. Make someone else farmer first.');
 
 class _PersonSheet extends StatefulWidget {
   const _PersonSheet(this.person);
@@ -57,19 +58,21 @@ class _PersonSheetState extends State<_PersonSheet> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         PickProfile(picked: picked, onPicked: (profile) => setState(() => _picked = profile)),
-        if (stays) const Padding(padding: EdgeInsets.only(bottom: 10), child: Text(_needsFarmer)),
+        if (stays) Padding(padding: const EdgeInsets.only(bottom: 10), child: Text(_needsFarmer)),
         SaveButton(
-          picked == now ? 'Nothing changed' : 'Make $name ${aProfile(picked)}',
-          whileBusy: 'One moment',
+          picked == now
+              ? tr('Nothing changed')
+              : tr('Make {name} {profile}', {'name': name, 'profile': aProfile(picked)}),
+          whileBusy: tr('One moment'),
           onSave: picked == now || stays ? null : () => _change(scope, picked),
         ),
         const SizedBox(height: 4),
         TextButton(
           onPressed: _takeOff,
           style: TextButton.styleFrom(foregroundColor: Look.warning),
-          child: Text('Take $name off the farm'),
+          child: Text(tr('Take {name} off the farm', {'name': name})),
         ),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Close'))),
       ],
     );
   }
@@ -80,7 +83,10 @@ Future<void> _openTakeOff(BuildContext context, String person) {
   final farm = FarmScope.of(context).farm;
   return showSheet(
     context,
-    title: 'Take ${farm.personName(person)} off ${farm.farmName}?',
+    title: tr('Take {person} off {farmName}?', {
+      'person': farm.personName(person),
+      'farmName': farm.farmName,
+    }),
     builder: (_) => _TakeOffSheet(person),
   );
 }
@@ -99,22 +105,31 @@ class _TakeOffSheet extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (onlyFarmer)
-          const Text(_needsFarmer)
+          Text(_needsFarmer)
         else ...[
           for (final session in busy)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(
-                '$name is busy with ${sessionName(farm, session)}. It stops with the ${cattleDone(session)} of '
-                '${session.animals.length} that arrived. What is only on that phone won\'t come in.',
+                tr(
+                  '{name} is busy with {session}. It stops with the {done} of {n} that arrived. What is only on that phone won\'t come in.',
+                  {
+                    'name': name,
+                    'session': sessionName(farm, session),
+                    'done': cattleDone(session),
+                    'n': session.animals.length,
+                  },
+                ),
                 style: Look.strong.copyWith(color: Look.warning),
               ),
             ),
-          Text('What $name recorded stays. The farm goes from that phone.'),
+          Text(tr('What {name} recorded stays. The farm goes from that phone.', {'name': name})),
           const SizedBox(height: 12),
           SaveButton(
-            busy.isEmpty ? 'Take $name off' : 'Take $name off anyway',
-            whileBusy: 'One moment',
+            busy.isEmpty
+                ? tr('Take {name} off', {'name': name})
+                : tr('Take {name} off anyway', {'name': name}),
+            whileBusy: tr('One moment'),
             onSave: () async {
               await changePerson(scope, person, null);
               if (context.mounted) Navigator.of(context).pop();
@@ -122,7 +137,7 @@ class _TakeOffSheet extends StatelessWidget {
           ),
         ],
         const SizedBox(height: 4),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Cancel'))),
       ],
     );
   }

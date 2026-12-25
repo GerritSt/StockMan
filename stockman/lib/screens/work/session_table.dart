@@ -4,6 +4,7 @@ import '../../farm/cattle.dart';
 import '../../farm/jobs/brand.dart';
 import '../../farm/jobs/job.dart';
 import '../../farm/sessions.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/ear_tag.dart';
 import '../look/look.dart';
@@ -73,7 +74,9 @@ class SessionTable extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.all(22),
           child: Text(
-            order.job == null ? 'Everything is done' : 'Nothing to do for ${jobInside(order.job!.id)}',
+            order.job == null
+                ? tr('Everything is done')
+                : tr('Nothing to do for {job}', {'job': jobInside(order.job!.id)}),
             textAlign: TextAlign.center,
             style: Look.plain.copyWith(color: Look.quiet),
           ),
@@ -83,7 +86,7 @@ class SessionTable extends StatelessWidget {
           alignment: Alignment.centerLeft,
           child: Padding(
             padding: const EdgeInsets.all(6),
-            child: WordButton('Add cattle', sign: Icons.add, onPressed: onAdd),
+            child: WordButton(tr('Add cattle'), sign: Icons.add, onPressed: onAdd),
           ),
         ),
     ],
@@ -105,11 +108,11 @@ class SessionColumnNames extends StatelessWidget {
     height: 52,
     tag: _tappable(
       null,
-      label: 'Tag',
+      label: tr('Tag'),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('Tag', style: Look.strong),
+          Text(tr('Tag'), style: Look.strong),
           if (order.job == null && order.down) _arrow(),
         ],
       ),
@@ -132,7 +135,11 @@ class SessionColumnNames extends StatelessWidget {
         if (picked)
           _arrow()
         else
-          Text('$done of ${cattle.length}', style: Look.small.copyWith(fontSize: 13), maxLines: 1),
+          Text(
+            tr('{done} of {n}', {'done': done, 'n': cattle.length}),
+            style: Look.small.copyWith(fontSize: 13),
+            maxLines: 1,
+          ),
       ],
     );
   }
@@ -146,8 +153,8 @@ class SessionColumnNames extends StatelessWidget {
       button: true,
       selected: picked,
       hint: picked
-          ? (order.down ? 'sorted high to low' : 'sorted low to high')
-          : 'sort by ${label.toLowerCase()}',
+          ? (order.down ? tr('sorted high to low') : tr('sorted low to high'))
+          : tr('sort by {label}', {'label': label.toLowerCase()}),
       child: InkWell(
         onTap: () => onOrder!(order.tapped(job)),
         child: Center(
@@ -198,7 +205,8 @@ class SessionRow extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               EarTag(tag: animal.tag, colour: animal.colour),
-              if (was != null) Text('Was $was', style: Look.small.copyWith(color: Look.warning)),
+              if (was != null)
+                Text(tr('Was {was}', {'was': was}), style: Look.small.copyWith(color: Look.warning)),
             ],
           ),
         ),
@@ -233,7 +241,7 @@ class SessionRow extends StatelessWidget {
       return Text(
         mark == null || session.isFor(animal.id, job) ? '–' : Mark.fromData(mark).text,
         style: Look.plain.copyWith(color: Look.quiet),
-        semanticsLabel: session.isFor(animal.id, job) ? 'Not done' : 'Not for this animal',
+        semanticsLabel: session.isFor(animal.id, job) ? tr('Not done') : tr('Not for this animal'),
       );
     }
     return ToDoSign(typed: job.partFor(Asks.weight) != null);

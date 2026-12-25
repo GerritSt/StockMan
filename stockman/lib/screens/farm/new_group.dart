@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../farm/farm.dart';
 import '../../farm/groups.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
@@ -12,21 +13,21 @@ import 'pick_camp.dart';
 /// Asks the name of a new group, and its camp if it stands in one. Gives its ID, or null when nothing was
 /// made.
 Future<String?> askNewGroup(BuildContext context) =>
-    showSheet(context, title: 'New group', builder: (_) => const _NewGroup());
+    showSheet(context, title: tr('New group'), builder: (_) => const _NewGroup());
 
 /// Asks another name for a group. Its cattle, camp and history stay.
 Future<void> askNewName(BuildContext context, Group group) => showSheet(
   context,
-  title: 'Name for ${groupTitle(group.name)}',
+  title: tr('Name for {group}', {'group': groupTitle(group.name)}),
   builder: (_) => _NewName(group.id, groupTitle(group.name)),
 );
 
 Future<void> openNewCamp(BuildContext context) =>
-    showSheet(context, title: 'New camp', builder: (_) => const _NewCamp());
+    showSheet(context, title: tr('New camp'), builder: (_) => const _NewCamp());
 
-final _withNumber = RegExp(r'^group\s+(\d+)$', caseSensitive: false);
+final _withNumber = RegExp(r'^(?:group|groep|trop)\s+(\d+)$', caseSensitive: false);
 
-/// The name to save for what was typed. Group 7 is kept as 7, the way every group with a number is.
+/// The name to save for what was typed. Group 7 and Trop 7 are kept as 7, the way every group with a number is.
 String groupNameOf(String typed) {
   final name = typed.trim();
   return _withNumber.firstMatch(name)?.group(1) ?? name;
@@ -35,11 +36,11 @@ String groupNameOf(String typed) {
 /// Why this can't be the name of a group, or null when it can.
 String? wrongGroupName(Farm farm, String typed, {String? except}) {
   final title = groupTitle(groupNameOf(typed));
-  if (title.isEmpty) return 'Type a name';
+  if (title.isEmpty) return tr('Type a name');
   final used = farm.groups.any(
     (group) => group.id != except && groupTitle(group.name).toLowerCase() == title.toLowerCase(),
   );
-  return used ? '$title is already a group' : null;
+  return used ? tr('{title} is already a group', {'title': title}) : null;
 }
 
 /// Where the name of a group is typed.
@@ -53,7 +54,7 @@ class GroupNameField extends StatelessWidget {
     controller: typed,
     maxLength: longestName,
     textCapitalization: TextCapitalization.sentences,
-    decoration: const InputDecoration(hintText: 'Name of the group', counterText: ''),
+    decoration: InputDecoration(hintText: tr('Name of the group'), counterText: ''),
   );
 }
 
@@ -95,7 +96,7 @@ class _NewGroupState extends State<_NewGroup> {
     children: [
       GroupNameField(_name),
       const SizedBox(height: 14),
-      Text('Camp', style: Look.heading),
+      Text(tr('Camp'), style: Look.heading),
       const SizedBox(height: 8),
       CampPicker(_camp, orNone: true, fieldFirst: true),
       const SizedBox(height: 14),
@@ -104,7 +105,7 @@ class _NewGroupState extends State<_NewGroup> {
         builder: (context, _) {
           final wrong = wrongGroupName(FarmScope.of(context).farm, _name.text);
           return SaveButton(
-            wrong ?? 'Make ${groupTitle(groupNameOf(_name.text))}',
+            wrong ?? tr('Make {group}', {'group': groupTitle(groupNameOf(_name.text))}),
             onSave: wrong == null ? _save : null,
           );
         },
@@ -135,7 +136,9 @@ class _NewNameState extends State<_NewName> {
   Future<void> _save() async {
     final name = groupNameOf(_name.text), messenger = ScaffoldMessenger.of(context);
     await FarmScope.of(context).book.renameGroup(widget.group, name);
-    messenger.showSnackBar(SnackBar(content: Text('${widget.now} is now ${groupTitle(name)}')));
+    messenger.showSnackBar(
+      SnackBar(content: Text(tr('{now} is now {group}', {'now': widget.now, 'group': groupTitle(name)}))),
+    );
     if (mounted) Navigator.of(context).pop();
   }
 
@@ -150,9 +153,12 @@ class _NewNameState extends State<_NewName> {
         builder: (context, _) {
           final title = groupTitle(groupNameOf(_name.text));
           final wrong = title == widget.now
-              ? 'Type another name'
+              ? tr('Type another name')
               : wrongGroupName(FarmScope.of(context).farm, title, except: widget.group);
-          return SaveButton(wrong ?? 'Call it $title', onSave: wrong == null ? _save : null);
+          return SaveButton(
+            wrong ?? tr('Call it {title}', {'title': title}),
+            onSave: wrong == null ? _save : null,
+          );
         },
       ),
       const _Cancel(),
@@ -179,7 +185,9 @@ class _NewCampState extends State<_NewCamp> {
   Future<void> _save() async {
     final name = _name.text.trim(), messenger = ScaffoldMessenger.of(context);
     await FarmScope.of(context).book.addCamp(name);
-    messenger.showSnackBar(SnackBar(content: Text('$name is added. Move a group there any time.')));
+    messenger.showSnackBar(
+      SnackBar(content: Text(tr('{name} is added. Move a group there any time.', {'name': name}))),
+    );
     if (mounted) Navigator.of(context).pop();
   }
 
@@ -194,7 +202,7 @@ class _NewCampState extends State<_NewCamp> {
           autofocus: true,
           maxLength: longestName,
           textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(hintText: 'Name of the camp', counterText: ''),
+          decoration: InputDecoration(hintText: tr('Name of the camp'), counterText: ''),
         ),
         const SizedBox(height: 12),
         ListenableBuilder(
@@ -202,14 +210,17 @@ class _NewCampState extends State<_NewCamp> {
           builder: (context, _) {
             final name = _name.text.trim(), known = campCalled(farm, name);
             final wrong = name.isEmpty
-                ? 'Type a name'
-                : (known == null ? null : '${farm.campName(known)} is already a camp');
-            return SaveButton(wrong ?? 'Add $name', onSave: wrong == null ? _save : null);
+                ? tr('Type a name')
+                : (known == null ? null : tr('{camp} is already a camp', {'camp': farm.campName(known)}));
+            return SaveButton(
+              wrong ?? tr('Add {name}', {'name': name}),
+              onSave: wrong == null ? _save : null,
+            );
           },
         ),
         if (farm.camps.isNotEmpty) ...[
           const SizedBox(height: 14),
-          Text('Your camps', style: Look.heading),
+          Text(tr('Your camps'), style: Look.heading),
           for (final camp in farm.camps) _CampRow(farm.campName(camp), groupsIn(farm, camp)),
         ],
         const _Cancel(),
@@ -248,6 +259,6 @@ class _Cancel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(top: 4),
-    child: TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+    child: TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Cancel'))),
   );
 }

@@ -60,6 +60,19 @@ class FarmFiles {
     await file.add([choice]);
   }
 
+  /// The language that was chosen on this phone, such as af. Null when nobody chose one yet.
+  Future<String?> language() async => (await _language.read()).lastOrNull?['language'] as String?;
+
+  Future<void> keepLanguage(String code) async {
+    await _folder.create(recursive: true);
+    final file = _language;
+    await file.read();
+    await file.add([
+      {'language': code},
+    ]);
+  }
+
+  PhoneFile get _language => PhoneFile(File('${_folder.path}/language.jsonl'));
   PhoneFile _choices(FarmOnPhone farm) => PhoneFile(File('${_folderOf(farm).path}/file-choice.jsonl'));
   Directory _folderOf(FarmOnPhone farm) => Directory('${_folder.path}/farms/${farm.farm}-${farm.device}');
 

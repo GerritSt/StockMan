@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/jobs/all_jobs.dart';
 import '../../farm/jobs/job.dart';
 import '../../farm/medicine.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../look/form_rows.dart';
@@ -74,17 +75,17 @@ class BottleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => PickLine(
-    bottle == null ? null : '${bottle!.name}, batch ${bottle!.batch}',
+    bottle == null ? null : tr('{name}, batch {batch}', {'name': bottle!.name, 'batch': bottle!.batch}),
     small: bottle == null
         ? null
         : Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(monthWords(bottle!.expires), style: Look.small),
-              if (bottle!.expired(FarmScope.of(context).book.today)) const WarningLine('Expired'),
+              if (bottle!.expired(FarmScope.of(context).book.today)) WarningLine(tr('Expired')),
             ],
           ),
-    what: 'the bottle',
+    what: tr('the bottle'),
     onPick: onTap,
   );
 }

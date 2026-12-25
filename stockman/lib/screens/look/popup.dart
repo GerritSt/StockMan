@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../words/words.dart';
 import 'ear_tag.dart';
 import 'look.dart';
 
@@ -20,7 +21,7 @@ Future<T?> showPopupWithPad<T>(BuildContext context, {required WidgetBuilder bui
     showGeneralDialog<T>(
       context: context,
       barrierDismissible: true,
-      barrierLabel: 'Close',
+      barrierLabel: tr('Close'),
       barrierColor: Look.veil,
       transitionDuration: const Duration(milliseconds: 150),
       pageBuilder: (context, _, _) => builder(context),
@@ -154,7 +155,7 @@ class AnimalTop extends StatelessWidget {
           ),
         ),
         IconButton(
-          tooltip: 'Close',
+          tooltip: tr('Close'),
           color: Look.main,
           icon: const Icon(Icons.close),
           onPressed: () => Navigator.of(context).maybePop(),

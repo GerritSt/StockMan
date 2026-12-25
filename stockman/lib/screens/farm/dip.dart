@@ -7,6 +7,7 @@ import '../../farm/medicine.dart';
 import '../../farm/record.dart';
 import '../../farm/undo.dart';
 import '../../farm/whole_group.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../look/form_rows.dart';
@@ -76,11 +77,11 @@ class _DipPageState extends State<_DipPage> {
   Future<void> _pickLeft(List<Animal> cattle) async {
     final left = await pickCattle(
       context,
-      title: 'Not dipped',
+      title: tr('Not dipped'),
       cattle: cattle,
       ticked: _left,
       noneIsFine: true,
-      button: (n) => n == 0 ? 'All were dipped' : '${cattleWords(n)} not dipped',
+      button: (n) => n == 0 ? tr('All were dipped') : tr('{cattle} not dipped', {'cattle': cattleWords(n)}),
     );
     if (left != null && mounted) setState(() => _left = left);
   }
@@ -119,40 +120,40 @@ class _DipPageState extends State<_DipPage> {
     final messenger = ScaffoldMessenger.of(context);
     final record = await showSheet<Record>(
       context,
-      title: '${cattleWords(dip.dipped)} dipped?',
+      title: tr('{cattle} dipped?', {'cattle': cattleWords(dip.dipped)}),
       builder: (_) => _LastLook(dip),
     );
     if (record == null || !page.mounted) return;
     page.pop();
-    showUndo(messenger, '${cattleWords(dip.dipped)} dipped', () => book.undo(record));
+    showUndo(messenger, tr('{cattle} dipped', {'cattle': cattleWords(dip.dipped)}), () => book.undo(record));
   }
 
   @override
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), farm = scope.farm, dip = _read(farm), missing = dip.stillMissing;
     return LeavePage(
-      what: 'The dip',
+      what: tr('The dip'),
       unsaved: _groups.length > (widget.groupId == null ? 0 : 1) || _product != null || _name.text.isNotEmpty,
       child: Scaffold(
-        appBar: const FarmHeader('Dip cattle'),
+        appBar: FarmHeader(tr('Dip cattle')),
         body: SafeArea(
           child: Column(
             children: [
               Expanded(
                 child: ListView(
                   children: [
-                    FormLine('Groups', child: _groupsLine(dip)),
-                    FormLine('Product', child: _products(farm)),
-                    if (dip.types) FormField('Name', _name, hint: 'Name on the container'),
+                    FormLine(tr('Groups'), child: _groupsLine(dip)),
+                    FormLine(tr('Product'), child: _products(farm)),
+                    if (dip.types) FormField(tr('Name'), _name, hint: tr('Name on the container')),
                     FormField(
-                      'No slaughter',
+                      tr('No slaughter'),
                       _days,
                       number: true,
                       most: 3,
-                      unit: 'days',
-                      note: dip.types ? 'From the label' : 'As last time. Check the label.',
+                      unit: tr('days'),
+                      note: dip.types ? tr('From the label') : tr('As last time. Check the label.'),
                     ),
-                    if (dip.groups.isNotEmpty) FormLine('Not dipped', child: _leftLine(dip)),
+                    if (dip.groups.isNotEmpty) FormLine(tr('Not dipped'), child: _leftLine(dip)),
                     WhenLine(
                       today: scope.book.today,
                       day: dip.on,
@@ -166,7 +167,7 @@ class _DipPageState extends State<_DipPage> {
                 padding: const EdgeInsets.symmetric(horizontal: Look.boxSide, vertical: 8),
                 child: FilledButton(
                   onPressed: missing == null ? () => _save(dip) : null,
-                  child: Text(missing ?? 'Dip ${cattleWords(dip.dipped)}'),
+                  child: Text(missing ?? tr('Dip {cattle}', {'cattle': cattleWords(dip.dipped)})),
                 ),
               ),
             ],
@@ -185,15 +186,18 @@ class _DipPageState extends State<_DipPage> {
         onPicked: (group) =>
             setState(() => _groups.contains(group) ? _groups.remove(group) : _groups.add(group)),
       ),
-      if (dip.missing.isNotEmpty) ...[TagsOf(dip.missing), Text('Missing, so left out', style: Look.small)],
+      if (dip.missing.isNotEmpty) ...[
+        TagsOf(dip.missing),
+        Text(tr('Missing, so left out'), style: Look.small),
+      ],
     ],
   );
 
   Widget _products(Farm farm) {
     final products = farm.productsTo(Use.dip);
-    if (products.isEmpty) return Text('The first one', style: Look.plain.copyWith(color: Look.quiet));
+    if (products.isEmpty) return Text(tr('The first one'), style: Look.plain.copyWith(color: Look.quiet));
     return Choices(
-      {for (final product in products) product.id: product.name, _other: 'Other'},
+      {for (final product in products) product.id: product.name, _other: tr('Other')},
       inRow: 2,
       picked: _product,
       onPicked: (id) => _pickProduct(id, farm),
@@ -202,8 +206,8 @@ class _DipPageState extends State<_DipPage> {
 
   Widget _leftLine(_Dip dip) => PickLine.of(
     dip.left.isEmpty ? null : TagsOf(dip.left),
-    none: 'Nobody',
-    what: 'who was not dipped',
+    none: tr('Nobody'),
+    what: tr('who was not dipped'),
     onPick: () => _pickLeft(dip.here),
   );
 }
@@ -238,10 +242,10 @@ class _Dip {
 
   /// What the button asks for, or null when the dip can be saved.
   String? get stillMissing {
-    if (groups.isEmpty) return 'Choose the groups';
-    if (medicine.isEmpty) return types ? 'Type the product' : 'Choose the product';
-    if (noSlaughter == null) return 'Enter the days no slaughter';
-    return dipped == 0 ? 'Nobody was dipped' : null;
+    if (groups.isEmpty) return tr('Choose the groups');
+    if (medicine.isEmpty) return types ? tr('Type the product') : tr('Choose the product');
+    if (noSlaughter == null) return tr('Enter the days no slaughter');
+    return dipped == 0 ? tr('Nobody was dipped') : null;
   }
 }
 
@@ -258,19 +262,22 @@ class _LastLook extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Line('Groups', [for (final group in dip.groups) groupTitle(group.name)].join(', ')),
-        _Line('Product', dip.medicine),
-        _Line('No slaughter', days == 0 ? '0 days' : lastDayWords(dip.on.plus(days), today: book.today)),
-        _Line('When', day(dip.on)),
+        _Line(tr('Groups'), [for (final group in dip.groups) groupTitle(group.name)].join(', ')),
+        _Line(tr('Product'), dip.medicine),
+        _Line(
+          tr('No slaughter'),
+          days == 0 ? tr('0 days') : lastDayWords(dip.on.plus(days), today: book.today),
+        ),
+        _Line(tr('When'), day(dip.on)),
         if (dip.left.isNotEmpty) ...[
           const SizedBox(height: 10),
-          const Text('Not dipped'),
+          Text(tr('Not dipped')),
           const SizedBox(height: 4),
           TagsOf(dip.left),
         ],
         const SizedBox(height: 14),
         SaveButton(
-          'Yes, dipped',
+          tr('Yes, dipped'),
           onSave: () async {
             final record = await book.dip(
               [for (final group in dip.groups) group.id],
@@ -282,7 +289,7 @@ class _LastLook extends StatelessWidget {
             if (context.mounted) Navigator.of(context).pop(record);
           },
         ),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Not yet')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Not yet'))),
       ],
     );
   }

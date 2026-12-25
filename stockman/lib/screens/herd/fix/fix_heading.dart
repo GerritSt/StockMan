@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../../../words/words.dart';
 import '../../look/look.dart';
 import '../../look/word_button.dart';
 
@@ -44,7 +45,7 @@ class FixHeading extends StatelessWidget {
             duration: const Duration(milliseconds: 280),
             builder: (_, at, button) => Transform.scale(scale: 1 + 0.1 * sin(pi * at), child: button),
             child: WordButton(
-              fixing ? 'Done' : button,
+              fixing ? tr('Done') : button,
               sign: fixing ? null : Icons.edit_outlined,
               onPressed: onTap!,
             ),

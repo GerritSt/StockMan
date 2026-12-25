@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../words/words.dart';
 import '../../look/header.dart';
 import '../../look/leave_page.dart';
 import '../../look/look.dart';
@@ -61,4 +62,4 @@ class FormPage extends StatelessWidget {
 }
 
 /// What the button says to someone who may not do this.
-const notOnThisFarm = 'You can\'t do this on this farm';
+String get notOnThisFarm => tr('You can\'t do this on this farm');

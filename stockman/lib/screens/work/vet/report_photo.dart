@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/look.dart';
 import '../../look/popup.dart';
@@ -13,17 +14,17 @@ Future<Uint8List?> askReportPhoto(BuildContext context) async {
   final phone = AppScope.of(context).phone, say = ScaffoldMessenger.of(context);
   final camera = await showSheet<bool>(
     context,
-    title: 'Photo of the report',
+    title: tr('Photo of the report'),
     builder: (sheet) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 8,
       children: [
-        FilledButton(onPressed: () => Navigator.of(sheet).pop(true), child: const Text('Take a photo')),
+        FilledButton(onPressed: () => Navigator.of(sheet).pop(true), child: Text(tr('Take a photo'))),
         OutlinedButton(
           onPressed: () => Navigator.of(sheet).pop(false),
-          child: const Text('Choose one on this phone'),
+          child: Text(tr('Choose one on this phone')),
         ),
-        TextButton(onPressed: () => Navigator.of(sheet).pop(), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.of(sheet).pop(), child: Text(tr('Cancel'))),
       ],
     ),
   );
@@ -51,12 +52,12 @@ class ReportPhoto extends StatelessWidget {
       height: height,
       fit: height == null ? BoxFit.fitWidth : BoxFit.cover,
       gaplessPlayback: true,
-      semanticLabel: 'Photo of the report',
+      semanticLabel: tr('Photo of the report'),
       errorBuilder: (_, _, _) => Container(
         height: height ?? 160,
         color: Look.tint,
         alignment: Alignment.center,
-        child: const Text('This photo can\'t be shown'),
+        child: Text(tr('This photo can\'t be shown')),
       ),
     ),
   );

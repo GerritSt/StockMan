@@ -3,6 +3,7 @@ import 'package:flutter/material.dart' hide FormField;
 import '../../../farm/cattle.dart';
 import '../../../farm/in_and_out.dart';
 import '../../../farm/record.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/choices.dart';
 import '../../look/form_rows.dart';
@@ -40,21 +41,21 @@ class _DeathFormState extends State<DeathForm> {
     final cause = _cause!, note = _note.text.trim(), cattle = book.farm.cattle.length;
     final record = await showSheet<Record>(
       context,
-      title: 'Did ${card.who} die?',
+      title: tr('Did {who} die?', {'who': card.who}),
       builder: (_) => LastLook(
         top: AnimalInSheet(card.animal),
         facts: [
-          ('Cause', causeWords(cause)),
-          ('Found', dayWords(_found, today: _today)),
-          if (note.isNotEmpty) ('Note', note),
-          ('Cattle in the herd', '$cattle to ${cattle - 1}'),
+          (tr('Cause'), causeWords(cause)),
+          (tr('Found'), dayWords(_found, today: _today)),
+          if (note.isNotEmpty) (tr('Note'), note),
+          (tr('Cattle in the herd'), tr('{cattle} to {cattle2}', {'cattle': cattle, 'cattle2': cattle - 1})),
         ],
-        note: 'Its history stays.',
-        button: 'Yes, ${card.who} died',
+        note: tr('Its history stays.'),
+        button: tr('Yes, {who} died', {'who': card.who}),
         onSave: () => book.recordDeath(card.animal.id, cause: cause, note: note, on: _found),
       ),
     );
-    if (record != null && mounted) card.onSaved(record, '${card.who} left the herd');
+    if (record != null && mounted) card.onSaved(record, tr('{who} left the herd', {'who': card.who}));
   }
 
   @override
@@ -62,14 +63,14 @@ class _DeathFormState extends State<DeathForm> {
     listenable: _note,
     builder: (context, _) => JobForm(
       widget.card,
-      title: 'Death',
+      title: tr('Death'),
       filledIn: _cause != null || _note.text.trim().isNotEmpty || _found != _today,
-      missing: _cause == null ? 'Choose the cause' : null,
-      button: 'Record the death of ${widget.card.who}',
+      missing: _cause == null ? tr('Choose the cause') : null,
+      button: tr('Record the death of {who}', {'who': widget.card.who}),
       onSave: _lookOnce,
       children: [
         FormLine(
-          'Cause',
+          tr('Cause'),
           child: Choices<String>(
             {
               for (final cause in [
@@ -86,8 +87,13 @@ class _DeathFormState extends State<DeathForm> {
             onPicked: (cause) => setState(() => _cause = cause),
           ),
         ),
-        WhenLine(title: 'Found', today: _today, day: _found, onDay: (day) => setState(() => _found = day)),
-        FormField('Note', _note, most: 80),
+        WhenLine(
+          title: tr('Found'),
+          today: _today,
+          day: _found,
+          onDay: (day) => setState(() => _found = day),
+        ),
+        FormField(tr('Note'), _note, most: 80),
       ],
     ),
   );

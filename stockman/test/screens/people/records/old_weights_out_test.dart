@@ -12,12 +12,15 @@ import 'package:stockman/farm/news.dart';
 import 'package:stockman/farm/records_out.dart';
 import 'package:stockman/screens/people/records/farm_sheets.dart';
 import 'package:stockman/screens/words/news_words.dart';
+import 'package:stockman/words/words.dart';
 
 import '../../../farm/list/lists.dart';
 import '../../../stand_ins.dart';
 
 /// What old weights look like in the file with all records, and in the news of another phone.
 void main() {
+  tearDown(() => language = Language.english);
+
   const list = '''
     Oormerk | Geslag | Ras | Gewig 12/11/2025 | Gewig 2026-06-20
     70 | Koei | Angus | 380 | 431,5
@@ -73,15 +76,21 @@ void main() {
     expect(sheet('Weights'), isEmpty);
   });
 
-  test('the sheet with weights of StockMan\'s own file loads back as the same weights', () async {
-    final columns = farmSheets(book.farm).singleWhere((one) => one.name == 'Weights');
-    final own = ListSheet('Weights', [
-      ListRow(1, [for (final column in columns.columns) column.heading]),
-      for (final (at, row) in columns.rows.indexed) ListRow(at + 2, [for (final cell in row) '$cell']),
-    ]);
-    await book.takeBackWeights(load);
-    final table = ListTable([own]), plan = planOf(table);
-    final check = ListCheck(book.farm, readAnimals(table, plan, today: listDay));
-    expect((check.weights.ready.length, check.questions.length), (4, 0));
-  });
+  for (final spoken in Language.values) {
+    test(
+      'the sheet with weights of StockMan\'s own file loads back as the same weights, in ${spoken.title}',
+      () async {
+        language = spoken;
+        final columns = farmSheets(book.farm).singleWhere((one) => one.id == 'Weights');
+        final own = ListSheet(columns.name, [
+          ListRow(1, [for (final column in columns.columns) column.heading]),
+          for (final (at, row) in columns.rows.indexed) ListRow(at + 2, [for (final cell in row) '$cell']),
+        ]);
+        await book.takeBackWeights(load);
+        final table = ListTable([own]), plan = planOf(table);
+        final check = ListCheck(book.farm, readAnimals(table, plan, today: listDay));
+        expect((check.weights.ready.length, check.questions.length), (4, 0));
+      },
+    );
+  }
 }

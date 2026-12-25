@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../words/words.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
@@ -59,9 +60,9 @@ class _NameSheetState extends State<_NameSheet> {
           ),
         ),
         const SizedBox(height: 10),
-        SaveButton('Save', onSave: _typed.text.trim().isEmpty ? null : _save),
+        SaveButton(tr('Save'), onSave: _typed.text.trim().isEmpty ? null : _save),
         const SizedBox(height: 4),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Cancel'))),
       ],
     ),
   );

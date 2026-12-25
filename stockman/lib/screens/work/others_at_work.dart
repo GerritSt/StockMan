@@ -5,6 +5,7 @@ import '../../farm/jobs/job.dart';
 import '../../farm/people.dart';
 import '../../farm/sessions.dart';
 import '../../farm/take_over.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
@@ -39,7 +40,9 @@ class OthersAtWork extends StatelessWidget {
   String _title(FarmBook book, Session session) {
     final name = sessionName(book.farm, session), recorder = session.recorder;
     final busy = book.farm.has(recorder) && recorder != book.me.person;
-    return busy ? '${book.farm.personName(recorder)} is busy with $name' : '$name is not finished';
+    return busy
+        ? tr('{person} is busy with {name}', {'person': book.farm.personName(recorder), 'name': name})
+        : tr('{name} is not finished', {'name': name});
   }
 }
 
@@ -53,7 +56,7 @@ Future<bool> mayStart(BuildContext context, List<String> animals, List<Job> jobs
   final same = jobsInLine(session.jobs.where(jobs.contains));
   final start = await showSheet<bool>(
     context,
-    title: '${farm.personName(session.recorder)} is already busy with this',
+    title: tr('{person} is already busy with this', {'person': farm.personName(session.recorder)}),
     builder: (sheet) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -61,13 +64,13 @@ Future<bool> mayStart(BuildContext context, List<String> animals, List<Job> jobs
         const SizedBox(height: 6),
         Text(
           both == 1
-              ? '1 of your animals would get the same job twice.'
-              : '$both of your cattle would get the same job twice.',
+              ? tr('1 of your animals would get the same job twice.')
+              : tr('{both} of your cattle would get the same job twice.', {'both': both}),
           style: Look.plain,
         ),
         const SizedBox(height: 14),
-        FilledButton(onPressed: () => Navigator.of(sheet).pop(), child: const Text('Choose something else')),
-        TextButton(onPressed: () => Navigator.of(sheet).pop(true), child: const Text('Start anyway')),
+        FilledButton(onPressed: () => Navigator.of(sheet).pop(), child: Text(tr('Choose something else'))),
+        TextButton(onPressed: () => Navigator.of(sheet).pop(true), child: Text(tr('Start anyway'))),
       ],
     ),
   );

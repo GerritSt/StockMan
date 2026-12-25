@@ -11,6 +11,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # The calendar, the clock and the copy menu in Afrikaans.
+  flutter_localizations:
+    sdk: flutter
   cupertino_icons: ^1.0.8
   # Where the farm's files stand on the phone, and permanent IDs.
   path_provider: ^2.1.5

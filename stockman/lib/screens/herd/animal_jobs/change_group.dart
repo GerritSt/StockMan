@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../farm/cattle.dart';
 import '../../../farm/groups.dart';
+import '../../../words/words.dart';
 import '../../farm/new_group.dart';
 import '../../farm/pick_groups.dart';
 import '../../farm_scope.dart';
@@ -38,7 +39,14 @@ class _ChangeGroupFormState extends State<ChangeGroupForm> {
     final record = await scope.book.sortInto(group.id, [card.animal.id]);
     if (!mounted) return;
     final camp = campNow(scope.farm, group);
-    card.onSaved(record, '${card.who} is in ${groupTitle(group.name)}${camp.isEmpty ? '' : ', $camp'}');
+    card.onSaved(
+      record,
+      tr('{who} is in {group}{camp}', {
+        'who': card.who,
+        'group': groupTitle(group.name),
+        'camp': camp.isEmpty ? '' : ', $camp',
+      }),
+    );
   }
 
   @override
@@ -50,17 +58,19 @@ class _ChangeGroupFormState extends State<ChangeGroupForm> {
       widget.card,
       title: jobButtonWords(AnimalJob.changeGroup, animal),
       filledIn: picked != null,
-      missing: picked == null ? 'Choose the group' : null,
-      button: picked == null ? '' : 'Put ${widget.card.who} in ${groupTitle(picked.name)}',
+      missing: picked == null ? tr('Choose the group') : null,
+      button: picked == null
+          ? ''
+          : tr('Put {who} in {group}', {'who': widget.card.who, 'group': groupTitle(picked.name)}),
       onSave: () => _save(picked!),
       children: [
         FormLine(
-          'Put in',
+          tr('Put in'),
           child: Choices<String>(
             {
               for (final group in farm.groups)
                 if (group.id != animal.group) group.id: groupTitle(group.name),
-              _new: 'New group',
+              _new: tr('New group'),
             },
             small: campsUnder(farm),
             inRow: 2,

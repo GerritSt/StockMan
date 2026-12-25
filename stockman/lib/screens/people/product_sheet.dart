@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/farm.dart';
 import '../../farm/medicine.dart';
 import '../../farm/people.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../look/look.dart';
@@ -16,7 +17,7 @@ import '../work/bottle_form.dart';
 /// label of that day.
 Future<void> openProduct(BuildContext context, [Product? product]) => showSheet(
   context,
-  title: product == null ? 'Add a product' : 'Change ${product.name}',
+  title: product == null ? tr('Add a product') : tr('Change {name}', {'name': product.name}),
   builder: (_) => _ProductSheet(product),
 );
 
@@ -59,18 +60,18 @@ class _ProductSheetState extends State<_ProductSheet> {
 
   /// What is still missing or can't be read, as the words on the button. Null when it can be saved.
   String? _wrong(Farm farm) {
-    if (_empty(_name)) return 'Enter the name';
+    if (_empty(_name)) return tr('Enter the name');
     final name = _name.text.trim().toLowerCase();
     for (final use in Use.all) {
       final others = farm.productsTo(use).where((one) => one.id != widget.product?.id);
-      if (others.any((one) => one.name.toLowerCase() == name)) return 'This is already in the list';
+      if (others.any((one) => one.name.toLowerCase() == name)) return tr('This is already in the list');
     }
     // The label may be out of reach now. Then the dose is asked at the crush.
     final hasWeight = !_empty(_perKg);
-    if ((hasWeight || !_empty(_dose)) && Label.doseFrom(_dose.text) == null) return 'Check the dose';
-    if (hasWeight && (_whole(_perKg) ?? 0) == 0) return 'Check the weight';
-    if (!_empty(_youngest) && _whole(_youngest) == null) return 'Check the age';
-    if (_whole(_noSlaughter) == null) return 'Enter the days no slaughter';
+    if ((hasWeight || !_empty(_dose)) && Label.doseFrom(_dose.text) == null) return tr('Check the dose');
+    if (hasWeight && (_whole(_perKg) ?? 0) == 0) return tr('Check the weight');
+    if (!_empty(_youngest) && _whole(_youngest) == null) return tr('Check the age');
+    if (_whole(_noSlaughter) == null) return tr('Enter the days no slaughter');
     return null;
   }
 
@@ -87,7 +88,7 @@ class _ProductSheetState extends State<_ProductSheet> {
         noSlaughter: _whole(_noSlaughter)!,
       ),
     );
-    _close(messenger, '$name is saved');
+    _close(messenger, tr('{name} is saved', {'name': name}));
   }
 
   Future<void> _takeOff(Product product) async {
@@ -98,7 +99,7 @@ class _ProductSheetState extends State<_ProductSheet> {
       if (mounted) setState(() => _problem = problemWords(problem));
       return;
     }
-    _close(messenger, '${product.name} is off the list. Records stay.');
+    _close(messenger, tr('{name} is off the list. Records stay.', {'name': product.name}));
   }
 
   void _close(ScaffoldMessengerState messenger, String words) {
@@ -115,27 +116,27 @@ class _ProductSheetState extends State<_ProductSheet> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 10,
       children: [
-        Text('Used to', style: Look.heading),
+        Text(tr('Used to'), style: Look.heading),
         Choices<String>(
           {for (final use in Use.all) use: jobTitle(use)},
           inRow: 2,
           picked: _job,
           onPicked: (use) => setState(() => _job = use),
         ),
-        BottleField('Name', _name, most: 40),
+        BottleField(tr('Name'), _name, most: 40),
         FieldPair(
-          BottleField('Dose, ml', _dose, number: true, most: 6, hint: 'On the label'),
-          BottleField('For every, kg', _perKg, number: true, most: 3, hint: 'Each animal'),
+          BottleField(tr('Dose, ml'), _dose, number: true, most: 6, hint: tr('On the label')),
+          BottleField(tr('For every, kg'), _perKg, number: true, most: 3, hint: tr('Each animal')),
         ),
         FieldPair(
-          BottleField('Youngest, months', _youngest, number: true, most: 2, hint: 'Any age'),
-          BottleField('Days no slaughter', _noSlaughter, number: true, most: 3, hint: '0 if none'),
+          BottleField(tr('Youngest, months'), _youngest, number: true, most: 2, hint: tr('Any age')),
+          BottleField(tr('Days no slaughter'), _noSlaughter, number: true, most: 3, hint: tr('0 if none')),
         ),
         ListenableBuilder(
           listenable: Listenable.merge(_fields),
           builder: (context, _) {
             final wrong = _wrong(scope.farm);
-            return SaveButton(wrong ?? 'Save', onSave: wrong == null ? _save : null);
+            return SaveButton(wrong ?? tr('Save'), onSave: wrong == null ? _save : null);
           },
         ),
         if (_problem case final problem?) Text(problem, style: Look.strong.copyWith(color: Look.warning)),
@@ -143,9 +144,9 @@ class _ProductSheetState extends State<_ProductSheet> {
           TextButton(
             style: TextButton.styleFrom(foregroundColor: Look.warning),
             onPressed: () => _takeOff(product),
-            child: const Text('Take it off the list'),
+            child: Text(tr('Take it off the list')),
           ),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Cancel'))),
       ],
     );
   }

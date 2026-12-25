@@ -4,6 +4,7 @@ import '../../farm/cattle.dart';
 import '../../farm/groups.dart';
 import '../../farm/record.dart';
 import '../../farm/undo.dart';
+import '../../words/words.dart';
 import '../farm/new_group.dart';
 import '../farm/pick_cattle.dart';
 import '../farm/pick_groups.dart';
@@ -24,10 +25,10 @@ Future<void> openSortCattle(BuildContext context) async {
   if (farm.groups.isEmpty) return _newGroup(context);
 
   final alone = farm.withoutGroup.length;
-  await openWays(context, '${cattleWords(alone)} without a group', [
-    ('Type the tags, group by group', Icons.keyboard_outlined, _type),
-    ('Tick them in the list', Icons.check_box_outlined, _tick),
-    ('New group', Icons.grid_view, _newGroup),
+  await openWays(context, tr('{cattle} without a group', {'cattle': cattleWords(alone)}), [
+    (tr('Type the tags, group by group'), Icons.keyboard_outlined, _type),
+    (tr('Tick them in the list'), Icons.check_box_outlined, _tick),
+    (tr('New group'), Icons.grid_view, _newGroup),
   ]);
 }
 
@@ -39,10 +40,10 @@ Future<void> _newGroup(BuildContext context) async {
   final group = await askNewGroup(context);
   if (group == null || !context.mounted) return;
   final name = groupTitle(FarmScope.of(context).farm.group(group)?.name ?? '');
-  await openWays(context, 'Which cattle are in $name?', [
-    ('Type the tags', Icons.keyboard_outlined, (context) => openAddCattle(context, groupId: group)),
-    ('Tick them in the list', Icons.check_box_outlined, (context) => _tick(context, group: group)),
-  ], close: 'Later');
+  await openWays(context, tr('Which cattle are in {name}?', {'name': name}), [
+    (tr('Type the tags'), Icons.keyboard_outlined, (context) => openAddCattle(context, groupId: group)),
+    (tr('Tick them in the list'), Icons.check_box_outlined, (context) => _tick(context, group: group)),
+  ], close: tr('Later'));
 }
 
 /// Ticks cattle in the list, and then asks for the [group] when it is not known yet.
@@ -51,13 +52,15 @@ Future<void> _tick(BuildContext context, {String? group}) async {
   _Sorted? into;
   final ids = await pickCattle(
     context,
-    title: 'No group yet',
+    title: tr('No group yet'),
     cattle: book.farm.withoutGroup,
-    button: (ticked) => ticked == 0 ? 'Tick the cattle' : 'Choose the group for ${cattleWords(ticked)}',
+    button: (ticked) => ticked == 0
+        ? tr('Tick the cattle')
+        : tr('Choose the group for {cattle}', {'cattle': cattleWords(ticked)}),
     confirm: (context, ids) async {
       into = await showSheet<_Sorted>(
         context,
-        title: 'Put ${cattleWords(ids.length)} in',
+        title: tr('Put {cattle} in', {'cattle': cattleWords(ids.length)}),
         builder: (_) => _PutInGroup(ids, group: group),
       );
       return into != null;
@@ -66,7 +69,11 @@ Future<void> _tick(BuildContext context, {String? group}) async {
   final chosen = into;
   if (ids == null || chosen == null) return;
   final name = groupTitle(book.farm.group(chosen.group)?.name ?? '');
-  showUndo(say, '${cattleWords(ids.length)} put in $name', () => book.undo(chosen.sorted));
+  showUndo(
+    say,
+    tr('{cattle} put in {name}', {'cattle': cattleWords(ids.length), 'name': name}),
+    () => book.undo(chosen.sorted),
+  );
 }
 
 /// The group that cattle were put in, and the record of it, to undo.
@@ -114,15 +121,17 @@ class _PutInGroupState extends State<_PutInGroup> {
           onPicked: (group) => setState(() => _group = group),
         ),
         const SizedBox(height: 4),
-        WordButton('New group', sign: Icons.add, onPressed: _new),
+        WordButton(tr('New group'), sign: Icons.add, onPressed: _new),
         const SizedBox(height: 10),
         SaveButton(
-          name == null ? 'Choose the group' : 'Put ${cattleWords(widget.ids.length)} in $name',
+          name == null
+              ? tr('Choose the group')
+              : tr('Put {cattle} in {name}', {'cattle': cattleWords(widget.ids.length), 'name': name}),
           onSave: name == null ? null : _save,
         ),
         const SizedBox(height: 4),
         Center(
-          child: TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+          child: TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Cancel'))),
         ),
       ],
     );

@@ -7,6 +7,7 @@ import '../../farm/in_and_out.dart';
 import '../../farm/people.dart';
 import '../../farm/questions.dart';
 import '../../farm/record.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/word_button.dart';
@@ -14,7 +15,7 @@ import '../together/question_cards.dart';
 import '../words/day_words.dart';
 import '../words/event_words.dart';
 
-const _toCheck = 'To check, two phones disagree';
+String get _toCheck => tr('To check, two phones disagree');
 
 /// What to look at before anything is done with this animal, as lines in the herd list. The card shows the
 /// same, with a button to answer it.
@@ -34,8 +35,8 @@ bool _hasLeft(Animal animal) => animal.left == 'sold' || animal.left == 'died';
 String? _noSlaughter(Animal animal, Day today) => !animal.mayNotBeSlaughtered(today)
     ? null
     : animal.noSlaughterUntil == today
-    ? 'No slaughter today'
-    : 'No slaughter ${lastDayWords(animal.noSlaughterUntil!, today: today)}';
+    ? tr('No slaughter today')
+    : tr('No slaughter {day}', {'day': lastDayWords(animal.noSlaughterUntil!, today: today)});
 
 /// The same on the card, each with the button that answers it.
 class CardNotices extends StatelessWidget {
@@ -65,14 +66,17 @@ class CardNotices extends StatelessWidget {
             attentionWords(one, today: today),
             button: !scope.can(Act.recordWork) || one.waits == Waits.noTag && one.quiet
                 ? null
-                : WordButton(one.waits == Waits.check ? 'Check' : 'Update', onPressed: () => onAnswer(one)),
+                : WordButton(
+                    one.waits == Waits.check ? tr('Check') : tr('Update'),
+                    onPressed: () => onAnswer(one),
+                  ),
           ),
         if (farm.isInQuestion(animal.id))
           NoticeLine(
             _toCheck,
             button: scope.can(Act.answerQuestions)
                 ? WordButton(
-                    'Answer',
+                    tr('Answer'),
                     onPressed: () =>
                         openQuestion(context, farm.questions.firstWhere((one) => one.of.contains(animal.id))),
                   )

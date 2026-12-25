@@ -4,6 +4,7 @@ import '../../farm/checks.dart';
 import '../../farm/details.dart';
 import '../../farm/in_and_out.dart';
 import '../../farm/record.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../look/ear_tag.dart';
@@ -83,8 +84,8 @@ class WeanRow extends StatelessWidget {
       SizedBox(
         width: weanMoveWide(context),
         child: WordButton(
-          stays ? 'Goes' : 'Stays',
-          label: '${tagWords(calf)} ${stays ? 'goes' : 'stays'}',
+          stays ? tr('Goes') : tr('Stays'),
+          label: '${tagWords(calf)} ${stays ? tr('goes') : tr('stays')}',
           onPressed: onMove,
         ),
       ),
@@ -120,8 +121,8 @@ class WeanRow extends StatelessWidget {
             if (mother != null)
               Text(
                 mother.left == null
-                    ? 'Mother ${tagWords(mother)}'
-                    : 'Mother ${tagWords(mother)}, ${_left(mother)}',
+                    ? tr('Mother {tag}', {'tag': tagWords(mother)})
+                    : tr('Mother {tag}, {left}', {'tag': tagWords(mother), 'left': _left(mother)}),
                 style: Look.small,
               ),
             if (calf.born case final born?) Text(monthsWords(wholeMonths(born, day)), style: Look.small),
@@ -132,14 +133,17 @@ class WeanRow extends StatelessWidget {
     );
   }
 
-  static String _left(Animal mother) => mother.left == 'sold' ? 'was sold' : 'is gone';
+  static String _left(Animal mother) => mother.left == 'sold' ? tr('was sold') : tr('is gone');
 
   Widget _weight(BuildContext context) => Semantics(
     container: true,
     button: true,
     label: grams == null
-        ? 'Weigh ${tagWords(calf)}'
-        : '${tagWords(calf)} weighs ${numberWords(grams! / 1000)} kg, change',
+        ? tr('Weigh {tag}', {'tag': tagWords(calf)})
+        : tr('{tag} weighs {number} kg, change', {
+            'tag': tagWords(calf),
+            'number': numberWords(grams! / 1000),
+          }),
     excludeSemantics: true,
     onTap: onWeigh,
     child: InkWell(
@@ -165,8 +169,8 @@ class WeanRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 6,
       children: [
-        Text('Is ${tagWords(calf)} a heifer or a bull?'),
-        Choices(const {NewCalf.female: 'Heifer', NewCalf.male: 'Bull'}, picked: sex, onPicked: onSex),
+        Text(tr('Is {tag} a heifer or a bull?', {'tag': tagWords(calf)})),
+        Choices({NewCalf.female: tr('Heifer'), NewCalf.male: tr('Bull')}, picked: sex, onPicked: onSex),
       ],
     ),
   );

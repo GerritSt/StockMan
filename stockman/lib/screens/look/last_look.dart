@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/record.dart';
+import '../../words/words.dart';
 import 'look.dart';
 import 'save_button.dart';
 
@@ -65,7 +66,7 @@ class _LastLookState extends State<LastLook> {
       if (widget.note case final note?) ...[Text(note, style: Look.small), const SizedBox(height: 10)],
       SaveButton(widget.button, onSave: _resting ? null : _save),
       const SizedBox(height: 4),
-      TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Not yet')),
+      TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Not yet'))),
     ],
   );
 

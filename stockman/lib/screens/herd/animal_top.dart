@@ -4,6 +4,7 @@ import '../../farm/cattle.dart';
 import '../../farm/checks.dart';
 import '../../farm/farm.dart';
 import '../../farm/groups.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/ear_tag.dart';
 import '../look/look.dart';
@@ -22,8 +23,8 @@ class CardTop extends StatelessWidget {
   Widget build(BuildContext context) {
     final farm = FarmScope.of(context).farm, before = farm.oldTags(animal.id);
     final parents = [
-      if (_tagOf(farm, animal.mother) case final mother?) 'Mother $mother',
-      if (_tagOf(farm, animal.father) case final father?) 'father $father',
+      if (_tagOf(farm, animal.mother) case final mother?) tr('Mother {mother}', {'mother': mother}),
+      if (_tagOf(farm, animal.father) case final father?) tr('father {father}', {'father': father}),
     ].join(', ');
     return AnimalTop(
       tag: animal.tag,
@@ -31,7 +32,7 @@ class CardTop extends StatelessWidget {
       title: animalWords(animal.kind, animal.breed?.name ?? ''),
       lines: [
         ..._placeAndLookAlike(farm, animal),
-        if (before.isNotEmpty) Text('Was ${before.join(', ')}', style: Look.small),
+        if (before.isNotEmpty) Text(tr('Was {before}', {'before': before.join(', ')}), style: Look.small),
         if (parents.isNotEmpty) Text(parents, style: Look.small),
       ],
     );
@@ -77,14 +78,17 @@ List<Widget> _placeAndLookAlike(Farm farm, Animal animal) {
     Wrap(
       spacing: 8,
       children: [
-        Text(group == null ? 'No group yet' : groupTitle(group.name), style: Look.small),
+        Text(group == null ? tr('No group yet') : groupTitle(group.name), style: Look.small),
         if (group != null) CampOf(group),
       ],
     ),
     if (animal.left == null)
       for (final check in checkTag(farm, animal.tag))
         Text(
-          '${animal.tag}, not ${(check.facts['tags'] as List).join(' or ')}',
+          tr('{tag}, not {others}', {
+            'tag': animal.tag,
+            'others': listWords((check.facts['tags'] as List).cast<String>(), last: 'or'),
+          }),
           style: Look.small.copyWith(color: Look.warning, fontWeight: FontWeight.w700),
         ),
   ];

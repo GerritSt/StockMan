@@ -4,6 +4,7 @@ import '../../../farm/list/list_check.dart';
 import '../../../farm/list/load_list.dart';
 import '../../../farm/list/loads.dart';
 import '../../../farm/people.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/choices.dart';
 import '../../look/ear_tag.dart';
@@ -47,7 +48,7 @@ class QuestionAboutRows extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          answer == null ? 'Answer' : answerGiven(question, answer!),
+          answer == null ? tr('Answer') : answerGiven(question, answer!),
           style: answer == null ? Look.strong.copyWith(color: Look.warning) : Look.small,
         ),
         const Icon(Icons.chevron_right),
@@ -112,7 +113,7 @@ class _AnswersState extends State<_Answers> {
             runSpacing: 5,
             children: [
               for (final row in question.rows.take(24)) EarTag(tag: row.tag, colour: row.colour),
-              if (question.rows.length > 24) Text('and ${question.rows.length - 24} more'),
+              if (question.rows.length > 24) Text(tr('and {n} more', {'n': question.rows.length - 24})),
             ],
           ),
         if (question.isAboutWeights)
@@ -128,7 +129,7 @@ class _AnswersState extends State<_Answers> {
             picked: widget.given != null && says == widget.given,
             onTap: () => _pick(says),
           ),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Close'))),
       ],
     );
   }
@@ -152,8 +153,8 @@ class ListQuestionRow extends StatelessWidget {
   Widget build(BuildContext context) => ListTile(
     leading: const SizedBox(width: 50, child: Icon(Icons.assignment_outlined, color: Look.main)),
     title: Text(switch (load.check.unanswered.length) {
-      1 => '1 question about your file',
-      final n => '$n questions about your file',
+      1 => tr('1 question about your file'),
+      final n => tr('{n} questions about your file', {'n': n}),
     }),
     subtitle: Text(load.file),
     trailing: const Icon(Icons.chevron_right),
@@ -176,13 +177,13 @@ class ListQuestionsPage extends StatelessWidget {
     final load = scope.farm.loads.where((one) => one.id == this.load).firstOrNull;
     final open = load?.check.unanswered.toList() ?? const <ListQuestion>[];
     return Scaffold(
-      appBar: const FarmHeader('Questions'),
+      appBar: FarmHeader(tr('Questions')),
       body: ListView(
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(Look.side, 14, Look.side, 8),
             child: Text(
-              open.isEmpty ? 'Every question is answered' : 'These wait until you answer',
+              open.isEmpty ? tr('Every question is answered') : tr('These wait until you answer'),
               style: Look.small,
             ),
           ),
@@ -210,12 +211,12 @@ class ListQuestionsPage extends StatelessWidget {
       SnackBar(
         content: Text(
           added.cattle + added.weights > 0
-              ? '${broughtWords(added.cattle, added.weights)} added'
+              ? tr('{brought} added', {'brought': broughtWords(added.cattle, added.weights)})
               : answer == Says.note
-              ? 'Kept as a note'
+              ? tr('Kept as a note')
               : question.isAboutWeights
-              ? 'Left out'
-              : 'Left out of the herd',
+              ? tr('Left out')
+              : tr('Left out of the herd'),
         ),
       ),
     );

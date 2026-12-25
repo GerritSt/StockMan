@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../words/words.dart';
 import '../look/header.dart';
 import '../look/look.dart';
 import '../look/save_button.dart';
@@ -43,7 +44,7 @@ class _FormPageState extends State<FormPage> {
     final button = SaveButton(
       key: _button,
       missing ?? widget.button,
-      whileBusy: 'One moment',
+      whileBusy: tr('One moment'),
       onSave: missing == null ? widget.onDone : null,
     );
     return Scaffold(
@@ -161,6 +162,6 @@ const shortestPassword = 8;
 /// Says how many characters are missing, or null.
 String? tooShort(String password) => switch (shortestPassword - password.length) {
   <= 0 => null,
-  1 => '1 more character',
-  final missing => '$missing more characters',
+  1 => tr('1 more character'),
+  final missing => tr('{missing} more characters', {'missing': missing}),
 };

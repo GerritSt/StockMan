@@ -2,6 +2,7 @@ import 'package:flutter/material.dart' hide FormField;
 
 import '../../../farm/cattle.dart';
 import '../../../farm/farm.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/choices.dart';
 import '../../look/ear_tag.dart';
@@ -43,15 +44,20 @@ class _NewTagFormState extends State<NewTagForm> {
     final book = FarmScope.of(context).book, tag = _typed.value, who = widget.card.who;
     await book.addTagColour(colour);
     final record = await book.changeTag(_animal.id, tag: tag, colour: colour, reason: _reason);
-    if (mounted) widget.card.onSaved(record, _isFirst ? '$tag is saved' : '$who is now $tag');
+    if (mounted) {
+      widget.card.onSaved(
+        record,
+        _isFirst ? tr('{tag} is saved', {'tag': tag}) : tr('{who} is now {tag}', {'who': who, 'tag': tag}),
+      );
+    }
   }
 
   String? _missing(Farm farm, String tag) {
-    if (tag.isEmpty) return 'Type the new number';
-    if (tag == _animal.tag) return 'This is the same number';
-    if (farm.tagInUse(tag)) return '$tag is already in the herd';
-    if (farm.tagHasLeft(tag)) return '$tag left the herd, use another';
-    return _isFirst || _reason != null ? null : 'Choose what happened to ${_animal.tag}';
+    if (tag.isEmpty) return tr('Type the new number');
+    if (tag == _animal.tag) return tr('This is the same number');
+    if (farm.tagInUse(tag)) return tr('{tag} is already in the herd', {'tag': tag});
+    if (farm.tagHasLeft(tag)) return tr('{tag} left the herd, use another', {'tag': tag});
+    return _isFirst || _reason != null ? null : tr('Choose what happened to {tag}', {'tag': _animal.tag});
   }
 
   @override
@@ -61,15 +67,17 @@ class _NewTagFormState extends State<NewTagForm> {
       final farm = FarmScope.of(context).farm, colour = _colour ?? _animal.colour;
       return JobForm(
         widget.card,
-        title: _isFirst ? 'First tag' : 'New tag',
+        title: _isFirst ? tr('First tag') : tr('New tag'),
         filledIn: tag.isNotEmpty || _colour != null || _reason != null,
         missing: _missing(farm, tag),
-        button: _isFirst ? 'Save tag $tag' : 'Give ${_animal.tag} the tag $tag',
+        button: _isFirst
+            ? tr('Save tag {tag}', {'tag': tag})
+            : tr('Give {tag} the tag {tag2}', {'tag': _animal.tag, 'tag2': tag}),
         onSave: () => _save(colour),
         withKeys: (button) => NumberPad.tag(typed: _typed, button: button),
         children: [
           FormLine(
-            'New number',
+            tr('New number'),
             warning: tag.isEmpty ? null : _lookTwice(farm, tag),
             child: Align(
               alignment: Alignment.centerLeft,
@@ -80,15 +88,15 @@ class _NewTagFormState extends State<NewTagForm> {
           ),
           if (!_isFirst)
             FormLine(
-              'Old tag',
+              tr('Old tag'),
               child: Choices<String>(
-                const {'Lost': 'Lost', 'Damaged': 'Damaged', 'Wrong': 'Wrong'},
+                {'Lost': tr('Lost'), 'Damaged': tr('Damaged'), 'Wrong': tr('Wrong')},
                 picked: _reason,
                 onPicked: (reason) => setState(() => _reason = reason),
               ),
             ),
           FormLine(
-            'Colour',
+            tr('Colour'),
             child: TagColours(
               {...farm.tagColours, colour}.where(tagColours.containsKey).toList(),
               picked: colour,
@@ -109,7 +117,7 @@ class _NewTagFormState extends State<NewTagForm> {
     ];
     return [
       if (alike.isNotEmpty) alike,
-      if (had.isNotEmpty) '${had.join(', ')} had this number before',
+      if (had.isNotEmpty) tr('{had} had this number before', {'had': had.join(', ')}),
     ].join('\n').nullIfEmpty;
   }
 }

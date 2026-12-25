@@ -12,6 +12,7 @@ import '../../farm/people.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
 import '../../farm/undo.dart';
+import '../../words/words.dart';
 import '../words/animal_words.dart';
 import '../words/event_words.dart';
 import '../words/group_words.dart';
@@ -75,12 +76,13 @@ String? undoneWords(Farm farm, Record record, {String? animal}) {
   if (jobOf(record.kind) != null) return null;
   final wrong = animal == null ? null : farm.oldWeightFoundWrong(record, animal);
   if (!farm.wasTakenBack(record) && wrong == null) return null;
-  final back = wrong ?? farm.latest(record), reason = back.reason?.toLowerCase();
-  if (reason == null) return 'Undone';
+  final back = wrong ?? farm.latest(record),
+      reason = back.reason == null ? null : said(back.reason!).toLowerCase();
+  if (reason == null) return tr('Undone');
   final moved = farm.movedTo(record),
-      by = farm.people.length > 1 ? ' by ${farm.personName(back.person)}' : '';
+      by = farm.people.length > 1 ? tr(' by {person}', {'person': farm.personName(back.person)}) : '';
   final tag = moved == null ? null : farm.animal(moved.about.first)?.tag;
-  return '${tag == null ? 'Taken back' : 'Moved to $tag'}$by, $reason';
+  return '${tag == null ? tr('Taken back') : tr('Moved to {tag}', {'tag': tag})}$by, $reason';
 }
 
 const _nothing = ('', <String>[]);
@@ -101,7 +103,10 @@ const _nothing = ('', <String>[]);
       if ((animals as List).any(own.contains)) jobTitle(job),
   ];
   if (skipped.isNotEmpty) {
-    return ('${skipped.join(' and ')} skipped', [?record.reason, ?_ignored(farm, record)]);
+    return (
+      tr('{skipped} skipped', {'skipped': listWords(skipped)}),
+      [?_reason(record), ?_ignored(farm, record)],
+    );
   }
 
   if (record.answers case final question? when about || _moveOf(farm, record, animal) != null) {
@@ -118,26 +123,48 @@ const _nothing = ('', <String>[]);
     switch (what) {
       case What.type:
         final row = farm.rowOf(record, animal);
-        return ('Joined the herd', [if (row != null) 'From ${row.file}, ${row.sheet}, row ${row.row}']);
+        return (
+          tr('Joined the herd'),
+          [
+            if (row != null)
+              tr('From {file}, {sheet}, row {row}', {'file': row.file, 'sheet': row.sheet, 'row': row.row}),
+          ],
+        );
       case What.breed:
-        return ('Breed added', [breedWords(Breed.fromData(to)!)]);
+        return (tr('Breed added'), [breedWords(Breed.fromData(to)!)]);
       case What.tag when to == '':
-        return ('Tag $before went to another animal', const []);
+        return (tr('Tag {before} went to another animal', {'before': before}), const []);
       case What.tag:
-        return (first ? 'First tag $to' : 'New tag $to', [if (!first) 'Was $before', ?record.reason]);
+        return (
+          first ? tr('First tag {to}', {'to': to}) : tr('New tag {to}', {'to': to}),
+          [
+            if (!first) tr('Was {before}', {'before': before}),
+            ?_reason(record),
+          ],
+        );
       case What.group when to == null:
-        return ('Taken out of ${group(before)}', const []);
+        return (tr('Taken out of {group}', {'group': group(before)}), const []);
       case What.group:
-        return ('Put in ${group(to)}', [if (!first) 'From ${group(before)}']);
+        return (
+          tr('Put in {group}', {'group': group(to)}),
+          [
+            if (!first) tr('From {group}', {'group': group(before)}),
+          ],
+        );
       case What.sameAs:
-        return ('Was added twice', const ['It is one animal, and its history is now one.']);
+        return (tr('Was added twice'), [tr('It is one animal, and its history is now one.')]);
     }
   }
   if (_moveOf(farm, record, animal) case Change(:final of, :final to)) {
-    return ('Moved to ${farm.campName(to as String?)}', ['With ${group(of)}']);
+    return (
+      tr('Moved to {camp}', {'camp': farm.campName(to as String?)}),
+      [
+        tr('With {group}', {'group': group(of)}),
+      ],
+    );
   }
   const quiet = {'session-animal-added', 'question-answered'};
-  return about && !quiet.contains(record.kind) ? ('Update the app to see this', const []) : _nothing;
+  return about && !quiet.contains(record.kind) ? (tr('Update the app to see this'), const []) : _nothing;
 }
 
 /// The move of the whole group, when this animal was in it.
@@ -153,21 +180,23 @@ Change? _moveOf(Farm farm, Record record, String animal) => record.changes
     if (job is Dose) _bottleWords(job.read(record.v, record.data)),
   ].join(', ');
   final title = switch (job.id) {
-    'weigh' => result.takenBack ? 'Weight taken back' : 'Weighed',
-    'vaccinate' => result.takenBack ? 'Not vaccinated after all' : 'Vaccinated',
-    'brand' || 'castrate' || 'dehorn' when result.takenBack => 'Not ${onceWords(job, null)} after all',
-    'brand' when result.data[Brand.tattoo] == true => 'Tattooed',
-    'brand' => 'Branded',
+    'weigh' => result.takenBack ? tr('Weight taken back') : tr('Weighed'),
+    'vaccinate' => result.takenBack ? tr('Not vaccinated after all') : tr('Vaccinated'),
+    'brand' ||
+    'castrate' ||
+    'dehorn' when result.takenBack => tr('Not {job} after all', {'job': onceWords(job, null)}),
+    'brand' when result.data[Brand.tattoo] == true => tr('Tattooed'),
+    'brand' => tr('Branded'),
     'castrate' || 'dehorn' => jobDone(job.id),
-    'deworm' => result.takenBack ? 'Not dewormed after all' : 'Dewormed',
-    final id => result.takenBack ? '${jobResult(id)} taken back' : jobResult(id),
+    'deworm' => result.takenBack ? tr('Not dewormed after all') : tr('Dewormed'),
+    final id => result.takenBack ? tr('{job} taken back', {'job': jobResult(id)}) : jobResult(id),
   };
   return (
     title,
     [
       if (!result.takenBack && value(result.latest).isNotEmpty) value(result.latest),
       for (var i = all.length - 1; i > 0; i--)
-        '${all[i - 1].data.isEmpty ? 'Was taken back' : 'Was ${value(all[i - 1]).isEmpty ? 'done' : value(all[i - 1])}'}: ${all[i].reason}',
+        '${all[i - 1].data.isEmpty ? tr('Was taken back') : tr('Was {before}', {'before': value(all[i - 1]).isEmpty ? tr('done') : value(all[i - 1])})}: ${said(all[i].reason ?? '')}',
       ?_ignored(farm, result.latest),
     ],
   );
@@ -176,8 +205,10 @@ Change? _moveOf(Farm farm, Record record, String animal) => record.changes
 String _bottleWords(Data data) {
   final bottle = Dose.bottleOf(data), given = data[Dose.given] as int?;
   final ml = given == null ? '' : '${given % 1000 == 0 ? given ~/ 1000 : given / 1000} ml ';
-  return '$ml${bottle.name}, batch ${bottle.batch}';
+  return tr('{ml}{name}, batch {batch}', {'ml': ml, 'name': bottle.name, 'batch': bottle.batch});
 }
 
 String? _ignored(Farm farm, Record record) =>
-    farm.wasDiscarded(record) ? 'Does not count, the session was discarded' : null;
+    farm.wasDiscarded(record) ? tr('Does not count, the session was discarded') : null;
+
+String? _reason(Record record) => record.reason == null ? null : said(record.reason!);

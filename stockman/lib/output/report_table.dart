@@ -1,5 +1,6 @@
 import '../farm/record.dart';
 import '../farm/session_report.dart';
+import '../words/words.dart';
 
 /// The words of the app that stand in a file. They live in `screens/words/`, which files may not read,
 /// so the screen gives them.
@@ -32,15 +33,15 @@ class FileWords {
 class ReportTable {
   ReportTable(SessionReport report, FileWords words)
     : title = report.groups.isEmpty
-          ? 'Cattle'
-          : _list([for (final name in report.groups) words.groupTitle(name)]),
+          ? tr('Cattle')
+          : listWords([for (final name in report.groups) words.groupTitle(name)]),
       farm = report.farm,
       day = _day(report.day),
-      count = report.rows.length == 1 ? '1 animal' : '${report.rows.length} cattle',
+      count = report.rows.length == 1 ? tr('1 animal') : tr('{n} cattle', {'n': report.rows.length}),
       camps = switch (report.camps) {
         [] => '',
-        [final one] => 'Camp $one',
-        final more => 'Camps ${_list(more)}',
+        [final one] => tr('Camp {name}', {'name': one}),
+        final more => tr('Camps {names}', {'names': listWords(more)}),
       },
       bottles = [for (final bottle in report.bottles) _bottle(report, bottle, words)],
       notDone = _notDone(report, words),
@@ -49,7 +50,7 @@ class ReportTable {
       average = _average(report),
       onItsSide = report.jobs.length > 4,
       small = report.jobs.length > 7,
-      recordedBy = 'Recorded by ${_list(report.people)}';
+      recordedBy = tr('Recorded by {people}', {'people': listWords(report.people)});
 
   final String title, farm, day, count, camps, recordedBy;
 
@@ -122,9 +123,9 @@ String shownValue(ReportJob job, Object value, FileWords words) => switch (value
 };
 
 List<PaperColumn> _columns(SessionReport report, FileWords words) => [
-  const PaperColumn('Tag', 11),
-  const PaperColumn('Animal', 23),
-  if (_severalGroups(report)) const PaperColumn('Group', 18),
+  PaperColumn(tr('Tag'), 11),
+  PaperColumn(tr('Animal'), 23),
+  if (_severalGroups(report)) PaperColumn(tr('Group'), 18),
   for (final (index, job) in report.jobs.indexed)
     PaperColumn(
       [words.jobColumn(job.job), ?job.unit].join(', '),
@@ -138,7 +139,7 @@ PaperRow _row(SessionReport report, ReportRow row, FileWords words) {
     for (final (index, result) in row.results.indexed) ?_note(report.jobs[index], result, words),
   ];
   return PaperRow([
-    PaperCell(row.tag.isEmpty ? 'No tag' : row.tag),
+    PaperCell(row.tag.isEmpty ? tr('No tag') : row.tag),
     PaperCell(words.animal(row.kind, row.breed)),
     if (_severalGroups(report)) PaperCell(row.group.isEmpty ? '' : words.groupTitle(row.group)),
     for (final (index, result) in row.results.indexed) _result(report, report.jobs[index], result, words),
@@ -149,14 +150,16 @@ bool _severalGroups(SessionReport report) => report.groups.length > 1;
 
 PaperCell _result(SessionReport report, ReportJob job, ReportResult result, FileWords words) =>
     switch (result.outcome) {
-      Outcome.left => const PaperCell('Not done', noResult: true),
-      Outcome.skipped => const PaperCell('Skipped', noResult: true),
+      Outcome.left => PaperCell(tr('Not done'), noResult: true),
+      Outcome.skipped => PaperCell(tr('Skipped'), noResult: true),
       Outcome.notAsked => const PaperCell('–', noResult: true),
       Outcome.done => PaperCell(switch ((result.value, result.bottle)) {
         (final value?, _) => shownValue(job, value, words),
         // With one bottle, the line above the table already says which.
-        (_, final bottle?) when report.bottles.length > 1 =>
-          '${_given(job, result, words)}, batch ${bottle.batch}',
+        (_, final bottle?) when report.bottles.length > 1 => tr('{given}, batch {batch}', {
+          'given': _given(job, result, words),
+          'batch': bottle.batch,
+        }),
         _ => _given(job, result, words),
       }),
     };
@@ -175,13 +178,13 @@ String? _note(ReportJob job, ReportResult result, FileWords words) {
       if (value != null) [shownValue(job, value, words), ?job.unit].join(' '),
   ];
   final happened = [
-    if (result.outcome != Outcome.done && corrected) 'taken back',
-    if (result.outcome == Outcome.skipped) 'skipped',
-    if (result.outcome == Outcome.done && corrected && before.isEmpty) 'corrected',
-    if (before.isNotEmpty) 'was ${before.join(', then ')}',
+    if (result.outcome != Outcome.done && corrected) tr('taken back'),
+    if (result.outcome == Outcome.skipped) tr('skipped'),
+    if (result.outcome == Outcome.done && corrected && before.isEmpty) tr('corrected'),
+    if (before.isNotEmpty) tr('was {before}', {'before': before.join(tr(', then '))}),
   ].join(', ');
   final what = [words.jobColumn(job.job), if (happened.isNotEmpty) happened].join(' ');
-  return result.reason == null ? what : '$what: ${result.reason}';
+  return result.reason == null ? what : '$what: ${said(result.reason!)}';
 }
 
 String? _notDone(SessionReport report, FileWords words) {
@@ -191,7 +194,7 @@ String? _notDone(SessionReport report, FileWords words) {
           when n > 0)
         '${words.jobColumn(job.job)} $n',
   ];
-  return left.isEmpty ? null : 'Not done: ${left.join(', ')}';
+  return left.isEmpty ? null : tr('Not done: {jobs}', {'jobs': left.join(', ')});
 }
 
 /// Of the first job with numbers, which is the weight. Rounded to whole kg, as in the design.
@@ -203,7 +206,7 @@ PaperAverage? _average(SessionReport report) {
     ];
     if (values.length < 2) continue;
     final average = values.reduce((a, b) => a + b) / values.length;
-    return PaperAverage('Average of ${values.length}', [
+    return PaperAverage(tr('Average of {n}', {'n': values.length}), [
       if (_severalGroups(report)) '',
       for (var other = 0; other < report.jobs.length; other++) other == index ? '${average.round()}' : '',
     ]);
@@ -217,18 +220,19 @@ String _bottle(SessionReport report, ReportBottle bottle, FileWords words) {
       if (report.rows.any((row) => row.results[index].bottle == bottle)) words.jobColumn(job.job),
   ].firstOrNull;
   // A bottle that was picked and not used yet belongs to no result.
-  return '${job ?? 'Bottle'}: ${bottle.product}, batch ${bottle.batch}, expires ${monthOnPaper(bottle.expires)}';
+  return tr('{job}: {product}, batch {batch}, expires {month}', {
+    'job': job ?? tr('Bottle'),
+    'product': bottle.product,
+    'batch': bottle.batch,
+    'month': monthOnPaper(bottle.expires),
+  });
 }
-
-/// A, B and C.
-String _list(List<String> names) =>
-    names.length < 2 ? names.join() : '${names.sublist(0, names.length - 1).join(', ')} and ${names.last}';
 
 String _day(Day day) => '${int.parse(day.text.substring(8))} ${monthOnPaper(day.text)}';
 
 /// 2027-06 becomes June 2027. Paper has room for the whole name.
 String monthOnPaper(String month) =>
-    '${_months[int.parse(month.substring(5, 7)) - 1]} ${month.substring(0, 4)}';
+    '${tr(_months[int.parse(month.substring(5, 7)) - 1])} ${month.substring(0, 4)}';
 
 const _months = [
   'January', 'February', 'March', 'April', 'May', 'June', //

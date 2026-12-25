@@ -11,6 +11,7 @@ import '../../../farm/record.dart';
 import '../../../farm/records_out.dart';
 import '../../../farm/sessions.dart';
 import '../../../output/farm_file.dart';
+import '../../../words/words.dart';
 import '../../words/count_words.dart';
 import '../../words/detail_words.dart';
 import '../../words/group_words.dart';
@@ -36,11 +37,15 @@ FileSheet _cattle(Farm farm) {
   own.removeAll(const {Kept.born, Kept.breed, Kept.kind, Kept.colour, Kept.mother, Kept.oldTag});
   // Two columns with one name can't be told apart.
   final fixed = {for (final column in _ofAnimal) column.heading.toLowerCase()};
-  final names = {for (final name in own) name: fixed.contains(name.toLowerCase()) ? '$name (own)' : name};
+  final names = {
+    for (final name in own)
+      name: fixed.contains(name.toLowerCase()) ? tr('{name} (own)', {'name': name}) : name,
+  };
   final gone = all.where((animal) => animal.left != null).length;
   return FileSheet(
-    name: 'Cattle',
-    says: '${cattleWords(all.length)}${gone == 0 ? '' : ', $gone of them sold or died'}',
+    id: 'Cattle',
+    name: tr('Cattle'),
+    says: '${cattleWords(all.length)}${gone == 0 ? '' : tr(', {gone} of them sold or died', {'gone': gone})}',
     columns: [..._ofAnimal, for (final name in own) FileColumn('own $name', names[name])],
     rows: [
       for (final animal in all)
@@ -49,23 +54,23 @@ FileSheet _cattle(Farm farm) {
   );
 }
 
-const _ofAnimal = [
-  FileColumn('Tag'),
-  FileColumn('Tag colour'),
-  FileColumn('Kind'),
-  FileColumn('Breed'),
-  FileColumn('Born'),
-  FileColumn('Mother'),
-  FileColumn('Father'),
-  FileColumn('Group'),
-  FileColumn('Camp'),
-  FileColumn('Status'),
-  FileColumn('Status since'),
-  FileColumn('Weight, kg'),
-  FileColumn('Weighed on'),
-  FileColumn('No slaughter up to and including'),
-  FileColumn('Brand'),
-  FileColumn('Old tag number'),
+List<FileColumn> get _ofAnimal => [
+  fileColumn('Tag'),
+  fileColumn('Tag colour'),
+  fileColumn('Kind'),
+  fileColumn('Breed'),
+  fileColumn('Born'),
+  fileColumn('Mother'),
+  fileColumn('Father'),
+  fileColumn('Group'),
+  fileColumn('Camp'),
+  fileColumn('Status'),
+  fileColumn('Status since'),
+  fileColumn('Weight, kg'),
+  fileColumn('Weighed on'),
+  fileColumn('No slaughter up to and including'),
+  fileColumn('Brand'),
+  fileColumn('Old tag number'),
 ];
 
 List<Object> _animal(Farm farm, Animal animal) {
@@ -102,8 +107,8 @@ List<Object> _animal(Farm farm, Animal animal) {
 }
 
 (String, Day?) _status(Farm farm, Animal animal) => switch (animal.left) {
-  null => animal.isMissing ? ('Missing', animal.missingSince) : ('In the herd', null),
-  final left => (left == 'sold' ? 'Sold' : 'Died', farm.changes(animal.id, What.left).last.record.on),
+  null => animal.isMissing ? (tr('Missing'), animal.missingSince) : (tr('In the herd'), null),
+  final left => (left == 'sold' ? tr('Sold') : tr('Died'), farm.changes(animal.id, What.left).last.record.on),
 };
 
 FileSheet _weights(Farm farm) {
@@ -116,18 +121,19 @@ FileSheet _weights(Farm farm) {
           weight.grams / 1000,
           weight.gained == null ? '' : weight.gained! / 1000,
           // Nobody knows who weighed it then.
-          weight.record.kind == oldWeights ? 'From your list' : farm.personName(weight.record.person),
+          weight.record.kind == oldWeights ? tr('From your list') : farm.personName(weight.record.person),
         ],
   ];
   return FileSheet(
-    name: 'Weights',
-    says: rows.length == 1 ? '1 weight' : '${rows.length} weights',
-    columns: const [
-      FileColumn('Tag'),
-      FileColumn('Day'),
+    id: 'Weights',
+    name: tr('Weights'),
+    says: rows.length == 1 ? tr('1 weight') : tr('{n} weights', {'n': rows.length}),
+    columns: [
+      fileColumn('Tag'),
+      fileColumn('Day'),
       FileColumn('kg'),
-      FileColumn('Since last', 'Since last, kg'),
-      FileColumn('By'),
+      fileColumn('Since last', 'Since last, kg'),
+      fileColumn('By'),
     ],
     rows: rows,
   );
@@ -141,8 +147,8 @@ FileSheet _medicine(Farm farm) {
           animal.tag,
           dose.record.on.text,
           switch (dose.record.data['problem']) {
-            final String problem => problem,
-            _ => dose.record.kind == 'vet-visited' ? 'Vet\'s visit' : jobTitle(dose.use),
+            final String problem => said(problem),
+            _ => dose.record.kind == 'vet-visited' ? tr('Vet\'s visit') : jobTitle(dose.use),
           },
           dose.name,
           dose.bottle?.batch ?? '',
@@ -154,19 +160,20 @@ FileSheet _medicine(Farm farm) {
         ],
   ];
   return FileSheet(
-    name: 'Medicine',
-    says: rows.length == 1 ? '1 dose or treatment' : '${rows.length} doses and treatments',
-    columns: const [
-      FileColumn('Tag'),
-      FileColumn('Day'),
-      FileColumn('For'),
-      FileColumn('Medicine'),
-      FileColumn('Batch'),
-      FileColumn('Expires'),
-      FileColumn('Dose', 'Dose, ml'),
-      FileColumn('Label', 'Dose on the label'),
-      FileColumn('No slaughter up to and including'),
-      FileColumn('By'),
+    id: 'Medicine',
+    name: tr('Medicine'),
+    says: rows.length == 1 ? tr('1 dose or treatment') : tr('{n} doses and treatments', {'n': rows.length}),
+    columns: [
+      fileColumn('Tag'),
+      fileColumn('Day'),
+      fileColumn('For'),
+      fileColumn('Medicine'),
+      fileColumn('Batch'),
+      fileColumn('Expires'),
+      fileColumn('Dose', 'Dose, ml'),
+      fileColumn('Label', 'Dose on the label'),
+      fileColumn('No slaughter up to and including'),
+      fileColumn('By'),
     ],
     rows: rows,
   );

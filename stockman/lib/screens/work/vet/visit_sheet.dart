@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../farm/people.dart';
 import '../../../farm/record.dart';
 import '../../../farm/vet_visit.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/look.dart';
 import '../../look/popup.dart';
@@ -28,8 +29,10 @@ class ReportToCome extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListTile(
     leading: const SizedBox(width: 50, child: Icon(vetSign, color: Look.main)),
-    title: Text('Report from ${visit.vet}'),
-    subtitle: Text('Visit of ${_day(visit, FarmScope.of(context).book.today)}, take a photo of it'),
+    title: Text(tr('Report from {vet}', {'vet': visit.vet})),
+    subtitle: Text(
+      tr('Visit of {day}, take a photo of it', {'day': _day(visit, FarmScope.of(context).book.today)}),
+    ),
     trailing: const Icon(Icons.chevron_right),
     onTap: () => openVisit(context, visit.id),
   );
@@ -48,8 +51,8 @@ class VisitButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), visit = scope.farm.vetVisit(this.visit);
     final words = switch (visit?.report) {
-      VetReport.photo => 'Report',
-      VetReport.later when scope.can(Act.recordWork) => 'Add the report',
+      VetReport.photo => tr('Report'),
+      VetReport.later when scope.can(Act.recordWork) => tr('Add the report'),
       _ => null,
     };
     return words == null
@@ -69,7 +72,7 @@ Future<void> openVisit(BuildContext context, String visit) {
   final farm = FarmScope.of(context).farm;
   return showSheet(
     context,
-    title: 'Report from ${farm.vetVisit(visit)?.vet ?? 'the vet'}',
+    title: tr('Report from {vet}', {'vet': farm.vetVisit(visit)?.vet ?? tr('the vet')}),
     builder: (_) => _Visit(visit),
   );
 }
@@ -97,7 +100,7 @@ class _VisitState extends State<_Visit> {
       final taken = photo ? await askReportPhoto(context) : null;
       if (!photo || taken != null) {
         await book.addReport(widget.visit, taken);
-        say.showSnackBar(SnackBar(content: Text(photo ? 'The report is saved' : 'Saved')));
+        say.showSnackBar(SnackBar(content: Text(photo ? tr('The report is saved') : tr('Saved'))));
         if (mounted) return sheet.pop();
       }
     } catch (problem) {
@@ -111,7 +114,7 @@ class _VisitState extends State<_Visit> {
     final scope = FarmScope.of(context), today = scope.book.today;
     // Another phone may have undone the visit while this is open.
     final visit = scope.farm.vetVisit(widget.visit);
-    if (visit == null) return const Text('This is not on the farm any more.');
+    if (visit == null) return Text(tr('This is not on the farm any more.'));
     final day = _day(visit, today);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -119,7 +122,7 @@ class _VisitState extends State<_Visit> {
       children: [
         Text(
           [
-            '${day[0].toUpperCase()}${day.substring(1)}',
+            capital(day),
             vetDoneWords(visit).toLowerCase(),
             if (visit.cattle > 0) cattleWords(visit.cattle),
           ].join(', '),
@@ -130,13 +133,10 @@ class _VisitState extends State<_Visit> {
         if (visit.photo case final photo?)
           ReportPhoto(photo)
         else if (visit.report == VetReport.later && scope.can(Act.recordWork)) ...[
-          FilledButton(
-            onPressed: _busy ? null : () => _add(photo: true),
-            child: const Text('Add the report'),
-          ),
-          OutlinedButton(onPressed: _busy ? null : () => _add(photo: false), child: const Text('No report')),
+          FilledButton(onPressed: _busy ? null : () => _add(photo: true), child: Text(tr('Add the report'))),
+          OutlinedButton(onPressed: _busy ? null : () => _add(photo: false), child: Text(tr('No report'))),
         ],
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Close'))),
       ],
     );
   }
@@ -145,5 +145,5 @@ class _VisitState extends State<_Visit> {
 /// In the middle of a sentence: today, yesterday or 12 Dec.
 String _day(VetVisit visit, Day today) {
   final day = dayWords(visit.on, today: today);
-  return const {'Today', 'Yesterday'}.contains(day) ? day.toLowerCase() : day;
+  return dayInside(day);
 }

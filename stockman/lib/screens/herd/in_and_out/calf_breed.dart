@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../farm/breed.dart';
+import '../../../words/words.dart';
 import '../../look/look.dart';
 import '../../look/word_button.dart';
 import '../../words/animal_words.dart';
@@ -28,16 +29,16 @@ class CalfBreed extends StatelessWidget {
     spacing: 4,
     children: [
       if (breed case final breed? when !breed.isNotSure) _Bar(breed),
-      Text(_words(breed) ?? 'Not known yet', style: Look.heading),
+      Text(_words(breed) ?? tr('Not known yet'), style: Look.heading),
       if (!byHand) ...[
-        _parent('Mother', mother),
-        _parent('Father', father),
-        Text('Half of each share', style: Look.small),
+        _parent(tr('Mother'), mother),
+        _parent(tr('Father'), father),
+        Text(tr('Half of each share'), style: Look.small),
       ],
       const SizedBox(height: 2),
       Align(
         alignment: Alignment.centerRight,
-        child: WordButton('Change', label: 'Change breed', onPressed: onChange),
+        child: WordButton(tr('Change'), label: tr('Change breed'), onPressed: onChange),
       ),
     ],
   );
@@ -50,7 +51,7 @@ class CalfBreed extends StatelessWidget {
     children: [
       Text(title, style: Look.small),
       Expanded(
-        child: Text(_words(breed) ?? 'Not known', style: Look.small.copyWith(color: Look.text)),
+        child: Text(_words(breed) ?? tr('Not known'), style: Look.small.copyWith(color: Look.text)),
       ),
     ],
   );

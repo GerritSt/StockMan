@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/jobs/all_jobs.dart';
 import '../../farm/session_report.dart';
 import '../../farm/sessions.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
@@ -26,17 +27,17 @@ Future<void> openSessionMenu(BuildContext context, Session session) async {
         if (mayRecordIn(scope, session) && session.jobs.length < allJobs.length)
           OutlinedButton(
             onPressed: () => Navigator.of(sheet).pop(_Picked.addJobs),
-            child: const Text('Add jobs'),
+            child: Text(tr('Add jobs')),
           ),
         if (session.mark case final mark? when mayRecordIn(scope, session)) ...[
           const SizedBox(height: 8),
           OutlinedButton(
             onPressed: () => Navigator.of(sheet).pop(_Picked.changeMark),
-            child: Text('Change the mark ${mark.text}'),
+            child: Text(tr('Change the mark {text}', {'text': mark.text})),
           ),
         ],
         const SizedBox(height: 10),
-        Text('Export without finishing', style: Look.small),
+        Text(tr('Export without finishing'), style: Look.small),
         const SizedBox(height: 8),
         SessionFiles(SessionReport.of(scope.farm, session.id)),
         const SizedBox(height: 8),
@@ -44,9 +45,9 @@ Future<void> openSessionMenu(BuildContext context, Session session) async {
           TextButton(
             onPressed: () => Navigator.of(sheet).pop(_Picked.discard),
             style: _warning,
-            child: const Text('Discard session'),
+            child: Text(tr('Discard session')),
           ),
-        TextButton(onPressed: () => Navigator.of(sheet).pop(), child: const Text('Close')),
+        TextButton(onPressed: () => Navigator.of(sheet).pop(), child: Text(tr('Close'))),
       ],
     ),
   );
@@ -54,7 +55,11 @@ Future<void> openSessionMenu(BuildContext context, Session session) async {
   if (picked == _Picked.addJobs) return openAddJobs(context, session.id);
   if (picked == _Picked.changeMark) return openChangeMark(context, session.id);
   final page = Navigator.of(context);
-  final gone = await showSheet<bool>(context, title: 'Discard $name?', builder: (_) => _Discard(session.id));
+  final gone = await showSheet<bool>(
+    context,
+    title: tr('Discard {name}?', {'name': name}),
+    builder: (_) => _Discard(session.id),
+  );
   if (gone == true) page.pop();
 }
 
@@ -85,19 +90,21 @@ class _DiscardState extends State<_Discard> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(switch (results) {
-          0 => 'Nothing is recorded yet.',
-          1 => '1 result will not count any more. It stays in the history.',
-          _ => '$results results will not count any more. They stay in the history.',
+          0 => tr('Nothing is recorded yet.'),
+          1 => tr('1 result will not count any more. It stays in the history.'),
+          _ => tr('{results} results will not count any more. They stay in the history.', {
+            'results': results,
+          }),
         }, style: Look.plain),
         ReasonPicker(
-          const ['Started by mistake', 'Only trying it out'],
+          ['Started by mistake', 'Only trying it out'],
           _reason,
           onChanged: (reason) => setState(() => _reason = reason),
         ),
-        FilledButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Keep the session')),
+        FilledButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Keep the session'))),
         const SizedBox(height: 8),
         SaveButton(
-          _reason.words.isEmpty ? 'Choose a reason to discard' : 'Discard session',
+          _reason.words.isEmpty ? tr('Choose a reason to discard') : tr('Discard session'),
           warns: true,
           onSave: _reason.words.isEmpty ? null : _discard,
         ),

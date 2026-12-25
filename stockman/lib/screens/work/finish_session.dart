@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/sessions.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
@@ -20,7 +21,7 @@ Future<void> openFinish(
   required VoidCallback onMore,
 }) => showSheet(
   context,
-  title: 'Check and finish',
+  title: tr('Check and finish'),
   builder: (sheet) => _Finish(
     sessionId,
     onAnimal: (animal) {
@@ -67,21 +68,24 @@ class _FinishState extends State<_Finish> {
         SessionSummary(session, onAnimal: widget.onAnimal, onMore: widget.onMore),
         const SizedBox(height: 14),
         if (left > 0) ...[
-          Text(left == 1 ? 'Skip the job not done' : 'Skip the $left jobs not done', style: Look.heading),
+          Text(
+            left == 1 ? tr('Skip the job not done') : tr('Skip the {left} jobs not done', {'left': left}),
+            style: Look.heading,
+          ),
           ReasonPicker(
             const [Reason.absent, Reason.needsReview],
             _reason,
             onChanged: (reason) => setState(() => _reason = reason),
           ),
         ],
-        Text('You cannot change results after finishing.', style: Look.small),
+        Text(tr('You cannot change results after finishing.'), style: Look.small),
         const SizedBox(height: 10),
         SaveButton(switch (left) {
-          0 => 'Finish session',
-          _ when needsReason => 'Choose a reason to skip',
-          _ => 'Skip $left and finish',
+          0 => tr('Finish session'),
+          _ when needsReason => tr('Choose a reason to skip'),
+          _ => tr('Skip {left} and finish', {'left': left}),
         }, onSave: needsReason ? null : _finish),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Keep recording')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Keep recording'))),
       ],
     );
   }

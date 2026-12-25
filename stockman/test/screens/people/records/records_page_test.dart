@@ -154,7 +154,7 @@ void main() {
     await tap(tester, 'Leave this sheet out');
     expect(find.text('One sheet has to stay'), findsOneWidget);
     expect(
-      find.text('1 sheet, without Cattle and Medicine and Everything else, 3 columns left out'),
+      find.text('1 sheet, without Cattle, Medicine and Everything else, 3 columns left out'),
       findsOneWidget,
     );
   });

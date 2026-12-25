@@ -3,7 +3,7 @@ title: Build log
 summary: What was built for Ignus's version, piece by piece, in plain words.
 status: living
 share: true
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Build log
@@ -48,6 +48,7 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | Task | What you get | Finished |
 | --- | --- | --- |
 | [Add cattle by tag, and sort them](add-by-tag.md) | Type tag after tag and each one is an animal at once, with the breed in eight parts. Cattle without a group can be typed or ticked into one. | 2026-12-24 |
+| [Farmers' Afrikaans](afrikaans.md) | Each person chooses Afrikaans or English, and one short file holds the farm words, so that changing a word changes the whole app. | 2026-12-26 |
 | [One farm day with all seventeen jobs](all-jobs-day.md) | Every common job works on one day, after the app is closed, and between two phones without signal. | 2026-12-25 |
 | [Other jobs on the card of an animal](animal-jobs.md) | Open an animal anywhere and record a treatment, a new tag, missing, a death or a reminder. Each can be undone. | 2026-12-25 |
 | [The app for Ignus](app-for-ignus.md) | All pieces are together. A test does a whole small day in the app, on one phone and on two, and opens every page. | 2026-12-24 |

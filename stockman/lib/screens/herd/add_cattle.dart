@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/cattle.dart';
 import '../../farm/groups.dart';
 import '../../farm/people.dart';
+import '../../words/words.dart';
 import '../farm/pick_groups.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
@@ -108,15 +109,15 @@ class _AddCattlePageState extends State<AddCattlePage> {
             row.isSaved
                 ? FilledButton(
                     onPressed: () => close(() => _typeAgain(row)),
-                    child: const Text('Type the tag again'),
+                    child: Text(tr('Type the tag again')),
                   )
-                : FilledButton(onPressed: () => close(() => _list.save(row)), child: const Text('Try again')),
+                : FilledButton(onPressed: () => close(() => _list.save(row)), child: Text(tr('Try again'))),
             TextButton(
               onPressed: () => close(() => _list.remove(row)),
               style: TextButton.styleFrom(foregroundColor: Look.warning),
-              child: Text(row.isNew ? 'Remove it' : 'Take it out of $group'),
+              child: Text(row.isNew ? tr('Remove it') : tr('Take it out of {group}', {'group': group})),
             ),
-            TextButton(onPressed: () => Navigator.of(sheet).pop(), child: const Text('Close')),
+            TextButton(onPressed: () => Navigator.of(sheet).pop(), child: Text(tr('Close'))),
           ],
         );
       },
@@ -137,7 +138,7 @@ class _AddCattlePageState extends State<AddCattlePage> {
   /// Another group, or other details for new animals.
   Future<void> _change() => showSheet(
     context,
-    title: 'Into which group?',
+    title: tr('Into which group?'),
     builder: (sheet) => StatefulBuilder(
       builder: (_, redraw) {
         void change(VoidCallback what) {
@@ -156,10 +157,10 @@ class _AddCattlePageState extends State<AddCattlePage> {
               onPicked: (group) => change(() => _group = group),
             ),
             const SizedBox(height: 14),
-            Text('A new number becomes', style: Look.small),
+            Text(tr('A new number becomes'), style: Look.small),
             const SizedBox(height: 8),
             DetailsForm(_details, onChanged: (details) => change(() => _details = details)),
-            FilledButton(onPressed: () => Navigator.of(sheet).pop(), child: const Text('Done')),
+            FilledButton(onPressed: () => Navigator.of(sheet).pop(), child: Text(tr('Done'))),
           ],
         );
       },
@@ -178,16 +179,16 @@ class _AddCattlePageState extends State<AddCattlePage> {
     final tags = _list.unsaved.map((row) => row.tag).join(', ');
     final leave = await showSheet<bool>(
       context,
-      title: '$tags ${_list.unsaved.length == 1 ? 'is' : 'are'} not saved',
+      title: tr(_list.unsaved.length == 1 ? '{tags} is not saved' : '{tags} are not saved', {'tags': tags}),
       builder: (sheet) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 8,
         children: [
-          FilledButton(onPressed: () => Navigator.of(sheet).pop(false), child: const Text('Keep recording')),
+          FilledButton(onPressed: () => Navigator.of(sheet).pop(false), child: Text(tr('Keep recording'))),
           TextButton(
             onPressed: () => Navigator.of(sheet).pop(true),
             style: TextButton.styleFrom(foregroundColor: Look.warning),
-            child: const Text('Close without saving'),
+            child: Text(tr('Close without saving')),
           ),
         ],
       ),
@@ -200,13 +201,17 @@ class _AddCattlePageState extends State<AddCattlePage> {
   @override
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), group = _group, again = _again;
-    final count = group == null ? '${_list.rows.length} added' : '${scope.farm.withoutGroup.length} left';
+    final count = group == null
+        ? tr('{n} added', {'n': _list.rows.length})
+        : tr('{n} left', {'n': scope.farm.withoutGroup.length});
     return PopScope(
       canPop: again == null && _list.unsaved.isEmpty,
       onPopInvokedWithResult: (popped, _) => popped ? null : _back(),
       child: Scaffold(
         appBar: FarmHeader(
-          again != null ? 'Not ${again.tag}' : (group == null ? 'Add cattle' : _groupName(group)),
+          again != null
+              ? tr('Not {tag}', {'tag': again.tag})
+              : (group == null ? tr('Add cattle') : _groupName(group)),
           actions: [
             Center(child: Text(count, style: Look.small)),
             const SizedBox(width: 10),
@@ -225,7 +230,7 @@ class _AddCattlePageState extends State<AddCattlePage> {
                   button: FilledButton(
                     onPressed: read.isFine && mayAdd ? _take : null,
                     child: Text(
-                      mayAdd ? read.button : 'You can\'t add cattle on this farm',
+                      mayAdd ? read.button : tr('You can\'t add cattle on this farm'),
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -250,7 +255,11 @@ class _AddCattlePageState extends State<AddCattlePage> {
         if (again != null)
           _Strip(again.details.words)
         else if (_group != null)
-          _Strip('Into ${_groupName(_group!)}', small: 'New ones: ${_details.words}', onChange: _change),
+          _Strip(
+            tr('Into {group}', {'group': _groupName(_group!)}),
+            small: tr('New ones: {words}', {'words': _details.words}),
+            onChange: _change,
+          ),
         Padding(
           padding: const EdgeInsets.fromLTRB(Look.boxSide, 14, Look.boxSide, 6),
           child: alone ? _tagWithDetails(colour) : Center(child: _bigTag(colour)),
@@ -265,7 +274,7 @@ class _AddCattlePageState extends State<AddCattlePage> {
           ),
         ),
         const SizedBox(height: 10),
-        if (rows.isNotEmpty) TagRowsHeading(_group == null ? 'Added' : 'Put in', rows.length),
+        if (rows.isNotEmpty) TagRowsHeading(_group == null ? tr('Added') : tr('Put in'), rows.length),
         for (final row in rows) TagRowTile(row, key: ObjectKey(row), onTap: () => _openRow(row)),
       ],
     );
@@ -290,7 +299,7 @@ class _AddCattlePageState extends State<AddCattlePage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  PickBreedButton(_details, title: 'Breed', onChanged: change),
+                  PickBreedButton(_details, title: tr('Breed'), onChanged: change),
                   const SizedBox(height: 8),
                   PickTagColour(_details, onChanged: change),
                 ],
@@ -333,7 +342,7 @@ class _Strip extends StatelessWidget {
               ),
             ),
             if (onChange != null)
-              Text('Change', style: Look.strong.copyWith(decoration: TextDecoration.underline)),
+              Text(tr('Change'), style: Look.strong.copyWith(decoration: TextDecoration.underline)),
           ],
         ),
       ),

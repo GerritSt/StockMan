@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../words/words.dart';
 import 'header.dart';
 
 /// Stands in for a screen that is not built yet, so that others can already open it.
@@ -11,7 +12,7 @@ class PlainPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: FarmHeader(title),
-    body: const Center(child: Text('Not built yet')),
+    body: Center(child: Text(tr('Not built yet'))),
   );
 }
 

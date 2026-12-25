@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../words/words.dart';
 import 'look.dart';
 
 /// StockMan's own keys, large enough for a thumb at the crush.
@@ -82,7 +83,7 @@ class _NumberPadState extends State<NumberPad> {
           _letter('0'),
           _Key(
             onTap: _delete,
-            child: const Icon(Icons.backspace_outlined, semanticLabel: 'Delete'),
+            child: Icon(Icons.backspace_outlined, semanticLabel: tr('Delete')),
           ),
         ]),
       if (widget.button != null)

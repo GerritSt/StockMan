@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../farm/cattle.dart';
 import '../../../farm/farm.dart';
 import '../../../farm/groups.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/ear_tag.dart';
 import '../../look/look.dart';
@@ -66,7 +67,7 @@ class _PickParentState extends State<_PickParent> {
               children: [
                 Expanded(child: Text(widget.title, style: Look.heading.copyWith(fontSize: 20))),
                 IconButton(
-                  tooltip: 'Close',
+                  tooltip: tr('Close'),
                   color: Look.main,
                   icon: const Icon(Icons.close),
                   onPressed: () => Navigator.of(context).pop(),
@@ -83,7 +84,7 @@ class _PickParentState extends State<_PickParent> {
               textCapitalization: TextCapitalization.characters,
               textInputAction: TextInputAction.search,
               onChanged: (_) => setState(() {}),
-              decoration: const InputDecoration(isDense: true, hintText: 'Tag number'),
+              decoration: InputDecoration(isDense: true, hintText: tr('Tag number')),
             ),
           ),
         ],
@@ -93,8 +94,8 @@ class _PickParentState extends State<_PickParent> {
         children: [
           for (final animal in found.take(_atMost))
             ParentRow(animal, onTap: () => Navigator.of(context).pop(animal.id)),
-          if (found.isEmpty) const _Line('Nothing here with this tag'),
-          if (more > 0) _Line('$more more. Type the tag to find one.'),
+          if (found.isEmpty) _Line(tr('Nothing here with this tag')),
+          if (more > 0) _Line(tr('{more} more. Type the tag to find one.', {'more': more})),
         ],
       ),
     );
@@ -136,7 +137,7 @@ class ParentRow extends StatelessWidget {
       subtitle: Wrap(
         spacing: 6,
         children: [
-          Text(group == null ? 'No group yet' : groupTitle(group.name)),
+          Text(group == null ? tr('No group yet') : groupTitle(group.name)),
           if (group != null) CampOf(group),
         ],
       ),

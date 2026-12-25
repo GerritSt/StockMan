@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../account/account.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../words/problem_words.dart';
@@ -92,18 +93,18 @@ class _StartPageState extends State<StartPage> {
     _Shows.photo => const WelcomePhoto(),
     _Shows.account => const AccountPages(),
     _Shows.looking => WelcomePhoto(
-      children: [Text('Looking for your farms', style: Look.strong.copyWith(color: Colors.white))],
+      children: [Text(tr('Looking for your farms'), style: Look.strong.copyWith(color: Colors.white))],
     ),
     _Shows.noAnswer => _Message(
-      title: 'Are you on a farm already?',
-      lines: ['StockMan could not look for your farms.', problemWords(_problem!)],
+      title: tr('Are you on a farm already?'),
+      lines: [tr('StockMan could not look for your farms.'), problemWords(_problem!)],
       onAgain: () => _look(signedIn: true),
-      goOn: TextButton(onPressed: _openLast, child: const Text('Go on without')),
+      goOn: TextButton(onPressed: _openLast, child: Text(tr('Go on without'))),
     ),
     _Shows.firstMinutes => const FirstMinutes(),
     _Shows.problem => _Message(
-      title: 'Your farm did not open',
-      lines: const ['Nothing was changed or removed. Your records are still on this phone.'],
+      title: tr('Your farm did not open'),
+      lines: [tr('Nothing was changed or removed. Your records are still on this phone.')],
       onAgain: _look,
     ),
   };
@@ -132,7 +133,7 @@ class _Message extends StatelessWidget {
             Text(title, style: Look.sheetTitle),
             for (final line in lines) Padding(padding: const EdgeInsets.only(top: 8), child: Text(line)),
             const SizedBox(height: 20),
-            FilledButton(onPressed: onAgain, child: const Text('Try again')),
+            FilledButton(onPressed: onAgain, child: Text(tr('Try again'))),
             ?goOn,
           ],
         ),

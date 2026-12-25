@@ -7,6 +7,7 @@ import '../../farm/list/loads.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
 import '../../farm/work_done.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/day_row.dart';
 import '../look/header.dart';
@@ -52,22 +53,32 @@ class WorkDoneRow extends StatelessWidget {
     final name = group == null ? '' : groupTitle(farm.then(record, group, What.name) as String? ?? '');
     return switch (record.kind) {
       'group-moved' => (
-        '$name moved to ${farm.campName(farm.then(record, group!, What.camp) as String?)}',
+        tr('{name} moved to {camp}', {
+          'name': name,
+          'camp': farm.campName(farm.then(record, group!, What.camp) as String?),
+        }),
         [
           [cattleWords(_inGroupThen(farm, group)), ?_fromCamp(farm, group)].join(', '),
         ],
       ),
       'cattle-sorted' => (
         group == null
-            ? '${cattleWords(work.cattle)} taken out of a group'
-            : '${cattleWords(work.cattle)} put in $name',
+            ? tr('{cattle} taken out of a group', {'cattle': cattleWords(work.cattle)})
+            : tr('{cattle} put in {name}', {'cattle': cattleWords(work.cattle), 'name': name}),
         const [],
       ),
       _ when farm.loadWith(record) != null => (
-        '${broughtWords(work.cattle, farm.loadWith(record)!.weights)} loaded',
-        ['From ${farm.fileOf(record)}'],
+        tr('{brought} loaded', {'brought': broughtWords(work.cattle, farm.loadWith(record)!.weights)}),
+        [
+          tr('From {file}', {'file': farm.fileOf(record)}),
+        ],
       ),
-      _ => ('${cattleWords(work.cattle)} added', [if (group != null) 'In $name']),
+      _ => (
+        tr('{cattle} added', {'cattle': cattleWords(work.cattle)}),
+        [
+          if (group != null) tr('In {name}', {'name': name}),
+        ],
+      ),
     };
   }
 
@@ -76,7 +87,7 @@ class WorkDoneRow extends StatelessWidget {
 
   String? _fromCamp(Farm farm, String group) {
     final before = farm.before(work.record, group, What.camp) as String?;
-    return before == null ? null : 'from ${farm.campName(before)}';
+    return before == null ? null : tr('from {camp}', {'camp': farm.campName(before)});
   }
 }
 
@@ -92,7 +103,7 @@ class EarlierWorkPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final done = FarmScope.of(context).farm.workDone;
     return Scaffold(
-      appBar: const FarmHeader('Earlier work'),
+      appBar: FarmHeader(tr('Earlier work')),
       body: ListView.builder(
         padding: const EdgeInsets.only(bottom: 16),
         itemCount: done.length,

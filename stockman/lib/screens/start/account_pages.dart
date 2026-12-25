@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../account/account.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/word_button.dart';
 import 'form_page.dart';
 import 'google_button.dart';
+import 'pick_language.dart';
 
 /// Creating an account and signing in. The start page shows it when nobody is signed in.
 class AccountPages extends StatelessWidget {
@@ -18,6 +20,8 @@ class AccountPages extends StatelessWidget {
   @override
   Widget build(BuildContext context) => WelcomePhoto(
     children: [
+      const PickLanguage(),
+      const SizedBox(height: 12),
       const GoogleButton(),
       OutlinedButton(
         style: OutlinedButton.styleFrom(
@@ -27,13 +31,13 @@ class AccountPages extends StatelessWidget {
           textStyle: Look.button,
         ),
         onPressed: () => _open(context, isNew: true),
-        child: const Text('Create an account'),
+        child: Text(tr('Create an account')),
       ),
       const SizedBox(height: 8),
       TextButton(
         style: TextButton.styleFrom(foregroundColor: Colors.white),
         onPressed: () => _open(context, isNew: false),
-        child: const Text('Sign in'),
+        child: Text(tr('Sign in')),
       ),
     ],
   );
@@ -83,7 +87,10 @@ class WelcomePhoto extends StatelessWidget {
                           .copyWith(fontSize: 46, height: 1.05, letterSpacing: -0.9),
                     ),
                     const SizedBox(height: 4),
-                    Text('Your herd, on your phone.', style: Look.plain.merge(white).copyWith(fontSize: 18)),
+                    Text(
+                      tr('Your herd, on your phone.'),
+                      style: Look.plain.merge(white).copyWith(fontSize: 18),
+                    ),
                     const SizedBox(height: 24),
                     ...children,
                   ],
@@ -126,10 +133,10 @@ class _AccountFormState extends State<_AccountForm> {
   /// The first thing that is still missing, or null.
   String? get _missing {
     final email = _email.text.trim();
-    if (_isNew && _name.text.trim().isEmpty) return 'Enter your name';
-    if (email.isEmpty) return 'Enter your email';
-    if (!RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(email)) return 'Check the email';
-    if (_password.text.isEmpty) return 'Enter a password';
+    if (_isNew && _name.text.trim().isEmpty) return tr('Enter your name');
+    if (email.isEmpty) return tr('Enter your email');
+    if (!RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(email)) return tr('Check the email');
+    if (_password.text.isEmpty) return tr('Enter a password');
     return _isNew ? tooShort(_password.text) : null;
   }
 
@@ -155,38 +162,38 @@ class _AccountFormState extends State<_AccountForm> {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: Listenable.merge([_name, _email, _password]),
     builder: (context, _) => FormPage(
-      title: _isNew ? 'Create an account' : 'Sign in',
-      button: _isNew ? 'Create account' : 'Sign in',
+      title: _isNew ? tr('Create an account') : tr('Sign in'),
+      button: _isNew ? tr('Create account') : tr('Sign in'),
       missing: _missing,
       onDone: _send,
       below: WordButton(
-        _isNew ? 'I already have an account' : 'Create an account',
+        _isNew ? tr('I already have an account') : tr('Create an account'),
         onPressed: () => setState(() => _isNew = !_isNew),
       ),
       fields: [
         if (_isNew)
           TypeField(
-            'Your name',
+            tr('Your name'),
             typed: _name,
             longest: 30,
             capitals: TextCapitalization.words,
             fillIn: AutofillHints.name,
           ),
         TypeField(
-          'Email',
+          tr('Email'),
           typed: _email,
           longest: 100,
           keyboard: TextInputType.emailAddress,
           fillIn: AutofillHints.email,
         ),
         TypeField(
-          'Password',
+          tr('Password'),
           typed: _password,
           longest: 60,
           hidden: !_showPassword,
           fillIn: _isNew ? AutofillHints.newPassword : AutofillHints.password,
           beside: WordButton(
-            _showPassword ? 'Hide' : 'Show',
+            _showPassword ? tr('Hide') : tr('Show'),
             onPressed: () => setState(() => _showPassword = !_showPassword),
           ),
         ),

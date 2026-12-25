@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../words/words.dart';
 import '../../look/ear_tag.dart';
 import '../../look/look.dart';
 
@@ -18,7 +19,7 @@ class TagsInSheet extends StatelessWidget {
     crossAxisAlignment: WrapCrossAlignment.center,
     children: [
       for (final (tag, colour) in tags.take(_atMost)) EarTag(tag: tag, colour: colour, width: 50),
-      if (tags.length > _atMost) Text('and ${tags.length - _atMost} more', style: Look.small),
+      if (tags.length > _atMost) Text(tr('and {n} more', {'n': tags.length - _atMost}), style: Look.small),
     ],
   );
 }

@@ -17,11 +17,14 @@ import 'screens/farm_scope.dart';
 import 'sharing/farm_service.dart';
 import 'sharing/supabase_service.dart';
 import 'storage/farm_files.dart';
+import 'words/words.dart';
 
 /// Connects the parts of the app and starts it. Nothing is decided here.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final folder = Directory('${(await getApplicationSupportDirectory()).path}/stockman');
+  final files = FarmFiles(folder);
+  language = await _languageOf(files);
   final online = await _openOnline();
   runApp(
     StockMan(
@@ -33,7 +36,7 @@ Future<void> main() async {
               : GoogleSignIn(service: online.auth, address: _address, browser: PhoneBrowser()),
           file: File('${folder.path}/signed-in.json'),
         ),
-        files: FarmFiles(folder),
+        files: files,
         service: online == null ? const NoService() : SupabaseService(online),
         clock: DateTime.now,
         newId: const Uuid().v4,
@@ -45,6 +48,19 @@ Future<void> main() async {
       ),
     ),
   );
+}
+
+/// The one that was chosen, or else the language of the phone. The first page asks it anyway, because many
+/// Afrikaans people have an English phone.
+Future<Language> _languageOf(FarmFiles files) async {
+  String? chosen;
+  try {
+    chosen = await files.language();
+  } catch (_) {
+    // Whatever is wrong with that file, the app opens.
+  }
+  final phone = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+  return Language.of(chosen) ?? Language.of(phone) ?? Language.english;
 }
 
 /// Both stand in the settings file on the laptop and are given while building.

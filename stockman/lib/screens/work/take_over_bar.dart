@@ -4,6 +4,7 @@ import '../../farm/farm_book.dart';
 import '../../farm/people.dart';
 import '../../farm/sessions.dart';
 import '../../farm/take_over.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
@@ -36,14 +37,14 @@ class TakeOverBar extends StatelessWidget {
           Expanded(
             child: Text(
               waitingWords(book, session) ??
-                  '${scope.farm.personName(session.recorder)} records in this session',
+                  tr('{person} records in this session', {'person': scope.farm.personName(session.recorder)}),
               style: Look.strong,
             ),
           ),
           if (waiting)
-            WordButton('Stop waiting', onPressed: () => _stopWaiting(context))
+            WordButton(tr('Stop waiting'), onPressed: () => _stopWaiting(context))
           else if (session.recorder != book.me.person)
-            WordButton('Take over', onPressed: () => _askTakeOver(context, session)),
+            WordButton(tr('Take over'), onPressed: () => _askTakeOver(context, session)),
         ],
       ),
     );
@@ -62,22 +63,28 @@ class TakeOverBar extends StatelessWidget {
 /// Why nobody goes on with this session yet, or null when someone simply records in it.
 String? waitingWords(FarmBook book, Session session) {
   final farm = book.farm, name = farm.personName(session.recorder);
-  if (session.recorder == book.me.person) return book.mayRecordIn(session.id) ? null : 'Waiting for signal';
-  if (!farm.has(session.recorder)) return '$name is not on the farm any more';
-  return farm.waitingFor(session.id).contains(book.me.person) ? 'Waiting for $name\'s phone' : null;
+  if (session.recorder == book.me.person) {
+    return book.mayRecordIn(session.id) ? null : tr('Waiting for signal');
+  }
+  if (!farm.has(session.recorder)) return tr('{name} is not on the farm any more', {'name': name});
+  return farm.waitingFor(session.id).contains(book.me.person)
+      ? tr('Waiting for {name}\'s phone', {'name': name})
+      : null;
 }
 
 /// For the popup of an animal: who waits for this session, or who has it now. Null when neither matters.
 String? othersWords(FarmBook book, Session session) {
   final farm = book.farm, first = farm.waitingFor(session.id).firstOrNull;
   if (!session.open) return null;
-  if (!book.mayRecordIn(session.id)) return '${farm.personName(session.recorder)} records in this session';
-  return first == null ? null : '${farm.personName(first)} wants to take over';
+  if (!book.mayRecordIn(session.id)) {
+    return tr('{person} records in this session', {'person': farm.personName(session.recorder)});
+  }
+  return first == null ? null : tr('{person} wants to take over', {'person': farm.personName(first)});
 }
 
 Future<void> _askTakeOver(BuildContext context, Session session) => showSheet(
   context,
-  title: 'Take over ${sessionName(FarmScope.of(context).farm, session)}?',
+  title: tr('Take over {session}?', {'session': sessionName(FarmScope.of(context).farm, session)}),
   builder: (_) => _TakeOver(session.id),
 );
 
@@ -97,16 +104,22 @@ class _TakeOver extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           farm.has(session.recorder)
-              ? '$name\'s phone gives it up once nothing is half typed there. All that $name saved comes with it.'
-              : '$name is not on the farm any more. You go on with everything that arrived from that phone.',
+              ? tr(
+                  '{name}\'s phone gives it up once nothing is half typed there. All that {name2} saved comes with it.',
+                  {'name': name, 'name2': name},
+                )
+              : tr(
+                  '{name} is not on the farm any more. You go on with everything that arrived from that phone.',
+                  {'name': name},
+                ),
           style: Look.plain,
         ),
         const SizedBox(height: 14),
         SaveButton(
-          mine == null ? 'Take over' : 'Finish ${sessionName(farm, mine)} first',
+          mine == null ? tr('Take over') : tr('Finish {session} first', {'session': sessionName(farm, mine)}),
           onSave: mine == null ? () => _save(context, book) : null,
         ),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Not now')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Not now'))),
       ],
     );
   }

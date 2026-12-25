@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../work/count_waiting.dart';
 import 'ear_tag.dart';
@@ -60,9 +61,9 @@ class _PageButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colour = selected ? Look.text : Look.quiet;
     final (name, sign) = switch (page) {
-      MainPage.farm => ('Farm', Icon(Icons.home_outlined, size: 25, color: colour)),
-      MainPage.work => ('Work', Icon(Icons.assignment_turned_in_outlined, size: 25, color: colour)),
-      MainPage.herd => ('Herd', _HerdSign(colour)),
+      MainPage.farm => (tr('Farm'), Icon(Icons.home_outlined, size: 25, color: colour)),
+      MainPage.work => (tr('Work'), Icon(Icons.assignment_turned_in_outlined, size: 25, color: colour)),
+      MainPage.herd => (tr('Herd'), _HerdSign(colour)),
     };
     return Semantics(
       button: true,

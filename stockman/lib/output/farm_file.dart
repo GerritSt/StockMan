@@ -4,8 +4,16 @@ import 'excel.dart';
 
 /// One sheet of a file with all records. The first page shows it as it will be in Excel.
 class FileSheet {
-  const FileSheet({required this.name, required this.says, required this.columns, required this.rows});
+  const FileSheet({
+    String? id,
+    required this.name,
+    required this.says,
+    required this.columns,
+    required this.rows,
+  }) : id = id ?? name;
 
+  /// Its name in the choice that a phone keeps, in every language the same.
+  final String id;
   final String name;
 
   /// How much is in it, such as "412 weights".

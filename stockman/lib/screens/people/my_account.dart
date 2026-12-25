@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../account/account.dart';
 import '../../farm/people.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/fix_line.dart';
 import '../look/header.dart';
@@ -51,47 +52,47 @@ class _MyAccountState extends State<MyAccount> {
         ),
         if (!_folded) ...[
           _line(
-            'Name',
+            tr('Name'),
             name,
             line: _Line.name,
             edit: () => EditMyName(
               now: name,
               onSave: (to) async {
                 await scope.book.renameMe(to);
-                _done('Your name is $to');
+                _done(tr('Your name is {to}', {'to': to}));
               },
             ),
           ),
-          _line('Email', user?.email ?? ''),
+          _line(tr('Email'), user?.email ?? ''),
           _line(
-            'Sign in with',
+            tr('Sign in with'),
             [
-              if (ways.contains(SignInWay.password)) 'Email and password',
+              if (ways.contains(SignInWay.password)) tr('Email and password'),
               if (ways.contains(SignInWay.google)) 'Google',
-            ].join(', or '),
+            ].join(tr(', or ')),
           ),
           if (ways.contains(SignInWay.password))
             _line(
-              'Password',
+              tr('Password'),
               '•••••••••',
-              said: 'Hidden',
+              said: tr('Hidden'),
               line: _Line.password,
               edit: () => EditPassword(
                 onSave: (old, fresh) async {
                   await account.changePassword(old: old, fresh: fresh);
-                  _done('Your password is changed');
+                  _done(tr('Your password is changed'));
                 },
               ),
             ),
-          _line('Version', appVersion.split('+').first),
-          _line('Farm photo', 'U.S. Department of Agriculture, CC BY 2.0'),
+          _line(tr('Version'), appVersion.split('+').first),
+          _line(tr('Farm photo'), 'U.S. Department of Agriculture, CC BY 2.0'),
           Container(
             decoration: const BoxDecoration(
               border: Border(top: BorderSide(color: Look.line)),
             ),
             padding: const EdgeInsets.fromLTRB(Look.side - 8, 4, Look.side - 8, 0),
             alignment: Alignment.centerLeft,
-            child: WordButton('Sign out', onPressed: () => _askSignOut(context)),
+            child: WordButton(tr('Sign out'), onPressed: () => _askSignOut(context)),
           ),
         ],
       ],
@@ -100,7 +101,7 @@ class _MyAccountState extends State<MyAccount> {
 
   /// Only what has an [edit] can be changed here. [said] is for a screen reader, when it can't read the value.
   Widget _line(String title, String value, {String? said, _Line? line, Widget Function()? edit}) {
-    final open = line != null && _open == line, button = open ? 'Close' : 'Change';
+    final open = line != null && _open == line, button = open ? tr('Close') : tr('Change');
     void toggle() => setState(() => _open = open ? null : line);
     return FixLine(
       side: Look.side,
@@ -155,7 +156,7 @@ class _Me extends StatelessWidget {
             ),
             const SizedBox(width: 10),
             Text(
-              folded ? 'Your account' : 'Close',
+              folded ? tr('Your account') : tr('Close'),
               style: Look.strong.copyWith(color: Look.main, decoration: TextDecoration.underline),
             ),
           ],
@@ -169,15 +170,15 @@ Future<void> _askSignOut(BuildContext context) async {
   final app = AppScope.of(context);
   final sure = await showSheet<bool>(
     context,
-    title: 'Sign out?',
+    title: tr('Sign out?'),
     builder: (context) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text('Your records stay on this phone. You need signal to sign in again.'),
+        Text(tr('Your records stay on this phone. You need signal to sign in again.')),
         const SizedBox(height: 12),
-        FilledButton(onPressed: () => Navigator.of(context).pop(true), child: const Text('Sign out')),
+        FilledButton(onPressed: () => Navigator.of(context).pop(true), child: Text(tr('Sign out'))),
         const SizedBox(height: 4),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Cancel'))),
       ],
     ),
   );

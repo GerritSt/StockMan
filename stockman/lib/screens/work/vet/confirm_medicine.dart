@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../farm/cattle.dart';
+import '../../../words/words.dart';
 import '../../farm/pick_cattle.dart';
 import '../../look/look.dart';
 import '../../look/popup.dart';
@@ -20,13 +21,17 @@ Future<bool> confirmVetMedicine(
       : cattleWords(cattle.length);
   final sure = await showSheet<bool>(
     context,
-    title: 'Medicine given to $who?',
+    title: tr('Medicine given to {who}?', {'who': who}),
     builder: (sheet) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         TagsOf(cattle),
         const SizedBox(height: 10),
-        for (final (name, value) in [('Medicine', medicine), ('Given by', vet), ('No slaughter', until)])
+        for (final (name, value) in [
+          (tr('Medicine'), medicine),
+          (tr('Given by'), vet),
+          (tr('No slaughter'), until),
+        ])
           Container(
             padding: const EdgeInsets.symmetric(vertical: 9),
             decoration: const BoxDecoration(
@@ -44,12 +49,9 @@ Future<bool> confirmVetMedicine(
             ),
           ),
         const SizedBox(height: 14),
-        FilledButton(
-          onPressed: () => Navigator.of(sheet).pop(true),
-          child: const Text('Yes, save the visit'),
-        ),
+        FilledButton(onPressed: () => Navigator.of(sheet).pop(true), child: Text(tr('Yes, save the visit'))),
         const SizedBox(height: 4),
-        TextButton(onPressed: () => Navigator.of(sheet).pop(), child: const Text('Not yet')),
+        TextButton(onPressed: () => Navigator.of(sheet).pop(), child: Text(tr('Not yet'))),
       ],
     ),
   );

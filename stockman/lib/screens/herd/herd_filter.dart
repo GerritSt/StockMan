@@ -8,6 +8,7 @@ import '../../farm/jobs/weigh.dart';
 import '../../farm/questions.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../look/look.dart';
@@ -17,9 +18,15 @@ import '../words/group_words.dart';
 import 'herd_list.dart';
 
 /// The name of each kind for more than one, in the order of a herd book.
-const _kindNames = {'cow': 'Cows', 'heifer': 'Heifers', 'bull': 'Bulls', 'steer': 'Steers', 'calf': 'Calves'};
+Map<String, String> get _kindNames => {
+  'cow': tr('Cows'),
+  'heifer': tr('Heifers'),
+  'bull': tr('Bulls'),
+  'steer': tr('Steers'),
+  'calf': tr('Calves'),
+};
 
-const _soldOrDead = 'Sold or dead';
+String get _soldOrDead => tr('Sold or dead');
 
 /// Which cattle the list shows, and in which order. The page and the filter sheet share it.
 class HerdView extends ChangeNotifier {
@@ -133,7 +140,7 @@ class FilterButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => IconButton(
-    tooltip: 'Filter',
+    tooltip: tr('Filter'),
     isSelected: view.filtered,
     color: Look.main,
     style: view.filtered
@@ -144,7 +151,7 @@ class FilterButton extends StatelessWidget {
           )
         : null,
     icon: const Icon(Icons.filter_list),
-    onPressed: () => showSheet<void>(context, title: 'Filter', builder: (_) => FilterSheet(view)),
+    onPressed: () => showSheet<void>(context, title: tr('Filter'), builder: (_) => FilterSheet(view)),
   );
 }
 
@@ -166,7 +173,7 @@ class FilterLabels extends StatelessWidget {
       child: Row(
         spacing: 8,
         children: [
-          if (view.attention) _label('Needs attention', view.tapAttention),
+          if (view.attention) _label(tr('Needs attention'), view.tapAttention),
           if (view.gone) _label(_soldOrDead, view.tapGone),
           for (final group in view.groups)
             _label(
@@ -181,7 +188,7 @@ class FilterLabels extends StatelessWidget {
   );
 
   Widget _label(String words, VoidCallback onTap) => Semantics(
-    label: 'Remove $words',
+    label: tr('Remove {words}', {'words': words}),
     button: true,
     excludeSemantics: true,
     onTap: onTap,
@@ -214,7 +221,7 @@ class FilterSheet extends StatelessWidget {
         spacing: 10,
         children: [
           if (farm.groups.isNotEmpty) ...[
-            Text('Group', style: Look.heading),
+            Text(tr('Group'), style: Look.heading),
             BoxGrid(
               inRow: 3,
               children: [
@@ -228,7 +235,7 @@ class FilterSheet extends StatelessWidget {
               ],
             ),
           ],
-          Text('Kind', style: Look.heading),
+          Text(tr('Kind'), style: Look.heading),
           BoxGrid(
             inRow: 3,
             children: [
@@ -245,15 +252,20 @@ class FilterSheet extends StatelessWidget {
             BoxGrid(
               inRow: gone > 0 ? 2 : 1,
               children: [
-                _FilterBox('Needs attention', '$attention', ticked: view.attention, onTap: view.tapAttention),
+                _FilterBox(
+                  tr('Needs attention'),
+                  '$attention',
+                  ticked: view.attention,
+                  onTap: view.tapAttention,
+                ),
                 if (gone > 0) _FilterBox(_soldOrDead, '$gone', ticked: view.gone, onTap: view.tapGone),
               ],
             ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text('Show ${cattleWords(view.cattleOf(farm, today).length)}'),
+            child: Text(tr('Show {cattle}', {'cattle': cattleWords(view.cattleOf(farm, today).length)})),
           ),
-          if (view.filtered) TextButton(onPressed: view.clear, child: const Text('Clear the filters')),
+          if (view.filtered) TextButton(onPressed: view.clear, child: Text(tr('Clear the filters'))),
         ],
       );
     },

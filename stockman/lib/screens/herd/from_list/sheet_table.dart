@@ -8,6 +8,7 @@ import '../../../farm/list/list_table.dart';
 import '../../../farm/list/reading_plan.dart';
 import '../../../farm/list/weight_check.dart';
 import '../../../farm/record.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/look.dart';
 import '../../words/list_words.dart';
@@ -257,7 +258,7 @@ class _Column {
   String get name => switch (_answer) {
     _ when isOpen => '?',
     Says.note => useWords(const ColumnUse(ListField.note)),
-    Says.leaveOut => 'Left out',
+    Says.leaveOut => tr('Left out'),
     _ => useWords(use),
   };
 }
@@ -302,7 +303,7 @@ final _cellStyle = Look.plain.copyWith(fontSize: 15);
 
 /// The heading as the farmer wrote it. A real date of Excel gets the name of its month.
 String headingWords(ListColumn column) =>
-    column.heading.isEmpty ? 'No heading' : cellWords(column.heading, ColumnUse.leftOut);
+    column.heading.isEmpty ? tr('No heading') : cellWords(column.heading, ColumnUse.leftOut);
 
 class _Heading extends StatelessWidget {
   const _Heading(this.column, {required this.width, required this.isAsked, required this.onTap});
@@ -319,7 +320,9 @@ class _Heading extends StatelessWidget {
     final name = [column.name, if (day != null) bornWords(day)];
     return Semantics(
       button: true,
-      label: isOpen ? 'What is in $heading?' : '$heading is ${name.join(', ')}',
+      label: isOpen
+          ? tr('What is in {heading}?', {'heading': heading})
+          : tr('{heading} is {name}', {'heading': heading, 'name': name.join(', ')}),
       excludeSemantics: true,
       child: Material(
         color: isOpen ? Look.warningTint : Look.background,

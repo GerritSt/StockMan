@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../words/words.dart';
 import '../together/signal_sign.dart';
 import 'look.dart';
 
@@ -44,8 +45,8 @@ class FindHeader extends StatelessWidget implements PreferredSizeWidget {
       enableSuggestions: false,
       textInputAction: TextInputAction.search,
       style: Look.plain.copyWith(fontSize: 20),
-      decoration: const InputDecoration(
-        hintText: 'Tag number',
+      decoration: InputDecoration(
+        hintText: tr('Tag number'),
         filled: false,
         isDense: true,
         contentPadding: EdgeInsets.symmetric(vertical: 10),
@@ -55,7 +56,7 @@ class FindHeader extends StatelessWidget implements PreferredSizeWidget {
       ),
     ),
     actions: [
-      IconButton(tooltip: 'Close search', icon: const Icon(Icons.close), onPressed: onClose),
+      IconButton(tooltip: tr('Close search'), icon: const Icon(Icons.close), onPressed: onClose),
       const SizedBox(width: 6),
     ],
     back: false,

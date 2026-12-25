@@ -4,6 +4,7 @@ import '../../farm/farm_book.dart';
 import '../../farm/news.dart';
 import '../../farm/people.dart';
 import '../../farm/record.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
@@ -69,7 +70,7 @@ class _WorkStrip extends StatelessWidget {
               children: [
                 if (toAnswer > 0)
                   TextSpan(
-                    text: ', $toAnswer to answer',
+                    text: tr(', {toAnswer} to answer', {'toAnswer': toAnswer}),
                     style: Look.strong.copyWith(color: Look.warning),
                   ),
               ],
@@ -92,7 +93,7 @@ class _NoticeStrip extends StatelessWidget {
   Widget build(BuildContext context) => _Strip(
     children: [
       Expanded(child: Text(words)),
-      WordButton('OK', onPressed: onOk),
+      WordButton(tr('OK'), onPressed: onOk),
     ],
   );
 }
@@ -136,11 +137,14 @@ class _News extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (questions.isNotEmpty) ...[
-          const _Heading('To answer'),
+          _Heading(tr('To answer')),
           for (final question in questions) QuestionRow(question, inSheet: true),
           const SizedBox(height: 14),
         ],
-        if (work.isNotEmpty) _Heading(people.length == 1 ? 'What ${people.single} did' : 'What they did'),
+        if (work.isNotEmpty)
+          _Heading(
+            people.length == 1 ? tr('What {person} did', {'person': people.single}) : tr('What they did'),
+          ),
         for (final done in work.take(_lines))
           _Line(
             time: momentWords(done.record.at, today: book.today),
@@ -150,17 +154,17 @@ class _News extends StatelessWidget {
         if (work.length > _lines)
           Padding(
             padding: const EdgeInsets.only(top: 8),
-            child: Text('and ${work.length - _lines} more', style: Look.small),
+            child: Text(tr('and {n} more', {'n': work.length - _lines}), style: Look.small),
           ),
         const SizedBox(height: 14),
         SaveButton(
-          questions.isEmpty ? 'Seen' : 'Seen, answer later',
+          questions.isEmpty ? tr('Seen') : tr('Seen, answer later'),
           onSave: () async {
             await book.newsSeen();
             if (page.mounted) page.pop();
           },
         ),
-        TextButton(onPressed: page.pop, child: const Text('Close')),
+        TextButton(onPressed: page.pop, child: Text(tr('Close'))),
       ],
     );
   }

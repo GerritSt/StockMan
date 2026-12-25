@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../words/words.dart';
 import '../../look/choices.dart';
 import '../../look/header.dart';
 import '../../look/look.dart';
@@ -21,7 +22,7 @@ class PickSheetsPage extends StatelessWidget {
     builder: (context, _) {
       final rows = draft.sheets.isEmpty ? 0 : draft.table.rows.length;
       return Scaffold(
-        appBar: const FarmHeader('Which sheets?'),
+        appBar: FarmHeader(tr('Which sheets?')),
         body: ListView(
           children: [
             for (final sheet in draft.list.sheets)
@@ -30,7 +31,9 @@ class PickSheetsPage extends StatelessWidget {
                 child: ListTile(
                   leading: TickBox(draft.sheets.contains(sheet)),
                   title: Text(sheet.name),
-                  subtitle: Text(sheet.rows.length == 1 ? '1 row' : '${sheet.rows.length} rows'),
+                  subtitle: Text(
+                    sheet.rows.length == 1 ? tr('1 row') : tr('{n} rows', {'n': sheet.rows.length}),
+                  ),
                   onTap: () => draft.turnSheet(sheet),
                 ),
               ),
@@ -39,7 +42,11 @@ class PickSheetsPage extends StatelessWidget {
         bottomNavigationBar: BottomButton(
           FilledButton(
             onPressed: rows == 0 ? null : () => openCheckColumns(context, draft),
-            child: Text(rows == 0 ? 'Choose a sheet' : 'Read $rows ${rows == 1 ? 'row' : 'rows'}'),
+            child: Text(
+              rows == 0
+                  ? tr('Choose a sheet')
+                  : tr(rows == 1 ? 'Read {n} row' : 'Read {n} rows', {'n': rows}),
+            ),
           ),
         ),
       );

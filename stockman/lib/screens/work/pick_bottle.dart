@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../farm/jobs/job.dart';
 import '../../farm/medicine.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
@@ -157,8 +158,8 @@ class _BottlePopupState extends State<_BottlePopup> {
     final kind = jobResult(widget.job.id).toLowerCase();
     return Popup(
       top: _Top(switch (step) {
-        _Asks.product => 'Which $kind?',
-        _Asks.everything => 'New $kind',
+        _Asks.product => tr('Which {kind}?', {'kind': kind}),
+        _Asks.everything => tr('New {kind}', {'kind': kind}),
         _ => _product!.name,
       }, onBack: step == _Asks.product || products.isEmpty ? null : () => _go(_Asks.product)),
       bottom: Container(
@@ -172,7 +173,7 @@ class _BottlePopupState extends State<_BottlePopup> {
                   _fill(null);
                   _go(_Asks.everything);
                 },
-                child: Text('A new $kind'),
+                child: Text(tr('A new {kind}', {'kind': kind})),
               )
             : _useButton(kind),
       ),
@@ -186,10 +187,10 @@ class _BottlePopupState extends State<_BottlePopup> {
       // A new button after each change, so that it doesn't show an old problem.
       key: ValueKey(_matches),
       bottle == null
-          ? 'Fill in the $kind bottle'
+          ? tr('Fill in the {kind} bottle', {'kind': kind})
           : _matches
-          ? 'Use this bottle'
-          : 'Compare the bottle',
+          ? tr('Use this bottle')
+          : tr('Compare the bottle'),
       onSave: bottle != null && _matches ? () => _use(bottle) : null,
     );
   }
@@ -199,7 +200,7 @@ class _BottlePopupState extends State<_BottlePopup> {
     children: [
       Padding(
         padding: const EdgeInsets.fromLTRB(Look.side, 12, Look.side, 6),
-        child: Text('Used before', style: Look.heading),
+        child: Text(tr('Used before'), style: Look.heading),
       ),
       for (final product in products)
         ProductRow(
@@ -221,9 +222,9 @@ class _BottlePopupState extends State<_BottlePopup> {
         spacing: 10,
         children: [
           if (step == _Asks.sameBottle || step == _Asks.batch) _knownDose(),
-          if (step == _Asks.batch) Text('Copy these two from the new bottle.', style: Look.small),
-          if (step == _Asks.label) Text('Copy this from the label.', style: Look.small),
-          if (step == _Asks.everything) BottleField('Product', _name, most: 40),
+          if (step == _Asks.batch) Text(tr('Copy these two from the new bottle.'), style: Look.small),
+          if (step == _Asks.label) Text(tr('Copy this from the label.'), style: Look.small),
+          if (step == _Asks.everything) BottleField(tr('Product'), _name, most: 40),
           if (step == _Asks.everything || step == _Asks.batch) ...[
             BatchAndExpiry(
               batch: _batch,
@@ -241,14 +242,20 @@ class _BottlePopupState extends State<_BottlePopup> {
             ),
           ],
           if (step == _Asks.everything || step == _Asks.label) ...[
-            Text('Dose on the label', style: Look.heading),
+            Text(tr('Dose on the label'), style: Look.heading),
             FieldPair(
-              BottleField('Give, ml', _dose, number: true, most: 6),
-              BottleField('For every, kg', _perKg, number: true, most: 3, hint: 'Each animal'),
+              BottleField(tr('Give, ml'), _dose, number: true, most: 6),
+              BottleField(tr('For every, kg'), _perKg, number: true, most: 3, hint: tr('Each animal')),
             ),
             FieldPair(
-              BottleField('Youngest, months', _youngest, number: true, most: 2, hint: 'Any age'),
-              BottleField('Days no slaughter', _noSlaughter, number: true, most: 3, hint: '0 if none'),
+              BottleField(tr('Youngest, months'), _youngest, number: true, most: 2, hint: tr('Any age')),
+              BottleField(
+                tr('Days no slaughter'),
+                _noSlaughter,
+                number: true,
+                most: 3,
+                hint: tr('0 if none'),
+              ),
             ),
           ],
           if (bottle != null)
@@ -259,7 +266,7 @@ class _BottlePopupState extends State<_BottlePopup> {
                 _fillBatch(null);
                 _go(_Asks.batch);
               },
-              child: const Text('It is another bottle'),
+              child: Text(tr('It is another bottle')),
             ),
         ],
       ),
@@ -273,12 +280,15 @@ class _BottlePopupState extends State<_BottlePopup> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Dose on the label', style: Look.small),
-            Text(_product!.label.dose == null ? 'Not known' : doseWords(_product!.label), style: Look.strong),
+            Text(tr('Dose on the label'), style: Look.small),
+            Text(
+              _product!.label.dose == null ? tr('Not known') : doseWords(_product!.label),
+              style: Look.strong,
+            ),
           ],
         ),
       ),
-      WordButton('Change', label: 'Change the dose', onPressed: () => _go(_Asks.label)),
+      WordButton(tr('Change'), label: tr('Change the dose'), onPressed: () => _go(_Asks.label)),
     ],
   );
 }
@@ -300,14 +310,14 @@ class _Top extends StatelessWidget {
       children: [
         if (onBack != null)
           IconButton(
-            tooltip: 'Back',
+            tooltip: tr('Back'),
             color: Look.main,
             icon: const Icon(Icons.arrow_back),
             onPressed: onBack,
           ),
         Expanded(child: Text(title, style: Look.heading.copyWith(fontSize: 19))),
         IconButton(
-          tooltip: 'Close',
+          tooltip: tr('Close'),
           color: Look.main,
           icon: const Icon(Icons.close),
           onPressed: () => Navigator.of(context).pop(),

@@ -8,12 +8,14 @@ import '../../../farm/in_and_out.dart';
 import '../../../farm/people.dart';
 import '../../../farm/record.dart';
 import '../../../farm/undo.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/choices.dart';
 import '../../look/form_rows.dart';
 import '../../look/look.dart';
 import '../../look/undo_bar.dart';
 import '../../look/word_button.dart';
+import '../../words/animal_words.dart';
 import '../../words/event_words.dart';
 import '../../words/group_words.dart';
 import '../pick_breed.dart';
@@ -77,7 +79,7 @@ class _BirthPageState extends State<_BirthPage> {
 
   String? _missing(FarmScope scope) {
     if (!scope.can(Act.recordWork)) return notOnThisFarm;
-    if (_inHerd(scope.farm, _mother) == null) return 'Choose the mother';
+    if (_inHerd(scope.farm, _mother) == null) return tr('Choose the mother');
     for (final calf in _calves) {
       final missing = calf.missing(
         scope.farm,
@@ -95,21 +97,28 @@ class _BirthPageState extends State<_BirthPage> {
   /// Save heifer calf for 0008, or Save 2 calves for 0008.
   String _button(Farm farm) {
     final mother = _tagOf(_inHerd(farm, _mother)!), only = _calves.first;
-    if (_calves.length > 1) return 'Save ${_calves.length} calves for $mother';
-    return 'Save ${only.bornDead ? 'stillborn ' : ''}${calfWords(only.sex!)} for $mother';
+    if (_calves.length > 1) {
+      return tr('Save {n} calves for {mother}', {'n': _calves.length, 'mother': mother});
+    }
+    return tr(only.bornDead ? 'Save stillborn {calf} for {mother}' : 'Save {calf} for {mother}', {
+      'calf': calfWords(only.sex!),
+      'mother': mother,
+    });
   }
 
-  static String _tagOf(Animal animal) => animal.tag.isEmpty ? 'the mother' : animal.tag;
+  static String _tagOf(Animal animal) => animal.tag.isEmpty ? tr('the mother') : animal.tag;
 
   /// 0451 added to Group 1. A calf without a tag is told by its mother.
   String _saved(Animal mother, String group) {
     final alive = _calves.where((calf) => !calf.bornDead).toList();
-    if (alive.isEmpty) return 'Birth saved for ${_tagOf(mother)}';
+    if (alive.isEmpty) return tr('Birth saved for {tagOf}', {'tagOf': _tagOf(mother)});
     final who = switch (alive) {
-      [final one] => one.tag.isEmpty ? 'Calf of ${_tagOf(mother)}' : one.tag,
-      _ => '${alive.length} calves',
+      [final one] => one.tag.isEmpty ? tr('Calf of {tagOf}', {'tagOf': _tagOf(mother)}) : one.tag,
+      _ => tr('{n} calves', {'n': alive.length}),
     };
-    return '$who added to ${group.isEmpty ? 'the herd' : groupTitle(group)}';
+    return group.isEmpty
+        ? tr('{who} added to the herd', {'who': who})
+        : tr('{who} added to {group}', {'who': who, 'group': groupTitle(group)});
   }
 
   Future<void> _save() async {
@@ -140,7 +149,7 @@ class _BirthPageState extends State<_BirthPage> {
   });
 
   Future<void> _pickBreed(Breed? now) async {
-    final breed = await pickBreed(context, now: now, title: 'Breed of the calf');
+    final breed = await pickBreed(context, now: now, title: tr('Breed of the calf'));
     if (breed != null && mounted) setState(() => _breedByHand = breed);
   }
 
@@ -149,14 +158,14 @@ class _BirthPageState extends State<_BirthPage> {
     final scope = FarmScope.of(context), farm = scope.farm, today = scope.book.today;
     final mother = _inHerd(farm, _mother), father = _inHerd(farm, _father);
     return FormPage(
-      'Birth',
-      what: 'The birth',
+      tr('Birth'),
+      what: tr('The birth'),
       unsaved: _unsaved,
       missing: _missing(scope),
       button: () => _button(farm),
       onSave: _save,
       lines: [
-        FormLine('Mother', child: _motherButton(farm, mother)),
+        FormLine(tr('Mother'), child: _motherButton(farm, mother)),
         for (final (index, calf) in _calves.indexed)
           CalfLines(
             calf,
@@ -167,24 +176,24 @@ class _BirthPageState extends State<_BirthPage> {
             onChanged: _redraw,
           ),
         if (_calves.length < _mostCalves) _anotherCalf(),
-        FormLine('Father', child: _fatherChoices(farm, father)),
-        if (mother != null) FormLine('Breed', child: _breed(mother, father)),
+        FormLine(tr('Father'), child: _fatherChoices(farm, father)),
+        if (mother != null) FormLine(tr('Breed'), child: _breed(mother, father)),
         WhenLine(
-          title: 'Born',
+          title: tr('Born'),
           today: today,
           day: _born ?? today,
           onDay: (day) => setState(() => _born = day),
         ),
-        FormField('Note', _note, most: 80, hint: 'Problems, if any'),
+        FormField(tr('Note'), _note, most: 80, hint: tr('Problems, if any')),
       ],
     );
   }
 
   Widget _motherButton(Farm farm, Animal? mother) {
-    void pick() => _pick('Mother', mothersOf(farm), (id) => _mother = id);
+    void pick() => _pick(tr('Mother'), mothersOf(farm), (id) => _mother = id);
     return PickLine.of(
       mother == null ? null : ParentRow(mother, boxed: true),
-      what: 'the mother',
+      what: tr('the mother'),
       onPick: pick,
     );
   }
@@ -196,7 +205,7 @@ class _BirthPageState extends State<_BirthPage> {
     alignment: Alignment.centerLeft,
     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
     child: WordButton(
-      'Another calf',
+      tr('Another calf'),
       sign: Icons.add,
       onPressed: () => setState(() => _calves.add(CalfOnPage(_redraw))),
     ),
@@ -213,30 +222,33 @@ class _BirthPageState extends State<_BirthPage> {
     final bulls = fathersOf(farm);
     if (bulls.length <= 6) {
       return Choices<String?>(
-        {for (final bull in bulls) bull.id: bull.tag.isEmpty ? 'No tag' : bull.tag, null: 'Not known'},
+        {
+          for (final bull in bulls) bull.id: bull.tag.isEmpty ? tr('No tag') : bull.tag,
+          null: tr('Not known'),
+        },
         small: {
           for (final bull in bulls)
-            if (bull.breed != null) bull.id: bull.breed!.name,
+            if (bull.breed != null) bull.id: breedName(bull.breed!.name),
         },
         inRow: 2,
         picked: father?.id,
         onPicked: (id) => _parentsAre(() => _father = id),
       );
     }
-    void pick() => _pick('Father', bulls, (id) => _father = id);
+    void pick() => _pick(tr('Father'), bulls, (id) => _father = id);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         PickLine.of(
           father == null ? null : ParentRow(father, boxed: true),
-          none: 'Not known',
-          what: 'the father',
+          none: tr('Not known'),
+          what: tr('the father'),
           onPick: pick,
         ),
         if (father != null)
           Align(
             alignment: Alignment.centerRight,
-            child: WordButton('Not known', onPressed: () => _parentsAre(() => _father = null)),
+            child: WordButton(tr('Not known'), onPressed: () => _parentsAre(() => _father = null)),
           ),
       ],
     );

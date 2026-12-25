@@ -9,6 +9,7 @@ import '../../farm/record.dart';
 import '../../farm/sessions.dart';
 import '../../farm/undo.dart';
 import '../../farm/weaning.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../herd/add_cattle.dart';
 import '../herd/herd_page.dart';
@@ -53,7 +54,7 @@ Future<void> openNewGroup(BuildContext context) async {
     await _openAddTo(context, group);
   } else {
     final name = groupTitle(farm.group(group)!.name);
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$name made')));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('{name} made', {'name': name}))));
   }
   await page;
 }
@@ -61,10 +62,10 @@ Future<void> openNewGroup(BuildContext context) async {
 /// Asks how to say which cattle belong in a group: by typing the tags, or by ticking them.
 Future<void> _openAddTo(BuildContext context, String groupId) {
   final name = groupTitle(FarmScope.of(context).farm.group(groupId)?.name ?? '');
-  return openWays(context, 'Which cattle are in $name?', [
-    ('Type the tags', Icons.keyboard_outlined, (context) => openAddCattle(context, groupId: groupId)),
-    ('Tick them in the list', Icons.check_box_outlined, (context) => _tickInto(context, groupId)),
-  ], close: 'Later');
+  return openWays(context, tr('Which cattle are in {name}?', {'name': name}), [
+    (tr('Type the tags'), Icons.keyboard_outlined, (context) => openAddCattle(context, groupId: groupId)),
+    (tr('Tick them in the list'), Icons.check_box_outlined, (context) => _tickInto(context, groupId)),
+  ], close: tr('Later'));
 }
 
 /// Ticks cattle from the rest of the herd and puts them in this group.
@@ -74,23 +75,29 @@ Future<void> _tickInto(BuildContext context, String groupId) async {
   Record? sorted;
   final put = await pickCattle(
     context,
-    title: 'Add cattle',
+    title: tr('Add cattle'),
     cattle: [
       for (final animal in farm.cattle)
         if (animal.group != groupId) animal,
     ],
-    button: (n) => n == 0 ? 'Tick the cattle' : 'Put ${cattleWords(n)} in $name',
+    button: (n) => n == 0
+        ? tr('Tick the cattle')
+        : tr('Put {cattle} in {name}', {'cattle': cattleWords(n), 'name': name}),
     confirm: (list, ticked) async {
       sorted = await showSheet<Record>(
         list,
-        title: 'Put ${cattleWords(ticked.length)} in $name?',
+        title: tr('Put {cattle} in {name}?', {'cattle': cattleWords(ticked.length), 'name': name}),
         builder: (_) => _PutIn(groupId, ticked),
       );
       return sorted != null;
     },
   );
   if (sorted case final sorted? when put != null) {
-    showUndo(messenger, '${cattleWords(put.length)} put in $name', () => book.undo(sorted));
+    showUndo(
+      messenger,
+      tr('{cattle} put in {name}', {'cattle': cattleWords(put.length), 'name': name}),
+      () => book.undo(sorted),
+    );
   }
 }
 
@@ -110,13 +117,13 @@ class _PutIn extends StatelessWidget {
         TagsOf([for (final id in animals) ?farm.animal(id)]),
         const SizedBox(height: 14),
         SaveButton(
-          'Put in ${groupTitle(group?.name ?? '')}',
+          tr('Put in {group}', {'group': groupTitle(group?.name ?? '')}),
           onSave: () async {
             final sorted = await scope.book.sortInto(groupId, animals);
             if (context.mounted) Navigator.of(context).pop(sorted);
           },
         ),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Cancel'))),
       ],
     );
   }
@@ -132,9 +139,9 @@ class _GroupPage extends StatelessWidget {
     final scope = FarmScope.of(context), farm = scope.farm;
     final group = farm.group(groupId), mayChange = scope.can(Act.changeHerd);
     if (group == null) {
-      return const Scaffold(
-        appBar: FarmHeader('Group'),
-        body: Center(child: Text('This group is not on the farm any more')),
+      return Scaffold(
+        appBar: FarmHeader(tr('Group')),
+        body: Center(child: Text(tr('This group is not on the farm any more'))),
       );
     }
     return Scaffold(
@@ -150,16 +157,16 @@ class _GroupPage extends StatelessWidget {
           const Divider(height: 1, color: Look.line),
           if (group.cattle.isNotEmpty)
             ListTile(
-              title: const Text('See the cattle', style: TextStyle(color: Look.main)),
+              title: Text(tr('See the cattle'), style: TextStyle(color: Look.main)),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => openHerdOfGroup(context, groupId),
             )
           else if (mayChange)
             ListTile(
-              title: const Text('Remove this group', style: TextStyle(color: Look.warning)),
+              title: Text(tr('Remove this group'), style: TextStyle(color: Look.warning)),
               onTap: () => _remove(context, group),
             ),
-          const PartHeading('Done'),
+          PartHeading(tr('Done')),
           GroupHistory(group),
         ],
       ),
@@ -172,22 +179,22 @@ class _GroupPage extends StatelessWidget {
     // The same rule as on the Work page: first go on with the session that is open.
     final busy = scope.farm.sessions.any((one) => one.open && one.recorder == scope.book.me.person);
     return [
-      if (mayChange) SignButton('Move', Icons.arrow_forward, () => openMoveGroup(context, group.id)),
+      if (mayChange) SignButton(tr('Move'), Icons.arrow_forward, () => openMoveGroup(context, group.id)),
       if (scope.can(Act.recordWork)) ...[
-        if (group.cattle.isNotEmpty) SignButton('Dip', dipSign, () => openDip(context, group.id)),
-        SignButton('Count', countSign, () => openCount(context, group.id)),
+        if (group.cattle.isNotEmpty) SignButton(tr('Dip'), dipSign, () => openDip(context, group.id)),
+        SignButton(tr('Count'), countSign, () => openCount(context, group.id)),
       ],
       if (scope.can(Act.recordWork) && !busy && group.cattle.isNotEmpty)
         SignButton(
-          'Session',
+          tr('Session'),
           Icons.assignment_turned_in_outlined,
           () => openNewSession(context, groupId: group.id),
         ),
       if (mayChange && scope.farm.calvesIn(group.id).isNotEmpty)
-        SignButton('Wean', weanSign, () => openWean(context, group.id)),
+        SignButton(tr('Wean'), weanSign, () => openWean(context, group.id)),
       if (mayChange) ...[
-        SignButton('Add cattle', Icons.add, () => _openAddTo(context, group.id)),
-        SignButton('Rename', Icons.edit_outlined, () => askNewName(context, group)),
+        SignButton(tr('Add cattle'), Icons.add, () => _openAddTo(context, group.id)),
+        SignButton(tr('Rename'), Icons.edit_outlined, () => askNewName(context, group)),
       ],
     ];
   }
@@ -198,23 +205,23 @@ class _GroupPage extends StatelessWidget {
     final page = Navigator.of(context), messenger = ScaffoldMessenger.of(context);
     return showSheet(
       context,
-      title: 'Remove $name?',
+      title: tr('Remove {name}?', {'name': name}),
       builder: (sheet) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text('It has no cattle. What was done with it stays in the history of the cattle.'),
+          Text(tr('It has no cattle. What was done with it stays in the history of the cattle.')),
           const SizedBox(height: 14),
           SaveButton(
-            'Yes, remove it',
+            tr('Yes, remove it'),
             onSave: () async {
               await book.removeGroup(group.id);
-              messenger.showSnackBar(SnackBar(content: Text('$name is removed')));
+              messenger.showSnackBar(SnackBar(content: Text(tr('{name} is removed', {'name': name}))));
               page
                 ..pop()
                 ..pop();
             },
           ),
-          TextButton(onPressed: () => Navigator.of(sheet).pop(), child: const Text('Not yet')),
+          TextButton(onPressed: () => Navigator.of(sheet).pop(), child: Text(tr('Not yet'))),
         ],
       ),
     );
@@ -238,7 +245,7 @@ class _Standing extends StatelessWidget {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(cattleWords(group.cattle.length), style: Look.heading),
-          camp.isEmpty ? Text('No camp', style: Look.small) : CampOf(group),
+          camp.isEmpty ? Text(tr('No camp'), style: Look.small) : CampOf(group),
           if (camp.isNotEmpty && group.since != null && scope.farm.campsInQuestion(group.id).isEmpty)
             Text(sinceWords(group.since!, today: scope.book.today), style: Look.small),
         ],
@@ -270,7 +277,8 @@ class _WrongCount extends StatelessWidget {
               style: Look.strong.copyWith(color: Look.warning),
             ),
           ),
-          if (canFindWho(scope, count)) WordButton('Find who', onPressed: () => findWho(context, groupId)),
+          if (canFindWho(scope, count))
+            WordButton(tr('Find who'), onPressed: () => findWho(context, groupId)),
         ],
       ),
     );

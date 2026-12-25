@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../words/words.dart';
 import '../../look/look.dart';
 import '../../look/popup.dart';
 import '../../look/save_button.dart';
@@ -14,7 +15,7 @@ Future<String?> askHeading(
   required Set<String> taken,
 }) => showSheet(
   context,
-  title: 'What should $now be called?',
+  title: tr('What should {now} be called?', {'now': now}),
   builder: (_) => _HeadingSheet(now: now, own: own, taken: taken),
 );
 
@@ -44,15 +45,15 @@ class _HeadingSheetState extends State<_HeadingSheet> {
     builder: (context, _) {
       final to = _typed.text.trim();
       final missing = to.isEmpty || to == widget.now
-          ? 'Type another name'
+          ? tr('Type another name')
           : widget.taken.contains(to.toLowerCase())
-          ? 'Another column has this name'
+          ? tr('Another column has this name')
           : null;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Semantics(
-            label: 'Heading in the file',
+            label: tr('Heading in the file'),
             child: TextField(
               controller: _typed,
               autofocus: true,
@@ -62,18 +63,21 @@ class _HeadingSheetState extends State<_HeadingSheet> {
             ),
           ),
           const SizedBox(height: 8),
-          Text('Only the heading changes. What stands below it stays as it was recorded.', style: Look.small),
+          Text(
+            tr('Only the heading changes. What stands below it stays as it was recorded.'),
+            style: Look.small,
+          ),
           const SizedBox(height: 10),
           SaveButton(
-            missing ?? 'Call it $to',
+            missing ?? tr('Call it {to}', {'to': to}),
             onSave: missing == null ? () async => Navigator.of(context).pop(to) : null,
           ),
           if (widget.now != widget.own)
             TextButton(
               onPressed: () => Navigator.of(context).pop(widget.own),
-              child: Text('Call it ${widget.own} again'),
+              child: Text(tr('Call it {own} again', {'own': widget.own})),
             ),
-          TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Cancel'))),
         ],
       );
     },

@@ -7,6 +7,7 @@ import '../../farm/people.dart';
 import '../../farm/record.dart';
 import '../../farm/undo.dart';
 import '../../farm/whole_group.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
@@ -54,10 +55,10 @@ Future<_Solved?> _whoIsMissing(BuildContext context, String groupId) async {
     if (away.isNotEmpty) {
       final record = await showSheet<Record>(
         list,
-        title: 'Mark ${_who(away)} as missing?',
+        title: tr('Mark {who} as missing?', {'who': _who(away)}),
         builder: (_) => _MarkMissing(groupId, away),
       );
-      if (record != null) solved = (record: record, words: '${_who(away)} marked missing');
+      if (record != null) solved = (record: record, words: tr('{who} marked missing', {'who': _who(away)}));
       return record != null;
     }
     // Two quick taps save once.
@@ -68,23 +69,23 @@ Future<_Solved?> _whoIsMissing(BuildContext context, String groupId) async {
       record = await book.allAreThere(groupId);
     } catch (_) {
       if (list.mounted) {
-        record = await showSheet<Record>(list, title: 'Not saved', builder: (_) => _TryAgain(groupId));
+        record = await showSheet<Record>(list, title: tr('Not saved'), builder: (_) => _TryAgain(groupId));
       }
     }
-    if (record != null) solved = (record: record, words: 'All of $name are there');
+    if (record != null) solved = (record: record, words: tr('All of {name} are there', {'name': name}));
     busy = false;
     return solved != null;
   }
 
   await pickCattle(
     context,
-    title: 'Tick who is there',
+    title: tr('Tick who is there'),
     cattle: cattle,
     tickAll: false,
     button: (n) => switch (cattle.length - n) {
-      0 => 'All are there',
-      final away when n > 0 => 'Mark ${cattleWords(away)} as missing',
-      _ => 'Tick the cattle you see',
+      0 => tr('All are there'),
+      final away when n > 0 => tr('Mark {cattle} as missing', {'cattle': cattleWords(away)}),
+      _ => tr('Tick the cattle you see'),
     },
     confirm: save,
   );
@@ -97,21 +98,23 @@ Future<_Solved?> _whoIsTooMany(BuildContext context, String groupId) async {
   _Solved? solved;
   await pickCattle(
     context,
-    title: 'Who does not belong?',
+    title: tr('Who does not belong?'),
     cattle: [
       for (final animal in farm.cattle)
         if (animal.group != groupId || animal.isMissing) animal,
     ],
     tickAll: false,
-    button: (n) => n == 0 ? 'Choose the cattle' : 'Choose ${cattleWords(n)}',
+    button: (n) => n == 0 ? tr('Choose the cattle') : tr('Choose {cattle}', {'cattle': cattleWords(n)}),
     confirm: (list, ticked) async {
       final extra = [for (final id in ticked) ?farm.animal(id)];
       final record = await showSheet<Record>(
         list,
-        title: 'Put ${_who(extra)} in $name?',
+        title: tr('Put {who} in {name}?', {'who': _who(extra), 'name': name}),
         builder: (_) => _KeepHere(groupId, extra),
       );
-      if (record != null) solved = (record: record, words: '${_who(extra)} put in $name');
+      if (record != null) {
+        solved = (record: record, words: tr('{who} put in {name}', {'who': _who(extra), 'name': name}));
+      }
       return record != null;
     },
   );
@@ -133,9 +136,9 @@ class _MarkMissing extends StatelessWidget {
     final book = FarmScope.of(context).book;
     return _Sure(
       cattle: cattle,
-      line: 'Not ticked, so not seen today',
-      button: 'Yes, missing',
-      no: 'Not yet',
+      line: tr('Not ticked, so not seen today'),
+      button: tr('Yes, missing'),
+      no: tr('Not yet'),
       onSave: () => book.markMissing([for (final animal in cattle) animal.id], group: groupId),
     );
   }
@@ -149,7 +152,7 @@ class _TryAgain extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SaveButton(
-    'Save that all are there',
+    tr('Save that all are there'),
     onSave: () async {
       final record = await FarmScope.of(context).book.allAreThere(groupId);
       if (context.mounted) Navigator.of(context).pop(record);
@@ -171,11 +174,17 @@ class _KeepHere extends StatelessWidget {
     return _Sure(
       cattle: cattle,
       line: [
-        if (group.camp != null) '$name is in ${campNow(book.farm, group)}.',
-        if (found > 0) '${cattleWords(found)} ${found == 1 ? 'was' : 'were'} missing and will be found.',
+        if (group.camp != null) tr('{name} is in {camp}.', {'name': name, 'camp': campNow(book.farm, group)}),
+        if (found > 0)
+          tr(
+            found == 1
+                ? '{cattle} was missing and will be found.'
+                : '{cattle} were missing and will be found.',
+            {'cattle': cattleWords(found)},
+          ),
       ].join(' '),
-      button: 'Put in $name',
-      no: 'Cancel',
+      button: tr('Put in {name}', {'name': name}),
+      no: tr('Cancel'),
       onSave: () => book.keepWhereCounted(groupId, [for (final animal in cattle) animal.id]),
     );
   }

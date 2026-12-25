@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../farm/session_report.dart';
 import '../../farm/sessions.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/header.dart';
 import '../look/land_photo.dart';
@@ -27,12 +28,12 @@ class _FinishedPage extends StatelessWidget {
     final scope = FarmScope.of(context), session = scope.farm.session(sessionId)!;
     final day = dayWords(session.day, today: scope.book.today);
     return Scaffold(
-      appBar: const FarmHeader('Session finished'),
+      appBar: FarmHeader(tr('Session finished')),
       body: ListView(
         children: [
           LandPhoto(
             title: sessionName(scope.farm, session),
-            line: '${cattleWords(session.animals.length)}, ${day == 'Today' ? 'today' : day}',
+            line: '${cattleWords(session.animals.length)}, ${dayInside(day)}',
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(Look.side, 18, Look.side, 18),
@@ -44,9 +45,9 @@ class _FinishedPage extends StatelessWidget {
                   onAnimal: (animal) => openRecord(context, sessionId: sessionId, animalId: animal),
                 ),
                 const SizedBox(height: 18),
-                FilledButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Done')),
+                FilledButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Done'))),
                 const SizedBox(height: 18),
-                Text('Share the results', style: Look.small),
+                Text(tr('Share the results'), style: Look.small),
                 const SizedBox(height: 8),
                 SessionFiles(SessionReport.of(scope.farm, sessionId)),
               ],

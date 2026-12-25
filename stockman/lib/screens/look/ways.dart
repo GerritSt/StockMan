@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../words/words.dart';
 import 'look.dart';
 import 'popup.dart';
 
@@ -8,7 +9,7 @@ typedef Way = (String words, IconData sign, Future<void> Function(BuildContext c
 
 /// A sheet with a few ways to go on. A tap closes the sheet and opens that page. [close] is what the last
 /// button says, for when it can wait.
-Future<void> openWays(BuildContext context, String title, List<Way> ways, {String close = 'Close'}) async {
+Future<void> openWays(BuildContext context, String title, List<Way> ways, {String? close}) async {
   final way = await showSheet<Way>(
     context,
     title: title,
@@ -23,7 +24,7 @@ Future<void> openWays(BuildContext context, String title, List<Way> ways, {Strin
             onTap: () => Navigator.of(sheet).pop(way),
           ),
         const SizedBox(height: 8),
-        TextButton(onPressed: () => Navigator.of(sheet).pop(), child: Text(close)),
+        TextButton(onPressed: () => Navigator.of(sheet).pop(), child: Text(close ?? tr('Close'))),
       ],
     ),
   );

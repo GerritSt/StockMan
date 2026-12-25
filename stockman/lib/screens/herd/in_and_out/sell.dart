@@ -7,6 +7,7 @@ import '../../../farm/in_and_out.dart';
 import '../../../farm/people.dart';
 import '../../../farm/record.dart';
 import '../../../farm/undo.dart';
+import '../../../words/words.dart';
 import '../../farm/pick_cattle.dart';
 import '../../farm_scope.dart';
 import '../../look/choices.dart';
@@ -35,13 +36,13 @@ Future<void> openSell(BuildContext context, [List<String> animalIds = const []])
 /// One that is missing can't be sold. First it has to be found.
 Future<List<String>?> _pickToSell(BuildContext context, {List<String> ticked = const []}) => pickCattle(
   context,
-  title: 'Cattle to sell',
+  title: tr('Cattle to sell'),
   cattle: [
     for (final animal in FarmScope.of(context).farm.cattle)
       if (!animal.isMissing) animal,
   ],
   ticked: ticked,
-  button: (n) => n == 0 ? 'Choose the cattle' : 'Use ${cattleWords(n)}',
+  button: (n) => n == 0 ? tr('Choose the cattle') : tr('Use {cattle}', {'cattle': cattleWords(n)}),
 );
 
 const _abattoir = 'abattoir';
@@ -93,11 +94,11 @@ class _SellPageState extends State<_SellPage> {
 
   String? _missing(FarmScope scope) {
     if (!scope.can(Act.changeHerd)) return notOnThisFarm;
-    if (_ids(scope.farm).isEmpty) return 'Choose the cattle';
-    if (_to == null) return 'Choose who it is sold to';
-    if (_buyer.text.trim().isEmpty) return 'Enter the name of the buyer';
-    if (_price.text.trim().isNotEmpty && centsOf(_price.text) == null) return 'Check the price';
-    if (!_earlyIsFine(scope.farm)) return 'Check the slaughter date';
+    if (_ids(scope.farm).isEmpty) return tr('Choose the cattle');
+    if (_to == null) return tr('Choose who it is sold to');
+    if (_buyer.text.trim().isEmpty) return tr('Enter the name of the buyer');
+    if (_price.text.trim().isNotEmpty && centsOf(_price.text) == null) return tr('Check the price');
+    if (!_earlyIsFine(scope.farm)) return tr('Check the slaughter date');
     return null;
   }
 
@@ -115,15 +116,15 @@ class _SellPageState extends State<_SellPage> {
     final cattle = _cattle(book.farm), who = _who(cattle);
     final record = await showSheet<Record>(
       context,
-      title: '$who sold?',
+      title: tr('{who} sold?', {'who': who}),
       builder: (sheet) {
         final scope = FarmScope.of(sheet);
         return LastLook(
           top: TagsInSheet([for (final animal in cattle) (animal.tag, animal.colour)]),
           warnings: _slaughterLines(scope),
           facts: _facts(scope, cattle.length),
-          note: cattle.length == 1 ? 'Its history stays.' : 'Their history stays.',
-          button: 'Yes, sold',
+          note: cattle.length == 1 ? tr('Its history stays.') : tr('Their history stays.'),
+          button: tr('Yes, sold'),
           onSave: () => book.sellCattle(
             [for (final animal in cattle) animal.id],
             to: _to!,
@@ -135,17 +136,17 @@ class _SellPageState extends State<_SellPage> {
       },
     );
     if (record == null || !mounted) return;
-    showUndo(messenger, '$who sold', () => book.undo(record));
+    showUndo(messenger, tr('{who} sold', {'who': who}), () => book.undo(record));
     Navigator.of(context).pop();
   }
 
   List<(String, String)> _facts(FarmScope scope, int sold) {
     final now = scope.farm.cattle.length;
     return [
-      ('Sold to', _buyer.text.trim()),
-      if (centsOf(_price.text) case final cents?) ('Total price', priceWords(cents)),
-      ('When', dayWords(_day, today: scope.book.today)),
-      ('Cattle in the herd', '$now to ${now - sold}'),
+      (tr('Sold to'), _buyer.text.trim()),
+      if (centsOf(_price.text) case final cents?) (tr('Total price'), priceWords(cents)),
+      (tr('When'), dayWords(_day, today: scope.book.today)),
+      (tr('Cattle in the herd'), tr('{now} to {sold}', {'now': now, 'sold': now - sold})),
     ];
   }
 
@@ -157,28 +158,28 @@ class _SellPageState extends State<_SellPage> {
     final scope = FarmScope.of(context), farm = scope.farm;
     final cattle = _cattle(farm), dates = _slaughterLines(scope);
     return FormPage(
-      'Sell cattle',
-      what: 'The sale',
+      tr('Sell cattle'),
+      what: tr('The sale'),
       unsaved:
           _picked != widget.cattle ||
           _to != null ||
           [_buyer, _price].any((field) => field.text.trim().isNotEmpty),
       missing: _missing(scope),
-      button: () => 'Sell ${_who(cattle)}',
+      button: () => tr('Sell {who}', {'who': _who(cattle)}),
       onSave: _lastLook,
       lines: [
         FormLine(
-          'Cattle',
+          tr('Cattle'),
           child: PickLine.of(
             cattle.isEmpty ? null : TagsOf(cattle),
-            what: 'the cattle',
+            what: tr('the cattle'),
             onPick: () => _pick(farm),
           ),
         ),
         if (dates.isNotEmpty) _SlaughterDates(dates),
-        FormLine('Sold to', child: _soldTo(farm)),
-        FormField('Name', _buyer, hint: 'Name of the buyer'),
-        FormField('Total price', _price, before: 'R', number: true, most: 11, hint: 'If known'),
+        FormLine(tr('Sold to'), child: _soldTo(farm)),
+        FormField(tr('Name'), _buyer, hint: tr('Name of the buyer')),
+        FormField(tr('Total price'), _price, before: 'R', number: true, most: 11, hint: tr('If known')),
         WhenLine(today: scope.book.today, day: _day, onDay: (day) => setState(() => _when = day)),
       ],
     );
@@ -191,7 +192,7 @@ class _SellPageState extends State<_SellPage> {
       spacing: 6,
       children: [
         Choices(
-          const {'farmer': 'Farmer', 'auction': 'Auction', _abattoir: 'Abattoir'},
+          {'farmer': tr('Farmer'), 'auction': tr('Auction'), _abattoir: tr('Abattoir')},
           picked: _to,
           onPicked: (to) => setState(() {
             _to = to;
@@ -200,7 +201,7 @@ class _SellPageState extends State<_SellPage> {
         ),
         if (tooEarly.isNotEmpty)
           BoxButton(
-            'Sell before that date anyway',
+            tr('Sell before that date anyway'),
             ticked: _earlyIsFine(farm),
             onTap: () => setState(() => _early = _earlyIsFine(farm) ? const {} : tooEarly),
           ),

@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import '../../farm/people.dart';
 import '../../sharing/farm_service.dart';
 import '../../sharing/farm_sharing.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/header.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
 import '../start/first_minutes.dart';
+import '../start/pick_language.dart';
 import '../start/start_farm.dart';
 import '../words/problem_words.dart';
 import '../words/profile_words.dart';
@@ -27,7 +29,7 @@ class ProfileButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context);
     return IconButton(
-      tooltip: 'Your profile',
+      tooltip: tr('Your profile'),
       icon: PersonSign(scope.farm.personName(scope.book.me.person)),
       onPressed: () => openProfile(context),
     );
@@ -72,55 +74,64 @@ class _ProfilePageState extends State<_ProfilePage> {
     final scope = FarmScope.of(context), farm = scope.farm, book = scope.book;
     final shared = scope.sharing.state.shared;
     return Scaffold(
-      appBar: const FarmHeader('Profile'),
+      appBar: FarmHeader(tr('Profile')),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 20),
         children: [
           const MyAccount(),
-          const PartHeading('Farm'),
-          _Row('People', value: '${farm.people.length}', onTap: () => openPeople(context)),
-          _Row('What I do', value: profileWords(book.profile)),
+          PartHeading(tr('Farm')),
+          _Row(tr('People'), value: '${farm.people.length}', onTap: () => openPeople(context)),
+          _Row(tr('What I do'), value: profileWords(book.profile)),
           _Row(
-            'Name of the farm',
+            tr('Name of the farm'),
             value: farm.farmName,
             onTap: !scope.can(Act.changeHerd)
                 ? null
-                : () =>
-                      askName(context, title: 'Name of the farm', now: farm.farmName, save: book.renameFarm),
+                : () => askName(
+                    context,
+                    title: tr('Name of the farm'),
+                    now: farm.farmName,
+                    save: book.renameFarm,
+                  ),
           ),
           _Row(
-            'Medicine',
+            tr('Medicine'),
             below: switch (medicineOf(farm).values.fold(0, (sum, products) => sum + products.length)) {
-              0 => 'None yet',
-              1 => '1 product you used before',
-              final products => '$products products you used before',
+              0 => tr('None yet'),
+              1 => tr('1 product you used before'),
+              final products => tr('{products} products you used before', {'products': products}),
             },
             onTap: () => openMedicine(context),
           ),
           _Row(
-            farm.isSample ? 'Go to my own farm' : 'Go to the sample farm',
-            below: farm.isSample ? 'The sample farm stays here' : 'Your own farm stays here',
+            farm.isSample ? tr('Go to my own farm') : tr('Go to the sample farm'),
+            below: farm.isSample ? tr('The sample farm stays here') : tr('Your own farm stays here'),
             onTap: () => _changeFarm(scope),
           ),
-          _Row('Join a farm', below: 'With the code someone gave you', onTap: () => openJoinFarm(context)),
-          const PartHeading('StockMan'),
           _Row(
-            'Send feedback',
-            below: 'Tell us what is wrong or missing',
+            tr('Join a farm'),
+            below: tr('With the code someone gave you'),
+            onTap: () => openJoinFarm(context),
+          ),
+          const PartHeading('StockMan'),
+          _Row(tr('Language (Taal)'), value: language.title, onTap: () => _pickLanguage(context)),
+          _Row(
+            tr('Send feedback'),
+            below: tr('Tell us what is wrong or missing'),
             onTap: () => openFeedback(context),
           ),
           StreamBuilder(
             stream: scope.sharing.changes,
             builder: (context, _) => _Row(
-              'Where are my records?',
+              tr('Where are my records?'),
               below: _whereInShort(scope.sharing.state),
               onTap: () => _whereRecordsAre(context, shared: shared),
             ),
           ),
           if (scope.can(Act.takeRecordsOut))
             _Row(
-              'Take my records out',
-              below: 'All of them in one Excel file',
+              tr('Take my records out'),
+              below: tr('All of them in one Excel file'),
               onTap: () => openRecordsOut(context),
             ),
         ],
@@ -179,32 +190,47 @@ class _Row extends StatelessWidget {
   );
 }
 
+Future<void> _pickLanguage(BuildContext context) => showSheet(
+  context,
+  title: tr('Language (Taal)'),
+  builder: (context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      const PickLanguage(),
+      const SizedBox(height: 10),
+      Text(tr('Only this phone changes. The others on the farm keep their own.'), style: Look.small),
+      const SizedBox(height: 8),
+      TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Close'))),
+    ],
+  ),
+);
+
 String _whereInShort(SharingState sharing) {
-  if (!sharing.shared) return 'Only on this phone';
+  if (!sharing.shared) return tr('Only on this phone');
   // The farm itself goes on without signing in, so nothing else tells them.
-  if (sharing.problem == ServiceProblem.notSignedIn) return 'Not sent any more. Sign out and in again.';
-  return 'On this phone and online';
+  if (sharing.problem == ServiceProblem.notSignedIn) return tr('Not sent any more. Sign out and in again.');
+  return tr('On this phone and online');
 }
 
 Future<void> _whereRecordsAre(BuildContext context, {required bool shared}) => showSheet(
   context,
-  title: 'Where are my records?',
+  title: tr('Where are my records?'),
   builder: (context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Text(
         shared
-            ? 'On this phone first, so everything works without signal.'
-            : 'On this phone only. They work without signal.',
+            ? tr('On this phone first, so everything works without signal.')
+            : tr('On this phone only. They work without signal.'),
       ),
       const SizedBox(height: 8),
       Text(
         shared
-            ? 'With signal they go online by themselves, and the others on the farm see them.'
-            : 'Another phone starts empty, and removing StockMan from this phone deletes them.',
+            ? tr('With signal they go online by themselves, and the others on the farm see them.')
+            : tr('Another phone starts empty, and removing StockMan from this phone deletes them.'),
       ),
       const SizedBox(height: 8),
-      TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close')),
+      TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Close'))),
     ],
   ),
 );

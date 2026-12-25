@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/breed.dart';
 import '../../farm/cattle.dart';
 import '../../farm/farm.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../look/ear_tag.dart';
@@ -13,16 +14,16 @@ import '../words/animal_words.dart';
 import 'eighths.dart';
 
 /// Asks for a breed and gives it back. Null when someone cancels. The page that asks saves it.
-Future<Breed?> pickBreed(BuildContext context, {Breed? now, String title = 'Breed'}) async {
+Future<Breed?> pickBreed(BuildContext context, {Breed? now, String? title}) async {
   final eighths = Eighths.of(now);
   final breed = await showSheet<Breed>(
     context,
-    title: title,
+    title: title ?? tr('Breed'),
     corner: ListenableBuilder(
       listenable: eighths,
       builder: (_, _) => Visibility.maintain(
         visible: eighths.value.isNotEmpty,
-        child: WordButton('Clear', onPressed: eighths.clear),
+        child: WordButton(tr('Clear'), onPressed: eighths.clear),
       ),
     ),
     builder: (_) => _BreedSheet(eighths),
@@ -65,7 +66,7 @@ class _BreedSheet extends StatelessWidget {
     }.where((breed) => !quick.contains(breed) && !eighths.value.containsKey(breed)).toList();
     final breed = await showSheet<String>(
       context,
-      title: 'Another breed',
+      title: tr('Another breed'),
       builder: (_) => _AnotherBreed(others),
     );
     if (breed != null) eighths.add(breed);
@@ -85,16 +86,16 @@ class _BreedSheet extends StatelessWidget {
           for (final (index, name) in parts.keys.indexed) _part(name, _colour(name, index)),
           if (eighths.canAdd) ...[
             const SizedBox(height: 10),
-            Text(parts.isEmpty ? 'Tap a breed' : 'Add a breed', style: Look.heading),
+            Text(parts.isEmpty ? tr('Tap a breed') : tr('Add a breed'), style: Look.heading),
             const SizedBox(height: 6),
             BoxGrid(
               inRow: 3,
               children: [
                 for (final breed in quick)
                   if (!parts.containsKey(breed)) _Name(breed, () => eighths.add(breed)),
-                _Name('Another', () => _another(context, quick)),
+                _Name(tr('Another'), () => _another(context, quick)),
                 if (!parts.containsKey(null))
-                  _Name(parts.isEmpty ? 'Not sure' : 'Not known', () => eighths.add(null)),
+                  _Name(parts.isEmpty ? tr('Not sure') : tr('Not known'), () => eighths.add(null)),
               ],
             ),
           ],
@@ -103,13 +104,15 @@ class _BreedSheet extends StatelessWidget {
             onPressed: breed == null ? null : () => Navigator.of(context).pop(breed),
             child: Text(
               breed == null
-                  ? 'Tap a breed'
-                  : (breed.isNotSure ? 'Save as not sure' : 'Use ${breedWords(breed)}'),
+                  ? tr('Tap a breed')
+                  : (breed.isNotSure
+                        ? tr('Save as not sure')
+                        : tr('Use {breed}', {'breed': breedWords(breed)})),
               textAlign: TextAlign.center,
             ),
           ),
           const SizedBox(height: 4),
-          TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Cancel'))),
         ],
       );
     },
@@ -117,24 +120,24 @@ class _BreedSheet extends StatelessWidget {
 
   /// One breed with its share, and a button for one part less and one part more.
   Widget _part(String? name, Color colour) {
-    final parts = eighths.value[name]!, words = name ?? 'Not known';
+    final parts = eighths.value[name]!, words = name ?? tr('Not known');
     return Row(
       children: [
         _Part(colour, size: 16),
         const SizedBox(width: 10),
         Expanded(child: Text(words, style: Look.heading)),
         Text(
-          parts == 8 ? 'All' : _share(parts),
+          parts == 8 ? tr('All') : _share(parts),
           style: Look.heading.copyWith(fontSize: parts == 8 ? 16 : 22),
         ),
         const SizedBox(width: 6),
         IconButton.outlined(
-          tooltip: 'Less $words',
+          tooltip: tr('Less {words}', {'words': words}),
           onPressed: parts == 8 ? null : () => eighths.less(name),
           icon: const Icon(Icons.remove),
         ),
         IconButton.outlined(
-          tooltip: 'More $words',
+          tooltip: tr('More {words}', {'words': words}),
           onPressed: parts == 8 ? null : () => eighths.more(name),
           icon: const Icon(Icons.add),
         ),
@@ -266,14 +269,14 @@ class _AnotherBreedState extends State<_AnotherBreed> {
               maxLength: 24,
               textCapitalization: TextCapitalization.words,
               onSubmitted: (_) => _use(),
-              decoration: const InputDecoration(hintText: 'Or type the breed', counterText: ''),
+              decoration: InputDecoration(hintText: tr('Or type the breed'), counterText: ''),
             ),
           ),
-          OutlinedButton(onPressed: _use, child: const Text('Use')),
+          OutlinedButton(onPressed: _use, child: Text(tr('Use'))),
         ],
       ),
       const SizedBox(height: 8),
-      TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Back')),
+      TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Back'))),
     ],
   );
 }

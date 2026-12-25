@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../words/words.dart';
 import '../look/look.dart';
 import '../look/save_button.dart';
 import '../look/word_button.dart';
@@ -35,14 +36,14 @@ class _EditMyNameState extends State<EditMyName> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           TypeField(
-            'Your name',
+            tr('Your name'),
             typed: _typed,
             longest: 30,
             capitals: TextCapitalization.words,
             fillIn: AutofillHints.name,
           ),
           SaveButton(
-            missing ? 'Type another name' : 'Call me $to',
+            missing ? tr('Type another name') : tr('Call me {to}', {'to': to}),
             onSave: missing ? null : () => widget.onSave(to),
           ),
         ],
@@ -73,9 +74,9 @@ class _EditPasswordState extends State<EditPassword> {
   }
 
   String? get _missing {
-    if (_old.text.isEmpty) return 'Enter the old password';
-    if (_fresh.text.isEmpty) return 'Enter a new password';
-    if (_fresh.text == _old.text) return 'Choose another password';
+    if (_old.text.isEmpty) return tr('Enter the old password');
+    if (_fresh.text.isEmpty) return tr('Enter a new password');
+    if (_fresh.text == _old.text) return tr('Choose another password');
     return tooShort(_fresh.text);
   }
 
@@ -94,9 +95,17 @@ class _EditPasswordState extends State<EditPassword> {
       builder: (context, _) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TypeField('Old password', typed: _old, longest: 60, hidden: !_show, fillIn: AutofillHints.password),
           TypeField(
-            'New password, at least $shortestPassword characters',
+            tr('Old password'),
+            typed: _old,
+            longest: 60,
+            hidden: !_show,
+            fillIn: AutofillHints.password,
+          ),
+          TypeField(
+            tr('New password, at least {shortestPassword} characters', {
+              'shortestPassword': shortestPassword,
+            }),
             typed: _fresh,
             longest: 60,
             hidden: !_show,
@@ -108,19 +117,21 @@ class _EditPasswordState extends State<EditPassword> {
             child: Align(
               alignment: Alignment.centerRight,
               child: WordButton(
-                _show ? 'Hide the passwords' : 'Show the passwords',
+                _show ? tr('Hide the passwords') : tr('Show the passwords'),
                 onPressed: () => setState(() => _show = !_show),
               ),
             ),
           ),
           SaveButton(
-            _missing ?? 'Change the password',
-            whileBusy: 'One moment',
+            _missing ?? tr('Change the password'),
+            whileBusy: tr('One moment'),
             onSave: _missing == null ? _save : null,
           ),
           const SizedBox(height: 8),
           Text(
-            'Needs signal. You stay signed in on this phone. On another phone you sign in again with the new one.',
+            tr(
+              'Needs signal. You stay signed in on this phone. On another phone you sign in again with the new one.',
+            ),
             style: Look.small,
           ),
         ],

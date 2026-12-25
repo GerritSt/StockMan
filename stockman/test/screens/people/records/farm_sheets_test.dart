@@ -29,6 +29,7 @@ import 'package:stockman/input/read_list.dart';
 import 'package:stockman/output/farm_file.dart';
 import 'package:stockman/screens/people/records/farm_sheets.dart';
 import 'package:stockman/storage/farm_files.dart';
+import 'package:stockman/words/words.dart';
 
 import '../../../farm/list/lists.dart';
 import '../../../output/known_answers.dart' show keepExample;
@@ -40,6 +41,8 @@ List<Map<String, Object>> rowsOfSheet(FileSheet sheet) => [
 ];
 
 void main() {
+  tearDown(() => language = Language.english);
+
   const weigh = Weigh(), vaccinate = Vaccinate();
   const label = Label(job: 'vaccinate', dose: 2000, youngest: 3, noSlaughter: 21);
 
@@ -242,52 +245,61 @@ void main() {
     });
   }
 
-  test('the cattle sheet can be loaded into an empty farm, which then has the same herd', () async {
-    final (book, id) = await busyFarm();
-    final mother = id('0017');
-    await book.addBreed(mother, Breed.eighths({'Bonsmara': 5, 'Angus': 3}));
-    await book.addBreed(id('17'), Breed.notSure);
-    await book.addBreed(id('18'), Breed.eighths({'Nguni': 4, null: 4}));
-    await book.fixDetail(id('204'), Detail.born, '2021');
-    await book.recordBirth(mother, [
-      const NewCalf(sex: NewCalf.female, tag: '031'),
-      const NewCalf(sex: NewCalf.male, tag: '032'),
-    ], father: id('204'));
-    await book.changeTag(id('18'), tag: '180', colour: 'white', reason: 'Lost');
-    final file = farmExcel(farmSheets(book.farm));
-    keepExample('all-records.xlsx', file);
+  for (final spoken in Language.values) {
+    test(
+      'the cattle sheet can be loaded into an empty farm, which then has the same herd, in ${spoken.title}',
+      () async {
+        language = spoken;
+        final (book, id) = await busyFarm();
+        final mother = id('0017');
+        await book.addBreed(mother, Breed.eighths({'Bonsmara': 5, 'Angus': 3}));
+        await book.addBreed(id('17'), Breed.notSure);
+        await book.addBreed(id('18'), Breed.eighths({'Nguni': 4, null: 4}));
+        await book.fixDetail(id('204'), Detail.born, '2021');
+        await book.recordBirth(mother, [
+          const NewCalf(sex: NewCalf.female, tag: '031'),
+          const NewCalf(sex: NewCalf.male, tag: '032'),
+        ], father: id('204'));
+        await book.changeTag(id('18'), tag: '180', colour: 'white', reason: 'Lost');
+        final file = farmExcel(farmSheets(book.farm));
+        keepExample('all-records.xlsx', file);
 
-    final empty = await openBook(MemoryStore(), device: 'phone-b');
-    await empty.startFarm(name: 'Empty farm', personName: 'Ben');
-    final list = readList('all-records.xlsx', file);
-    final table = ListTable([list.sheets.first]), plan = planOf(table);
-    final rows = readAnimals(table, plan, today: empty.today);
-    expect(ListCheck(empty.farm, rows).questions, isEmpty);
-    await empty.loadList(rows, file: list.name, plan: plan);
+        final empty = await openBook(MemoryStore(), device: 'phone-b');
+        await empty.startFarm(name: 'Empty farm', personName: 'Ben');
+        final list = readList('all-records.xlsx', file);
+        final table = ListTable([list.sheets.first]), plan = planOf(table);
+        final rows = readAnimals(table, plan, today: empty.today);
+        expect(ListCheck(empty.farm, rows).questions, isEmpty);
+        await empty.loadList(rows, file: list.name, plan: plan);
 
-    List<Object?> herd(Farm farm) => [
-      for (final animal in farm.cattle)
-        [
-          animal.tag,
-          animal.colour,
-          animal.kind,
-          '${animal.breed?.toData()}',
-          farm.detail(animal.id, Detail.born),
-          farm.animal(animal.mother ?? '')?.tag,
-          farm.group(animal.group ?? '')?.name,
-        ],
-    ];
-    expect(herd(empty.farm), herd(book.farm));
-    final again = empty.farm.cattle.firstWhere((one) => one.tag == '180');
-    expect(empty.farm.detailsOf(again.id)[Kept.oldTag], '18');
-    // And from there it comes out the same.
-    final own = [
-      for (final row in sheetsOf(empty.farm)['Cattle']!) (row['Tag'], row['Breed'], row['Old tag number']),
-    ];
-    expect(own, [
-      for (final row in sheetsOf(book.farm)['Cattle']!) (row['Tag'], row['Breed'], row['Old tag number']),
-    ]);
-  });
+        List<Object?> herd(Farm farm) => [
+          for (final animal in farm.cattle)
+            [
+              animal.tag,
+              animal.colour,
+              animal.kind,
+              '${animal.breed?.toData()}',
+              farm.detail(animal.id, Detail.born),
+              farm.animal(animal.mother ?? '')?.tag,
+              farm.group(animal.group ?? '')?.name,
+            ],
+        ];
+        expect(herd(empty.farm), herd(book.farm));
+        final again = empty.farm.cattle.firstWhere((one) => one.tag == '180');
+        expect(empty.farm.detailsOf(again.id)[Kept.oldTag], '18');
+        // And from there it comes out the same.
+        final [tag, breed, oldTag] = [
+          for (final one in ['Tag', 'Breed', 'Old tag number']) tr(one),
+        ];
+        final own = [
+          for (final row in sheetsOf(empty.farm)[tr('Cattle')]!) (row[tag], row[breed], row[oldTag]),
+        ];
+        expect(own, [
+          for (final row in sheetsOf(book.farm)[tr('Cattle')]!) (row[tag], row[breed], row[oldTag]),
+        ]);
+      },
+    );
+  }
 
   test('the columns of the farmer are in it', () async {
     final book = await openBook(MemoryStore());

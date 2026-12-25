@@ -5,6 +5,7 @@ import '../../farm/farm.dart';
 import '../../farm/groups.dart';
 import '../../farm/record.dart';
 import '../../farm/undo.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../look/form_rows.dart';
@@ -32,9 +33,9 @@ Future<void> openMoveGroup(BuildContext context, [String? groupId]) {
 
 /// How long a group stands in its camp.
 String sinceWords(Day since, {required Day today}) => switch (since.daysUntil(today)) {
-  <= 0 => 'since today',
-  1 => '1 day',
-  final days => '$days days',
+  <= 0 => tr('since today'),
+  1 => tr('1 day'),
+  final days => tr('{days} days', {'days': days}),
 };
 
 class _MoveGroup extends StatefulWidget {
@@ -79,11 +80,13 @@ class _MoveGroupState extends State<_MoveGroup> {
   Future<void> _pickStay(Group group) async {
     final stay = await pickCattle(
       context,
-      title: 'Who stays behind?',
+      title: tr('Who stays behind?'),
       cattle: group.cattle,
       ticked: _ticked,
       noneIsFine: true,
-      button: (n) => n == 0 ? 'Nobody stays behind' : '${cattleWords(n)} ${n == 1 ? 'stays' : 'stay'} behind',
+      button: (n) => n == 0
+          ? tr('Nobody stays behind')
+          : tr(n == 1 ? '{cattle} stays behind' : '{cattle} stay behind', {'cattle': cattleWords(n)}),
     );
     if (stay == null || !mounted) return;
     setState(() {
@@ -100,21 +103,21 @@ class _MoveGroupState extends State<_MoveGroup> {
 
   /// What still has to be chosen or put right, or null when the group can move.
   String? _missing(Group? group) {
-    if (group == null) return 'Choose the group';
+    if (group == null) return tr('Choose the group');
     final camp = _camp.nameIn(_farm);
-    if (camp.isEmpty) return 'Choose the camp';
+    if (camp.isEmpty) return tr('Choose the camp');
     if (_camp.knownIn(_farm) case final known? when known == group.camp) {
-      return '${groupTitle(group.name)} is already in $camp';
+      return tr('{group} is already in {camp}', {'group': groupTitle(group.name), 'camp': camp});
     }
     final stay = _stay(group);
     if (stay.isNotEmpty) {
-      if (stay.length == group.cattle.length) return 'Everyone stays behind';
+      if (stay.length == group.cattle.length) return tr('Everyone stays behind');
       if (_stayIn == null) {
         if (wrongGroupName(_farm, _newName.text) case final wrong?) return wrong;
       }
     }
     if (group.since case final since? when group.camp != null && since.isAfter(_day)) {
-      return 'It came to ${campNow(_farm, group)} ${_onDay(since)}';
+      return tr('It came to {camp} {onDay}', {'camp': campNow(_farm, group), 'onDay': _onDay(since)});
     }
     return null;
   }
@@ -122,7 +125,7 @@ class _MoveGroupState extends State<_MoveGroup> {
   /// "today", "yesterday" or "on 14 Dec", inside a sentence.
   String _onDay(Day day) => switch (day.daysUntil(_today)) {
     0 || 1 => dayWords(day, today: _today).toLowerCase(),
-    _ => 'on ${dayWords(day, today: _today)}',
+    _ => tr('on {day}', {'day': dayWords(day, today: _today)}),
   };
 
   Future<void> _save(Group group) async {
@@ -144,7 +147,11 @@ class _MoveGroupState extends State<_MoveGroup> {
       );
     });
     page.pop();
-    showUndo(messenger, '$title moved to $camp', () => book.undo(moved));
+    showUndo(
+      messenger,
+      tr('{title} moved to {camp}', {'title': title, 'camp': camp}),
+      () => book.undo(moved),
+    );
   }
 
   @override
@@ -155,10 +162,10 @@ class _MoveGroupState extends State<_MoveGroup> {
       builder: (context, _) {
         final missing = _missing(group);
         return LeavePage(
-          what: 'The move',
+          what: tr('The move'),
           unsaved: _camp.nameIn(farm).isNotEmpty || _ticked.isNotEmpty,
           child: Scaffold(
-            appBar: const FarmHeader('Move a group'),
+            appBar: FarmHeader(tr('Move a group')),
             body: SafeArea(
               child: Column(
                 children: [
@@ -166,14 +173,15 @@ class _MoveGroupState extends State<_MoveGroup> {
                     child: ListView(
                       children: [
                         FormLine(
-                          'Group',
+                          tr('Group'),
                           note: group == null ? null : _standing(farm, group),
                           child: PickGroups.one(picked: _group, onPicked: _pickGroup),
                         ),
-                        FormLine('To camp', child: CampPicker(_camp, without: group?.camp)),
+                        FormLine(tr('To camp'), child: CampPicker(_camp, without: group?.camp)),
                         if (group != null && group.cattle.isNotEmpty) ...[
-                          FormLine('Stay behind', child: _staying(group)),
-                          if (_stay(group).isNotEmpty) FormLine('In group', child: _stayingIn(farm, group)),
+                          FormLine(tr('Stay behind'), child: _staying(group)),
+                          if (_stay(group).isNotEmpty)
+                            FormLine(tr('In group'), child: _stayingIn(farm, group)),
                         ],
                         WhenLine(today: _today, day: _day, onDay: (day) => setState(() => _earlier = day)),
                       ],
@@ -183,7 +191,11 @@ class _MoveGroupState extends State<_MoveGroup> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: Look.boxSide, vertical: 8),
                     child: SaveButton(
-                      missing ?? 'Move ${groupTitle(group!.name)} to ${_camp.nameIn(farm)}',
+                      missing ??
+                          tr('Move {group} to {camp}', {
+                            'group': groupTitle(group!.name),
+                            'camp': _camp.nameIn(farm),
+                          }),
                       onSave: missing == null ? () => _save(group!) : null,
                     ),
                   ),
@@ -199,16 +211,16 @@ class _MoveGroupState extends State<_MoveGroup> {
   /// 5 cattle, in Valley for 14 days.
   String _standing(Farm farm, Group group) {
     final cattle = cattleWords(group.cattle.length);
-    if (group.camp == null || group.since == null) return '$cattle, no camp yet';
+    if (group.camp == null || group.since == null) return tr('{cattle}, no camp yet', {'cattle': cattle});
     final since = sinceWords(group.since!, today: _today);
-    final long = since == 'since today' ? since : 'for $since';
-    return '$cattle, in ${campNow(farm, group)} $long';
+    final long = since == 'since today' ? since : tr('for {since}', {'since': since});
+    return tr('{cattle}, in {camp} {long}', {'cattle': cattle, 'camp': campNow(farm, group), 'long': long});
   }
 
   Widget _staying(Group group) => PickLine.of(
     _stay(group).isEmpty ? null : TagsOf(_stay(group)),
-    none: 'Nobody',
-    what: 'who stays behind',
+    none: tr('Nobody'),
+    what: tr('who stays behind'),
     onPick: () => _pickStay(group),
   );
 
@@ -221,14 +233,14 @@ class _MoveGroupState extends State<_MoveGroup> {
         {
           for (final other in farm.groups)
             if (other.id != group.id && other.camp == group.camp) other.id: groupTitle(other.name),
-          null: 'New group',
+          null: tr('New group'),
         },
         inRow: 2,
         picked: _stayIn,
         onPicked: (other) => setState(() => _stayIn = other),
       ),
       if (_stayIn == null) GroupNameField(_newName),
-      if (group.camp != null) Text('Stays in ${campNow(farm, group)}', style: Look.small),
+      if (group.camp != null) Text(tr('Stays in {camp}', {'camp': campNow(farm, group)}), style: Look.small),
     ],
   );
 }

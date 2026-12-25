@@ -4,6 +4,7 @@ import '../../farm/people.dart';
 import '../../farm/sessions.dart';
 import '../../farm/take_over.dart';
 import '../../farm/work_done.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../herd/herd_page.dart';
 import '../look/header.dart';
@@ -34,7 +35,7 @@ class WorkPage extends StatelessWidget {
     final mine = farm.sessions.where((one) => scope.book.mayRecordIn(one.id));
     final done = farm.workDone;
     return Scaffold(
-      appBar: const FarmHeader('Work', actions: [FindTagButton(), ProfileButton()]),
+      appBar: FarmHeader(tr('Work'), actions: [FindTagButton(), ProfileButton()]),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 16),
         children: [
@@ -49,14 +50,17 @@ class WorkPage extends StatelessWidget {
                   FilledButton(
                     onPressed: () => openSession(context, session.id),
                     child: Text(
-                      'Continue ${sessionName(farm, session)}, ${progressWords(session)}',
+                      tr('Continue {session}, {progress}', {
+                        'session': sessionName(farm, session),
+                        'progress': progressWords(session),
+                      }),
                       textAlign: TextAlign.center,
                     ),
                   ),
                 if (mine.isEmpty && scope.can(Act.recordWork))
                   FilledButton(
                     onPressed: () => openNewSession(context),
-                    child: const Text('Start new session'),
+                    child: Text(tr('Start new session')),
                   ),
               ],
             ),
@@ -64,12 +68,12 @@ class WorkPage extends StatelessWidget {
           const WorkTiles(),
           const OthersAtWork(),
           const AttentionList(),
-          if (done.isNotEmpty) const PartHeading('Done'),
+          if (done.isNotEmpty) PartHeading(tr('Done')),
           for (final work in done.take(3)) WorkDoneRow(work),
           if (done.length > 3)
             Padding(
               padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
-              child: WordButton('All earlier work', onPressed: () => openEarlierWork(context)),
+              child: WordButton(tr('All earlier work'), onPressed: () => openEarlierWork(context)),
             ),
         ],
       ),

@@ -4,6 +4,7 @@ import '../../farm/news.dart';
 import '../../farm/people.dart';
 import '../../sharing/farm_service.dart';
 import '../../sharing/farm_sharing.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
@@ -35,7 +36,9 @@ class SignalSign extends StatelessWidget {
       if (!isCutOff(state)) return const SizedBox.shrink();
       final waiting = FarmScope.of(context).book.waiting.length;
       return IconButton(
-        tooltip: waiting == 0 ? 'No signal' : 'No signal, $waiting saved on this phone',
+        tooltip: waiting == 0
+            ? tr('No signal')
+            : tr('No signal, {waiting} saved on this phone', {'waiting': waiting}),
         color: Look.warning,
         icon: Badge(
           isLabelVisible: waiting > 0,
@@ -45,7 +48,7 @@ class SignalSign extends StatelessWidget {
         ),
         onPressed: () => showSheet(
           context,
-          title: waiting == 0 ? _reason(state) : '$waiting saved on this phone',
+          title: waiting == 0 ? _reason(state) : tr('{waiting} saved on this phone', {'waiting': waiting}),
           builder: (_) => SharingNow((_, state) => _Waiting(state)),
         ),
       );
@@ -56,7 +59,8 @@ class SignalSign extends StatelessWidget {
 /// Whether this phone can't reach the others now. A farm that is only on this phone never misses anyone.
 bool isCutOff(SharingState state) => state.shared && !state.removed && state.problem != null;
 
-String _reason(SharingState state) => state.problem == ServiceProblem.noSignal ? 'No signal' : 'Not sent';
+String _reason(SharingState state) =>
+    state.problem == ServiceProblem.noSignal ? tr('No signal') : tr('Not sent');
 
 class _Waiting extends StatelessWidget {
   const _Waiting(this.state);
@@ -71,30 +75,35 @@ class _Waiting extends StatelessWidget {
     final book = FarmScope.of(context).book, farm = book.farm;
     final waiting = book.waiting.length, done = farm.summed(book.waiting), last = state.lastContact;
     final others = farm.people.where((person) => person != book.me.person).toList();
-    final who = others.length == 1 ? farm.personName(others.single) : 'The others';
+    final who = others.length == 1 ? farm.personName(others.single) : tr('The others');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
           !isCutOff(state)
-              ? 'Signal is back. Everything is sent.'
+              ? tr('Signal is back. Everything is sent.')
               : state.problem != ServiceProblem.noSignal
-              ? 'Not sent yet. The app keeps trying.'
+              ? tr('Not sent yet. The app keeps trying.')
               : waiting == 0
-              ? 'You can keep working. Everything is saved on this phone.'
-              : '$who can\'t see ${waiting == 1 ? 'this' : 'these'} yet. '
-                    '${waiting == 1 ? 'It goes out by itself' : 'They go out by themselves'} once there is signal.',
+              ? tr('You can keep working. Everything is saved on this phone.')
+              : tr(
+                  waiting == 1
+                      ? '{who} can\'t see this yet. It goes out by itself once there is signal.'
+                      : '{who} can\'t see these yet. They go out by themselves once there is signal.',
+                  {'who': who},
+                ),
         ),
         const SizedBox(height: 10),
         for (final one in done.take(_lines)) SheetLine(doneWords(farm, one, today: book.today).$1),
         if (done.length > _lines)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Text('and ${done.length - _lines} more', style: Look.small),
+            child: Text(tr('and {n} more', {'n': done.length - _lines}), style: Look.small),
           ),
-        if (last != null) SheetLine('Last news from the farm', right: momentWords(last, today: book.today)),
+        if (last != null)
+          SheetLine(tr('Last news from the farm'), right: momentWords(last, today: book.today)),
         const SizedBox(height: 8),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Close'))),
       ],
     );
   }

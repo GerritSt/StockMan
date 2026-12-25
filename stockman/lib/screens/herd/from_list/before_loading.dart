@@ -9,6 +9,7 @@ import '../../../farm/list/load_list.dart';
 import '../../../farm/list/weight_check.dart';
 import '../../../farm/people.dart';
 import '../../../farm/record.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/header.dart';
 import '../../look/look.dart';
@@ -35,7 +36,11 @@ class BeforeLoadingPage extends StatelessWidget {
     ).book.loadList(rows, file: draft.list.name, plan: draft.plan, answers: draft.answers);
     pages.popUntil((page) => page.isFirst);
     say.showSnackBar(
-      SnackBar(content: Text(brought == 'the notes' ? 'The notes are loaded' : '$brought loaded')),
+      SnackBar(
+        content: Text(
+          brought == 'the notes' ? tr('The notes are loaded') : tr('{brought} loaded', {'brought': brought}),
+        ),
+      ),
     );
   }
 
@@ -47,16 +52,16 @@ class BeforeLoadingPage extends StatelessWidget {
       final today = scope.book.today, check = draft.checkIn(farm, today), weights = check.weights;
       final ready = check.ready.length, waiting = check.waiting.length, open = check.unanswered.length;
       final onlyNotes = ready == 0 && weights.ready.isEmpty && weights.notes.isNotEmpty;
-      final brought = onlyNotes ? 'the notes' : broughtWords(ready, weights.ready.length);
+      final brought = onlyNotes ? tr('the notes') : broughtWords(ready, weights.ready.length);
       final nothing = ready == 0 && weights.ready.isEmpty && !onlyNotes;
       final weightsWait = weights.waiting.length + weights.withTheirRow.length;
       return Scaffold(
-        appBar: const FarmHeader('Before you load'),
+        appBar: FarmHeader(tr('Before you load')),
         body: ListView(
           padding: const EdgeInsets.only(bottom: 16),
           children: [
             _Ready(check),
-            if (check.questions.isNotEmpty) PartHeading('To answer', number: open == 0 ? null : open),
+            if (check.questions.isNotEmpty) PartHeading(tr('To answer'), number: open == 0 ? null : open),
             for (final question in check.questions)
               QuestionAboutRows(
                 question,
@@ -64,15 +69,15 @@ class BeforeLoadingPage extends StatelessWidget {
                 monthFirst: draft.monthFirst,
                 onAnswer: (answer) async => draft.answer(question.key, answer),
               ),
-            _Numbers('Old weights by day', weightsByDay(weights)),
-            _Numbers('Weights that stay out', weightsOutWords(weights)),
-            _Numbers('Also read', alsoRead(farm, check)),
-            _Numbers('Not in your list', notInList(check.ready)),
+            _Numbers(tr('Old weights by day'), weightsByDay(weights)),
+            _Numbers(tr('Weights that stay out'), weightsOutWords(weights)),
+            _Numbers(tr('Also read'), alsoRead(farm, check)),
+            _Numbers(tr('Not in your list'), notInList(check.ready)),
             if (notInList(check.ready).isNotEmpty)
               Padding(
                 padding: const EdgeInsets.fromLTRB(Look.side, 10, Look.side, 0),
                 child: Text(
-                  'They load without it. A breed can be added on the animal later.',
+                  tr('They load without it. A breed can be added on the animal later.'),
                   style: Look.small,
                 ),
               ),
@@ -82,11 +87,23 @@ class BeforeLoadingPage extends StatelessWidget {
           line: nothing || waiting + weightsWait == 0
               ? null
               : weightsWait == 0
-              ? '$waiting ${waiting == 1 ? 'row waits' : 'rows wait'} until you answer'
-              : '${[if (waiting > 0) waiting == 1 ? '1 row' : '$waiting rows', oldWeightsWords(weightsWait)].join(' and ')} ${waiting + weightsWait == 1 ? 'waits' : 'wait'} until you answer',
+              ? tr(waiting == 1 ? '{n} row waits until you answer' : '{n} rows wait until you answer', {
+                  'n': waiting,
+                })
+              : tr(
+                  waiting + weightsWait == 1
+                      ? '{what} waits until you answer'
+                      : '{what} wait until you answer',
+                  {
+                    'what': listWords([
+                      if (waiting > 0) waiting == 1 ? tr('1 row') : tr('{n} rows', {'n': waiting}),
+                      oldWeightsWords(weightsWait),
+                    ]),
+                  },
+                ),
           SaveButton(
-            nothing ? 'Nothing to load' : 'Load $brought',
-            whileBusy: 'Loading',
+            nothing ? tr('Nothing to load') : tr('Load {brought}', {'brought': brought}),
+            whileBusy: tr('Loading'),
             onSave: nothing || !scope.can(Act.changeHerd)
                 ? null
                 : () => _load(context, draft.rows(today), brought),
@@ -123,20 +140,23 @@ class _Ready extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (weights == 0)
-            number(rows.length, rows.length == 1 ? 'animal is ready' : 'cattle are ready')
+            number(rows.length, rows.length == 1 ? tr('animal is ready') : tr('cattle are ready'))
           else
             Wrap(
               spacing: 40,
               runSpacing: 14,
               children: [
-                number(rows.length, onlyWeights ? 'new cattle' : (rows.length == 1 ? 'animal' : 'cattle')),
-                number(weights, weights == 1 ? 'old weight' : 'old weights'),
+                number(
+                  rows.length,
+                  onlyWeights ? tr('new cattle') : (rows.length == 1 ? tr('animal') : tr('cattle')),
+                ),
+                number(weights, weights == 1 ? tr('old weight') : tr('old weights')),
               ],
             ),
           if (weights > 0 && onlyWeights) ...[
             const SizedBox(height: 10),
             Text(
-              'These cattle are in the herd already, so only their old weights come in.',
+              tr('These cattle are in the herd already, so only their old weights come in.'),
               style: Look.small,
             ),
           ],
@@ -208,11 +228,11 @@ List<(String, String)> weightsByDay(WeightCheck weights) {
         bornWords(day),
         byDay[day]!.length == 1
             ? '1, ${average(byDay[day]!)}'
-            : '${byDay[day]!.length}, on average ${average(byDay[day]!)}',
+            : tr('{n}, on average {average}', {'n': byDay[day]!.length, 'average': average(byDay[day]!)}),
       ),
     if (days.length > _daysShown)
       (
-        '${days.length - _daysShown} earlier days',
+        tr('{n} earlier days', {'n': days.length - _daysShown}),
         '${[for (final day in days.skip(_daysShown)) byDay[day]!.length].reduce((a, b) => a + b)}',
       ),
   ];
@@ -237,33 +257,35 @@ List<(String, String)> alsoRead(Farm farm, ListCheck check) {
   int count(bool Function(ListAnimal row) test) => ready.where(test).length;
   return [
     for (final (name, n) in [
-      ('With a mother', count((row) => row.mother.isNotEmpty)),
+      (tr('With a mother'), count((row) => row.mother.isNotEmpty)),
       for (final MapEntry(key: name, value: n) in groups.entries)
         (
           farm.groupNamed(name) == null
-              ? 'In ${groupWordsOf(name)}, a new group'
-              : 'In ${groupWordsOf(name)}',
+              ? tr('In {group}, a new group', {'group': groupWordsOf(name)})
+              : tr('In {group}', {'group': groupWordsOf(name)}),
           n,
         ),
-      ('Born, only the year', years),
-      ('Born, kept as you wrote it', odd),
-      for (final name in asWritten) ('$name, kept as you wrote it', own[name] ?? 0),
+      (tr('Born, only the year'), years),
+      (tr('Born, kept as you wrote it'), odd),
+      for (final name in asWritten) (tr('{name}, kept as you wrote it', {'name': name}), own[name] ?? 0),
       for (final MapEntry(key: name, value: n) in own.entries)
         if (!asWritten.contains(name) && name != Kept.born) (name, n),
-      ('Sold or dead, left out', check.gone.length),
-      ('Already in the herd', check.inHerd.length),
-      ('Left the herd before, left out', check.leftHerd.length),
-      ('Left out by you before', check.leftOutBefore.length),
+      (tr('Sold or dead, left out'), check.gone.length),
+      (tr('Already in the herd'), check.inHerd.length),
+      (tr('Left the herd before, left out'), check.leftHerd.length),
+      (tr('Left out by you before'), check.leftOutBefore.length),
     ])
       if (n > 0) (name, '$n'),
     if (check.noAnimal.isNotEmpty)
       (
-        check.noAnimal.length == 1 ? 'Not an animal, left out' : 'Not cattle, left out',
+        check.noAnimal.length == 1 ? tr('Not an animal, left out') : tr('Not cattle, left out'),
         check.noAnimal.length > 3
-            ? '${check.noAnimal.length} rows'
-            : [for (final row in check.noAnimal) 'row ${row.row}'].join(', '),
+            ? tr('{n} rows', {'n': check.noAnimal.length})
+            : [
+                for (final row in check.noAnimal) tr('row {row}', {'row': row.row}),
+              ].join(', '),
       ),
-    if (alike != null) (alike, 'Kept apart'),
+    if (alike != null) (alike, tr('Kept apart')),
   ];
 }
 
@@ -272,11 +294,11 @@ List<(String, String)> notInList(List<ListAnimal> ready) {
   int without(bool Function(ListAnimal row) has) => ready.where((row) => !has(row)).length;
   return [
     for (final (name, n) in [
-      ('No breed', without((row) => row.breed != null || row.details.containsKey(Kept.breed))),
-      ('No kind', without((row) => row.kind.isNotEmpty || row.details.containsKey(Kept.kind))),
-      ('No birth date', without((row) => row.born != null || row.details.containsKey(Kept.born))),
-      ('No mother', without((row) => row.mother.isNotEmpty)),
-      ('No tag colour', without((row) => row.colour.isNotEmpty || row.details.containsKey(Kept.colour))),
+      (tr('No breed'), without((row) => row.breed != null || row.details.containsKey(Kept.breed))),
+      (tr('No kind'), without((row) => row.kind.isNotEmpty || row.details.containsKey(Kept.kind))),
+      (tr('No birth date'), without((row) => row.born != null || row.details.containsKey(Kept.born))),
+      (tr('No mother'), without((row) => row.mother.isNotEmpty)),
+      (tr('No tag colour'), without((row) => row.colour.isNotEmpty || row.details.containsKey(Kept.colour))),
     ])
       if (n > 0) (name, '$n'),
   ];
@@ -291,6 +313,8 @@ String? _alike(List<String> tags) {
   }
   final pairs = byNumber.values.where((same) => same.length > 1).toList();
   if (pairs.isEmpty) return null;
-  final first = pairs.first.join(' and ');
-  return pairs.length == 1 ? first : '$first, and ${pairs.length - 1} more like it';
+  final first = listWords(pairs.first);
+  return pairs.length == 1
+      ? first
+      : tr('{first}, and {n} more like it', {'first': first, 'n': pairs.length - 1});
 }

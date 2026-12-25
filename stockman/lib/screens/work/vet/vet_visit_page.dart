@@ -9,6 +9,7 @@ import '../../../farm/people.dart';
 import '../../../farm/record.dart';
 import '../../../farm/undo.dart';
 import '../../../farm/vet_visit.dart';
+import '../../../words/words.dart';
 import '../../farm/pick_cattle.dart';
 import '../../farm_scope.dart';
 import '../../look/choices.dart';
@@ -82,25 +83,26 @@ class _VetVisitPageState extends State<VetVisitPage> {
 
   /// What the button asks for, or null when everything is there.
   String? get _missing {
-    if (_vet.isEmpty) return 'Who was the vet?';
-    if (_done.isEmpty) return 'Choose what was done';
-    if (_gave && _medicine.isEmpty) return 'Type the medicine';
-    if (_gave && _noSlaughter == null) return 'Enter the days no slaughter';
-    if (_report == null) return 'Add the report, or say when';
+    if (_vet.isEmpty) return tr('Who was the vet?');
+    if (_done.isEmpty) return tr('Choose what was done');
+    if (_gave && _medicine.isEmpty) return tr('Type the medicine');
+    if (_gave && _noSlaughter == null) return tr('Enter the days no slaughter');
+    if (_report == null) return tr('Add the report, or say when');
     return null;
   }
 
   Future<void> _pick() async {
     final picked = await pickCattle(
       context,
-      title: 'Which cattle?',
+      title: tr('Which cattle?'),
       cattle: [
         for (final animal in _farm.cattle)
           if (!animal.isMissing) animal,
       ],
       ticked: _cattle,
       noneIsFine: true,
-      button: (ticked) => ticked == 0 ? 'No cattle, only a visit' : 'Use ${cattleWords(ticked)}',
+      button: (ticked) =>
+          ticked == 0 ? tr('No cattle, only a visit') : tr('Use {cattle}', {'cattle': cattleWords(ticked)}),
     );
     if (picked != null && mounted) setState(() => _cattle = picked);
   }
@@ -147,11 +149,11 @@ class _VetVisitPageState extends State<VetVisitPage> {
       on: _on,
     );
     page.pop();
-    showUndo(say, 'Visit of $vet saved', () => book.undo(record));
+    showUndo(say, tr('Visit of {vet} saved', {'vet': vet}), () => book.undo(record));
   }
 
   String _tag(String animal) => switch (_farm.animal(animal)?.tag) {
-    null || '' => 'an animal without a tag',
+    null || '' => tr('an animal without a tag'),
     final tag => tag,
   };
 
@@ -159,7 +161,7 @@ class _VetVisitPageState extends State<VetVisitPage> {
   Widget build(BuildContext context) {
     final missing = _missing, mayRecord = FarmScope.of(context).can(Act.recordWork);
     return Scaffold(
-      appBar: const FarmHeader('Vet\'s visit'),
+      appBar: FarmHeader(tr('Vet\'s visit')),
       body: SafeArea(
         child: Column(
           children: [
@@ -169,7 +171,7 @@ class _VetVisitPageState extends State<VetVisitPage> {
                 children: [
                   ..._whoAndWhat,
                   _whichCattle,
-                  FormField('The vet said', _said, hint: 'In a few words', most: 120),
+                  FormField(tr('The vet said'), _said, hint: tr('In a few words'), most: 120),
                   if (_cattle.isNotEmpty) ..._whichMedicine,
                   _whichReport,
                   WhenLine(today: _today, day: _on, onDay: (day) => setState(() => _day = day)),
@@ -181,11 +183,13 @@ class _VetVisitPageState extends State<VetVisitPage> {
               padding: const EdgeInsets.symmetric(horizontal: Look.boxSide, vertical: 8),
               child: SaveButton(
                 missing ??
-                    'Save the visit${switch (_cattle.length) {
-                      0 => '',
-                      1 => ' for ${_tag(_cattle.single)}',
-                      final n => ' for ${cattleWords(n)}',
-                    }}',
+                    tr('Save the visit{switch}', {
+                      'switch': switch (_cattle.length) {
+                        0 => '',
+                        1 => tr(' for {tag}', {'tag': _tag(_cattle.single)}),
+                        final n => tr(' for {cattle}', {'cattle': cattleWords(n)}),
+                      },
+                    }),
                 onSave: missing == null && mayRecord ? _save : null,
               ),
             ),
@@ -200,18 +204,24 @@ class _VetVisitPageState extends State<VetVisitPage> {
     return [
       if (vets.isNotEmpty)
         FormLine(
-          'Vet',
+          tr('Vet'),
           child: Choices<String>(
-            {for (final vet in vets) vet: vet, _another: 'Another'},
+            {for (final vet in vets) vet: vet, _another: tr('Another')},
             inRow: 2,
             picked: _pickedVet,
             onPicked: (vet) => setState(() => _pickedVet = vet),
           ),
         ),
       if (_typesVet)
-        FormField(vets.isEmpty ? 'Vet' : 'Name', _newVet, hint: 'Name of the vet', most: 30, names: true),
+        FormField(
+          vets.isEmpty ? tr('Vet') : tr('Name'),
+          _newVet,
+          hint: tr('Name of the vet'),
+          most: 30,
+          names: true,
+        ),
       FormLine(
-        'What was done',
+        tr('What was done'),
         child: BoxGrid(
           inRow: 2,
           gap: 5,
@@ -230,35 +240,35 @@ class _VetVisitPageState extends State<VetVisitPage> {
   }
 
   Widget get _whichCattle => FormLine(
-    'Cattle',
+    tr('Cattle'),
     child: PickLine.of(
       _cattle.isEmpty ? null : TagsOf([for (final id in _cattle) ?_farm.animal(id)]),
-      what: 'the cattle',
+      what: tr('the cattle'),
       onPick: _pick,
     ),
   );
 
   List<Widget> get _whichMedicine => [
     FormLine(
-      'Medicine given',
+      tr('Medicine given'),
       child: Choices<String>(
         {
           for (final product in _farm.productsTo(Use.treat).take(4)) product.name: product.name,
-          _another: 'Other',
-          _none: 'None',
+          _another: tr('Other'),
+          _none: tr('None'),
         },
         inRow: 2,
         picked: _pickedMedicine,
         onPicked: _setMedicine,
       ),
     ),
-    if (_pickedMedicine == _another) FormField('Name', _newMedicine, hint: 'Name on the bottle'),
+    if (_pickedMedicine == _another) FormField(tr('Name'), _newMedicine, hint: tr('Name on the bottle')),
     if (_pickedMedicine != _none)
-      FormField('No slaughter', _days, unit: 'days', number: true, most: 3, note: 'Ask the vet'),
+      FormField(tr('No slaughter'), _days, unit: tr('days'), number: true, most: 3, note: tr('Ask the vet')),
   ];
 
   Widget get _whichReport => FormLine(
-    'Report',
+    tr('Report'),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 6,
@@ -268,8 +278,8 @@ class _VetVisitPageState extends State<VetVisitPage> {
           Align(
             alignment: Alignment.centerRight,
             child: WordButton(
-              'Remove',
-              label: 'Remove the photo',
+              tr('Remove'),
+              label: tr('Remove the photo'),
               onPressed: () => setState(() => _photo = _report = null),
             ),
           ),
@@ -277,10 +287,10 @@ class _VetVisitPageState extends State<VetVisitPage> {
           OutlinedButton.icon(
             onPressed: _takePhoto,
             icon: const Icon(Icons.photo_camera_outlined),
-            label: const Text('Take a photo'),
+            label: Text(tr('Take a photo')),
           ),
           Choices<VetReport>(
-            const {VetReport.later: 'Comes later', VetReport.none: 'No report'},
+            {VetReport.later: tr('Comes later'), VetReport.none: tr('No report')},
             picked: _report,
             onPicked: (report) => setState(() => _report = report),
           ),

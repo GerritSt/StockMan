@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/farm.dart';
 import '../../farm/farm_book.dart';
 import '../../farm/groups.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../words/group_words.dart';
@@ -61,7 +62,7 @@ String groupsIn(Farm farm, String camp) {
     for (final group in farm.groups)
       if (group.camp == camp) groupTitle(group.name),
   ];
-  return names.isEmpty ? 'Empty' : names.join(', ');
+  return names.isEmpty ? tr('Empty') : names.join(', ');
 }
 
 /// The camps to choose from, each with the groups that stand there, and a field for a new one.
@@ -87,8 +88,8 @@ class CampPicker extends StatelessWidget {
       textCapitalization: TextCapitalization.sentences,
       decoration: InputDecoration(
         hintText: camps.isEmpty
-            ? (orNone ? 'Name of the camp, if any' : 'Name of the camp')
-            : (fieldFirst ? 'A new camp, or choose' : 'Or a new camp'),
+            ? (orNone ? tr('Name of the camp, if any') : tr('Name of the camp'))
+            : (fieldFirst ? tr('A new camp, or choose') : tr('Or a new camp')),
         counterText: '',
       ),
     );
@@ -100,7 +101,7 @@ class CampPicker extends StatelessWidget {
           if (fieldFirst) field,
           if (camps.isNotEmpty)
             Choices<String?>(
-              {for (final camp in camps) camp: farm.campName(camp), if (orNone) null: 'No camp'},
+              {for (final camp in camps) camp: farm.campName(camp), if (orNone) null: tr('No camp')},
               small: {for (final camp in camps) camp: groupsIn(farm, camp)},
               inRow: 3,
               // While a new name is typed, not one of them is picked.

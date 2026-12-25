@@ -7,6 +7,7 @@ import 'package:stockman/screens/words/count_words.dart';
 import 'package:stockman/screens/words/day_words.dart';
 import 'package:stockman/screens/words/group_words.dart';
 import 'package:stockman/screens/words/question_words.dart';
+import 'package:stockman/words/words.dart';
 
 void main() {
   test('one animal is not one cattle', () {
@@ -72,7 +73,7 @@ void main() {
       [
         namesWords(['Ben']),
         namesWords(['Ben', 'Cara']),
-        namesWords(['Dam', 'Hill', 'House'], last: 'or'),
+        listWords(['Dam', 'Hill', 'House'], last: 'or'),
       ],
       ['Ben', 'Ben and Cara', 'Dam, Hill or House'],
     );

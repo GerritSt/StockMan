@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/jobs/condition.dart';
 import '../../farm/jobs/job.dart';
 import '../../farm/record.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../look/look.dart';
@@ -45,7 +46,7 @@ class JobChoices extends StatelessWidget {
   Widget? _part(BuildContext context, Part part) => switch (part.asks) {
     Asks.choice => Choices<Object>(
       {for (final choice in part.choices) choice: choiceWords(job.id, choice)},
-      small: job is Condition ? const {1: 'Thin', 5: 'Fat'} : const {},
+      small: job is Condition ? {1: tr('Thin'), 5: tr('Fat')} : const {},
       picked: picked[part.name],
       onPicked: (value) => _pick(part, value),
     ),
@@ -54,7 +55,7 @@ class JobChoices extends StatelessWidget {
       initialValue: picked[part.name] as String?,
       maxLength: 80,
       textCapitalization: TextCapitalization.sentences,
-      decoration: const InputDecoration(isDense: true, hintText: 'Note', counterText: ''),
+      decoration: InputDecoration(isDense: true, hintText: tr('Note'), counterText: ''),
       onChanged: (note) => _add(part, note.trim().isEmpty ? null : note.trim()),
     ),
     Asks.weight || Asks.bottle || Asks.mark => null,
@@ -73,8 +74,9 @@ class JobChoices extends StatelessWidget {
       decoration: const InputDecoration(isDense: true, contentPadding: EdgeInsets.fromLTRB(12, 12, 4, 12)),
       style: Look.plain,
       items: [
-        const DropdownMenuItem(child: Text('Due month not known')),
-        for (final month in months) DropdownMenuItem(value: month, child: Text('Due ${monthWords(month)}')),
+        DropdownMenuItem(child: Text(tr('Due month not known'))),
+        for (final month in months)
+          DropdownMenuItem(value: month, child: Text(tr('Due {month}', {'month': monthWords(month)}))),
       ],
       onChanged: (month) => _add(part, month),
     );

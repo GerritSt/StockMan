@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../words/words.dart';
 import '../look/look.dart';
 
 /// The signs that the pages of a session share: done, skipped, still to do, and look at this.
@@ -16,7 +17,7 @@ class DoneSign extends StatelessWidget {
       shape: BoxShape.circle,
       border: Border.all(color: Look.done, width: 2),
     ),
-    child: const Icon(Icons.check, size: 18, color: Look.done, semanticLabel: 'Done'),
+    child: Icon(Icons.check, size: 18, color: Look.done, semanticLabel: tr('Done')),
   );
 }
 
@@ -29,7 +30,7 @@ class SkippedSign extends StatelessWidget {
     width: 28,
     height: 28,
     decoration: const BoxDecoration(shape: BoxShape.circle, color: Look.warningTint),
-    child: const Icon(Icons.remove, size: 18, color: Look.warning, semanticLabel: 'Skipped'),
+    child: Icon(Icons.remove, size: 18, color: Look.warning, semanticLabel: tr('Skipped')),
   );
 }
 
@@ -43,7 +44,7 @@ class ToDoSign extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'To do',
+    label: tr('To do'),
     child: typed
         ? const CustomPaint(
             painter: _Dashes(),

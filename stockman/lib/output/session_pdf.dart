@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart';
 
+import '../words/words.dart';
 import 'report_table.dart';
 
 /// The session as an A4 page to print, or more pages when there are many cattle.
@@ -140,9 +141,9 @@ Widget _bottom(ReportTable table) => Column(
     SizedBox(height: 28),
     Row(
       children: [
-        Expanded(flex: 2, child: _toFillIn('Signed')),
+        Expanded(flex: 2, child: _toFillIn(tr('Signed'))),
         SizedBox(width: 16),
-        Expanded(child: _toFillIn('Date')),
+        Expanded(child: _toFillIn(tr('Date'))),
       ],
     ),
   ],
@@ -157,7 +158,10 @@ Widget _footer(Context page) => Padding(
   padding: const EdgeInsets.only(top: 12),
   child: Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    children: [_text('StockMan', size: 9), _text('Page ${page.pageNumber} of ${page.pagesCount}', size: 9)],
+    children: [
+      _text('StockMan', size: 9),
+      _text(tr('Page {page} of {all}', {'page': page.pageNumber, 'all': page.pagesCount}), size: 9),
+    ],
   ),
 );
 

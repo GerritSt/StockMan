@@ -6,6 +6,7 @@ import '../../output/session_excel.dart';
 import '../../output/session_pdf.dart';
 import '../../output/report_table.dart';
 import '../../output/session_word.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../words/animal_words.dart';
@@ -54,7 +55,7 @@ class _SessionFilesState extends State<SessionFiles> {
       Row(
         spacing: 8,
         children: [
-          for (final (name, make) in [('Print', _print), ('Word', _saveWord), ('Excel', _saveExcel)])
+          for (final (name, make) in [(tr('Print'), _print), ('Word', _saveWord), ('Excel', _saveExcel)])
             Expanded(
               child: OutlinedButton(onPressed: make, child: Text(name, maxLines: 1, softWrap: false)),
             ),
@@ -68,20 +69,20 @@ class _SessionFilesState extends State<SessionFiles> {
   /// Such as "Group 1, 4 January 2027". A group can have a sign in its name that a file can't have.
   String get _name => '${_table.title}, ${_table.day}'.replaceAll(RegExp(r'[\\/:*?"<>|]'), '-');
 
-  Future<void> _print() => _tell(done: 'Printed', cancelled: 'Not printed', () async {
+  Future<void> _print() => _tell(done: tr('Printed'), cancelled: tr('Not printed'), () async {
     final page = await sessionPdf(_table);
     return Printing.layoutPdf(name: _name, dynamicLayout: false, onLayout: (_) => page);
   });
 
   Future<void> _saveWord() => _tell(
-    done: 'Word file saved',
-    cancelled: 'Word file not saved',
+    done: tr('Word file saved'),
+    cancelled: tr('Word file not saved'),
     () => AppScope.of(context).phone.saveFile('$_name.docx', sessionWord(_table)),
   );
 
   Future<void> _saveExcel() => _tell(
-    done: 'Excel file saved',
-    cancelled: 'Excel file not saved',
+    done: tr('Excel file saved'),
+    cancelled: tr('Excel file not saved'),
     () => AppScope.of(context).phone.saveFile('$_name.xlsx', sessionExcel(widget.report, _words)),
   );
 
@@ -92,7 +93,7 @@ class _SessionFilesState extends State<SessionFiles> {
     try {
       outcome = await make() ? done : cancelled;
     } catch (_) {
-      outcome = '$cancelled. Something went wrong. Try again.';
+      outcome = '$cancelled. ${tr('Something went wrong. Try again.')}';
     }
     if (mounted) setState(() => _outcome = outcome);
   }

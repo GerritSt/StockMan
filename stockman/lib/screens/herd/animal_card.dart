@@ -7,6 +7,7 @@ import '../../farm/list/old_weights.dart';
 import '../../farm/people.dart';
 import '../../farm/record.dart';
 import '../../farm/undo.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
@@ -83,7 +84,7 @@ class _AnimalCardState extends State<_AnimalCard> {
 
   void _onSaved(Record record, String words) {
     final book = FarmScope.of(context).book;
-    final said = '${words[0].toUpperCase()}${words.substring(1)}';
+    final said = capital(words);
     if (widget.inSession) {
       _open(null);
       return _stays(said, () => book.undo(record));
@@ -118,7 +119,7 @@ class _AnimalCardState extends State<_AnimalCard> {
 
   Future<void> _putBack(OnCard card) async {
     final record = await FarmScope.of(context).book.returnToHerd(card.animal.id);
-    if (mounted) card.onSaved(record, '${card.who} is back in the herd');
+    if (mounted) card.onSaved(record, tr('{who} is back in the herd', {'who': card.who}));
   }
 
   @override
@@ -148,7 +149,7 @@ class _AnimalCardState extends State<_AnimalCard> {
           if (mayChange && farm.gone.any((one) => one.id == animal.id))
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-              child: SaveButton('Put back in the herd', outlined: true, onSave: () => _putBack(card)),
+              child: SaveButton(tr('Put back in the herd'), outlined: true, onSave: () => _putBack(card)),
             ),
         ],
       ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart' hide FormField;
 
 import '../../../farm/attention.dart';
 import '../../../farm/record.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/choices.dart';
 import '../../look/form_rows.dart';
@@ -34,7 +35,12 @@ class _RemindFormState extends State<RemindForm> {
     final record = await FarmScope.of(
       context,
     ).book.remind(card.animal.id, _words.text, on: from.on, time: from.time);
-    if (mounted) card.onSaved(record, 'Reminder for ${card.who} ${fromWords(from, today: _today)}');
+    if (mounted) {
+      card.onSaved(
+        record,
+        tr('Reminder for {who} {when}', {'who': card.who, 'when': fromWords(from, today: _today)}),
+      );
+    }
   }
 
   @override
@@ -45,25 +51,25 @@ class _RemindFormState extends State<RemindForm> {
       listenable: _words,
       builder: (context, _) => JobForm(
         widget.card,
-        title: 'Remind me',
+        title: tr('Remind me'),
         filledIn: _words.text.trim().isNotEmpty,
         missing: _words.text.trim().isEmpty
-            ? 'Type what to remember'
+            ? tr('Type what to remember')
             : _from == null
-            ? 'Choose the day'
+            ? tr('Choose the day')
             : null,
-        button: 'Remind me ${_from == null ? '' : fromWords(_from!, today: _today)}',
+        button: tr('Remind me {when}', {'when': _from == null ? '' : fromWords(_from!, today: _today)}),
         onSave: _save,
         children: [
           FormField(
-            'Remember',
+            tr('Remember'),
             _words,
-            hint: 'What to remember?',
+            hint: tr('What to remember?'),
             most: 50,
-            warning: old == null ? null : 'This takes the place of: ${old.words}',
+            warning: old == null ? null : tr('This takes the place of: {words}', {'words': old.words}),
           ),
           FormLine(
-            'From',
+            tr('From'),
             child: PickMoment(today: _today, withToday: true, onPicked: (from) => _set(from)),
           ),
         ],
@@ -80,8 +86,8 @@ typedef Moment = ({Day on, String? time});
 /// today, tomorrow, or on 29 Dec at 14:30.
 String fromWords(Moment from, {required Day today}) {
   final day = dayWords(from.on, today: today);
-  final on = from.on.daysUntil(today).abs() <= 1 ? day.toLowerCase() : 'on $day';
-  return from.time == null ? on : '$on at ${from.time}';
+  final on = from.on.daysUntil(today).abs() <= 1 ? day.toLowerCase() : tr('on {day}', {'day': day});
+  return from.time == null ? on : tr('{on} at {time}', {'on': on, 'time': from.time});
 }
 
 /// Picks when to be reminded: after some days, or on a day and time of the farmer's own.
@@ -151,7 +157,13 @@ class _PickMomentState extends State<PickMoment> {
     spacing: 8,
     children: [
       Choices<int>(
-        {if (widget.withToday) 0: 'Today', 1: '1 day', 3: '3 days', 7: '7 days', _own: 'Custom'},
+        {
+          if (widget.withToday) 0: tr('Today'),
+          1: tr('1 day'),
+          3: tr('3 days'),
+          7: tr('7 days'),
+          _own: tr('Custom'),
+        },
         inRow: widget.withToday ? 3 : 4,
         picked: _days,
         onPicked: _pick,
@@ -163,11 +175,11 @@ class _PickMomentState extends State<PickMoment> {
             Expanded(
               child: OutlinedButton(
                 onPressed: _pickDay,
-                child: Text(_day == null ? 'Day' : dayWords(_day!, today: widget.today)),
+                child: Text(_day == null ? tr('Day') : dayWords(_day!, today: widget.today)),
               ),
             ),
             Expanded(
-              child: OutlinedButton(onPressed: _pickTime, child: Text(_timeWords ?? 'Time')),
+              child: OutlinedButton(onPressed: _pickTime, child: Text(_timeWords ?? tr('Time'))),
             ),
           ],
         ),

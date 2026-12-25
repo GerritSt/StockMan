@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart' hide FormField;
 
 import '../../../farm/attention.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/form_rows.dart';
 import 'job_form.dart';
@@ -31,7 +32,7 @@ class _MissingFormState extends State<MissingForm> {
     final record = await FarmScope.of(
       context,
     ).book.markMissing([card.animal.id], since: _lastSeen, caseNumber: _caseNumber.text);
-    if (mounted) card.onSaved(record, '${card.who} marked missing');
+    if (mounted) card.onSaved(record, tr('{who} marked missing', {'who': card.who}));
   }
 
   @override
@@ -39,19 +40,19 @@ class _MissingFormState extends State<MissingForm> {
     listenable: _caseNumber,
     builder: (context, _) => JobForm(
       widget.card,
-      title: 'Missing',
+      title: tr('Missing'),
       filledIn: _caseNumber.text.trim().isNotEmpty || _lastSeen != _today,
       missing: null,
-      button: 'Mark ${widget.card.who} as missing',
+      button: tr('Mark {who} as missing', {'who': widget.card.who}),
       onSave: _save,
       children: [
         WhenLine(
-          title: 'Last seen',
+          title: tr('Last seen'),
           today: _today,
           day: _lastSeen,
           onDay: (day) => setState(() => _lastSeen = day),
         ),
-        FormField('Police case', _caseNumber, hint: 'Number, if any', most: 30),
+        FormField(tr('Police case'), _caseNumber, hint: tr('Number, if any'), most: 30),
       ],
     ),
   );

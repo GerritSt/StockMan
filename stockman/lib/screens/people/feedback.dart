@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../look/popup.dart';
@@ -13,7 +14,7 @@ const appVersion = '1.0.0+${String.fromEnvironment('STOCKMAN_BUILD', defaultValu
 ///
 /// Nothing from the farm goes along: only what the person picked and typed, and the version of the app.
 Future<void> openFeedback(BuildContext context) =>
-    showSheet(context, title: 'Send feedback', builder: (_) => const _Feedback());
+    showSheet(context, title: tr('Send feedback'), builder: (_) => const _Feedback());
 
 class _Feedback extends StatefulWidget {
   const _Feedback();
@@ -23,7 +24,15 @@ class _Feedback extends StatefulWidget {
 }
 
 class _FeedbackState extends State<_Feedback> {
-  static const _kinds = ['Something is wrong', 'I miss something', 'I like this'];
+  static List<String> get _kinds => [
+    tr('Something is wrong'),
+    tr('I miss something'),
+    tr('I like this'),
+    if (language == Language.afrikaans) _ourWords,
+  ];
+
+  /// Farmers know their own words best. What they send here goes into `farm_words.dart`.
+  static String get _ourWords => tr('We say it differently');
 
   final _typed = TextEditingController();
   String? _kind;
@@ -55,7 +64,7 @@ class _FeedbackState extends State<_Feedback> {
       ),
       const SizedBox(height: 10),
       Semantics(
-        label: 'Your feedback',
+        label: tr('Your feedback'),
         child: TextField(
           controller: _typed,
           minLines: 4,
@@ -64,16 +73,21 @@ class _FeedbackState extends State<_Feedback> {
           // From the first line, so that Send stays above the keyboard.
           scrollPadding: const EdgeInsets.fromLTRB(20, 20, 20, 190),
           textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(hintText: 'Say it in your own words', counterText: ''),
+          decoration: InputDecoration(
+            hintText: _kind != null && _kind == _ourWords
+                ? tr('Which word is wrong, and what do you say?')
+                : tr('Say it in your own words'),
+            counterText: '',
+          ),
         ),
       ),
       const SizedBox(height: 10),
       ListenableBuilder(
         listenable: _typed,
-        builder: (context, _) => SaveButton('Send', onSave: _typed.text.trim().isEmpty ? null : _send),
+        builder: (context, _) => SaveButton(tr('Send'), onSave: _typed.text.trim().isEmpty ? null : _send),
       ),
       const SizedBox(height: 4),
-      TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+      TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Cancel'))),
     ],
   );
 }

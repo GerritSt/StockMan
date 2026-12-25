@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/header.dart';
 import '../look/look.dart';
@@ -41,15 +42,15 @@ class _FirstMinutesState extends State<FirstMinutes> {
   Widget build(BuildContext context) {
     final account = AppScope.of(context).phone.account, name = account.user?.name ?? '';
     return Scaffold(
-      appBar: FarmHeader('Welcome, $name'),
+      appBar: FarmHeader(tr('Welcome, {name}', {'name': name})),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(Look.side, 18, Look.side, 16),
         children: [
-          Text('How do you want to start?', style: Look.heading.copyWith(fontSize: 19)),
+          Text(tr('How do you want to start?'), style: Look.heading.copyWith(fontSize: 19)),
           const SizedBox(height: 14),
           _Way(
-            'Try a sample farm',
-            _busy ? 'One moment' : '100 made-up cattle to play with. Nothing you do there counts.',
+            tr('Try a sample farm'),
+            _busy ? tr('One moment') : tr('100 made-up cattle to play with. Nothing you do there counts.'),
             photo: true,
             onTap: _trySample,
           ),
@@ -59,15 +60,15 @@ class _FirstMinutesState extends State<FirstMinutes> {
               child: Text(_problem!, style: Look.strong.copyWith(color: Look.warning)),
             ),
           _Way(
-            'Start with my own cattle',
-            'Type the tags. They stay on this phone only, for now.',
+            tr('Start with my own cattle'),
+            tr('Type the tags. They stay on this phone only, for now.'),
             onTap: () => openNewFarm(context, personName: name),
           ),
-          _Way('Join a farm', 'With the code someone gave you', onTap: () => openJoinFarm(context)),
-          Text('You can change between farms in your profile.', style: Look.small),
+          _Way(tr('Join a farm'), tr('With the code someone gave you'), onTap: () => openJoinFarm(context)),
+          Text(tr('You can change between farms in your profile.'), style: Look.small),
           Align(
             alignment: Alignment.centerRight,
-            child: WordButton('Sign out', onPressed: account.signOut),
+            child: WordButton(tr('Sign out'), onPressed: account.signOut),
           ),
         ],
       ),
@@ -149,11 +150,13 @@ class _NewFarmState extends State<_NewFarm> {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: _name,
     builder: (context, _) => FormPage(
-      title: 'Start a farm',
-      button: 'Start',
-      missing: _name.text.trim().isEmpty ? 'Name your farm' : null,
+      title: tr('Start a farm'),
+      button: tr('Start'),
+      missing: _name.text.trim().isEmpty ? tr('Name your farm') : null,
       onDone: () => startFarm(AppScope.of(context), name: _name.text, personName: widget.personName),
-      fields: [TypeField('Name of your farm', typed: _name, longest: 30, capitals: TextCapitalization.words)],
+      fields: [
+        TypeField(tr('Name of your farm'), typed: _name, longest: 30, capitals: TextCapitalization.words),
+      ],
     ),
   );
 }

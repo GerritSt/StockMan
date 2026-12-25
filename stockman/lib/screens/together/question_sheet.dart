@@ -5,6 +5,7 @@ import '../../farm/farm.dart';
 import '../../farm/people.dart';
 import '../../farm/problems.dart';
 import '../../farm/questions.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../look/look.dart';
@@ -93,14 +94,14 @@ class _AnswersState extends State<_Answers> {
         const SizedBox(height: 4),
         SharingNow(
           (_, state) => isCutOff(state)
-              ? const SaveButton('Answer when there is signal', onSave: null)
+              ? SaveButton(tr('Answer when there is signal'), onSave: null)
               : SaveButton(
-                  _picked == null ? 'Choose what is right' : 'Save the answer',
+                  _picked == null ? tr('Choose what is right') : tr('Save the answer'),
                   onSave: _picked == null ? null : () => _save(_picked!),
                 ),
         ),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Ask me later')),
-        Text('Both records stay in the history.', style: Look.small),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Ask me later'))),
+        Text(tr('Both records stay in the history.'), style: Look.small),
       ],
     );
   }
@@ -121,14 +122,14 @@ class _Closed extends StatelessWidget {
       children: [
         Text(
           answer == null
-              ? 'This is not a question any more. Someone recorded something newer.'
-              : '${farm.personName(answer.person)} already answered',
+              ? tr('This is not a question any more. Someone recorded something newer.')
+              : tr('{person} already answered', {'person': farm.personName(answer.person)}),
           style: Look.heading,
         ),
         if (answer != null)
           Text('${answerWords(farm, answer)}, ${momentWords(answer.at, today: scope.book.today)}'),
         const SizedBox(height: 8),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Close'))),
       ],
     );
   }

@@ -7,6 +7,7 @@ import '../../farm/jobs/job.dart';
 import '../../farm/session_report.dart';
 import '../../farm/sessions.dart';
 import '../../farm/take_over.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../herd/add_cattle.dart';
 import '../look/header.dart';
@@ -118,13 +119,13 @@ class _SessionPageState extends State<_SessionPage> {
         line: false,
         actions: [
           IconButton(
-            tooltip: 'Find a tag number',
+            tooltip: tr('Find a tag number'),
             icon: const Icon(Icons.search),
             onPressed: () => setState(() => _finding = true),
           ),
           if (session.open)
             IconButton(
-              tooltip: 'More',
+              tooltip: tr('More'),
               icon: const Icon(Icons.more_vert),
               onPressed: () => _busy(() => openSessionMenu(context, session)),
             ),
@@ -220,8 +221,8 @@ class _WhereAndWhich extends StatelessWidget {
           decoration: BoxDecoration(color: Look.tint, borderRadius: BorderRadius.circular(12)),
           child: Row(
             children: [
-              _choice('All $all', picked: !onlyToDo, onTap: () => onPicked(false)),
-              _choice('To do $toDo', picked: onlyToDo, onTap: () => onPicked(true)),
+              _choice(tr('All {all}', {'all': all}), picked: !onlyToDo, onTap: () => onPicked(false)),
+              _choice(tr('To do {toDo}', {'toDo': toDo}), picked: onlyToDo, onTap: () => onPicked(true)),
             ],
           ),
         ),

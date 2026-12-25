@@ -7,6 +7,7 @@ import '../../../farm/people.dart';
 import '../../../output/farm_file.dart';
 import '../../../output/file_choice.dart';
 import '../../../storage/farm_files.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/header.dart';
 import '../../look/look.dart';
@@ -83,7 +84,7 @@ class _RecordsPageState extends State<RecordsPage> {
 
   void _switchSheet(FileSheet sheet) {
     final isIn = _choice.value.hasSheet(sheet);
-    if (isIn && _sheets.where(_choice.value.hasSheet).length == 1) return _say('One sheet has to stay');
+    if (isIn && _sheets.where(_choice.value.hasSheet).length == 1) return _say(tr('One sheet has to stay'));
     _change(_choice.value.withSheet(sheet, isIn: !isIn));
   }
 
@@ -95,7 +96,7 @@ class _RecordsPageState extends State<RecordsPage> {
       final name = fileName(farm.farmName, book.today), sheet = _sheets[_tab];
       final isIn = choice.hasSheet(sheet), shown = choice.shown(sheet);
       return Scaffold(
-        appBar: const FarmHeader('Take my records out'),
+        appBar: FarmHeader(tr('Take my records out')),
         body: ListView(
           padding: const EdgeInsets.only(bottom: 12),
           children: [
@@ -112,9 +113,9 @@ class _RecordsPageState extends State<RecordsPage> {
               padding: const EdgeInsets.fromLTRB(Look.boxSide, 10, Look.boxSide, 0),
               child: Text(
                 !isIn
-                    ? 'This sheet is not in the file.'
+                    ? tr('This sheet is not in the file.')
                     : sheet.rows.length > SheetView.rows
-                    ? '${sheet.says}. The first ones stand here.'
+                    ? tr('{says}. The first ones stand here.', {'says': sheet.says})
                     : '${sheet.says}.',
                 style: Look.small,
               ),
@@ -137,8 +138,8 @@ class _RecordsPageState extends State<RecordsPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    SaveButton('Save the Excel file', onSave: () => _give(name, send: false)),
-                    SaveButton('Send it to someone', quiet: true, onSave: () => _give(name, send: true)),
+                    SaveButton(tr('Save the Excel file'), onSave: () => _give(name, send: false)),
+                    SaveButton(tr('Send it to someone'), quiet: true, onSave: () => _give(name, send: true)),
                   ],
                 ),
               ),
@@ -160,14 +161,14 @@ class _RecordsPageState extends State<RecordsPage> {
         children: [
           if (isIn)
             WordButton(
-              'Change the columns',
+              tr('Change the columns'),
               onPressed: () => openColumns(context, sheet: sheet, choice: _choice, onChange: _change),
             )
           else
             // The other button stays where it is.
             const SizedBox.shrink(),
           WordButton(
-            isIn ? 'Leave this sheet out' : 'Put this sheet back',
+            isIn ? tr('Leave this sheet out') : tr('Put this sheet back'),
             onPressed: () => _switchSheet(sheet),
           ),
         ],
@@ -182,9 +183,9 @@ class _RecordsPageState extends State<RecordsPage> {
     if (!mounted) return;
     if (send) {
       // The phone doesn't tell for sure whether someone got it.
-      if (!done) _say('Not sent');
+      if (!done) _say(tr('Not sent'));
     } else {
-      _say(done ? 'Excel file saved' : 'Excel file not saved');
+      _say(done ? tr('Excel file saved') : tr('Excel file not saved'));
     }
   }
 }
@@ -213,7 +214,7 @@ class _FileLine extends StatelessWidget {
           ),
         ),
         if (onPutBack != null)
-          WordButton('Put all back', onPressed: onPutBack!)
+          WordButton(tr('Put all back'), onPressed: onPutBack!)
         else
           const SizedBox(width: 8),
       ],
@@ -244,7 +245,7 @@ class _Tabs extends StatelessWidget {
             Semantics(
               selected: at == picked,
               button: true,
-              label: isIn ? name : '$name, not in the file',
+              label: isIn ? name : tr('{name}, not in the file', {'name': name}),
               excludeSemantics: true,
               onTap: () => onPicked(at),
               child: Material(

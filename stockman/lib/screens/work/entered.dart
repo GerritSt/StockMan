@@ -4,6 +4,7 @@ import '../../farm/jobs/job.dart';
 import '../../farm/jobs/weigh.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
+import '../../words/words.dart';
 import '../words/job_words.dart';
 import 'job_choices.dart';
 
@@ -64,7 +65,7 @@ class Entered {
   /// The weight alone, because it is what is read from the scale. Otherwise the one check, or how many.
   String sum(Map<Job, Data> all) => switch (all[weightJob]) {
     final weight? => resultInside(weightJob!, weight),
-    _ when all.length > 1 => '${all.length} checks',
+    _ when all.length > 1 => tr('{n} checks', {'n': all.length}),
     _ => wordsOf(all),
   };
 }

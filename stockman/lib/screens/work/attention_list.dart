@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/attention.dart';
 import '../../farm/cattle.dart';
 import '../../farm/people.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../farm/group_page.dart';
 import '../herd/animal_card.dart';
@@ -28,10 +29,13 @@ List<Waiting> waitingFor(FarmScope scope) {
   if (!scope.can(Act.changeHerd)) return const [];
   final waiting = scope.farm.attention(scope.book.today);
   return [
-    (title: 'Two phones disagree', rows: [for (final question in questionsFor(scope)) QuestionRow(question)]),
-    (title: 'Your list', rows: [for (final load in openListsFor(scope)) ListQuestionRow(load)]),
-    (title: 'Reports of the vet', rows: [for (final visit in reportsToCome(scope)) ReportToCome(visit)]),
-    (title: 'To try', rows: [for (final job in firstJobsOf(scope)) FirstJobRow(job)]),
+    (
+      title: tr('Two phones disagree'),
+      rows: [for (final question in questionsFor(scope)) QuestionRow(question)],
+    ),
+    (title: tr('Your list'), rows: [for (final load in openListsFor(scope)) ListQuestionRow(load)]),
+    (title: tr('Reports of the vet'), rows: [for (final visit in reportsToCome(scope)) ReportToCome(visit)]),
+    (title: tr('To try'), rows: [for (final job in firstJobsOf(scope)) FirstJobRow(job)]),
     for (final waits in Waits.values)
       (
         title: _titles[waits]!,
@@ -43,12 +47,12 @@ List<Waiting> waitingFor(FarmScope scope) {
   ];
 }
 
-const _titles = {
-  Waits.check: 'To check',
-  Waits.missing: 'Missing',
-  Waits.reminder: 'Reminders',
-  Waits.noTag: 'No tag',
-  Waits.wrongCount: 'Groups',
+Map<Waits, String> get _titles => {
+  Waits.check: tr('To check'),
+  Waits.missing: tr('Missing'),
+  Waits.reminder: tr('Reminders'),
+  Waits.noTag: tr('No tag'),
+  Waits.wrongCount: tr('Groups'),
 };
 
 /// What needs attention on the Work page: the first five, and the rest one tap away.
@@ -64,7 +68,7 @@ class AttentionList extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          PartHeading('Needs attention', number: rows.isEmpty ? null : rows.length),
+          PartHeading(tr('Needs attention'), number: rows.isEmpty ? null : rows.length),
           if (rows.isEmpty) const _Nothing(),
           ...rows.take(_first),
           if (rows.length > _first)
@@ -73,7 +77,7 @@ class AttentionList extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: WordButton(
-                  'Show all ${rows.length}',
+                  tr('Show all {n}', {'n': rows.length}),
                   onPressed: () =>
                       Navigator.of(context).push(MaterialPageRoute(builder: (_) => const _AttentionPage())),
                 ),
@@ -91,7 +95,7 @@ class _AttentionPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: const FarmHeader('Needs attention'),
+    appBar: FarmHeader(tr('Needs attention')),
     body: _Waiting(
       builder: (waiting) => ListView(
         padding: const EdgeInsets.only(bottom: 16),
@@ -125,7 +129,7 @@ class _Nothing extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: Look.side, vertical: 14),
-    child: Text('Nothing needs attention', style: Look.plain.copyWith(color: Look.quiet)),
+    child: Text(tr('Nothing needs attention'), style: Look.plain.copyWith(color: Look.quiet)),
   );
 }
 

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../farm/breed.dart';
 import '../../../farm/cattle.dart';
 import '../../../farm/details.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/choices.dart';
 import '../../look/look.dart';
@@ -30,7 +31,7 @@ class _EditDetailState extends State<EditDetail> {
 
   void _pick(Object? to) => setState(() => _to = to);
 
-  String get _who => widget.animal.tag.isEmpty ? 'This animal' : widget.animal.tag;
+  String get _who => widget.animal.tag.isEmpty ? tr('This animal') : widget.animal.tag;
 
   @override
   Widget build(BuildContext context) {
@@ -47,10 +48,10 @@ class _EditDetailState extends State<EditDetail> {
           const SizedBox(height: 10),
           Text.rich(
             TextSpan(
-              text: 'Was ${detailWords(farm, detail, _was) ?? 'not known'}, now ',
+              text: tr('Was {detail}, now ', {'detail': detailWords(farm, detail, _was) ?? tr('not known')}),
               children: [
                 TextSpan(
-                  text: detailWords(farm, detail, _to) ?? 'not known',
+                  text: detailWords(farm, detail, _to) ?? tr('not known'),
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ],
@@ -59,7 +60,7 @@ class _EditDetailState extends State<EditDetail> {
           ),
           for (final odd in oddDetails(farm, widget.animal.id, detail, _to))
             Text(
-              '$odd. Is this right?',
+              tr('{odd}. Is this right?', {'odd': odd}),
               style: Look.small.copyWith(color: Look.warning, fontWeight: FontWeight.w600),
             ),
           const SizedBox(height: 10),
@@ -93,7 +94,7 @@ class _EditDetailState extends State<EditDetail> {
             Choices<String>(
               {
                 for (final breed in breeds) '${Breed.pure(breed).toData()}': breed,
-                '${Breed.notSure.toData()}': 'Not sure',
+                '${Breed.notSure.toData()}': tr('Not sure'),
               },
               inRow: 3,
               picked: '$_to',
@@ -106,10 +107,14 @@ class _EditDetailState extends State<EditDetail> {
             ),
             OutlinedButton(
               onPressed: () async {
-                final breed = await pickBreed(context, now: Breed.fromData(_to), title: 'Breed of $_who');
+                final breed = await pickBreed(
+                  context,
+                  now: Breed.fromData(_to),
+                  title: tr('Breed of {who}', {'who': _who}),
+                );
                 if (breed != null && mounted) _pick(breed.toData());
               },
-              child: const Text('A mix or another breed'),
+              child: Text(tr('A mix or another breed')),
             ),
           ],
         );
@@ -124,7 +129,9 @@ class _EditDetailState extends State<EditDetail> {
           children: [
             if (own.isEmpty)
               Text(
-                'There is no ${detail == Detail.mother ? 'cow or heifer' : 'bull'} in the herd',
+                detail == Detail.mother
+                    ? tr('There is no cow or heifer in the herd')
+                    : tr('There is no bull in the herd'),
                 style: Look.small,
               )
             else
@@ -134,7 +141,7 @@ class _EditDetailState extends State<EditDetail> {
                 onPicked: _pick,
               ),
             if (known)
-              Choices<bool>(const {true: 'Not known'}, picked: _to == null, onPicked: (_) => _pick(null)),
+              Choices<bool>({true: tr('Not known')}, picked: _to == null, onPicked: (_) => _pick(null)),
           ],
         );
       case Detail.colour:
@@ -155,9 +162,18 @@ class _BornPicker extends StatelessWidget {
   final String today;
   final ValueChanged<String?> onPicked;
 
-  static const _months = [
-    'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', //
-    'November', 'December',
+  static List<String> get _months => [
+    tr('January'),
+    tr('February'),
+    tr('March'),
+    tr('April'),
+    tr('May'),
+    tr('June'),
+    tr('July'),
+    tr('August'),
+    tr('September'),
+    tr('October'), //
+    tr('November'), tr('December'),
   ];
 
   @override
@@ -187,13 +203,13 @@ class _BornPicker extends StatelessWidget {
         : (year == thisYear && month == thisMonth ? thisDay : DateTime.utc(year, month + 1, 0).day);
     final large = MediaQuery.textScalerOf(context).scale(10) > 11;
     final fields = [
-      _field('Year', year, {for (var one = thisYear; one > thisYear - 30; one--) one: '$one'}, (one) {
+      _field(tr('Year'), year, {for (var one = thisYear; one > thisYear - 30; one--) one: '$one'}, (one) {
         pick(one, month, day);
       }),
-      _field('Month', month, {
+      _field(tr('Month'), month, {
         for (var one = 1; one <= months; one++) one: _months[one - 1],
       }, year == null ? null : (one) => pick(year, one, day)),
-      _field('Day', day, {
+      _field(tr('Day'), day, {
         for (var one = 1; one <= days; one++) one: '$one',
       }, month == null ? null : (one) => pick(year, month, one)),
     ];

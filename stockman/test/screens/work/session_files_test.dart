@@ -36,6 +36,7 @@ void main() {
         ),
         openFarm: (_) async {},
         leaveFarm: () {},
+        changeLanguage: (_) {},
         child: MaterialApp(
           theme: farmTheme(),
           debugShowCheckedModeBanner: false,

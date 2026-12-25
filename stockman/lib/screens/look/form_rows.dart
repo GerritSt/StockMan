@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/record.dart';
+import '../../words/words.dart';
 import '../words/day_words.dart';
 import 'choices.dart';
 import 'look.dart';
@@ -55,26 +56,20 @@ class FormLine extends StatelessWidget {
 /// What was picked, with Choose or Change beside it as an underlined word. [picked] is null while nothing is, and
 /// then [none] stands there.
 class PickLine extends StatelessWidget {
-  PickLine(String? picked, {super.key, this.small, this.none = 'Not chosen', required this.what, this.onPick})
+  PickLine(String? picked, {super.key, this.small, this.none, required this.what, this.onPick})
     : isPicked = picked != null,
       child = picked == null ? null : Text(picked, style: Look.heading);
 
   /// With something else than words, such as the tags of cattle. It is null while nothing is picked.
-  const PickLine.of(
-    this.child, {
-    super.key,
-    this.small,
-    this.none = 'Not chosen',
-    required this.what,
-    this.onPick,
-  }) : isPicked = child != null;
+  const PickLine.of(this.child, {super.key, this.small, this.none, required this.what, this.onPick})
+    : isPicked = child != null;
 
   final bool isPicked;
   final Widget? child;
 
   /// A small line below, such as the month that a bottle expires.
   final Widget? small;
-  final String none;
+  final String? none;
 
   /// Says to a screen reader what is chosen, such as "the bottle".
   final String what;
@@ -84,7 +79,7 @@ class PickLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final word = isPicked ? 'Change' : 'Choose';
+    final word = isPicked ? tr('Change') : tr('Choose');
     // A screen reader reads the answer apart from what stands around it, and then the button.
     return Semantics(
       container: true,
@@ -96,7 +91,7 @@ class PickLine extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                child ?? Text(none, style: Look.plain.copyWith(color: Look.quiet)),
+                child ?? Text(none ?? tr('Not chosen'), style: Look.plain.copyWith(color: Look.quiet)),
                 if (small case final small? when isPicked) small,
               ],
             ),
@@ -171,15 +166,10 @@ class FormField extends StatelessWidget {
 
 /// The line that asks on which day something happened. Most work is written down on the day itself.
 class WhenLine extends StatelessWidget {
-  const WhenLine({
-    super.key,
-    this.title = 'When',
-    required this.today,
-    required this.day,
-    required this.onDay,
-  });
+  const WhenLine({super.key, this.title, required this.today, required this.day, required this.onDay});
 
-  final String title;
+  /// When, unless it says something else.
+  final String? title;
   final Day today, day;
   final ValueChanged<Day> onDay;
 
@@ -198,9 +188,9 @@ class WhenLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final ago = day.daysUntil(today);
     return FormLine(
-      title,
+      title ?? tr('When'),
       child: Choices<int>(
-        {0: 'Today', 1: 'Yesterday', 2: ago > 1 ? dayWords(day, today: today) : 'Earlier'},
+        {0: tr('Today'), 1: tr('Yesterday'), 2: ago > 1 ? dayWords(day, today: today) : tr('Earlier')},
         picked: ago > 1 ? 2 : ago,
         onPicked: (days) => days == 2 ? _earlier(context) : onDay(today.plus(-days)),
       ),

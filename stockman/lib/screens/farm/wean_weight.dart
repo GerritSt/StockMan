@@ -6,6 +6,7 @@ import '../../farm/details.dart';
 import '../../farm/jobs/weigh.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/number_pad.dart';
 import '../look/popup.dart';
@@ -80,7 +81,12 @@ class _WeightState extends State<_Weight> {
           button: FilledButton(
             onPressed: grams == null ? null : () => _keep(grams),
             child: Text(
-              grams == null ? 'Type the weight' : '${tagWords(calf)} weighs ${numberWords(grams / 1000)} kg',
+              grams == null
+                  ? tr('Type the weight')
+                  : tr('{tag} weighs {number} kg', {
+                      'tag': tagWords(calf),
+                      'number': numberWords(grams / 1000),
+                    }),
               textAlign: TextAlign.center,
             ),
           ),
@@ -91,7 +97,7 @@ class _WeightState extends State<_Weight> {
           unit: const Weigh().unit,
           warning: typed.isEmpty ? _twice.words : null,
           below: _below(context),
-          action: widget.now == null ? null : 'Remove',
+          action: widget.now == null ? null : tr('Remove'),
           onAction: () => Navigator.of(context).pop((grams: null)),
         ),
       );
@@ -100,10 +106,10 @@ class _WeightState extends State<_Weight> {
 
   /// What was typed here, or the last weight.
   String _below(BuildContext context) {
-    if (widget.now case final now?) return 'Was ${numberWords(now / 1000)} kg';
+    if (widget.now case final now?) return tr('Was {number} kg', {'number': numberWords(now / 1000)});
     final scope = FarmScope.of(context), last = scope.farm.lastWeight(widget.calf.id);
-    if (last == null) return 'First weight';
+    if (last == null) return tr('First weight');
     final day = dayWords(last.latest.on, today: scope.book.today);
-    return '${resultWords(last.job, last.data)}, ${day == 'Today' || day == 'Yesterday' ? day.toLowerCase() : day}';
+    return '${resultWords(last.job, last.data)}, ${dayInside(day)}';
   }
 }

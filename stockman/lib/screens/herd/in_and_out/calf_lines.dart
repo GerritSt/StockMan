@@ -3,6 +3,7 @@ import 'package:flutter/material.dart' hide FormField;
 import '../../../farm/farm.dart';
 import '../../../farm/in_and_out.dart';
 import '../../../farm/jobs/weigh.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/choices.dart';
 import '../../look/form_rows.dart';
@@ -37,10 +38,10 @@ class CalfOnPage {
 
   /// What still has to be filled in or put right. [others] are the tags of the other calves.
   String? missing(Farm farm, {required bool alone, required Iterable<String> others}) {
-    if (sex == null) return alone ? 'Choose heifer or bull' : 'Choose the sex of each calf';
+    if (sex == null) return alone ? tr('Choose heifer or bull') : tr('Choose the sex of each calf');
     if (bornDead) return null;
     if (tagRefused(farm, tag, others: others) case final refused?) return refused;
-    return typedWeight.text.trim().isNotEmpty && grams == null ? 'Check the weight' : null;
+    return typedWeight.text.trim().isNotEmpty && grams == null ? tr('Check the weight') : null;
   }
 
   NewCalf get toSave =>
@@ -87,17 +88,17 @@ class CalfLines extends StatelessWidget {
     children: [
       if (number != null) _heading(),
       FormLine(
-        'Calf',
+        tr('Calf'),
         child: Column(
           spacing: 6,
           children: [
             Choices(
-              const {NewCalf.female: 'Heifer', NewCalf.male: 'Bull'},
+              {NewCalf.female: tr('Heifer'), NewCalf.male: tr('Bull')},
               picked: calf.sex,
               onPicked: (sex) => _change(() => calf.sex = sex),
             ),
             Choices(
-              const {false: 'Alive', true: 'Born dead'},
+              {false: tr('Alive'), true: tr('Born dead')},
               picked: calf.bornDead,
               onPicked: (dead) => _change(() => calf.bornDead = dead),
             ),
@@ -106,28 +107,28 @@ class CalfLines extends StatelessWidget {
       ),
       if (!calf.bornDead) ...[
         FormField(
-          'Tag',
+          tr('Tag'),
           calf.typedTag,
           most: 8,
           capitals: true,
-          hint: 'Later, if no tag yet',
+          hint: tr('Later, if no tag yet'),
           warning: _tagWarning(FarmScope.of(context).farm),
         ),
         if (calf.tag.isNotEmpty)
           FormLine(
-            'Tag colour',
+            tr('Tag colour'),
             child: PickTagColour(
               AnimalDetails(colour: calf.colour.isEmpty ? motherColour : calf.colour),
               onChanged: (details) => _change(() => calf.colour = details.colour),
             ),
           ),
         FormField(
-          'Weight',
+          tr('Weight'),
           calf.typedWeight,
           most: 6,
           number: true,
-          unit: 'kg, if weighed',
-          warning: (calf.grams ?? 0) > _veryHeavy ? 'Very heavy for a calf. Read the scale again.' : null,
+          unit: tr('kg, if weighed'),
+          warning: (calf.grams ?? 0) > _veryHeavy ? tr('Very heavy for a calf. Read the scale again.') : null,
         ),
       ],
     ],
@@ -147,8 +148,15 @@ class CalfLines extends StatelessWidget {
     ),
     child: Row(
       children: [
-        Expanded(child: Text('Calf $number', style: Look.heading.copyWith(fontSize: 18))),
-        if (onRemove != null) WordButton('Remove', label: 'Remove calf $number', onPressed: onRemove),
+        Expanded(
+          child: Text(tr('Calf {number}', {'number': number}), style: Look.heading.copyWith(fontSize: 18)),
+        ),
+        if (onRemove != null)
+          WordButton(
+            tr('Remove'),
+            label: tr('Remove calf {number}', {'number': number}),
+            onPressed: onRemove,
+          ),
       ],
     ),
   );

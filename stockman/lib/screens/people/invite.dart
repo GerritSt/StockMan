@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../farm/farm_book.dart';
 import '../../farm/people.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
@@ -14,11 +15,15 @@ import 'pick_profile.dart';
 Future<void> openInvite(BuildContext context) async {
   final book = FarmScope.of(context).book;
   if (openCode(book) == null) {
-    await showSheet(context, title: 'What will this person do?', builder: (_) => const _NewCode());
+    await showSheet(context, title: tr('What will this person do?'), builder: (_) => const _NewCode());
   }
   final code = openCode(book);
   if (code == null || !context.mounted) return;
-  await showSheet(context, title: 'Code for ${aProfile(code.profile)}', builder: (_) => _ShowCode(code));
+  await showSheet(
+    context,
+    title: tr('Code for {profile}', {'profile': aProfile(code.profile)}),
+    builder: (_) => _ShowCode(code),
+  );
 }
 
 /// The code that was made on this phone for this farm and still works, or null.
@@ -88,12 +93,12 @@ class _NewCodeState extends State<_NewCode> {
       children: [
         PickProfile(picked: picked, onPicked: (profile) => setState(() => _picked = profile)),
         SaveButton(
-          picked == null ? 'Choose one' : 'Make a code',
-          whileBusy: 'One moment',
+          picked == null ? tr('Choose one') : tr('Make a code'),
+          whileBusy: tr('One moment'),
           onSave: picked == null ? null : () => _make(scope, picked),
         ),
         const SizedBox(height: 4),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Cancel'))),
       ],
     );
   }
@@ -111,9 +116,10 @@ class _ShowCode extends StatefulWidget {
 class _ShowCodeState extends State<_ShowCode> {
   bool _copied = false;
 
-  String _message(String farm) =>
-      'Join $farm in StockMan. Create an account, choose Join a farm and type ${widget.code.inWords}. '
-      'The code works once, until tomorrow.';
+  String _message(String farm) => tr(
+    'Join {farm} in StockMan. Create an account, choose Join a farm and type {inWords}. The code works once, until tomorrow.',
+    {'farm': farm, 'inWords': widget.code.inWords},
+  );
 
   Future<void> _copy(String farm) async {
     await Clipboard.setData(ClipboardData(text: _message(farm)));
@@ -130,11 +136,11 @@ class _ShowCodeState extends State<_ShowCode> {
   @override
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), phone = AppScope.of(context).phone;
-    final close = TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close'));
+    final close = TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Close')));
     if (openCode(scope.book) != widget.code) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [const Text('This code was used.'), const SizedBox(height: 8), close],
+        children: [Text(tr('This code was used.')), const SizedBox(height: 8), close],
       );
     }
     return Column(
@@ -152,34 +158,34 @@ class _ShowCodeState extends State<_ShowCode> {
           ),
         ),
         const SizedBox(height: 12),
-        const Text.rich(
+        Text.rich(
           TextSpan(
-            text: 'The other person installs StockMan, creates an account and chooses ',
+            text: tr('The other person installs StockMan, creates an account and chooses '),
             children: [
               TextSpan(
-                text: 'Join a farm',
+                text: tr('Join a farm'),
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
-              TextSpan(text: '. The code works once, until tomorrow.'),
+              TextSpan(text: tr('. The code works once, until tomorrow.')),
             ],
           ),
         ),
         const SizedBox(height: 12),
         SaveButton(
-          'Send the code',
-          whileBusy: 'One moment',
+          tr('Send the code'),
+          whileBusy: tr('One moment'),
           onSave: () => phone.sendText(_message(scope.farm.farmName)),
         ),
         const SizedBox(height: 4),
         TextButton(
           onPressed: () => _copy(scope.farm.farmName),
-          child: Text(_copied ? 'Copied. Paste it in a message' : 'Copy the code'),
+          child: Text(_copied ? tr('Copied. Paste it in a message') : tr('Copy the code')),
         ),
         const SizedBox(height: 4),
         SaveButton(
-          'Take the code back',
+          tr('Take the code back'),
           warns: true,
-          whileBusy: 'One moment',
+          whileBusy: tr('One moment'),
           onSave: () => _takeBack(scope),
         ),
         close,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../farm/groups.dart';
 import '../../farm/questions.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import '../words/question_words.dart';
@@ -19,7 +20,7 @@ class CampOf extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.place_outlined, size: 16, color: Look.warning, semanticLabel: 'Camp'),
+        Icon(Icons.place_outlined, size: 16, color: Look.warning, semanticLabel: tr('Camp')),
         const SizedBox(width: 2),
         Flexible(
           child: Text(

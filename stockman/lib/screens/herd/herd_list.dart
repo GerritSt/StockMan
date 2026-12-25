@@ -6,6 +6,7 @@ import '../../farm/groups.dart';
 import '../../farm/jobs/weigh.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/ear_tag.dart';
 import '../look/look.dart';
@@ -23,9 +24,10 @@ enum HerdColumn {
   group('Group'),
   weight('Weight');
 
-  const HerdColumn(this.title);
+  const HerdColumn(this._title);
 
-  final String title;
+  final String _title;
+  String get title => tr(_title);
 }
 
 /// The headings of the list. With [onSort] a tap on one asks for that order.
@@ -53,8 +55,8 @@ class HerdHeadings extends StatelessWidget {
       button: sort != null,
       selected: on,
       label:
-          '${column.title}${on ? (turned ? ', high to low' : ', low to high') : ''}'
-          '${sort == null ? '' : ', tap to sort'}',
+          '${column.title}${on ? (turned ? tr(', high to low') : tr(', low to high')) : ''}'
+          '${sort == null ? '' : tr(', tap to sort')}',
       excludeSemantics: true,
       onTap: sort,
       child: InkWell(
@@ -98,7 +100,7 @@ class HerdRow extends StatelessWidget {
   /// Sold 24 Dec, or Died yesterday.
   String _leftWords(Farm farm, Day today) {
     final day = dayWords(farm.changes(animal.id, What.left).last.record.on, today: today);
-    return '${animal.left == 'sold' ? 'Sold' : 'Died'} ${day == 'Today' || day == 'Yesterday' ? day.toLowerCase() : day}';
+    return '${animal.left == 'sold' ? tr('Sold') : tr('Died')} ${dayInside(day)}';
   }
 
   @override
@@ -114,7 +116,7 @@ class HerdRow extends StatelessWidget {
           height: 58,
           cells: [
             EarTag(tag: animal.tag, colour: animal.colour),
-            _Cell(kindWords(animal.kind), small: animal.breed?.name),
+            _Cell(kindWords(animal.kind), small: animal.breed == null ? null : breedName(animal.breed!.name)),
             _Cell(group == null ? '–' : groupTitle(group.name), below: group == null ? null : CampOf(group)),
             _Cell(
               // The heading says Weight, so the number needs no unit.
@@ -123,7 +125,7 @@ class HerdRow extends StatelessWidget {
             ),
           ],
           notices: [
-            if (was != null) 'Was $was',
+            if (was != null) tr('Was {was}', {'was': was}),
             if (animal.left == null) ...animalNotices(farm, animal, today) else _leftWords(farm, today),
           ],
           last: last,

@@ -4,6 +4,7 @@ import '../../farm/farm.dart';
 import '../../farm/sessions.dart';
 import '../../farm/take_over.dart';
 import '../../farm/work_done.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../herd/herd_page.dart';
 import '../look/header.dart';
@@ -29,7 +30,7 @@ class WorkerPage extends StatelessWidget {
       (work) => work.record.person == book.me.person && work.record.on == book.today,
     );
     return Scaffold(
-      appBar: const FarmHeader('Work', actions: [FindTagButton(), ProfileButton()]),
+      appBar: FarmHeader(tr('Work'), actions: [FindTagButton(), ProfileButton()]),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 16),
         children: [
@@ -45,23 +46,23 @@ class WorkerPage extends StatelessWidget {
                 if (open.isEmpty)
                   FilledButton(
                     onPressed: () => openNewSession(context),
-                    child: const Text('Start new session'),
+                    child: Text(tr('Start new session')),
                   ),
                 OutlinedButton.icon(
                   onPressed: () => openFindTag(context),
                   style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(60)),
                   icon: const Icon(Icons.search),
-                  label: const Text('Find an animal'),
+                  label: Text(tr('Find an animal')),
                 ),
               ],
             ),
           ),
           const WorkTiles(),
-          const PartHeading('My work today'),
+          PartHeading(tr('My work today')),
           if (mine.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: Look.side, vertical: 14),
-              child: Text('Nothing yet', style: Look.plain.copyWith(color: Look.quiet)),
+              child: Text(tr('Nothing yet'), style: Look.plain.copyWith(color: Look.quiet)),
             ),
           for (final work in mine) WorkDoneRow(work),
         ],
@@ -88,7 +89,7 @@ class _OpenSession extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Open session', style: Look.plain.copyWith(color: Look.quiet)),
+        Text(tr('Open session'), style: Look.plain.copyWith(color: Look.quiet)),
         Text(sessionName(farm, session), style: Look.sheetTitle),
         Text(jobsTitle(session), style: Look.plain),
         Padding(
@@ -103,7 +104,7 @@ class _OpenSession extends StatelessWidget {
         ),
         Text(progressWords(session), style: Look.plain.copyWith(color: Look.quiet)),
         const SizedBox(height: 10),
-        FilledButton(onPressed: () => openSession(context, session.id), child: const Text('Continue')),
+        FilledButton(onPressed: () => openSession(context, session.id), child: Text(tr('Continue'))),
       ],
     ),
   );

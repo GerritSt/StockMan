@@ -3,6 +3,7 @@ import 'package:flutter/rendering.dart';
 
 import '../../farm/cattle.dart';
 import '../../farm/record.dart';
+import '../../words/words.dart';
 import '../look/count_heading.dart';
 import '../look/look.dart';
 import 'wean_row.dart';
@@ -77,7 +78,7 @@ class _WeanPartsState extends State<WeanParts> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _look();
     });
-    final staying = CountHeading('Staying', widget.staying.length);
+    final staying = CountHeading(tr('Staying'), widget.staying.length);
     return NotificationListener<ScrollMetricsNotification>(
       onNotification: (_) {
         _look();
@@ -96,11 +97,11 @@ class _WeanPartsState extends State<WeanParts> {
               slivers: [
                 SliverList.list(children: widget.above),
                 _part(
-                  CountHeading('Going', widget.going.length, end: _weights),
+                  CountHeading(tr('Going'), widget.going.length, end: _weights),
                   widget.going,
-                  'No calf goes',
+                  tr('No calf goes'),
                 ),
-                _part(staying, widget.staying, 'No calf stays with its mother', key: _stayingAt),
+                _part(staying, widget.staying, tr('No calf stays with its mother'), key: _stayingAt),
               ],
             ),
             Positioned(
@@ -125,7 +126,7 @@ class _WeanPartsState extends State<WeanParts> {
   Widget get _weights => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Text('Weight, kg', style: Look.small),
+      Text(tr('Weight, kg'), style: Look.small),
       SizedBox(width: weanMoveWide(context) + 6),
     ],
   );

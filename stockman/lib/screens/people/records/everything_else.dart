@@ -8,6 +8,7 @@ import '../../../farm/record.dart';
 import '../../../farm/records_out.dart';
 import '../../../farm/sessions.dart';
 import '../../../output/farm_file.dart';
+import '../../../words/words.dart';
 import '../../herd/animal_history.dart';
 import '../../words/count_words.dart';
 import '../../words/news_words.dart';
@@ -55,17 +56,12 @@ FileSheet everythingElse(Farm farm) {
   });
   final rows = [for (final (_, _, lines) in told) ...lines];
   return FileSheet(
-    name: 'Everything else',
+    id: 'Everything else',
+    name: tr('Everything else'),
     says: rows.length == 1
-        ? '1 birth, move, sale or other thing'
-        : '${rows.length} births, moves, sales and more',
-    columns: const [
-      FileColumn('Tag'),
-      FileColumn('Day'),
-      FileColumn('What'),
-      FileColumn('More'),
-      FileColumn('By'),
-    ],
+        ? tr('1 birth, move, sale or other thing')
+        : tr('{n} births, moves, sales and more', {'n': rows.length}),
+    columns: [fileColumn('Tag'), fileColumn('Day'), fileColumn('What'), fileColumn('More'), fileColumn('By')],
     rows: rows,
   );
 }
@@ -76,7 +72,7 @@ List<_Line> _tell(Farm farm, Record record) {
   if (_isElsewhere(farm, record)) return const [];
   if (record.kind == 'session-started') {
     final session = farm.session(record.session!)!;
-    final now = session.discarded ? 'Discarded' : (session.open ? 'Still busy' : 'Finished');
+    final now = session.discarded ? tr('Discarded') : (session.open ? tr('Still busy') : tr('Finished'));
     final cattle = cattleWords(session.animals.length);
     return [('', '${sessionName(farm, session)}, ${jobsWords(session)}', '$cattle. $now')];
   }
@@ -134,3 +130,6 @@ Set<String> _animalsOf(Farm farm, Record record) {
         farm.now(id, What.sameAs) as String? ?? id,
   };
 }
+
+/// A column that keeps its English name on the phone, with the heading in the language of this person.
+FileColumn fileColumn(String id, [String? heading]) => FileColumn(id, tr(heading ?? id));

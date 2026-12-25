@@ -23,6 +23,7 @@ flowchart LR
 | Folder | Think of it as | You go here to change |
 | --- | --- | --- |
 | `lib/screens/` | What the farmer sees | A page, a button, a colour or a sentence |
+| `lib/words/` | The dictionary | [A farm word](lib/words/farm_words.dart) or an Afrikaans sentence |
 | `lib/farm/` | What the farm knows, and its rules | What is allowed, a check, or how something is worked out |
 | `lib/farm/jobs/` | One file for each job at the crush | How weighing works, or a new job |
 | `lib/storage/` | The diary on the phone | Almost never |
@@ -33,7 +34,7 @@ flowchart LR
 | `lib/output/` | The paperwork | How Excel, Word or the printed page looks |
 | `test/` | The proof. It has the same folders. | Together with what it tests |
 
-**Inside `screens/`,** the folders are places in the app: `farm/`, `herd/`, `work/`, `people/`, `start/` and `together/` for what two phones share. `look/` has the parts that every page uses, such as the ear tag and the number pad. `words/` has the sentences.
+**Inside `screens/`,** the folders are places in the app: `farm/`, `herd/`, `work/`, `people/`, `start/` and `together/` for what two phones share. `look/` has the parts that every page uses, such as the ear tag and the number pad. `words/` puts sentences together, and `lib/words/` has their Afrikaans.
 
 **The seventeen common jobs** each have one place. What you do at the crush is in `screens/work/`. What you do for one animal is in `screens/herd/animal_jobs/`, and cattle that come or go are in `screens/herd/in_and_out/`. Dipping, counting and moving whole groups are in `screens/farm/`. Their rules are in `farm/`: `treatment.dart`, `attention.dart`, `in_and_out.dart`, `whole_group.dart` and `groups.dart`.
 
@@ -48,13 +49,14 @@ You weigh 0017 at 348.5 kg.
 5. **`farm/farm.dart`** takes in the line, so every page shows the new weight.
 6. **`sharing/`** sends it to the other phone when there is signal.
 
-## Five rules that keep it easy
+## Six rules that keep it easy
 
 1. **Each folder has one job** and may only use the ones below it. A test fails when someone breaks this.
 2. **Small files with plain names.** If you know what you are looking for, the name should tell you where it is.
 3. **A new job is one new file** in `farm/jobs/`, unless it needs a page of its own.
 4. **Saved lines are for good.** The app may change. The diary of a farm stays readable.
-5. **Every rule has a test** with cattle such as 0017 and 17.
+5. **Every text goes through `tr`,** with the English in the code and the Afrikaans in `lib/words/afrikaans/`. A test names the ones without Afrikaans.
+6. **Every rule has a test** with cattle such as 0017 and 17.
 
 ## Words in the code
 

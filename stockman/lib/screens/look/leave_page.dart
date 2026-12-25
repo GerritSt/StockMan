@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../words/words.dart';
 import 'look.dart';
 import 'popup.dart';
 
@@ -15,17 +16,17 @@ class LeavePage extends StatelessWidget {
   Future<void> _ask(BuildContext context) async {
     final leave = await showSheet<bool>(
       context,
-      title: '$what is not saved',
+      title: tr('{what} is not saved', {'what': what}),
       builder: (sheet) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 4,
         children: [
           const SizedBox(height: 4),
-          FilledButton(onPressed: () => Navigator.of(sheet).pop(false), child: const Text('Keep recording')),
+          FilledButton(onPressed: () => Navigator.of(sheet).pop(false), child: Text(tr('Keep recording'))),
           TextButton(
             onPressed: () => Navigator.of(sheet).pop(true),
             style: TextButton.styleFrom(foregroundColor: Look.warning),
-            child: const Text('Close without saving'),
+            child: Text(tr('Close without saving')),
           ),
         ],
       ),

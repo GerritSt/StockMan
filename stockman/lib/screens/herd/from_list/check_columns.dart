@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../farm/list/list_check.dart';
 import '../../../farm/list/list_table.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/choices.dart';
 import '../../look/header.dart';
@@ -29,9 +30,9 @@ class CheckColumnsPage extends StatelessWidget {
     if (draft.hasTags) {
       openBeforeLoading(context, draft);
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Which column has the tag number? Tap the name above it.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(tr('Which column has the tag number? Tap the name above it.'))));
     }
   }
 
@@ -44,7 +45,7 @@ class CheckColumnsPage extends StatelessWidget {
       // A question about weights can wait until after loading. What a column is can't.
       final canWait = draft.weightQuestions(check).where((one) => !draft.answers.containsKey(one.key)).length;
       return Scaffold(
-        appBar: const FarmHeader('Check the columns'),
+        appBar: FarmHeader(tr('Check the columns')),
         body: LayoutBuilder(
           builder: (context, space) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -69,10 +70,10 @@ class CheckColumnsPage extends StatelessWidget {
           FilledButton(
             onPressed: open == 0 ? () => _goOn(context) : null,
             child: Text(switch ((open, canWait)) {
-              (0, 0) => 'The columns are right',
-              (0, final n) => 'Go on, $n can wait',
-              (1, _) => '1 column to answer',
-              (final n, _) => '$n columns to answer',
+              (0, 0) => tr('The columns are right'),
+              (0, final n) => tr('Go on, {n} can wait', {'n': n}),
+              (1, _) => tr('1 column to answer'),
+              (final n, _) => tr('{n} columns to answer', {'n': n}),
             }),
           ),
         ),
@@ -121,7 +122,8 @@ class _Question extends StatelessWidget {
     final weights = draft.weightQuestions(check), now = draft.weightQuestion(check);
     // The weights are only clear once every column has a name.
     final all = asked.length + (column == null ? weights.length : 0);
-    String place(int at) => all == 1 ? 'One question' : 'Question ${at + 1} of $all';
+    String place(int at) =>
+        all == 1 ? tr('One question') : tr('Question {at} of {all}', {'at': at + 1, 'all': all});
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
       decoration: BoxDecoration(
@@ -144,8 +146,11 @@ class _Question extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(hadWeights ? 'Everything has an answer' : 'Every column has a name', style: Look.heading),
-            const Text('The green line shows how StockMan reads your sheet. Tap a name to change it.'),
+            Text(
+              hadWeights ? tr('Everything has an answer') : tr('Every column has a name'),
+              style: Look.heading,
+            ),
+            Text(tr('The green line shows how StockMan reads your sheet. Tap a name to change it.')),
           ],
         ),
       ),
@@ -160,8 +165,8 @@ class _Question extends StatelessWidget {
         Text(place, style: Look.small),
         Text(
           column.heading.isEmpty
-              ? 'What is in the column without a name?'
-              : 'What is in the column ${headingWords(column)}?',
+              ? tr('What is in the column without a name?')
+              : tr('What is in the column {heading}?', {'heading': headingWords(column)}),
           style: Look.sheetTitle.copyWith(fontSize: 21),
         ),
         const SizedBox(height: 2),
@@ -178,8 +183,8 @@ class _Question extends StatelessWidget {
           children: [
             for (final use in draft.likelyFor(column))
               AnswerButton(useWords(use), onTap: () => draft.setUse(column, use)),
-            AnswerButton('Give it my own name', onTap: () => openOwnName(context, draft, column)),
-            AnswerButton('Something else', onTap: () => openNameColumn(context, draft, column)),
+            AnswerButton(tr('Give it my own name'), onTap: () => openOwnName(context, draft, column)),
+            AnswerButton(tr('Something else'), onTap: () => openNameColumn(context, draft, column)),
           ],
         ),
       ],

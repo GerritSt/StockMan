@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../farm/breed.dart';
 import '../../farm/cattle.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../look/form_rows.dart';
@@ -24,7 +25,8 @@ class AnimalDetails {
       NewAnimal(tag: tag, colour: colour, kind: kind, breed: breed, group: group);
 
   /// Bonsmara cow, blue tag.
-  String get words => '${animalWords(kind, breed?.name ?? '')}, $colour tag';
+  String get words =>
+      tr('{animal}, {colour} tag', {'animal': animalWords(kind, breed?.name ?? ''), 'colour': tr(colour)});
 }
 
 /// Kind, breed and tag colour below each other, for a sheet.
@@ -38,15 +40,15 @@ class DetailsForm extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text('Kind', style: Look.heading),
+      Text(tr('Kind'), style: Look.heading),
       const SizedBox(height: 6),
       PickKind(details, onChanged: onChanged),
       const SizedBox(height: 12),
-      Text('Breed', style: Look.heading),
+      Text(tr('Breed'), style: Look.heading),
       const SizedBox(height: 6),
       PickBreedButton(details, onChanged: onChanged),
       const SizedBox(height: 12),
-      Text('Tag colour', style: Look.heading),
+      Text(tr('Tag colour'), style: Look.heading),
       const SizedBox(height: 6),
       PickTagColour(details, onChanged: onChanged),
       const SizedBox(height: 14),
@@ -86,7 +88,7 @@ class PickBreedButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final breed = details.breed == null ? null : breedWords(details.breed!);
-    final line = PickLine(breed, what: 'the breed', onPick: () => _pick(context));
+    final line = PickLine(breed, what: tr('the breed'), onPick: () => _pick(context));
     if (title == null) return line;
     return Semantics(
       container: true,

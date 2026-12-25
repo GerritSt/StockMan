@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../farm/attention.dart';
 import '../../../farm/farm_book.dart';
 import '../../../farm/record.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/look.dart';
 import '../../look/popup.dart';
@@ -24,9 +25,9 @@ Future<void> openWaiting(
   final answer = await showSheet<_Answer>(
     context,
     title: switch (waiting.waits) {
-      Waits.missing => '${card.who}, ${attentionWords(waiting, today: today).toLowerCase()}',
+      Waits.missing => '${card.who}, ${small(attentionWords(waiting, today: today))}',
       Waits.reminder => waiting.words,
-      _ => 'No tag yet',
+      _ => tr('No tag yet'),
     },
     builder: (_) => switch (waiting.waits) {
       Waits.missing => _Missing(card, canStop: !waiting.quiet),
@@ -90,12 +91,16 @@ class _Missing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _Buttons([
-    _AnswerButton('Found', said: '${card.who} found', save: (book) => book.markFound(card.animal.id)),
+    _AnswerButton(
+      tr('Found'),
+      said: tr('{who} found', {'who': card.who}),
+      save: (book) => book.markFound(card.animal.id),
+    ),
     if (canStop)
       _AnswerButton(
-        'Still missing, stop reminding me',
+        tr('Still missing, stop reminding me'),
         second: true,
-        said: '${card.who} stays missing, no more reminders',
+        said: tr('{who} stays missing, no more reminders', {'who': card.who}),
         save: (book) => book.attentionDone(card.animal.id, Waits.missing),
       ),
   ]);
@@ -110,12 +115,12 @@ class _NoTag extends StatelessWidget {
   Widget build(BuildContext context) => _Buttons([
     FilledButton(
       onPressed: () => Navigator.of(context).pop(_TypeTag()),
-      child: const Text('Type the tag number'),
+      child: Text(tr('Type the tag number')),
     ),
     _AnswerButton(
-      'It stays without a tag',
+      tr('It stays without a tag'),
       second: true,
-      said: '${card.who} stays without a tag',
+      said: tr('{who} stays without a tag', {'who': card.who}),
       save: (book) => book.attentionDone(card.animal.id, Waits.noTag),
     ),
   ]);
@@ -140,20 +145,20 @@ class _ReminderState extends State<_Reminder> {
     final when = again == null ? null : fromWords(again, today: today);
     return _Buttons([
       _AnswerButton(
-        'Done',
-        said: 'Done for ${card.who}',
+        tr('Done'),
+        said: tr('Done for {who}', {'who': card.who}),
         save: (book) => book.attentionDone(card.animal.id, Waits.reminder),
       ),
       Padding(
         padding: const EdgeInsets.only(top: 8),
-        child: Text('Or remind me again in', style: Look.heading),
+        child: Text(tr('Or remind me again in'), style: Look.heading),
       ),
       PickMoment(today: today, onPicked: (moment) => setState(() => _again = moment)),
       if (again != null)
         _AnswerButton(
-          'Remind me $when',
+          tr('Remind me {when}', {'when': when}),
           second: true,
-          said: 'Reminder for ${card.who} $when',
+          said: tr('Reminder for {who} {when}', {'who': card.who, 'when': when}),
           save: (book) => book.remind(card.animal.id, widget.words, on: again.on, time: again.time),
         ),
     ]);
@@ -172,7 +177,7 @@ class _Buttons extends StatelessWidget {
     spacing: 8,
     children: [
       ...children,
-      TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close')),
+      TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Close'))),
     ],
   );
 }

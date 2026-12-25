@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import '../words/words.dart';
 import 'excel.dart' show linksTo, xmlText, zipOf;
 import 'report_table.dart';
 
@@ -111,7 +112,7 @@ String _cattle(ReportTable table) {
 String _bottom(ReportTable table) =>
     _line(_text(table.recordedBy), '<w:spacing w:before="360"/>') +
     _line(
-      _text('Signed') + _tab + _text('Date'),
+      _text(tr('Signed')) + _tab + _text(tr('Date')),
       '${_border('pBdr', 6, '000000')}'
       '<w:tabs><w:tab w:val="left" w:pos="6800"/></w:tabs><w:spacing w:before="440"/>',
     );
@@ -167,8 +168,8 @@ String _paper(ReportTable table) =>
 /// Word fills in the numbers of the pages.
 String _footer(ReportTable table) =>
     '<w:p><w:pPr>${_tabRight(table)}</w:pPr><w:r><w:t>StockMan</w:t></w:r>$_tab'
-    '<w:r><w:t xml:space="preserve">Page </w:t></w:r><w:fldSimple w:instr="PAGE"><w:r><w:t>1</w:t></w:r></w:fldSimple>'
-    '<w:r><w:t xml:space="preserve"> of </w:t></w:r><w:fldSimple w:instr="NUMPAGES"><w:r><w:t>1</w:t></w:r></w:fldSimple>'
+    '<w:r><w:t xml:space="preserve">${tr('Page')} </w:t></w:r><w:fldSimple w:instr="PAGE"><w:r><w:t>1</w:t></w:r></w:fldSimple>'
+    '<w:r><w:t xml:space="preserve"> ${tr('of')} </w:t></w:r><w:fldSimple w:instr="NUMPAGES"><w:r><w:t>1</w:t></w:r></w:fldSimple>'
     '</w:p>';
 
 const _styles =

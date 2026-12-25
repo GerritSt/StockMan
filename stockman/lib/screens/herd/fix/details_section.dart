@@ -7,6 +7,7 @@ import '../../../farm/list/list_animal.dart';
 import '../../../farm/list/loads.dart';
 import '../../../farm/people.dart';
 import '../../../farm/record.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/fix_line.dart';
 import '../../look/look.dart';
@@ -63,8 +64,8 @@ class _DetailsSectionState extends State<DetailsSection> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         FixHeading(
-          'Details',
-          button: 'Fix details',
+          tr('Details'),
+          button: tr('Fix details'),
           fixing: _fixing,
           hints: _hints,
           onTap: mayFix
@@ -86,10 +87,10 @@ class _DetailsSectionState extends State<DetailsSection> {
     final open = mayFix && _open == detail,
         notSure = detail == Detail.breed && widget.animal.breed?.isNotSure == true;
     final button = open
-        ? 'Close'
+        ? tr('Close')
         : (value == null || notSure) && (_fixing || detail != Detail.colour)
-        ? 'Add'
-        : (_fixing ? 'Change' : null);
+        ? tr('Add')
+        : (_fixing ? tr('Change') : null);
     return FixLine(
       onHold: mayFix && !open
           ? () {
@@ -119,11 +120,11 @@ class _DetailsSectionState extends State<DetailsSection> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    value ?? 'Not known',
+                    value ?? tr('Not known'),
                     style: value == null ? Look.plain.copyWith(color: Look.quiet) : Look.strong,
                   ),
                   if (_inList(detail) case final words? when value == null)
-                    Text('Your list says $words', style: Look.small),
+                    Text(tr('Your list says {words}', {'words': words}), style: Look.small),
                 ],
               ),
             ),

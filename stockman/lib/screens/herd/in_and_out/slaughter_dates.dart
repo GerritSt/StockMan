@@ -2,6 +2,7 @@ import '../../../farm/cattle.dart';
 import '../../../farm/farm.dart';
 import '../../../farm/in_and_out.dart';
 import '../../../farm/record.dart';
+import '../../../words/words.dart';
 import '../../words/count_words.dart';
 import '../../words/day_words.dart';
 
@@ -15,7 +16,7 @@ List<String> slaughterLines(Farm farm, List<String> cattle, {required Day on, re
   }
   return [
     for (final day in byDay.keys.toList()..sort((a, b) => a.isAfter(b) ? 1 : -1))
-      '${_who(byDay[day]!)}: no slaughter ${_until(day, today)}',
+      tr('{who}: no slaughter {until}', {'who': _who(byDay[day]!), 'until': _until(day, today)}),
   ];
 }
 
@@ -23,4 +24,4 @@ String _who(List<Animal> cattle) => cattle.length > 6 || cattle.any((animal) => 
     ? cattleWords(cattle.length)
     : cattle.map((animal) => animal.tag).join(', ');
 
-String _until(Day day, Day today) => day == today ? 'today' : lastDayWords(day, today: today);
+String _until(Day day, Day today) => day == today ? tr('today') : lastDayWords(day, today: today);

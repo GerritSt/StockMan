@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/people.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/header.dart';
 import '../look/look.dart';
@@ -36,7 +37,7 @@ class _PeoplePageState extends State<_PeoplePage> {
     final scope = FarmScope.of(context), farm = scope.farm, me = scope.book.me.person;
     final mayChange = scope.can(Act.changePeople), code = mayChange ? openCode(scope.book) : null;
     return Scaffold(
-      appBar: const FarmHeader('People'),
+      appBar: FarmHeader(tr('People')),
       body: ListView(
         children: [
           _PersonRow(name: farm.personName(me), isMe: true, line: profileWords(farm.profileOf(me))),
@@ -50,7 +51,7 @@ class _PeoplePageState extends State<_PeoplePage> {
           if (code != null)
             _PersonRow(
               name: profileWords(code.profile),
-              line: 'Not joined yet',
+              line: tr('Not joined yet'),
               joined: false,
               value: code.inWords,
               onTap: () => _invite(context),
@@ -66,10 +67,7 @@ class _PeoplePageState extends State<_PeoplePage> {
                   const DoubleLine(),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: Look.boxSide, vertical: 9),
-                    child: FilledButton(
-                      onPressed: () => _invite(context),
-                      child: const Text('Invite someone'),
-                    ),
+                    child: FilledButton(onPressed: () => _invite(context), child: Text(tr('Invite someone'))),
                   ),
                 ],
               ),
@@ -116,7 +114,10 @@ class _PersonRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(isMe ? '$name, you' : name, style: Look.heading.copyWith(fontSize: 18, height: 1.2)),
+                Text(
+                  isMe ? tr('{name}, you', {'name': name}) : name,
+                  style: Look.heading.copyWith(fontSize: 18, height: 1.2),
+                ),
                 Text(line, style: Look.small),
               ],
             ),

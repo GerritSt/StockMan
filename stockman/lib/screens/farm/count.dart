@@ -6,6 +6,7 @@ import '../../farm/groups.dart';
 import '../../farm/record.dart';
 import '../../farm/undo.dart';
 import '../../farm/whole_group.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/form_rows.dart';
 import '../look/header.dart';
@@ -80,7 +81,11 @@ class _CountPageState extends State<_CountPage> {
   void _close(Group group) {
     final book = FarmScope.of(context).book, saved = _saved!, messenger = ScaffoldMessenger.of(context);
     Navigator.of(context).pop();
-    showUndo(messenger, 'Count saved for ${groupTitle(group.name)}', () => book.undo(saved));
+    showUndo(
+      messenger,
+      tr('Count saved for {group}', {'group': groupTitle(group.name)}),
+      () => book.undo(saved),
+    );
   }
 
   Future<void> _findWho(Group group) async {
@@ -94,10 +99,10 @@ class _CountPageState extends State<_CountPage> {
     final group = _groupId == null ? null : FarmScope.of(context).farm.group(_groupId!);
     final result = _saved != null && group != null;
     return LeavePage(
-      what: 'The count',
+      what: tr('The count'),
       unsaved: !result && _typed.text.isNotEmpty,
       child: Scaffold(
-        appBar: const FarmHeader('Count a group'),
+        appBar: FarmHeader(tr('Count a group')),
         body: SafeArea(
           child: Column(
             children: [
@@ -116,27 +121,27 @@ class _CountPageState extends State<_CountPage> {
 
   Widget _saveButton(Group? group) {
     final missing = group == null
-        ? 'Choose the group'
+        ? tr('Choose the group')
         : _counted == null
-        ? 'Count the cattle'
+        ? tr('Count the cattle')
         : null;
     return SaveButton(
-      missing ?? 'Save $_counted for ${groupTitle(group!.name)}',
+      missing ?? tr('Save {counted} for {group}', {'counted': _counted, 'group': groupTitle(group!.name)}),
       onSave: missing == null ? () => _save(group!) : null,
     );
   }
 
   Widget _closeButton(Group group) => _isRight
-      ? FilledButton(onPressed: () => _close(group), child: const Text('Done'))
+      ? FilledButton(onPressed: () => _close(group), child: Text(tr('Done')))
       : OutlinedButton(
           style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(54)),
           onPressed: () => _close(group),
-          child: const Text('Leave it for now'),
+          child: Text(tr('Leave it for now')),
         );
 
   List<Widget> _form() => [
     FormLine(
-      'Group',
+      tr('Group'),
       child: PickGroups.one(picked: _groupId, onPicked: (group) => setState(() => _groupId = group)),
     ),
     Padding(
@@ -145,9 +150,9 @@ class _CountPageState extends State<_CountPage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 10,
         children: [
-          Text('Cattle counted', style: Look.heading),
+          Text(tr('Cattle counted'), style: Look.heading),
           Semantics(
-            label: 'Cattle counted',
+            label: tr('Cattle counted'),
             child: TextField(
               controller: _typed,
               maxLength: 4,
@@ -159,7 +164,7 @@ class _CountPageState extends State<_CountPage> {
             ),
           ),
           _TapToCount(onTap: () => _add(1)),
-          OutlinedButton(onPressed: () => _add(-1), child: const Text('Take one off')),
+          OutlinedButton(onPressed: () => _add(-1), child: Text(tr('Take one off'))),
         ],
       ),
     ),
@@ -186,21 +191,28 @@ class _CountPageState extends State<_CountPage> {
               style: Look.heading.copyWith(fontSize: 30, height: 1.2),
             ),
             Text(
-              _isRight ? name : '$_wasCounted counted, $_expected on the list for $name',
+              _isRight
+                  ? name
+                  : tr('{wasCounted} counted, {expected} on the list for {name}', {
+                      'wasCounted': _wasCounted,
+                      'expected': _expected,
+                      'name': name,
+                    }),
               textAlign: TextAlign.center,
             ),
-            if (gone > 0) Text('${cattleWords(gone)} already marked missing', style: Look.small),
+            if (gone > 0)
+              Text(tr('{cattle} already marked missing', {'cattle': cattleWords(gone)}), style: Look.small),
             if (!_isRight) ...[
               const SizedBox(height: 6),
               if (waiting != null && canFindWho(scope, waiting))
                 FilledButton(
                   onPressed: () => _findWho(group),
-                  child: Text(short ? 'Find who is missing' : 'Find who does not belong'),
+                  child: Text(short ? tr('Find who is missing') : tr('Find who does not belong')),
                 ),
               OutlinedButton(
                 style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
                 onPressed: _again,
-                child: const Text('Count again'),
+                child: Text(tr('Count again')),
               ),
             ],
           ],
@@ -233,7 +245,7 @@ class _TapToCount extends StatelessWidget {
           alignment: Alignment.center,
           padding: const EdgeInsets.all(8),
           child: Text(
-            'Tap once for each animal',
+            tr('Tap once for each animal'),
             textAlign: TextAlign.center,
             style: Look.strong.copyWith(fontSize: 18),
           ),

@@ -8,6 +8,7 @@ import '../../../farm/list/old_weights.dart';
 import '../../../farm/problems.dart';
 import '../../../farm/record.dart';
 import '../../../farm/undo.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/choices.dart';
 import '../../look/look.dart';
@@ -38,7 +39,7 @@ class TakeBack extends StatefulWidget {
 class _TakeBackState extends State<TakeBack> {
   String? _reason, _to;
 
-  String get _who => widget.animal.tag.isEmpty ? 'this animal' : widget.animal.tag;
+  String get _who => widget.animal.tag.isEmpty ? tr('this animal') : widget.animal.tag;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -52,8 +53,8 @@ class _TakeBackState extends State<TakeBack> {
     return [
       Text(
         widget.inSession
-            ? 'This is a result of the session. Close this card and tap the result to change it.'
-            : 'This is a result of a session. It is changed there.',
+            ? tr('This is a result of the session. Close this card and tap the result to change it.')
+            : tr('This is a result of a session. It is changed there.'),
       ),
       if (!widget.inSession && farm.has(session))
         OutlinedButton(
@@ -61,7 +62,7 @@ class _TakeBackState extends State<TakeBack> {
             final pages = Navigator.of(context)..pop();
             openSession(pages.context, session);
           },
-          child: Text('Open the session of ${_day(widget.record.on)}'),
+          child: Text(tr('Open the session of {day}', {'day': _day(widget.record.on)})),
         ),
     ];
   }
@@ -72,7 +73,7 @@ class _TakeBackState extends State<TakeBack> {
       return [
         Text(
           problem == FarmProblem.inUse
-              ? 'Something that was recorded later belongs to it. Take that back first.'
+              ? tr('Something that was recorded later belongs to it. Take that back first.')
               : problemWords(problem),
         ),
       ];
@@ -81,9 +82,9 @@ class _TakeBackState extends State<TakeBack> {
     final many = record.kind == oldWeights ? 1 : _cattleIn(farm),
         moves = record.kind == 'treated' && _reason == wrongAnimal;
     return [
-      Text('What is wrong?', style: Look.small),
+      Text(tr('What is wrong?'), style: Look.small),
       Choices<String>(
-        {for (final reason in reasonsToTakeBack) reason: reason},
+        {for (final reason in reasonsToTakeBack) reason: said(reason)},
         inRow: 2,
         picked: _reason,
         onPicked: (reason) => setState(() {
@@ -92,22 +93,28 @@ class _TakeBackState extends State<TakeBack> {
         }),
       ),
       if (many > 1)
-        _warning('It stands in one record for all ${cattleWords(many)}, so it goes for all of them.'),
+        _warning(
+          tr('It stands in one record for all {cattle}, so it goes for all of them.', {
+            'cattle': cattleWords(many),
+          }),
+        ),
       if (moves) ...[
         const SizedBox(height: 2),
-        Text('Which animal was treated?', style: Look.strong),
+        Text(tr('Which animal was treated?'), style: Look.strong),
         FindTag(_likely(farm), picked: _to, onPicked: (to) => setState(() => _to = to)),
         if (_to case final to?) ...[
           Text(_goesAlong(farm, to), style: Look.small),
-          SaveButton('Move it to ${farm.animal(to)!.tag}', onSave: () => _move(to)),
+          SaveButton(tr('Move it to {animal}', {'animal': farm.animal(to)!.tag}), onSave: () => _move(to)),
         ],
-        SaveButton('I don\'t know, only take it back', quiet: true, onSave: _takeBack),
+        SaveButton(tr('I don\'t know, only take it back'), quiet: true, onSave: _takeBack),
       ] else ...[
         if (_dateThatGoes(farm) case final words?) _warning(words),
         SaveButton(
           _reason == null
-              ? 'Choose what is wrong'
-              : (many > 1 ? 'Take it back for all $many' : 'Take this back for $_who'),
+              ? tr('Choose what is wrong')
+              : (many > 1
+                    ? tr('Take it back for all {many}', {'many': many})
+                    : tr('Take this back for {who}', {'who': _who})),
           onSave: _reason == null ? null : _takeBack,
         ),
       ],
@@ -124,13 +131,13 @@ class _TakeBackState extends State<TakeBack> {
     record.kind == oldWeights
         ? await book.takeBackOldWeight(record, widget.animal.id, reason: _reason!)
         : await book.takeBackLater(record, reason: _reason!);
-    if (mounted) widget.onDone('It is taken back');
+    if (mounted) widget.onDone(tr('It is taken back'));
   }
 
   Future<void> _move(String to) async {
     final book = FarmScope.of(context).book;
     await book.moveTreatment(widget.record, to: to);
-    if (mounted) widget.onDone('The treatment is on ${book.farm.animal(to)!.tag} now');
+    if (mounted) widget.onDone(tr('The treatment is on {animal} now', {'animal': book.farm.animal(to)!.tag}));
   }
 
   /// A dip, a purchase or a weaning is one record for many. The mothers of weaned calves don't count.
@@ -169,22 +176,27 @@ class _TakeBackState extends State<TakeBack> {
     ]..sort();
     final stays = others.isEmpty || today.isAfter(Day(others.last))
         ? ''
-        : '. ${_day(Day(others.last))} of another dose stays';
-    return 'No slaughter ${lastDayWords(Day(until), today: today)} goes too$stays';
+        : tr('. {day} of another dose stays', {'day': _day(Day(others.last))});
+    return tr('No slaughter {day} goes too{stays}', {
+      'day': lastDayWords(Day(until), today: today),
+      'stays': stays,
+    });
   }
 
   String _goesAlong(Farm farm, String to) {
     final name = widget.record.data['name'], until = _until;
-    final what = [
-      name == null ? 'The treatment' : '${mlWords(widget.record.data['given']! as int)} $name',
-      if (until != null) 'no slaughter ${lastDayWords(Day(until), today: FarmScope.of(context).book.today)}',
-    ].join(' and ');
-    return '$what ${until == null ? 'goes' : 'go'} from $_who to ${farm.animal(to)!.tag}.';
+    final what = listWords([
+      name == null ? tr('The treatment') : '${mlWords(widget.record.data['given']! as int)} $name',
+      if (until != null)
+        tr('no slaughter {day}', {'day': lastDayWords(Day(until), today: FarmScope.of(context).book.today)}),
+    ]);
+    return tr(until == null ? '{what} goes from {who} to {animal}.' : '{what} go from {who} to {animal}.', {
+      'what': what,
+      'who': _who,
+      'animal': farm.animal(to)!.tag,
+    });
   }
 
   /// A day in the middle of a sentence.
-  String _day(Day day) {
-    final words = dayWords(day, today: FarmScope.of(context).book.today);
-    return const {'Today', 'Yesterday', 'Tomorrow'}.contains(words) ? words.toLowerCase() : words;
-  }
+  String _day(Day day) => dayInside(dayWords(day, today: FarmScope.of(context).book.today));
 }

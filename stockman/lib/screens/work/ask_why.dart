@@ -4,6 +4,7 @@ import '../../farm/jobs/dehorn.dart';
 import '../../farm/jobs/job.dart';
 import '../../farm/jobs/once.dart';
 import '../../farm/record.dart';
+import '../../words/words.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
@@ -28,37 +29,45 @@ class WhyQuestion {
   const WhyQuestion._(this.title, this.reasons, this.button, {this.line = ''});
 
   WhyQuestion.skip(Job job, String tag)
-    : this._('Why skip ${job is OnceJob ? '' : 'the '}${_name(job)} for $tag?', [
-        if (job is Dehorn) 'No horns',
-        if (job is OnceJob) 'Later' else Reason.needsReview,
-        Reason.absent,
-      ], 'Skip ${_name(job)} for $tag');
+    : this._(
+        tr(job is OnceJob ? 'Why skip {name} for {tag}?' : 'Why skip the {name} for {tag}?', {
+          'name': _name(job),
+          'tag': tag,
+        }),
+        [if (job is Dehorn) 'No horns', if (job is OnceJob) 'Later' else Reason.needsReview, Reason.absent],
+        tr('Skip {name} for {tag}', {'name': _name(job), 'tag': tag}),
+      );
 
   WhyQuestion.change(Job job, String tag, {required Data from, required Data to})
     : this._(
-        'Why change the ${_name(job)} of $tag?',
-        const ['Entered wrong', 'Checked again', 'Wrong animal'],
-        'Change $tag to ${resultInside(job, to)}',
-        line: '${resultWords(job, from)} to ${resultWords(job, to)}',
+        tr('Why change the {name} of {tag}?', {'name': _name(job), 'tag': tag}),
+        ['Entered wrong', 'Checked again', 'Wrong animal'],
+        tr('Change {tag} to {result}', {'tag': tag, 'result': resultInside(job, to)}),
+        line: tr('{result} to {result2}', {
+          'result': resultWords(job, from),
+          'result2': resultWords(job, to),
+        }),
       );
 
   /// A job that needed its own confirming, such as a dose, was not done after all. Another value is
   /// taken away.
   factory WhyQuestion.takeBack(Job job, String tag) => job is OnceJob
-      ? WhyQuestion._('Why is $tag not ${onceWords(job, null)} after all?', const [
-          'Tapped by mistake',
-          'Wrong animal',
-        ], 'Mark $tag as not ${onceWords(job, null)}')
+      ? WhyQuestion._(
+          tr('Why is {tag} not {job} after all?', {'tag': tag, 'job': onceWords(job, null)}),
+          ['Tapped by mistake', 'Wrong animal'],
+          tr('Mark {tag} as not {job}', {'tag': tag, 'job': onceWords(job, null)}),
+        )
       : job.confirmed
-      ? WhyQuestion._('Why was the ${_name(job)} for $tag not given?', const [
-          'Tapped by mistake',
-          'Wrong animal',
-          Reason.needsReview,
-        ], 'Mark $tag as not given')
-      : WhyQuestion._('Why remove the ${_name(job)} of $tag?', const [
-          'Wrong animal',
-          Reason.needsReview,
-        ], 'Remove ${_name(job)} of $tag');
+      ? WhyQuestion._(
+          tr('Why was the {name} for {tag} not given?', {'name': _name(job), 'tag': tag}),
+          ['Tapped by mistake', 'Wrong animal', Reason.needsReview],
+          tr('Mark {tag} as not given', {'tag': tag}),
+        )
+      : WhyQuestion._(
+          tr('Why remove the {name} of {tag}?', {'name': _name(job), 'tag': tag}),
+          ['Wrong animal', Reason.needsReview],
+          tr('Remove {name} of {tag}', {'name': _name(job), 'tag': tag}),
+        );
 
   final String title, button;
 
@@ -97,7 +106,7 @@ class _AskWhyState extends State<AskWhy> {
           widget.question.button,
           onSave: _reason.words.isEmpty ? null : () => widget.onSave(_reason),
         ),
-        TextButton(onPressed: widget.onBack, child: const Text('Back')),
+        TextButton(onPressed: widget.onBack, child: Text(tr('Back'))),
       ],
     ),
   );
@@ -123,7 +132,7 @@ class ReasonPicker extends StatelessWidget {
           maxLength: 120,
           scrollPadding: roomForButton,
           textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(hintText: 'Other reason or note', counterText: ''),
+          decoration: InputDecoration(hintText: tr('Other reason or note'), counterText: ''),
           onChanged: (note) => onChanged(Reason(picked: reason.picked, note: note)),
         ),
       ],
@@ -157,7 +166,7 @@ class ReasonPicker extends StatelessWidget {
           backgroundColor: picked ? Look.main : Look.background,
           padding: const EdgeInsets.symmetric(horizontal: 13),
         ),
-        child: Text(one),
+        child: Text(said(one)),
       ),
     );
   }

@@ -6,6 +6,7 @@ import '../../../farm/list/farmer_words.dart';
 import '../../../farm/list/list_check.dart';
 import '../../../farm/list/weight_check.dart';
 import '../../../farm/record.dart';
+import '../../../words/words.dart';
 import '../../farm_scope.dart';
 import '../../look/choices.dart';
 import '../../look/look.dart';
@@ -40,7 +41,7 @@ class WeightQuestion extends StatelessWidget {
                 style: Look.small,
               ),
             ),
-            if (given != null) WordButton('Go on', onPressed: () => draft.askAgain(null)),
+            if (given != null) WordButton(tr('Go on'), onPressed: () => draft.askAgain(null)),
           ],
         ),
         Text(questionTitle(question), style: Look.sheetTitle.copyWith(fontSize: 21)),

@@ -2,6 +2,7 @@ import '../../farm/cattle.dart';
 import '../../farm/checks.dart';
 import '../../farm/farm.dart';
 import '../../farm/groups.dart';
+import '../../words/words.dart';
 import '../words/animal_words.dart';
 import '../words/check_words.dart';
 import '../words/group_words.dart';
@@ -25,29 +26,34 @@ class TypedTag {
   }) {
     if (text.isEmpty || text == again?.tag) {
       return TypedTag._(
-        again == null ? 'Type a tag' : 'Type the right number',
-        hint: 'Type the number on the tag',
+        again == null ? tr('Type a tag') : tr('Type the right number'),
+        hint: tr('Type the number on the tag'),
         isFine: false,
       );
     }
     if (waiting.contains(text)) {
-      return TypedTag._('$text is in the list already', hint: 'Not saved yet', warns: true, isFine: false);
+      return TypedTag._(
+        tr('{text} is in the list already', {'text': text}),
+        hint: tr('Not saved yet'),
+        warns: true,
+        isFine: false,
+      );
     }
 
     final known = farm.cattle.where((animal) => animal.tag == text).firstOrNull;
     final into = group == null ? '' : groupTitle(farm.group(group)?.name ?? '');
     if (known == null && farm.tagHasLeft(text)) {
       return TypedTag._(
-        '$text left the herd, use another',
-        hint: 'It was sold or died',
+        tr('{text} left the herd, use another', {'text': text}),
+        hint: tr('It was sold or died'),
         warns: true,
         isFine: false,
       );
     }
     if (known != null && (group == null || again != null)) {
       return TypedTag._(
-        '$text is already in the herd',
-        hint: 'Already in the herd',
+        tr('{text} is already in the herd', {'text': text}),
+        hint: tr('Already in the herd'),
         warns: true,
         known: known,
         isFine: false,
@@ -55,8 +61,8 @@ class TypedTag {
     }
     if (known != null && known.group == group) {
       return TypedTag._(
-        '$text is already in $into',
-        hint: 'Already in this group',
+        tr('{text} is already in {into}', {'text': text, 'into': into}),
+        hint: tr('Already in this group'),
         warns: true,
         known: known,
         isFine: false,
@@ -68,10 +74,10 @@ class TypedTag {
       final what = animalWords(known.kind, known.breed?.name ?? '');
       final from = known.group == null ? null : farm.group(known.group!)?.name;
       return TypedTag._(
-        'Put $text in $into',
+        tr('Put {text} in {into}', {'text': text, 'into': into}),
         hint: [
           what,
-          if (from != null) 'Now in ${groupTitle(from)}',
+          if (from != null) tr('Now in {group}', {'group': groupTitle(from)}),
           if (warning.isNotEmpty) warning,
         ].join('. '),
         warns: from != null || warning.isNotEmpty,
@@ -79,8 +85,10 @@ class TypedTag {
       );
     }
     return TypedTag._(
-      again == null ? 'Add $text as a new $kind' : 'Change ${again.tag} to $text',
-      hint: warning.isEmpty ? 'New in the herd' : warning,
+      again == null
+          ? tr('Add {text} as a new {kind}', {'text': text, 'kind': kind})
+          : tr('Change {tag} to {text}', {'tag': again.tag, 'text': text}),
+      hint: warning.isEmpty ? tr('New in the herd') : warning,
       warns: warning.isNotEmpty,
     );
   }
@@ -102,9 +110,9 @@ class TypedTag {
 /// Why a new animal can't get this tag, or null when it can. [others] are the tags on the same page.
 String? tagRefused(Farm farm, String tag, {Iterable<String> others = const []}) {
   if (tag.isEmpty) return null;
-  if (farm.tagInUse(tag)) return '$tag is already in the herd';
-  if (farm.tagHasLeft(tag)) return '$tag left the herd, use another';
-  return others.contains(tag) ? '$tag is entered twice' : null;
+  if (farm.tagInUse(tag)) return tr('{tag} is already in the herd', {'tag': tag});
+  if (farm.tagHasLeft(tag)) return tr('{tag} left the herd, use another', {'tag': tag});
+  return others.contains(tag) ? tr('{tag} is entered twice', {'tag': tag}) : null;
 }
 
 /// What to look at twice before this tag is added: 17 when 0017 is in the herd. They are different animals,

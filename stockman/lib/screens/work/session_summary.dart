@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/cattle.dart';
 import '../../farm/jobs/job.dart';
 import '../../farm/sessions.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/ear_tag.dart';
 import '../look/look.dart';
@@ -58,7 +59,7 @@ class SessionSummary extends StatelessWidget {
             ),
           ),
         if (notDone.isNotEmpty) ...[
-          _heading(session.open ? 'Skipped or not done' : 'Skipped'),
+          _heading(session.open ? tr('Skipped or not done') : tr('Skipped')),
           Wrap(
             spacing: 8,
             runSpacing: 4,
@@ -81,15 +82,18 @@ class SessionSummary extends StatelessWidget {
                     ),
                   ),
               if (notDone.length > shown.length)
-                WordButton('${notDone.length - shown.length} more', onPressed: onMore),
+                WordButton(tr('{n} more', {'n': notDone.length - shown.length}), onPressed: onMore),
             ],
           ),
         ],
         if (changed.isNotEmpty) ...[
-          _heading('Changed'),
+          _heading(tr('Changed')),
           for (final change in changed)
             if (farm.animal(change.animal) case final animal?)
-              _Line(tagWords(animal), Text('${change.words}\n${change.reason}', textAlign: TextAlign.end)),
+              _Line(
+                tagWords(animal),
+                Text('${change.words}\n${said(change.reason)}', textAlign: TextAlign.end),
+              ),
         ],
       ],
     );
@@ -100,7 +104,11 @@ class SessionSummary extends StatelessWidget {
     final cattle = session.animals.where((animal) => session.isFor(animal, job));
     final done = cattle.where((animal) => session.result(animal, job) != null).length;
     final skipped = cattle.length - done - left;
-    return [(done, 'done'), if (left > 0) (left, 'not done'), if (skipped > 0) (skipped, 'skipped')];
+    return [
+      (done, tr('done')),
+      if (left > 0) (left, tr('not done')),
+      if (skipped > 0) (skipped, tr('skipped')),
+    ];
   }
 
   Widget _heading(String words) => Padding(

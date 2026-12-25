@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../words/words.dart';
 import '../look/look.dart';
 import '../look/word_button.dart';
 
@@ -95,7 +96,7 @@ class Outcome extends StatelessWidget {
           : Transform.translate(
               // Below the result its first letter stands under the words, not the edge of the button.
               offset: Offset(narrow ? -8 : 0, 0),
-              child: WordButton('Change', onPressed: onChange),
+              child: WordButton(tr('Change'), onPressed: onChange),
             );
       return Row(
         children: [

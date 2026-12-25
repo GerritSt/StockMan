@@ -180,9 +180,9 @@ Breed? breedOf(String text) {
   return Breed.pure(name[0].toUpperCase() + name.substring(1));
 }
 
-/// A breed as StockMan writes it in its own file, such as ⅝ Bonsmara, ⅜ Angus. Null for any other words.
+/// A breed as StockMan writes it in its own file, in either language, such as ⅝ Bonsmara, ⅜ Angus. Null for any other words.
 Breed? _ownBreed(String text) {
-  if (text.trim() == 'Mixed, not sure') return Breed.notSure;
+  if (const {'Mixed, not sure', 'Kruis, nie seker nie'}.contains(text.trim())) return Breed.notSure;
   final parts = <BreedPart>[];
   for (final written in text.split(', ')) {
     final match = RegExp(r'^([½¼¾⅛⅜⅝⅞]|\d+/\d+) (.+)$').firstMatch(written.trim());
@@ -191,7 +191,9 @@ Breed? _ownBreed(String text) {
       for (final number in (_shares[match[1]!] ?? match[1]!).split('/')) int.parse(number),
     ];
     if (share == 0 || of == 0) return null;
-    parts.add(BreedPart(match[2] == 'not known' ? null : match[2], share, of));
+    parts.add(
+      BreedPart(const {'not known', 'nie bekend nie'}.contains(match[2]) ? null : match[2], share, of),
+    );
   }
   try {
     return Breed(parts);
@@ -213,6 +215,12 @@ const _ownHeadings = {
   'since last kg',
   'no slaughter until',
   'no slaughter up to and including',
+  'kamp',
+  'status sedert',
+  'sedert laas',
+  'sedert laas kg',
+  'deur',
+  'mag nie geslag word nie tot en met',
 };
 
 /// Whether the app knows this breed by name.

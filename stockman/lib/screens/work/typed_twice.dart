@@ -1,4 +1,5 @@
 import '../../farm/checks.dart';
+import '../../words/words.dart';
 import '../words/check_words.dart';
 import '../words/job_words.dart';
 
@@ -27,7 +28,9 @@ class TypedTwice {
     if (_check == null) return null;
     if (_unusual.length == 1) return checkWords(_check!);
     final [first, last] = _unusual.sublist(_unusual.length - 2);
-    return 'First ${numberWords(first / 1000)}, then ${numberWords(last / 1000)} kg. '
-        'Read the scale once more.';
+    return tr('First {number}, then {number2} kg. Read the scale once more.', {
+      'number': numberWords(first / 1000),
+      'number2': numberWords(last / 1000),
+    });
   }
 }

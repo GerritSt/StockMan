@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../words/words.dart';
 import '../look/look.dart';
 
 /// Stands in place of the whole farm when this person was taken off it.
@@ -21,20 +22,23 @@ class RemovedPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('You were taken off $farmName', style: Look.sheetTitle),
+              Text(tr('You were taken off {farmName}', {'farmName': farmName}), style: Look.sheetTitle),
               const SizedBox(height: 8),
-              const Text('What you recorded stays on the farm.'),
+              Text(tr('What you recorded stays on the farm.')),
               if (notSent > 0) ...[
                 const SizedBox(height: 8),
                 Text(
-                  '$_things had not been sent yet, so the farm does not have $_them.',
+                  tr('{things} had not been sent yet, so the farm does not have {them}.', {
+                    'things': _things,
+                    'them': _them,
+                  }),
                   style: Look.strong.copyWith(color: Look.warning),
                 ),
               ],
               const SizedBox(height: 8),
-              const Text('Is this a mistake? Ask the farmer for a new code.'),
+              Text(tr('Is this a mistake? Ask the farmer for a new code.')),
               const SizedBox(height: 20),
-              FilledButton(onPressed: onDone, child: const Text('OK')),
+              FilledButton(onPressed: onDone, child: Text(tr('OK'))),
             ],
           ),
         ),
@@ -42,6 +46,7 @@ class RemovedPage extends StatelessWidget {
     ),
   );
 
-  String get _things => notSent == 1 ? '1 thing you saved' : '$notSent things you saved';
-  String get _them => notSent == 1 ? 'it' : 'them';
+  String get _things =>
+      notSent == 1 ? tr('1 thing you saved') : tr('{notSent} things you saved', {'notSent': notSent});
+  String get _them => notSent == 1 ? tr('it') : tr('them');
 }

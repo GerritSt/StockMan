@@ -6,6 +6,7 @@ import '../../farm/groups.dart';
 import '../../farm/record.dart';
 import '../../farm/undo.dart';
 import '../../farm/weaning.dart';
+import '../../words/words.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../look/form_rows.dart';
@@ -84,7 +85,7 @@ class _WeanPageState extends State<_WeanPage> {
   Future<void> _pickFrom() async {
     final from = await showSheet<String>(
       context,
-      title: 'Whose calves?',
+      title: tr('Whose calves?'),
       builder: (sheet) => Choices(
         {for (final group in _withCalves) group.id: groupTitle(group.name)},
         small: {for (final group in _withCalves) group.id: calvesWords(_farm.calvesIn(group.id).length)},
@@ -99,7 +100,7 @@ class _WeanPageState extends State<_WeanPage> {
   Future<void> _pickTo(Group from) async {
     final to = await showSheet<String>(
       context,
-      title: 'Where do they go?',
+      title: tr('Where do they go?'),
       builder: (sheet) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 8,
@@ -108,7 +109,7 @@ class _WeanPageState extends State<_WeanPage> {
             {
               for (final group in _farm.groups)
                 group.id: group.id == from.id
-                    ? 'They stay in ${groupTitle(group.name)}'
+                    ? tr('They stay in {group}', {'group': groupTitle(group.name)})
                     : groupTitle(group.name),
             },
             small: campsUnder(_farm),
@@ -121,7 +122,7 @@ class _WeanPageState extends State<_WeanPage> {
               final made = await askNewGroup(sheet);
               if (made != null && sheet.mounted) Navigator.of(sheet).pop(made);
             },
-            child: const Text('New group'),
+            child: Text(tr('New group')),
           ),
         ],
       ),
@@ -139,8 +140,12 @@ class _WeanPageState extends State<_WeanPage> {
       on: _day,
     );
     page.pop();
-    final where = from.id == to.id ? '' : ', now in ${groupTitle(to.name)}';
-    showUndo(messenger, '${calvesWords(going.length)} weaned$where', () => book.undo(record));
+    final where = from.id == to.id ? '' : tr(', now in {group}', {'group': groupTitle(to.name)});
+    showUndo(
+      messenger,
+      tr('{calves} weaned{where}', {'calves': calvesWords(going.length), 'where': where}),
+      () => book.undo(record),
+    );
   }
 
   @override
@@ -156,18 +161,18 @@ class _WeanPageState extends State<_WeanPage> {
     ];
     final missing = _missing(all, from, to, going);
     return LeavePage(
-      what: 'The weaning',
+      what: tr('The weaning'),
       unsaved: _stay.isNotEmpty || _weights.isNotEmpty || _sexes.isNotEmpty,
       child: Scaffold(
-        appBar: const FarmHeader('Wean calves'),
+        appBar: FarmHeader(tr('Wean calves')),
         body: SafeArea(
           child: Column(
             children: [
               Expanded(
                 child: WeanParts(
                   above: [
-                    _line('From', from, all.length > 1 ? _pickFrom : null),
-                    if (from != null) _line('To', to, () => _pickTo(from)),
+                    _line(tr('From'), from, all.length > 1 ? _pickFrom : null),
+                    if (from != null) _line(tr('To'), to, () => _pickTo(from)),
                     WhenLine(
                       today: FarmScope.of(context).book.today,
                       day: _day,
@@ -192,7 +197,7 @@ class _WeanPageState extends State<_WeanPage> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Look.boxSide, vertical: 8),
                 child: SaveButton(
-                  missing ?? 'Wean ${calvesWords(going.length)}',
+                  missing ?? tr('Wean {calves}', {'calves': calvesWords(going.length)}),
                   onSave: missing == null ? () => _save(from!, to!, going) : null,
                 ),
               ),
@@ -205,13 +210,15 @@ class _WeanPageState extends State<_WeanPage> {
 
   /// What still has to be chosen, or null when they can be weaned.
   String? _missing(List<Group> all, Group? from, Group? to, List<Animal> going) {
-    if (all.isEmpty) return 'No group has calves';
-    if (from == null) return 'Choose the group';
-    if (going.isEmpty) return 'No calf goes';
+    if (all.isEmpty) return tr('No group has calves');
+    if (from == null) return tr('Choose the group');
+    if (going.isEmpty) return tr('No calf goes');
     for (final calf in going) {
-      if (calf.sex == null && _sexes[calf.id] == null) return 'Is ${tagWords(calf)} a heifer or a bull?';
+      if (calf.sex == null && _sexes[calf.id] == null) {
+        return tr('Is {tag} a heifer or a bull?', {'tag': tagWords(calf)});
+      }
     }
-    return to == null ? 'Choose where they go' : null;
+    return to == null ? tr('Choose where they go') : null;
   }
 
   Widget _line(String title, Group? group, VoidCallback? onPick) => FormLine(
@@ -220,7 +227,7 @@ class _WeanPageState extends State<_WeanPage> {
       group == null
           ? null
           : [groupTitle(group.name), if (group.camp != null) campNow(_farm, group)].join(', '),
-      what: '${title.toLowerCase()} which group',
+      what: tr('{title} which group', {'title': title.toLowerCase()}),
       onPick: onPick,
     ),
   );
