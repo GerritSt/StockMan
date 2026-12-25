@@ -10,6 +10,7 @@ import 'package:stockman/farm/people.dart';
 import 'package:stockman/farm/record.dart';
 import 'package:stockman/farm/sessions.dart';
 import 'package:stockman/screens/app.dart';
+import 'package:stockman/screens/farm_scope.dart';
 import 'package:stockman/screens/look/ear_tag.dart';
 import 'package:stockman/screens/look/header.dart';
 import 'package:stockman/screens/words/session_words.dart';
@@ -25,12 +26,14 @@ Future<void> openApp(
   WidgetTester tester, {
   Future<void> Function(FarmBook book)? fill,
   bool sample = true,
+  PickFile? pickFile,
+  TakePhoto? takePhoto,
 }) async {
   final files = MemoryFiles();
   final book = await openBook(await files.open(_me));
   await book.startFarm(name: 'Sample Farm', personName: 'Anna', sample: sample);
   await fill?.call(book);
-  final phone = testPhone(files: files);
+  final phone = testPhone(files: files, pickFile: pickFile, takePhoto: takePhoto);
   await files.remember(phone.account.user!.id, _me);
 
   await tester.pumpWidget(StockMan(key: UniqueKey(), phone: phone));

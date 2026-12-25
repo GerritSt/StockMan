@@ -5,7 +5,7 @@ import '../../farm/groups.dart';
 import '../../farm/people.dart';
 import '../../farm/set_up.dart';
 import '../farm_scope.dart';
-import '../herd/add_cattle.dart';
+import '../herd/from_list/how_to_add.dart';
 import '../herd/sort_cattle.dart';
 import '../look/look.dart';
 import 'group_page.dart';
@@ -24,8 +24,8 @@ class SetUp extends StatelessWidget {
         const PartHeading('Set up the farm'),
         _Step(
           empty ? 'Add your cattle' : 'Add more cattle',
-          empty ? 'Type the tags' : '${farm.cattle.length} in the herd',
-          onTap: () => openAddCattle(context),
+          empty ? 'Type the tags, or load a list' : '${farm.cattle.length} in the herd',
+          onTap: () => openHowToAdd(context),
         ),
         if (!empty) ...[
           _Step(

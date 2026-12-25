@@ -39,6 +39,7 @@ void main() {
     'earlier-work': ['Work', 'All earlier work'],
     'move-from-work': ['Work', 'Move a group'],
     'dip-of-group': ['Farm', 'Group 2', 'Dip'],
+    'vet-visit': ['Work', "Vet's visit"],
     'farm': ['Farm'],
     'group': ['Farm', 'Group 2'],
     'move': ['Farm', 'Group 2', 'Move'],
@@ -47,6 +48,7 @@ void main() {
     'add-how': ['Herd', 'Add cattle'],
     'add-cattle': ['Herd', 'Add cattle', 'Type the tags'],
     'buy': ['Herd', 'Add cattle', 'Bought'],
+    'choose-file': ['Herd', 'Add cattle', 'From an Excel list'],
     'sort': ['Herd', 'Put in a group'],
     'groups-and-camps': ['Herd', '(Groups and camps)'],
     'new-group': ['Herd', '(Groups and camps)', 'New group'],
@@ -82,6 +84,7 @@ void main() {
   /// Anna and Ben put Group 2 in different camps. These pages then get rows that are not there otherwise.
   const whileTheyDisagree = {
     'work': ['Work'],
+    'vet-visit': ['Work', "Vet's visit"],
     'farm': ['Farm'],
     'group': ['Farm', 'Group 2'],
     'question': ['Work', 'Where is Group 2?'],

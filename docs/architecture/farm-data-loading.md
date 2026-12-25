@@ -3,12 +3,12 @@ title: How a farm's data gets into StockMan
 summary: One way of loading for every kind of file, where AI helps, and the work split over the product stages.
 status: draft
 share: true
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # How a farm's data gets into StockMan
 
-On 23 December 2026 Gerrit agreed the [order of what to support first](../research/onboarding-farm-data.md#the-short-answer). He suggested a system that takes in documents, perhaps with an AI agent that works out how each farmer's data looks, and asked for phases so that no stage is overwhelmed. **Everything on this page is a proposal.** It approves no app code.
+On 23 December 2026 Gerrit agreed the [order of what to support first](../research/onboarding-farm-data.md#the-short-answer). He suggested a system that takes in documents, perhaps with an AI agent that works out how each farmer's data looks, and asked for phases so that no stage is overwhelmed. On 24 December 2026 he asked to build what was designed. **Phase 1 is built** and in Ignus's version since 25 December, see [how it works](#how-phase-1-works) and the [build log](../build-log/load-excel-list.md). **The later phases are a proposal** and approve no app code.
 
 ## The short answer
 
@@ -96,6 +96,25 @@ AI also needs a small server part, because a secret key must never be inside the
 **Not in it:** AI, old weights, changing cattle that are already in, old treatments.
 
 **Done when** someone who did not build it loads the first farm's real list on a phone without help, and the count and ten random cattle match the file.
+
+#### How phase 1 works
+
+```mermaid
+flowchart LR
+  file["The file"] --> input["input/ plain rows"]
+  input --> table["list_table.dart sheets joined"]
+  table --> plan["suggest_columns.dart the reading plan"]
+  plan --> rows["list_animal.dart one animal a row"]
+  rows --> check["list_check.dart ready, question or out"]
+  check --> load["load_list.dart into the diary"]
+```
+
+- **A loaded animal is an ordinary animal.** The record is `cattle-added`, the same as for typed tags, so an app without this part still shows the herd. The part `list` of the record holds the receipt: the file name, the reading plan, the row of each animal, the rows that wait and the answers.
+- **Two new things can stand on an animal.** `mother` is the ID of the mother. `details` holds what the app has no place for, by name.
+- **A record holds at most 250 animals,** so that it can be sent to the other phone. All parts of a load are saved together or not at all.
+- **An answer that adds nothing** is a record of the kind `list-answered`.
+- **Taking back** corrects every record of the load. Its cattle leave the herd and the diary keeps what happened.
+- **A row is known again** by its tag. Without a tag it is known by its place and by what stands in it.
 
 ### Phase 2 · Before other testers
 

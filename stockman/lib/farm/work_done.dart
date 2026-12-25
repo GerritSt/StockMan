@@ -1,4 +1,5 @@
 import 'farm.dart';
+import 'list/loads.dart';
 import 'record.dart';
 import 'sessions.dart';
 
@@ -18,6 +19,9 @@ class WorkDone {
 
   String? get session => record.kind == 'session-finished' ? record.session : null;
 
+  /// The list that the cattle came from. Null when their tags were typed.
+  String? get load => loadOf(record);
+
   /// The group that moved, or that all these cattle came in to. Null when they came in to none or to several.
   String? get group {
     if (record.kind == 'group-moved') return record.about.first;
@@ -31,7 +35,17 @@ class WorkDone {
 }
 
 /// They say themselves what was done, in `screens/words/event_words.dart`.
-const _otherJobs = {'treated', 'missing', 'died', 'born', 'bought', 'sold', 'dipped', 'counted'};
+const _otherJobs = {
+  'treated',
+  'missing',
+  'died',
+  'born',
+  'bought',
+  'sold',
+  'dipped',
+  'counted',
+  'vet-visited',
+};
 
 extension WorkDoneOnFarm on Farm {
   /// Everything that was done on this farm, the newest first. Small changes to one animal stand in the
@@ -84,5 +98,6 @@ extension WorkDoneOnFarm on Farm {
       last.record.kind == next.record.kind &&
       last.record.person == next.record.person &&
       last.day == next.day &&
-      last.group == next.group;
+      last.load == next.load &&
+      (next.load != null || last.group == next.group);
 }

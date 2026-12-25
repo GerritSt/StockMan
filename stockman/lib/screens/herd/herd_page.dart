@@ -9,6 +9,7 @@ import '../look/look.dart';
 import '../look/page_bar.dart';
 import '../look/popup.dart';
 import 'add_cattle.dart';
+import 'from_list/choose_file.dart';
 import 'herd_filter.dart';
 import 'herd_list.dart';
 import 'in_and_out/birth.dart';
@@ -208,6 +209,7 @@ class _AddCattle extends StatelessWidget {
 
   Future<void> _askHow(BuildContext context) => _openChoice(context, 'Add cattle', const [
     ('Type the tags', Icons.keyboard_outlined, openAddCattle),
+    ('From an Excel list', Icons.table_chart_outlined, openChooseFile),
     ('Born here', Icons.add_circle_outline, openBirth),
     ('Bought', Icons.download_outlined, openBuy),
   ]);

@@ -41,6 +41,7 @@ class WorkPage extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(Look.boxSide, 14, Look.boxSide, 0),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: 10,
               children: [
                 for (final session in mine)

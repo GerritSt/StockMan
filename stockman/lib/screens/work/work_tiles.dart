@@ -9,8 +9,10 @@ import '../herd/in_and_out/birth.dart';
 import '../herd/in_and_out/buy.dart';
 import '../herd/in_and_out/sell.dart';
 import '../look/sign_button.dart';
+import 'vet/vet_visit_page.dart';
+import 'vet/visit_sheet.dart';
 
-/// The jobs that are not done in a session: whole groups, and cattle that come in or go out. Everyone sees
+/// The jobs that are not done in a session: whole groups, and cattle that come in or go out, and the vet. Everyone sees
 /// only what they may do.
 class WorkTiles extends StatelessWidget {
   const WorkTiles({super.key});
@@ -29,6 +31,7 @@ class WorkTiles extends StatelessWidget {
       if (herd) ...[
         SignButton('Buy cattle', Icons.file_download_outlined, () => openBuy(context)),
         SignButton('Sell cattle', Icons.file_upload_outlined, () => openSell(context)),
+        SignButton('Vet\'s visit', vetSign, () => openVetVisit(context)),
       ],
     ]);
   }

@@ -36,6 +36,9 @@ enum FarmProblem implements Exception {
   /// This animal already has a breed.
   breedKnown,
 
+  /// This photo is too large to send to another phone.
+  photoTooLarge,
+
   /// A farm needs a farmer.
   lastFarmer,
 }

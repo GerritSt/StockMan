@@ -47,6 +47,7 @@ const _small = {
   'product-added',
   'product-changed',
   'product-removed',
+  'list-answered',
 };
 
 extension FarmNews on Farm {
