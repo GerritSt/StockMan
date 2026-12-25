@@ -6,19 +6,27 @@ updated: 2026-12-25
 
 # The test by computer
 
-**Nothing failed, also not in the new version with all seventeen jobs.** An agent that built none of the app tried everything a computer can try. None of the twenty checks is ticked off yet, because each also needs a phone or your own online project.
+**Nothing failed in the copy for 2 January.** It has all seventeen jobs and the three small repairs that you chose. An agent that built none of the app tried everything a computer can try. None of the twenty checks is ticked off yet, because each also needs a phone or your own online project.
 
 ## What it does
 
 There are two fixed copies of the app. They don't change any more, and the file for the phones is made from them. So you test exactly what the computer tested.
 
-- **[mvp.3](https://github.com/GerritSt/StockMan/tree/test/v1.0.0-mvp.3)** has all seventeen common jobs. Take this one on 2 January.
+- **[mvp.5](https://github.com/GerritSt/StockMan/tree/test/v1.0.0-mvp.5)** has all seventeen common jobs and the [three small repairs](three-small-repairs.md). Take this one on 2 January. It replaces `mvp.3` and `mvp.4`.
 - **[mvp.2](https://github.com/GerritSt/StockMan/tree/test/v1.0.0-mvp.2)** only weighs and vaccinates. It stays ready for Ignus if one of the new jobs fails on the phones.
 
 ## Where to look
 
-- The full report of [mvp.3](../releases/v1.0.0-mvp.3.md) and of [mvp.2](../releases/v1.0.0-mvp.2.md), with every number.
+- The full report of [mvp.5](../releases/v1.0.0-mvp.5.md) and of [mvp.2](../releases/v1.0.0-mvp.2.md), with every number.
 - [The test on 2 January](../plans/stages/2-field-mvp/test-on-2-january.md), which is your walk with two phones.
+
+## How the three repairs were tested
+
+- **One repair had a fault, and the test found it.** A cow was missing while a session was finished. When she was found, the finished session said again that she had two jobs to do. That was in `mvp.4`. It is repaired in `mvp.5`, and a finished session now stays as it is.
+- **Boxes with a field.** Eight of them were opened on small and large phones, with the keyboard up. The box stays in its place, and the keyboard covers no button.
+- **Everything else again.** The whole walk, the invented farms, an older farm file and 2,000 cattle were done again on `mvp.5`. Phones that still have an older copy can work on the same farm.
+
+  ![A sold and a missing cow in a session, the finished session, and two boxes with the keyboard up](pictures/test-mvp-5-repairs.png)
 
 ## How the seventeen jobs were tested
 
@@ -37,7 +45,7 @@ There are two fixed copies of the app. They don't change any more, and the file 
 
   ![2,000 cattle in one session, and some small moments](pictures/test-mvp-3-big-list.png)
 
-- **Is the code still easy to follow?** Each new job has its own file with a farm name, such as `dip`. Two files have grown too long and are worth splitting later. [The guide](https://github.com/GerritSt/StockMan/blob/test/v1.0.0-mvp.3/stockman/README.md) covers all the jobs.
+- **Is the code still easy to follow?** Each new job has its own file with a farm name, such as `dip`. Two files have grown too long and are worth splitting later. [The guide](https://github.com/GerritSt/StockMan/blob/test/v1.0.0-mvp.5/stockman/README.md) covers all the jobs.
 
 ## How the first version was tested
 
@@ -65,7 +73,7 @@ There are two fixed copies of the app. They don't change any more, and the file 
 
 ## What I decided
 
-- **Six small points wait until after 4 January.** None of them breaks a check, and a repair now would need a new copy and all the tests again.
+- **The other small points wait until after 4 January.** None of them breaks a check, and each repair needs a new copy and all the tests again.
 - **No check is marked as passed.** The computer part went well for all that it can cover, but a tick means that it also worked on the phones.
 - **For `mvp.2`, everything that runs by itself was tested again,** although only one check in the app had changed.
 
@@ -73,4 +81,4 @@ There are two fixed copies of the app. They don't change any more, and the file 
 
 - The file for the phones. It needs your [three steps](../plans/stages/2-field-mvp/before-4-january.md) first.
 - Your walk on 2 January. If a step fails, tell the agent its number.
-- Small points for after 4 January: [six new ones](../releases/v1.0.0-mvp.3.md#for-after-4-january) and [four older ones](../releases/v1.0.0-mvp.2.md#for-after-4-january). The first to repair is an animal that was sold while it was in someone else's session. The session doesn't say so yet.
+- Small points for after 4 January: [six](../releases/v1.0.0-mvp.5.md#for-after-4-january) and [four older ones](../releases/v1.0.0-mvp.2.md#for-after-4-january).
