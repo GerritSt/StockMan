@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import 'form_page.dart';
+import 'google_button.dart';
 
 /// Creating an account and signing in. The start page shows it when nobody is signed in.
 class AccountPages extends StatelessWidget {
@@ -15,8 +16,14 @@ class AccountPages extends StatelessWidget {
   @override
   Widget build(BuildContext context) => WelcomePhoto(
     children: [
-      FilledButton(
-        style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: Look.text),
+      const GoogleButton(),
+      OutlinedButton(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size.fromHeight(54),
+          foregroundColor: Colors.white,
+          side: const BorderSide(color: Colors.white),
+          textStyle: Look.button,
+        ),
         onPressed: () => _open(context, isNew: true),
         child: const Text('Create an account'),
       ),

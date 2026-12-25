@@ -6,9 +6,15 @@ abstract interface class Account {
   /// Gives the user each time someone signs in or out.
   Stream<User?> get changes;
 
-  /// These two need signal. When it doesn't work they give an [AccountProblem].
+  /// Registering and signing in need signal. When it doesn't work they give an [AccountProblem].
   Future<void> register({required String name, required String email, required String password});
   Future<void> signIn({required String email, required String password});
+
+  /// Opens Google's own page to choose an account. The first time this makes a StockMan account.
+  Future<void> signInWithGoogle();
+
+  /// Whether to show the button for it. Only no when the service says that Google is not switched on.
+  Future<bool> get offersGoogle;
 
   /// Works without signal. The farms of this person stay on the phone.
   Future<void> signOut();
@@ -37,5 +43,11 @@ enum AccountProblem implements Exception {
 
   /// The app was built without the address of the service, or the service is not set up for this app.
   notReady,
+
+  /// Google is not switched on in the service. Email and password still work.
+  googleNotReady,
+
+  /// The person came back from the page of Google without choosing an account.
+  nobodyChosen,
   unknown,
 }

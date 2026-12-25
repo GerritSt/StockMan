@@ -15,7 +15,18 @@ const mayUse = {
 /// Packages and parts of Dart that only one folder needs.
 const packages = {
   'farm': {'dart:async', 'dart:convert', 'dart:math'},
-  'account': {'dart:async', 'dart:convert', 'dart:io', 'package:supabase_flutter/', 'package:path_provider/'},
+  'account': {
+    'dart:async',
+    'dart:convert',
+    'dart:io',
+    'package:supabase_flutter/',
+    'package:path_provider/',
+    // Only for phone_browser.dart, which opens the page of Google.
+    'package:app_links/',
+    'package:flutter/services.dart',
+    'package:flutter/widgets.dart',
+    'package:url_launcher/',
+  },
   'storage': {'dart:async', 'dart:convert', 'dart:io', 'dart:typed_data'},
   'output': {'dart:convert', 'dart:typed_data', 'package:archive/', 'package:pdf/'},
   'sharing': {'dart:async', 'dart:convert', 'package:supabase_flutter/'},

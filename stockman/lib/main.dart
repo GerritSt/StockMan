@@ -8,6 +8,8 @@ import 'package:share_plus/share_plus.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 
+import 'account/google_sign_in.dart';
+import 'account/phone_browser.dart';
 import 'account/supabase_account.dart';
 import 'screens/app.dart';
 import 'screens/farm_scope.dart';
@@ -25,6 +27,9 @@ Future<void> main() async {
       phone: Phone(
         account: await SupabaseAccount.open(
           service: online?.auth,
+          google: online == null
+              ? null
+              : GoogleSignIn(service: online.auth, address: _address, browser: PhoneBrowser()),
           file: File('${folder.path}/signed-in.json'),
         ),
         files: FarmFiles(folder),
@@ -38,17 +43,18 @@ Future<void> main() async {
   );
 }
 
-/// The online service, or null when this app was built without its address. That stands in the settings
-/// file on the laptop and is given while building.
+/// Both stand in the settings file on the laptop and are given while building.
+const _address = String.fromEnvironment('SUPABASE_URL'), _key = String.fromEnvironment('SUPABASE_ANON_KEY');
+
+/// The online service, or null when this app was built without its address.
 Future<SupabaseClient?> _openOnline() async {
-  const address = String.fromEnvironment('SUPABASE_URL'), key = String.fromEnvironment('SUPABASE_ANON_KEY');
   // The example of the settings file has an address that ends in .invalid.
-  if (address.isEmpty || address.endsWith('.invalid')) return null;
+  if (_address.isEmpty || _address.endsWith('.invalid')) return null;
   try {
     final online = await Supabase.initialize(
-      url: address,
-      anonKey: key,
-      // Nobody signs in by tapping a link in an email.
+      url: _address,
+      anonKey: _key,
+      // Who comes back from the page of Google is heard in google_sign_in.dart.
       authOptions: const FlutterAuthClientOptions(detectSessionInUri: false),
     );
     return online.client;

@@ -17,6 +17,9 @@ dependencies:
   uuid: ^4.5.2
   # Sign-in and sharing.
   supabase_flutter: ^2.8.0
+  # Opens the page of Google, and hears when the person comes back. Supabase already uses both.
+  url_launcher: ^6.3.0
+  app_links: ^6.4.0
   # Excel and Word files are zips. Newer versions of pdf need a newer Flutter.
   archive: ^4.0.7
   pdf: 3.11.3
