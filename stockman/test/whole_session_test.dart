@@ -39,7 +39,7 @@ void main() {
       await tap(tester, 'Group 2');
       await tap(tester, 'Weigh');
       await tap(tester, 'Vaccinate');
-      await tap(tester, 'Choose the bottle');
+      await tap(tester, 'Choose');
       await tap(tester, 'Sample Vaccine');
       await tap(tester, 'It matches the bottle');
       await tap(tester, 'Use this bottle');

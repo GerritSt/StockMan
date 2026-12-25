@@ -46,7 +46,7 @@ At the bottom are three pages: **Farm**, **Work** and **Herd**.
    - **Correct one weight and finish.** Tap a weight that you saved, type another one and say why. Then tap **Finish session**. You don't have to do the whole group.
 2. **Take the results with you.** After finishing, tap **Print**, **Word** or **Excel**.
 3. **No signal.** Switch on flight mode, close the app and open it again. Is everything still there?
-4. **Your own way.** Tap **Herd**, then **Add cattle**, and add a few tags that you make up. On **Farm**, tap a group and move it to another camp.
+4. **Your own way.** Tap **Herd**, then the **+** (Add cattle), and add a few tags that you make up. On **Farm**, tap a group and move it to another camp.
 
 Try it outside too, in the sun and with one hand.
 
