@@ -3,7 +3,7 @@ title: Build log
 summary: What was built for Ignus's version, piece by piece, in plain words.
 status: living
 share: true
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # Build log

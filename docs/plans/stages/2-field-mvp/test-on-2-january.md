@@ -10,7 +10,7 @@ updated: 2026-12-25
 
 The checks F1 to F15 in the [release record](../../release.json) decide whether Ignus gets this version on 4 January. **Every one has to pass on the same file.**
 
-**There may be two files to choose from.** `mvp.2` weighs and vaccinates, and its computer test is done. A newer one has all seventeen common jobs. It gets five more checks, F16 to F20, which are steps 25 to 36 below. If one of those five fails, Ignus can still get `mvp.2`.
+**There are two files to choose from.** Take `mvp.3`, which has all seventeen common jobs. It gets five more checks, F16 to F20, which are steps 25 to 36 below. `mvp.2` weighs and vaccinates only. Use it when one of those five fails, or when the computer test of `mvp.3` finds a failure that can't be repaired in time.
 
 - **An agent that built none of the app** first does everything a computer can do. It follows [how a release is tested](../../release-stages.md#3-test), makes the fixed copy and writes the report.
 - **Gerrit** then does the walk below, with two Android phones. Allow about an hour and a half.
@@ -29,7 +29,7 @@ Call this phone **A**. Write down its name and its Android version.
 | 2 | Create an account, then **Try a sample farm**. | 100 invented cattle and 6 groups. | F10 |
 | 3 | Search for **17**, then for **0017**. | 17 is an Angus heifer and 0017 a Bonsmara cow. Each has its own card. | F2 |
 | 4 | Open Group 1 on the Farm page and move it to another camp. Then give it another name. | It takes its 11 cattle along. The card of 0017 still says where it stood before. | F3 |
-| 5 | On Herd, tap **Add cattle**, then **Type the tags** in the newer file, and type ten tags of your own. Also try 17 again, and 017. | Ten new cattle. 17 is refused, and 017 warns that 17 and 0017 are there too. | F4 |
+| 5 | On Herd, tap **Add cattle**, then **Type the tags** (only in `mvp.3`), and type ten tags of your own. Also try 17 again, and 017. | Ten new cattle. 17 is refused, and 017 warns that 17 and 0017 are there too. | F4 |
 | 6 | Put those ten in Group 2. | The ones without a group go down by ten. | F4 |
 | 7 | Start a session with the renamed group, **Weigh** and **Vaccinate**, with **Sample Vaccine**. | It says how many cattle before you start. | F5 |
 | 8 | Weigh 0017 at **348.5**. Tap Save twice, as fast as you can. | The button said **Save 348.5 kg for 0017**. One weight is saved, and no dose. | F5 |
@@ -62,7 +62,7 @@ Phone **B** is the second one. Start with the file and an account with another n
 
 ## The other fifteen jobs
 
-Only for the newer file. **Do steps 25 to 35 on phone A straight after step 3,** before anything else changes the sample farm. Do step 36 after step 23, while both phones still share the farm. After every step, look at the button before you tap it: it must name the right animal or number of cattle.
+Only for `mvp.3`. **Do steps 25 to 35 on phone A straight after step 3,** before anything else changes the sample farm. Do step 36 after step 23, while both phones still share the farm. After every step, look at the button before you tap it: it must name the right animal or number of cattle.
 
 | | Do this | This must happen | Check |
 | --- | --- | --- | --- |
