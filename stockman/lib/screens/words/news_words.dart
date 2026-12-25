@@ -27,7 +27,11 @@ String changesWords(Farm farm, List<Done> work) {
   final record = done.record, first = farm.original(record);
   if (record.corrects == null) return _recordWords(farm, record, today);
   if (first.kind == 'cattle-added') return ('${_cattle(first)} taken back', 'Added by mistake');
-  return ('${_recordWords(farm, first, today).$1}, undone', '');
+  final counts = record.data.isNotEmpty || record.changes.isNotEmpty;
+  return (
+    '${_recordWords(farm, first, today).$1}, ${counts ? 'counts again' : 'undone'}',
+    record.reason ?? '',
+  );
 }
 
 (String, String) _recordWords(Farm farm, Record record, Day today) {

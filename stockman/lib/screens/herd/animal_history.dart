@@ -1,12 +1,15 @@
 import '../../farm/breed.dart';
+import '../../farm/cattle.dart';
 import '../../farm/farm.dart';
 import '../../farm/groups.dart';
 import '../../farm/jobs/all_jobs.dart';
 import '../../farm/jobs/job.dart';
 import '../../farm/jobs/dose.dart';
 import '../../farm/list/loads.dart';
+import '../../farm/people.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
+import '../../farm/undo.dart';
 import '../words/animal_words.dart';
 import '../words/event_words.dart';
 import '../words/group_words.dart';
@@ -14,9 +17,16 @@ import '../words/job_words.dart';
 import '../words/question_words.dart';
 import '../words/who_words.dart';
 
-/// One thing that happened to the animal: the day, what, and small lines below it.
-/// Of a visit of the vet it also has the ID, to open the report.
-typedef AnimalEvent = ({Day on, String title, List<String> lines, String? visit});
+/// One thing that happened to the animal: the day, what, and small lines below it, and the record that says so.
+/// [undone] says how it was taken back. Of a visit of the vet it also has the ID, to open the report.
+typedef AnimalEvent = ({
+  Day on,
+  String title,
+  List<String> lines,
+  Record record,
+  String? undone,
+  String? visit,
+});
 
 /// Everything that happened to this animal, the oldest first. Work that was written down later stands on
 /// the day it was done.
@@ -27,19 +37,33 @@ List<AnimalEvent> historyOf(Farm farm, String animal, Day today) {
     final (title, lines) = record.corrects != null ? _nothing : _told(farm, record, animal, today);
     if (title.isEmpty) continue;
     final undone = jobOf(record.kind) == null && farm.wasTakenBack(record);
+    // Whoever saw to the animal wrote it down first, also when someone else moved it here.
+    final wrote = farm.movedFrom(record)?.first ?? record;
     final event = (
       on: record.on,
-      title: undone ? '$title, undone' : title,
+      title: title,
       lines: [
         ...lines,
-        ?whoWords(farm, record, today: today),
+        ?whoWords(farm, wrote, today: today),
       ],
+      record: record,
+      undone: undone ? _undoneWords(farm, record) : null,
       visit: record.kind == 'vet-visited' && !undone ? record.id : null,
     );
     final later = events.indexWhere((other) => other.on.isAfter(record.on));
     events.insert(later < 0 ? events.length : later, event);
   }
   return events;
+}
+
+/// Undone, Taken back by Anna, wrong animal, or Moved to 17, wrong animal.
+String _undoneWords(Farm farm, Record record) {
+  final back = farm.latest(record), reason = back.reason?.toLowerCase();
+  if (reason == null) return 'Undone';
+  final moved = farm.movedTo(record),
+      by = farm.people.length > 1 ? ' by ${farm.personName(back.person)}' : '';
+  final tag = moved == null ? null : farm.animal(moved.about.first)?.tag;
+  return '${tag == null ? 'Taken back' : 'Moved to $tag'}$by, $reason';
 }
 
 const _nothing = ('', <String>[]);

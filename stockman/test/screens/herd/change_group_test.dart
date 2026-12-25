@@ -56,7 +56,8 @@ void main() {
     await tapOn(tester, 'Undo');
     expect(groupOf(book, '0017'), '1');
     await tapOn(tester, 'Open');
-    expect(find.text('Put in Group 2, undone'), findsOneWidget, reason: 'both stand in the history');
+    expect(find.text('Put in Group 2'), findsOneWidget, reason: 'both stand in the history');
+    expect(find.text('Undone'), findsWidgets);
   });
 
   testWidgets('back changes nothing', (tester) async {
@@ -96,36 +97,6 @@ void main() {
     store.fails = false;
     await tapOn(tester, 'Put 0017 in Group 2');
     expect(groupOf(book, '0017'), '2');
-  });
-
-  testWidgets('a breed can be added while nobody knows it, and stays after that', (tester) async {
-    final store = MemoryStore(), book = await smallFarm(store);
-    await showCard(tester, book, '17');
-    await tapOn(tester, 'Add');
-    expect(find.text('Breed of 17'), findsOneWidget);
-    await tapOn(tester, 'Cancel');
-    expect(animal(book, '17').breed, isNull);
-
-    await tapOn(tester, 'Add');
-    await tapOn(tester, 'Not sure');
-    await tapOn(tester, 'Save as not sure');
-    expect(find.text('Add'), findsOneWidget, reason: 'someone may still find out');
-
-    await tapOn(tester, 'Add');
-    if (find.text('Clear').evaluate().isNotEmpty) await tapOn(tester, 'Clear');
-    await tapOn(tester, 'Angus');
-    store.fails = true;
-    await tapOn(tester, 'Use Angus');
-    expect(find.textContaining('Not saved'), findsOneWidget);
-    store.fails = false;
-    await tapOn(tester, 'Add');
-    if (find.text('Clear').evaluate().isNotEmpty) await tapOn(tester, 'Clear');
-    await tapOn(tester, 'Angus');
-    await tapOn(tester, 'Use Angus');
-    expect(find.textContaining('Not saved'), findsNothing);
-    expect(animal(book, '17').breed!.name, 'Angus');
-    expect(find.text('Angus heifer'), findsOneWidget);
-    expect(find.text('Add'), findsNothing);
   });
 
   testWidgets('a worker has no button for what changes the herd', (tester) async {

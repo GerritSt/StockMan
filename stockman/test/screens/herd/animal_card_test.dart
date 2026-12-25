@@ -77,7 +77,7 @@ void main() {
 
     await showCard(tester, book, idOf(book, '17'));
     expect(find.text('17, not 0017'), findsOneWidget);
-    expect(find.textContaining('Not known'), findsOneWidget);
+    expect(find.text('Not known'), findsNWidgets(4), reason: 'breed, born, mother and father');
     await showCard(tester, book, idOf(book, '204'));
     expect(find.textContaining(', not '), findsNothing);
     await tester.tap(find.byTooltip('Close'));
@@ -109,8 +109,7 @@ void main() {
     await showCard(tester, book, cow);
 
     final words = wordsOn(tester).where((one) => !RegExp(r'^(Today|Anna, \d\d:\d\d)$').hasMatch(one));
-    // Below the breed and its button.
-    expect(words.skipWhile((one) => !one.startsWith('Breed')).skip(2), [
+    expect(words.skipWhile((one) => one != 'Fix history').skip(1), [
       'Put in Group 2',
       'From Group 1',
       'Moved to Valley',

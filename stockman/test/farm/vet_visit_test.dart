@@ -95,7 +95,7 @@ void main() {
     expect(until('0017'), isNull);
     expect(book.farm.workDone.where((one) => one.record.kind == 'vet-visited'), isEmpty);
     final told = historyOf(book.farm, animal('0017').id, today).last;
-    expect((told.title, told.visit), ('Vet\'s visit, undone', null));
+    expect((told.title, told.undone, told.visit), ('Vet\'s visit', 'Undone', null));
   });
 
   test('the report comes later, once', () async {

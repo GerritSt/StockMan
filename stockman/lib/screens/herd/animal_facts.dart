@@ -3,13 +3,10 @@ import 'package:flutter/material.dart';
 import '../../farm/farm.dart';
 import '../../farm/list/list_animal.dart';
 import '../../farm/list/loads.dart';
-import '../../farm/record.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
-import '../words/list_words.dart';
 
-/// What the farmer's own list said about an animal: when it was born, its mother, and what stood in columns
-/// of the farmer's own. Nothing when the list said nothing.
+/// What stood about an animal in columns of the farmer's own list. Nothing when the list said nothing.
 class AnimalFacts extends StatelessWidget {
   const AnimalFacts(this.animal, {super.key});
 
@@ -39,13 +36,8 @@ class AnimalFacts extends StatelessWidget {
   );
 }
 
-/// Each with its name, such as Mother and 0042.
-List<(String, String)> factsOf(Farm farm, String animal) {
-  final born = farm.now(animal, What.born) as String?, details = {...farm.detailsOf(animal)};
-  final year = details.remove(Kept.born), unknown = details.remove(Kept.mother);
-  return [
-    if (born != null) ('Born', bornWords(Day(born))) else if (year != null) ('Born', year),
-    if (motherWords(farm, animal) ?? unknown case final mother?) ('Mother', mother),
-    for (final MapEntry(key: name, :value) in details.entries) (name, value),
-  ];
-}
+/// Each with the name the farmer gave it. What has a line of its own on the card is left out.
+List<(String, String)> factsOf(Farm farm, String animal) => [
+  for (final MapEntry(key: name, :value) in farm.detailsOf(animal).entries)
+    if (!const {Kept.born, Kept.mother, Kept.breed, Kept.kind, Kept.colour}.contains(name)) (name, value),
+];

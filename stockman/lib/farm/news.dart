@@ -50,6 +50,7 @@ const _small = {
   'product-changed',
   'product-removed',
   'list-answered',
+  'products-kept',
 };
 
 extension FarmNews on Farm {

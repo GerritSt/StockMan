@@ -121,7 +121,7 @@ void main() {
 
   test('what was undone says so in both places', () async {
     await book.undo(await book.treat(cow, problem: 'Lame'));
-    expect(inHistory(), 'Treated, lame, undone | No medicine');
+    expect(inHistory(), 'Treated, lame | No medicine');
     expect(inNews(), '0017 treated, lame, undone');
     await book.undo(await book.changeTag(cow, tag: '99', colour: 'blue'));
     expect(inNews(), '0017 is now 99, undone');

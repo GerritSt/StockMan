@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/attention.dart';
 import 'package:stockman/farm/breed.dart';
 import 'package:stockman/farm/cattle.dart';
+import 'package:stockman/farm/details.dart';
 import 'package:stockman/farm/farm.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
@@ -30,7 +31,7 @@ const label = Label(job: 'vaccinate', dose: 2000, noSlaughter: 21);
 /// A small farm where every action has something to work on.
 class Prepared {
   late final String one, two, empty, river, hill, session, product, ben, unsorted, sold;
-  late final Record counted;
+  late final Record counted, treated;
   late final Bottle bottle;
 
   Future<MemoryStore> make({Profile profile = Profile.farmer}) async {
@@ -51,7 +52,7 @@ class Prepared {
     await book.record(session, tagged(book, '18'), weigh, {Weigh.grams: 400000});
     // The bull in the other group has one of everything that waits.
     final bull = tagged(book, '204');
-    await book.treat(bull, problem: 'Eye', checkAfter: 1);
+    treated = await book.treat(bull, problem: 'Eye', checkAfter: 1);
     await book.markMissing([bull]);
     await book.remind(bull, 'Phone the vet', on: book.today);
     sold = (await book.addCattle([const NewAnimal(tag: '98A', colour: 'blue', kind: 'cow')])).single;
@@ -99,6 +100,8 @@ final everyAction = <String, (Act, Future<void> Function(FarmBook book, Prepared
     Act.recordWork,
     (book, on) => book.changeTag(on.unsorted, tag: '98', colour: 'blue', reason: 'Lost'),
   ),
+  'put a detail right': (Act.changeHerd, (book, on) => book.fixDetail(on.unsorted, Detail.kind, 'heifer')),
+  'take back later': (Act.recordWork, (book, on) => book.takeBackLater(on.treated, reason: 'Did not happen')),
   'rename the farm': (Act.changeHerd, (book, on) => book.renameFarm('Play farm')),
   'remove a product': (Act.changeHerd, (book, on) => book.removeProduct(on.product)),
   'change a profile': (Act.changePeople, (book, on) => book.changeProfile(on.ben, Profile.worker)),

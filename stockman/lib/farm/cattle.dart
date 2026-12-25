@@ -271,7 +271,7 @@ extension CattleActions on FarmBook {
   });
 
   /// A breed can only be added where nobody knew it yet.
-  Future<void> addBreed(String animal, Breed breed) => save(Act.changeHerd, (farm) {
+  Future<Record> addBreed(String animal, Breed breed) => save(Act.changeHerd, (farm) {
     if (!farm.has(animal)) throw FarmProblem.gone;
     final known = farm.animal(animal)!.breed;
     if (known != null && !known.isNotSure) throw FarmProblem.breedKnown;

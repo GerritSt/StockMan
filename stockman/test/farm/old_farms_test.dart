@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/attention.dart';
 import 'package:stockman/farm/breed.dart';
 import 'package:stockman/farm/cattle.dart';
+import 'package:stockman/farm/details.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
 import 'package:stockman/farm/in_and_out.dart';
@@ -23,6 +24,7 @@ import 'package:stockman/farm/record.dart';
 import 'package:stockman/farm/sessions.dart';
 import 'package:stockman/farm/treatment.dart';
 import 'package:stockman/farm/undo.dart';
+import 'package:stockman/farm/vet_visit.dart';
 import 'package:stockman/farm/whole_group.dart';
 import 'package:stockman/storage/farm_files.dart';
 
@@ -31,8 +33,8 @@ import '../stand_ins.dart';
 /// Farms as older versions of the app saved them. Every version that someone got has one file in
 /// `test/old_farms/`, with each kind of record that it could write. Such a file is never changed again.
 ///
-/// Until version 2 is given to someone, its file may be made anew:
-/// `STOCKMAN_OLD_FARM=v2 flutter test test/farm/old_farms_test.dart`
+/// Until version 3 is given to someone, its file may be made anew:
+/// `STOCKMAN_OLD_FARM=v3 flutter test test/farm/old_farms_test.dart`
 void main() {
   const weigh = Weigh(), vaccinate = Vaccinate();
   final folder = Directory('test/old_farms');
@@ -41,7 +43,7 @@ void main() {
   if (making != null) {
     test('make $making', () async {
       final store = MemoryStore();
-      await (making == 'v1' ? _everythingOnce : _otherJobsOnce)(store);
+      await const {'v1': _everythingOnce, 'v2': _otherJobsOnce, 'v3': _putRightOnce}[making]!(store);
       final lines = [for (final record in store.own) '${jsonEncode(record.toLine())}\n'];
       File('${folder.path}/$making.jsonl').writeAsStringSync(lines.join());
     });
@@ -135,6 +137,24 @@ void main() {
     expect(farm.records.map((record) => record.kind).toSet(), containsAll(_newInVersion2));
   });
 
+  test('version 3 says what it said when it was made', () async {
+    final farm = (await open(File('${folder.path}/v3.jsonl'))).farm;
+    Animal tagged(String tag) => farm.cattle.singleWhere((animal) => animal.tag == tag);
+    final cow = tagged('0017'), heifer = tagged('17');
+
+    expect(
+      [for (final detail in Detail.values) farm.detail(cow.id, detail)],
+      ['heifer', Breed.pure('Angus').toData(), '2021-09', tagged('18').id, tagged('204').id, 'white'],
+    );
+    expect((cow.noSlaughterUntil, heifer.noSlaughterUntil), (null, const Day('2027-01-18')));
+    final moved = farm.records.singleWhere((record) => farm.movedFrom(record) != null);
+    expect((moved.about.first, farm.movedFrom(moved)!.animal), (heifer.id, cow.id));
+    expect(farm.latest(farm.movedFrom(moved)!.first).reason, wrongAnimal);
+    expect(tagged('18').noSlaughterUntil, const Day('2027-01-11'), reason: 'taken back, and put back');
+    expect(farm.vetVisits.single.cattle, 1);
+    expect(farm.records.map((record) => record.kind).toSet(), containsAll(_newInVersion3));
+  });
+
   test('every kind of record of this version is in the newest files', () async {
     final store = MemoryStore();
     await _everythingOnce(store);
@@ -142,6 +162,9 @@ void main() {
     final other = MemoryStore();
     await _otherJobsOnce(other);
     expect(other.own.map((record) => record.kind).toSet(), containsAll(_newInVersion2));
+    final latest = MemoryStore();
+    await _putRightOnce(latest);
+    expect(latest.own.map((record) => record.kind).toSet(), containsAll(_newInVersion3));
   });
 }
 
@@ -161,6 +184,36 @@ const _newInVersion2 = {
   'check-answered', 'missing', 'found', 'reminder-set', 'attention-done', 'died', 'returned', 'sold', //
   'bought', 'born', 'dipped', 'counted',
 };
+
+/// Version 3 brought the vet's visit, and what puts an animal and its history right.
+const _newInVersion3 = {'vet-visited', 'vet-report-added', 'details-fixed', 'products-kept'};
+
+/// A small farm where everything was put right at least once.
+Future<void> _putRightOnce(MemoryStore store) async {
+  final book = await smallFarm(store);
+  String idOf(String tag) => book.farm.cattle.singleWhere((animal) => animal.tag == tag).id;
+  final cow = idOf('0017'), other = idOf('18');
+  await book.fixDetail(cow, Detail.kind, 'heifer');
+  await book.fixDetail(cow, Detail.breed, Breed.pure('Angus').toData());
+  await book.fixDetail(cow, Detail.born, '2021-09');
+  await book.fixDetail(cow, Detail.mother, other);
+  await book.fixDetail(cow, Detail.father, idOf('204'));
+  await book.fixDetail(cow, Detail.colour, 'white');
+
+  final wrong = await book.treat(cow, problem: 'Lame', medicine: 'Sample LA', given: 9000, noSlaughter: 14);
+  await book.moveTreatment(wrong, to: idOf('17'));
+  final right = await book.treat(other, problem: 'Eye', medicine: 'Drops', given: 1000, noSlaughter: 7);
+  await book.takeBackLater(right, reason: 'Did not happen');
+  await book.putBack(right);
+
+  final visit = await book.saveVisit(
+    vet: 'Dr Sample',
+    done: {VetWork.advice},
+    cattle: [cow],
+    report: VetReport.later,
+  );
+  await book.addReport(visit.id, null);
+}
 
 /// A small farm where every action of the other jobs was done at least once.
 Future<void> _otherJobsOnce(MemoryStore store) async {

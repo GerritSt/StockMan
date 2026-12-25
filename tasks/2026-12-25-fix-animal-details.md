@@ -1,12 +1,15 @@
 ---
 title: Fix an animal's details
-status: todo
+status: done
 phase: Build
 who: Claude, designed with Gerrit
 estimate: 5
 created: 2026-12-25
+done: 2026-12-25
 from: Gerrit asked on 25 December 2026 for "fixing details"
 ---
+
+**Built on 25 December 2026.** What it does and how it was tested stands in [the build log](../docs/build-log/fix-an-animal.md).
 
 **Settled** in [design round 21](../docs/design/mockups/2026-12-25-animal-card-settled/README.md). The plan stands in [the simple features](../docs/plans/stages/2-field-mvp/simple-features.md#fix-an-animals-details).
 

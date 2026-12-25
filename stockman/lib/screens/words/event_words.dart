@@ -1,11 +1,14 @@
 import '../../farm/attention.dart';
 import '../../farm/cattle.dart';
+import '../../farm/details.dart';
 import '../../farm/farm.dart';
 import '../../farm/in_and_out.dart';
 import '../../farm/record.dart';
+import '../../farm/undo.dart';
 import 'animal_words.dart';
 import 'count_words.dart';
 import 'day_words.dart';
+import 'detail_words.dart';
 import 'group_words.dart';
 import 'job_words.dart';
 import 'vet_words.dart';
@@ -36,6 +39,7 @@ import 'vet_words.dart';
         data['name'] == null ? 'No medicine' : '${mlWords(data['given']! as int)} ${data['name']}',
         ?until,
         if (to(What.check) case final Data check) 'Check again ${_inside(day(check['on']))}',
+        if (farm.movedFrom(record) case final from?) 'First put on ${_tag(farm, from.animal)} by mistake',
       ],
     ),
     'check-answered' => (
@@ -62,6 +66,7 @@ import 'vet_words.dart';
       'missing' => ('${who}still missing', const ['No more reminders']),
       _ => ('${who}stays without a tag', const <String>[]),
     },
+    'details-fixed' => _fixed(farm, data, here: here, who: who),
     'died' => (
       '${who}died',
       ['${causeWords('${data['cause']}')}${data['note'] == null ? '' : ', ${data['note']}'}'],
@@ -99,8 +104,24 @@ const _ofTheVet = {'vet-visited', 'vet-report-added'};
 
 const _kinds = {
   'treated', 'check-answered', 'missing', 'found', 'reminder-set', 'attention-done', 'died', 'sold', //
-  'returned', 'bought', 'born', 'dipped', 'counted',
+  'returned', 'bought', 'born', 'dipped', 'counted', 'details-fixed',
 };
+
+(String, List<String>) _fixed(Farm farm, Data data, {required bool here, required String who}) {
+  final detail = Detail.values.asNameMap()[data['detail']];
+  // A newer app can put more details right than this one knows.
+  if (detail == null) return (here ? 'details corrected' : '${who}corrected', const []);
+  if (data['was'] == null) {
+    return (
+      '$who${here ? detailTitle(detail) : detailTitle(detail).toLowerCase()} added',
+      [detailWords(farm, detail, data['now']) ?? ''],
+    );
+  }
+  return (
+    here ? 'details corrected' : '${who}corrected',
+    [fixedWords(farm, detail, data['was'], data['now'])],
+  );
+}
 
 (String, List<String>) _birth(Farm farm, Record record, String? animal) {
   final calves = (record.data['calves']! as List).cast<Data>(), mother = record.about.first;
