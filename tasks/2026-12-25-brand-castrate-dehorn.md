@@ -8,7 +8,7 @@ created: 2026-12-25
 from: Gerrit asked on 25 December 2026 for "branding"
 ---
 
-**Waits for Gerrit's pick** in design round B, and for his choice between all three jobs or only branding. The plan stands in [the simple features](../docs/plans/stages/2-field-mvp/simple-features.md#brand-castrate-and-dehorn). Don't build it before.
+**Waits for Gerrit's pick** in [design round 22](../docs/design/mockups/2026-12-25-calves/README.md), and for his choice between all three jobs or only branding. The plan stands in [the simple features](../docs/plans/stages/2-field-mvp/simple-features.md#brand-castrate-and-dehorn). Don't build it before.
 
 **Build.** One file for each job in `farm/jobs/`, like Ear tags, with one tap for each animal. Brand asks the mark, up to three letters or symbols, and brand or tattoo, once at the start of the session, and remembers the last one. Castrate is only for bulls and male calves. A bull becomes a steer.
 

@@ -8,7 +8,7 @@ created: 2026-12-25
 from: Gerrit asked on 25 December 2026 for "weaning"
 ---
 
-**Waits for Gerrit's pick** in design round B. The plan stands in [the simple features](../docs/plans/stages/2-field-mvp/simple-features.md#wean). Don't build it before.
+**Waits for Gerrit's pick** in [design round 22](../docs/design/mockups/2026-12-25-calves/README.md). The plan stands in [the simple features](../docs/plans/stages/2-field-mvp/simple-features.md#wean). Don't build it before.
 
 **Build.** **Wean** on the Work page: choose a group, untick the calves that stay, pick the group they go to, type weights if there are any, and save them in one go. A calf becomes a heifer, a bull or a steer. One record, `weaned`, for all of them, with each weight in whole grams. It shows on each calf and on its mother.
 

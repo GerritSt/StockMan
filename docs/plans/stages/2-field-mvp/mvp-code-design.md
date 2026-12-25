@@ -148,6 +148,15 @@ On 24 December 2026 at 23:51 in South Africa, after trying the app, Gerrit wrote
 
 **Small fixes of 25 December 2026.** An inspection that says Check again sets `check` for the next day. The first calf sets `kind` of the mother to cow, in the record of the birth. A dose that arrives after a sale and reaches past it, `farm.soldTooEarly`, is told to everyone until they tap OK. No new word was needed.
 
+**Putting right what was recorded, 25 December 2026.** No new word was needed for this either.
+
+| Kind of record | What it holds |
+| --- | --- |
+| `details-fixed` | One detail of one animal: which, what it was and what it is now. A whole birth date goes in `born`. A year or a month stands with the farmer's own words from a list, so older versions still read `born` as a day. |
+| A correction with a reason and nothing else | Takes an entry back later. With its old data and changes it counts again. |
+| `treated` with `movedFrom` and `moved` | A treatment on the right animal. It is saved together with taking back the first one, so the slaughter date never stands on both or on neither. |
+| `products-kept` | A medicine that came with an entry that is taken back, and that something else uses |
+
 **The files** get the same columns. With more than four jobs, Word and print lie on their side.
 
 **What this version leaves out:** the vet's visit page, photos, places to inject, and sorting by more than one heading.
