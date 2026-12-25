@@ -195,16 +195,23 @@ All three make exceptions for misuse and the law. **Never use Google's free serv
 
 ## Try it before building
 
-**30 photos to read and 5 to sort, with known answers. No app and no real farm.** Not started. It waits for Gerrit's yes.
+**30 photos to read and 5 to sort, with known answers. No app and no real farm.** On 25 December 2026 Gerrit said yes to preparing it. **The photos, the answers and the scoring are ready, and no photo has gone to an AI yet.** They are in Gerrit's Claude files as `stockman-photo-trial` and not in this repository.
+
+- **The handwriting is made by a computer,** in ten styles, Afrikaans and English. Real handwriting is messier. A model that fails here is out, and one that passes must then read the same pages copied by hand by at least four people. Sheets to copy from are ready.
+- **The labels are drawn too.** Three real bottles come on top when somebody has them.
+- **The scoring was tried with a pretend AI** that gives planted mistakes. It found every one, and says which of them StockMan's own checks would not notice.
+- **Running it takes** one account at [OpenRouter](https://openrouter.ai/docs/faq), which reaches all four models, and $5 of credit with a card fee of at least $0.80. Only Gerrit can open and pay for that. The first round should cost $3 to $6.50, worked out and not measured. The script stops at $4.50.
+
+The plan was:
 
 | Photos | What |
 | --- | --- |
-| 10 | Medicine labels from the co-op's shelf or the makers' own pictures, some small, round or wet |
+| 10 | Medicine labels of invented products, some small, round, dark or wet |
 | 10 | Lists printed from StockMan with invented cattle, weights written in by hand |
 | 5 | Notebook pages, Afrikaans and English |
 | 5 | Herd lists on paper, with 0017 and 17, a crossed out row and a smudge |
 
-Add 5 photos that belong nowhere, such as a gate or an empty page, to test the sorting. At least four people write, with an ordinary pen. Take the photos with an ordinary phone, some in bad light. Read each photo twice with four models: GPT-6.1 Terra, Gemini 3.1 Flash-Lite, Claude Haiku 5.5 and Claude Sonnet 5.6. At the prices above that costs under R100, but a company may ask for a bigger deposit. Then let someone who did not write the page correct the drafts, and time it against typing.
+Add 5 photos that belong nowhere, such as a gate or an empty page, to test the sorting. At least four people write, with an ordinary pen. Take the photos with an ordinary phone, some in bad light. Read each photo twice with four models: GPT-6.1 Terra, Gemini 3.1 Flash-Lite, Claude Haiku 5.5 and Claude Sonnet 5.6. Then let someone who did not write the page correct the drafts, and time it against typing.
 
 | Result | Then |
 | --- | --- |

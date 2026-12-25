@@ -10,4 +10,4 @@ from: Gerrit asked on 25 December 2026 for a general helper where a farmer gives
 
 Find which AI can read these photos, what it costs, where it may not be trusted and how it fits the app. The [findings](../docs/research/photo-help.md) are a proposal. No app code or release check changes. The same day Gerrit gave a direction: one general place for photos, AI in the background and not as a selling point, a chat helper and contact with a vet later. It is in the findings and on the [Beta page](../docs/plans/stages/3-beta/beta.md#photos-that-do-the-typing).
 
-Next, if Gerrit wants it: 30 invented photos with known answers, read by four models and compared with typing.
+On his yes the trial is prepared: 35 invented photos with known answers, and the scoring. Next, when he has opened an account: four models read them, and a person corrects the drafts against typing.
