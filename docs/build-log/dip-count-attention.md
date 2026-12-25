@@ -44,7 +44,7 @@ Two small parts are shared by several pages, in `stockman/lib/screens/look/`: `s
 
 ## How it was tested
 
-All 848 tests that run on the computer passed. One more needs a local copy of the online service and was left out. The tests for this part check, among other things:
+All 849 tests that run on the computer passed. One more needs a local copy of the online service and was left out. The tests for this part check, among other things:
 
 - A dip of two groups without one animal. That animal keeps its own slaughter date, and a dip never makes a date earlier.
 - A short count, one animal too many, and a missing animal that came back.
