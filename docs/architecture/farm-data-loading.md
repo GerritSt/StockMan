@@ -118,7 +118,7 @@ flowchart LR
 
 ### Phase 2 · Before other testers
 
-- Old weights, in dated columns or one row per weighing.
+- Old weights, in dated columns or one row per weighing. Gerrit asked for this part on 25 December 2026, and its [plan](../plans/stages/2-field-mvp/old-weights.md) waits for him.
 - One real export from each program the testers use, with a ready-made plan for it.
 - A changed file. The app shows what differs and asks before changing an animal.
 - Open a file in StockMan straight from WhatsApp or email.
