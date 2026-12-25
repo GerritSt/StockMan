@@ -260,7 +260,40 @@ def after_closing():
     see('100 cattle', scroll=False)
 
 
-if what == 'day':
+def look(name):
+    picture(name)
+    print('---', name, *[(one[0][:40], *one[1:]) for one in screen()][:12], sep='\n', flush=True)
+
+
+def birth_slowly():
+    tap('Birth')
+    look('birth-1-page')
+    tap('Choose the mother', first=True)
+    time.sleep(2)
+    look('birth-2-list')
+    x, y = next(one[1:3] for one in screen() if one[3])
+    touch(x, y)
+    time.sleep(2)
+    look('birth-3-field-tapped')
+    adb('shell', 'input', 'text', '0008')
+    time.sleep(2)
+    look('birth-4-typed')
+    adb('shell', 'input', 'keyevent', 'KEYCODE_BACK')
+    time.sleep(2)
+    look('birth-5-keyboard-away')
+    tap('0008')
+    look('birth-6-mother')
+    tap('Heifer')
+    write('C-20', above='Tag colour')
+    look('birth-7-calf')
+    tap('Save heifer calf for 0008')
+
+
+if what == 'birth':
+    adb('shell', 'pm', 'clear', APP)
+    new_account()
+    job('birth', birth_slowly)
+elif what == 'day':
     adb('shell', 'pm', 'clear', APP)
     new_account()
     to_work()
