@@ -1,7 +1,8 @@
-STOPPED 1-choose: "Stand-in for Google" is not there. There is: ['Chrome notifications make things easier', 'You’ll be able to easily manage media controls, Incognito sessions, downloads and more', 'No thanks', 'Continue']
-STOPPED 2-again-without-signal: signed out
-STOPPED 3-back-without-choosing: "Stand-in for Google" is not there. There is: ['StockMan', 'Your herd, on your phone.', 'This needs signal. Try again.', 'Continue with Google', 'Create an account', 'Sign in']
-STOPPED 4-cancel: "Cancel choosing" is not there. There is: ['StockMan', 'Your herd, on your phone.', 'This needs signal. Try again.', 'Continue with Google', 'Create an account', 'Sign in']
-STOPPED 5-try-again: "Choose Dora" is not there. There is: ['StockMan', 'Your herd, on your phone.', 'This needs signal. Try again.', 'Continue with Google', 'Create an account', 'Sign in']
-STOPPED 6-app-closed-by-the-phone: "Stand-in for Google" is not there. There is: ['StockMan', 'Your herd, on your phone.', 'This needs signal. Try again.', 'Continue with Google', 'Create an account', 'Sign in']
+STOPPED 1-choose: "Welcome, Dora" is not there. There is: ['Are you on a farm already?', 'StockMan could not look for your farms.', 'This needs signal. Try again.', 'Try again', 'Go on without']
+WORKED  2-again-without-signal   (StockMan pages open in Android: 1)
+WORKED  3-back-without-choosing   (StockMan pages open in Android: 1)
+WORKED  4-cancel   (StockMan pages open in Android: 1)
+STOPPED 5-try-again: "Welcome, Dora" is not there. There is: ['Are you on a farm already?', 'StockMan could not look for your farms.', 'This needs signal. Try again.', 'Try again', 'Go on without']
+        process b'9317' then b''
+STOPPED 6-app-closed-by-the-phone: "Welcome, Dora" is not there. There is: ['Are you on a farm already?', 'StockMan could not look for your farms.', 'This needs signal. Try again.', 'Try again', 'Go on without']
 WORKED  7-no-signal   (StockMan pages open in Android: 1)
