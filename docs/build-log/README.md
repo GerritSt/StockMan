@@ -49,6 +49,7 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | --- | --- | --- |
 | [Your account](account-page.md) | Your name, email and password fold open on the profile, and there you sign out. | 2026-12-25 |
 | [Add cattle by tag, and sort them](add-by-tag.md) | Type tag after tag and each one is an animal at once, with the breed in eight parts. Cattle without a group can be typed or ticked into one. | 2026-12-24 |
+| [One familiar feel](one-familiar-feel.md) | The older screens now look and work like the newer ones, moving a group can be undone, and the last day without slaughter can't be misread. | 2026-12-25 |
 | [One farm day with all seventeen jobs](all-jobs-day.md) | Every common job works on one day, after the app is closed, and between two phones without signal. | 2026-12-25 |
 | [Other jobs on the card of an animal](animal-jobs.md) | Open an animal anywhere and record a treatment, a new tag, missing, a death or a reminder. Each can be undone. | 2026-12-25 |
 | [The app for Ignus](app-for-ignus.md) | All pieces are together. A test does a whole small day in the app, on one phone and on two, and opens every page. | 2026-12-24 |

@@ -19,7 +19,7 @@ updated: 2026-12-25
 | 25 to 27 December | The small gaps without a design are closed. Drawings for A, then B, then C. |
 | Until Wednesday 30 December | Gerrit picks. What is not picked by then follows after 4 January. |
 | Friday 1 January, evening | Building stops. A new fixed copy is made and tested by a chat that built none of it. |
-| Saturday 2 January | The walk with two phones. It got [seven steps more](test-on-2-january.md#the-simple-features). |
+| Saturday 2 January | The walk with two phones. It got [ten steps more](test-on-2-january.md#the-simple-features). |
 | Sunday 3 January | Repairs only |
 
 The copy `mvp.6` stays as it is. Ignus gets that one if something new fails.

@@ -46,7 +46,7 @@ Gerrit went through all of it on 25 December 2026.
 
 What comes of it:
 
-- **1 to 9 are being built** in one go, with the last day without slaughter first.
+- **1 to 9 [are built](../../../build-log/one-familiar-feel.md),** with the last day without slaughter first, and so is the smaller plus.
 - **10 stays as it is.** Rows, headings, letters and words keep their small differences.
 - **The floating button** needs no versions, because he said what it should be: a small button with only the plus. It keeps its name for a screen reader.
 - **Picking groups** gets a plan and three versions after the phone test on 2 January.

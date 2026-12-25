@@ -36,7 +36,7 @@ Call this phone **A**. Write down its name and its Android version.
 | 2 | Tap **Continue with Google** and choose your account, then **Try a sample farm**. The button shows only after the [Google steps](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/supabase/README.md#let-people-sign-in-with-google). Without them, tap **Create an account**. | You come back in StockMan with your own name. 100 invented cattle and 6 groups. | F10 |
 | 3 | Search for **17**, then for **0017**. | 17 is an Angus heifer and 0017 a Bonsmara cow. Each has its own card. | F2 |
 | 4 | Open Group 1 on the Farm page and move it to another camp. Then give it another name. | It takes its 11 cattle along. The card of 0017 still says where it stood before. | F3 |
-| 5 | On Herd, tap **Add cattle**, then **Type the tags** (not in `mvp.2`), and type ten tags of your own. Also try 17 again, and 017. | Ten new cattle. 17 is refused, and 017 warns that 17 and 0017 are there too. | F4 |
+| 5 | On Herd, tap the **+** (**Add cattle** in older copies), then **Type the tags** (not in `mvp.2`), and type ten tags of your own. Also try 17 again, and 017. | Ten new cattle. 17 is refused, and 017 warns that 17 and 0017 are there too. | F4 |
 | 6 | Put those ten in Group 2. | The ones without a group go down by ten. | F4 |
 | 7 | Start a session with the renamed group, **Weigh** and **Vaccinate**, with **Sample Vaccine**. | It says how many cattle before you start. | F5 |
 | 8 | Weigh 0017 at **348.5**. Tap Save twice, as fast as you can. | The button said **Save 348.5 kg for 0017**. One weight is saved, and no dose. | F5 |
@@ -78,7 +78,7 @@ Not for `mvp.2`. **Do steps 25 to 35 on phone A straight after step 3,** before 
 | 27 | Give 0042 the dewormer and the vaccine. Open 44, a steer. | Each dose asks on its own. 44 is not asked about pregnancy. | F16 |
 | 28 | Finish the session, and make the Excel, the Word file and the print. | All three show the choices. The page lies on its side. | F16 |
 | 29 | On Work, tap 0203 under Needs attention and answer the check. | It goes off the list. | F17 |
-| 30 | Open 0017 and tap **Treat**. Choose Lame and Sample LA, and type **60** ml. | The app asks to type it again. Clear the 60, tap **Use 6.5 ml**, and save. The card shows until when 0017 can't be slaughtered. | F17 |
+| 30 | Open 0017 and tap **Treat**. Choose Lame and Sample LA, and type **60** ml. | The app asks to type it again. Clear the 60, tap **Use 6.5 ml**, and save. The card shows the last day that 0017 can't be slaughtered, as **up to and including** that day. | F17 |
 | 31 | Give 0014 a new tag, 140. Mark 0104 as missing. Record that 0034 died, and tap **Undo** straight after it. | 140 has the whole history of 0014. 0104 stands under Needs attention. 0034 is back. | F17 |
 | 32 | On Work, tap **Birth**, for 0301. Then **Buy cattle**, two heifers. | The calf is in Group 6 and its card says who the mother is. The herd has three more. | F18 |
 | 33 | Tap **Sell cattle**. Choose 0017 and an abattoir. Then go back without saving. | It warns about the slaughter date, and 0017 can't be sold without a tick. | F18 |
@@ -92,16 +92,16 @@ Only for `mvp.7`. **Do steps 37 to 39 on phone A straight after step 35,** still
 
 | | Do this | This must happen |
 | --- | --- | --- |
-| 37 | On Herd, tap **Add cattle**, **From an Excel list**, and choose the file. It asks what **Gedip** is. Tap **Give it my own name**, then **Use this name**. Tap **The columns are right** and load. | The button says **Load 6 cattle**. 0017 stays out, because it is in the herd already. The herd has six more. |
-| 38 | On Work, tap **2 questions about your file**. 0706 is two different animals. The row without a tag stays out. Then go to **Add cattle**, **From an Excel list**, and tap **Take it back**. | The herd first has eight more. After taking it back it is as it was before step 37. |
-| 39 | On Work, tap **Vet's visit**. Type a name for the vet and choose **Sick animal**. Choose 0042 and 44, **Sample LA** and **Comes later**, and save. | It asks **Medicine given to 2 cattle?** and saves only after your yes. Both cards show until when there is no slaughter. The report waits under Needs attention. |
+| 37 | On Herd, tap the **+**, **From an Excel list**, and choose the file. It asks what **Gedip** is. Tap **Give it my own name**, then **Use this name**. Tap **The columns are right** and load. | The button says **Load 6 cattle**. 0017 stays out, because it is in the herd already. The herd has six more. |
+| 38 | On Work, tap **2 questions about your file**. 0706 is two different animals. The row without a tag stays out. Then on Herd tap the **+**, **From an Excel list**, and tap **Take it back**. | The herd first has eight more. After taking it back it is as it was before step 37. |
+| 39 | On Work, tap **Vet's visit**. Type a name for the vet and choose **Sick animal**. Choose 0042 and 44, **Sample LA** and **Comes later**, and save. | It asks **Medicine given to 2 cattle?** and saves only after your yes. Both cards say **No slaughter up to and including** a day. The report waits under Needs attention. |
 | 40 | Both phones have signal. On B, tap that report and take a photo of a page with small writing. On A, open the card of 0042 and tap **Report**. | You can read the page on both phones, and it no longer waits on either. |
 
 ## The simple features
 
-Only for the copy that is made on the evening of 1 January, because `mvp.7` doesn't have them. A computer walks steps 41 to 46 in every test of the app.
+Only for the copy that is made on the evening of 1 January, because `mvp.7` doesn't have them. A computer walks steps 41 to 46 in every test of the app, and has a test for each thing in 48 to 50.
 
-**Do steps 41 to 45 on phone A straight after step 39,** before anything else changes the sample farm. Do steps 46 and 47 on phone B after step 23.
+**Do steps 41 to 45 on phone A straight after step 39,** before anything else changes the sample farm. Do steps 48 to 50 on phone A straight after step 45. Do steps 46 and 47 on phone B after step 23.
 
 | | Do this | This must happen |
 | --- | --- | --- |
@@ -112,6 +112,9 @@ Only for the copy that is made on the evening of 1 January, because `mvp.7` does
 | 45 | Tap **Change the columns**. Leave out **Tag colour** and call **Kind** something else. Leave out the sheet **Weights**. Close the app, open the file again and send it. | The file is still the way you left it, on the phone and in Excel. **Put all back** gives the whole file. |
 | 46 | On B, tap your name on the profile, then **Change** beside Password. First type a wrong old password, then the right one. | First it says that the old password is wrong. Then it is changed, and the farm stays open. After signing out, only the new password works. |
 | 47 | On B, look for **Take my records out** on the profile. | It is not there, because only a farmer may do that. |
+| 48 | On A, open Group 4 and tap **Move**. Choose another camp and let one animal stay behind. Save, then tap **Undo** at the bottom. | It says where the group went. After Undo the group, its camp and that animal are as before. |
+| 49 | Tap **Move** again, choose a camp and go back with the arrow of the phone. | It asks **The move is not saved** before it closes. |
+| 50 | On the herd list, tap the **+** with your thumb, also with a glove or dirty hands. Then set the letters of the phone to large and open **Sell cattle**, **Dip** and **Move a group**. | The plus is easy to hit. Every title is whole, and **Choose** or **Change** stands beside what was chosen. |
 
 **Two things that are meant to be so.** One person who signs in on two phones counts as one, so both phones can record in the same session. And a phone that is switched off can't give its session up, so the other one waits.
 
