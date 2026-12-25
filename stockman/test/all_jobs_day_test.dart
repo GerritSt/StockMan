@@ -5,7 +5,6 @@ import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm.dart';
 import 'package:stockman/farm/groups.dart';
 import 'package:stockman/farm/jobs/all_jobs.dart';
-import 'package:stockman/farm/record.dart';
 import 'package:stockman/farm/sessions.dart';
 import 'package:stockman/screens/look/form_rows.dart';
 
@@ -175,7 +174,10 @@ void main() {
       await tapOn(tester, 'Save heifer calf for 0008');
       await afterUndo(tester);
       await tapOn(tester, 'Buy cattle');
-      await fill(tester, 'Tag', '0450');
+      final tag = find.widgetWithText(TextField, 'Tag number');
+      await tester.ensureVisible(tag);
+      await tester.enterText(tag, '0450');
+      await tester.pumpAndSettle();
       await tapOn(tester, 'Heifer');
       await tapOn(tester, find.widgetWithText(OutlinedButton, 'Add'));
       await fill(tester, 'Bought from', 'Sample Stud');
@@ -185,7 +187,7 @@ void main() {
       await afterUndo(tester);
       await tapOn(tester, 'Sell cattle');
       await tapOn(tester, '0011');
-      await tapOn(tester, 'Use 0011');
+      await tapOn(tester, 'Use 1 animal');
       await tapOn(tester, 'Farmer');
       await fill(tester, 'Name', 'Sample Farmer');
       await tapOn(tester, 'Sell 0011');
@@ -216,7 +218,7 @@ void main() {
         expect(did(tag).where((one) => one == kind), hasLength(1), reason: '$tag $kind');
       }
       final three = now.groups.singleWhere((group) => group.name == '3');
-      expect((now.campName(three.camp), now.countOf(three.id)), ('House', isNull));
+      expect((now.campName(three.camp), now.countOf(three.id)), ('House', null));
       expect(now.records.where((record) => record.kind == 'counted'), hasLength(1));
       // 100, with a calf and a heifer more, and one sold and one dead.
       expect(now.cattle, hasLength(100));
