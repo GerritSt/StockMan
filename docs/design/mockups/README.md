@@ -39,6 +39,7 @@ For a new screen or flow Gerrit tries working versions with the same features an
 | [25 December 2026, round 25](2026-12-25-control-of-the-file/README.md) | Three ways to leave out, move and rename the columns and sheets of that file | Two parts: a list with In the file and Left out. Only a heading can be renamed, and the file always has separate sheets |
 | [25 December 2026, farmers' Afrikaans](2026-12-25-farmers-afrikaans/README.md) | The words for the app in Afrikaans, and three screens beside the English | Waiting for his review |
 | [25 December 2026, round 26](2026-12-25-one-familiar-feel/README.md) | Ten differences between the older and the newer screens, each with now and after, and two larger ideas for later | Nine fixes, and a smaller plus button on the herd list. The tidying stays out, because small irregularities feel more natural |
+| [25 December 2026, round 27](2026-12-25-old-weights/README.md) | Three ways to bring old weights in with the cattle list | Waiting for his review |
 
 ## Save a design and its feedback
 

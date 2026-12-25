@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StockMan old weights</title>
+<meta name="claude:search" content="Three working versions of one step in a cattle record app: loading old weights from a farmer's Excel list, with days that are not clear, odd weights and a tag that is not in the herd. A clickable phone prototype with an invented farm.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141713);--ink:light-dark(#1d2414,#f1f3ee);--soft:light-dark(#5d6650,#aab1a3);--line:light-dark(#d7ded0,#3b4137);--on:light-dark(#354422,#c5dba4);--onink:light-dark(#fff,#1a2210);
+--main:#354422;--text:#1d2414;--quiet:#5d6650;--rule:#d7ded0;--edge:#aeb9a0;--tint:#eef2e7;--pick:#f0f5e6;--warn:#8a4b00;--wtint:#fbf0dd;--red:#cf8f80;--ink2:#1f4e8c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Roboto,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+h1,h2,h3,p{margin:0}:focus-visible{outline:3px solid #2f7df6;outline-offset:-2px}[hidden]{display:none!important}
+/* around the phone */
+.bar{display:flex;gap:6px;padding:8px 10px;align-items:center;position:sticky;top:0;z-index:20;background:var(--bg)}
+.vers{display:grid;grid-template-columns:repeat(3,1fr);flex:1;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vers button{min-height:46px;font-weight:500;font-size:15px}.vers button+button{border-left:1px solid var(--line)}
+[aria-pressed=true]{background:var(--on);color:var(--onink)}
+.jobsb{min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:12px;font-weight:500;white-space:nowrap}
+#ph{height:calc(100svh - 64px);min-height:540px;width:100%;position:relative;overflow:hidden;background:#fff;color:var(--text);color-scheme:light;user-select:none;-webkit-user-select:none}
+.side{padding:20px 18px 40px;max-width:640px}
+.side h1{font-size:30px;line-height:1.08;margin-bottom:10px}.side h2{font-size:21px;margin:28px 0 10px}.side p+p{margin-top:8px}
+#todo{list-style:none;margin:14px 0 0;padding:0}#todo li{display:grid;grid-template-columns:30px 1fr;padding:8px 0;border-top:1px solid var(--line)}
+#todo li:before{content:"";width:18px;height:18px;border:2px solid var(--soft);border-radius:50%;margin-top:2px}#todo li.ok:before{background:var(--on);border-color:var(--on)}#todo li.ok{color:var(--soft)}
+.soft{color:var(--soft);font-size:14.5px}.lnk{text-decoration:underline;min-height:44px;font-weight:500}
+.q{margin-top:18px}.q p{font-weight:500;margin-bottom:8px}.q div{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.q button,.act{min-height:46px;border:1px solid var(--line);border-radius:10px;font-weight:500}
+textarea{width:100%;min-height:92px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:none;font-size:16px}.act{padding:0 16px;margin:10px 8px 0 0}
+@media(min-width:760px){.wrap{display:grid;grid-template-columns:412px minmax(0,1fr);gap:0 48px;max-width:1080px;margin:auto;padding:14px 20px}.left{position:sticky;top:14px;align-self:start}#ph{height:min(780px,calc(100svh - 92px));border:1px solid var(--line);border-radius:28px}.jobsb{display:none}.bar{padding:0 0 10px;position:static}}
+/* the phone */
+#ph .hd{height:58px;display:flex;align-items:center;gap:6px;padding:0 8px 0 18px;color:var(--main);font-weight:700;font-size:25px}#ph .hd span{flex:1}
+#ph .scr{position:absolute;inset:58px 0 0;overflow-y:auto;overscroll-behavior:contain}
+.heads,.row{display:grid;grid-template-columns:78px 1fr 1fr 66px;align-items:center;text-align:center;border-bottom:1px solid var(--rule);width:100%}
+.heads{min-height:40px;border-top:3px double var(--main);font-size:14.5px;color:var(--quiet);font-weight:500}.row{min-height:60px;position:relative}
+.row:after,.heads:after{content:"";position:absolute;left:78px;top:0;bottom:0;border-left:1px solid var(--red)}.heads{position:relative}
+.row svg{margin:auto}.row b,.row small{display:block}.row b{font-weight:500}.row small{color:var(--quiet);font-size:14px}
+small.warn,.warn{color:var(--warn)!important}
+.veil{position:absolute;inset:0;background:#1d241466;animation:fade .18s}.pop{position:absolute;left:8px;right:8px;top:12px;max-height:calc(100% - 24px);background:#fff;border-radius:16px;border:2px solid var(--main);display:flex;flex-direction:column;overflow:hidden;animation:up .2s ease-out}
+.pop .in{overflow-y:auto;overscroll-behavior:contain;flex:1}
+@keyframes up{from{transform:translateY(16px);opacity:0}}@keyframes fade{from{opacity:0}}@keyframes sheet{from{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.top{display:flex;gap:12px;align-items:center;padding:12px 6px 12px 14px;border-bottom:1px solid var(--rule)}.top>div{flex:1}.top b{font-size:19px;line-height:1.2;display:block}.top small{font-size:14.5px;color:var(--quiet);display:block}
+.x{width:46px;height:46px;display:grid;place-items:center;flex:none;font-size:0}.face{width:58px;height:58px;border-radius:12px;background:var(--p1) center/cover;flex:none}
+.note{background:var(--wtint);color:var(--warn);font-weight:500;padding:10px 14px;border-bottom:1px solid var(--rule)}.good{background:var(--tint);color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border-bottom:1px solid var(--rule)}.grid button{min-height:64px;border:1px solid var(--edge);border-radius:12px;font-weight:500;font-size:15px;line-height:1.15;display:grid;place-content:center;justify-items:center;gap:4px}.grid.low button{min-height:48px}
+.pop .in{padding-bottom:0}.grid .cor{background:var(--tint);border-color:var(--main)}
+#settled{flex:1;font-size:18px;padding-left:6px}
+.sech{display:flex;align-items:center;justify-content:space-between;padding:12px 10px 6px 14px;font-size:17px;border-bottom:1px solid var(--rule)}.ed+.sech,.ln+.sech{margin-top:10px}
+.fixb{display:flex;align-items:center;gap:6px;min-height:48px;padding:0 6px;color:var(--main);font-weight:500;font-size:16px;text-decoration:underline;text-underline-offset:3px}.fixb[aria-pressed=true]{background:none;color:var(--main);font-weight:700}
+.nudge{animation:nudge .5s}@keyframes nudge{30%{transform:scale(1.07);background:var(--pick)}60%{transform:none;background:none}}
+.act2{min-height:48px;min-width:64px;margin:-7px -8px -7px 0;padding:0 8px;text-align:right;font-weight:500;color:var(--main);font-size:16px;text-decoration:underline;text-underline-offset:3px;animation:fade .2s}.held{background:var(--pick)}.nk{color:var(--quiet);font-weight:400!important}
+@media(max-width:340px){.face{width:44px;height:44px}.top{gap:8px;padding-left:10px}}
+.sec{padding:14px 14px 6px;font-weight:700}
+.ln{display:grid;grid-template-columns:92px 1fr auto;gap:6px;align-items:center;width:100%;min-height:52px;padding:7px 14px;border-bottom:1px solid var(--rule);text-align:left}.ln>span:first-child{color:var(--quiet)}.ln b{font-weight:500;display:block}.ln small{color:var(--quiet);font-size:14.5px;display:block}
+.ln .do{color:var(--main);font-weight:500;text-decoration:underline;font-size:15px}
+.ln.open{background:var(--pick);border-bottom:0}.ed{background:var(--pick);padding:4px 14px 14px;border-bottom:1px solid var(--rule);animation:fade .2s}
+.gone b,.gone small.w{text-decoration:line-through;color:var(--quiet)}
+.chs{display:flex;flex-wrap:wrap;gap:8px}.chs button{min-height:48px;padding:0 14px;border:1px solid var(--edge);border-radius:12px;background:#fff;font-weight:500;flex:1 0 auto}.chs [aria-pressed=true],.big [aria-pressed=true]{background:var(--main);color:#fff;border-color:var(--main)}
+.sel{display:grid;grid-template-columns:1fr 1.25fr .9fr;gap:8px}.sel label{font-size:14px;color:var(--quiet)}select,.find{width:100%;height:50px;border:1px solid var(--edge);border-radius:12px;background:#fff;padding:0 8px;font-size:16px;user-select:text;-webkit-user-select:text}select:disabled{background:var(--tint);color:var(--quiet)}.find{font-size:19px;padding:0 14px}
+.par{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}.par button{border:1px solid var(--edge);border-radius:12px;background:#fff;padding:8px 4px 6px;font-size:14px}.par svg{margin:0 auto 4px;display:block}.par [aria-pressed=true]{outline:3px solid var(--main);background:#fff;color:inherit}
+.dots{display:flex;gap:10px;flex-wrap:wrap}.dots button{width:52px;height:50px;border-radius:12px;display:grid;place-items:center}.dots [aria-pressed=true]{outline:3px solid var(--main);background:none}
+.p{display:block;width:100%;min-height:54px;border-radius:12px;background:var(--main);color:#fff;font-weight:500;font-size:17px;padding:8px 10px;line-height:1.2}.p:disabled{background:#e3e7dc;color:#59624f;cursor:default}.p.w{background:var(--warn)}
+.t{display:block;width:100%;min-height:48px;font-weight:500;color:var(--main)}.mt{margin-top:12px}.was{color:var(--quiet);font-size:15px;margin:10px 0}
+.foot{padding:10px 12px 12px;border-top:1px solid var(--rule);background:#fff}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:20px 18px 14px;max-height:88%;overflow:auto;animation:sheet .24s ease-out}.sheet h2{font-size:24px;line-height:1.2;margin-bottom:12px}
+.toast{position:absolute;left:10px;right:10px;bottom:12px;background:#1d2414;color:#fff;border-radius:12px;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;min-height:52px;animation:up .2s;z-index:9}.toast span{flex:1}.toast button{min-height:44px;padding:0 14px;font-weight:700;color:#c5dba4}
+
+.bar{flex-wrap:wrap}.parts{display:grid;grid-template-columns:1fr 1fr;flex:1}.parts button{min-height:44px;font-weight:500;font-size:16px;color:var(--soft);border-bottom:2px solid var(--line)}.parts [aria-pressed=true]{background:none;color:var(--ink);font-weight:700;border-color:var(--on)}
+.vers{flex:1;grid-template-columns:auto auto auto}.vers button{padding:0 5px;font-size:14.5px;white-space:nowrap}#ph{height:calc(100svh - 64px)}.lnk2{min-height:46px;padding:0 4px;font-weight:500;font-size:14.5px;text-decoration:underline;white-space:nowrap}
+@media(min-width:760px){.lnk2{display:none}#ph{height:min(780px,calc(100svh - 92px))}}
+.page{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column}.page .in{flex:1;overflow-y:auto;overscroll-behavior:contain}
+#ph .hd .back{width:44px;height:48px;margin-left:-12px;display:grid;place-items:center}#ph .hd small{font-size:15px;font-weight:500;color:var(--quiet)}
+.u{min-height:48px;padding:0 8px;font-weight:500;color:var(--main);font-size:16px;text-decoration:underline;text-underline-offset:3px;text-align:center}.u.w{color:var(--warn)}
+.ln{grid-template-columns:60px 1fr auto}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{min-height:48px;padding:0 14px;border:1px solid var(--edge);border-radius:12px;background:#fff;font-weight:500}.chip[aria-pressed=true]{background:var(--main);color:#fff;border-color:var(--main)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);background:#e6eadf;gap:1px;border-block:1px solid #e6eadf}.pad button{min-height:50px;background:#fff;font-size:23px;font-weight:500}.pad button:active{background:var(--tint)}
+.page>.toast{position:static;margin:0 10px 10px;flex:none}
+.nr{font-style:normal;margin-right:4px}@media(max-width:350px){.nr{display:none}.vers button{font-size:13.5px}}
+@media(max-height:690px){.one svg.tg{width:74px;height:68px}.pad button{min-height:42px}.kg{font-size:30px}.one b.n{margin-top:0;font-size:18px}.tile{min-height:52px}}
+
+.dl{height:4px;border-block:1px solid var(--main);flex:none}#ph .toast{z-index:12;pointer-events:none}
+.ph{font-weight:700;padding:22px 18px 8px}
+.rw{display:flex;align-items:center;gap:8px;width:100%;min-height:60px;padding:6px 8px 6px 18px;border-bottom:1px solid var(--rule);text-align:left}.rw>span{flex:1}.rw b{display:block;font-size:18px;line-height:1.3}.rw small{display:block;color:var(--quiet);font-size:14.5px;line-height:1.35}.rw em{font-style:normal;color:var(--quiet);max-width:130px;text-align:right}.rw svg{color:var(--quiet);flex:none}.rw u{width:20px}.rw.op{background:var(--pick);border-bottom:0}
+.wd{font-style:normal;font-weight:500;color:var(--main);text-decoration:underline;text-underline-offset:3px;padding:0 10px;white-space:nowrap}
+.who{display:flex;align-items:center;gap:16px;width:100%;padding:18px 8px 18px 18px;text-align:left}.who>span{flex:1}.who b{display:block;font-size:22px;line-height:1.2;overflow-wrap:anywhere}.who small{color:var(--quiet);font-size:14.5px}
+.me{width:var(--s);height:var(--s);border-radius:50%;background:var(--main);color:#fff;font-style:normal;font-weight:700;font-size:calc(var(--s)*.42);display:grid;place-items:center;flex:none}
+.ln2{display:grid;grid-template-columns:112px 1fr auto;gap:8px;align-items:center;min-height:56px;padding:4px 10px 4px 18px;border-bottom:1px solid var(--rule)}.ln2 span{color:var(--quiet);font-size:15px;line-height:1.25}.ln2 b{font-weight:500;overflow-wrap:anywhere}.ln2.op{background:var(--pick);border-bottom:0}
+.fold{border-block:1px solid var(--rule);animation:fade .2s;background:#fff}.fold .ln2:last-of-type{border-bottom:0}.wds{display:flex;flex-wrap:wrap;gap:4px 10px;padding:4px 10px 8px;border-top:1px solid var(--rule)}
+.ed{padding:6px 18px 16px}.apart{padding:26px 10px 80px}.u.l{padding-left:0}
+.fl{display:block;color:var(--quiet);font-size:14.5px}.fl input{display:block;width:100%;height:54px;margin-top:5px;border:1px solid var(--edge);border-radius:12px;background:#fff;padding:0 14px;font-size:18px;color:var(--text);user-select:text;-webkit-user-select:text}
+.pf{display:block;width:100%;min-height:62px;text-align:left;border:1px solid var(--edge);border-radius:12px;background:#fff;padding:7px 14px;margin-bottom:8px}.pf small{display:block;color:var(--quiet);font-size:14px;line-height:1.3}.pf b{font-size:18px;line-height:1.35}.pf i{font-style:normal;font-weight:400;color:#8a927f}.rgt{text-align:right}
+.sm{color:var(--quiet);font-size:14.5px;margin-top:8px}.gs b{display:block;margin-top:10px}.t.w{color:var(--warn);margin-top:4px}
+.sheet.ct{text-align:center}.sheet.ct .me{margin:0 auto 8px}.sheet.ct h2{margin:0}.tls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.tl{min-height:76px;border:1px solid var(--edge);border-radius:12px;display:grid;justify-items:center;align-content:center;gap:4px;font-weight:500;font-size:15.5px;padding:6px}.tl svg{color:var(--main)}
+.lead{padding:14px 18px}.lead.sm{margin:0}.tw{overflow-x:auto;background:#fff;border-bottom:1px solid var(--rule);user-select:none}.rw.op+.tw{padding:0 0 12px 18px;background:var(--pick)}.tw table{border-collapse:collapse;font-size:15px;white-space:nowrap;background:#fff}.tw th,.tw td{border:1px solid var(--rule);padding:9px 11px;text-align:left}.tw th{background:var(--tint);font-weight:500}.tw td.n{text-align:right}.tw td:first-child,.tw th:first-child{position:sticky;left:0;background:#fff;font-weight:700}.tw th:first-child{background:var(--tint)}.tw .hi td{background:#fbf6df}
+.xl .tw{min-height:240px}.xl .sm{padding:0 14px}.fn{display:flex;gap:8px;align-items:center;padding:11px 14px;font-weight:500;color:var(--main)}.fn svg{flex:none}
+.tabs{display:flex;overflow-x:auto;border-top:1px solid var(--rule);background:var(--tint);flex:none}.tabs button{flex:1 0 auto;min-height:48px;padding:0 13px;font-weight:500;color:var(--quiet);border-right:1px solid var(--rule)}.tabs [aria-pressed=true]{background:#fff;color:var(--main);font-weight:700;box-shadow:inset 0 3px var(--main)}
+.inl{border-top:1px solid var(--rule);margin:0 -18px}.end{padding:90px 24px;text-align:center}.end h2{font-size:26px;margin-bottom:6px}
+.page .foot{padding-bottom:6px}
+.in{isolation:isolate}@media(max-height:690px){.foot.low{display:none}}.tool{border-top:1px solid var(--rule);flex:none}#ph .hd{font-size:23px}.fn{padding:8px 6px 8px 14px;min-height:58px}.fn span{flex:1;line-height:1.25}.fn small{display:block;font-weight:400;color:var(--quiet);font-size:14.5px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 12px 10px;border-bottom:1px solid var(--rule)}.seg button{min-height:46px;border:1px solid var(--edge);border-radius:12px;font-weight:500;background:#fff}.seg [aria-pressed=true]{background:var(--main);color:#fff;border-color:var(--main)}
+.xl .tw{min-height:0}.xl.off .tw,.xl.off .tool,.xl.off .chips,.xl.off .hint,.xl.off .chg,.xl.off .outs{opacity:.35;pointer-events:none}.tw th{padding:0}.tw th:not(:has(button)){padding:9px 11px}.hb{display:flex;align-items:center;gap:4px;min-height:48px;padding:0 9px 0 11px;font-weight:700;color:var(--main);width:100%}.hb[aria-pressed=true]{background:none;color:var(--main)}.hb svg{flex:none;opacity:.7}
+.tw td:first-child,.tw th:first-child{box-shadow:1px 0 var(--rule)}.tw .sel2,.tw .sel2:first-child{background:#e2ebcf}
+.hint{padding:12px 14px 4px;color:var(--quiet);font-size:15px}.tool header{display:flex;justify-content:space-between;align-items:center}.tool{background:var(--pick);padding:2px 6px 4px 14px;animation:fade .15s}.tool b{font-size:17px}.tool div{display:flex;flex-wrap:wrap;margin-left:-8px}
+.outs{display:flex;flex-wrap:wrap;align-items:center;padding:4px 6px 0 14px}.outs span{color:var(--quiet);margin-right:4px}.shl{display:flex;align-items:center;gap:6px;padding:4px 6px 8px 14px}.shl span{flex:1;color:var(--quiet);font-size:14.5px}.xl .sm.warn{padding:10px 14px 0;font-weight:500;margin:0}.chg{padding:4px 6px 0}
+.tabs .gone{text-decoration:line-through;opacity:.65}
+.part{display:flex;gap:9px;align-items:center;min-height:46px;padding:0 14px;position:sticky;top:0;z-index:2;background:var(--tint);border-top:3px double var(--main);border-bottom:1px solid var(--rule);font-size:18px;color:var(--main);font-weight:700}
+.cr{display:flex;align-items:center;min-height:62px;padding:4px 4px 4px 14px;border-bottom:1px solid var(--rule)}.cr>span{flex:1}.cr b{display:block;font-weight:500;line-height:1.25}.cr small{color:var(--quiet);font-size:14px;line-height:1.3;display:block}.ud{display:flex}.ud button{width:44px;height:48px;display:grid;place-items:center;color:var(--main)}.ud button:disabled{opacity:.22}.cr .u{padding:0 6px;font-size:15.5px}.q0{color:var(--quiet)}
+@media(max-width:350px){.cr{flex-wrap:wrap}.cr>span{flex:1 0 100%;padding-top:6px}.cr .u:first-of-type{padding-left:0}#ph .hd{font-size:21px}}
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding:12px 12px 0}.cc{min-height:46px;padding:0 14px;border:1.5px dashed var(--edge);border-radius:23px;font-weight:500;color:var(--quiet);background:#fff;-webkit-touch-callout:none;transition:transform .12s}.cc[aria-pressed=true]{background:var(--main);color:#fff;border:1.5px solid var(--main)}.cc.lift{transform:scale(1.1);box-shadow:0 5px 14px #1d241455}.chips+.hint{padding-bottom:12px}
+/* old weights */
+#ph .hd{flex:none}.page .hd .back+span{margin-left:0}
+.ask{background:var(--wtint);padding:10px 14px 12px;border-bottom:1px solid var(--rule);flex:none;max-height:62%;overflow-y:auto}.ask h3,.sheet h3{font-size:20px;line-height:1.2;margin-bottom:4px}.ask p,.sheet p{font-size:15px;line-height:1.35;color:var(--quiet)}.sheet.qs h3{font-size:23px}
+.ask .n1{font-size:14px;margin-bottom:2px}.ask.done{background:var(--tint);display:flex;gap:12px;align-items:center}.ask.done i{width:32px;height:32px;border-radius:50%;background:var(--main);color:#fff;display:grid;place-items:center;flex:none}.ask.done b{display:block;color:var(--text);font-size:17px}
+.an{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.an.a3>:first-child{grid-column:1/-1}.ab{min-height:48px;padding:6px 8px;border:1px solid var(--edge);border-radius:12px;background:#fff;font-weight:500;font-size:15.5px;line-height:1.2;color:var(--main)}.ab[aria-pressed=true],.ab.main{background:var(--main);color:#fff;border-color:var(--main)}
+.nb{margin-top:8px;border:1px solid var(--rule);border-radius:10px;background:#fff;overflow:hidden}.nb div{display:flex;justify-content:space-between;padding:5px 12px;font-size:15.5px}.nb div+div{border-top:1px solid var(--rule)}.nb b{font-weight:500}.nb .lit{background:#f6dfb6;color:var(--warn)}.nb .lit b{font-weight:700}
+.sh{flex:1;overflow:auto;overscroll-behavior:contain;position:relative}.tw.sh th{padding:0;position:sticky;top:0;z-index:2;background:var(--tint);border-bottom:3px solid var(--main)}.tw.sh th:first-child{z-index:3;left:0}.hc{display:block;text-align:left;padding:7px 11px;min-height:52px;width:100%;color:var(--main)}.hc b{display:block;font-weight:700;font-size:15px}.hc small{font-weight:400;font-size:13.5px;color:var(--quiet)}
+.tw.sh td{height:42px;padding:4px 11px}.tw.sh td:nth-child(2),.tw.sh th:nth-child(2){position:sticky;left:42px;background:#fff;z-index:1;box-shadow:1px 0 var(--rule)}.tw.sh th:nth-child(2){z-index:3;background:var(--tint)}.tw.sh td.rn,.tw.sh th:first-child{width:42px;min-width:42px;max-width:42px;background:var(--tint);font-weight:400;color:var(--quiet);text-align:right;padding:4px 7px;box-shadow:none}
+.tw.sh .cl{background:var(--wtint)}.tw.sh th.cu,.tw.sh td.cu,.tw.sh td.cu:nth-child(2){background:#f6dfb6;box-shadow:inset 0 0 0 2px var(--warn)}.tw.sh th.cu .hc,.tw.sh th.cu .hc b{color:var(--warn)}.tw .no{text-decoration:line-through;color:var(--quiet)}.cq{min-height:42px;min-width:44px;margin:-4px -11px;padding:0 11px;color:var(--warn);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.p.ol{background:#fff;color:var(--main);border:1.5px solid var(--main)}.ctr{text-align:center;color:var(--quiet);font-size:14.5px;margin-bottom:8px}.part span{margin-left:auto;font-weight:500;font-size:14.5px;text-align:right}
+.rw{min-height:62px;padding-right:10px}.rw em{font-size:14.5px;line-height:1.25;max-width:118px}.rw em.warn{font-weight:700}
+.big2{display:grid;grid-template-columns:1fr 1fr;padding:16px 18px 14px}.big2 div{font-size:16px}.big2 b{display:block;font-size:44px;line-height:1.05;letter-spacing:-.01em}.sm2{padding-top:0;color:var(--quiet);font-size:15px}
+.hero{padding:22px 18px 0}.hero b{display:block;font-size:68px;line-height:1;letter-spacing:-.02em;color:var(--main)}.hero span{display:block;font-size:20px;font-weight:500;margin-bottom:14px}.lft{text-align:left;padding:0 18px}.later{margin:14px 14px 18px;padding:14px;border-radius:14px;background:var(--wtint)}.later b{color:var(--warn);font-size:18px}.later p{font-size:15px;margin-top:4px}
+.cm{display:flex;align-items:center;justify-content:space-between}.cm b{font-size:18px}.cm button{width:48px;height:48px;display:grid;place-items:center;color:var(--main)}.cm button:disabled{opacity:.2}.cg{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin-bottom:6px}.cg i{font-style:normal;color:var(--quiet);font-size:14px;padding:4px 0}.cg button{min-height:44px;border-radius:12px;font-size:17px}.cg button:disabled{color:#b9c0b0}.cg [aria-pressed=true]{background:var(--main);color:#fff}
+.wl{max-height:230px;overflow:auto;border:1px solid var(--rule);border-radius:10px;margin-top:4px}.wl table{width:100%}.wl td{border-width:0 0 1px;padding:8px 12px}.wl td:last-child{color:var(--warn);font-size:14px;white-space:normal}
+.pk{display:block;width:100%;text-align:left;border:1px solid var(--edge);border-radius:12px;padding:12px 14px;margin-bottom:8px}.pk b{display:block;font-size:17px;font-weight:500}.pk small{font-size:14.5px;color:var(--quiet)}
+.hr{display:grid;grid-template-columns:84px 1fr 118px;align-items:center;width:100%;min-height:64px;border-bottom:1px solid var(--rule);text-align:left}.hr svg{margin:auto}.hr>span:last-child{text-align:right;padding-right:18px}.hr b{font-weight:500;font-size:18px;display:block}.hr small{display:block;color:var(--quiet);font-size:14px}.hr.h{min-height:42px;border-top:1px solid var(--rule);color:var(--quiet);font-size:14.5px;font-weight:500;flex:none}.hr.h span:first-child{text-align:center}.fn{flex:none}
+.pd{padding:14px 14px 18px}.bd{font-style:normal;background:var(--warn);color:#fff;border-radius:12px;padding:1px 8px;margin-left:7px;font-size:14px}.pop .ln{grid-template-columns:96px 1fr;align-items:start}.pop .top{padding-right:4px}.pop .ask{max-height:none}.pop .in .sec{padding-top:16px}
+@media(max-width:350px){.hero b{font-size:56px}.ab{font-size:14.5px}.hr{grid-template-columns:74px 1fr 104px}.rw em{max-width:92px}}
+</style></head><body><div class="wrap"><div class="left"><div class="bar"><div class="vers" id="vers"></div><button class="lnk2" id="goj">What to try</button></div><div id="ph"></div></div>
+<div class="side" id="side"><h1>Bring the old weights along</h1><p id="about"></p>
+<ul id="todo"></ul><button class="lnk" id="again">Start this version again</button>
+<h2>Your pick</h2>
+<div class="q"><p>Which one would suit farmers best?</p><div id="pick"></div></div>
+<div class="q"><p>Which one do you like most yourself?</p><div id="mine"></div></div>
+<div class="q"><p><label for="why">What should change?</label></p><textarea id="why" maxlength="1500"></textarea></div>
+<button class="act" id="copy">Copy my pick</button><p class="soft" id="note" role="status"></p>
+<p class="soft" style="margin-top:28px">All three ask the same six questions, and nothing is guessed in any of them. After loading, the herd, the animal and taking back are the same. The farm and all weights are made up.</p></div></div>
+<script>
+{
+// ---------- the farmer's list, invented ----------
+const FILE='Beeste 2026.xlsx',MON='January February March April May June July August September October November December'.split(' ');
+const TAGS='0011 0014 17 0017 0019 0021 0023 0027 0029 0033 0034 0042 0104 0105 0106 0107 0108 0109 0110 0111 0112 0113 0114 0115'.split(' ');
+const HERD=TAGS.map((t,i)=>({t,i,row:i+3,cow:i<14&&t!='17',c:'byg'[i%3],breed:['Bonsmara','Angus','Nguni'][i%3]}));
+// Each group is one column of the first sheet, or one day of the second. A day that the list doesn't give is a question.
+const GR={c3:{h:'Gewig 20/06/2026',d:'2026-06-20'},mar:{h:'Gewig Mrt 2026',at:'2026-03',says:'Your list only says March 2026.'},c1:{h:'Gewig 12/11/2025',d:'2025-11-12'},d1:{h:'Weeg 2024',d:'2024-12-03',s2:1},d2:{h:'Weeg 2024',d:'2024-08-14',s2:1},spn:{h:'Speengewig',at:'2025-06',says:'Your list gives no day.'}};
+const COLS=['spn','c1','mar','c3'],DAYS=['mar','spn'],QS=['mar','spn','o1','o2','two','unk'];
+const base=a=>(a.cow?395:285)+a.i*37%60,grow={d2:-62,d1:-40,c1:0,mar:14,c3:31};
+const kgOf=(a,g)=>g=='spn'?(a.cow?null:176+a.i*13%34):a.t=='0029'&&g=='mar'?'siek':a.t=='0023'&&g=='c3'?3420:a.t=='0034'&&g=='c3'?43:base(a)+grow[g]+a.i%5;
+const W=[];
+for(const a of HERD)for(const g of COLS){const kg=kgOf(a,g);if(kg!=null)W.push({t:a.t,g,kg,q:g=='c3'?{'0023':'o1','0034':'o2'}[a.t]:undefined})}
+for(const g of ['d2','d1']){for(const a of HERD.slice(0,10))W.push(a.t=='17'&&g=='d2'?{t:'17',g,kg:268,q:'two',n:0}:{t:a.t,g,kg:kgOf(a,g)});if(g=='d2')W.push({t:'17',g,kg:286,q:'two',n:1});W.push({t:'0061',g,kg:g=='d2'?352:371,q:'unk'})}
+
+// ---------- what counts ----------
+const fresh=()=>({a:{},page:'start',loaded:0,cattle:0,sheet:0,did:{}});
+const S={v:0,f:[fresh(),fresh(),fresh()]};let U={};
+const F=()=>S.f[S.v],A=()=>F().a;
+const dayOf=g=>{const x=A()[g];return x==='out'||x==='note'?null:x||GR[g].d||null};
+const stat=w=>{const g=A()[w.g],q=w.q&&A()[w.q];if(w.kg=='siek'||g==='out')return'out';if(g==='note')return'note';if(!dayOf(w.g))return'wait';if(!w.q)return'in';if(!q)return'wait';return q=='in'||q=='add'||q===w.n?'in':'out'};
+const num=(s,f=()=>1)=>W.filter(w=>f(w)&&stat(w)==s).length;
+const open=()=>QS.filter(k=>A()[k]==null);
+const cattleNew=()=>(F().cattle?0:24)+(A().unk=='add'&&!F().added?1:0);
+const inHerd=t=>HERD.some(a=>a.t==t)||A().unk=='add'&&t=='0061';
+const weightsOf=(t,all)=>W.filter(w=>w.t==t&&w.kg!='siek'&&(all?dayOf(w.g):stat(w)=='in')).map(w=>({...w,d:dayOf(w.g)})).sort((x,y)=>x.d<y.d?1:-1);
+
+// ---------- words ----------
+const IC={back:'M20 12H5m6-7-7 7 7 7',go:'m9 5 7 7-7 7',x:'M6 6l12 12M18 6 6 18',ok:'m5 12.5 4.5 4.5L19 7.5',pre:'m15 5-7 7 7 7'};
+const ic=(n,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+const B=(d,cls,body,more='')=>`<button class="${cls}" data-do="${d}" ${more}>${body}</button>`;
+const esc=s=>String(s).replace(/[<&"]/g,c=>({'<':'&lt;','&':'&amp;','"':'&quot;'})[c]);
+const nice=d=>{const[y,m,x]=d.split('-');return`${+x} ${MON[m-1].slice(0,3)} ${y}`},pl=(n,one,many=one+'s')=>`${n} ${n==1?one:many}`,wts=n=>pl(n,'weight');
+const CO={b:['#a9cde3','#5b87a3','#173447'],y:['#f4d774','#b08f22','#4a3a05'],g:['#a9d3a0','#5c8f52','#1c3c16']};
+const tag=(t,c,w=50)=>{const[f,e,n]=CO[c];return`<svg class="tg" width="${w}" height="${w*55/60}" viewBox="0 0 60 55" aria-hidden="true"><path d="M17 2H43L58 15V49a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V15z" fill="${f}" stroke="${e}" stroke-width="1.5"/><circle cx="30" cy="10" r="3.2" fill="#fff" stroke="${e}"/><text x="30" y="37" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="700" font-size="${t.length>3?19:22}" fill="${n}">${t}</text></svg>`};
+const kind=a=>a.no?'No kind yet':a.cow?'Cow':'Heifer';
+const who=t=>HERD.find(a=>a.t==t)||{t,c:'b',no:1,breed:'',row:14};
+const some=g=>W.filter(w=>w.g==g&&w.kg!='siek').slice(0,4).map(w=>w.kg).join(', ');
+
+// ---------- the six questions, the same in every version ----------
+const Q=k=>{
+ if(DAYS.includes(k))return{t:`When was ${GR[k].h} weighed?`,s:`${wts(W.filter(w=>w.g==k&&w.kg!='siek').length)}, such as ${some(k)}. ${GR[k].says}`,b:[['cal','Pick the day'],['note','Keep it as a note'],['out','Leave these out']]};
+ if(k=='o1'||k=='o2'){const t=k=='o1'?'0023':'0034',w=W.find(w=>w.q==k);return{t:`Did ${t} weigh ${w.kg} kg?`,s:'This is far from its other weights. StockMan changes no number itself.',tb:t,b:[['out','Leave it out'],['in','Load it as it is']]}}
+ if(k=='two')return{t:'17 has two weights on 14 Aug 2024',s:'Rows 4 and 12 of the sheet Weeg 2024. Which one is right?',b:[[0,'268 kg'],[1,'286 kg'],['out','Neither']]};
+ return{t:'0061 is not in your herd',s:'The sheet Weeg 2024 has 2 weights for this tag. It is in no other sheet.',b:[['out','Leave its weights out'],['add','Add 0061 as an animal']]}};
+const said=k=>{const x=A()[k];return x==null?'':x==='out'?(k=='two'?'Neither':'Left out'):x==='note'?'Kept as a note':x==='in'?'Loads as it is':x==='add'?'Added':k=='two'?`${[268,286][x]} kg`:nice(x)};
+const near=t=>`<div class="nb">${weightsOf(t,1).map(w=>`<div class="${w.q?'lit':''}"><span>${nice(w.d)}</span><b>${w.kg} kg</b></div>`).join('')}</div>`;
+const qBox=k=>{const q=Q(k);return`<h3>${q.t}</h3><p>${q.s}</p>${q.tb?near(q.tb):''}<div class="an ${q.b.length==3?'a3':''}">${q.b.map(([v,x])=>v=='cal'?B('cal','ab main',A()[k]&&!/out|note/.test(A()[k])?nice(A()[k]):x,`data-k="${k}"`):B('ans','ab',x,`data-k="${k}" data-v="${v}" aria-pressed="${A()[k]===v}"`)).join('')}</div>`};
+const qRow=k=>{const q=Q(k),x=said(k);return B('ask','rw',`<span><b>${q.t}</b><small>${k=='mar'||k=='spn'?wts(W.filter(w=>w.g==k&&w.kg!='siek').length)+' wait':q.tb?'Far from its other weights':k=='two'?'268 or 286 kg':'2 weights wait'}</small></span><em class="${x?'':'warn'}">${x||'Answer'}</em>${ic('go',20)}`,`data-k="${k}"`)};
+// The day of a column. A day in the future can't be tapped.
+const cal=()=>{const k=U.cal,[y,m]=(U.mon||GR[k].at||GR[k].d.slice(0,7)).split('-').map(Number),n=new Date(Date.UTC(y,m,0)).getUTCDate(),f=(new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7,mm=String(m).padStart(2,'0'),last=y==2026&&m==12;
+ return`<div class="veil" data-do="uncal"></div><div class="sheet"><h2>When was ${GR[k].h} weighed?</h2><div class="cm">${B('mon','',ic('pre'),'data-d="-1" aria-label="The month before"')}<b>${MON[m-1]} ${y}</b>${B('mon','',ic('go'),`data-d="1" aria-label="The next month" ${last?'disabled':''}`)}</div><div class="cg">${['M','T','W','T','F','S','S'].map(x=>`<i>${x}</i>`).join('')}${'<span></span>'.repeat(f)}${Array.from({length:n},(_,i)=>{const d=`${y}-${mm}-${String(i+1).padStart(2,'0')}`;return B('pick','',i+1,`data-v="${d}" aria-pressed="${dayOf(k)==d}" ${d>'2026-12-25'?'disabled':''}`)}).join('')}</div>${B('uncal','t','Cancel')}</div>`};
+// A column or a day that is clear can still be changed.
+const colSheet=()=>{const g=U.col,G=GR[g],l=W.filter(w=>w.g==g),x=A()[g];return`<div class="veil" data-do="uncol"></div><div class="sheet"><h2>${dayOf(g)?nice(dayOf(g)):G.h}</h2><p class="was">${G.s2?'From the sheet Weeg 2024':`From the column ${G.h}`}, ${wts(l.filter(w=>w.kg!='siek').length)}</p><div class="tw wl"><table>${l.map(w=>`<tr><td>${w.t}</td><td class="n">${w.kg=='siek'?'siek':w.kg+' kg'}</td><td>${{in:'',wait:'Waits for an answer',out:w.kg=='siek'?'Not a weight':'Left out',note:'A note'}[stat(w)]}</td></tr>`).join('')}</table></div><div class="an">${x==='out'||x==='note'?B('colset','ab','Load it after all',`data-v=""`):`${G.s2?'':B('cal','ab','Another day',`data-k="${g}"`)}${G.s2?'':B('colset','ab','Keep it as a note','data-v="note"')}${B('colset','ab','Leave it out','data-v="out"')}`}</div>${B('uncol','t','Close')}</div>`};
+const dayRow=g=>{const l=W.filter(w=>w.g==g&&stat(w)=='in'),x=A()[g],off=x==='out'||x==='note',all=W.filter(w=>w.g==g&&w.kg!='siek').length;return B('col','rw',`<span><b>${off?GR[g].h:nice(dayOf(g))}</b><small>${off?`${wts(all)}, ${x=='note'?'kept as a note on the animal':'left out'}`:`${wts(l.length)}, ${GR[g].h}`}</small></span><em>${off?'':Math.round(l.reduce((n,w)=>n+w.kg,0)/l.length)+' kg average'}</em>${ic('go',20)}`,`data-g="${g}"`)};
+const loads=()=>Object.keys(GR).filter(g=>dayOf(g)).sort((a,b)=>dayOf(a)<dayOf(b)?1:-1),offs=()=>Object.keys(GR).filter(g=>/^(out|note)$/.test(A()[g]));
+const single=()=>['o1','o2','two','unk'].filter(k=>A()[k]==='out').map(k=>`<div class="rw"><span><b>${{o1:'0023, 3420 kg',o2:'0034, 43 kg',two:'17, 268 and 286 kg',unk:'0061, 2 weights'}[k]}</b><small>You left ${k=='two'||k=='unk'?'these':'this'} out</small></span>${B('ask','u','Change',`data-k="${k}"`)}</div>`).join('')+'<div class="rw"><span><b>0029, siek</b><small>Not a weight, in Gewig Mrt 2026</small></span></div>';
+const pt=(t,n='')=>`<div class="part"><b>${t}</b><span>${n}</span></div>`;
+const hd=(t,b='')=>`<div class="hd">${b?B(b,'back',ic('back'),'aria-label="Back"'):''}<span>${t}</span></div><div class="dl"></div>`;
+const what=()=>{const c=cattleNew(),n=num('in');return[c?pl(c,'animal','cattle'):'',n?`${n} old weight${n==1?'':'s'}`:''].filter(Boolean).join(' and ')||'nothing'};
+const foot=(more='')=>{const n=open().length;return`<div class="foot">${more||(n?`<p class="ctr">${n} question${n>1?'s':''} can wait until after loading</p>`:'')}${B('load','p',`Load ${what()}`)}</div>`};
+const two=()=>`<div class="big2"><div><b>${cattleNew()}</b>${F().cattle?'new cattle':'cattle'}</div><div><b>${num('in')}</b>old weights</div></div>${F().cattle?'<p class="lead sm2">Your 24 cattle are in the herd already, so only their old weights come in.</p>':''}`;
+
+// ---------- 1, on your own sheet ----------
+const v1=()=>{const L=open(),k=U.qk&&QS.includes(U.qk)?U.qk:L[0],s2=F().sheet,c=x=>({mar:'mar',spn:'spn'}[k]===x);
+ const th=g=>{const x=A()[g],d=dayOf(g);return`<th class="${c(g)?'cu':''}">${B(DAYS.includes(g)&&!x?'jump':'col','hc',`<b>${x==='out'?'Left out':x==='note'?'Note':d?`Weight, ${nice(d)}`:'?'}</b><small>${GR[g].h}</small>`,`data-g="${g}" data-k="${g}"`)}</th>`};
+ const td=(w,cls='')=>{if(!w)return'<td></td>';const s=stat(w),lit=k&&w.q==k;return`<td class="n ${lit?'cu':c(w.g)?'cl':''} ${s=='out'?'no':''} ${cls}">${w.q&&A()[w.q]==null?B('jump','cq',w.kg,`data-k="${w.q}"`):w.kg}</td>`};
+ const nm=(a,b)=>`<th><div class="hc"><b>${a}</b><small>${b}</small></div></th>`;
+ const t=!s2?`<table><tr>${nm('','')}${nm('Tag number','Oormerk nr')}${COLS.map(th).join('')}${nm('Cow, bull or calf','Geslag')}</tr>${HERD.map(a=>`<tr><td class="rn">${a.row}</td><td><b>${a.t}</b></td>${COLS.map(g=>td(W.find(w=>w.t==a.t&&w.g==g))).join('')}<td>${a.cow?'Koei':'Vers'}</td></tr>`).join('')}</table>`
+ :`<table><tr>${nm('','')}${nm('Tag number','Nr')}${nm('Weighed on','Datum')}${nm('Weight','Kg')}</tr>${W.filter(w=>GR[w.g].s2).map((w,i)=>`<tr><td class="rn">${i+2}</td><td class="${w.q=='unk'&&k=='unk'?'cu':''}"><b>${w.t}</b></td><td>${nice(dayOf(w.g)||GR[w.g].d)}</td>${td(w)}</tr>`).join('')}</table>`;
+ const i=QS.indexOf(k);
+ return`<div class="page">${hd('Check the columns','back')}<div class="ask ${k?'':'done'}">${k?`<p class="n1">Question ${i+1} of ${QS.length}${A()[k]!=null?`, ${said(k).toLowerCase()}`:''}</p>${qBox(k)}${A()[k]!=null?B('next','u','Go on'):''}`:`<i>${ic('ok',22)}</i><p><b>Everything has an answer</b>Tap the name above a column to change it.</p>`}</div><div class="tw sh" id="in" tabindex="0">${t}</div><div class="tabs">${['Beeste','Weeg 2024'].map((x,j)=>B('sheet','',x,`data-i="${j}" aria-pressed="${s2==j}"`)).join('')}</div><div class="foot">${B('sum',L.length?'p ol':'p',L.length?`Go on, ${L.length} can wait`:'See what will load')}</div></div>`};
+const sum=()=>`<div class="page">${hd('Before you load','tostart')}<div class="in" id="in">${two()}${open().length?pt('To answer',open().length)+open().map(qRow).join(''):''}${pt('Old weights, by day',loads().length)}${loads().map(dayRow).join('')}${pt('Stays out')}${offs().map(dayRow).join('')}${single()}</div>${foot()}</div>`;
+
+// ---------- 2, a list of weighing days ----------
+const v2=()=>`<div class="page">${hd('Before you load','back')}<div class="in" id="in">${open().length?pt('Needs an answer',open().length)+open().map(qRow).join(''):''}${pt('Loads',what())}${cattleNew()?`<div class="rw"><span><b>${pl(cattleNew(),'animal','cattle')}</b><small>13 cows and 11 heifers${A().unk=='add'?', and 0061':''}</small></span></div>`:'<div class="rw"><span><b>No new cattle</b><small>All 24 are in the herd already</small></span></div>'}${loads().map(dayRow).join('')}${pt('Stays out')}${offs().map(dayRow).join('')}${single()}</div>${foot()}</div>`;
+
+// ---------- 3, load first and answer later ----------
+const v3=()=>U.days?`<div class="page">${hd('What loads','undays')}<div class="in" id="in">${pt('Old weights, by day',loads().length)}${loads().map(dayRow).join('')}${pt('Stays out')}${offs().map(dayRow).join('')}${single()}</div><div class="foot">${B('undays','p','Close')}</div></div>`
+:`<div class="page">${hd('Before you load','back')}<div class="in" id="in"><div class="hero">${F().cattle?'':`<b>${cattleNew()}</b><span>cattle</span>`}<b>${num('in')}</b><span>old weights, ${pl(loads().length,'day')}</span></div><p class="lead">${F().cattle?'Your cattle are in the herd already. ':''}These are clear and can load now.</p>${B('days','u lft','See what loads')}${open().length?`<div class="later"><b>${pl(open().length,'question')} for later</b><p>${wts(num('wait'))} wait. The questions stand on the Work page, and on the animal they are about. Nothing is guessed.</p></div>`:''}</div>${foot(' ')}</div>`;
+
+// ---------- after loading, the same for all ----------
+const nav=p=>`<div class="tabs nav">${[['work','Work'],['herd','Herd']].map(([k,t])=>B('nav','',`${t}${k=='work'&&open().length&&F().loaded?`<i class="bd">${open().length}</i>`:''}`,`data-p="${k}" aria-pressed="${p==k}"`)).join('')}</div>`;
+const work=()=>`<div class="page">${hd('Work')}<div class="in" id="in"><div class="pd">${B('none','p','Start new session')}</div>${pt('Needs attention',F().loaded?open().length||'':'')}${F().loaded&&open().length?open().map(qRow).join(''):'<p class="lead q0">Nothing waits for you</p>'}</div>${nav('work')}</div>`;
+const herd=()=>{const f=F(),l=[...HERD,...(A().unk=='add'&&f.loaded?[who('0061')]:[])];return`<div class="page">${hd('Herd')}<div class="fn"><span>${FILE}<small>${f.loaded?`Loaded today, ${wts(num('in'))}`:f.cattle?'The old weights were taken back':'Taken back'}</small></span>${f.loaded?B('tb','u','Take it back'):B('again','u','Load it again')}</div>${f.cattle?`<div class="hr h"><span>Tag</span><span>Kind</span><span>Last weight</span></div><div class="in" id="in">${l.map(a=>{const w=f.loaded&&weightsOf(a.t)[0];return B('an','hr',`${tag(a.t,a.c)}<span>${kind(a)}<small>${a.breed}</small></span><span>${w?`<b>${w.kg}</b><small>${nice(w.d)}</small>`:'<b>–</b>'}</span>`,`data-t="${a.t}" aria-label="${a.t}"`)}).join('')}</div>`:'<div class="in" id="in"><p class="lead q0">No cattle yet</p></div>'}${nav('herd')}</div>`};
+const card=()=>{const t=U.an,a=who(t),l=F().loaded?weightsOf(t):[],qk=F().loaded&&open().find(k=>({o1:'0023',o2:'0034',two:'17',unk:'0061'})[k]==t),nt=F().loaded&&A().spn==='note'&&W.find(w=>w.t==t&&w.g=='spn');
+ return`<div class="veil" data-do="unan"></div><div class="pop"><div class="top">${tag(t,a.c,58)}<div><b>${inHerd(t)?kind(a):'Not in the herd'}</b><small>${[a.breed,l[0]&&`${l[0].kg} kg`].filter(Boolean).join(', ')}</small></div>${B('unan','x',ic('x'),'aria-label="Close"')}</div><div class="in">${qk?`<div class="ask">${qBox(qk)}</div>`:''}${inHerd(t)?`<div class="sec">History</div>${l.map((w,i)=>`<div class="ln"><span>${nice(w.d)}</span><span><b>Weighed, ${w.kg} kg</b><small>${l[i+1]?`${w.kg>=l[i+1].kg?'+':'−'}${Math.abs(w.kg-l[i+1].kg)} kg since ${nice(l[i+1].d)}<br>`:''}From your list, ${FILE}</small></span></div>`).join('')}${nt?`<div class="ln"><span>No day</span><span><b>Speengewig ${nt.kg}</b><small>A note from your list</small></span></div>`:''}<div class="ln"><span>25 Dec 2026</span><span><b>Joined the herd</b><small>From ${FILE}, ${t=='0061'?'Weeg 2024':`Beeste, row ${a.row}`}</small></span></div>`:''}</div></div>`};
+const backSheet=()=>`<div class="veil" data-do="untb"></div><div class="sheet"><h2>Take ${FILE} back?</h2>${B('tbw','pk',`<b>Only the old weights</b><small>${wts(num('in'))} go. The cattle stay in the herd.</small>`)}${B('tba','pk',`<b>The cattle and their weights</b><small>${HERD.length+(A().unk=='add'?1:0)} cattle leave the herd again.</small>`)}<p class="sm">Your file stays as it is, and you can load it again.</p>${B('untb','t','Keep everything')}</div>`;
+
+// ---------- drawing ----------
+const NAMES=['Your sheet','By day','Load first'];
+const ph=document.getElementById('ph'),$=i=>document.getElementById(i);
+const page=()=>({start:[v1,v2,v3][S.v],sum,work,herd})[F().page]();
+function draw(keep=1){const o=$('in'),y=o?.scrollTop||0,x=o?.scrollLeft||0;
+ ph.innerHTML=page()+(U.an?card():'')+(U.ask?`<div class="veil" data-do="unask"></div><div class="sheet qs">${qBox(U.ask)}${B('unask','t','Close')}</div>`:'')+(U.tb?backSheet():'')+(U.col?colSheet():'')+(U.cal?cal():'')+(U.toast?`<div class="toast" role="status"><span>${U.toast}</span></div>`:'');
+ const n=$('in');if(n&&keep){n.scrollTop=y;n.scrollLeft=x}
+ const c=ph.querySelector('.sh .cu');if(n&&c&&U.show!==0){U.show=0;const r=c.offsetParent===n||!c.offsetParent?c:c;n.scrollLeft=Math.max(0,r.offsetLeft-130);n.scrollTop=Math.max(0,r.offsetTop-110)}around()}
+const ABOUT=['Your own sheet stays in view. The app walks through it, lights up what is not clear, and asks there.','Every weighing day is one line, in a list with parts, as when you wean calves. What needs you stands on top.','What is clear loads with one tap. The questions wait on the Work page and on the animal.'];
+const TODO=['March 2026 was weighed on the 14th.','Decide about Speengewig, which has no day.','0023 has an odd weight. Leave it out.','Load the list.','Open 0017 in the herd and find an old weight.','Take only the old weights back, then load the list again.'];
+const done=()=>{const a=A(),d=F().did;if(a.mar==='2026-03-14')d.a=1;if(a.spn)d.b=1;if(a.o1)d.c=1;return[d.a,d.b,d.c,d.l,d.o,d.r]};
+function around(){$('vers').innerHTML=NAMES.map((n,i)=>`<button data-ver="${i}" aria-pressed="${S.v==i}"><i class="nr">${i+1}</i>${n}</button>`).join('');$('about').textContent=ABOUT[S.v];
+ const d=done();$('todo').innerHTML=TODO.map((t,i)=>`<li class="${d[i]?'ok':''}">${t}</li>`).join('');const n=d.filter(Boolean).length;$('goj').textContent=n?`${n} of ${d.length} done`:'What to try'}
+const say=t=>{U.toast=t;clearTimeout(say.h);say.h=setTimeout(()=>{U.toast=null;ph.querySelector('.toast')?.remove()},3200)};
+const to=p=>{F().page=p;U={};draw(0)};
+// After loading, an answer adds its weights at once.
+const set=(k,v)=>{const b=num('in');A()[k]=v;const n=num('in')-b;U.ask=U.cal=U.mon=null;if(F().loaded){if(k=='unk'&&v=='add')F().added=1;say(n>0?`${wts(n)} added`:'Left out')}
+ if(S.v==0&&F().page=='start'){const nx=open()[0];U.qk=null;U.show=1;if(nx)F().sheet=+(nx=='two'||nx=='unk')}if(U.an&&!inHerd(U.an))U.an=null;draw()};
+const val=v=>v==='0'||v==='1'?+v:v;
+const DO={
+ back(){say('Choosing the file is as it is today');draw()},none(){say('Not in this round');draw()},tostart(){to('start')},sum(){to('sum')},nav(e){to(e.p)},
+ sheet(e){F().sheet=+e.i;U.show=0;draw(0)},jump(e){U.qk=e.k;F().sheet=+(e.k=='two'||e.k=='unk');U.show=1;draw()},next(){U.qk=null;const n=open()[0];if(n)F().sheet=+(n=='two'||n=='unk');U.show=1;draw()},
+ cal(e){U.cal=e.k;U.mon=null;U.col=null;draw()},uncal(){U.cal=null;draw()},pick(e){set(U.cal,e.v)},
+ mon(e){const[y,m]=(U.mon||GR[U.cal].at||GR[U.cal].d.slice(0,7)).split('-').map(Number),d=new Date(Date.UTC(y,m-1+ +e.d,1));U.mon=`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}`;draw()},
+ ans(e){set(e.k,val(e.v))},unask(){U.ask=null;draw()},
+ ask(e){const t={o1:'0023',o2:'0034',two:'17',unk:'0061'}[e.k];if(F().loaded&&t&&A()[e.k]==null)U.an=t;else U.ask=e.k;draw()},
+ col(e){U.col=e.g;draw()},uncol(){U.col=null;draw()},colset(e){if(e.v)A()[U.col]=e.v;else delete A()[U.col];U.col=null;draw()},
+ days(){U={days:1};draw(0)},undays(){U={};draw(0)},
+ load(){const w=what(),f=F();if(w=='nothing'){say('Nothing to load');return draw()}if(f.did.w)f.did.r=1;f.loaded=1;f.cattle=1;if(A().unk=='add')f.added=1;f.did.l=1;U={};f.page=S.v==2&&open().length?'work':'herd';say(`${w} loaded`);draw(0)},
+ an(e){U.an=e.t;if(e.t=='0017'&&F().loaded)F().did.o=1;draw()},unan(){U.an=null;draw()},
+ tb(){U.tb=1;draw()},untb(){U.tb=0;draw()},tbw(){const f=F();f.loaded=0;f.did.w=1;U={};say('The old weights are taken back');draw()},tba(){const f=F();f.loaded=0;f.cattle=0;f.added=0;U={};say('The cattle and their weights are taken back');draw()},
+ again(){to('start')}};
+ph.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&!b.disabled){U.toast=null;DO[b.dataset.do](b.dataset)}});
+
+// ---------- around the phone ----------
+const KEY='old-weights',P=(()=>{try{return JSON.parse(localStorage['stockman-'+KEY])||{}}catch{return{}}})();
+let doc=null,busy=0,again=0,wait;
+const note=t=>{$('note').textContent=t},nameOf=i=>i==null?'no pick':i==3?'none':NAMES[i];
+const text=()=>`StockMan old weights. For farmers: ${nameOf(P.pick)}. My own favourite: ${nameOf(P.mine)}.${P.why?' '+P.why:''}`;
+async function save(){try{localStorage['stockman-'+KEY]=JSON.stringify(P)}catch{}if(!doc)return note('Copy your pick to the chat when you are done.');if(busy){again=1;return}busy=1;note('Saving');
+ try{await doc.set({page:'Old weights, round 27',pick:P.pick??null,mine:P.mine??null,why:P.why||'',text:text(),at:new Date().toISOString()});note('Saved. Claude can read it.')}catch{note('Not saved with the page. Copy it to the chat instead.')}busy=0;if(again){again=0;save()}}
+const btns=k=>{$(k).innerHTML=['1','2','3','None'].map((n,i)=>`<button data-k="${k}" data-a="${i}" aria-pressed="${P[k]===i}">${n}</button>`).join('')};
+const answers=()=>{btns('pick');btns('mine');$('why').value=P.why||''};
+$('side').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const v=+b.dataset.a,k=b.dataset.k;P[k]=P[k]===v?null:v;answers();save()});
+$('why').oninput=()=>{P.why=$('why').value;clearTimeout(wait);wait=setTimeout(save,700)};
+const go=v=>{S.v=v;U={};draw(0);scrollTo({top:0,behavior:'smooth'})};
+$('vers').onclick=e=>{const b=e.target.closest('[data-ver]');if(b)go(+b.dataset.ver)};
+$('goj').onclick=()=>$('side').scrollIntoView({behavior:'smooth'});
+$('again').onclick=()=>{S.f[S.v]=fresh();go(S.v)};
+$('copy').onclick=()=>navigator.clipboard.writeText(text()).then(()=>note('Copied. Paste it in the chat.'),()=>note(text()));
+answers();draw(0);
+if(window.claude?.use)claude.use('db').then(async db=>{if(!db)return;const d=db.doc('reviews/'+KEY);const s=await d.get().catch(()=>null);if(!s)return;doc=d;
+ if(s.exists&&P.pick==null&&P.mine==null&&!P.why){const v=s.data();P.pick=v.pick;P.mine=v.mine;P.why=v.why;answers()}else if(P.pick!=null||P.mine!=null||P.why)save()}).catch(()=>{});
+}
+
+</script></body></html>
