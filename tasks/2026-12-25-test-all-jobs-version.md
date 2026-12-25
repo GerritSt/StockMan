@@ -18,4 +18,6 @@ Later that day the test was repeated for the three small repairs. `mvp.4` failed
 
 The same day everything was run once more on `mvp.6`, which adds sign-in with Google. [No check failed](../docs/releases/v1.0.0-mvp.6.md).
 
-Next: Gerrit's [last steps](../docs/plans/stages/2-field-mvp/before-4-january.md), then **Re-run all jobs** for `mvp.6`, then the walk.
+`mvp.7` followed, with the Excel list and the visit of the vet. Its automatic tests pass, but this test by another chat was [not repeated for it](../docs/releases/v1.0.0-mvp.7.md). The last copy before 2 January still needs that.
+
+Next: Gerrit's [last steps](../docs/plans/stages/2-field-mvp/before-4-january.md), then **Re-run all jobs** for `mvp.7`, then the walk.
