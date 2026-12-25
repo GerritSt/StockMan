@@ -3,7 +3,7 @@ title: Stage 4 · What production is
 summary: The finished version on both stores, which farmers can rely on and pay for.
 status: draft
 share: true
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 # Stage 4 · Production
@@ -33,13 +33,13 @@ Everything Beta does. Sign-up, backup, access, deletion and support moved to Bet
 
 - **From Beta:** all its activities, including [deaths and sales](../3-beta/beta.md#activities).
 - **No new job.** On 23 December 2026 Gerrit moved treating and pregnancy checks to the field MVP.
-- **First after launch:** weaning and branding. Births, purchases, moves, new tags and missing animals are already in the field MVP.
+- **Moved forward:** births, purchases, moves, new tags and missing animals on 23 December 2026, and weaning and branding on 25 December. All are in the field MVP.
 - **Later:** the rest of the list, when a farmer asks for it.
 - **Already agreed for the product:** [group movements](../../../adr/0004-group-movements.md) come with moves in the field MVP. [Family trees](../../../adr/0005-cattle-parentage.md) have no decided stage. The proposal is that they need not delay the launch.
 
 ## What it leaves out of the first release
 
-Weaning and branding come after launch. Wider livestock modules, forecasting and connections to scales or readers stay on the [later list](../../product-experience.md#nice-to-haves).
+Wider livestock modules, forecasting and connections to scales or readers stay on the [later list](../../product-experience.md#nice-to-haves).
 
 ## Before it starts
 

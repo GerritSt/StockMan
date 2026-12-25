@@ -3,7 +3,7 @@ title: StockMan stages side by side
 summary: One folder per stage, with who it is for, what it does and how it is tested.
 status: draft
 share: false
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # StockMan stages side by side
@@ -43,10 +43,9 @@ Agreed by Gerrit on 22 December 2026 and changed by him on 23 December: the fiel
 | Stage | Added here |
 | --- | --- |
 | Alpha | Weigh, vaccinate |
-| Field MVP | The vaccine's expiry date, and 15 more jobs: check ear tags, inspect, score body condition, deworm, check pregnancy, treat, dip, birth, death, buy, sell, move a group to another camp or an animal to another group, count, new tag, missing |
+| Field MVP | The vaccine's expiry date, and 17 more jobs. Weaning and branding came in on 25 December 2026. The others are check ear tags, inspect, score body condition, deworm, check pregnancy, treat, dip, birth, death, buy, sell, move a group to another camp or an animal to another group, count, new tag, missing |
 | Beta | No new job |
 | Production | No new job |
-| First after launch | Weaning and branding |
 
 ## Rules for every stage
 

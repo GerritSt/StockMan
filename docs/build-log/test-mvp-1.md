@@ -6,19 +6,29 @@ updated: 2026-12-25
 
 # The test by computer
 
-**Nothing failed in the copy for 2 January.** It has all seventeen jobs and the three small repairs that you chose. An agent that built none of the app tried everything a computer can try. None of the twenty checks is ticked off yet, because each also needs a phone or your own online project.
+**Nothing failed in the copy for 2 January.** It has all seventeen jobs, the three small repairs that you chose and sign-in with Google. An agent that built none of the app tried everything a computer can try. None of the twenty checks is ticked off yet, because each also needs a phone or your own online project.
 
 ## What it does
 
 There are two fixed copies of the app. They don't change any more, and the file for the phones is made from them. So you test exactly what the computer tested.
 
-- **[mvp.5](https://github.com/GerritSt/StockMan/tree/test/v1.0.0-mvp.5)** has all seventeen common jobs and the [three small repairs](three-small-repairs.md). Take this one on 2 January. It replaces `mvp.3` and `mvp.4`.
+- **[mvp.6](https://github.com/GerritSt/StockMan/tree/test/v1.0.0-mvp.6)** has all seventeen common jobs, the [three small repairs](three-small-repairs.md) and [sign-in with Google](google-sign-in.md). Take this one on 2 January. It replaces `mvp.3`, `mvp.4` and `mvp.5`.
 - **[mvp.2](https://github.com/GerritSt/StockMan/tree/test/v1.0.0-mvp.2)** only weighs and vaccinates. It stays ready for Ignus if one of the new jobs fails on the phones.
 
 ## Where to look
 
-- The full report of [mvp.5](../releases/v1.0.0-mvp.5.md) and of [mvp.2](../releases/v1.0.0-mvp.2.md), with every number.
+- The full report of [mvp.6](../releases/v1.0.0-mvp.6.md) and of [mvp.2](../releases/v1.0.0-mvp.2.md), with every number.
 - [The test on 2 January](../plans/stages/2-field-mvp/test-on-2-january.md), which is your walk with two phones.
+
+## How sign-in with Google was tested
+
+- **With Supabase's real sign-in program.** Only Google's own page was played by a stand-in, because a computer can't try the real one. So your first tap on **Continue with Google**, on a phone, is still a real test.
+- **One person stays one person.** Someone made an account by email, and later came with Google and the same address. It was the same person with the same farm.
+- **When it goes wrong.** Cancel, coming back without choosing, no signal, and Android closing the app in the middle. Each time the app says what happened, or goes on where it was.
+- **Without signal afterwards.** The farm opens, and the right name stands on each record.
+- **Everything else again.** The whole walk, the invented farms, an older farm file, phones with an older copy and 2,000 cattle, all on `mvp.6`.
+
+  ![The first page on a very small phone, coming back without choosing, a new person, the same farm by email and Google, and the page when Google is not switched on](pictures/test-mvp-6-google.png)
 
 ## How the three repairs were tested
 
@@ -45,7 +55,7 @@ There are two fixed copies of the app. They don't change any more, and the file 
 
   ![2,000 cattle in one session, and some small moments](pictures/test-mvp-3-big-list.png)
 
-- **Is the code still easy to follow?** Each new job has its own file with a farm name, such as `dip`. Two files have grown too long and are worth splitting later. [The guide](https://github.com/GerritSt/StockMan/blob/test/v1.0.0-mvp.5/stockman/README.md) covers all the jobs.
+- **Is the code still easy to follow?** Each new job has its own file with a farm name, such as `dip`. Two files have grown too long and are worth splitting later. [The guide](https://github.com/GerritSt/StockMan/blob/test/v1.0.0-mvp.6/stockman/README.md) covers all the jobs.
 
 ## How the first version was tested
 
@@ -79,6 +89,6 @@ There are two fixed copies of the app. They don't change any more, and the file 
 
 ## Still open
 
-- The file for the phones. It needs your [three steps](../plans/stages/2-field-mvp/before-4-january.md) first.
+- The file for the phones. It needs your [last steps](../plans/stages/2-field-mvp/before-4-january.md) first.
 - Your walk on 2 January. If a step fails, tell the agent its number.
-- Small points for after 4 January: [six](../releases/v1.0.0-mvp.5.md#for-after-4-january) and [four older ones](../releases/v1.0.0-mvp.2.md#for-after-4-january).
+- Small points for after 4 January: [nine](../releases/v1.0.0-mvp.6.md#for-after-4-january) and [four older ones](../releases/v1.0.0-mvp.2.md#for-after-4-january).

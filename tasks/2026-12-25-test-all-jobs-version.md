@@ -2,7 +2,7 @@
 title: Test the version with all seventeen jobs by computer
 status: done
 done: 2026-12-25
-actual: 1.8
+actual: 2.3
 phase: Testing
 who: Claude
 estimate: 3
@@ -16,4 +16,6 @@ Evidence: [test report](../docs/releases/v1.0.0-mvp.3.md) and [build log](../doc
 
 Later that day the test was repeated for the three small repairs. `mvp.4` failed, because a finished session changed when a missing cow was found. `mvp.5` has that repaired and [no check failed](../docs/releases/v1.0.0-mvp.5.md).
 
-Next: Gerrit's [three steps](../docs/plans/stages/2-field-mvp/before-4-january.md), then **Re-run all jobs** for `mvp.5`, then the walk.
+The same day everything was run once more on `mvp.6`, which adds sign-in with Google. [No check failed](../docs/releases/v1.0.0-mvp.6.md).
+
+Next: Gerrit's [last steps](../docs/plans/stages/2-field-mvp/before-4-january.md), then **Re-run all jobs** for `mvp.6`, then the walk.
