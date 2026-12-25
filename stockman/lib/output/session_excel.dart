@@ -29,12 +29,14 @@ List<Object> _row(SessionReport report, ReportRow row, ReportJob job, ReportResu
       row.group,
       row.camp,
       words.jobTitle(job.job),
-      switch (result.value) {
-        null => '',
-        final num number => number,
-        final value => shownValue(job, value, words),
+      // A dose is a number too, so that it can be added up.
+      switch ((result.value, result.given)) {
+        (null, null) => '',
+        (null, final given?) => given / 1000,
+        (final num number, _) => number,
+        (final value?, _) => shownValue(job, value, words),
       },
-      result.value == null ? '' : job.unit ?? '',
+      result.value != null ? job.unit ?? '' : (result.given == null ? '' : 'ml'),
       switch (result.outcome) {
         Outcome.done => 'Done',
         Outcome.skipped => 'Skipped',

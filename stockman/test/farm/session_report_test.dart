@@ -58,6 +58,14 @@ void main() {
     expect(row('18').results.map(said), ['left', 'left'], reason: 'what is not done yet is shown');
   });
 
+  test('a dose keeps how much was typed, and never takes it from the label', () async {
+    await book.record(id, idOf('0017'), vaccinate, Dose.dataOf(bottle, given: 6500));
+    await doses('17');
+    expect((row('0017').results.last.given, row('17').results.last.given), (6500, null));
+    await book.takeBack(id, idOf('0017'), vaccinate, reason: 'Not given');
+    expect((row('0017').results.last.outcome, row('0017').results.last.given), (Outcome.left, null));
+  });
+
   test('its top says where, when, who and with which bottle', () async {
     await doses('0017');
     final now = report();

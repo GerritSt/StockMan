@@ -8,6 +8,7 @@ class FileWords {
     required this.jobTitle,
     required this.jobColumn,
     required this.jobDone,
+    required this.ml,
     required this.picked,
     required this.groupTitle,
     required this.animal,
@@ -15,6 +16,9 @@ class FileWords {
 
   /// Each gets the name as it is saved, such as weigh, and gives what the farmer reads.
   final String Function(String job) jobTitle, jobColumn, jobDone;
+
+  /// Gives such as "6.5 ml" for thousandths of a ml.
+  final String Function(int thousandths) ml;
 
   /// Gives such as "Pregnant, due Jun 2027" for what was picked.
   final String Function(String job, Data picked) picked;
@@ -147,10 +151,14 @@ PaperCell _result(SessionReport report, ReportJob job, ReportResult result, File
         (final value?, _) => shownValue(job, value, words),
         // With one bottle, the line above the table already says which.
         (_, final bottle?) when report.bottles.length > 1 =>
-          '${words.jobDone(job.job)}, batch ${bottle.batch}',
-        _ => words.jobDone(job.job),
+          '${_given(job, result, words)}, batch ${bottle.batch}',
+        _ => _given(job, result, words),
       }),
     };
+
+/// The dose when somebody typed it, such as 6.5 ml. Otherwise only that it was given.
+String _given(ReportJob job, ReportResult result, FileWords words) =>
+    result.given == null ? words.jobDone(job.job) : words.ml(result.given!);
 
 /// Such as "Weight was 448 kg: Entered wrong". The reason stands as it was saved, because it can start
 /// with a name.

@@ -96,6 +96,7 @@ class SessionReport {
       Outcome.done,
       value: shown(last.latest),
       bottle: bottle == null ? null : ReportBottle.of(Bottle.fromData(bottle)),
+      given: last.data[Dose.given] as int?,
       reason: reason,
       earlier: earlier,
     );
@@ -161,7 +162,14 @@ class ReportRow {
 }
 
 class ReportResult {
-  const ReportResult(this.outcome, {this.value, this.bottle, this.reason, this.earlier = const []});
+  const ReportResult(
+    this.outcome, {
+    this.value,
+    this.bottle,
+    this.given,
+    this.reason,
+    this.earlier = const [],
+  });
 
   final Outcome outcome;
 
@@ -171,6 +179,9 @@ class ReportResult {
 
   /// The bottle a dose came from.
   final ReportBottle? bottle;
+
+  /// How much of it, in thousandths of a ml. Null when nobody typed it. What the label says is not the same.
+  final int? given;
 
   /// Why it was skipped, corrected or taken back. More than one reason stand after each other.
   final String? reason;

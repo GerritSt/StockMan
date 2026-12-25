@@ -15,6 +15,7 @@ const appWords = FileWords(
   jobTitle: jobTitle,
   jobColumn: jobResult,
   jobDone: jobDone,
+  ml: mlWords,
   picked: pickedWords,
   groupTitle: groupTitle,
   animal: animalWords,
@@ -92,6 +93,7 @@ final sevenJobs = SessionReport(
         ReportResult(
           Outcome.done,
           bottle: ReportBottle(product: 'Sample Wormer', batch: 'W1', expires: '2027-08'),
+          given: 6500,
         ),
         ReportResult(
           Outcome.done,

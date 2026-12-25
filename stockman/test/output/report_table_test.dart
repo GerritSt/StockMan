@@ -68,6 +68,15 @@ void main() {
     );
   });
 
+  test('a dose says how much, and only that it was given when nobody typed it', () {
+    const weight = ReportResult(Outcome.done, value: 438);
+    String dose(ReportResult result) => shown(weight, result).$2;
+    expect(dose(const ReportResult(Outcome.done, bottle: sample, given: 6000)), '6 ml');
+    expect(dose(const ReportResult(Outcome.done, bottle: sample, given: 6500)), '6.5 ml');
+    expect(dose(const ReportResult(Outcome.done, bottle: sample)), 'Given');
+    expect(dose(const ReportResult(Outcome.skipped, reason: 'Sick')), 'Skipped');
+  });
+
   test('two notes of one animal stand after each other', () {
     const skipped = ReportResult(Outcome.skipped, reason: 'Lame');
     expect(shown(skipped, skipped).$3, 'Weight skipped: Lame. Vaccine skipped: Lame');
@@ -101,6 +110,15 @@ void main() {
       ),
       appWords,
     );
+    final typed = ReportTable(
+      oneAnimal(
+        const ReportResult(Outcome.done, value: 300),
+        const ReportResult(Outcome.done, bottle: next, given: 6500),
+        bottles: const [sample, next],
+      ),
+      appWords,
+    );
+    expect(typed.rows.single.cells.last.text, '6.5 ml, batch 8');
     expect(table.rows.single.cells.last.text, 'Given, batch 8');
     expect(table.bottles.last, 'Vaccine: Sample, batch 8, expires January 2028');
   });

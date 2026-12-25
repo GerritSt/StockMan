@@ -58,7 +58,7 @@ void main() {
     expect(page, contains('<w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/>'));
     expect(rowsOf(page)[1], [
       '0017', 'Bonsmara cow', 'Group 1', '351', 'Damaged', '3', 'Pregnant, due Jun 2027', //
-      'Check again, hoof, limps on the left side', 'Given, batch W1', 'Given, batch 007',
+      'Check again, hoof, limps on the left side', '6.5 ml, batch W1', 'Given, batch 007',
     ]);
     final widths = [
       for (final width in RegExp(r'<w:gridCol w:w="(\d+)"').allMatches(page)) int.parse(width[1]!),
