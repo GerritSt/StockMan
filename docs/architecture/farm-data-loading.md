@@ -127,6 +127,8 @@ flowchart LR
 
 ### Phase 3 · Beta
 
+**Since 25 December 2026** Gerrit wants [one general place for photos](../plans/stages/3-beta/beta.md#photos-that-do-the-typing). A herd list on paper would come in there and use this path. The conditions below stand until he decides on the trial.
+
 - AI suggests the plan, only when the rules are unsure and the farmer agrees.
 - A photo of a page, only if typing tags proved too slow.
 - Limits on use, a switch to turn AI off, and a set of test files with known answers.

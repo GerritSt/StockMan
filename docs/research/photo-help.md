@@ -14,6 +14,41 @@ Gerrit asked on 25 December 2026 for "a general helper where a farmer can just g
 
 **Yes, for reading what is written. No, for saying what is wrong with a sick animal.** A photo fills in a draft and the farmer checks it. Start with the medicine label, then a written page about cattle that are already in the herd. The AI runs online and costs a farm a few rand a month. The danger is a wrong number that looks right. Nothing of this belongs in Ignus's version.
 
+## Gerrit's direction
+
+Said on 25 December 2026, after reading the first version of this page. It is a direction and not yet a go-ahead to build.
+
+| Gerrit's idea | In his words | When |
+| --- | --- | --- |
+| **One general place for photos** | "a general place where fotos can be taken [...] and then it is parsed, analyzed and stored in the correct place and the correct contextual actions are taken" | Not said |
+| **AI works in the background** | "a trustworthy way to use AI in the backend to help farmers with things such as data collection through photos" | Not said |
+| **AI is not what we sell** | "I dont want to use AI as a main marketing point as I dont think people especially farmers trust AI with their information as they dont understand it" | Always |
+| **A chat helper in the same place** | "in the future a chat helper aswell, LLM" | Later |
+| **Straight to a vet** | "direct contact with a vet sent the photo and a small report from an AI could be a very cool feature! For the future" | Later |
+
+**Suggested with it by Claude, not decided by Gerrit:**
+
+- The farmer checks a draft before anything is saved.
+- The report to the vet holds facts and no diagnosis.
+- The app says plainly that an outside service reads the photo. Selling the saved typing is fine. Hiding who reads it is not, and [the law and Apple ask for it](#privacy).
+- The one place for photos starts with the two kinds that pass the trial, and grows from there.
+
+### One place for photos
+
+What the app could do after it has worked out what a photo is. All of it is a suggestion.
+
+| The photo is | It goes to | The next step it offers |
+| --- | --- | --- |
+| A medicine label | The farm's medicine | Use this bottle now, or say that it has expired |
+| A page with weights | A weighing on that date | Look at the tags that were not found |
+| A herd list | The check page for a loaded list | Answer the questions, then load |
+| A vet's report | The visit it belongs to | Set a reminder for the next check |
+| A rain page | The farm's rain, once that exists | See the month |
+| An animal | That animal's card, after the farmer picks the tag | Remind me, or send to my vet |
+| Something else, or unclear | Nowhere yet | "What is this?" with the choices above |
+
+**The app never guesses in silence.** It says "This looks like a medicine label", and one tap changes it. Sorting is a new thing that can go wrong, so the [trial](#try-it-before-building) tests it too.
+
 ## Which photos, in which order
 
 All stages are proposals.
@@ -36,7 +71,7 @@ All stages are proposals.
 
 ## How it works for the farmer
 
-1. **Take the photo** where the job is: at a product, or at Work. Later one camera button can take all kinds, and the AI says which kind it is.
+1. **Take the photo** in the one place for photos, or where the job is, such as at a product. The app says what it thinks the photo is.
 2. **Say yes to sending it,** the first time for each kind of photo.
 3. **See a draft beside the photo.** What the AI could not read stays empty. The app itself checks tags against the herd, weights against earlier weights, and dates.
 4. **Correct and save.** Nothing is saved before this. The record keeps that it came from a photo, and can be taken back.
@@ -57,6 +92,33 @@ All stages are proposals.
 **What helps without a diagnosis:** a photo on the animal's record, a few plain questions about what the farmer sees, and one tap to send both to their own vet. Fixed danger signs, written and approved by a vet and not by AI, say "Phone the state vet today and do not move cattle". Examples to put to that vet: drooling, sores in the mouth or on the feet, several lame at once, sudden deaths.
 
 **What would change this:** a registered vet who answers through the app, and a trial with laboratory results.
+
+## Straight to a vet, later
+
+**The farmer sends, the vet decides.** Gerrit wants this for the future. The steps below are a suggestion.
+
+1. **Send to my own vet.** The app makes one page with the photo, and the farmer sends it by WhatsApp or email. It already makes PDF files and opens the phone's own window to share. This needs no AI and no contract with vets, so it can come first.
+2. **A vet answers inside the app.** Only after farmers use step 1, and with a registered vet and a lawyer at the table.
+
+**What the page holds:** tag, age, breed and group, recent treatments with their slaughter dates, when it began, how many animals, and what the farmer saw in their own words. Nearly all of it comes from the farm's records, without AI. AI may tidy or translate the farmer's note. It names no disease and suggests no medicine.
+
+**What the rules say.** This is a reading by a layperson.
+
+| Question | What was found |
+| --- | --- |
+| May a vet advise from a photo, without a visit? | The [rules of 2015](https://www.gov.za/sites/default/files/gcis_document/201511/39380rg10522gon1082.pdf) say nothing about photos, telephone or internet. A vet must know enough about the animal for "at least a general or preliminary assessment", through a consultation with the owner, and must keep records. **No rule or guideline of the Veterinary Council (SAVC) on advice from a distance was found, so ask the Council.** |
+| May a vet prescribe that way? | Probably not without seeing the animal. The rules forbid prescribing without that relationship. The [vets' association](https://www.sava.co.za/wp-content/uploads/2021/01/Prescription_Veterinary_Medicine_Leaflet.pdf) says that a vet must examine the animal before prescribing medicine of Schedule 3 and higher. |
+| May StockMan earn from it? | Careful. Rule 7(1) forbids a vet to take commission for referring clients, and limits with whom they may share a fee. |
+| Foot-and-mouth and other controlled diseases | The state vet still has to hear it [the same day](https://www.gov.za/sites/default/files/gcis_document/202607/54969gon7668.pdf). A message to a private vet does not replace that. |
+
+**This exists in South Africa already.**
+
+| Service | What it offers, by its own site |
+| --- | --- |
+| [My Comvet](https://comvetsa.com/mycomvet/) | For livestock farmers. A vet gives a first opinion from a distance, with no farm visits and no prescriptions. Free, or R95 a month for unlimited questions. Photos are not mentioned. |
+| [VetConnect](https://www.vetconnectsa.com/) | Pets and livestock. Video calls, and vets look at photos. The farmer's plan costs R199 a month. It does not say that its vets are registered with the Council. |
+
+Neither says how many farmers use it. **StockMan's difference** would be that the animal's history goes along with the photo. Linking to such a service may be better than finding vets ourselves.
 
 ## Which AI
 
@@ -110,8 +172,13 @@ Prices from [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing
 
 All three make exceptions for misuse and the law. **Never use Google's free service for farm data.** It may be used for training and read by people.
 
-- **The photo leaves South Africa.** A [local check of October 2026](https://know.2nth.ai/sa-llm-residency-validation) found that the current models of these companies run only abroad. POPIA [allows that](https://popia.co.za/section-72-transfers-of-personal-information-outside-republic/) with consent or a binding agreement. A written contract with the AI company is needed too. Let someone who knows the law check it.
-- **Ask first,** by name of the company. [Apple's rule 5.1.2](https://developer.apple.com/app-store/review/guidelines/) asks for this as well. Remove a photo's place and time details before it is sent.
+- **The photo leaves South Africa.** A [local check of October 2026](https://know.2nth.ai/sa-llm-residency-validation) found that the current models of these companies run only abroad. For a photo that holds personal information, POPIA asks three things:
+  1. **Tell the farmer** that it goes to another country and how well it is protected there ([section 18](https://popia.co.za/section-18-notification-to-data-subject-when-collecting-personal-information/)).
+  2. **Have a ground to send it,** such as the farmer's consent or a binding agreement ([section 72](https://popia.co.za/section-72-transfers-of-personal-information-outside-republic/)).
+  3. **Have a written contract** with the AI company about keeping it safe ([section 21](https://popia.co.za/section-21-security-measures-regarding-information-processed-by-operator/)).
+
+  POPIA also protects companies and trusts, so a farm's own details can count. Let someone who knows the law check it.
+- **Ask first,** by name of the company, in plain words. For example: "To read this photo, we send it to a computer service of OpenAI, outside South Africa. It may keep the photo for up to 30 days. You can also type it yourself." [Apple's rule 5.1.2](https://developer.apple.com/app-store/review/guidelines/) asks for this as well. Remove a photo's place and time details before it is sent.
 - **No people.** Tell the farmer to keep faces, ID numbers and phone numbers off the page.
 
 ## What others offer
@@ -128,7 +195,7 @@ All three make exceptions for misuse and the law. **Never use Google's free serv
 
 ## Try it before building
 
-**30 photos with known answers, no app and no real farm.**
+**30 photos to read and 5 to sort, with known answers. No app and no real farm.** Not started. It waits for Gerrit's yes.
 
 | Photos | What |
 | --- | --- |
@@ -137,11 +204,12 @@ All three make exceptions for misuse and the law. **Never use Google's free serv
 | 5 | Notebook pages, Afrikaans and English |
 | 5 | Herd lists on paper, with 0017 and 17, a crossed out row and a smudge |
 
-At least four people write, with an ordinary pen. Take the photos with an ordinary phone, some in bad light. Read each photo twice with four models: GPT-6.1 Terra, Gemini 3.1 Flash-Lite, Claude Haiku 5.5 and Claude Sonnet 5.6. At the prices above that costs under R100, but a company may ask for a bigger deposit. Then let someone who did not write the page correct the drafts, and time it against typing.
+Add 5 photos that belong nowhere, such as a gate or an empty page, to test the sorting. At least four people write, with an ordinary pen. Take the photos with an ordinary phone, some in bad light. Read each photo twice with four models: GPT-6.1 Terra, Gemini 3.1 Flash-Lite, Claude Haiku 5.5 and Claude Sonnet 5.6. At the prices above that costs under R100, but a company may ask for a bigger deposit. Then let someone who did not write the page correct the drafts, and time it against typing.
 
 | Result | Then |
 | --- | --- |
 | **Go on:** no wrong tag, weight or day count is left after the app's checks and the person's look, at least 9 of 10 labels are otherwise right, and it takes at most half the time of typing | Design the label photo |
+| **Sorting is good enough:** at least 33 of the 35 are named rightly, and none that belongs nowhere is filed | Design the one place for photos. Otherwise the farmer says what it is. |
 | **Repair once:** wrong numbers are left, but a clearer page or check would have caught them | Change that and repeat |
 | **Stop:** a wrong number still gets past the person, or checking takes as long as typing | Leave pages out. The label is judged by itself. |
 
@@ -152,12 +220,13 @@ At least four people write, with an ordinary pen. Take the photos with an ordina
 1. [Beta](../architecture/farm-data-loading.md#phase-3--beta) now takes a photo of a page only if typing proves too slow. Proposed: the trial decides, the medicine label comes first and the page second.
 2. Pages about cattle that are already in the herd come before herd lists, the other way round from [now](onboarding-farm-data.md#the-short-answer).
 3. A place to type rain joins the later list.
-4. Sick animals get a photo and a way to the vet, and no AI.
+4. Sick animals get a photo and a way to the vet, and no diagnosis by AI.
+5. The [Beta page](../plans/stages/3-beta/beta.md#photos-that-do-the-typing) and the [later list](../plans/product-experience.md#nice-to-haves) now hold Gerrit's direction. Points 1 to 3 still wait for his yes.
 
 **Ignus's version stays without it.** It needs an account with an AI company, a server part, a consent page and a new privacy policy, and nobody has tried it on our kind of page. On 4 January, look at three bottles and one written page with him, and ask before taking a photo of them.
 
 ## Still open
 
 - Whether the photo beats typing on a real label. A label has about seven fields and is typed once for each product. The batch and expiry come back with every new bottle.
-- How the vets' rule applies to an app that shows danger signs.
+- How the vets' rule applies to an app that shows danger signs, and whether the Council has a view on advice from a photo.
 - Which company, after the trial.

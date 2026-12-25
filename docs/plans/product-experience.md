@@ -3,7 +3,7 @@ title: StockMan product experience
 summary: What works on the phone, what a farmer must finish in the MVP and what comes after public release.
 status: draft
 share: true
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # StockMan product experience
@@ -72,7 +72,8 @@ Keep these outside the MVP. Revisit an idea when the stated problem appears. Rec
 | Shared ownership | Record percentage interests in one animal | A pilot farm actually needs split ownership | Try one jointly owned bull and verify that herd totals count it once. |
 | Scheduled activities | Plan the next session, assign work and see what is coming up | The recorder repeatedly rebuilds the same dated list | Prepare a suggested list from a farmer-chosen date. Require confirmation before starting. |
 | Reminders and follow-ups | Return to an unresolved animal without keeping a separate diary | Farmers can show missed follow-ups after sessions | An optional due list with snooze, completion and cancellation. No automatic messages. |
-| AI assistance | Ask a question about the herd or draft a short handover | Records have stable meanings, useful history and access boundaries | Answer “Which cattle did we skip?” with the source records. Compare with a deterministic filter. Keep any write behind explicit review. |
+| Send a sick animal's photo to a vet | Reach a vet with a photo and a short report. Gerrit's idea on 25 December 2026, "for the future". The [research](../research/photo-help.md#straight-to-a-vet-later) has the rules for vets and who offers it already. | Farmers use photos in StockMan, and a registered vet wants to take part | Suggested: one page of facts from the animal's record, sent to the farmer's own vet by WhatsApp. No diagnosis. Ask vet and farmer if it saved a call or a trip. |
+| AI assistance | Ask a question about the herd or draft a short handover. On 25 December 2026 Gerrit placed a chat helper in the [one place for photos](stages/3-beta/beta.md#photos-that-do-the-typing), in the future. | Records have stable meanings, useful history and access boundaries | Answer “Which cattle did we skip?” with the source records. Compare with a deterministic filter. Keep any write behind explicit review. |
 | Camera entry | Reduce typing with gloves on | Measured time or wrong-tag errors justify another input path | Test similar tags. Never save a guessed identity. |
 | Voice session assistant | Open a session and say the tag, weight and “vaccinated” with both hands busy. The phone handles routine entries offline. A larger online assistant answers questions about the herd. | The [one-phone checks](stages/2-field-mvp/field-mvp-testing.md#one-person-one-phone) have passed, and measured time or wrong-tag errors justify another input path | Say 0017 and 17 with 348.5 kg in Afrikaans and English over kraal noise, with no signal. Show each entry large and read it back before saving. Never save a guessed identity or count a misheard word as a dose. Compare time and errors with the keypad. |
 | Forecasts and comparisons | Plan sale groups or identify animals needing another measurement | There are repeated dated weights with comparable management groups | Show assumptions and sample size. Check predictions against later readings before using them for decisions. |

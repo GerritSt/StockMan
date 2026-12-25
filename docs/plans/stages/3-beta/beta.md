@@ -3,7 +3,7 @@ title: Stage 3 · What Beta is
 summary: The app goes on Google Play and Apple's TestFlight so anyone can start using it.
 status: draft
 share: true
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Stage 3 · Beta
@@ -48,6 +48,20 @@ His starting point:
 - **The main difference is what each one sees.** Each profile gets its own views and pages.
 
 **Still to design:** the pages for each profile, and what a worker can't do.
+
+## Photos that do the typing
+
+**Gerrit's direction of 25 December 2026.** One general place to take photos. The app works out what the photo is, reads it, stores it in the right place and offers the right next step. AI does this in the background and is not a marketing point, because farmers may not trust it with their information. A chat helper in the same place, and a photo with a short report straight to a vet, are for [later](../../product-experience.md#nice-to-haves).
+
+**Suggested, not decided:**
+
+- Start it in Beta, with the medicine label, then a written page about cattle that are already in the herd.
+- The farmer checks a draft before anything is saved. Typing always works.
+- The app says plainly, before the first photo of a kind, which outside service reads it.
+- It names no disease and no treatment.
+- A [trial with invented photos](../../../research/photo-help.md#try-it-before-building) decides whether it is built at all.
+
+The reasons, costs and rules are in the [research](../../../research/photo-help.md). None of this approves building.
 
 ## Activities
 
