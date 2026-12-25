@@ -1,7 +1,7 @@
 ---
 title: "The app's icon: Gerrit's bull, made for a phone"
 summary: The logo Gerrit drew beside the icon made from it, big, as big as on a phone, and in one colour.
-status: active
+status: agreed
 share: false
 updated: 2026-12-26
 ---
@@ -32,6 +32,6 @@ On Android 13 and Android 7, each on a phone in the computer, the phone drew the
 
 ## Result
 
-**Reviewed by Gerrit on 26 December 2026: "Keep the new icon".** He could also have his logo exactly as he drew it. The icon is in Ignus's version, and goes into the next app file, unless he picks another.
+**Reviewed by Gerrit on 26 December 2026: "Keep the new icon".** He could also have his logo exactly as he drew it. The icon is in Ignus's version, and goes into the next app file.
 
-**Open again the same night.** He asked for something livelier and liked the bull with a yellow ear tag, but not yet how the tag hangs: "Just the alignment between the head and the tag. Give me some more options." Until he picks one, the icon on this page stays.
+**He looked further the same night, and came back to it.** He asked which icon "would induce a bit of dopamine". Out of five ideas he picked the bull with a yellow ear tag, and found the tag's place beside the head "a bit weird". After six more options he said: "Let's keep the icon with this new design". So the bull stays without a tag.
