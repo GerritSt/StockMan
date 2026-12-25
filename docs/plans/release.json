@@ -1,10 +1,10 @@
 {
   "stage": "mvp",
   "version": "1.0.0",
-  "phase": "test",
+  "phase": "build",
   "goal": "On 4 January 2027 Ignus and a second person work through one small farm day on their own Android phones, on one herd of invented cattle, and nothing saved is lost or wrong.",
-  "decision": "Gerrit, 24 December 2026, 12:56 in South Africa: \"Ok my review is done, I don't understand enough of the architecture to realise if it good or not. I just want code that is easy for me to understand therefore modular and in good structure. Then you can start with the tasks. [...] Then you can start with the building. I am going afk now so you can coordinate and build as long as you like. Please just document propperly so that I can see what was done.\" This covers building the listed tasks. He did not speak about bringing app code into development, so it gathers on feature/ignus-version until he says yes to that. On the same day the release lead fitted file names in the open tasks and the version of the pdf package to the first slice. Later that day the joining task got the return of a shared farm to a new phone, which the approved plan already named without an owner. Nothing in scope, design or checks changed. On 24 December 2026, 23:09 in South Africa, he chose \"Ask twice above 1500 kg\" for a first weight. That changed one line of the code design. On 24 December 2026, 23:51 in South Africa, after trying the app, he wrote: \"I am not seeing the other activities in the ignus mvp, can you add those as wel\". This covers building the other fifteen of the seventeen common jobs that he chose on 23 December, tasks 19 to 24. The copy test/v1.0.0-mvp.2 stays as it is, as the version for 4 January if the new jobs are not ready. On 25 December 2026, 07:29 in South Africa, he chose \"Repair them now\" for three small faults that the test of v1.0.0-mvp.3 and a walk on a simulated phone had shown: a jumping box that can choose another mother, jobs for an animal that was sold on another phone, and words on a grey button. Nothing in scope, design or checks changed.",
-  "approved": "c578070259a110989b20fca723affa13357d36b5",
+  "decision": "Gerrit, 24 December 2026, 12:56 in South Africa: \"Ok my review is done, I don't understand enough of the architecture to realise if it good or not. I just want code that is easy for me to understand therefore modular and in good structure. Then you can start with the tasks. [...] Then you can start with the building. I am going afk now so you can coordinate and build as long as you like. Please just document propperly so that I can see what was done.\" This covers building the listed tasks. He did not speak about bringing app code into development, so it gathers on feature/ignus-version until he says yes to that. On the same day the release lead fitted file names in the open tasks and the version of the pdf package to the first slice. Later that day the joining task got the return of a shared farm to a new phone, which the approved plan already named without an owner. Nothing in scope, design or checks changed. On 24 December 2026, 23:09 in South Africa, he chose \"Ask twice above 1500 kg\" for a first weight. That changed one line of the code design. On 24 December 2026, 23:51 in South Africa, after trying the app, he wrote: \"I am not seeing the other activities in the ignus mvp, can you add those as wel\". This covers building the other fifteen of the seventeen common jobs that he chose on 23 December, tasks 19 to 24. The copy test/v1.0.0-mvp.2 stays as it is, as the version for 4 January if the new jobs are not ready. On 25 December 2026, 07:29 in South Africa, he chose \"Repair them now\" for three small faults that the test of v1.0.0-mvp.3 and a walk on a simulated phone had shown: a jumping box that can choose another mother, jobs for an animal that was sold on another phone, and words on a grey button. Nothing in scope, design or checks changed. On the same day, 07:33 in South Africa, he wrote: \"I would also like to enable Google sign-in so that we can really quickly, easily sign in.\" That adds one way to sign in to F10 and one paragraph to the code design.",
+  "approved": "fbb5c1b89c99fb04e459f75f7fcd9e7a80e1ad00",
   "codeDesign": "docs/plans/stages/2-field-mvp/mvp-code-design.md",
   "questions": [],
   "checks": [
@@ -46,7 +46,7 @@
     },
     {
       "id": "F10",
-      "check": "A person registers and signs in once with email and password, then opens the app and works without signal. The right person stands on every record."
+      "check": "A person registers and signs in once, with email and password or with Google, then opens the app and works without signal. The right person stands on every record."
     },
     {
       "id": "F11",
@@ -188,11 +188,6 @@
     }
   ],
   "blockers": [],
-  "candidate": {
-    "commit": "4d950cec85a1995c5da78ca8484e0ad64bf46020",
-    "build": "demo-1.0.0-mvp.5",
-    "branch": "test/v1.0.0-mvp.5",
-    "structure": "The code was built the way the code design says, also the three small repairs. No difference breaks a check. Small ones for Review: seven files are over the 300 lines aimed for, sessions with 436 and record_popup with 429 the most, and two packages are not used. Report: docs/releases/v1.0.0-mvp.5.md on development."
-  },
+  "candidate": null,
   "results": []
 }
