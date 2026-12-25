@@ -1,14 +1,14 @@
 ---
 title: Stage 2 · Old weights from the farmer's list
 summary: How old weights come in with the cattle list, what the farmer sees when something is odd, and what fits before 1 January.
-status: draft
+status: living
 share: true
 updated: 2026-12-25
 ---
 
 # Old weights from the farmer's list
 
-**Gerrit asked for this on 25 December 2026,** as a part of getting a farm's data in at the start: "Is this old weights from excel a part of data importation for intial onboarding into the app? if so yes lets do it". He agreed the same day to draw three versions of this plan. They are in [round 27](../../../design/mockups/2026-12-25-old-weights/README.md), and he picked **Your sheet** that evening. It is being built.
+**Gerrit asked for this on 25 December 2026,** as a part of getting a farm's data in at the start: "Is this old weights from excel a part of data importation for intial onboarding into the app? if so yes lets do it". He agreed the same day to draw three versions of this plan. They are in [round 27](../../../design/mockups/2026-12-25-old-weights/README.md), and he picked **Your sheet** that evening. [It is built](../../../build-log/old-weights.md) and waits for his yes to come into Ignus's version.
 
 **Today** [loading a list](../../../build-log/load-excel-list.md) finds the weight columns, counts them and leaves them out. This is the first part of [phase 2 of the loading](../../../architecture/farm-data-loading.md#phase-2--before-other-testers). The other parts of phase 2 stay out, and none of them is needed for this one.
 
@@ -44,8 +44,8 @@ The app never changes or fills in a number. What has a question waits, and every
 | **12/11 without a year** | The same question, with the last 12 November that has passed as the first answer |
 | **A day after today, or before the animal was born** | It waits, with the reason |
 | **Not a weight,** such as "siek" or a dash | It stays out, and the page says how many |
-| **An odd weight** | One question for all of them. Each shows its tag, day and the weights around it, with Load it or Leave it out. |
-| **A tag that isn't in the herd** | One question for all of them: leave their weights out, or add them as cattle. Cattle that the list calls sold or dead stay out, with their weights. |
+| **An odd weight** | A question for each, on its own cell of the sheet. It shows the tag, the day and the weights around it, with Leave it out or Load it as it is. |
+| **A tag that isn't in the herd** | One question: leave its weights out, or add it as an animal. Cattle that the list calls sold or dead stay out, with their weights. |
 | **The same weighing twice** | The same animal, day and weight counts once, without a question |
 | **Two different weights for one animal on one day** | A question with both. A weight that was typed in StockMan on that day stays, whatever the list says. |
 

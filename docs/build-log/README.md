@@ -70,6 +70,7 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | [Find any animal and see its history](herd-and-animal.md) | The herd is one list you can sort, search and filter. A tap on an animal opens its card with everything that happened to it. | 2026-12-24 |
 | [Load a cattle list from Excel](load-excel-list.md) | Load a whole herd from an Excel or CSV file, check it first, answer what is not clear, and take it back when it was wrong. | 2026-12-25 |
 | [Look and three pages](look-and-pages.md) | The app now looks like the design you approved, with a Farm, a Work and a Herd page. Every later screen is made from the same parts. | 2026-12-24 |
+| [Old weights with the cattle list](old-weights.md) | Weights from the farmer's list come in on the day they were weighed, with the questions on the farmer's own sheet. Not in Ignus's version yet. | 2026-12-25 |
 | [The farm remembers the other common jobs](other-jobs-record.md) | The other fifteen jobs can be saved, undone and told back. The pages for them come next. | 2026-12-24 |
 | [Medicine and feedback in the profile](profile-extras.md) | The profile shows the medicine you used before and lets you send feedback from your phone. | 2026-12-24 |
 | [Profiles and joining](profiles-and-joining.md) | The farmer invites someone with a code, and farmer, foreman and worker each see the pages for their work. | 2026-12-24 |

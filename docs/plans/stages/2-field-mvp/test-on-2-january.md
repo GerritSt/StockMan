@@ -117,6 +117,18 @@ For `mvp.8` and later. A computer walks steps 41 to 46 in every test of the app,
 | 49 | Tap **Move** again, choose a camp and go back with the arrow of the phone. | It asks **The move is not saved** before it closes. |
 | 50 | On the herd list, tap the **+** with your thumb, also with a glove or dirty hands. Then set the letters of the phone to large and open **Sell cattle**, **Dip** and **Move a group**. | The plus is easy to hit. Every title is whole, and **Choose** or **Change** stands beside what was chosen. |
 
+## Old weights
+
+**Only for a copy that has them.** They are [built and tested](../../../build-log/old-weights.md), and `mvp.8` doesn't have them. They come in only when Gerrit says so, before the evening of 1 January. A computer walks these steps in every test of that version.
+
+**Do steps 51 to 53 on phone A straight after step 50.** First download the [list with invented old weights](https://github.com/GerritSt/StockMan/raw/development/docs/plans/stages/2-field-mvp/old-weights-for-2-january.xlsx) on phone A. It has eight rows, and one weight in it is wrong on purpose.
+
+| | Do this | This must happen |
+| --- | --- | --- |
+| 51 | On Herd, tap the **+**, **From an Excel list**, and choose the file. For **Gewig Mrt 2026**, tap **Pick the day** and choose the 14th. For 0713, tap **Leave it out**. Move the sheet sideways with your thumb. Then tap **The columns are right** and load. | It asks on your own sheet, with the cell lit. The tag stays in view when the sheet moves. The button says **Load 7 cattle and 23 old weights**. |
+| 52 | Open 0017. Compare its weight on top with its history. Then open 0713. | The weight on top of 0017 is still the newest one of StockMan. Three older weights say **From your list**, on 12 Nov 2025, 14 Mar and 20 Jun 2026. 0713 has only two. |
+| 53 | On Herd, tap the **+**, **From an Excel list**, **Take it back**, and then **Only the 23 old weights**. Tap **Take it back** once more. | First the weights go and the seven cattle stay. Then the herd is as it was before step 51. |
+
 **Two things that are meant to be so.** One person who signs in on two phones counts as one, so both phones can record in the same session. And a phone that is switched off can't give its session up, so the other one waits.
 
 ## What the computer covers

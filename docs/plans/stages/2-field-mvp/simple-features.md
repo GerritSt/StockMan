@@ -131,7 +131,7 @@ Six pieces, drawn in three rounds. Each round gives three working versions with 
 | **A forgotten password** | Needs the business's own web address and an email service. |
 | **The privacy policy** | The [draft](../../../store/privacy-policy.md) still needs the name of the business, an address and a check by Gerrit and Ignus. |
 | **Looking around without an account** | It changes the first pages, which the phone test starts with. |
-| **Old weights from Excel** | Asked for again on 25 December, after the list came in. The [plan](old-weights.md) waits for Gerrit. |
+| **Old weights from Excel** | Asked for again on 25 December, after the list came in. They are [built and tested](../../../build-log/old-weights.md), and come into Ignus's version only when Gerrit says so. |
 | **Statistics** | Gerrit wants to hear first what farmers need. |
 | **Photos of animals** | They have to reach the other phone with weak signal. They stay in [Beta](../3-beta/beta.md). |
 | **More than one reminder for each animal** | Ignus has to say whether he needs it. |

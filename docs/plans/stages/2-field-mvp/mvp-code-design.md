@@ -171,6 +171,17 @@ On 24 December 2026 at 23:51 in South Africa, after trying the app, Gerrit wrote
 - **It holds** the group they came from and went to, the weights in whole grams by calf, and the mother of each calf on that day. The mothers are in `about` too, so that their history shows it.
 - **`Farm.results`** gives such a weight as a result of Weigh. So the herd list, a dose by weight and the check on odd weights count it without knowing of weaning.
 
+**Old weights from a list, 25 December 2026.** On `feature/old-weights`, not in Ignus's version yet.
+
+| Kind of record | What it holds |
+| --- | --- |
+| `old-weights` | The weights of one weighing day, in whole grams by animal, with the ID of the load. Its day is the day of the weighing. At most 250 animals. |
+| `weights-loaded` | That a list with old weights was loaded, the notes from it, and the weights that wait for an answer. At most 2000 in one record. |
+| `old-weight-wrong` | One old weight that somebody found to be wrong. The weights beside it stay. |
+
+- **`Farm.results`** is in the order of the day of the work, and on the same day in the order of saving. So the latest weight is the one of the newest day, for a dose, the herd list and the check on odd weights.
+- **`Asks`** in `farm/list/` got four new questions. The cattle and the weights of one load are saved together, or nothing is.
+
 **The account and the file, 25 December 2026.** No new word in the records.
 
 - **`Account.changePassword`** signs in with the old password and only then saves the new one. When an answer gets lost it says that nobody knows, and never that it failed. `User.signsInWith` says password, Google or both.

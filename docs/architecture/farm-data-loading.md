@@ -17,7 +17,7 @@ On 23 December 2026 Gerrit agreed the [order of what to support first](../resear
 | Phase | Stage | What a farmer can do | Size |
 | --- | --- | --- | --- |
 | 1 | Field MVP, first farm | Load one cattle list from Excel or CSV, checked on the phone. Type tags quickly without a file. | Medium |
-| 2 | Field MVP, before other testers | Load old weights with their dates, exports from the testers' own programs, and a changed list again. | Medium |
+| 2 | Field MVP, before other testers | Load old weights with their dates ([built](../build-log/old-weights.md), not in Ignus's version yet), exports from the testers' own programs, and a changed list again. | Medium |
 | 3 | Beta | Let AI suggest the layout when the app is unsure. Photograph a page if typing proves too slow. | Medium |
 | 4 | Production | Load from scales and tag readers. Link to breed society and national systems. | Large, one link at a time |
 
