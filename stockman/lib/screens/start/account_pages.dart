@@ -114,8 +114,6 @@ class _AccountFormState extends State<_AccountForm> {
       _password = TextEditingController();
   bool _showPassword = false;
 
-  static const _shortest = 8;
-
   @override
   void dispose() {
     _name.dispose();
@@ -126,13 +124,12 @@ class _AccountFormState extends State<_AccountForm> {
 
   /// The first thing that is still missing, or null.
   String? get _missing {
-    final email = _email.text.trim(), short = _shortest - _password.text.length;
+    final email = _email.text.trim();
     if (_isNew && _name.text.trim().isEmpty) return 'Enter your name';
     if (email.isEmpty) return 'Enter your email';
     if (!RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(email)) return 'Check the email';
     if (_password.text.isEmpty) return 'Enter a password';
-    if (_isNew && short > 0) return short == 1 ? '1 more character' : '$short more characters';
-    return null;
+    return _isNew ? tooShort(_password.text) : null;
   }
 
   Future<void> _send() async {

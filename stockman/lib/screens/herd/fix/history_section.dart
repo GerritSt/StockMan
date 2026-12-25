@@ -5,6 +5,7 @@ import '../../../farm/jobs/all_jobs.dart';
 import '../../../farm/record.dart';
 import '../../../farm/undo.dart';
 import '../../farm_scope.dart';
+import '../../look/fix_line.dart';
 import '../../look/look.dart';
 import '../../look/word_button.dart';
 import '../../words/day_words.dart';

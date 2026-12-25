@@ -2,6 +2,7 @@ import 'two_phones.dart';
 import 'package:stockman/sharing/farm_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:stockman/account/account.dart';
 import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/people.dart';
@@ -37,27 +38,101 @@ void main() {
     expect(find.text('Farmer'), findsOneWidget);
     await savePicture(tester, 'sign-in-and-people-profile');
 
-    await tap(tester, 'Change');
-    await savePicture(tester, 'sign-in-and-people-name');
+    await tap(tester, 'Your account');
+    await savePicture(tester, 'account-page-open');
+    await tester.tap(find.bySemanticsLabel('Change name'));
+    await tester.pumpAndSettle();
+    expect(mainButton(tester), ('Type another name', false));
     await tester.enterText(find.byType(TextField), ' ');
     await tester.pump();
-    expect(mainButton(tester), ('Save', false));
-    await tester.enterText(find.byType(TextField), 'Anna Botha');
+    expect(mainButton(tester), ('Type another name', false));
+    await tester.enterText(find.byType(TextField), 'Anna Botha ');
     await tester.pump();
-    await tap(tester, 'Save');
+    await savePicture(tester, 'account-page-name');
+    await tap(tester, 'Call me Anna Botha');
     expect(find.byType(TextField), findsNothing);
-    expect(find.text('Anna Botha'), findsOneWidget);
+    expect(find.text('Your name is Anna Botha'), findsOneWidget);
     final farm = openFarm(tester).farm;
     expect({for (final record in farm.records) farm.personName(record.person)}, {'Anna Botha'});
   });
 
-  testWidgets('the same name again saves nothing', (tester) async {
-    await open(tester);
-    final before = openFarm(tester).farm.records.length;
-    await tap(tester, 'Change');
-    await tap(tester, 'Save');
+  Future<void> openPassword(WidgetTester tester) async {
+    await tap(tester, 'Your account');
+    await tester.tap(find.bySemanticsLabel('Change password'));
+    await tester.pumpAndSettle();
+  }
+
+  const fresh = 'New password, at least 8 characters';
+
+  testWidgets('a new password works from then on, and the farm stays open', (tester) async {
+    onPhone(tester);
+    final account = await open(tester);
+    await openPassword(tester);
+    expect(mainButton(tester), ('Enter the old password', false));
+    await type(tester, 'Old password', 'sample-pass');
+    expect(mainButton(tester), ('Enter a new password', false));
+    await type(tester, fresh, 'sample-pass');
+    expect(mainButton(tester), ('Choose another password', false));
+    await type(tester, fresh, 'another');
+    expect(mainButton(tester), ('1 more character', false));
+    await savePicture(tester, 'account-page-password');
+    await type(tester, fresh, 'another-pass');
+    expect(tester.widgetList<TextField>(find.byType(TextField)).map((one) => one.obscureText), [true, true]);
+    await tap(tester, 'Show the passwords');
+    expect(tester.widgetList<TextField>(find.byType(TextField)).map((one) => one.obscureText), [
+      false,
+      false,
+    ]);
+    await tap(tester, 'Change the password');
+    expect(find.text('Your password is changed'), findsOneWidget);
     expect(find.byType(TextField), findsNothing);
-    expect(openFarm(tester).farm.records, hasLength(before));
+    expect(openFarm(tester).farm.cattle, hasLength(100));
+
+    await account.signOut();
+    await expectLater(
+      account.signIn(email: 'anna@example.com', password: 'sample-pass'),
+      throwsA(AccountProblem.wrongPassword),
+    );
+    await account.signIn(email: 'anna@example.com', password: 'another-pass');
+  });
+
+  testWidgets('when it does not work it says why, and keeps what was typed', (tester) async {
+    onPhone(tester);
+    final account = await open(tester);
+    await openPassword(tester);
+    await type(tester, 'Old password', 'not-this-one');
+    await type(tester, fresh, 'another-pass');
+    await tap(tester, 'Change the password');
+    expect(find.text('The old password is wrong.'), findsOneWidget);
+
+    account.problem = AccountProblem.noSignal;
+    await type(tester, 'Old password', 'sample-pass');
+    await tap(tester, 'Change the password');
+    expect(find.text('This needs signal. Try again.'), findsOneWidget);
+
+    account
+      ..problem = null
+      ..losesAnswer = true;
+    await tap(tester, 'Change the password');
+    expect(find.textContaining('No answer came'), findsOneWidget);
+    expect(account.user!.name, 'Anna');
+    await tap(tester, 'Change the password');
+    expect(find.text('Your password is changed'), findsOneWidget);
+  });
+
+  testWidgets('someone who came with Google sees that, and no password', (tester) async {
+    onPhone(tester);
+    final account = StandInAccount();
+    await account.signInWithGoogle();
+    await openStockMan(tester, files: MemoryFiles(), account: account);
+    await tap(tester, 'Try a sample farm');
+    await openProfile(tester);
+    await tap(tester, 'Your account');
+    expect(find.text('Google'), findsOneWidget);
+    expect(find.text('Password'), findsNothing);
+    expect(find.text('U.S. Department of Agriculture, CC BY 2.0'), findsOneWidget);
+    await tap(tester, 'Close');
+    expect(find.text('Google'), findsNothing);
   });
 
   testWidgets('a name that is not saved stays in the field', (tester) async {
@@ -102,6 +177,7 @@ void main() {
     final files = MemoryFiles();
     final account = await open(tester, files: files);
     final farm = openFarm(tester).me.farm;
+    await tap(tester, 'Your account');
     await tap(tester, 'Sign out');
     await savePicture(tester, 'sign-in-and-people-sign-out');
     await tap(tester, 'Cancel');
@@ -143,7 +219,9 @@ void main() {
     expect(find.text('Worker'), findsOneWidget);
     await tap(tester, 'Name of the farm');
     expect(find.byType(TextField), findsNothing);
-    await tap(tester, 'Change');
+    await tap(tester, 'Your account');
+    await tester.tap(find.bySemanticsLabel('Change name'));
+    await tester.pumpAndSettle();
     expect(find.byType(TextField), findsOneWidget);
   });
 
@@ -153,18 +231,25 @@ void main() {
       await open(tester);
       await openFarm(tester).renameFarm('Farm with a very long name 123');
       await tester.pumpAndSettle();
-      for (final row in ['Change', 'Name of the farm']) {
-        await tap(tester, row);
-        tester.view.viewInsets = const FakeViewPadding(bottom: 270 * 2);
-        await tester.pumpAndSettle();
-        expect(find.text('Save').hitTestable(), findsOneWidget);
-        tester.view.viewInsets = FakeViewPadding.zero;
-        await tap(tester, 'Cancel');
-      }
-      for (final row in ['Where are my records?', 'Sign out']) {
-        await tap(tester, row);
-        await tap(tester, row == 'Sign out' ? 'Cancel' : 'Close');
-      }
+      await openPassword(tester);
+      if (width == 320) await savePicture(tester, 'account-page-small');
+      tester.view.viewInsets = const FakeViewPadding(bottom: 270 * 2);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Enter the old password'));
+      await tester.pumpAndSettle();
+      expect(find.text('Enter the old password').hitTestable(), findsOneWidget);
+      tester.view.viewInsets = FakeViewPadding.zero;
+      await tester.pumpAndSettle();
+      await tap(tester, 'Sign out');
+      await tap(tester, 'Cancel');
+      await tap(tester, 'Name of the farm');
+      tester.view.viewInsets = const FakeViewPadding(bottom: 270 * 2);
+      await tester.pumpAndSettle();
+      expect(find.text('Save').hitTestable(), findsOneWidget);
+      tester.view.viewInsets = FakeViewPadding.zero;
+      await tap(tester, 'Cancel');
+      await tap(tester, 'Where are my records?');
+      await tap(tester, 'Close');
       if (width == 320 && text == 1.3) await savePicture(tester, 'sign-in-and-people-profile-small');
     });
   }

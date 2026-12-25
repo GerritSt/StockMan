@@ -10,7 +10,11 @@ class SignInService {
       final body = await utf8.decoder.bind(request).join();
       asked.add((request.uri.toString(), body.isEmpty ? null : jsonDecode(body)));
       final page = request.uri.path;
-      final reply = answers.containsKey(page) ? answers[page] : (status, answer);
+      final reply = next.isNotEmpty
+          ? next.removeAt(0)
+          : answers.containsKey(page)
+          ? answers[page]
+          : (status, answer);
       if (silent || reply == null) return;
       request.response
         ..statusCode = reply.$1
@@ -34,6 +38,9 @@ class SignInService {
   /// What one page answers instead, by its path. Null when it never answers. With 302 it is the address of
   /// another page.
   final answers = <String, (int, String)?>{};
+
+  /// What it answers first, one after another. Null for an answer that never comes.
+  final next = <(int, String)?>[];
 
   /// Takes the question and never answers, as with a very weak signal.
   bool silent = false;
@@ -61,20 +68,23 @@ class SignInService {
   );
 }
 
-Map<String, Object?> session({Map<String, Object?> about = const {'name': 'Anna'}}) => {
+Map<String, Object?> session({
+  Map<String, Object?> about = const {'name': 'Anna'},
+  List<String> ways = const ['email'],
+}) => {
   // A key that ran out long ago.
   'access_token': 'x.${base64Url.encode(utf8.encode('{"exp":1000000000}'))}.x',
   'token_type': 'bearer',
   'expires_in': 3600,
   'refresh_token': 'sample',
-  'user': person(about),
+  'user': person(about, ways: ways),
 };
 
-Map<String, Object?> person(Map<String, Object?> about) => {
+Map<String, Object?> person(Map<String, Object?> about, {List<String> ways = const ['email']}) => {
   'id': '8b0e958a-7319-487d-ae40-0490b6947df1',
   'aud': 'authenticated',
   'email': 'anna@example.com',
-  'app_metadata': <String, Object?>{},
+  'app_metadata': {'provider': ways.first, 'providers': ways},
   'user_metadata': about,
   'created_at': '2026-12-24T12:06:15Z',
 };

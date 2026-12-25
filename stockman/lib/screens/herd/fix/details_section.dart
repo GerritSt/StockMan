@@ -8,6 +8,7 @@ import '../../../farm/list/loads.dart';
 import '../../../farm/people.dart';
 import '../../../farm/record.dart';
 import '../../farm_scope.dart';
+import '../../look/fix_line.dart';
 import '../../look/look.dart';
 import '../../look/word_button.dart';
 import '../../words/detail_words.dart';

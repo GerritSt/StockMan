@@ -15,6 +15,7 @@ import 'ask_name.dart';
 import 'feedback.dart';
 import 'join_farm.dart';
 import 'medicine_page.dart';
+import 'my_account.dart';
 import 'people_page.dart';
 
 /// The person in the header of a page, which opens their profile.
@@ -32,7 +33,7 @@ class ProfileButton extends StatelessWidget {
   }
 }
 
-/// Your name, your farm and signing out.
+/// Your account, your farm and the app.
 Future<void> openProfile(BuildContext context) =>
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => const _ProfilePage()));
 
@@ -68,17 +69,13 @@ class _ProfilePageState extends State<_ProfilePage> {
   @override
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), farm = scope.farm, book = scope.book;
-    final name = farm.personName(book.me.person), shared = scope.sharing.state.shared;
+    final shared = scope.sharing.state.shared;
     return Scaffold(
       appBar: const FarmHeader('Profile'),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 20),
         children: [
-          _Me(
-            name: name,
-            email: AppScope.of(context).phone.account.user?.email ?? '',
-            onTap: () => askName(context, title: 'Your name', now: name, save: book.renameMe),
-          ),
+          const MyAccount(),
           const PartHeading('Farm'),
           _Row('People', value: '${farm.people.length}', onTap: () => openPeople(context)),
           _Row('What I do', value: profileWords(book.profile)),
@@ -119,56 +116,18 @@ class _ProfilePageState extends State<_ProfilePage> {
               onTap: () => _whereRecordsAre(context, shared: shared),
             ),
           ),
-          _Row('Sign out', arrow: false, onTap: () => _askSignOut(context)),
         ],
       ),
     );
   }
 }
 
-/// The person on top: the first letter, the name and the email address. A tap changes the name.
-class _Me extends StatelessWidget {
-  const _Me({required this.name, required this.email, required this.onTap});
-
-  final String name, email;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => InkWell(
-    onTap: onTap,
-    child: Padding(
-      padding: const EdgeInsets.all(Look.side),
-      child: Row(
-        children: [
-          ExcludeSemantics(child: PersonSign(name, size: 60)),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(name, style: Look.heading.copyWith(fontSize: 22, height: 1.2)),
-                Text(email, style: Look.small),
-              ],
-            ),
-          ),
-          const SizedBox(width: 10),
-          Text(
-            'Change',
-            style: Look.strong.copyWith(color: Look.main, decoration: TextDecoration.underline),
-          ),
-        ],
-      ),
-    ),
-  );
-}
-
 /// One line of the profile: what it is, with a small line [below] or a short [value] at the end.
 class _Row extends StatelessWidget {
-  const _Row(this.title, {this.below, this.value, this.arrow = true, this.onTap});
+  const _Row(this.title, {this.below, this.value, this.onTap});
 
   final String title;
   final String? below, value;
-  final bool arrow;
   final VoidCallback? onTap;
 
   @override
@@ -205,7 +164,7 @@ class _Row extends StatelessWidget {
           const SizedBox(width: 8),
           SizedBox(
             width: 24,
-            child: onTap != null && arrow ? const Icon(Icons.chevron_right, color: Look.quiet) : null,
+            child: onTap != null ? const Icon(Icons.chevron_right, color: Look.quiet) : null,
           ),
         ],
       ),
@@ -242,24 +201,3 @@ Future<void> _whereRecordsAre(BuildContext context, {required bool shared}) => s
     ],
   ),
 );
-
-Future<void> _askSignOut(BuildContext context) async {
-  final app = AppScope.of(context);
-  final sure = await showSheet<bool>(
-    context,
-    title: 'Sign out?',
-    builder: (context) => Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const Text('Your records stay on this phone. You need signal to sign in again.'),
-        const SizedBox(height: 12),
-        FilledButton(onPressed: () => Navigator.of(context).pop(true), child: const Text('Sign out')),
-        const SizedBox(height: 4),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
-      ],
-    ),
-  );
-  if (sure != true) return;
-  await app.phone.account.signOut();
-  app.leaveFarm();
-}

@@ -135,3 +135,13 @@ class TypeField extends StatelessWidget {
     ),
   );
 }
+
+/// The shortest password an account can have.
+const shortestPassword = 8;
+
+/// Says how many characters are missing, or null.
+String? tooShort(String password) => switch (shortestPassword - password.length) {
+  <= 0 => null,
+  1 => '1 more character',
+  final missing => '$missing more characters',
+};

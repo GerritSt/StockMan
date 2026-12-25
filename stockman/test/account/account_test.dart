@@ -133,4 +133,84 @@ void main() {
     await signIn(account);
     expect((await open()).user!.name, 'Anna');
   });
+
+  group('changing the password', () {
+    final fine = (200, jsonEncode(session())), saved = (200, jsonEncode(person({'name': 'Anna'})));
+    const wrong = (400, '{"code":"invalid_credentials","message":"Invalid login"}');
+
+    Future<void> change(Account account) => account.changePassword(old: 'sample-pass', fresh: 'another-pass');
+
+    /// Signed in, with what the service was asked after that.
+    Future<SupabaseAccount> signedIn(List<(int, String)?> next) async {
+      final account = await open();
+      await signIn(account);
+      service.asked.clear();
+      service.next.addAll(next);
+      return account;
+    }
+
+    test('it asks whether the old one is right before it saves the new one', () async {
+      final account = await signedIn([fine, saved]);
+      await change(account);
+      final [(first, signIn), (second, update)] = service.asked;
+      expect(first, startsWith('/token'));
+      expect(signIn, containsPair('password', 'sample-pass'));
+      expect(second, startsWith('/user'));
+      expect(update, {'password': 'another-pass'});
+      expect(account.user!.name, 'Anna');
+    });
+
+    test('a wrong old password saves nothing', () async {
+      final account = await signedIn([wrong, wrong]);
+      await expectLater(change(account), throwsA(AccountProblem.wrongOldPassword));
+      expect(service.asked.where((asked) => asked.$1.startsWith('/user')), isEmpty);
+      expect(account.user!.name, 'Anna');
+    });
+
+    test('without signal nothing is saved, and the person stays signed in', () async {
+      final account = await signedIn([null]);
+      await expectLater(change(account), throwsA(AccountProblem.noSignal));
+      expect(service.asked, hasLength(1));
+      expect((await open()).user!.name, 'Anna');
+    });
+
+    test('when the answer got lost it says so, and trying again finds that it was saved', () async {
+      final account = await signedIn([fine, null]);
+      await expectLater(change(account), throwsA(AccountProblem.passwordNotSure));
+      expect(account.user!.name, 'Anna');
+      service.next.addAll([wrong, fine]);
+      await change(account);
+      expect(service.asked.last.$2, containsPair('password', 'another-pass'));
+    });
+
+    for (final code in ['weak_password', 'same_password']) {
+      test('$code asks for another one', () async {
+        final account = await signedIn([fine, (422, '{"code":"$code","message":"No"}')]);
+        await expectLater(change(account), throwsA(AccountProblem.passwordRefused));
+      });
+    }
+  });
+
+  for (final (ways, expected) in [
+    (['email'], {SignInWay.password}),
+    (['google'], {SignInWay.google}),
+    (['email', 'google'], {SignInWay.password, SignInWay.google}),
+  ]) {
+    test('it remembers that someone signs in with ${ways.join(' and ')}', () async {
+      service.say(200, jsonEncode(session(ways: ways)));
+      await signIn(await open());
+      expect((await open(online: false)).user!.signsInWith, expected);
+    });
+  }
+
+  test('someone who signed in with an older version of the app stays signed in', () async {
+    await file.create(recursive: true);
+    await file.writeAsString('{"id":"1","name":"Anna","email":"anna@example.com"}');
+    expect((await open(online: false)).user!.signsInWith, {SignInWay.password});
+
+    service.say(200, jsonEncode(session(ways: ['google'])));
+    final client = service.client;
+    await client.signInWithPassword(email: 'anna@example.com', password: 'sample-pass');
+    expect((await open(client: client)).user!.signsInWith, {SignInWay.google});
+  });
 }

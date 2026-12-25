@@ -23,6 +23,10 @@ String problemWords(Object problem) => switch (problem) {
   AccountProblem.wrongPasswordOrGoogle =>
     'The email or password is wrong. If you used Google before, go back and choose Continue with Google.',
   AccountProblem.emailInUse => 'This email already has an account.',
+  AccountProblem.wrongOldPassword => 'The old password is wrong.',
+  AccountProblem.passwordRefused => 'This password can\'t be used. Choose another one.',
+  AccountProblem.passwordNotSure =>
+    'No answer came, so we don\'t know if the new password was saved. Try again when you have signal.',
   AccountProblem.emailRefused => 'This email can\'t be used. Check it.',
   AccountProblem.tooManyTries => 'Too many tries. Wait a few minutes.',
   AccountProblem.serviceDown => 'Signing in does not work right now. Try again later.',

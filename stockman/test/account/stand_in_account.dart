@@ -52,7 +52,12 @@ class StandInAccount implements Account {
   bool google = false;
 
   /// Who chooses an account on the page of Google. Null when they come back without choosing.
-  User? chosen = const User(id: 'google-1', name: 'Dora', email: 'dora@example.com');
+  User? chosen = const User(
+    id: 'google-1',
+    name: 'Dora',
+    email: 'dora@example.com',
+    signsInWith: {SignInWay.google},
+  );
 
   @override
   Future<bool> get offersGoogle async => google;
@@ -61,6 +66,20 @@ class StandInAccount implements Account {
   Future<void> signInWithGoogle() async {
     await _reach();
     _tell(chosen ?? (throw AccountProblem.nobodyChosen));
+  }
+
+  /// Saves the next new password, and then loses the answer.
+  bool losesAnswer = false;
+
+  @override
+  Future<void> changePassword({required String old, required String fresh}) async {
+    await _reach();
+    final email = _user!.email;
+    final (password, user) = _known[email]!;
+    if (password == fresh) return;
+    if (password != old) throw AccountProblem.wrongOldPassword;
+    _known[email] = (fresh, user);
+    if (losesAnswer) throw AccountProblem.passwordNotSure;
   }
 
   @override
