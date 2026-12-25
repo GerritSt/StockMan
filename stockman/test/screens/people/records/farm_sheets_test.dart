@@ -96,7 +96,7 @@ void main() {
         'Expires': '2027-06',
         'Dose, ml': 2.5,
         'Dose on the label': '2 ml each',
-        'No slaughter until': '2027-01-25',
+        'No slaughter up to and including': '2027-01-25',
         'By': 'Anna',
       },
     ]);
@@ -126,7 +126,10 @@ void main() {
     expect((cattle['0017']!['Status'], cattle['0017']!['Status since']), ('Sold', '2027-01-04'));
     expect((cattle['18']!['Status'], cattle['18']!['Status since']), ('Died', '2027-01-03'));
     expect((cattle['204']!['Status'], cattle['204']!['Status since']), ('In the herd', ''));
-    expect((cattle['0017']!['Weight, kg'], cattle['0017']!['No slaughter until']), (360.5, '2027-01-25'));
+    expect(
+      (cattle['0017']!['Weight, kg'], cattle['0017']!['No slaughter up to and including']),
+      (360.5, '2027-01-25'),
+    );
     expect((cattle['0017']!['Group'], cattle['0017']!['Camp']), ('Group 1', 'Hill'));
     expect(
       [
@@ -160,14 +163,18 @@ void main() {
       ('204', 'Treated, eye', 'Undone. No medicine'),
       ('204', 'Treated, lame', '9 ml Sample LA. Check again 7 Jan 2027'),
       ('', 'Group 1 counted', '1 counted, 1 short'),
-      ('', 'Group 1 dipped', '1 animal, Sample Dip. No slaughter until 11 Jan 2027. 1 animal not dipped'),
+      (
+        '',
+        'Group 1 dipped',
+        '1 animal, Sample Dip. No slaughter up to and including 11 Jan 2027. 1 animal not dipped',
+      ),
       ('', 'Group 1 moved to House', 'From Hill'),
       ('18', 'Put in Lame', 'From Group 1'),
     ]);
     expect(
       [
         for (final row in sheets['Medicine']!)
-          (row['Tag'], row['For'], row['Medicine'], row['No slaughter until']),
+          (row['Tag'], row['For'], row['Medicine'], row['No slaughter up to and including']),
       ],
       [
         ('0017', 'Dip', 'Sample Dip', '2027-01-11'),
@@ -222,7 +229,7 @@ void main() {
         expect(row['Weight, kg'], last == null ? '' : (last.data[Weigh.grams]! as int) / 1000);
         final until = [
           for (final dose in sheets['Medicine']!)
-            if (dose['Tag'] == animal.tag) dose['No slaughter until']! as String,
+            if (dose['Tag'] == animal.tag) dose['No slaughter up to and including']! as String,
         ]..sort();
         expect(until.lastOrNull ?? '', animal.noSlaughterUntil?.text ?? '', reason: animal.tag);
         for (final job in const [Vaccinate(), Deworm()]) {

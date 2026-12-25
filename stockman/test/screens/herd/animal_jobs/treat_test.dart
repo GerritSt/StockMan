@@ -44,7 +44,7 @@ void main() {
     await tapOn(tester, 'Wound');
     expect(isOff(tester, 'Choose the medicine'), isTrue);
     await tapOn(tester, 'Sample LA');
-    expect(find.text('Until 18 Jan'), findsOneWidget, reason: 'the days come from the label');
+    expect(find.text('Up to and including 18 Jan'), findsOneWidget, reason: 'the days come from the label');
     expect(isOff(tester, 'Enter the dose'), isTrue, reason: 'the dose is offered, never filled in');
     expect(find.text('1 ml for every 50 kg on the label\n6.5 ml for 334 kg, weighed today'), findsOneWidget);
     await tapOn(tester, 'Use 6.5 ml');
@@ -54,7 +54,7 @@ void main() {
     await tapOn(tester, '6.5 ml Sample LA for 0017');
     expect(animal(book, '0017').noSlaughterUntil, isNull, reason: 'only the last button saves');
     expect(find.text('Medicine given to 0017?'), findsOneWidget);
-    for (final words in ['Wound', 'Sample LA', '6.5 ml', 'until 18 Jan', '7 Jan']) {
+    for (final words in ['Wound', 'Sample LA', '6.5 ml', 'up to and including 18 Jan', '7 Jan']) {
       expect(find.text(words), findsWidgets);
     }
     await tapOn(tester, 'Not yet');

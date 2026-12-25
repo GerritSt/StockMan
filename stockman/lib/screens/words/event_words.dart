@@ -32,7 +32,7 @@ import 'vet_words.dart';
   final many = record.about.where((id) => farm.now(id, What.type) == Type.animal).length;
   final forAll = here && many > 1 && data['cents'] != null ? ' for ${cattleWords(many)}' : '';
   final until = switch (data['noSlaughter']) {
-    final int days when days > 0 => 'No slaughter until ${day(record.on.plus(days).text)}',
+    final int days when days > 0 => 'No slaughter ${lastDayWords(record.on.plus(days), today: today)}',
     _ => null,
   };
 
@@ -241,8 +241,8 @@ String leftWords(Farm farm, Animal animal, {required Day today}) {
 String soldTooEarlyWords(Farm farm, List<SoldTooEarly> sold, {required Day today}) {
   final one = sold.length == 1, buyers = {for (final each in sold) '${each.sale.data['buyer']}'};
   return '${one ? _tag(farm, sold.single.animal) : cattleWords(sold.length)} ${one ? 'was' : 'were'} sold to '
-      '${_list(buyers.toList())}, but may not be slaughtered until '
-      '${_inside(dayWords(sold.first.until, today: today))}. That was not known at the sale.';
+      '${_list(buyers.toList())}, but may not be slaughtered '
+      '${lastDayWords(sold.first.until, today: today)}. That was not known at the sale.';
 }
 
 /// The same as a title with a small line below it, for the list of everything that waits.

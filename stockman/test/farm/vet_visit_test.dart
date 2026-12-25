@@ -139,7 +139,7 @@ void main() {
       'Dr Sample, blood test, advice',
       'Rest for a week',
       'Sample LA given',
-      'No slaughter until 1 Feb',
+      'No slaughter up to and including 1 Feb',
     ]);
     expect(doneWords(book.farm, Done(record), today: today), (
       'Vet\'s visit, Dr Sample',

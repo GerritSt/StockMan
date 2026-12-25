@@ -100,7 +100,12 @@ class _TreatFormState extends State<TreatForm> {
                 ('Problem', _problemWords),
                 ('Medicine', medicine),
                 ('Dose', mlWords(_ml!)),
-                ('No slaughter', _days == 0 ? '0 days' : 'until ${day(_day.plus(_days!))}'),
+                (
+                  'No slaughter',
+                  _days == 0
+                      ? '0 days'
+                      : lastDayWords(_day.plus(_days!), today: FarmScope.of(context).book.today),
+                ),
                 ('Check again', _checkAgain == 0 ? 'No' : day(_today.plus(_checkAgain!))),
                 if (_day != _today) ('Given', day(_day)),
               ],
@@ -180,7 +185,9 @@ class _TreatFormState extends State<TreatForm> {
             unit: 'days',
             number: true,
             most: 3,
-            note: (_days ?? 0) == 0 ? null : 'Until ${dayWords(_day.plus(_days!), today: _today)}',
+            note: (_days ?? 0) == 0
+                ? null
+                : 'U${lastDayWords(_day.plus(_days!), today: _today).substring(1)}',
             warning: switch (product?.label.noSlaughter) {
               final int label when _days != null && _days! < label => 'The label says $label days',
               _ => null,

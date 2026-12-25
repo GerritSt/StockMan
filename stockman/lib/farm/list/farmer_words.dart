@@ -183,7 +183,13 @@ const _shares = {'½': '1/2', '¼': '1/4', '¾': '3/4', '⅛': '1/8', '⅜': '3/
 
 /// Headings of StockMan's own file that say nothing for a list of cattle, because they belong to the work.
 bool isOwnHeading(String heading) => _ownHeadings.contains(plainWords(heading));
-const _ownHeadings = {'camp', 'status since', 'weighed on', 'no slaughter until'};
+const _ownHeadings = {
+  'camp',
+  'status since',
+  'weighed on',
+  'no slaughter until',
+  'no slaughter up to and including',
+};
 
 /// Whether the app knows this breed by name.
 bool isKnownBreed(String text) => _breeds.containsKey(plainWords(text));

@@ -269,7 +269,7 @@ class _LastLook extends StatelessWidget {
       children: [
         _Line('Groups', [for (final group in dip.groups) groupTitle(group.name)].join(', ')),
         _Line('Product', dip.medicine),
-        _Line('No slaughter', days == 0 ? '0 days' : 'Until ${day(dip.on.plus(days))}'),
+        _Line('No slaughter', days == 0 ? '0 days' : lastDayWords(dip.on.plus(days), today: book.today)),
         _Line('When', day(dip.on)),
         if (dip.left.isNotEmpty) ...[
           const SizedBox(height: 10),

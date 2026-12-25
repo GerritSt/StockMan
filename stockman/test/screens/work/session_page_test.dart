@@ -179,7 +179,7 @@ void main() {
       expect(find.text('Vaccine given to 0017?'), findsOneWidget);
       expect(find.text('Sample Vaccine, 2\u00A0ml'), findsOneWidget);
       expect(find.text('007'), findsOneWidget);
-      expect(find.text('until 25 Jan'), findsOneWidget);
+      expect(find.text('up to and including 25 Jan'), findsOneWidget);
       expect(saved(store, 'vaccinate'), 0);
       await tap(tester, 'Yes, vaccine given');
       expect(saved(store, 'vaccinate'), 1);

@@ -23,4 +23,4 @@ String _who(List<Animal> cattle) => cattle.length > 6 || cattle.any((animal) => 
     ? cattleWords(cattle.length)
     : cattle.map((animal) => animal.tag).join(', ');
 
-String _until(Day day, Day today) => day == today ? 'today' : 'until ${dayWords(day, today: today)}';
+String _until(Day day, Day today) => day == today ? 'today' : lastDayWords(day, today: today);

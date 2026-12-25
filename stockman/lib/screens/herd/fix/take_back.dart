@@ -164,14 +164,14 @@ class _TakeBackState extends State<TakeBack> {
     final stays = others.isEmpty || today.isAfter(Day(others.last))
         ? ''
         : '. ${_day(Day(others.last))} of another dose stays';
-    return 'No slaughter until ${_day(Day(until))} goes too$stays';
+    return 'No slaughter ${lastDayWords(Day(until), today: today)} goes too$stays';
   }
 
   String _goesAlong(Farm farm, String to) {
     final name = widget.record.data['name'], until = _until;
     final what = [
       name == null ? 'The treatment' : '${mlWords(widget.record.data['given']! as int)} $name',
-      if (until != null) 'no slaughter until ${_day(Day(until))}',
+      if (until != null) 'no slaughter ${lastDayWords(Day(until), today: FarmScope.of(context).book.today)}',
     ].join(' and ');
     return '$what ${until == null ? 'goes' : 'go'} from $_who to ${farm.animal(to)!.tag}.';
   }

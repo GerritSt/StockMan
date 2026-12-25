@@ -24,7 +24,7 @@ String vetDoneWords(VetVisit visit) {
 
 /// The last day without slaughter after [days], such as "until 18 Jan".
 String untilWords(int days, {required Day on, required Day today}) =>
-    days == 0 ? '0 days' : 'until ${dayWords(on.plus(days), today: today)}';
+    days == 0 ? '0 days' : lastDayWords(on.plus(days), today: today);
 
 /// What a record of a visit or of its report says, as a title and small lines. The history of an [animal]
 /// tells everything. The Work page and the news also say how many cattle it was about.

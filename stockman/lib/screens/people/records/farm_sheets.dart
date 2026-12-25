@@ -62,7 +62,7 @@ const _ofAnimal = [
   FileColumn('Status since'),
   FileColumn('Weight, kg'),
   FileColumn('Weighed on'),
-  FileColumn('No slaughter until'),
+  FileColumn('No slaughter up to and including'),
   FileColumn('Brand'),
   FileColumn('Old tag number'),
 ];
@@ -163,7 +163,7 @@ FileSheet _medicine(Farm farm) {
       FileColumn('Expires'),
       FileColumn('Dose', 'Dose, ml'),
       FileColumn('Label', 'Dose on the label'),
-      FileColumn('No slaughter until'),
+      FileColumn('No slaughter up to and including'),
       FileColumn('By'),
     ],
     rows: rows,

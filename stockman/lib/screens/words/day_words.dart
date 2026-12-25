@@ -33,3 +33,11 @@ String momentWords(DateTime at, {required Day today}) {
   final day = Day.of(at.toLocal());
   return day == today ? timeWords(at) : '${dayWords(day, today: today)} at ${timeWords(at)}';
 }
+
+/// The last day that an animal may not be slaughtered. "Until 7 Jan" can be read as fine on the 7th, and it is
+/// not. So every page and file says it with these words.
+String lastDayWords(Day day, {required Day today}) {
+  final words = dayWords(day, today: today);
+  final inside = const {'Today', 'Yesterday', 'Tomorrow'}.contains(words) ? words.toLowerCase() : words;
+  return 'up to and including $inside';
+}

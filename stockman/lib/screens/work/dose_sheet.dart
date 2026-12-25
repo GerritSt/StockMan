@@ -129,7 +129,7 @@ class _DoseSheetState extends State<_DoseSheet> {
           if (bottle.label.noSlaughter > 0)
             _Row(
               'No slaughter',
-              'until ${dayWords(scope.book.today.plus(bottle.label.noSlaughter), today: scope.book.today)}',
+              lastDayWords(scope.book.today.plus(bottle.label.noSlaughter), today: scope.book.today),
             ),
           const SizedBox(height: 10),
           if (byWeight) ..._dose(checks.where((check) => check.about == Looks.doseForAnimal).firstOrNull),

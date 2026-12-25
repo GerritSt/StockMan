@@ -34,7 +34,7 @@ String? _noSlaughter(Animal animal, Day today) => !animal.mayNotBeSlaughtered(to
     ? null
     : animal.noSlaughterUntil == today
     ? 'No slaughter today'
-    : 'No slaughter until ${dayWords(animal.noSlaughterUntil!, today: today)}';
+    : 'No slaughter ${lastDayWords(animal.noSlaughterUntil!, today: today)}';
 
 /// The same on the card, each with the button that answers it.
 class CardNotices extends StatelessWidget {

@@ -71,7 +71,7 @@ void main() {
     await _treat(book, '0008', 21);
     await _treat(book, '0014', 28);
     await openFor(tester, book, ['0008', '0011']);
-    final until = find.textContaining('0008: no slaughter until');
+    final until = find.textContaining('0008: no slaughter up to and including');
     expect(until, findsOneWidget, reason: 'every buyer has to know');
     await fillIn(tester, 'Name', 'Sample Abattoir');
     await tapOn(tester, 'Farmer');
@@ -108,8 +108,8 @@ void main() {
     await _treat(book, '0014', 28);
     final all = [for (final animal in book.farm.cattle) animal.id], today = book.today;
     final lines = slaughterLines(book.farm, all, on: today, today: today);
-    expect(lines.first, startsWith('0011: no slaughter until '));
-    expect(lines.last, startsWith('0008, 0014: no slaughter until '));
+    expect(lines.first, startsWith('0011: no slaughter up to and including '));
+    expect(lines.last, startsWith('0008, 0014: no slaughter up to and including '));
     expect(slaughterLines(book.farm, all, on: today.plus(40), today: today), isEmpty);
   });
 

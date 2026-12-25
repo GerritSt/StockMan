@@ -164,12 +164,15 @@ void main() {
     await tapOn(tester, small('Wrong, Treated, lame'));
     expect(isOff(tester, 'Choose what is wrong'), isTrue);
     await tapOn(tester, 'Filled in wrong');
-    expect(find.textContaining('No slaughter until 18 Jan goes too'), findsOneWidget);
+    expect(find.textContaining('No slaughter up to and including 18 Jan goes too'), findsOneWidget);
     await savePicture(tester, 'animal-card-wrong');
     await tapOn(tester, 'Wrong animal');
     expect(tag('17'), findsOneWidget);
     await tapOn(tester, tag('17'));
-    expect(find.text('9 ml Sample LA and no slaughter until 18 Jan go from 0017 to 17.'), findsOneWidget);
+    expect(
+      find.text('9 ml Sample LA and no slaughter up to and including 18 Jan go from 0017 to 17.'),
+      findsOneWidget,
+    );
     await savePicture(tester, 'animal-card-move');
     await tapOn(tester, 'Move it to 17');
     expect((until('0017'), until('17')), (null, '2027-01-18'));

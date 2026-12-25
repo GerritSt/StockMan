@@ -133,7 +133,7 @@ void main() {
         noticeWords(phone.farm, notice, me: phone.me.person, today: const Day('2027-01-04')),
     ];
     const warning =
-        '0017 was sold to Karoo Auctions, but may not be slaughtered until 18 Jan. '
+        '0017 was sold to Karoo Auctions, but may not be slaughtered up to and including 18 Jan. '
         'That was not known at the sale.';
 
     for (final sellerFirst in [true, false]) {

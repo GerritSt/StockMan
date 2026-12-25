@@ -51,11 +51,11 @@ void main() {
     );
     expect(
       inHistory(),
-      'Treated, lame | 6.5 ml Sample LA | No slaughter until 18 Jan | Check again tomorrow',
+      'Treated, lame | 6.5 ml Sample LA | No slaughter up to and including 18 Jan | Check again tomorrow',
     );
     expect(
       inNews(),
-      '0017 treated, lame | 6.5 ml Sample LA. No slaughter until 18 Jan. Check again tomorrow',
+      '0017 treated, lame | 6.5 ml Sample LA. No slaughter up to and including 18 Jan. Check again tomorrow',
     );
     await book.answerCheck(cow, now: 'better');
     expect((inHistory(), inNews()), ('Lame, better', '0017 lame, better'));
@@ -106,8 +106,11 @@ void main() {
 
   test('whole groups', () async {
     await book.dip([one], medicine: 'Sample Dip', noSlaughter: 7, notDipped: [idOf('18')]);
-    expect(inHistory(), 'Dipped | Sample Dip | No slaughter until 11 Jan');
-    expect(inNews(), 'Group 1 dipped | 2 cattle, Sample Dip. No slaughter until 11 Jan. 1 animal not dipped');
+    expect(inHistory(), 'Dipped | Sample Dip | No slaughter up to and including 11 Jan');
+    expect(
+      inNews(),
+      'Group 1 dipped | 2 cattle, Sample Dip. No slaughter up to and including 11 Jan. 1 animal not dipped',
+    );
     expect(inHistory(idOf('18')), 'Joined the herd', reason: 'it was not dipped');
     for (final (counted, said) in const [
       (3, 'All 3 are there'),

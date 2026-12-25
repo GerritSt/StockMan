@@ -147,7 +147,7 @@ void main() {
     );
     await book.record(session, cow, const Vaccinate(), Dose.dataOf(bottle));
     await showCard(tester, book, cow);
-    expect(find.text('No slaughter until 25 Jan'), findsOneWidget);
+    expect(find.text('No slaughter up to and including 25 Jan'), findsOneWidget);
     expect(find.text('Sample Vaccine, batch 007'), findsOneWidget);
   });
 

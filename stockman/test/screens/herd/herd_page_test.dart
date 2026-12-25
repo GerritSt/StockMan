@@ -242,7 +242,7 @@ void main() {
       (_) => Entry('dosed', about: [cow], changes: [Change(cow, What.noSlaughterUntil, '2027-01-25')]),
     );
     await showHerd(tester, book);
-    expect(find.text('No slaughter until 25 Jan'), findsOneWidget);
+    expect(find.text('No slaughter up to and including 25 Jan'), findsOneWidget);
     await savePicture(tester, 'herd-and-animal-slaughter');
     debugDisableShadows = true;
   });

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/breed.dart';
+import 'package:stockman/farm/list/farmer_words.dart';
 import 'package:stockman/farm/record.dart';
 import 'package:stockman/screens/words/animal_words.dart';
 import 'package:stockman/screens/words/count_words.dart';
@@ -14,6 +15,14 @@ void main() {
       [groupWords(1), groupWords(6), campWords(1), campWords(2)],
       ['1 group', '6 groups', '1 camp', '2 camps'],
     );
+  });
+
+  test('the last day without slaughter counts too, in every place it is said', () {
+    const today = Day('2027-01-04');
+    expect(lastDayWords(const Day('2027-01-07'), today: today), 'up to and including 7 Jan');
+    expect(lastDayWords(const Day('2027-01-05'), today: today), 'up to and including tomorrow');
+    // A list that came out of StockMan is known again, also one from before these words.
+    expect(isOwnHeading('No slaughter until') && isOwnHeading('No slaughter up to and including'), isTrue);
   });
 
   test('an animal is called after its breed and kind', () {

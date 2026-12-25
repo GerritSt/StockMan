@@ -170,7 +170,9 @@ void main() {
     await anna.book.sellCattle([sold], to: 'auction', buyer: 'Karoo Auctions');
     await two.connect();
     await two.show(tester, anna);
-    final warning = find.textContaining('0017 was sold to Karoo Auctions, but may not be slaughtered until');
+    final warning = find.textContaining(
+      '0017 was sold to Karoo Auctions, but may not be slaughtered up to and including',
+    );
     expect(warning.hitTestable(), findsOneWidget);
     await savePicture(tester, 'watch-over-sold-too-early');
     await tapOn(tester, find.text('OK').hitTestable());
