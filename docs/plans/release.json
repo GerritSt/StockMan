@@ -46,7 +46,7 @@
     },
     {
       "id": "F10",
-      "check": "A person registers and signs in once with email and password, then opens the app and works without signal. The right person stands on every record."
+      "check": "A person registers and signs in once, with email and password or with Google, then opens the app and works without signal. The right person stands on every record."
     },
     {
       "id": "F11",
