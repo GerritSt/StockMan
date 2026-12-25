@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:supabase_flutter/supabase_flutter.dart' hide User;
 
 import 'account.dart';
+import 'google_sign_in.dart';
 
 /// Signs people in with Supabase, and remembers on the phone who it was.
 ///
@@ -12,16 +13,23 @@ import 'account.dart';
 /// is signed in, until they sign out themselves. So nobody is shut out of their farm because there is no
 /// signal, or because the online sign-in ran out.
 class SupabaseAccount implements Account {
-  SupabaseAccount._(this._service, this._file, this._user, this._patience);
+  SupabaseAccount._(this._service, this._google, this._file, this._user, this._patience) {
+    _google?.lateAnswers.listen((answer) {
+      // Nobody waits for it any more, so a problem is not said. The person sees the first page.
+      if (_user == null) _enterWithGoogle(answer).ignore();
+    });
+  }
 
-  /// [service] is null in an app without the address of the service.
+  /// [service] and [google] are null in an app without the address of the service.
   static Future<SupabaseAccount> open({
     required GoTrueClient? service,
+    GoogleSignIn? google,
     required File file,
     Duration patience = const Duration(seconds: 20),
-  }) async => SupabaseAccount._(service, file, await _read(file), patience);
+  }) async => SupabaseAccount._(service, google, file, await _read(file), patience);
 
   final GoTrueClient? _service;
+  final GoogleSignIn? _google;
   final File _file;
 
   /// How long to wait for an answer. With a very weak signal it may never come.
@@ -43,6 +51,20 @@ class SupabaseAccount implements Account {
   @override
   Future<void> signIn({required String email, required String password}) =>
       _enter((service) => service.signInWithPassword(email: email.trim(), password: password));
+
+  @override
+  Future<bool> get offersGoogle async => await _google?.isOn ?? false;
+
+  @override
+  Future<void> signInWithGoogle() async {
+    final google = _google;
+    if (google == null) throw AccountProblem.googleNotReady;
+    await _enterWithGoogle(await google.choose());
+  }
+
+  /// Changes the answer of Google's page for a sign-in. Only the phone that asked can do that.
+  Future<void> _enterWithGoogle(Uri answer) =>
+      _enter((service) async => AuthResponse(session: (await service.getSessionFromUrl(answer)).session));
 
   @override
   Future<void> signOut() async {
@@ -92,6 +114,8 @@ class SupabaseAccount implements Account {
     }
     return switch (error.code) {
       'invalid_credentials' => AccountProblem.wrongPassword,
+      // They pressed Cancel on the page of Google.
+      'access_denied' => AccountProblem.nobodyChosen,
       'user_already_exists' || 'email_exists' => AccountProblem.emailInUse,
       'email_address_invalid' || 'validation_failed' => AccountProblem.emailRefused,
       'email_not_confirmed' || 'signup_disabled' || 'email_provider_disabled' => AccountProblem.notReady,

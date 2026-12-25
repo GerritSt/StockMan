@@ -4,76 +4,19 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/account/account.dart';
 import 'package:stockman/account/supabase_account.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show AuthFlowType, GoTrueClient;
+import 'package:supabase_flutter/supabase_flutter.dart' show GoTrueClient;
 
-/// Plays the online service on this computer. Its answers were copied from a real Supabase sign-in service.
-class _Service {
-  _Service._(this._server) : _port = _server.port {
-    _server.listen((request) async {
-      final body = await utf8.decoder.bind(request).join();
-      asked.add((request.uri.toString(), body.isEmpty ? null : jsonDecode(body)));
-      if (silent) return;
-      request.response
-        ..statusCode = status
-        ..headers.contentType = ContentType.json
-        ..headers.set('X-Supabase-Api-Version', '2024-01-01')
-        ..write(answer);
-      await request.response.close();
-    });
-  }
-
-  static Future<_Service> start() async =>
-      _Service._(await HttpServer.bind(InternetAddress.loopbackIPv4, 0)).._welcome();
-
-  final HttpServer _server;
-  final int _port;
-  final asked = <(String, Object?)>[];
-  int status = 200;
-  String answer = '';
-
-  /// Takes the question and never answers, as with a very weak signal.
-  bool silent = false;
-
-  void say(int status, String answer) {
-    this.status = status;
-    this.answer = answer;
-  }
-
-  void _welcome() => say(200, jsonEncode(_session()));
-
-  Future<void> stop() => _server.close(force: true);
-
-  GoTrueClient get client =>
-      GoTrueClient(url: 'http://localhost:$_port', autoRefreshToken: false, flowType: AuthFlowType.implicit);
-}
-
-Map<String, Object?> _session({Map<String, Object?> about = const {'name': 'Anna'}}) => {
-  // A key that ran out long ago.
-  'access_token': 'x.${base64Url.encode(utf8.encode('{"exp":1000000000}'))}.x',
-  'token_type': 'bearer',
-  'expires_in': 3600,
-  'refresh_token': 'sample',
-  'user': _person(about),
-};
-
-Map<String, Object?> _person(Map<String, Object?> about) => {
-  'id': '8b0e958a-7319-487d-ae40-0490b6947df1',
-  'aud': 'authenticated',
-  'email': 'anna@example.com',
-  'app_metadata': <String, Object?>{},
-  'user_metadata': about,
-  'created_at': '2026-12-24T12:06:15Z',
-};
+import 'sign_in_service.dart';
 
 void main() {
   late Directory folder;
   late File file;
-  late _Service service;
+  late SignInService service;
 
   setUp(() async {
     folder = Directory.systemTemp.createTempSync('stockman');
     file = File('${folder.path}/stockman/signed-in.json');
-    service = await _Service.start();
+    service = await SignInService.start();
   });
   tearDown(() async {
     await service.stop();
@@ -158,14 +101,14 @@ void main() {
   });
 
   test('a service that first wants to see the email is not set up for this app', () async {
-    service.say(200, jsonEncode(_person({'name': 'Anna'})));
+    service.say(200, jsonEncode(person({'name': 'Anna'})));
     final account = await open();
     await expectLater(register(account), throwsA(AccountProblem.notReady));
     expect(account.user, isNull);
   });
 
   test('an account without a name is called after its email', () async {
-    service.say(200, jsonEncode(_session(about: const {})));
+    service.say(200, jsonEncode(session(about: const {})));
     final account = await open();
     await signIn(account);
     expect(account.user!.name, 'anna');
