@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StockMan calves</title>
+<meta name="claude:search" content="Working phone screens for a cattle record app, in two parts: weaning calves, and branding, castrating and dehorning at the crush. Each part has three versions. Switch between them, do the same few jobs in each, then mark which one you prefer. A clickable prototype with invented cattle.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141713);--ink:light-dark(#1d2414,#f1f3ee);--soft:light-dark(#5d6650,#aab1a3);--line:light-dark(#d7ded0,#3b4137);--on:light-dark(#354422,#c5dba4);--onink:light-dark(#fff,#1a2210);
+--main:#354422;--text:#1d2414;--quiet:#5d6650;--rule:#d7ded0;--edge:#aeb9a0;--tint:#eef2e7;--pick:#f0f5e6;--warn:#8a4b00;--wtint:#fbf0dd;--red:#cf8f80;--ink2:#1f4e8c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Roboto,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+h1,h2,h3,p{margin:0}:focus-visible{outline:3px solid #2f7df6;outline-offset:-2px}[hidden]{display:none!important}
+/* around the phone */
+.bar{display:flex;gap:6px;padding:8px 10px;align-items:center;position:sticky;top:0;z-index:20;background:var(--bg)}
+.vers{display:grid;grid-template-columns:repeat(3,1fr);flex:1;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vers button{min-height:46px;font-weight:500;font-size:15px}.vers button+button{border-left:1px solid var(--line)}
+[aria-pressed=true]{background:var(--on);color:var(--onink)}
+.jobsb{min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:12px;font-weight:500;white-space:nowrap}
+#ph{height:calc(100svh - 64px);min-height:540px;width:100%;position:relative;overflow:hidden;background:#fff;color:var(--text);color-scheme:light;user-select:none;-webkit-user-select:none}
+.side{padding:20px 18px 40px;max-width:640px}
+.side h1{font-size:30px;line-height:1.08;margin-bottom:10px}.side h2{font-size:21px;margin:28px 0 10px}.side p+p{margin-top:8px}
+#todo{list-style:none;margin:14px 0 0;padding:0}#todo li{display:grid;grid-template-columns:30px 1fr;padding:8px 0;border-top:1px solid var(--line)}
+#todo li:before{content:"";width:18px;height:18px;border:2px solid var(--soft);border-radius:50%;margin-top:2px}#todo li.ok:before{background:var(--on);border-color:var(--on)}#todo li.ok{color:var(--soft)}
+.soft{color:var(--soft);font-size:14.5px}.lnk{text-decoration:underline;min-height:44px;font-weight:500}
+.q{margin-top:18px}.q p{font-weight:500;margin-bottom:8px}.q div{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.q button,.act{min-height:46px;border:1px solid var(--line);border-radius:10px;font-weight:500}
+textarea{width:100%;min-height:92px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:none;font-size:16px}.act{padding:0 16px;margin:10px 8px 0 0}
+@media(min-width:760px){.wrap{display:grid;grid-template-columns:412px minmax(0,1fr);gap:0 48px;max-width:1080px;margin:auto;padding:14px 20px}.left{position:sticky;top:14px;align-self:start}#ph{height:min(780px,calc(100svh - 92px));border:1px solid var(--line);border-radius:28px}.jobsb{display:none}.bar{padding:0 0 10px;position:static}}
+/* the phone */
+#ph .hd{height:58px;display:flex;align-items:center;gap:6px;padding:0 8px 0 18px;color:var(--main);font-weight:700;font-size:25px}#ph .hd span{flex:1}
+#ph .scr{position:absolute;inset:58px 0 0;overflow-y:auto;overscroll-behavior:contain}
+.heads,.row{display:grid;grid-template-columns:78px 1fr 1fr 66px;align-items:center;text-align:center;border-bottom:1px solid var(--rule);width:100%}
+.heads{min-height:40px;border-top:3px double var(--main);font-size:14.5px;color:var(--quiet);font-weight:500}.row{min-height:60px;position:relative}
+.row:after,.heads:after{content:"";position:absolute;left:78px;top:0;bottom:0;border-left:1px solid var(--red)}.heads{position:relative}
+.row svg{margin:auto}.row b,.row small{display:block}.row b{font-weight:500}.row small{color:var(--quiet);font-size:14px}
+small.warn,.warn{color:var(--warn)!important}
+.veil{position:absolute;inset:0;background:#1d241466;animation:fade .18s}.pop{position:absolute;left:8px;right:8px;top:12px;max-height:calc(100% - 24px);background:#fff;border-radius:16px;border:2px solid var(--main);display:flex;flex-direction:column;overflow:hidden;animation:up .2s ease-out}
+.pop .in{overflow-y:auto;overscroll-behavior:contain;flex:1}
+@keyframes up{from{transform:translateY(16px);opacity:0}}@keyframes fade{from{opacity:0}}@keyframes sheet{from{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.top{display:flex;gap:12px;align-items:center;padding:12px 6px 12px 14px;border-bottom:1px solid var(--rule)}.top>div{flex:1}.top b{font-size:19px;line-height:1.2;display:block}.top small{font-size:14.5px;color:var(--quiet);display:block}
+.x{width:46px;height:46px;display:grid;place-items:center;flex:none;font-size:0}.face{width:58px;height:58px;border-radius:12px;background:var(--p1) center/cover;flex:none}
+.note{background:var(--wtint);color:var(--warn);font-weight:500;padding:10px 14px;border-bottom:1px solid var(--rule)}.good{background:var(--tint);color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border-bottom:1px solid var(--rule)}.grid button{min-height:64px;border:1px solid var(--edge);border-radius:12px;font-weight:500;font-size:15px;line-height:1.15;display:grid;place-content:center;justify-items:center;gap:4px}.grid.low button{min-height:48px}
+.pop .in{padding-bottom:0}.grid .cor{background:var(--tint);border-color:var(--main)}
+#settled{flex:1;font-size:18px;padding-left:6px}
+.sech{display:flex;align-items:center;justify-content:space-between;padding:12px 10px 6px 14px;font-size:17px;border-bottom:1px solid var(--rule)}.ed+.sech,.ln+.sech{margin-top:10px}
+.fixb{display:flex;align-items:center;gap:6px;min-height:48px;padding:0 6px;color:var(--main);font-weight:500;font-size:16px;text-decoration:underline;text-underline-offset:3px}.fixb[aria-pressed=true]{background:none;color:var(--main);font-weight:700}
+.nudge{animation:nudge .5s}@keyframes nudge{30%{transform:scale(1.07);background:var(--pick)}60%{transform:none;background:none}}
+.act2{min-height:48px;min-width:64px;margin:-7px -8px -7px 0;padding:0 8px;text-align:right;font-weight:500;color:var(--main);font-size:16px;text-decoration:underline;text-underline-offset:3px;animation:fade .2s}.held{background:var(--pick)}.nk{color:var(--quiet);font-weight:400!important}
+@media(max-width:340px){.face{width:44px;height:44px}.top{gap:8px;padding-left:10px}}
+.sec{padding:14px 14px 6px;font-weight:700}
+.ln{display:grid;grid-template-columns:92px 1fr auto;gap:6px;align-items:center;width:100%;min-height:52px;padding:7px 14px;border-bottom:1px solid var(--rule);text-align:left}.ln>span:first-child{color:var(--quiet)}.ln b{font-weight:500;display:block}.ln small{color:var(--quiet);font-size:14.5px;display:block}
+.ln .do{color:var(--main);font-weight:500;text-decoration:underline;font-size:15px}
+.ln.open{background:var(--pick);border-bottom:0}.ed{background:var(--pick);padding:4px 14px 14px;border-bottom:1px solid var(--rule);animation:fade .2s}
+.gone b,.gone small.w{text-decoration:line-through;color:var(--quiet)}
+.chs{display:flex;flex-wrap:wrap;gap:8px}.chs button{min-height:48px;padding:0 14px;border:1px solid var(--edge);border-radius:12px;background:#fff;font-weight:500;flex:1 0 auto}.chs [aria-pressed=true],.big [aria-pressed=true]{background:var(--main);color:#fff;border-color:var(--main)}
+.sel{display:grid;grid-template-columns:1fr 1.25fr .9fr;gap:8px}.sel label{font-size:14px;color:var(--quiet)}select,.find{width:100%;height:50px;border:1px solid var(--edge);border-radius:12px;background:#fff;padding:0 8px;font-size:16px;user-select:text;-webkit-user-select:text}select:disabled{background:var(--tint);color:var(--quiet)}.find{font-size:19px;padding:0 14px}
+.par{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}.par button{border:1px solid var(--edge);border-radius:12px;background:#fff;padding:8px 4px 6px;font-size:14px}.par svg{margin:0 auto 4px;display:block}.par [aria-pressed=true]{outline:3px solid var(--main);background:#fff;color:inherit}
+.dots{display:flex;gap:10px;flex-wrap:wrap}.dots button{width:52px;height:50px;border-radius:12px;display:grid;place-items:center}.dots [aria-pressed=true]{outline:3px solid var(--main);background:none}
+.p{display:block;width:100%;min-height:54px;border-radius:12px;background:var(--main);color:#fff;font-weight:500;font-size:17px;padding:8px 10px;line-height:1.2}.p:disabled{background:#e3e7dc;color:#59624f;cursor:default}.p.w{background:var(--warn)}
+.t{display:block;width:100%;min-height:48px;font-weight:500;color:var(--main)}.mt{margin-top:12px}.was{color:var(--quiet);font-size:15px;margin:10px 0}
+.foot{padding:10px 12px 12px;border-top:1px solid var(--rule);background:#fff}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:20px 18px 14px;max-height:88%;overflow:auto;animation:sheet .24s ease-out}.sheet h2{font-size:24px;line-height:1.2;margin-bottom:12px}
+.toast{position:absolute;left:10px;right:10px;bottom:12px;background:#1d2414;color:#fff;border-radius:12px;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;min-height:52px;animation:up .2s;z-index:9}.toast span{flex:1}.toast button{min-height:44px;padding:0 14px;font-weight:700;color:#c5dba4}
+
+.bar{flex-wrap:wrap}.parts{display:grid;grid-template-columns:1fr 1fr;flex:1}.parts button{min-height:44px;font-weight:500;font-size:16px;color:var(--soft);border-bottom:2px solid var(--line)}.parts [aria-pressed=true]{background:none;color:var(--ink);font-weight:700;border-color:var(--on)}
+.vers{flex:1;grid-template-columns:auto auto auto}.vers button{padding:0 5px;font-size:14.5px;white-space:nowrap}#ph{height:calc(100svh - 118px)}.lnk2{min-height:46px;padding:0 4px;font-weight:500;font-size:14.5px;text-decoration:underline;white-space:nowrap}
+@media(min-width:760px){.lnk2{display:none}#ph{height:min(780px,calc(100svh - 142px))}}
+.page{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column}.page .in{flex:1;overflow-y:auto;overscroll-behavior:contain}
+#ph .hd .back{width:44px;height:48px;margin-left:-12px;display:grid;place-items:center}#ph .hd small{font-size:15px;font-weight:500;color:var(--quiet)}
+.u{min-height:48px;padding:0 8px;font-weight:500;color:var(--main);font-size:16px;text-decoration:underline;text-underline-offset:3px;text-align:center}.u.w{color:var(--warn)}
+.ln{grid-template-columns:60px 1fr auto}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{min-height:48px;padding:0 14px;border:1px solid var(--edge);border-radius:12px;background:#fff;font-weight:500}.chip[aria-pressed=true]{background:var(--main);color:#fff;border-color:var(--main)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);background:#e6eadf;gap:1px;border-block:1px solid #e6eadf}.pad button{min-height:50px;background:#fff;font-size:23px;font-weight:500}.pad button:active{background:var(--tint)}
+.kg{font-size:38px;font-weight:700;line-height:1.1}.kg.e{color:#a9b09f}.kg small{font-size:19px;font-weight:500;color:var(--quiet)}
+.page>.toast{position:static;margin:0 10px 10px;flex:none}
+.nr{font-style:normal;margin-right:4px}@media(max-width:350px){.nr{display:none}.vers button{font-size:13.5px}}
+@media(max-height:690px){.one svg.tg{width:74px;height:68px}.pad button{min-height:42px}.kg{font-size:30px}.one b.n{margin-top:0;font-size:18px}.tile{min-height:52px}}
+/* weaning, list */
+.w1{grid-template-columns:52px 72px 1fr 82px}.w1:after{left:124px}.w1.row{min-height:62px}.tk{width:52px;height:60px;display:grid;place-items:center}.tk i{width:26px;height:26px;border:2px solid var(--edge);border-radius:7px;display:grid;place-items:center;color:#fff}.tk[aria-checked=true] i{background:var(--main);border-color:var(--main)}
+.w1.off svg.tg{opacity:.45}.wt{min-height:60px;font-weight:500;font-size:17px}.wt.e{color:#a1a896}.w1 .txt{text-align:left;padding-left:12px}
+.askr{padding:4px 14px 12px 136px;border-bottom:1px solid var(--rule);background:var(--pick)}.askr p{font-weight:500;margin-bottom:6px}
+/* weaning, one by one */
+.one{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 14px 8px;animation:next .24s ease-out}@keyframes next{from{transform:translateX(42px);opacity:0}}.one b.n{font-size:20px;margin-top:4px}.one p{color:var(--quiet)}
+.prog{height:4px;background:var(--rule);flex:none}.prog i{display:block;height:4px;background:var(--main);transition:width .25s}
+.start{padding:18px 18px 8px}.start h2{font-size:27px;line-height:1.15;margin:0 0 6px}.start h3{font-size:17px;margin:22px 0 8px}
+/* weaning, two pens */
+.pen{position:relative;padding:10px 12px 12px;min-height:150px}.pen header{display:flex;align-items:center;justify-content:space-between;min-height:44px}.pen header b{font-size:18px}.pen header span{color:var(--quiet)}
+.pen.a{background:linear-gradient(#eef3e2,#e5ecd4)}.pen.b{background:linear-gradient(#f4f1e6,#ece6d3);flex:1}
+.tags{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 4px}.tags button{min-height:72px;display:grid;justify-items:center;align-content:center;border-radius:12px;font-size:14px;font-weight:500;position:relative}.tags button:active{transform:scale(.95)}.tags small{color:var(--quiet)}
+.fence{height:58px;position:relative;display:flex;justify-content:center;align-items:center;background:linear-gradient(#e5ecd4 50%,#f4f1e6 50%)}.fence:before,.fence:after{content:"";position:absolute;top:8px;bottom:8px;width:calc(50% - 98px);background:linear-gradient(#0000 9px,#7a6848 9px 14px,#0000 14px 27px,#7a6848 27px 32px,#0000 32px),repeating-linear-gradient(90deg,#665538 0 6px,#0000 6px 34px)}.fence:before{left:0}.fence:after{right:0;transform:scaleX(-1)}.fence .chip{width:180px;border:2px solid #665538;border-radius:8px;color:#3d331f}
+.qm{position:absolute;right:8px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--warn);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+/* the crush */
+.c1{grid-template-columns:74px repeat(3,1fr)}.c1:after{left:74px}.c1.row{min-height:62px}.ok{color:var(--main)}.nil{color:var(--quiet);font-size:14.5px}.todo i{display:inline-block;width:22px;height:22px;border:2px solid var(--edge);border-radius:50%}
+.mark{font-weight:900;letter-spacing:.06em;color:#5b3218;font-size:34px;line-height:1}.mk{width:150px;height:62px;border:1px solid var(--edge);border-radius:12px;text-align:center;text-transform:uppercase;background:#fff;user-select:text;-webkit-user-select:text}
+.jl{padding:10px 14px;border-bottom:1px solid var(--rule)}.jl>div{display:flex;align-items:center;min-height:48px;gap:8px}.jl>div>b{flex:1;font-weight:500}.jl .p{min-height:50px;width:auto;flex:1}.jl .done{color:var(--main);display:flex;align-items:center;gap:6px;font-weight:500}
+.tiles{display:grid;gap:8px;width:100%;margin-top:14px}.tile{display:grid;grid-template-columns:40px 1fr auto;align-items:center;min-height:62px;border:2px solid var(--edge);border-radius:14px;padding:0 6px 0 12px;text-align:left;font-size:18px;font-weight:500;background:#fff;width:100%}.tile small{display:block;font-weight:400;color:var(--quiet);font-size:14.5px}.tile.on{border-color:var(--main);background:var(--pick)}.tile .bx{width:28px;height:28px;border:2px solid var(--edge);border-radius:50%;display:grid;place-items:center;color:#fff}.tile.on .bx{background:var(--main);border-color:var(--main)}
+.irons{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--rule)}.irons button{min-height:88px;display:grid;place-content:center;justify-items:center;gap:4px;font-weight:500;color:var(--quiet);border-bottom:4px solid #0000}.irons [aria-pressed=true]{background:var(--pick);color:var(--main);border-color:var(--main)}.irons .mark{font-size:24px;color:inherit}.irons button+button{border-left:1px solid var(--rule)}
+.herdt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 12px}.herdt button{position:relative;min-height:112px;display:grid;justify-items:center;align-content:center;gap:4px;border-radius:14px;font-size:14.5px;color:var(--quiet)}.herdt button:active{transform:scale(.95)}.herdt .st{background:var(--pick);color:var(--main);font-weight:500}.herdt .stamp{position:absolute;top:6px;right:6px;background:#5b3218;color:#fff;border-radius:7px;font-weight:900;font-size:14px;padding:2px 7px;transform:rotate(7deg);animation:stamp .2s ease-out}@keyframes stamp{from{transform:rotate(-8deg) scale(2.2);opacity:0}}.herdt.no button:not(.st){outline:2px dashed var(--warn);outline-offset:-2px}
+.end{padding:30px 20px;text-align:center}.end h2{font-size:26px;line-height:1.15;margin:12px 0 6px}.end .ln{text-align:left}
+</style></head><body><div class="wrap"><div class="left"><div class="bar"><div class="parts" id="parts"></div><div style="flex-basis:100%;height:0"></div><div class="vers" id="vers"></div><button class="lnk2" id="goj">What to try</button></div><div id="ph"></div></div>
+<div class="side" id="side"><h1 id="ttl"></h1><p id="about"></p>
+<ul id="todo"></ul><button class="lnk" id="again">Start this version again</button>
+<h2 id="pt"></h2>
+<div class="q" data-q="work"><p>Which would you rather work with?</p><div></div></div>
+<div class="q" data-q="look"><p>Which one looks best?</p><div></div></div>
+<div class="q" data-q="farm"><p>Which would work best for farmers?</p><div></div></div>
+<div class="q" id="which"><p>Which jobs should the app get?</p><div style="grid-template-columns:1fr 1fr"></div></div>
+<div class="q"><p><label for="why">Why, or what should change?</label></p><textarea id="why" maxlength="1500"></textarea></div>
+<button class="act" id="other"></button><button class="act" id="copy">Copy my picks</button><p class="soft" id="note" role="status"></p>
+<p class="soft" style="margin-top:28px">All cattle and weights are made up. A weaned heifer calf becomes a heifer. A weaned bull calf becomes a bull, or a steer when castrating was recorded.</p></div></div>
+<script>
+{
+// ---------- the farm ----------
+const COLOURS={blue:['#BFD6E4','#7FA6BC','#17303F'],yellow:['#F6DA7C','#CFA93A','#40300A'],green:['#C2D9A4','#8DAF66','#23360F'],white:['#FFFFFF','#8C9A78','#1D2414']};
+const GROUPS=[['2','Hill'],['4','River'],['1','Ridge']];
+const weanFarm=()=>({to:null,done:0,calves:[
+ {tag:'31',colour:'yellow',mother:'0009',sex:'heifer',age:7},
+ {tag:'031',colour:'yellow',mother:'0014',sex:'heifer',age:8},
+ {tag:'032',colour:'yellow',mother:'0021',sex:'bull',age:7},
+ {tag:'033',colour:'green',mother:'0026',sex:'heifer',age:7},
+ {tag:'035',colour:'green',mother:'0033',sex:null,age:7},
+ {tag:'036',colour:'green',mother:'0038',sex:'bull',age:3},
+ {tag:'037',colour:'yellow',mother:null,sex:'steer',age:8},
+ {tag:'038',colour:'yellow',mother:'0041',sex:'heifer',age:7}]});
+const crushFarm=()=>({mark:'',how:'Brand',started:0,herd:[
+ {tag:'31',colour:'yellow',kind:'heifer calf',jobs:{}},{tag:'031',colour:'yellow',kind:'heifer calf',jobs:{}},
+ {tag:'032',colour:'yellow',kind:'bull calf',jobs:{}},{tag:'036',colour:'green',kind:'bull calf',jobs:{}},
+ {tag:'0014',colour:'blue',kind:'cow',old:'KB3',jobs:{}}]});
+const NAMES=[['List','One by one','Two pens'],['Columns','All at once','Tap tags']];
+const JOBS=[['brand','Brand'],['castrate','Castrate'],['dehorn','Dehorn']],WHY=['No horns','Later','Animal absent'];
+const S={p:0,v:[0,0],farm:[[0,1,2].map(weanFarm),[0,1,2].map(crushFarm)]};
+let U={};
+const F=()=>S.farm[S.p][S.v[S.p]],V=()=>S.v[S.p];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),up=s=>s[0].toUpperCase()+s.slice(1);
+const tag=(t,c,w=46)=>{const[f,e,n]=COLOURS[c];return `<svg class="tg" width="${w}" height="${w*55/60}" viewBox="0 0 60 55" aria-hidden="true"><path d="M17 2H43L58 15V49a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V15z" fill="${f}" stroke="${e}" stroke-width="1.5"/><circle cx="30" cy="10" r="3.2" fill="#fff" stroke="${e}"/><text x="30" y="37" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="700" font-size="${t.length>3?19:22}" fill="${n}">${esc(t)}</text></svg>`};
+const IC={x:'M6 6l12 12M18 6L6 18',back:'M20 12H5M11 5l-7 7 7 7',ok:'M5 12.500l4.500 4.500L19 7',del:'M9 6h11v12H9l-6-6zM12 10l4 4M16 10l-4 4',cut:'M6 7a2 2 0 1 0 .1 0M6 17a2 2 0 1 0 .1 0M8 9l12 8M8 15l12-8',horn:'M4 5c0 7 3 10 8 10s8-3 8-10M9 15v4h6v-4'};
+const ic=(n,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+const B=(d,cls,body,more='')=>`<button class="${cls}" data-do="${d}" ${more}>${body}</button>`;
+const alike=t=>({'31':'31, not 031','031':'031, not 31'})[t];
+const head=(t,r='')=>`<div class="hd">${B('back','back',ic('back'),'aria-label="Back"')}<span>${t}</span>${r}</div>`;
+const pad=()=>`<div class="pad">${[1,2,3,4,5,6,7,8,9,'.',0].map(k=>B('key','',k,`data-k="${k}"`)).join('')}${B('key','',ic('del',26),'data-k="del" aria-label="Delete"')}</div>`;
+const kgW=t=>`<p class="kg ${t?'':'e'}">${t||'0.0'} <small>kg</small></p>`;
+const nice=t=>t?String(+t):'';
+
+// ---------- weaning ----------
+const kindNow=c=>c.sex?(c.weaned?{heifer:'Heifer',bull:'Bull',steer:'Steer'}:{heifer:'Heifer calf',bull:'Bull calf',steer:'Steer calf'})[c.sex]:'Calf';
+const leaving=()=>F().calves.filter(c=>!c.stay),unsure=()=>leaving().find(c=>!c.sex);
+const grp=n=>`Group ${n}, ${GROUPS.find(g=>g[0]==n)[1]}`;
+const mum=c=>c.mother?`Mother ${c.mother}`:'Mother was sold';
+const weanBtn=()=>{const f=F(),n=leaving().length,u=unsure();return B('wean','p',!n?'No calf is chosen':u?`Is ${u.tag} a heifer or a bull?`:!f.to?'Choose where they go':`Wean ${n} calves`,!n||u||!f.to?'disabled':'')};
+const sexChips=c=>`<div class="two">${[['heifer','Heifer'],['bull','Bull']].map(([k,w])=>B('sex','chip',w,`data-t="${c.tag}" data-v="${k}" aria-pressed="${c.sex==k}"`)).join('')}</div>`;
+const toSheet=()=>`<div class="veil" data-do="shut"></div><div class="sheet"><h2>Where do they go?</h2><div style="display:grid;gap:8px">${GROUPS.map(([n,c])=>B('to','chip',n=='1'?'They stay in Group 1':`Group ${n}, ${c}`,`data-v="${n}" aria-pressed="${F().to==n}"`)).join('')}</div>${B('shut','t','Back')}</div>`;
+const far=t=>+t>330||+t<60;
+const kgSheet=()=>{const c=F().calves.find(c=>c.tag==U.kg),t=U.typed;return `<div class="veil" data-do="shut"></div><div class="pop"><div class="top">${tag(c.tag,c.colour,64)}<div><b>${kindNow(c)}</b><small>${mum(c)}, ${c.age} months</small>${alike(c.tag)?`<small class="warn" style="font-weight:700">${alike(c.tag)}</small>`:''}</div>${B('shut','x',ic('x'),'aria-label="Close"')}</div><div class="in">${V()==2?`<div style="padding:12px 14px 0"><p style="font-weight:500;margin-bottom:6px">Heifer or bull?</p>${c.sex=='steer'?'<p>A steer. Castrating was recorded.</p>':sexChips(c)}</div>`:''}<div style="text-align:center;padding:16px 0 12px">${kgW(t)}${t&&far(t)?'<p class="warn" style="font-weight:500">Far from what we expect. Look again.</p>':''}</div>${pad()}</div><div class="foot">${B('savekg','p',+t?`${c.tag} weighs ${nice(t)} kg`:V()==2?'Done':'Type the weight',+t||V()==2?'':'disabled')}${V()==2?B('stayt','t','Back to its mother'):''}</div></div>`};
+const weaned=()=>{const f=F(),l=f.calves.filter(c=>c.weaned),n=k=>l.filter(c=>c.sex==k).length,w=[[n('heifer'),'heifer'],[n('bull'),'bull'],[n('steer'),'steer']].filter(x=>x[0]).map(([a,b])=>`${a} ${b}${a>1?'s':''}`).join(', '),s=f.calves.filter(c=>!c.weaned);
+ return `<div class="page">${head('Wean')}<div class="in"><div class="end">${ic('ok',56)}<h2>${l.length} calves are weaned</h2><p>${w}, in ${grp(f.to)}.${s.length?`<br>${s.map(c=>c.tag).join(', ')} stay${s.length>1?'':'s'} with ${s.length>1?'their mothers':'its mother'}.`:''}</p></div>${l.map(c=>`<div class="ln">${tag(c.tag,c.colour,46)}<span><b>${kindNow(c)}</b><small>${mum(c)}</small></span><b>${c.kg?c.kg+' kg':''}</b></div>`).join('')}</div><div class="foot">${B('unwean','t','Undo')}</div></div>`};
+// 1, the list
+const w1=()=>{const f=F();return `<div class="page">${head('Wean')}<div class="in" id="in"><div class="ln"><span>From</span><b>${grp('1')}</b><i></i></div><div class="ln"><span>To</span><b ${f.to?'':'class="nk"'}>${f.to?grp(f.to):'Not chosen'}</b>${B('toask','act2',f.to?'Change':'Choose')}</div>
+<div class="heads w1" style="margin-top:12px"><span>Wean</span><span>Tag</span><span style="text-align:left;padding-left:12px">Mother</span><span>Weight</span></div>${f.calves.map(c=>`<div class="row w1 ${c.stay?'off':''}">${B('tick','tk',`<i>${c.stay?'':ic('ok',20)}</i>`,`role="checkbox" aria-checked="${!c.stay}" aria-label="Wean ${c.tag}" data-t="${c.tag}"`)}${tag(c.tag,c.colour,50)}<span class="txt"><b>${c.mother||'Was sold'}</b><small>${c.stay?'Stays with her':`${c.sex?kindNow(c):'Calf'}, ${c.age} months`}</small></span>${c.stay?'<span></span>':B('kg','wt '+(c.kg?'':'e'),c.kg||'0.0',`data-t="${c.tag}" aria-label="Weight of ${c.tag}"`)}</div>${!c.sex&&!c.stay?`<div class="askr"><p>Heifer or bull?</p>${sexChips(c)}</div>`:''}`).join('')}</div><div class="foot">${weanBtn()}</div></div>${U.to?toSheet():''}${U.kg?kgSheet():''}`};
+// 2, one calf at a time
+const w2=()=>{const f=F();if(U.at==null)return `<div class="page">${head('Wean')}<div class="in"><div class="start"><h2>8 calves of Group 1</h2><p>They come by one at a time.</p><h3>Where do they go?</h3><div style="display:grid;gap:8px">${GROUPS.map(([n,c])=>B('to','chip',n=='1'?'They stay in Group 1':`Group ${n}, ${c}`,`data-v="${n}" aria-pressed="${f.to==n}"`)).join('')}</div></div></div><div class="foot">${B('go','p',f.to?'Start with 31':'Choose where they go',f.to?'':'disabled')}</div></div>`;
+ const c=f.calves[U.at],t=U.typed||'';return `<div class="page">${head('Wean',`<small style="padding-right:12px">${U.at+1} of 8</small>`)}<div class="prog"><i style="width:${U.at/8*100}%"></i></div><div class="in" id="in"><div class="one" ${U.moved?'':'style="animation:none"'}>${tag(c.tag,c.colour,118)}<b class="n">${kindNow(c)}, ${c.age} months</b><p>${mum(c)}${alike(c.tag)?` · <b class="warn">${alike(c.tag)}</b>`:''}</p>${c.sex&&!c.asked?'':`<div style="width:100%;margin-top:8px">${sexChips(c)}</div>`}<div style="margin-top:10px">${kgW(t)}${t&&far(t)?'<p class="warn" style="font-weight:500">Far from what we expect. Look again.</p>':''}</div></div></div>${pad()}<div class="foot" style="border:0">${B('wean1','p',!c.sex?'Heifer or bull?':+t?`Wean ${c.tag} at ${nice(t)} kg`:`Wean ${c.tag} without a weight`,c.sex?'':'disabled')}${B('stay1','u',c.mother?`${c.tag} stays with ${c.mother}`:`${c.tag} stays`,'style="width:100%"')}</div></div>`};
+// 3, two pens
+const w3=()=>{const f=F(),t=(c,b)=>B(b?'kg':'over','',`${tag(c.tag,c.colour,56)}${b?(c.sex?'':'<i class="qm">?</i>')+`<span>${c.kg?c.kg+' kg':`<small>${c.sex?up(c.sex):'Calf'}</small>`}</span>`:`<small>${c.age} months</small>`}`,`data-t="${c.tag}" aria-label="${c.tag}, ${b?'in the new pen':'with its mother'}"`),a=f.calves.filter(c=>!c.over),b=f.calves.filter(c=>c.over);
+return `<div class="page">${head('Wean')}<div class="in" id="in" style="display:flex;flex-direction:column"><div class="pen a"><header><b>With their mothers</b><span>Group 1</span></header><div class="tags">${a.map(c=>t(c)).join('')||'<p style="grid-column:1/-1;color:var(--quiet)">Every calf is through the gate</p>'}</div></div><div class="fence">${a.length?B('all','chip',b.length?'Let the rest through':'Let them all through'):'<span class="chip" style="display:grid;place-content:center">Gate</span>'}</div><div class="pen b"><header><b>Weaned</b>${B('toask','act2',f.to?(f.to=='1'?'Stay in Group 1':grp(f.to)):'Choose the group','style="margin:0"')}</header><div class="tags">${b.map(c=>t(c,1)).join('')||'<p style="grid-column:1/-1;color:#6b6350">Tap a calf and it walks through</p>'}</div></div></div><div class="foot">${weanBtn()}</div></div>${U.to?toSheet():''}${U.kg?kgSheet():''}`};
+const DONE0=()=>{const f=F(),g=t=>f.calves.find(c=>c.tag==t);return[f.done&&!g('036').weaned,g('031').kg==214&&!g('31').kg,g('035').sex=='heifer',f.to=='4',!!f.done&&f.calves.filter(c=>c.weaned).length==7]};
+
+// ---------- at the crush ----------
+const may=(a,j)=>j=='castrate'?a.kind.startsWith('bull'):j=='brand'?!a.old:a.kind.includes('calf');
+const why=(a,j)=>j=='brand'&&a.old?`Has ${a.old}`:'';
+const past={brand:'branded',castrate:'castrated',dehorn:'dehorned'};
+const left=a=>JOBS.filter(([j])=>may(a,j)&&!a.jobs[j]).map(j=>j[0]);
+const hnow=a=>a.jobs.castrate==1?'Steer calf':up(a.kind);
+const join=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l.at(-1);
+const brandW=()=>F().how=='Tattoo'?'tattooed':'branded';
+const did=j=>j=='brand'?brandW():past[j];
+const markField=()=>`<div style="display:flex;gap:14px;align-items:center"><input class="mk mark" id="mk" maxlength="3" autocomplete="off" autocapitalize="characters" aria-label="Mark of the farm, up to three letters" placeholder="ABC" value="${esc(F().mark)}"><div class="two" style="flex:1">${['Brand','Tattoo'].map(h=>B('how','chip',h,`data-v="${h}" aria-pressed="${F().how==h}" style="padding:0 6px"`)).join('')}</div></div>`;
+const top=(a)=>`<div class="top">${tag(a.tag,a.colour,64)}<div><b>${hnow(a)}</b><small>Group 3, Hill</small>${a.old?`<small>Has the mark ${a.old}</small>`:''}${alike(a.tag)?`<small class="warn" style="font-weight:700">${alike(a.tag)}</small>`:''}</div>${B('shut','x',ic('x'),'aria-label="Close"')}</div>`;
+const allDone=()=>F().herd.every(a=>!left(a).length);
+const ended=()=>{const f=F();return `<div class="page">${head('Group 3')}<div class="in"><div class="end">${ic('ok',56)}<h2>All calves are done</h2></div>${f.herd.filter(a=>Object.keys(a.jobs).length).map(a=>`<div class="ln">${tag(a.tag,a.colour,46)}<span><b>${hnow(a)}</b><small>${up(JOBS.filter(([j])=>a.jobs[j]).map(([j])=>a.jobs[j]==1?did(j):a.jobs[j].toLowerCase()).join(', '))}</small></span><i></i></div>`).join('')}</div><div class="foot">${B('undo2','t','Undo the last one')}</div></div>`};
+const reasons=()=>`<div class="veil" data-do="shut2"></div><div class="sheet"><h2>Why is ${U.skip.t} not ${did(U.skip.j)}?</h2><div style="display:grid;gap:8px">${WHY.filter(w=>U.skip.j=='dehorn'||w!='No horns').map(w=>B('skipw','chip',w,`data-v="${w}"`)).join('')}</div>${B('shut2','t','Back')}</div>`;
+// 1, columns
+const c1=()=>{const f=F();if(!f.started)return `<div class="page">${head('New session')}<div class="in"><div class="start"><h3 style="margin-top:0">Group</h3><div class="two">${B('none','chip','Group 1')}${B('none','chip','Group 3','aria-pressed="true"')}</div><h3>Jobs</h3><div class="chs">${['Weigh','Vaccinate','Ear tags'].map(j=>B('none','',j)).join('')}${JOBS.map(j=>B('none','',j[1],'aria-pressed="true"')).join('')}</div><h3>Mark of the farm</h3>${markField()}</div></div><div class="foot">${B('go2','p',f.mark?'Start with Group 3':'Type the mark of the farm',f.mark?'':'disabled')}</div></div>`;
+const cell=(a,j)=>{const d=a.jobs[j];return d==1?`<span class="ok" aria-label="${up(did(j))}">${ic('ok',26)}</span>`:d?`<span class="nil">${d}</span>`:may(a,j)?'<span class="todo"><i></i></span>':`<span class="nil">${why(a,j)||'–'}</span>`},a=U.open&&f.herd.find(a=>a.tag==U.open);
+return `<div class="page">${head('Group 3',`<small style="padding-right:12px">${f.herd.filter(a=>!left(a).length).length} of 5</small>`)}<div class="in" id="in"><div class="heads c1"><span>Tag</span>${JOBS.map(j=>`<span>${j[1]}</span>`).join('')}</div>${f.herd.map(a=>B('open','row c1',tag(a.tag,a.colour,52)+JOBS.map(([j])=>cell(a,j)).join(''),`data-t="${a.tag}"`)).join('')}</div></div>
+${a?`<div class="veil" data-do="shut"></div><div class="pop">${top(a)}<div class="in">${JOBS.map(([j,n])=>{const d=a.jobs[j];return `<div class="jl">${d==1?`<div><b class="done">${ic('ok')}${up(did(j))}${j=='brand'?` <span class="mark" style="font-size:20px">${f.mark}</span>`:''}</b>${B('unjob','u','Change',`data-j="${j}"`)}</div>`:d?`<div><b>Not ${did(j)}: ${d.toLowerCase()}</b>${B('unjob','u','Change',`data-j="${j}"`)}</div>`:may(a,j)?`<div>${B('job','p',j=='brand'?`${a.tag} is ${did(j)} ${f.mark}`:`${a.tag} is ${did(j)}`,`data-j="${j}"`)}${B('skip','u','Skip',`data-j="${j}"`)}</div>`:`<div style="color:var(--quiet)"><span>${n}: ${j=='brand'?`has ${a.old}`:j=='castrate'?'only for bulls':'only for calves'}</span></div>`}</div>`}).join('')}</div>${left(a).length?'':`<div class="foot">${B('nexta','p',f.herd.find(b=>left(b).length)?`Next, ${f.herd.find(b=>left(b).length).tag}`:'Finish')}</div>`}</div>`:''}${U.skip?reasons():''}`};
+// 2, all at once
+const c2=()=>{const f=F();if(!f.started)return `<div class="page">${head('Calves of Group 3')}<div class="in"><div class="start"><h2>What is the mark of your farm?</h2><p>The app remembers it.</p><div style="margin-top:18px">${markField()}</div><h3>What do you do today?</h3><div style="display:grid;gap:8px">${JOBS.map(([j,n])=>`<div class="tile on"><span class="bx">${ic('ok',18)}</span><span>${n}</span></div>`).join('')}</div></div></div><div class="foot">${B('go2','p',f.mark?'Start with 31':'Type the mark first',f.mark?'':'disabled')}</div></div>`;
+const a=f.herd[U.at??=f.herd.findIndex(a=>left(a).length)],o=U.off||(U.off={}),can=JOBS.filter(([j])=>may(a,j)),on=can.filter(([j])=>!o[j]);return `<div class="page">${head('Calves of Group 3',`<small style="padding-right:12px">${U.at+1} of 4</small>`)}<div class="prog"><i style="width:${U.at/4*100}%"></i></div><div class="in" id="in"><div class="one" ${U.moved?'':'style="animation:none"'}><div style="height:8px"></div>${tag(a.tag,a.colour,138)}<b class="n">${hnow(a)}</b><p>${alike(a.tag)?`<b class="warn">${alike(a.tag)}</b>`:'Group 3, Hill'}</p><div class="tiles">${can.map(([j,n])=>`<div class="tile ${o[j]?'':'on'}"><span class="bx">${o[j]?'':ic('ok',18)}</span><span>${n}${o[j]?`<small>${o[j]}</small>`:j=='brand'?` <span class="mark" style="font-size:19px">${f.mark}</span>`:''}</span>${o[j]?B('onj','u','Yes, do it',`data-j="${j}"`):B('skip','u','Not now',`data-j="${j}"`)}</div>`).join('')}</div></div></div><div class="foot">${B('all2','p',on.length?`${a.tag} is ${join(on.map(([j])=>did(j)))}`:`Nothing done to ${a.tag}`)}</div></div>${U.skip?reasons():''}`};
+// 3, tap the tags
+const c3=()=>{const f=F(),j=U.j||(U.j='brand'),show=f.herd.filter(a=>may(a,j)),n=show.filter(a=>!a.jobs[j]).length;return `<div class="page">${head('Calves of Group 3')}<div class="irons">${JOBS.map(([k,w])=>B('iron','',(k=='brand'?`<span class="mark">${f.mark||'ABC'}</span>`:ic(k=='castrate'?'cut':'horn',28))+w,`data-j="${k}" aria-pressed="${j==k}"`)).join('')}</div><div class="in" id="in">${j=='brand'&&(!f.started||U.edit)?`<div class="start"><h3 style="margin-top:0">Mark of the farm</h3>${markField()}<div class="mt">${B('go2','p',f.mark?`Use ${f.mark}`:'Type the mark',f.mark?'':'disabled')}</div></div>`:`<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 6px 0 14px"><b>${n?`Tap each calf you have ${did(j)}`:`All ${did(j)}`}</b>${j=='brand'?B('edit','u','Change mark'):''}</div><div class="herdt ${U.no?'no':''}">${show.map(a=>{const d=a.jobs[j];return B(d?'unjob3':'stamp',d?'st':'',tag(a.tag,a.colour,84)+`<span>${d==1?up(did(j)):d||hnow(a)}</span>`+(d==1?`<i class="stamp" ${U.last==a.tag+j?'':'style="animation:none"'}>${j=='brand'?f.mark:ic('ok',15)}</i>`:''),`data-t="${a.tag}" aria-label="${a.tag}, ${d==1?did(j):d||'not yet'}"`)}).join('')}</div>${n?`<div style="text-align:center">${B('no','u',U.no?'Cancel':`A calf is not ${did(j)}`)}${U.no?'<p>Tap the calf.</p>':''}</div>`:''}`}</div>${n&&f.started||!f.started?'':`<div class="foot">${B('nextj','p',allDone()?'Finish':`Next: ${JOBS.find(([k])=>show&&f.herd.some(a=>may(a,k)&&!a.jobs[k]))[1].toLowerCase()}`)}</div>`}</div>${U.skip?reasons():''}`};
+const DONE1=()=>{const f=F(),g=t=>f.herd.find(a=>a.tag==t).jobs;return[f.started&&f.mark.toUpperCase()=='KB3'&&f.how=='Brand',g('032').brand==1&&g('032').castrate==1&&g('032').dehorn==1,g('036').dehorn=='No horns'&&g('036').brand==1&&g('036').castrate==1,['31','031'].every(t=>g(t).brand==1&&g(t).dehorn==1)]};
+
+// ---------- drawing ----------
+const ph=document.getElementById('ph'),$=i=>document.getElementById(i);
+const view=()=>S.p==0?(F().done?weaned():[w1,w2,w3][V()]()):(U.end?ended():[c1,c2,c3][V()]());
+function draw(to){const at=$('in')?.scrollTop||0,pops=!!ph.querySelector('.pop,.sheet'),pg=()=>ph.querySelector('.page');ph.innerHTML=view();
+ // The line stands above the button and covers nothing.
+ if(U.toast&&!ph.querySelector('.pop,.sheet')){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.innerHTML=`<span>${U.toast.t}</span>${U.toast.undo?'<button data-do="undo">Undo</button>':''}`;const f=ph.querySelector('.page>.foot');f?f.before(t):pg().append(t)}
+ if(pops)for(const e of ph.querySelectorAll('.pop,.veil,.sheet'))e.style.animation='none';if($('in'))$('in').scrollTop=to??at;around()}
+const TITLE=['Wean the calves of Group 1','Brand, castrate and dehorn'];
+const ABOUT=[['Version 1. A list with everything in it. Untick who stays, tap a weight to type it, and wean them together.','Version 2. One calf at a time, as they come by. Each one is saved when you tap.','Version 3. Two pens with a gate between them. Tap a calf and it walks through. Tap it again in the new pen to weigh it.'],
+ ['Version 1. Three more jobs in the session you know. Each job is a column, and a tap on a calf opens it.','Version 2. One calf at a time. Everything is ticked already, so one tap saves all of it.','Version 3. Pick the job, then tap each calf you have done. The mark lands on the tag.']];
+const TODO=[['036 is only 3 months old. It stays with its mother.','031 weighs 214 kg.','035 is a heifer.','They go to Group 4, River.','Wean the other seven.'],['The mark of the farm is KB3. It is a brand, not a tattoo.','032 is branded, castrated and dehorned.','036 is branded and castrated. It has no horns.','31 and 031 are branded and dehorned.']];
+const PT=['Your picks for weaning','Your picks for the crush'];
+function around(){const p=S.p;$('parts').innerHTML=['Weaning','At the crush'].map((n,i)=>`<button data-p="${i}" aria-pressed="${p==i}">${n}</button>`).join('');$('vers').innerHTML=NAMES[p].map((n,i)=>`<button data-ver="${i}" aria-pressed="${V()==i}"><i class="nr">${i+1}</i>${n}</button>`).join('');
+ $('ttl').textContent=TITLE[p];$('about').textContent=ABOUT[p][V()];$('pt').textContent=PT[p];$('which').hidden=!p;$('other').textContent=p?'Back to weaning':'Go on to the crush';
+ const d=(p?DONE1:DONE0)();$('todo').innerHTML=TODO[p].map((t,i)=>`<li class="${d[i]?'ok':''}">${t}</li>`).join('');const n=d.filter(Boolean).length;$('goj').textContent=n?`${n} of ${d.length} done`:'What to try'}
+const say=(t,undo)=>{U.toast={t,undo};clearTimeout(say.h);say.h=setTimeout(()=>{U.toast=null;ph.querySelector('.toast')?.remove()},4500)};
+const snap=()=>JSON.stringify(F()),restore=s=>{S.farm[S.p][V()]=JSON.parse(s)};
+const C=t=>F().calves.find(c=>c.tag==t),H=t=>F().herd.find(a=>a.tag==t);
+let lastSnap=null;
+// Moves what changed place, so that the eye can follow a calf through the gate.
+const flip=(fn)=>{const was={};ph.querySelectorAll('.tags button').forEach(b=>was[b.dataset.t]=b.getBoundingClientRect());fn();if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;ph.querySelectorAll('.tags button').forEach(b=>{const a=was[b.dataset.t],n=b.getBoundingClientRect();if(a&&(a.top!=n.top||a.left!=n.left))b.animate([{transform:`translate(${a.left-n.left}px,${a.top-n.top}px)`},{transform:'none'}],{duration:260,easing:'ease-out'})})};
+const nextCalf=()=>{const f=F();U={at:U.at+1,moved:1,toast:U.toast};if(U.at>7){for(const c of f.calves)c.weaned=!c.stay;f.done=1;U={}}else U.typed=f.calves[U.at].kg||''};
+const DO={
+ back(){if(S.p==0&&F().done)return DO.unwean();if(S.p==0&&V()==1&&U.at!=null){U=U.at?{at:U.at-1,typed:F().calves[U.at-1].kg||''}:{};return draw(0)}if(S.p==1&&U.end){U={};return draw(0)}say('The Work page is not in this round');draw()},
+ none(){say('The rest of this page works as it does today');draw()},shut(){U={at:U.at,j:U.j};draw()},shut2(){U.skip=null;draw()},
+ toask(){U={to:1};draw()},to(e){F().to=e.v;if(V()!=1)U={};draw()},
+ tick(e){const c=C(e.t);c.stay=!c.stay;draw()},kg(e){U={kg:e.t,typed:C(e.t).kg?String(C(e.t).kg):''};draw()},sex(e){const c=C(e.t);c.sex=e.v;c.asked=1;draw()},
+ key(e){let t=U.typed||'';if(e.k=='del')t=t.slice(0,-1);else if(e.k=='.')t=t.includes('.')||!t?t:t+'.';else if(t=='0')t=e.k;else if(!/\.\d/.test(t)&&t.replace(/\..*/,'').length<(t.includes('.')?9:3))t+=e.k;U.typed=t;U.moved=0;draw()},
+ savekg(){const c=C(U.kg);if(+U.typed)c.kg=+U.typed;else delete c.kg;U={};draw()},stayt(){const c=C(U.kg);U={};c.over=0;c.stay=1;delete c.kg;flip(draw)},
+ over(e){const c=C(e.t);flip(()=>{c.over=1;c.stay=0;draw()})},all(){flip(()=>{for(const c of F().calves){c.over=1;c.stay=0}draw()})},
+ wean(){lastSnap=snap();const f=F();for(const c of f.calves)c.weaned=!c.stay;f.done=1;U={};draw(0)},unwean(){const f=F();f.done=0;for(const c of f.calves)c.weaned=0;U={};draw(0)},
+ go(){U={at:0,moved:1};draw(0)},wean1(){const c=F().calves[U.at];if(+U.typed)c.kg=+U.typed;else delete c.kg;c.stay=0;nextCalf();draw(0)},stay1(){const c=F().calves[U.at];c.stay=1;delete c.kg;nextCalf();draw(0)},
+ how(e){F().how=e.v;draw()},go2(){const f=F();f.mark=f.mark.trim().toUpperCase();f.started=1;U={j:U.j,moved:1};draw(0)},edit(){U.edit=1;draw()},
+ open(e){U={open:e.t};draw()},job(e){lastSnap=snap();H(U.open).jobs[e.j]=1;draw()},unjob(e){delete H(U.open).jobs[e.j];draw()},skip(e){U.skip={j:e.j,t:U.open||F().herd[U.at].tag};draw()},
+ skipw(e){const{j,t}=U.skip;U.skip=null;U.no=0;if(S.p==1&&V()==1){U.off={...U.off,[j]:e.v}}else{lastSnap=snap();H(t).jobs[j]=e.v}U.moved=0;draw()},onj(e){delete U.off[e.j];U.moved=0;draw()},
+ nexta(){const n=F().herd.find(a=>left(a).length);U=n?{open:n.tag}:{end:1};draw()},
+ all2(){lastSnap=snap();const a=F().herd[U.at],o=U.off||{};for(const[j]of JOBS)if(may(a,j))a.jobs[j]=o[j]||1;const s=lastSnap,at=U.at,n=F().herd.findIndex(a=>left(a).length);U=n<0?{end:1}:{at:n,moved:1};say(`${a.tag} is saved`,()=>{restore(s);U={at,moved:1};draw(0)});if(n<0)U.toast=null;draw(0)},
+ iron(e){U={j:e.j};if(!F().started&&e.j!='brand'){U.j='brand';say('Type the mark first')}draw(0)},stamp(e){if(U.no){U.skip={j:U.j,t:e.t};return draw()}lastSnap=snap();const s=lastSnap,j=U.j;H(e.t).jobs[j]=1;U.last=e.t+j;say(`${e.t} is ${did(j)}`,()=>{restore(s);U={j};draw()});draw();U.last=0},
+ unjob3(e){const j=U.j,s=snap();delete H(e.t).jobs[j];say(`${e.t} is not ${did(j)}`,()=>{restore(s);U={j};draw()});draw()},no(){U.no=!U.no;draw()},
+ nextj(){const k=JOBS.find(([k])=>F().herd.some(a=>may(a,k)&&!a.jobs[k]));U=k?{j:k[0]}:{end:1};draw(0)},undo2(){if(lastSnap)restore(lastSnap);U={};draw(0)},undo(){U.toast.undo()}};
+ph.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&!b.disabled)DO[b.dataset.do](b.dataset)});
+ph.addEventListener('input',e=>{if(e.target.id=='mk'){const m=e.target.value.toUpperCase().slice(0,3);F().mark=m;const at=e.target.selectionStart;draw();const i=$('mk');i.focus();i.setSelectionRange(at,at)}});
+
+// ---------- around the phone ----------
+// What you answer stays on this phone and, when the page can, is saved with the page, so Claude can read it.
+const KEY='calves',QS=[['work','Work with'],['look','Looks'],['farm','For farmers']],WHICH=['All three','Only branding'];
+const P=(()=>{const n={a:[{},{}]};try{const v=JSON.parse(localStorage['stockman-'+KEY]);return v?.a?v:n}catch{return n}})();
+let doc=null,busy=0,again=0,wait;
+const note=t=>{$('note').textContent=t};
+const line=p=>{const a=P.a[p];return `StockMan ${p?'at the crush':'weaning'}. ${QS.map(([k,w])=>`${w}: ${a[k]==null?'no pick':a[k]==3?'none':NAMES[p][a[k]]}`).join('. ')}.${p&&a.jobs!=null?` Jobs: ${WHICH[a.jobs]}.`:''}${a.why?' '+a.why:''}`};
+const text=()=>line(0)+'\n'+line(1);
+async function save(){try{localStorage['stockman-'+KEY]=JSON.stringify(P)}catch{}if(!doc)return note('Copy your picks to the chat when you are done.');if(busy){again=1;return}busy=1;note('Saving');
+ try{await doc.set({page:'Calves, round 22',a:JSON.stringify(P.a),text:text(),at:new Date().toISOString()});note('Saved. Claude can read it.')}catch{note('Not saved with the page. Copy it to the chat instead.')}busy=0;if(again){again=0;save()}}
+const answers=()=>{const a=P.a[S.p];for(const q of document.querySelectorAll('.q[data-q]'))q.lastElementChild.innerHTML=['1','2','3','None'].map((n,i)=>`<button data-a="${i}" aria-pressed="${a[q.dataset.q]===i}">${n}</button>`).join('');$('which').lastElementChild.innerHTML=WHICH.map((n,i)=>`<button data-a="${i}" aria-pressed="${a.jobs===i}">${n}</button>`).join('');$('why').value=a.why||''};
+$('side').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const k=b.closest('.q').dataset.q||'jobs',a=P.a[S.p],v=+b.dataset.a;a[k]=a[k]===v?null:v;answers();save()});
+$('why').oninput=()=>{P.a[S.p].why=$('why').value;clearTimeout(wait);wait=setTimeout(save,700)};
+const part=p=>{S.p=p;U={};answers();draw(0);scrollTo({top:0,behavior:'smooth'})};
+$('parts').onclick=e=>{const b=e.target.closest('[data-p]');if(b)part(+b.dataset.p)};$('other').onclick=()=>part(1-S.p);
+$('vers').onclick=e=>{const b=e.target.closest('[data-ver]');if(b){S.v[S.p]=+b.dataset.ver;U={};draw(0)}};
+$('goj').onclick=()=>$('side').scrollIntoView({behavior:'smooth'});
+$('again').onclick=()=>{S.farm[S.p][V()]=(S.p?crushFarm:weanFarm)();U={};draw(0);scrollTo({top:0,behavior:'smooth'})};
+$('copy').onclick=()=>navigator.clipboard.writeText(text()).then(()=>note('Copied. Paste it in the chat.'),()=>note(text()));
+answers();draw();
+if(window.claude?.use)claude.use('db').then(async db=>{if(!db)return;const d=db.doc('reviews/'+KEY);const s=await d.get().catch(()=>null);if(!s)return;doc=d;
+ if(s.exists&&P.a.every(a=>!Object.keys(a).length)){try{P.a=JSON.parse(s.data().a);answers()}catch{}}else if(P.a.some(a=>Object.keys(a).length))save()}).catch(()=>{});
+}
+
+</script></body></html>

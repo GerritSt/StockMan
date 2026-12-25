@@ -41,44 +41,63 @@ String _top(ReportTable table) => [
 
 String _cattle(ReportTable table) {
   final pageWidth = _pageWidth(table);
+  final size = table.small ? 17 : 22, afterNumber = table.small ? 100 : 280;
   final parts = table.columns.fold(0, (sum, column) => sum + column.width);
   final widths = [for (final column in table.columns) pageWidth * column.width ~/ parts];
 
   /// One cell for each column.
   String cells(List<String> texts, {String border = '', bool withNext = false}) => [
     for (final (index, text) in texts.indexed)
-      _cell(text, widths[index], border: border, onRight: table.columns[index].isNumber, withNext: withNext),
+      _cell(
+        text,
+        widths[index],
+        border: border,
+        onRight: table.columns[index].isNumber ? afterNumber : null,
+        withNext: withNext,
+      ),
   ].join();
 
   String animal(PaperRow row) {
     final note = row.note, border = _border('tcBorders', 4, '999999');
     final results = [
       for (final (index, cell) in row.cells.indexed)
-        _text(cell.text, bold: index == 0, italic: cell.noResult),
+        _text(cell.text, bold: index == 0, italic: cell.noResult, size: size),
     ];
     if (note == null) return _row(cells(results, border: border));
     final below = [
       _cell('', widths.first, border: border),
-      _cell(_text(note, size: 20), pageWidth - widths.first, border: border, across: widths.length - 1),
+      _cell(
+        _text(note, size: table.small ? size : 20),
+        pageWidth - widths.first,
+        border: border,
+        across: widths.length - 1,
+      ),
     ];
     return _row(cells(results, withNext: true)) + _row(below.join());
   }
 
-  final headings = [for (final column in table.columns) _text(column.title, bold: true)];
+  final headings = [for (final column in table.columns) _text(column.title, bold: true, size: size)];
 
   String average(PaperAverage average) {
-    final title = _cell(_text(average.title, bold: true), widths[0] + widths[1], across: 2);
+    final title = _cell(_text(average.title, bold: true, size: size), widths[0] + widths[1], across: 2);
     return _row(
       [
         title,
         for (final (index, text) in average.cells.indexed)
-          _cell(_text(text, bold: true), widths[index + 2], onRight: table.columns[index + 2].isNumber),
+          _cell(
+            _text(text, bold: true, size: size),
+            widths[index + 2],
+            onRight: table.columns[index + 2].isNumber ? afterNumber : null,
+          ),
       ].join(),
     );
   }
 
   return [
-    '<w:tbl><w:tblPr><w:tblW w:w="$pageWidth" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr>',
+    '<w:tbl><w:tblPr><w:tblW w:w="$pageWidth" w:type="dxa"/><w:tblLayout w:type="fixed"/>',
+    if (table.small)
+      '<w:tblCellMar><w:left w:w="60" w:type="dxa"/><w:right w:w="30" w:type="dxa"/></w:tblCellMar>',
+    '</w:tblPr>',
     '<w:tblGrid>',
     for (final width in widths) '<w:gridCol w:w="$width"/>',
     '</w:tblGrid>',
@@ -110,19 +129,19 @@ String _line(String texts, [String how = '']) => '<w:p><w:pPr>$how</w:pPr>$texts
 String _row(String cells, {bool onEveryPage = false}) =>
     '<w:tr><w:trPr><w:cantSplit/>${onEveryPage ? '<w:tblHeader/>' : ''}</w:trPr>$cells</w:tr>';
 
-/// [withNext] keeps its row on the same page as the row below, and [across] is over how many columns it goes.
+/// [onRight] puts the text on the right, with that much room after it. [withNext] keeps its row on the same page as the row below, and [across] is over how many columns it goes.
 String _cell(
   String text,
   int width, {
   String border = '',
-  bool onRight = false,
+  int? onRight,
   bool withNext = false,
   int across = 1,
 }) {
   final how = [
     if (withNext) '<w:keepNext/>',
     '<w:spacing w:before="80" w:after="80"/>',
-    if (onRight) '<w:ind w:right="280"/><w:jc w:val="right"/>',
+    if (onRight != null) '<w:ind w:right="$onRight"/><w:jc w:val="right"/>',
   ].join();
   return '<w:tc><w:tcPr><w:tcW w:w="$width" w:type="dxa"/><w:gridSpan w:val="$across"/>$border</w:tcPr>'
       '${_line(text, how)}</w:tc>';

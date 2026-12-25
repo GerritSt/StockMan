@@ -66,4 +66,17 @@ void main() {
     expect(widths.reduce((a, b) => a + b), inInclusiveRange(15000, 15024), reason: 'it fills the page');
     expect(pageOf(sessionWord(ReportTable(knownAnswers, appWords))), isNot(contains('landscape')));
   });
+
+  test('ten jobs still fit, with the mark in words', () {
+    final file = sessionWord(ReportTable(tenJobs, appWords));
+    keepExample('ten-jobs.docx', file);
+    final rows = rowsOf(pageOf(file));
+    expect(rows.first, hasLength(13));
+    expect(rows[1].sublist(8, 11), ['KB3, tattoo', '–', '–']);
+    expect(rows.firstWhere((row) => row.first == '204').sublist(8, 11), [
+      'KB3, tattoo',
+      'Castrated',
+      'Skipped',
+    ]);
+  });
 }

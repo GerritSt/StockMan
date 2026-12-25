@@ -48,6 +48,7 @@ class ReportTable {
       rows = [for (final row in report.rows) _row(report, row, words)],
       average = _average(report),
       onItsSide = report.jobs.length > 4,
+      small = report.jobs.length > 7,
       recordedBy = 'Recorded by ${_list(report.people)}';
 
   final String title, farm, day, count, camps, recordedBy;
@@ -65,6 +66,10 @@ class ReportTable {
 
   /// Whether the page lies on its side. More than four jobs would be too narrow on a page that stands up.
   final bool onItsSide;
+
+  /// Whether the letters in the table are smaller. With more than seven jobs a word such as Inspection would
+  /// break in two.
+  final bool small;
 }
 
 class PaperColumn {

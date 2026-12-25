@@ -54,6 +54,7 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | [A birth, buying cattle and selling cattle](cattle-in-out-pages.md) | Three pages with which cattle join and leave the herd. Each can be undone, and an abattoir asks about the slaughter date. | 2026-12-25 |
 | [Clear out the old app](clear-old-app.md) | The old app is gone from the project. Its safe way of saving and its Excel writer stay. | 2026-12-24 |
 | [Skip, correct and finish a session](correct-and-finish.md) | Skip a job, change a weight, take back a dose, finish with one reason for what is left, or throw a session away. | 2026-12-24 |
+| [Brand, castrate and dehorn](crush-jobs.md) | Three more jobs in a session, each with one button that names the job and the tag. | 2026-12-25 |
 | [Dip, count and what needs attention](dip-count-attention.md) | You can dip and count whole groups, start other jobs from the Work page, and see in one list what is waiting. | 2026-12-25 |
 | [Checks and report](farm-answers.md) | The app notices an odd weight or dose, sees when two phones disagree, and sums up a session once for Excel, Word and print. | 2026-12-24 |
 | [Farm record](farm-record.md) | Cattle, groups, camps, bottles, people and sessions are kept in one list on the phone, with a sample farm of 100 cattle. | 2026-12-24 |

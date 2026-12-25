@@ -75,4 +75,10 @@ void main() {
     expect(latin1.decode(file), contains(RegExp(r'/MediaBox\s*\[0 0 841\.\d+ 595\.\d+\]')));
     expect(pagesOf(file).single, contains('204'));
   });
+
+  test('ten jobs still fit on a page that lies on its side', () async {
+    final file = await sessionPdf(ReportTable(tenJobs, appWords));
+    keepExample('ten-jobs.pdf', file);
+    expect(pagesOf(file).single, contains('Dehorn skipped: No horns'));
+  });
 }

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:stockman/farm/jobs/all_jobs.dart';
 import 'package:stockman/farm/record.dart';
 import 'package:stockman/farm/session_report.dart';
 import 'package:stockman/output/report_table.dart';
@@ -119,6 +120,37 @@ final sevenJobs = SessionReport(
         ReportResult(Outcome.left),
       ],
     ),
+  ],
+);
+
+/// All ten jobs, the widest paper there is: the cow has a mark, and the calf also lost its horns.
+final tenJobs = SessionReport(
+  farm: sevenJobs.farm,
+  day: sevenJobs.day,
+  groups: sevenJobs.groups,
+  people: sevenJobs.people,
+  jobs: [for (final job in allJobs) ReportJob(job.id, unit: job.unit)],
+  bottles: sevenJobs.bottles,
+  rows: [
+    for (final row in sevenJobs.rows)
+      ReportRow(
+        tag: row.tag,
+        colour: row.colour,
+        kind: row.kind,
+        breed: row.breed,
+        group: row.group,
+        results: [
+          ...row.results.take(5),
+          const ReportResult(Outcome.done, value: {'mark': 'KB3', 'tattoo': true}),
+          row.kind == 'cow'
+              ? const ReportResult(Outcome.notAsked)
+              : const ReportResult(Outcome.done, reason: 'Entered wrong', earlier: [null]),
+          row.kind == 'cow'
+              ? const ReportResult(Outcome.notAsked)
+              : const ReportResult(Outcome.skipped, reason: 'No horns'),
+          ...row.results.skip(5),
+        ],
+      ),
   ],
 );
 
