@@ -1,14 +1,14 @@
 ---
 title: A page for your account
 status: todo
-phase: Design
+phase: Build
 who: Claude, designed with Gerrit
 estimate: 3
 created: 2026-12-25
 from: Gerrit asked on 25 December 2026 for an "account page"
 ---
 
-**Waits for Gerrit's pick** in [design round 24](../docs/design/mockups/2026-12-25-account-and-records/README.md). The plan stands in [the simple features](../docs/plans/stages/2-field-mvp/simple-features.md#the-account-page). Don't build it before.
+**Settled** in [design round 24](../docs/design/mockups/2026-12-25-account-and-records/README.md): the account folds open below the name on the profile. The plan stands in [the simple features](../docs/plans/stages/2-field-mvp/simple-features.md#the-account-page).
 
 **Build.** Behind the name on the profile: name, email, how the person signs in, change the password, sign out, the version of the app and the credit for the farm photo. Changing the password asks the old one first and needs signal. Someone who came with Google sees that instead.
 

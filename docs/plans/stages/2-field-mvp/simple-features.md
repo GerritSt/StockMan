@@ -118,7 +118,8 @@ Six pieces, drawn in three rounds. Each round gives three working versions with 
 - **In the file:** one sheet with all cattle and their details, one with weights, one with medicine and slaughter dates, and one with everything else that happened.
 - **Where:** below **Where are my records?** on the profile.
 - **The app watches:** every number equals what the app shows, and 0017 stays 0017.
-- **For Gerrit:** may a foreman do this too? Suggested: yes, and a worker not.
+- **Who:** only a farmer, Gerrit chose on 25 December. A foreman and a worker do not see it.
+- **Asked for on 25 December:** control over the columns and sheets of the file, drawn in [round 25](../../../design/mockups/2026-12-25-control-of-the-file/README.md).
 
 [Task](../../../../tasks/2026-12-25-take-records-out.md)
 
