@@ -1,0 +1,53 @@
+name: Try Google sign-in on a phone
+# Only on this branch. It never fails: what stopped stands in try/google/result/walk.txt.
+on:
+  push:
+    branches: [try/google-sign-in]
+    paths-ignore: ['try/google/result/**']
+permissions:
+  contents: write
+jobs:
+  phone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, flutter-version: '3.32.8'}
+      - name: Walk
+        continue-on-error: true
+        run: |
+          mkdir -p try/google/result; R=$PWD/try/google/result; exec > >(tee "$R/log.txt") 2>&1
+          sudo ip addr add 10.0.2.2/32 dev lo
+          docker run -d --name pg --network host -e POSTGRES_PASSWORD=pw postgres:16-alpine -p 5544 > /dev/null
+          sleep 12; docker exec pg psql -U postgres -p 5544 -c 'create schema auth; create role anon; create role authenticated; create role service_role; create role supabase_auth_admin'
+          (nohup node try/google/servers.js > "$R/servers.txt" 2>&1 &)
+          docker run -d --name auth --network host -e GOTRUE_API_HOST=127.0.0.1 -e GOTRUE_API_PORT=9999 -e PORT=9999 -e API_EXTERNAL_URL=http://10.0.2.2:9003/auth/v1 -e GOTRUE_DB_DRIVER=postgres -e "DATABASE_URL=postgres://postgres:pw@127.0.0.1:5544/postgres?search_path=auth" \
+            -e GOTRUE_SITE_URL=http://localhost:3000 -e GOTRUE_URI_ALLOW_LIST='com.svd.stockman.demo://signed-in' -e GOTRUE_JWT_SECRET=made-up-made-up-made-up-made-up-32 -e GOTRUE_JWT_EXP=3600 -e GOTRUE_JWT_AUD=authenticated -e GOTRUE_JWT_DEFAULT_GROUP_NAME=authenticated -e GOTRUE_MAILER_AUTOCONFIRM=true -e GOTRUE_EXTERNAL_EMAIL_ENABLED=true \
+            -e GOTRUE_EXTERNAL_GOOGLE_ENABLED=true -e GOTRUE_EXTERNAL_GOOGLE_CLIENT_ID=x -e GOTRUE_EXTERNAL_GOOGLE_SECRET=x -e GOTRUE_EXTERNAL_GOOGLE_REDIRECT_URI=http://10.0.2.2:9003/auth/v1/callback \
+            -e GOTRUE_EXTERNAL_KEYCLOAK_ENABLED=true -e GOTRUE_EXTERNAL_KEYCLOAK_CLIENT_ID=x -e GOTRUE_EXTERNAL_KEYCLOAK_SECRET=x -e GOTRUE_EXTERNAL_KEYCLOAK_URL=http://10.0.2.2:9001 -e GOTRUE_EXTERNAL_KEYCLOAK_REDIRECT_URI=http://10.0.2.2:9003/auth/v1/callback supabase/gotrue:v2.200.0 > /dev/null
+          sleep 8; curl -s http://10.0.2.2:9003/auth/v1/settings | cut -c1-200; echo
+          cd stockman; export JAVA_HOME=$JAVA_HOME_17_X64; flutter pub get --enforce-lockfile > /dev/null
+          flutter build apk --debug --flavor demo -t lib/main.dart --target-platform android-x64 --dart-define=SUPABASE_URL=http://10.0.2.2:9003 --dart-define=SUPABASE_ANON_KEY=made-up | tail -3; cd ..
+          sudo chown "$(id -un)" /dev/kvm
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          S="$ANDROID_HOME/cmdline-tools/latest/bin"; image='system-images;android-33;google_apis;x86_64'
+          (yes || true) | "$S/sdkmanager" "$image" emulator platform-tools > /dev/null 2>&1
+          echo no | "$S/avdmanager" create avd -n p -k "$image" -d pixel_2 -p "$ANDROID_AVD_HOME/p.avd" > /dev/null 2>&1
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          [ -f "$ANDROID_AVD_HOME/p.ini" ] || printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-33\n' "$ANDROID_AVD_HOME/p.avd" > "$ANDROID_AVD_HOME/p.ini"
+          nohup emulator -avd p -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/emu.log" 2>&1 &
+          for i in $(seq 80); do [ "$(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done
+          # The browser asks questions the first time. A phone that is in use has answered them.
+          adb shell 'echo "_ --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'
+          adb shell am set-debug-app --persistent com.android.chrome
+          adb shell pm list packages | grep -i chrome
+          adb install stockman/build/app/outputs/flutter-apk/app-demo-debug.apk
+          timeout 1200 python3 -u try/google/walk.py "$R"
+          adb logcat -d | grep -iE 'app_links|stockman|flutter' | tail -150 > "$R/logcat.txt"
+      - name: Keep what it saw
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f try/google/result && git commit -m 'Keep what the phone showed' && git push
