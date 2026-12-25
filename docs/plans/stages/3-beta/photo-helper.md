@@ -1,6 +1,6 @@
 ---
 title: Stage 3 · The photo helper
-summary: One Take a photo button that reads a medicine label or a page with weights, what the farmer checks, and what still waits for the trial.
+summary: One camera that reads a medicine label or a page with weights and keeps other photos, what the farmer checks, and what still waits for the trial.
 status: draft
 share: false
 updated: 2026-12-25
@@ -8,32 +8,35 @@ updated: 2026-12-25
 
 # The photo helper
 
-**Nothing is built.** On 25 December 2026 Gerrit wrote: "lets get designing on a in app foto helper". The same day he agreed to draw three versions of this plan. They are in [round 28](../../../design/mockups/2026-12-25-photo-helper/README.md) and wait for his pick.
+**Nothing is built.** On 25 December 2026 Gerrit wrote: "lets get designing on a in app foto helper". The same day he picked how the farmer checks a photo: [Beside](../../../design/mockups/2026-12-25-photo-helper/README.md#result), with the photo above the form. **The name of the button, its place and the reminders in activities are open** and wait for his pick in [round 29](../../../design/mockups/2026-12-25-show-stockman/README.md).
 
-**One Take a photo button on the Work page.** The farmer takes a photo of a medicine label or a page with weights. StockMan fills in the record, and the farmer checks it before anything is saved.
+**One camera for anything the farmer can see.** He takes a photo of a medicine label or a page with weights. StockMan fills in the record, and the farmer checks it before anything is saved.
 
 ## What Gerrit said
 
 - "a general place where fotos can be taken [...] and then it is parsed, analyzed and stored in the correct place and the correct contextual actions are taken"
 - AI works "in the backend", and not "as a main marketing point"
+- The camera "should somehow show to the farmer that he can use this photo function for anything visual, any help he needs that he can see", and activities should remind him of it: "for example be used for vaccine products or weighing or importing old notes"
 - A chat helper in the same place, and a photo straight to a vet, come in the future
 
-The [research](../../../research/photo-help.md#gerrits-direction) has his full words. **Everything below is Claude's suggestion.** He agreed to draw it, and nothing more is decided.
+The [research](../../../research/photo-help.md#gerrits-direction) has his full words. **Everything below is Claude's suggestion.** He agreed to draw it and picked Beside. Nothing more is decided.
 
 ## What the farmer does
 
-1. **Tap Take a photo** on the Work page. It fills the empty place beside Vet's visit. A photo that is already on the phone, such as one from WhatsApp, works too.
+1. **Open the camera.** Its name and place are in round 29. A photo that is already on the phone, such as one from WhatsApp, works too.
 2. **See what the app thinks it is.** "This looks like a medicine label." One tap changes that.
-3. **Check it.** The photo and what was read stand together, with the same fields as when the farmer types.
+3. **Check it.** The photo stands on top, and below it the same form as when the farmer types. The photo moves to the line that he taps.
 4. **Save.** The button says what it saves, such as Save 38 weights. The whole photo can be taken back.
 
-The same button also stands in the two places where a bottle is typed: Add a product under Medicine, and the bottle of a session.
+**Reminders inside activities** stand where the typing starts: a new bottle, Add a product under Medicine, weighing, and old weights under Add cattle.
+
+**Anything else can be kept,** with an animal, a camp or the farm and in his own words, and sent on to his vet. This is a new suggestion in round 29 that needs no AI. The camera never says what is wrong with an animal.
 
 ## The choices
 
 | Choice | Suggested | Why |
 | --- | --- | --- |
-| **Where it lives** | A button on Work, not a fourth page at the bottom | Jobs start on Work, and Needs attention is there. It can get its own page when the chat helper comes. |
+| **Name and place** | Show StockMan, in the bar at the bottom of every main page | Gerrit found Take a photo on Work wrongly named and placed. This name fits anything he can see. The chat helper can live there later. |
 | **First photos** | A medicine label, and a page with weights of cattle that are in the herd | Every new bottle asks for its batch and expiry again. With weights the app knows the tags and the earlier weights, so it can catch mistakes. |
 | **Who may use it** | Farmer and foreman | The farmer says yes to sending photos, once for the farm. |
 | **Days no slaughter** | The farmer always types them | A wrong number can send meat with medicine in it to slaughter. When the photo says something else, the app asks to look again. |
@@ -43,7 +46,7 @@ The same button also stands in the two places where a bottle is typed: Add a pro
 | What happens | What the farmer sees |
 | --- | --- |
 | **A value can't be read** | Its place stays empty. The app never guesses. |
-| **The app doesn't know what the photo is** | "What is this?" with Medicine label, Page with weights and Something else. Something else is not read or saved. |
+| **The app doesn't know what the photo is** | "What is this?" with Medicine label, Page with weights and Something else. Something else is not read. Round 29 suggests that it can be kept. |
 | **A tag that isn't in the herd or stands twice, or an odd weight** | The same questions as with a list from Excel. The rest can be saved, and the questions wait under Needs attention. |
 | **A wrong number that looks right** | The real danger, because nothing marks it. The farmer reads down the page beside the photo. The photo stays with the record, and all of it can be taken back later. |
 | **No signal** | The photo waits under Needs attention. It is read when there is signal, and then waits there to be checked. Typing always works. |
@@ -73,9 +76,9 @@ The [trial](../../../research/photo-help.md#try-it-before-building) with 35 inve
 
 A pass on invented photos is not enough. Real handwriting and real bottles come after it.
 
-## Three versions
+## The three ways to check
 
-The same features, and a different way to check:
+He picked the first, for farmers and as his own favourite:
 
 1. **Beside the photo.** The photo on top and the filled form below it, like the forms that are there.
 2. **On the photo.** What was read stands on the farmer's own page. A tap on a value changes it.
@@ -85,10 +88,11 @@ The same features, and a different way to check:
 
 | Step | When |
 | --- | --- |
-| Three versions | [Drawn on 25 December](../../../design/mockups/2026-12-25-photo-helper/README.md), waiting for his pick |
+| How to check | [Beside](../../../design/mockups/2026-12-25-photo-helper/README.md#result), picked on 25 December |
+| Name, place and reminders | [Drawn on 25 December](../../../design/mockups/2026-12-25-show-stockman/README.md), waiting for his pick |
 | The trial | Before 4 January, if Gerrit wants to run it |
 | Look at three bottles and one written page with Ignus | 4 January |
-| Build and test, estimated at 3 hours for the label with its server part and 2 hours for the page | After 4 January, on Gerrit's "Build it" |
+| Build and test, estimated at 3 hours for the label with its server part and 2 hours for the page. Reminders and keeping other photos add about 2 hours | After 4 January, on Gerrit's "Build it" |
 
 **It stays out of Ignus's version.** It needs a server part and a message about privacy, and nobody knows yet how well it reads. If the trial passes, a label could be ready to try on Gerrit's own phone in the week of 11 January. That is an estimate and not a promise. A paid account for the app is a separate yes.
 
@@ -98,6 +102,7 @@ Herd lists on paper, reports of the vet, sale slips, rain pages, photos of anima
 
 ## For the builder
 
+- **Keeping a photo is not reading it.** A farm that says no to sending photos can still keep them. A photo that the farmer chooses to keep before it is read is not sent.
 - **A page with weights is saved like [old weights](../2-field-mvp/old-weights.md):** one record for each weighing day, with the same questions. Build it after that is in.
 - **A label becomes a product and its bottle.** The batch and expiry belong to the bottle and not to the product, so they are offered at the next session with it.
 - **The app calls one function on the server.** The key of the AI company stands there and never in the app or this repository. The function checks who asks and how many photos the farm used, and keeps no copy.

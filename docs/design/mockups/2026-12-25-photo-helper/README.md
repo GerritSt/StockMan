@@ -8,7 +8,7 @@ updated: 2026-12-25
 
 # Design round 28: the photo helper
 
-**Waiting for Gerrit's pick.** He agreed on 25 December 2026 to draw three versions of [the plan](../../../plans/stages/3-beta/photo-helper.md). Open [index.html](index.html) in a browser. Design only. It does not approve building.
+**Gerrit picked Beside** ([result](#result)). He agreed on 25 December 2026 to draw three versions of [the plan](../../../plans/stages/3-beta/photo-helper.md). Open [index.html](index.html) in a browser. Design only. It does not approve building.
 
 **The job.** Three invented photos: a notebook page with 12 weights, a medicine label, and a gate that belongs nowhere. On the page one weight has a smudge on it, one says 43 kg for a cow of 398 kg, and one tag is not in the herd. **One more weight is misread and nothing marks it,** a different one in each version, because that is the real danger. On the label the batch can't be read, and the days no slaughter are always typed.
 
@@ -33,6 +33,18 @@ updated: 2026-12-25
 - What should change?
 
 The page also saves which steps he finished in each version, such as finding the wrong weight.
+
+## Result
+
+**Reviewed by Gerrit on 25 December 2026.** **Beside,** for farmers and as his own favourite.
+
+> This seems workable for farmers. I just think the take potos is not necessearly correctly placed or named. This should somehow show to the farmer that he can use this photo function for anything visual, any help he needs that he can see. Maybe these things should be reminded  in activities as well that the camera can for example be used for vaccine products or weighing or importing old notes etc.
+
+**What follows.** The way to check is settled. The name, the place and the reminders inside activities go into [round 29](../2026-12-25-show-stockman/README.md).
+
+**Broken on purpose.** On the photo has its own way to show and change values, against "one familiar feel". One by one hides the list until the end, against "one thing in focus, without leaving the list". He passed over both.
+
+**Not seen.** The page kept which steps were done. He saved the weights in Beside, but the weight that was read wrong was not repaired in any version. So this round doesn't show whether people notice such a mistake. That stays a question for the trial and for Ignus.
 
 ## Not in this round
 
