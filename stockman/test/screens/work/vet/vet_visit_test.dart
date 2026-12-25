@@ -71,7 +71,7 @@ void main() {
         width: width,
         height: height,
         text: text,
-        takePhoto: ({required camera}) async => photo,
+        takePhoto: ({required camera, required longest}) async => photo,
       );
 
       // The button always says what is still missing.
@@ -158,7 +158,7 @@ void main() {
   testWidgets('a full phone keeps the page with everything on it, and the next visit knows the vet', (
     tester,
   ) async {
-    await open(tester, takePhoto: ({required camera}) async => photo);
+    await open(tester, takePhoto: ({required camera, required longest}) async => photo);
     await typeIn(tester, 'Name of the vet', 'Dr Sample');
     await tap(tester, 'Bull test');
     await tap(tester, 'Take a photo');

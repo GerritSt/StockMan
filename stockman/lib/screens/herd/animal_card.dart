@@ -11,6 +11,7 @@ import '../farm_scope.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
 import '../look/undo_bar.dart';
+import '../photos/animal_photos.dart';
 import '../words/problem_words.dart';
 import 'animal_jobs/change_group.dart';
 import 'animal_jobs/check.dart';
@@ -158,6 +159,14 @@ class _AnimalCardState extends State<_AnimalCard> {
           if (_problem != null) NoticeLine(_problem!),
           CardNotices(animal, onAnswer: (waiting) => _answer(card, waiting)),
           if (inHerd) JobButtons(animal, inSession: widget.inSession, onPicked: _pick),
+          PhotosSection(
+            animal,
+            onSaved: _stays,
+            onProblem: (problem) => setState(() {
+              _saved = null;
+              _problem = problem;
+            }),
+          ),
           DetailsSection(
             animal,
             onOpen: _forget,

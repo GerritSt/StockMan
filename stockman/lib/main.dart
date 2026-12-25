@@ -77,12 +77,12 @@ Future<({String name, Uint8List bytes})?> _pickFile() async {
   return file == null ? null : (name: file.name, bytes: file.bytes!);
 }
 
-/// Large enough to read a page of A4, and small enough to send to another phone.
-Future<Uint8List?> _takePhoto({required bool camera}) async {
+/// Never larger than it has to be, so that it can be sent to another phone with weak signal.
+Future<Uint8List?> _takePhoto({required bool camera, required int longest}) async {
   final photo = await ImagePicker().pickImage(
     source: camera ? ImageSource.camera : ImageSource.gallery,
-    maxWidth: 1600,
-    maxHeight: 1600,
+    maxWidth: longest.toDouble(),
+    maxHeight: longest.toDouble(),
     imageQuality: 65,
   );
   return photo?.readAsBytes();

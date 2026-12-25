@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -16,6 +17,7 @@ import 'package:stockman/farm/jobs/vaccinate.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/medicine.dart';
 import 'package:stockman/farm/people.dart';
+import 'package:stockman/farm/photos.dart';
 import 'package:stockman/farm/problems.dart';
 import 'package:stockman/farm/record.dart';
 import 'package:stockman/farm/record_store.dart';
@@ -81,6 +83,8 @@ class Prepared {
 
 String tagged(FarmBook book, String tag) => book.farm.cattle.singleWhere((animal) => animal.tag == tag).id;
 
+final _photo = File('test/farm/photos/herd-with-place.jpg').readAsBytesSync();
+
 /// Everything a person can do on a farm, and what it asks of their profile. A new action belongs here too.
 final everyAction = <String, (Act, Future<void> Function(FarmBook book, Prepared on))>{
   'add a camp': (Act.changeHerd, (book, on) => book.addCamp('Dam')),
@@ -109,6 +113,9 @@ final everyAction = <String, (Act, Future<void> Function(FarmBook book, Prepared
   'remove a person': (Act.changePeople, (book, on) => book.removePerson(on.ben)),
   'change my name': (Act.own, (book, on) => book.renameMe('Anne')),
   'change my photo': (Act.own, (book, on) => book.changeMyPhoto('me.jpg')),
+  'add my photo': (Act.own, (book, on) => book.addPhoto('anna', _photo)),
+  'add a photo of the farm': (Act.changeHerd, (book, on) => book.addPhoto('farm', _photo)),
+  'add a photo of an animal': (Act.recordWork, (book, on) => book.addPhoto(on.unsorted, _photo)),
   'join the farm': (Act.own, (book, on) => book.joinFarm(personName: 'Anna', profile: Profile.farmer)),
   'add a tag colour': (Act.addTagInSession, (book, on) => book.addTagColour('orange')),
   'add an unknown tag': (

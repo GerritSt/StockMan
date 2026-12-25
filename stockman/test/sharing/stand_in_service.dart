@@ -31,6 +31,9 @@ class StandInService implements FarmService {
   /// What was asked is done, but the phone never hears it.
   bool losesReplies = false;
 
+  /// With weak signal, something with more characters than this never gets through, either way.
+  int? tooHeavy;
+
   /// How long an answer takes.
   Duration slow = Duration.zero;
 
@@ -46,7 +49,10 @@ class StandInService implements FarmService {
     if (noSignal) throw ServiceProblem.noSignal;
     if (problems[function] case final problem?) throw problem;
     final answer = work();
-    if (losesReplies) throw ServiceProblem.noSignal;
+    final weight = answer is List<Received>
+        ? answer.fold(0, (sum, one) => sum + jsonEncode(one.record.toLine()).length)
+        : 0;
+    if (losesReplies || weight > (tooHeavy ?? weight)) throw ServiceProblem.noSignal;
     return answer;
   }
 
@@ -135,6 +141,8 @@ class StandInService implements FarmService {
 
   @override
   Future<void> send(String farm, List<Record> records) => _call('send', () {
+    final weight = records.fold(0, (sum, one) => sum + jsonEncode(one.toLine()).length);
+    if (weight > (tooHeavy ?? weight)) throw ServiceProblem.noSignal;
     final online = _farm(farm), me = online.members[_account]!.person, before = {...online.places};
     if (records.length > FarmService.parcel) throw ServiceProblem.refused;
     final more = <String>[];
@@ -153,10 +161,10 @@ class StandInService implements FarmService {
   });
 
   @override
-  Future<List<Received>> fetch(String farm, {required int after}) => _call(
+  Future<List<Received>> fetch(String farm, {required int after, int most = FarmService.parcel}) => _call(
     'fetch',
     () => [
-      for (final (index, text) in _farm(farm).records.skip(after).take(FarmService.parcel).indexed)
+      for (final (index, text) in _farm(farm).records.skip(after).take(most).indexed)
         Received(after + index + 1, Record.fromLine(jsonDecode(text) as Data)),
     ],
   );

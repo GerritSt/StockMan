@@ -29,6 +29,8 @@ import 'package:stockman/farm/list/loads.dart';
 import 'package:stockman/farm/list/old_weights.dart';
 import 'package:stockman/farm/medicine.dart';
 import 'package:stockman/farm/people.dart';
+import 'package:stockman/farm/photo_file.dart';
+import 'package:stockman/farm/photos.dart';
 import 'package:stockman/farm/record.dart';
 import 'package:stockman/farm/records_out.dart';
 import 'package:stockman/farm/sessions.dart';
@@ -45,8 +47,8 @@ import 'list/lists.dart';
 /// Farms as older versions of the app saved them. Every version that someone got has one file in
 /// `test/old_farms/`, with each kind of record that it could write. Such a file is never changed again.
 ///
-/// Until version 4 is given to someone, its file may be made anew:
-/// `STOCKMAN_OLD_FARM=v4 flutter test test/farm/old_farms_test.dart`
+/// Until version 5 is given to someone, its file may be made anew:
+/// `STOCKMAN_OLD_FARM=v5 flutter test test/farm/old_farms_test.dart`
 void main() {
   const weigh = Weigh(), vaccinate = Vaccinate();
   final folder = Directory('test/old_farms');
@@ -60,6 +62,7 @@ void main() {
         'v2': _otherJobsOnce,
         'v3': _putRightOnce,
         'v4': _oldWeightsOnce,
+        'v5': _photosOnce,
       }[making]!(store);
       final lines = [for (final record in store.own) '${jsonEncode(record.toLine())}\n'];
       File('${folder.path}/$making.jsonl').writeAsStringSync(lines.join());
@@ -194,6 +197,16 @@ void main() {
     expect(farm.records.map((record) => record.kind).toSet(), containsAll(_newInVersion4));
   });
 
+  test('version 5 says what it said when it was made', () async {
+    final farm = (await open(File('${folder.path}/v5.jsonl'))).farm;
+    final cow = farm.cattle.singleWhere((animal) => animal.tag == '0017').id;
+    final photo = withoutPlace(_photo);
+    expect(farm.photosOf(cow).single.bytes, photo);
+    expect(farm.facePhoto('anna')!.bytes, photo);
+    expect(farm.farmPhoto, isNull);
+    expect(farm.records.map((record) => record.kind).toSet(), containsAll(_newInVersion5));
+  });
+
   test('every kind of record of this version is in the newest files', () async {
     final store = MemoryStore();
     await _everythingOnce(store);
@@ -207,6 +220,9 @@ void main() {
     final latest = MemoryStore();
     await _oldWeightsOnce(latest);
     expect(latest.own.map((record) => record.kind).toSet(), containsAll(_newInVersion4));
+    final photos = MemoryStore();
+    await _photosOnce(photos);
+    expect(photos.own.map((record) => record.kind).toSet(), containsAll(_newInVersion5));
   });
 }
 
@@ -242,6 +258,21 @@ const _newInVersion3 = {
 
 /// Version 4 brought the old weights of a farmer's list.
 const _newInVersion4 = {'weights-loaded', 'old-weights', 'old-weight-wrong'};
+
+/// Version 5 brought photos of cattle, the farm and people.
+const _newInVersion5 = {photoAdded, photoRemoved};
+
+final _photo = File('test/farm/photos/screen.png').readAsBytesSync();
+
+Future<void> _photosOnce(MemoryStore store) async {
+  final book = await smallFarm(store);
+  final cow = book.farm.cattle.singleWhere((animal) => animal.tag == '0017').id;
+  await book.addPhoto(cow, _photo);
+  await book.takeBackLater(await book.addPhoto(cow, _photo), reason: 'Photo removed');
+  await book.addPhoto(book.me.person, _photo);
+  await book.addPhoto(book.me.farm, _photo);
+  await book.removePhotos(book.me.farm);
+}
 
 /// A small farm with old weights: loaded with their cattle, answered later, left out and found wrong.
 Future<void> _oldWeightsOnce(MemoryStore store) async {

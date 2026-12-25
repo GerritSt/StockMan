@@ -14,6 +14,7 @@ class FixHeading extends StatelessWidget {
     required this.button,
     required this.fixing,
     this.hints = 0,
+    this.sign = Icons.edit_outlined,
     required this.onTap,
   });
 
@@ -23,6 +24,9 @@ class FixHeading extends StatelessWidget {
   /// How often someone tapped a line that has no button yet. Each time this button moves a little, so that
   /// the eye goes there.
   final int hints;
+
+  /// The sign beside the words of the button.
+  final IconData sign;
 
   /// Null for someone who may not put anything right here.
   final VoidCallback? onTap;
@@ -43,11 +47,7 @@ class FixHeading extends StatelessWidget {
             tween: Tween(begin: hints == 0 ? 1 : 0, end: 1),
             duration: const Duration(milliseconds: 280),
             builder: (_, at, button) => Transform.scale(scale: 1 + 0.1 * sin(pi * at), child: button),
-            child: WordButton(
-              fixing ? 'Done' : button,
-              sign: fixing ? null : Icons.edit_outlined,
-              onPressed: onTap!,
-            ),
+            child: WordButton(fixing ? 'Done' : button, sign: fixing ? null : sign, onPressed: onTap!),
           ),
       ],
     ),

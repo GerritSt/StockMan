@@ -1,6 +1,9 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 
 import '../../farm/people.dart';
+import '../../farm/photos.dart';
 import '../farm_scope.dart';
 import '../look/header.dart';
 import '../look/look.dart';
@@ -39,11 +42,17 @@ class _PeoplePageState extends State<_PeoplePage> {
       appBar: const FarmHeader('People'),
       body: ListView(
         children: [
-          _PersonRow(name: farm.personName(me), isMe: true, line: profileWords(farm.profileOf(me))),
+          _PersonRow(
+            name: farm.personName(me),
+            photo: farm.facePhoto(me)?.bytes,
+            isMe: true,
+            line: profileWords(farm.profileOf(me)),
+          ),
           for (final person in farm.people)
             if (person != me)
               _PersonRow(
                 name: farm.personName(person),
+                photo: farm.facePhoto(person)?.bytes,
                 line: profileWords(farm.profileOf(person)),
                 onTap: mayChange ? () => openPerson(context, person) : null,
               ),
@@ -88,6 +97,7 @@ class _PersonRow extends StatelessWidget {
   const _PersonRow({
     required this.name,
     required this.line,
+    this.photo,
     this.isMe = false,
     this.joined = true,
     this.value,
@@ -95,6 +105,7 @@ class _PersonRow extends StatelessWidget {
   });
 
   final String name, line;
+  final Uint8List? photo;
   final bool isMe, joined;
   final String? value;
   final VoidCallback? onTap;
@@ -133,6 +144,6 @@ class _PersonRow extends StatelessWidget {
   );
 
   Widget _sign() => joined
-      ? PersonSign(name, size: 28, colour: isMe ? Look.main : Look.warning)
+      ? PersonSign(name, photo: photo, size: 28, colour: isMe ? Look.main : Look.warning)
       : const Icon(Icons.person_add_alt_outlined, size: 28, color: Look.quiet);
 }

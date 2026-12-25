@@ -5,6 +5,7 @@ import '../../farm/farm.dart';
 import '../../farm/in_and_out.dart';
 import '../../farm/list/loads.dart';
 import '../../farm/list/old_weights.dart';
+import '../../farm/photos.dart';
 import '../../farm/record.dart';
 import '../../farm/undo.dart';
 import '../../farm/weaning.dart';
@@ -86,6 +87,7 @@ import 'vet_words.dart';
       ],
     ),
     'returned' => ('${who}put back in the herd', const <String>[]),
+    photoAdded => ('${who}photo added', const <String>[]),
     'bought' => ('${who}bought', ['From ${data['from']}${_price(data)}$forAll']),
     'born' => _birth(farm, record, animal),
     'dipped' => (
@@ -125,6 +127,7 @@ const _kinds = {
   'counted',
   'details-fixed',
   'weaned',
+  photoAdded,
   oldWeights,
   weightsLoaded,
   oldWeightWrong,

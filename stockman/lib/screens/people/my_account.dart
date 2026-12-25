@@ -1,13 +1,19 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 
 import '../../account/account.dart';
 import '../../farm/people.dart';
+import '../../farm/photos.dart';
 import '../farm_scope.dart';
 import '../look/fix_line.dart';
 import '../look/header.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
 import '../look/word_button.dart';
+import '../photos/ask_photo.dart';
+import '../photos/one_photo.dart';
+import '../words/photo_words.dart';
 import 'edit_account.dart';
 import 'feedback.dart';
 
@@ -36,12 +42,14 @@ class _MyAccountState extends State<MyAccount> {
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), account = AppScope.of(context).phone.account;
     final name = scope.farm.personName(scope.book.me.person), user = account.user;
-    final ways = user?.signsInWith ?? const {};
+    final ways = user?.signsInWith ?? const {}, me = scope.book.me.person;
+    final photo = scope.farm.facePhoto(me);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _Me(
           name: name,
+          photo: photo?.bytes,
           email: user?.email ?? '',
           folded: _folded,
           onTap: () => setState(() {
@@ -50,6 +58,23 @@ class _MyAccountState extends State<MyAccount> {
           }),
         ),
         if (!_folded) ...[
+          FixLine(
+            side: Look.side,
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 104,
+                  child: Text('Photo', style: Look.plain.copyWith(color: Look.quiet)),
+                ),
+                Expanded(child: Text(photo == null ? 'Not yet' : 'On this farm', style: Look.strong)),
+                WordButton(
+                  photo == null ? 'Add' : 'Change',
+                  label: '${photo == null ? 'Add' : 'Change'} photo',
+                  onPressed: () => openFacePhoto(context, me, title: photoOfMeWords, size: PhotoSize.person),
+                ),
+              ],
+            ),
+          ),
           _line(
             'Name',
             name,
@@ -127,9 +152,16 @@ class _MyAccountState extends State<MyAccount> {
 
 /// The first letter, the name and the email address.
 class _Me extends StatelessWidget {
-  const _Me({required this.name, required this.email, required this.folded, required this.onTap});
+  const _Me({
+    required this.name,
+    required this.photo,
+    required this.email,
+    required this.folded,
+    required this.onTap,
+  });
 
   final String name, email;
+  final Uint8List? photo;
   final bool folded;
   final VoidCallback onTap;
 
@@ -142,7 +174,7 @@ class _Me extends StatelessWidget {
         padding: const EdgeInsets.all(Look.side),
         child: Row(
           children: [
-            ExcludeSemantics(child: PersonSign(name, size: 60)),
+            ExcludeSemantics(child: PersonSign(name, photo: photo, size: 60)),
             const SizedBox(width: 16),
             Expanded(
               child: Column(

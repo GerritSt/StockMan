@@ -3,6 +3,7 @@ import 'farm_book.dart';
 import 'in_and_out.dart';
 import 'list/old_weights.dart';
 import 'people.dart';
+import 'photos.dart';
 import 'record.dart';
 import 'take_over.dart';
 
@@ -46,6 +47,8 @@ const _small = {
   'session-ask-stopped',
   'person-renamed',
   'photo-changed',
+  photoAdded,
+  photoRemoved,
   'tag-colour-added',
   'product-added',
   'product-changed',

@@ -44,7 +44,7 @@ extension People on Farm {
   /// Also of someone who left, because their work stays.
   String personName(String person) => now(person, What.name) as String? ?? '';
 
-  /// The file on this phone with their photo.
+  /// The name that an older version kept for a photo. Nothing shows it, see `photos.dart`.
   String? photoOf(String person) => now(person, What.photo) as String?;
 
   /// A profile this app doesn't know yet gets the least.
@@ -95,7 +95,7 @@ extension PeopleActions on FarmBook {
   Future<void> renameFarm(String name) => _change(Act.changeHerd, 'farm-renamed', me.farm, What.name, name);
   Future<void> renameMe(String name) => _change(Act.own, 'person-renamed', me.person, What.name, name);
 
-  /// [file] is the name of the photo on this phone.
+  /// Older farms can have this record. A photo itself is added in `photos.dart`.
   Future<void> changeMyPhoto(String file) => _change(Act.own, 'photo-changed', me.person, What.photo, file);
 
   Future<void> _change(Act act, String kind, String of, String what, String to) => save(act, (farm) {

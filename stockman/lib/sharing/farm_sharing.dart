@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import '../farm/farm_book.dart';
 import '../farm/people.dart';
+import '../farm/photos.dart';
 import '../farm/record.dart';
 import '../farm/record_store.dart';
 import 'farm_service.dart';
@@ -49,6 +50,9 @@ class FarmSharing {
   /// Contacts that failed since the last good one.
   int _failed = 0;
 
+  /// How many records to ask for at once. Fewer after an answer that did not come.
+  int _most = FarmService.parcel;
+
   bool _paused = false;
   Timer? _next;
   Future<void>? _busy;
@@ -61,7 +65,8 @@ class FarmSharing {
 
   /// Makes a code for one more person. The first time, this puts the farm online.
   ///
-  /// The code comes only after the whole farm is there, so whoever uses it gets everything.
+  /// The code comes only after the whole farm is there, so whoever uses it gets everything. Only the photos may
+  /// still follow, because with weak signal they would keep the code waiting.
   Future<String> invite(Profile profile) async {
     if (!_shared) {
       await service.shareFarm(
@@ -71,7 +76,7 @@ class FarmSharing {
         sample: book.farm.isSample,
         person: book.me.person,
       );
-      await _contact();
+      await _contact(photos: false);
     }
     return service.invite(book.me.farm, profile);
   }
@@ -118,18 +123,19 @@ class FarmSharing {
   }
 
   /// One contact at a time. Whoever asks meanwhile waits for the same one.
-  Future<void> _contact({bool send = true}) => _busy ??= _exchange(send).whenComplete(() {
-    _busy = null;
-    _planNext();
-  });
+  Future<void> _contact({bool send = true, bool photos = true}) =>
+      _busy ??= _exchange(send, photos).whenComplete(() {
+        _busy = null;
+        _planNext();
+      });
 
-  Future<void> _exchange(bool send) async {
+  Future<void> _exchange(bool send, bool photos) async {
     _next?.cancel();
     try {
       if (send) {
-        await _sendAndFetch();
+        await _sendAndFetch(photos);
       } else {
-        await _fetch();
+        await _fetch(goesOn: true);
       }
       _done(null);
     } catch (problem) {
@@ -160,11 +166,20 @@ class FarmSharing {
     _next = Timer(wait, () => unawaited(_try()));
   }
 
-  Future<void> _sendAndFetch() async {
+  /// Photos go last, and one in each contact. So a weight or a dose never waits for more than one photo, and with
+  /// weak signal everything else still arrives.
+  Future<void> _sendAndFetch(bool photos) async {
     try {
-      for (final parcel in _parcels(book.unsent)) {
+      final unsent = book.unsent;
+      for (final parcel in _parcels([...unsent.where((one) => !_isPhoto(one))])) {
         if (_stopped) return;
         await service.send(book.me.farm, parcel);
+      }
+      final photo = photos ? unsent.where(_isPhoto).firstOrNull : null;
+      if (photo != null) {
+        await _fetch();
+        if (_stopped) return;
+        await service.send(book.me.farm, [photo]);
       }
     } on ServiceProblem catch (problem) {
       // What others did still has to arrive when the service doesn't accept something of ours.
@@ -175,13 +190,27 @@ class FarmSharing {
     await _fetch();
   }
 
-  Future<void> _fetch() async {
+  /// Taking a photo back goes with the photos too. It would be undone when the photo itself came after it.
+  static bool _isPhoto(Record record) => record.kind == photoAdded || record.kind == photoRemoved;
+
+  /// When a parcel doesn't come, the next try asks for fewer records, in the end one at a time. What did come is
+  /// kept. With [goesOn] it tries again at once, for someone who waits for their first look at the farm.
+  Future<void> _fetch({bool goesOn = false}) async {
     while (true) {
-      final after = book.receivedUpTo;
-      final received = await service.fetch(book.me.farm, after: after);
+      final after = book.receivedUpTo, most = _most;
+      final List<Received> received;
+      try {
+        received = await service.fetch(book.me.farm, after: after, most: most);
+      } on ServiceProblem catch (problem) {
+        if (problem != ServiceProblem.noSignal || most == 1) rethrow;
+        _most = most > 20 ? most ~/ 20 : 1;
+        if (goesOn && !_stopped) continue;
+        rethrow;
+      }
       if (received.isEmpty || _stopped) return;
       _check(received, after);
       await book.receive(received);
+      if (received.length >= most) _most = (most * 5).clamp(1, FarmService.parcel);
     }
   }
 

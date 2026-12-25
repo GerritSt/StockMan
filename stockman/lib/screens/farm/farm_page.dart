@@ -8,9 +8,9 @@ import '../farm_scope.dart';
 import '../herd/herd_page.dart';
 import '../look/choices.dart';
 import '../look/header.dart';
-import '../look/land_photo.dart';
 import '../look/look.dart';
 import '../people/profile_page.dart';
+import '../photos/farm_photo.dart';
 import '../together/camp_of.dart';
 import '../together/what_changed.dart';
 import '../words/count_words.dart';
@@ -26,23 +26,12 @@ class FarmPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), farm = scope.farm;
     return Scaffold(
-      appBar: FarmHeader(
-        'StockMan',
-        line: false,
-        actions: [
-          const FindTagButton(),
-          IconButton(
-            tooltip: 'Your profile',
-            icon: PersonSign(farm.personName(scope.book.me.person)),
-            onPressed: () => openProfile(context),
-          ),
-        ],
-      ),
+      appBar: FarmHeader('StockMan', line: false, actions: [const FindTagButton(), const ProfileButton()]),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 16),
         children: [
           const WhatChanged(),
-          LandPhoto(
+          FarmPhotoTop(
             title: farm.farmName,
             line: _count(farm),
             // The farm's own page shows more of the land than a page with a photo on top.

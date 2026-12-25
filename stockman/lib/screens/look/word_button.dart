@@ -5,7 +5,7 @@ import 'look.dart';
 /// A small action beside a line, as an underlined word without an edge. The place to tap is as large as that of
 /// any button. What saves something is a full button instead.
 class WordButton extends StatelessWidget {
-  const WordButton(this.words, {super.key, required this.onPressed, this.sign, this.label});
+  const WordButton(this.words, {super.key, required this.onPressed, this.sign, this.label, this.colour});
 
   final String words;
 
@@ -15,6 +15,9 @@ class WordButton extends StatelessWidget {
 
   /// What a screen reader says, when the word alone doesn't tell which line it belongs to.
   final String? label;
+
+  /// For words on a photo.
+  final Color? colour;
 
   @override
   Widget build(BuildContext context) => TextButton(
@@ -29,9 +32,9 @@ class WordButton extends StatelessWidget {
             words,
             semanticsLabel: label,
             style: Look.strong.copyWith(
-              color: onPressed == null ? Look.quiet : Look.main,
+              color: onPressed == null ? Look.quiet : colour ?? Look.main,
               decoration: onPressed == null ? null : TextDecoration.underline,
-              decorationColor: Look.main,
+              decorationColor: colour ?? Look.main,
             ),
           ),
         ),

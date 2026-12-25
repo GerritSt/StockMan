@@ -5,6 +5,7 @@ import 'farm.dart';
 import 'farm_book.dart';
 import 'medicine.dart';
 import 'people.dart';
+import 'photos.dart';
 import 'problems.dart';
 import 'record.dart';
 
@@ -75,9 +76,6 @@ extension VetVisits on Farm {
   List<String> get vets => {for (final visit in vetVisits) visit.vet}.take(3).toList();
 }
 
-/// As many characters as one photo may have in the diary, so that it can still be sent to another phone.
-const _largestPhoto = 900 * 1000;
-
 extension VetVisitActions on FarmBook {
   /// Writes down a visit. Medicine that the vet gave keeps the [cattle] from slaughter in the same way as the
   /// farmer's own.
@@ -138,7 +136,7 @@ extension VetVisitActions on FarmBook {
   Data _reportOf(VetReport report, Uint8List? photo) {
     if ((report == VetReport.photo) != (photo != null)) throw FarmProblem.empty;
     final text = photo == null ? null : base64Encode(photo);
-    if (text != null && text.length > _largestPhoto) throw FarmProblem.photoTooLarge;
+    if (text != null && text.length > largestPhoto) throw FarmProblem.photoTooLarge;
     return {'report': report.name, 'photo': ?text};
   }
 }

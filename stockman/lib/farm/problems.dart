@@ -39,6 +39,9 @@ enum FarmProblem implements Exception {
   /// This photo is too large to send to another phone.
   photoTooLarge,
 
+  /// This file is not a photo that every phone can show.
+  photoNotRead,
+
   /// A farm needs a farmer.
   lastFarmer,
 }

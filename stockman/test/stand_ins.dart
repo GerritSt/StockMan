@@ -144,7 +144,7 @@ Phone testPhone({
       return true;
     },
     pickFile: pickFile ?? () async => null,
-    takePhoto: takePhoto ?? ({required camera}) async => null,
+    takePhoto: takePhoto ?? ({required camera, required longest}) async => null,
     sendText: sendText ?? (_) async => true,
     sendFile: sendFile ?? (_, _) async => true,
   );
