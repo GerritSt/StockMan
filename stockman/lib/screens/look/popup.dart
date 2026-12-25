@@ -29,6 +29,9 @@ Future<T?> showPopupWithPad<T>(BuildContext context, {required WidgetBuilder bui
 
 /// The box itself. The [top] and [bottom] stay in view while the middle scrolls. A [pad] stands at the
 /// bottom of the screen, and the box never goes behind it or behind the phone's own keyboard.
+///
+/// The top of the box stays in one place when the keyboard comes up. If it moved, a second tap on a field
+/// would land on what is now below that finger, such as another animal.
 class Popup extends StatelessWidget {
   const Popup({super.key, this.top, required this.child, this.bottom, this.pad});
 
@@ -36,18 +39,20 @@ class Popup extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-    child: SafeArea(
-      child: LayoutBuilder(
-        builder: (context, space) => Column(
+  Widget build(BuildContext context) {
+    // The keyboard does not count here. Else the box would move when it comes up.
+    final phone = MediaQuery.of(context), room = phone.size.height - phone.viewPadding.vertical;
+    return Padding(
+      padding: EdgeInsets.only(bottom: phone.viewInsets.bottom),
+      child: SafeArea(
+        child: Column(
           children: [
             Expanded(
               child: Align(
                 alignment: Alignment.topCenter,
                 child: Padding(
                   // Below the header when there is room, else at the very top.
-                  padding: EdgeInsets.fromLTRB(10, space.maxHeight > 640 ? 76 : 6, 10, 10),
+                  padding: EdgeInsets.fromLTRB(10, room > 640 ? 76 : 6, 10, 10),
                   child: _box(),
                 ),
               ),
@@ -56,8 +61,8 @@ class Popup extends StatelessWidget {
           ],
         ),
       ),
-    ),
-  );
+    );
+  }
 
   Widget _box() => Material(
     color: Look.background,

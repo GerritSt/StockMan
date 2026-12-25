@@ -73,6 +73,7 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | [Account and start](sign-in-and-people.md) | Someone makes an account once, picks the sample farm or their own, and after that the app opens without signal. | 2026-12-24 |
 | [The whole app on a very small phone](small-phones.md) | Every step on a narrow phone with large letters, from the first tag to the Excel file. Seven faults were repaired. | 2026-12-24 |
 | [Take over a session](take-over.md) | See how far someone else is with a session, and take it over. Never two people recording in one session. | 2026-12-24 |
+| [Three small repairs](three-small-repairs.md) | A second tap can't choose another mother, a sold animal has no jobs to do on the other phone, and a line below a grey button can be read. Waits for Gerrit's yes. | 2026-12-25 |
 | [The test by computer](test-mvp-1.md) | Someone who built none of the app tried it on a fixed copy and found no failure. The phones come on 2 January. | 2026-12-24 |
 | [When two phones disagree](two-phones-one-herd.md) | See what others did while you had no signal. When you both changed the same thing, the app asks one plain question. | 2026-12-24 |
 | [The Work page](work-page.md) | Work shows everything that was done, with who and when, and a worker has a Work page of their own. | 2026-12-24 |
