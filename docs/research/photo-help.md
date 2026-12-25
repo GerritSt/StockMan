@@ -71,8 +71,10 @@ All stages are proposals.
 
 ## How it works for the farmer
 
+The [plan for the photo helper](../plans/stages/3-beta/photo-helper.md) works this out further.
+
 1. **Take the photo** in the one place for photos, or where the job is, such as at a product. The app says what it thinks the photo is.
-2. **Say yes to sending it,** the first time for each kind of photo.
+2. **Say yes to sending it,** once, before the farm's first photo. The app only knows the kind after a photo was sent, so it can't ask for each kind.
 3. **See a draft beside the photo.** What the AI could not read stays empty. The app itself checks tags against the herd, weights against earlier weights, and dates.
 4. **Correct and save.** Nothing is saved before this. The record keeps that it came from a photo, and can be taken back.
 

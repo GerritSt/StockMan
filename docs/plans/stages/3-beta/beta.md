@@ -57,11 +57,11 @@ His starting point:
 
 - Start it in Beta, with the medicine label, then a written page about cattle that are already in the herd.
 - The farmer checks a draft before anything is saved. Typing always works.
-- The app says plainly, before the first photo of a kind, which outside service reads it.
+- The app says plainly, before the first photo, which outside service reads it.
 - It names no disease and no treatment.
 - A [trial with invented photos](../../../research/photo-help.md#try-it-before-building) decides whether it is built at all.
 
-The reasons, costs and rules are in the [research](../../../research/photo-help.md). None of this approves building.
+The reasons, costs and rules are in the [research](../../../research/photo-help.md). The [plan for the photo helper](photo-helper.md) says what the farmer sees, and waits for Gerrit. None of this approves building.
 
 ## Activities
 
