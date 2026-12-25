@@ -54,6 +54,7 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | [A birth, buying cattle and selling cattle](cattle-in-out-pages.md) | Three pages with which cattle join and leave the herd. Each can be undone, and an abattoir asks about the slaughter date. | 2026-12-25 |
 | [Clear out the old app](clear-old-app.md) | The old app is gone from the project. Its safe way of saving and its Excel writer stay. | 2026-12-24 |
 | [Skip, correct and finish a session](correct-and-finish.md) | Skip a job, change a weight, take back a dose, finish with one reason for what is left, or throw a session away. | 2026-12-24 |
+| [Brand, castrate and dehorn](crush-jobs.md) | Three more jobs in a session, each with one button that names the job and the tag. | 2026-12-25 |
 | [Dip, count and what needs attention](dip-count-attention.md) | You can dip and count whole groups, start other jobs from the Work page, and see in one list what is waiting. | 2026-12-25 |
 | [Checks and report](farm-answers.md) | The app notices an odd weight or dose, sees when two phones disagree, and sums up a session once for Excel, Word and print. | 2026-12-24 |
 | [Farm record](farm-record.md) | Cattle, groups, camps, bottles, people and sessions are kept in one list on the phone, with a sample farm of 100 cattle. | 2026-12-24 |
@@ -81,5 +82,6 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | [Three small repairs](three-small-repairs.md) | A second tap can't choose another mother, a sold animal has no jobs to do on the other phone, and a line below a grey button can be read. | 2026-12-25 |
 | [The test by computer](test-mvp-1.md) | Someone who built none of the app tried it on a fixed copy and found no failure. The phones come on 2 January. | 2026-12-25 |
 | [When two phones disagree](two-phones-one-herd.md) | See what others did while you had no signal. When you both changed the same thing, the app asks one plain question. | 2026-12-24 |
+| [Wean calves](wean-calves.md) | One list with the calves that go and the calves that stay, their weights, and the group they go to. | 2026-12-25 |
 | [The Work page](work-page.md) | Work shows everything that was done, with who and when, and a worker has a Work page of their own. | 2026-12-24 |
 | [Write down a visit of the vet](vet-visit.md) | Which vet came, what was done, the medicine with its days no slaughter, and the report as a photo now or later. | 2026-12-25 |

@@ -78,6 +78,6 @@ On the crush, with **all three** jobs:
 
 > I think if just keep as familiar feel as possible it is best
 
-**What follows.** Columns is being built, with all three jobs. The picks for weaning point two ways, so Gerrit is asked whether it becomes the list, with the calves split into going and staying, or the two pens. The new screens after this one stay close to what is there.
+**What follows.** [Columns is built](../../../build-log/crush-jobs.md), with all three jobs. The picks for weaning pointed two ways, so [round 23](../2026-12-25-weaning-list/README.md) showed the list with the calves split into going and staying. Gerrit picked that. The new screens after this one stay close to what is there.
 
 **Broken on purpose.** Two pens and Tap tags have no button for the action itself: you tap the calf. Tap tags also saves a job that can't be undone in real life at once, without a last look.

@@ -159,6 +159,18 @@ On 24 December 2026 at 23:51 in South Africa, after trying the app, Gerrit wrote
 
 **The files** get the same columns. With more than four jobs, Word and print lie on their side.
 
+**Branding, castrating and dehorning, 25 December 2026.** No new word was needed.
+
+- **They are done once in a life.** `OnceJob` in `farm/jobs/once.dart` is a job without anything to fill in. An animal that has it is not asked again, in this session or another.
+- **The mark belongs to the session.** It is saved in the record that starts the session or adds the job, as one to three signs and whether it is a tattoo. `mark-changed` puts another one in its place for the animals still to come. Each branded animal keeps the mark that was on the button.
+- **Castrating** changes `kind` of a bull to steer, and `sex` of a calf to steer. Taking it back puts back what stood there.
+
+**Weaning, 25 December 2026.** One record, `weaned`, for all calves. No new word was needed.
+
+- **It changes** `kind`, `group`, and `sex` where nobody knew it.
+- **It holds** the group they came from and went to, the weights in whole grams by calf, and the mother of each calf on that day. The mothers are in `about` too, so that their history shows it.
+- **`Farm.results`** gives such a weight as a result of Weigh. So the herd list, a dose by weight and the check on odd weights count it without knowing of weaning.
+
 **What this version leaves out:** the vet's visit page, photos, places to inject, and sorting by more than one heading.
 
 ## Data
