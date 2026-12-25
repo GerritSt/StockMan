@@ -13,6 +13,8 @@ import 'package:stockman/farm/medicine.dart';
 import 'package:stockman/farm/record.dart';
 import 'package:stockman/farm/sessions.dart';
 import 'package:stockman/screens/look/ear_tag.dart';
+import 'package:stockman/screens/look/look.dart';
+import 'package:stockman/screens/work/save_entered.dart';
 
 import '../../day_steps.dart';
 import '../../pictures.dart';
@@ -90,6 +92,9 @@ void main() {
       await tapOn(tester, 'Check again');
       expect(find.text('Choose what to check again'), findsOneWidget);
       expect(canTap(tester, 'Choose what to check again'), isFalse);
+      // The line below it can be read on the grey button too.
+      final below = find.descendant(of: find.byType(SaveEntered), matching: find.byType(Text)).last;
+      expect(tester.widget<Text>(below).style!.color, Look.quiet);
       await tapOn(tester, 'Hoof');
       if (width == 360) await savePicture(tester, 'session-jobs-popup');
       final before = store.own.length;

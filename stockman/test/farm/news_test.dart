@@ -1,9 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/answers.dart';
+import 'package:stockman/farm/attention.dart';
 import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/first_jobs.dart';
 import 'package:stockman/farm/groups.dart';
+import 'package:stockman/farm/in_and_out.dart';
+import 'package:stockman/farm/jobs/condition.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/news.dart';
 import 'package:stockman/farm/people.dart';
@@ -12,6 +15,7 @@ import 'package:stockman/farm/questions.dart';
 import 'package:stockman/farm/record_store.dart';
 import 'package:stockman/farm/sessions.dart';
 import 'package:stockman/farm/take_over.dart';
+import 'package:stockman/farm/undo.dart';
 
 import '../stand_ins.dart';
 
@@ -286,4 +290,33 @@ void main() {
     await anna.addCamp('North');
     expect(anna.waiting.single.kind, 'camp-added');
   });
+
+  for (final (how, reason) in [('sold', 'Sold'), ('died', 'Died'), ('missing', 'Missing')]) {
+    for (final annaFirst in [true, false]) {
+      test('$how on one phone, in a session of the other, ${annaFirst ? 'Anna' : 'Ben'} first', () async {
+        final cow = animal(anna, '0017').id;
+        final session = await ben.startSession(groups: [one], jobs: const [Weigh(), Condition()]);
+        await ben.record(session, cow, const Weigh(), {Weigh.grams: 348500});
+        // Anna's phone does not know of the session.
+        final gone = await switch (how) {
+          'sold' => anna.sellCattle([cow], to: 'farmer', buyer: 'Sample Farmer'),
+          'died' => anna.recordDeath(cow, cause: 'unknown'),
+          _ => anna.markMissing([cow]),
+        };
+        expect(ben.farm.session(session)!.toDo(cow, const Condition()), isTrue);
+
+        await connectBoth(annaFirst ? anna : ben);
+        for (final phone in [anna, ben]) {
+          final now = phone.farm.session(session)!;
+          expect(now.toDo(cow, const Condition()), isFalse);
+          expect(now.skip(cow, const Condition())!.reason, reason);
+          expect(now.result(cow, const Weigh())!.data, {Weigh.grams: 348500}, reason: 'what was done stays');
+        }
+
+        await anna.undo(gone);
+        await connectBoth();
+        expect(ben.farm.session(session)!.toDo(cow, const Condition()), isTrue);
+      });
+    }
+  }
 }
