@@ -4,6 +4,8 @@ status: in_progress
 phase: Build
 who: Claude, reviewed by Gerrit
 estimate: 4
+actual: 1
+time: measured
 created: 2026-12-24
 from: Gerrit asked what else makes it easier to give the first version to different testers, and said yes to this on 24 December 2026
 ---
@@ -26,4 +28,6 @@ Evidence: 24 December, all with throwaway keys and made-up settings. On GitHub, 
 
 Not tried: the real key and secrets, a real phone, signing in from such a file, Android's own warnings when a file comes over WhatsApp, and the look of the app on that phone in the computer.
 
-Next: Gerrit makes the key, sets the four secrets, reads the Afrikaans and says whether this goes into `feature/ignus-version`.
+25 December: it is in `feature/ignus-version`, with Gerrit's yes. His own key and the four secrets work, and GitHub makes the signed files. The guide now makes the password itself, because the first one that was saved did not fit the key.
+
+Next: Gerrit reads the Afrikaans once.
