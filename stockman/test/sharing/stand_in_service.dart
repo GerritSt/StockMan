@@ -34,6 +34,9 @@ class StandInService implements FarmService {
   /// With weak signal, something with more characters than this never gets through, either way.
   int? tooHeavy;
 
+  /// The service doesn't know how to give fewer records than a full parcel.
+  bool onlyFullParcels = false;
+
   /// How long an answer takes.
   Duration slow = Duration.zero;
 
@@ -164,6 +167,7 @@ class StandInService implements FarmService {
   Future<List<Received>> fetch(String farm, {required int after, int most = FarmService.parcel}) => _call(
     'fetch',
     () => [
+      if (onlyFullParcels && most < FarmService.parcel) throw ServiceProblem.noSignal,
       for (final (index, text) in _farm(farm).records.skip(after).take(most).indexed)
         Received(after + index + 1, Record.fromLine(jsonDecode(text) as Data)),
     ],

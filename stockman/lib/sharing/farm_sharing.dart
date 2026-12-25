@@ -202,9 +202,11 @@ class FarmSharing {
       try {
         received = await service.fetch(book.me.farm, after: after, most: most);
       } on ServiceProblem catch (problem) {
-        if (problem != ServiceProblem.noSignal || most == 1) rethrow;
-        _most = most > 20 ? most ~/ 20 : 1;
-        if (goesOn && !_stopped) continue;
+        if (problem != ServiceProblem.noSignal) rethrow;
+        // After one record at a time it starts over with a full parcel, so it never stays with a way that
+        // doesn't work.
+        _most = most == 1 ? FarmService.parcel : (most > 20 ? most ~/ 20 : 1);
+        if (goesOn && most > 1 && !_stopped) continue;
         rethrow;
       }
       if (received.isEmpty || _stopped) return;

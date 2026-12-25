@@ -307,6 +307,27 @@ void main() {
       expect(anna.sharing.state.waiting, 0);
     });
 
+    test('a service that only gives full parcels still works after hours without signal', () async {
+      await together();
+      final before = kindsOnline().length;
+      for (final person in [anna, ben]) {
+        person.service.onlyFullParcels = true;
+      }
+      for (var tries = 1; tries <= 4; tries++) {
+        ben.service.noSignal = true;
+        for (var i = 0; i < tries; i++) {
+          await expectLater(ben.sharing.contact(), throwsA(ServiceProblem.noSignal));
+        }
+        ben.service.noSignal = false;
+        await anna.book.addCamp('Camp $tries');
+        await anna.sharing.contact();
+        for (var i = 0; i < 3 && ben.farm.records.length < before + tries; i++) {
+          await ben.sharing.contact().catchError((_) {});
+        }
+        expect(ben.farm.records, hasLength(before + tries));
+      }
+    });
+
     test('with weak signal the farm comes in smaller parcels, and what came is kept', () async {
       for (var i = 0; i < 12; i++) {
         await anna.book.addPhoto(cow(anna), photo);
