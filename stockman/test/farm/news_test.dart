@@ -317,6 +317,33 @@ void main() {
         await connectBoth();
         expect(ben.farm.session(session)!.toDo(cow, const Condition()), isTrue);
       });
+
+      test('$how, and it stays so in a finished session, ${annaFirst ? 'Anna' : 'Ben'} first', () async {
+        final cow = animal(anna, '0017').id;
+        final session = await ben.startSession(groups: [one], jobs: const [Weigh()]);
+        // For one session Anna's phone knows that it is there, and for the other not.
+        if (annaFirst) await connectBoth();
+        final gone = await switch (how) {
+          'sold' => anna.sellCattle([cow], to: 'farmer', buyer: 'Sample Farmer'),
+          'died' => anna.recordDeath(cow, cause: 'unknown'),
+          _ => anna.markMissing([cow]),
+        };
+        await connectBoth();
+        // It is still missing when nobody is reminded of it any more.
+        if (how == 'missing') await ben.attentionDone(cow, Waits.missing);
+        await ben.finishSession(session, reason: 'Animal absent');
+        await connectBoth();
+        String? said(FarmBook phone) => phone.farm.session(session)!.skip(cow, const Weigh())?.reason;
+        expect([said(anna), said(ben)], [reason, reason]);
+
+        // It comes back, and leaves again another way.
+        how == 'missing' ? await anna.markFound(cow) : await anna.undo(gone);
+        await connectBoth();
+        expect([said(anna), said(ben)], [reason, reason]);
+        await anna.recordDeath(cow, cause: 'unknown');
+        await connectBoth();
+        expect([said(anna), said(ben)], [reason, reason]);
+      });
     }
   }
 }
