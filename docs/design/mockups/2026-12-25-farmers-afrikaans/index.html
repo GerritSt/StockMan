@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="af"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StockMan se plaaswoorde</title>
+<meta name="claude:search" content="A word list in Afrikaans for a cattle record app. For each word on the app's screens, a farmer taps the word they use on the farm or types their own, checks the medicine sentences, and sees the words at once in three phone screens beside the English. Also called an Afrikaans farm glossary or translation review.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141713);--ink:light-dark(#1d2414,#f1f3ee);--soft:light-dark(#5d6650,#aab1a3);--line:light-dark(#d7ded0,#3b4137);--edge:light-dark(#aeb9a0,#5c6555);--on:light-dark(#354422,#c5dba4);--onink:light-dark(#fff,#1a2210);--warn:light-dark(#8a4b00,#f0b870);--pick:light-dark(#f0f5e6,#22291c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Roboto,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+h1,h2,h3,p{margin:0}:focus-visible{outline:3px solid #2f7df6;outline-offset:2px}[hidden]{display:none!important}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px double var(--on)}
+.bar>div,main{max-width:760px;margin:auto;padding:0 16px}
+.bar>div{display:flex;align-items:stretch;gap:20px}
+.bar button{min-height:54px;font-weight:500;font-size:17px;color:var(--soft);border-bottom:3px solid #0000}.bar [aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--on)}
+#count{margin-left:auto;align-self:center;color:var(--soft);font-size:15px}
+h1{font-size:32px;line-height:1.08;padding:24px 0 8px;color:var(--on)}.lead{font-size:17px;max-width:36em}
+h2{font-size:20px;padding:34px 0 8px;border-bottom:3px double var(--on)}
+.w{padding:14px 0 16px;border-bottom:1px solid var(--line)}
+.w .en{color:var(--soft);font-size:15px;display:flex;justify-content:space-between;gap:10px}.w .en i{font-style:normal;color:var(--warn);font-weight:500;text-align:right}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ch button{min-height:48px;padding:6px 15px;border:1px solid var(--edge);border-radius:12px;font-weight:500;font-size:17px;text-align:left}
+.ch button.own{border-style:dashed;font-weight:400;color:var(--soft)}
+.ch button[aria-pressed=true],.ch button.own[aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on);border-style:solid}
+.no{margin-top:8px;font-size:15px}.src{font-size:14px;color:var(--soft);margin-top:4px}
+input,textarea{width:100%;min-height:50px;border:1px solid var(--edge);border-radius:12px;background:var(--bg);padding:11px 14px;font-size:17px}.w input,.w textarea{margin-top:8px}
+.big{font-size:19px;font-weight:500;line-height:1.3;margin-top:4px}
+.act{display:block;width:100%;min-height:54px;border-radius:12px;background:var(--on);color:var(--onink);font-weight:500;font-size:17px;margin-top:16px}
+.u{min-height:48px;font-weight:500;color:var(--on);text-decoration:underline;text-underline-offset:3px;font-size:16px}
+details summary{min-height:48px;display:flex;align-items:center;font-weight:500;cursor:pointer;color:var(--on);text-decoration:underline;text-underline-offset:3px}
+label{display:block;font-weight:500;margin:18px 0 8px}.soft{color:var(--soft);font-size:15px}
+.end{padding:8px 0 60px}
+.hit{animation:hit 1.6s}@keyframes hit{0%,60%{background:var(--pick)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* the phone screens, always light like the app */
+.lang{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--edge);border-radius:12px;overflow:hidden;margin:14px 0}.lang button{min-height:48px;font-weight:500}.lang [aria-pressed=true]{background:var(--on);color:var(--onink)}
+.pair{display:grid;gap:22px;justify-content:center;grid-template-columns:minmax(0,360px)}.pair figure{margin:0}.pair figcaption{display:none}
+.ph{background:#fff;color:#1d2414;color-scheme:light;border:1px solid #aeb9a0;border-radius:22px;overflow:hidden;--main:#354422;--q:#5d6650;--l:#d7ded0;--e:#aeb9a0;font-size:16px;line-height:1.3}
+.sw.af .en-s,.sw.en .af-s{display:none}
+@media(min-width:760px){.lang{display:none}.pair{grid-template-columns:repeat(2,350px)}.pair figcaption{display:block;color:var(--soft);padding:0 0 8px 6px}.sw .en-s,.sw .af-s{display:block!important}}
+.ph .hd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;font-size:25px;font-weight:700;color:var(--main);border-bottom:3px double var(--main)}.ph .hd em{width:36px;height:36px;border-radius:50%;background:var(--main);color:#fff;font:700 15px/36px Roboto,sans-serif;text-align:center}
+.ph .p{margin:12px;border-radius:12px;background:var(--main);color:#fff;font-weight:500;font-size:17px;text-align:center;padding:14px 10px;line-height:1.25}.ph .p small{display:block;font-size:14.5px}
+.ti{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 12px 6px}.ti div{border:1px solid var(--e);border-radius:12px;min-height:58px;display:grid;place-content:center;text-align:center;font-weight:500;font-size:15px;line-height:1.15;padding:6px 3px}
+.sec{display:flex;justify-content:space-between;font-weight:700;padding:16px 16px 7px;border-bottom:3px double var(--main)}.sec b{color:#8a4b00}
+.r{display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--l)}.r b{font-weight:500;display:block}.r small{color:var(--q);font-size:14.5px;display:block}.r>span{color:var(--q)}
+.nv{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:14.5px;font-weight:500;color:var(--q)}.nv>span{padding:13px 0 14px}.nv .o{border-top:3px solid var(--main);color:#1d2414;margin-top:-1px}
+.tp{display:flex;gap:12px;align-items:center;padding:14px}.tp b{font-size:18px;display:block}.tp small{display:block;font-size:14.5px;color:var(--q)}.tp small.wn{color:#8a4b00;font-weight:500}
+.jb{display:grid;grid-template-columns:104px 1fr;gap:8px;align-items:center;padding:11px 14px;border-top:1px solid var(--l)}.jb>div:first-child{font-weight:500;overflow-wrap:break-word}.jb u{display:block;font-weight:400;font-size:15px;text-underline-offset:3px}
+.kg{font-size:33px;font-weight:700;line-height:1.1}.kg small{font-size:18px;font-weight:500;color:var(--q)}
+.cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cs>span,.bx{border:1px solid var(--e);border-radius:10px;min-height:46px;display:grid;place-content:center;text-align:center;font-weight:500;font-size:14.5px;line-height:1.1;padding:3px}.cs .o{background:var(--main);color:#fff;border-color:var(--main)}
+.bx{grid-template-columns:22px auto;gap:12px;font-size:16px;align-items:center}.bx i{width:22px;height:22px;border:2px solid #7d886c;border-radius:6px}
+.li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;margin:0 16px;border-bottom:1px solid var(--l)}.li b{font-weight:500;text-align:right}
+.ph h3{font-size:23px;line-height:1.2;padding:18px 16px 4px}.ph .t{text-align:center;font-weight:500;color:var(--main);padding:4px 0 18px}
+@media(max-width:350px){.jb{grid-template-columns:82px 1fr;padding-inline:10px}.cs{gap:4px}.cs>span{font-size:13px}.jb u{font-size:14px}.jb>div:first-child{font-size:15px}}
+.ph [data-w]{text-decoration:underline dotted #aeb9a0 2px;text-underline-offset:4px;cursor:pointer}.ph .p [data-w],.ph .cs .o [data-w]{text-decoration-color:#c5dba4}
+</style></head><body>
+<div class="bar"><div><button data-tab="words" aria-pressed="true">Woorde</button><button data-tab="screens" aria-pressed="false">Skerms</button><span id="count" role="status"></span></div></div>
+<main id="words"><h1>Hoe sê julle dit op die plaas?</h1>
+<p class="lead">Tik op die woord wat julle gebruik, of tik julle eie woord in. Die eerste woord is net ’n voorstel. By “Nog onseker” help jy ons die meeste. Die woorde gaan in StockMan, ’n app vir beesboere.</p>
+<div id="list"></div>
+<div class="end"><h2>Nog iets?</h2>
+<label for="more">Watter woorde kort nog, of klink verkeerd?</label><textarea id="more" rows="4" maxlength="2000"></textarea>
+<label for="where">Naby watter dorp boer jy?</label><input id="where" maxlength="80" autocomplete="off">
+<button class="act" id="copy">Kopieer my antwoorde</button><p class="soft" id="note" role="status" style="margin-top:10px"></p>
+<textarea id="out" rows="7" readonly hidden aria-label="My antwoorde"></textarea></div></main>
+<main id="screens" hidden><h1>So klink dit in die app</h1>
+<p class="lead">Dit gebruik die woorde wat jy gekies het. Tik op ’n woord met stippels onder om hom te verander.</p>
+<div id="shots"></div><div class="end"><button class="act" data-tab="words">Terug na die woorde</button><p class="soft" id="note2" role="status" style="margin-top:10px"></p><p class="soft" style="margin-top:22px">Alle beeste, mense en middels hier is uitgedink.</p></div></main>
+<script type="application/json" id="data">{
+"parts": [
+{
+"name": "Die beeste",
+"words": [
+{
+"id": "herd",
+"en": "Herd",
+"word": "Kudde",
+"other": [
+"Trop",
+"Beeste"
+],
+"note": "Die knoppie onderaan wat al die beeste wys.",
+"src": "Veeplaas, Republikein, Virbac",
+"sure": 1
+},
+{
+"id": "group",
+"en": "Group 1",
+"word": "Trop 1",
+"other": [
+"Groep 1"
+],
+"note": "’n Klomp beeste wat saam loop en saam kamp toe skuif.",
+"src": "MSD se Veevernuf: “die koeie en verse in die trop”",
+"sure": 0
+},
+{
+"id": "steer",
+"en": "Steer",
+"word": "Os",
+"other": [
+"Tollie"
+],
+"note": "Sê julle tollie vir ’n jong een en os vir ’n groot een?",
+"src": "ProAgri: “osse of tollies”. Veiling op Roedtan: “Speenkalwers/Tollies”",
+"sure": 0
+},
+{
+"id": "calves",
+"en": "Heifer calf, bull calf",
+"word": "Verskalf, bulkalf",
+"other": [
+"Koeikalf, bulkalf"
+],
+"note": "",
+"src": "AgriOrbit: “bulkalwers”. Verskalf nog nie gesien nie",
+"sure": 0
+},
+{
+"id": "mother",
+"en": "Mother",
+"word": "Ma",
+"other": [
+"Moer",
+"Moeder"
+],
+"note": "",
+"src": "’n Tuli-boer: “hul ma se gewig”. Veilingkatalogus: “Moer”",
+"sure": 0
+},
+{
+"id": "father",
+"en": "Father",
+"word": "Vaar",
+"other": [
+"Pa",
+"Bul"
+],
+"note": "",
+"src": "Veilingkatalogus: “Vaar”",
+"sure": 0
+},
+{
+"id": "kind",
+"en": "Kind (cow, bull, calf)",
+"word": "Soort",
+"other": [
+"Tipe",
+"Geslag"
+],
+"note": "Geslag kan ook beteken dat hy geslag is. Daarom liewer nie.",
+"src": "",
+"sure": 0
+}
+]
+},
+{
+"name": "Plaatjies en merke",
+"words": [
+{
+"id": "tag",
+"en": "Ear tag",
+"word": "Plaatjie",
+"other": [
+"Oorplaatjie",
+"Oormerk",
+"Nommer"
+],
+"note": "Oormerk is gewoonlik ’n merk wat in die oor gesny word.",
+"src": "ProAgri, RPO en ’n kursus vir plaaswerkers: “oorplaatjies”",
+"sure": 1
+},
+{
+"id": "brand",
+"en": "Brand (the job)",
+"word": "Brand",
+"other": [
+"Brandmerk",
+"Merk"
+],
+"note": "",
+"src": "Kursus: “hoe beeste gebrand word”",
+"sure": 1
+},
+{
+"id": "mark",
+"en": "Mark of the farm",
+"word": "Brandmerk",
+"other": [
+"Merk",
+"Plaasmerk"
+],
+"note": "Soos KB3.",
+"src": "Handleiding teen veediefstal",
+"sure": 1
+},
+{
+"id": "tattoo",
+"en": "Tattoo",
+"word": "Tatoeëer",
+"other": [
+"Tatoe",
+"Tattoo"
+],
+"note": "",
+"src": "Handleiding teen veediefstal",
+"sure": 1
+}
+]
+},
+{
+"name": "By die drukgang",
+"words": [
+{
+"id": "crush",
+"en": "Crush",
+"word": "Drukgang",
+"other": [
+"Crush",
+"Gang"
+],
+"note": "",
+"src": "ProAgri, AgriOrbit, RPO en Elsenburg se woordeboek",
+"sure": 1
+},
+{
+"id": "session",
+"en": "Session",
+"word": "Sessie",
+"other": [
+"Ronde",
+"Werk",
+"Werksdag"
+],
+"note": "Een keer se werk by die drukgang, van begin tot einde.",
+"src": "",
+"sure": 0
+},
+{
+"id": "vaccinate",
+"en": "Vaccinate",
+"word": "Ent",
+"other": [
+"Inent",
+"Spuit"
+],
+"note": "",
+"src": "ProAgri: “weeg, doseer, ent”. Saai: “ent” en “self te spuit”",
+"sure": 1
+},
+{
+"id": "deworm",
+"en": "Deworm",
+"word": "Doseer",
+"other": [
+"Ontwurm"
+],
+"note": "Beteken doseer by julle net vir wurms, of ook ander middels?",
+"src": "ProAgri: “Doseer vir melklintwurm”. Virbac: “ontwurm”",
+"sure": 0
+},
+{
+"id": "dip",
+"en": "Dip",
+"word": "Dip",
+"other": [
+"Spuit",
+"Opgiet"
+],
+"note": "",
+"src": "Kursus: “hoe beeste gedip word”. Veeplaas: “Bosluisdip”",
+"sure": 1
+},
+{
+"id": "castrate",
+"en": "Castrate",
+"word": "Kastreer",
+"other": [
+"Sny",
+"Rekkies aansit"
+],
+"note": "",
+"src": "Kursus: “Kastreer rekkies”",
+"sure": 1
+},
+{
+"id": "dehorn",
+"en": "Dehorn",
+"word": "Onthoring",
+"other": [
+"Horings brand"
+],
+"note": "",
+"src": "Kursus en Tuli-joernaal",
+"sure": 1
+},
+{
+"id": "condition",
+"en": "Condition, 1 to 5",
+"word": "Kondisie",
+"other": [
+"Kondisiepunt"
+],
+"note": "",
+"src": "Republikein: “as hul kondisie goed is”",
+"sure": 1
+},
+{
+"id": "pregcheck",
+"en": "Pregnancy (the job)",
+"word": "Dragtigheid",
+"other": [
+"Toets",
+"Voel",
+"Skandeer"
+],
+"note": "Wat sê julle as die veearts kom kyk watter koeie dragtig is?",
+"src": "BKB: “Dragtigheidstatus”",
+"sure": 0
+},
+{
+"id": "empty",
+"en": "Not pregnant",
+"word": "Leeg",
+"other": [
+"Nie dragtig nie",
+"Oop"
+],
+"note": "",
+"src": "Tuli-joernaal: “nie-dragtige verse”. Leeg nog nie gesien nie",
+"sure": 0
+},
+{
+"id": "inspect",
+"en": "Inspect (hoof, eye, udder)",
+"word": "Kyk deur",
+"other": [
+"Nagaan",
+"Inspekteer"
+],
+"note": "",
+"src": "",
+"sure": 0
+},
+{
+"id": "skip",
+"en": "Skip",
+"word": "Slaan oor",
+"other": [
+"Los hom"
+],
+"note": "",
+"src": "",
+"sure": 0
+}
+]
+},
+{
+"name": "Kalwers, koop en verkoop",
+"words": [
+{
+"id": "birth",
+"en": "Birth",
+"word": "Kalwing",
+"other": [
+"Geboorte",
+"Nuwe kalf"
+],
+"note": "Die knoppie om ’n nuwe kalf by te sit.",
+"src": "Kursus: “hulpverlening met kalwing”",
+"sure": 0
+},
+{
+"id": "death",
+"en": "Death, died",
+"word": "Vrek",
+"other": [
+"Dood"
+],
+"note": "",
+"src": "OFM: “beeste van gif vrek”. Veeplaas ook",
+"sure": 1
+},
+{
+"id": "missing",
+"en": "Missing",
+"word": "Weg",
+"other": [
+"Vermis",
+"Soek"
+],
+"note": "",
+"src": "Handleiding teen veediefstal: “vermis word”",
+"sure": 0
+},
+{
+"id": "case",
+"en": "Police case number",
+"word": "Saaknommer",
+"other": [
+"MAS-nommer"
+],
+"note": "",
+"src": "Die handleiding sê “MAS-nommer”",
+"sure": 0
+},
+{
+"id": "move",
+"en": "Move a group",
+"word": "Skuif",
+"other": [
+"Trek",
+"Jaag aan"
+],
+"note": "Na ’n ander kamp toe.",
+"src": "",
+"sure": 0
+},
+{
+"id": "abattoir",
+"en": "Abattoir",
+"word": "Slagpale",
+"other": [
+"Abattoir"
+],
+"note": "",
+"src": "Veeplaas: “abattoir”",
+"sure": 0
+}
+]
+},
+{
+"name": "Siekte en medisyne",
+"words": [
+{
+"id": "treat",
+"en": "Treat",
+"word": "Dokter",
+"other": [
+"Behandel",
+"Medisyne gee"
+],
+"note": "",
+"src": "ProAgri: “weeg, doseer, ent, dokter, KI of brand”",
+"sure": 1
+},
+{
+"id": "lame",
+"en": "Lame",
+"word": "Kreupel",
+"other": [
+"Mank"
+],
+"note": "",
+"src": "’n Inligtingstuk oor bek-en-klouseer sê altwee",
+"sure": 0
+},
+{
+"id": "medicine",
+"en": "Medicine",
+"word": "Medisyne",
+"other": [
+"Middel"
+],
+"note": "",
+"src": "",
+"sure": 1
+},
+{
+"id": "batch",
+"en": "Batch",
+"word": "Lotnommer",
+"other": [
+"Batch",
+"Bondelnommer"
+],
+"note": "Soos dit op die bottel staan.",
+"src": "Elanco se etiket: “Lot nr.”",
+"sure": 1
+},
+{
+"id": "withdrawal",
+"en": "Days no slaughter",
+"word": "Onttrekkingsperiode",
+"other": [
+"Dae voor slag",
+"Withdrawal"
+],
+"note": "Hoeveel dae jy ná die middel nie mag slag nie.",
+"src": "MSD, Elanco en Design Biologix se voubiljette",
+"sure": 1
+}
+]
+},
+{
+"name": "Hoe die app praat",
+"words": [
+{
+"id": "you",
+"en": "You",
+"word": "jy",
+"other": [
+"u"
+],
+"note": "Hoe moet die app met ’n ouer boer praat?",
+"src": "",
+"sure": 0
+},
+{
+"id": "save",
+"en": "Save",
+"word": "Stoor",
+"other": [
+"Bêre"
+],
+"note": "",
+"src": "",
+"sure": 1
+},
+{
+"id": "undo",
+"en": "Undo",
+"word": "Vat terug",
+"other": [
+"Maak ongedaan",
+"Kanselleer"
+],
+"note": "",
+"src": "",
+"sure": 0
+},
+{
+"id": "attention",
+"en": "Needs attention",
+"word": "Kyk hierna",
+"other": [
+"Aandag nodig",
+"Moet nog"
+],
+"note": "",
+"src": "",
+"sure": 0
+},
+{
+"id": "comma",
+"en": "348.5 kg",
+"word": "348,5 kg",
+"other": [
+"348.5 kg"
+],
+"note": "Op papier is dit ’n komma. Die skaal wys dalk ’n punt.",
+"src": "MSD se etiket: “3,5%”",
+"sure": 0
+}
+]
+}
+],
+"sure": [
+{
+"id": "cow",
+"en": "Cow",
+"word": "Koei"
+},
+{
+"id": "heifer",
+"en": "Heifer",
+"word": "Vers"
+},
+{
+"id": "bull",
+"en": "Bull",
+"word": "Bul"
+},
+{
+"id": "calf",
+"en": "Calf",
+"word": "Kalf"
+},
+{
+"id": "cattle",
+"en": "14 cattle",
+"word": "14 beeste"
+},
+{
+"id": "breed",
+"en": "Breed",
+"word": "Ras"
+},
+{
+"id": "born",
+"en": "Born",
+"word": "Gebore"
+},
+{
+"id": "colour",
+"en": "Colour",
+"word": "Kleur"
+},
+{
+"id": "farm",
+"en": "Farm",
+"word": "Plaas"
+},
+{
+"id": "camp",
+"en": "Camp",
+"word": "Kamp"
+},
+{
+"id": "weigh",
+"en": "Weigh",
+"word": "Weeg"
+},
+{
+"id": "weight",
+"en": "Weight",
+"word": "Gewig"
+},
+{
+"id": "pregnant",
+"en": "Pregnant",
+"word": "Dragtig"
+},
+{
+"id": "wean",
+"en": "Wean",
+"word": "Speen"
+},
+{
+"id": "count",
+"en": "Count",
+"word": "Tel"
+},
+{
+"id": "bought",
+"en": "Bought",
+"word": "Gekoop"
+},
+{
+"id": "sold",
+"en": "Sold",
+"word": "Verkoop"
+},
+{
+"id": "vaccine",
+"en": "Vaccine",
+"word": "Entstof"
+},
+{
+"id": "dose",
+"en": "Dose",
+"word": "Dosis"
+},
+{
+"id": "expires",
+"en": "Expires",
+"word": "Verval"
+},
+{
+"id": "vet",
+"en": "Vet",
+"word": "Veearts"
+},
+{
+"id": "nosignal",
+"en": "No signal",
+"word": "Geen sein"
+},
+{
+"id": "roles",
+"en": "Farmer, foreman, worker",
+"word": "Boer, voorman, werker"
+}
+],
+"lines": [
+{
+"id": "until",
+"en": "No slaughter until 7 Jan",
+"word": "Mag nie geslag word nie, tot en met 7 Jan",
+"note": "7 Jan tel nog saam. “Voor 7 Jan” sou ’n dag te vroeg wees."
+},
+{
+"id": "given",
+"en": "Yes, vaccine given",
+"word": "Ja, entstof gegee",
+"note": ""
+},
+{
+"id": "dosefor",
+"en": "6 ml for 312 kg, weighed today",
+"word": "6 ml vir 312 kg, vandag geweeg",
+"note": ""
+},
+{
+"id": "much",
+"en": "Much more than the label. Type it again.",
+"word": "Baie meer as wat op die etiket staan. Tik dit weer in.",
+"note": ""
+},
+{
+"id": "expired",
+"en": "This bottle has expired. Check with your vet.",
+"word": "Hierdie bottel het verval. Vra jou veearts.",
+"note": ""
+},
+{
+"id": "young",
+"en": "The label says from 6 months. The age is not known.",
+"word": "Die etiket sê van 6 maande af. Ons weet nie hoe oud die dier is nie.",
+"note": ""
+},
+{
+"id": "before",
+"en": "Already had Sample Vaccine on 14 Dec",
+"word": "Het al op 14 Des Sample Vaccine gekry",
+"note": ""
+},
+{
+"id": "sold",
+"en": "0017 was sold, but may not be slaughtered until 7 Jan. That was not known at the sale.",
+"word": "0017 is verkoop, maar mag nie geslag word nie, tot en met 7 Jan. Niemand het dit met die verkoop geweet nie.",
+"note": ""
+}
+]
+}</script>
+<script>
+{
+const $=i=>document.getElementById(i),D=JSON.parse($('data').textContent);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const KEY='stockman-plaaswoorde-1';
+// A: what this person answered. Each answer has v (the word) and t (when), so two devices can be joined.
+let A={};try{A=JSON.parse(localStorage[KEY])||{}}catch{}
+const ALL={};for(const p of D.parts)for(const w of p.words)ALL[w.id]=w;for(const w of D.sure)ALL[w.id]=w;for(const l of D.lines)ALL['m-'+l.id]=l;
+const val=i=>A[i]?.v,W=i=>val(i)||ALL[i].word;
+const set=(i,v)=>{A[i]={v,t:Date.now()};count();save()};
+
+// ---------- the list ----------
+const chip=(id,v,cls='')=>`<button data-id="${id}" data-v="${esc(v)}" class="${cls}" aria-pressed="${val(id)===v}">${esc(v)}</button>`;
+const isOwn=w=>val(w.id)!=null&&![w.word,...w.other||[]].includes(val(w.id));
+const open={};
+const row=w=>{const own=isOwn(w)||open[w.id];return `<div class="w" id="w-${w.id}"><div class="en"><span lang="en">${esc(w.en)}</span>${w.sure===0?'<i>Nog onseker</i>':''}</div><div class="ch" role="group" aria-label="${esc(w.en)}">${[w.word,...w.other||[]].map(v=>chip(w.id,v)).join('')}<button class="own" data-own="${w.id}" aria-pressed="${!!own}">Ons sê iets anders</button></div>${own?`<input id="i-${w.id}" data-in="${w.id}" maxlength="60" autocomplete="off" aria-label="Ons sê, vir ${esc(w.en)}" placeholder="Ons sê …" value="${esc(isOwn(w)?val(w.id):'')}">`:''}${w.note?`<p class="no">${esc(w.note)}</p>`:''}${w.src?`<p class="src">Gesien by: ${esc(w.src)}</p>`:''}</div>`};
+const line=l=>{const id='m-'+l.id,own=open[id]||val(id)!=null&&val(id)!==l.word;return `<div class="w" id="w-${id}"><div class="en"><span lang="en">${esc(l.en)}</span></div><p class="big">${esc(l.word)}</p>${l.note?`<p class="no">${esc(l.note)}</p>`:''}<div class="ch"><button data-id="${id}" data-v="${esc(l.word)}" aria-pressed="${val(id)===l.word}">Dis reg so</button><button class="own" data-own="${id}" aria-pressed="${!!own}">Sê dit anders</button></div>${own?`<textarea id="i-${id}" data-in="${id}" rows="2" maxlength="200" aria-label="Sê dit so">${esc(own&&val(id)&&val(id)!==l.word?val(id):l.word)}</textarea>`:''}</div>`};
+const rest=k=>`<button class="u" data-rest="${k}">Die ander in hierdie deel is reg</button>`;
+function list(){$('list').innerHTML=D.parts.map((p,k)=>`<section id="p-${k}"><h2>${esc(p.name)}</h2>${p.words.map(row).join('')}${rest(k)}</section>`).join('')
+ +`<section><h2>Hierdie sinne moet presies reg wees</h2><p class="no">Hulle gaan oor medisyne en slag. Lees elkeen stadig.</p>${D.lines.map(line).join('')}</section>`
+ +`<section><h2>Hierdie is seker reg</h2><details id="sure"><summary>Kyk na ${D.sure.length} woorde soos koei, kamp en speen</summary>${D.sure.map(row).join('')}</details></section>`}
+const redo=id=>{const el=$('w-'+id),l=id.startsWith('m-');el.outerHTML=l?line(ALL[id]):row(ALL[id])};
+const need=[...D.parts.flatMap(p=>p.words.map(w=>w.id)),...D.lines.map(l=>'m-'+l.id)];
+const count=()=>{const n=need.filter(i=>val(i)).length;$('count').textContent=n==need.length?'Alles beantwoord':`${n} van ${need.length}`};
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.rest){for(const w of D.parts[d.rest].words)if(!val(w.id)&&!open[w.id]){A[w.id]={v:w.word,t:Date.now()};redo(w.id)}count();return save()}
+ if(d.own){open[d.own]=1;redo(d.own);$('i-'+d.own).focus();return}
+ if(d.id){delete open[d.id];set(d.id,val(d.id)===d.v?null:d.v);redo(d.id);$('w-'+d.id).querySelector(`[data-v]`)?.focus({preventScroll:true})}});
+$('list').addEventListener('input',e=>{const id=e.target.dataset.in;if(!id)return;const v=e.target.value.trim();set(id,v||null);for(const b of $('w-'+id).querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',b.dataset.v===v)});
+
+// ---------- the screens ----------
+const TAG={blue:['#BFD6E4','#7FA6BC','#17303F'],yellow:['#F6DA7C','#CFA93A','#40300A']};
+const tag=(t,c,w=52)=>{const[f,e,n]=TAG[c];return `<svg width="${w}" height="${w*55/60}" viewBox="0 0 60 55" style="flex:none" role="img" aria-label="${t}"><path d="M17 2H43L58 15V49a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V15z" fill="${f}" stroke="${e}" stroke-width="1.5"/><circle cx="30" cy="10" r="3.2" fill="#fff" stroke="${e}"/><text x="30" y="37" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="700" font-size="20" fill="${n}">${t}</text></svg>`};
+const low=s=>s?s[0].toLowerCase()+s.slice(1):s;
+function shots(){
+ const S=(id,t=W(id))=>`<span data-w="${id}">${esc(t)}</span>`,s=id=>S(id,low(W(id))),L=id=>S('m-'+id);
+ const kg=n=>/,/.test(W('comma'))?String(n).replace('.',','):String(n);
+ const trop=W('group').replace(/\s*\d+$/,''),T=n=>S('group',`${trop} ${n}`),t1=S('group',low(trop));
+ const list=[
+ {name:'Die werkblad',q:'work',af:{h:'Werk',go:`Gaan aan met ${T(2)}, 3 van 14 klaar`,ti:[`${S('move')} ’n ${t1}`,S('dip'),S('count'),S('birth'),S('wean'),'Koop beeste','Verkoop beeste','Veearts se besoek'],at:S('attention'),a:[[S('missing'),'Sedert vandag'],[S('lame'),'Kyk vandag weer']],dn:'Klaar',d:['Vandag',`0011 ${s('sold')}`,'Aan Sample Auction','Anna, 12:02'],n:[S('farm'),'Werk',S('herd')]},
+  en:{h:'Work',go:'Continue Group 2, 3 of 14 done',ti:['Move a group','Dip','Count','Birth','Wean','Buy cattle','Sell cattle','Vet’s visit'],at:'Needs attention',a:[['Missing','Since today'],['Lame','Check today']],dn:'Done',d:['Today','0011 sold','To Sample Auction','Anna, 12:02'],n:['Farm','Work','Herd']},
+  draw:x=>`<div class="hd">${x.h}<em>A</em></div><div class="p">${x.go}</div><div class="ti">${x.ti.map(t=>`<div><span>${t}</span></div>`).join('')}</div><div class="sec">${x.at}<b>2</b></div>${x.a.map((a,i)=>`<div class="r">${tag(['0023','0031'][i],['blue','yellow'][i])}<div><b>${a[0]}</b><small>${a[1]}</small></div></div>`).join('')}<div class="sec">${x.dn}</div><div class="r"><span>${x.d[0]}</span><div><b>${x.d[1]}</b><small>${x.d[2]}</small><small>${x.d[3]}</small></div></div><div class="nv"><span>${x.n[0]}</span><span class="o">${x.n[1]}</span><span>${x.n[2]}</span></div>`},
+ {name:'Een dier by die drukgang',q:'crush',af:{k:'Bonsmara-koei',al:`17 is ook in die ${s('herd')}`,j:'3 take om te doen',w:S('weight'),kg:S('comma',kg(348.5)),b:'312 kg op 12 Nov',sk:S('skip'),pr:S('pregcheck'),c:[S('pregnant'),S('empty'),'Onseker'],v:S('vaccine'),g:'Gee vir 0017',sv:`${S('save')} ${kg(348.5)} kg vir 0017`,su:s('pregnant')},
+  en:{k:'Bonsmara cow',al:'17 is also in the herd',j:'3 jobs to do',w:'Weight',kg:'348.5',b:'312 kg on 12 Nov',sk:'Skip',pr:'Pregnancy',c:['Pregnant','Not pregnant','Unsure'],v:'Vaccine',g:'Give to 0017',sv:'Save 348.5 kg for 0017',su:'pregnant'},
+  draw:x=>`<div class="tp">${tag('0017','blue',66)}<div><b>${x.k}</b><small class="wn">${x.al}</small><small>${x.j}</small></div></div><div class="jb" style="background:#f0f5e6"><div>${x.w}<u>${x.sk}</u></div><div><p class="kg">${x.kg} <small>kg</small></p><small style="color:var(--q)">${x.b}</small></div></div><div class="jb"><div>${x.pr}<u>${x.sk}</u></div><div class="cs"><span class="o">${x.c[0]}</span><span>${x.c[1]}</span><span>${x.c[2]}</span></div></div><div class="jb"><div>${x.v}<u>${x.sk}</u></div><div class="bx"><i></i><span>${x.g}</span></div></div><div class="p">${x.sv}<small>${x.su}</small></div>`},
+ {name:'Die laaste kyk voor ’n dosis',q:'dose',af:{h:`${S('vaccine')} vir 0017 gegee?`,k:'Bonsmara-koei',al:`17 is ook in die ${s('herd')}`,l:[[S('vaccine'),'Sample Vaccine'],[S('dose'),'1 ml vir elke 50 kg'],[S('batch'),'007'],[S('expires'),'Mei 2027'],['Mag nie geslag word nie',`tot en met 7 Jan`],['Gegee','7 ml']],g:`7 ml vir ${kg(348.5)} kg, vandag geweeg`,y:L('given'),n:'Nog nie'},
+  en:{h:'Vaccine given to 0017?',k:'Bonsmara cow',al:'17 is also in the herd',l:[['Vaccine','Sample Vaccine'],['Dose','1 ml for every 50 kg'],['Batch','007'],['Expires','May 2027'],['No slaughter','until 7 Jan'],['Dose given','7 ml']],g:'7 ml for 348.5 kg, weighed today',y:'Yes, vaccine given',n:'Not yet'},
+  draw:x=>`<h3>${x.h}</h3><div class="tp" style="padding:8px 16px">${tag('0017','blue',66)}<div><b>${x.k}</b><small class="wn">${x.al}</small></div></div>${x.l.map(r=>`<div class="li"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}<p style="color:var(--q);font-size:14.5px;padding:10px 16px 0">${x.g}</p><div class="p">${x.y}</div><div class="t">${x.n}</div>`}];
+ const HEAR=['Ja','Amper','Nee'];
+ $('shots').innerHTML=list.map(o=>`<section><h2>${o.name}</h2><div class="sw ${lang}"><div class="lang"><button data-lang="af" aria-pressed="${lang=='af'}">Afrikaans</button><button data-lang="en" aria-pressed="${lang=='en'}">Engels</button></div><div class="pair" style="margin-top:14px"><figure class="af-s"><figcaption>Afrikaans</figcaption><div class="ph">${o.draw(o.af)}</div></figure><figure class="en-s" lang="en"><figcaption>Engels, soos die app nou is</figcaption><div class="ph">${o.draw(o.en)}</div></figure></div></div>
+ <label id="q-${o.q}">Klink dit soos julle praat?</label><div class="ch" role="group" aria-labelledby="q-${o.q}">${HEAR.map(v=>`<button data-hear="${o.q}" data-v="${v}" aria-pressed="${val('s-'+o.q)===v}">${v}</button>`).join('')}</div><label for="t-${o.q}">Wat klink verkeerd?</label><textarea id="t-${o.q}" data-say="${o.q}" rows="2" maxlength="600">${esc(val('st-'+o.q)||'')}</textarea></section>`).join('')}
+let lang='af';
+$('shots').addEventListener('click',e=>{const w=e.target.closest('[data-w]'),b=e.target.closest('button');
+ if(w)return jump(w.dataset.w);
+ if(b?.dataset.lang){lang=b.dataset.lang;for(const s of document.querySelectorAll('.sw')){s.className='sw '+lang;for(const x of s.querySelectorAll('[data-lang]'))x.setAttribute('aria-pressed',x.dataset.lang==lang)}}
+ if(b?.dataset.hear){const i='s-'+b.dataset.hear,v=b.dataset.v;set(i,val(i)===v?null:v);for(const x of b.parentNode.children)x.setAttribute('aria-pressed',val(i)===x.dataset.v)}});
+$('shots').addEventListener('input',e=>{const i=e.target.dataset.say;if(i)set('st-'+i,e.target.value.trim()||null)});
+let at={words:0,screens:0},now='words';
+function tab(to){at[now]=scrollY;now=to;if(to=='screens')shots();for(const m of ['words','screens'])$(m).hidden=m!=to;for(const b of document.querySelectorAll('.bar [data-tab]'))b.setAttribute('aria-pressed',b.dataset.tab==to);scrollTo(0,at[to])}
+addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b&&b.dataset.tab!=now)tab(b.dataset.tab)});
+function jump(id){tab('words');if(D.sure.some(w=>w.id==id))$('sure').open=true;const el=$('w-'+id);el.scrollIntoView({block:'center'});el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),1700)}
+
+// ---------- saving and sending ----------
+const say=t=>{$('note').textContent=t;$('note2').textContent=t};
+function text(){const out=['StockMan se plaaswoorde'];if(val('where'))out.push('Naby '+val('where'));let same=0;
+ for(const i of Object.keys(ALL)){const v=val(i);if(!v)continue;v===ALL[i].word?same++:out.push(`${ALL[i].en}: ${v}`)}
+ out.push(`${same} van die voorstelle is reg`);for(const [q,n] of [['work','Werkblad'],['crush','Drukgang'],['dose','Dosis']]){const a=[val('s-'+q),val('st-'+q)].filter(Boolean);if(a.length)out.push(`${n} klink reg? ${a.join('. ')}`)}
+ const left=need.filter(i=>!val(i)).length;if(left)out.push(`${left} nog nie beantwoord nie`);if(val('more'))out.push('Nog iets: '+val('more'));return out.join('\n')}
+let doc=null,busy=0,again=0,wait;
+const here=()=>{try{localStorage[KEY]=JSON.stringify(A);return true}catch{return false}};
+function save(){const kept=here();clearTimeout(wait);if(!doc)return say(kept?'Jou antwoorde bly op hierdie foon. Kopieer hulle en plak dit in WhatsApp.':'Kopieer jou antwoorde voor jy die bladsy toemaak.');wait=setTimeout(send,700)}
+async function send(){if(busy){again=1;return}busy=1;say('Stoor nou');try{await doc.set({page:'plaaswoorde-1',a:A,text:text(),at:new Date().toISOString()});say('Gestoor.')}catch{say('Nie gestoor nie. Kopieer jou antwoorde hieronder.')}busy=0;if(again){again=0;send()}}
+const join=B=>{let n=0;for(const i in B)if(B[i]&&(!A[i]||(B[i].t||0)>(A[i].t||0))){A[i]={v:B[i].v,t:B[i].t};n++}return n};
+const fields=()=>{for(const i of ['more','where'])if(document.activeElement!==$(i))$(i).value=val(i)||''};
+for(const i of ['more','where'])$(i).addEventListener('input',()=>set(i,$(i).value.trim()||null));
+$('copy').onclick=()=>{const t=text(),show=()=>{$('out').hidden=false;$('out').value=t;$('out').focus();$('out').select();say('Hou jou vinger op die teks en kies kopieer.')};if(!navigator.clipboard)return show();navigator.clipboard.writeText(t).then(()=>say('Gekopieer. Plak dit nou in WhatsApp.'),show)};
+const all=()=>{list();fields();count();if(now=='screens')shots()};
+all();
+self.claude?.hot?.snapshot?.(()=>({A,now}));self.claude?.hot?.ready?.(d=>{if(d?.A&&join(d.A))all();if(d?.now=='screens')tab('screens')});
+if(self.claude?.use)(async()=>{const db=await claude.use('db'),user=db&&await claude.use('user');if(!db||!user)return;const me=await user.id();if(!me)return;const d=db.doc('woorde/'+me),s=await d.get();if(s.exists&&join(s.data().a||{}))all();doc=d;here();if(Object.keys(A).length)send()})().catch(()=>{});
+
+}
+</script></body></html>

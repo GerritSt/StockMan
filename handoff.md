@@ -38,4 +38,5 @@ Take these up with what Ignus says. None of them is approved to build.
 - [How strict each check is](docs/adr/0009-farm-verification.md), set by the farm owner. The [ranked list](docs/features/verification.md) has the methods.
 - [Family trees](docs/adr/0005-cattle-parentage.md), and [bringing in a farm's own list](docs/research/README.md).
 - Recovery after a phone is lost, and what [real farm data needs first](docs/architecture/sharing.md) in the online service.
+- [Afrikaans in farmers' own words](docs/plans/afrikaans.md). The plan and the word page wait for Gerrit.
 - The [path to the stores](docs/plans/stages/2-field-mvp/mvp-to-stores.md), which waits for the business account.

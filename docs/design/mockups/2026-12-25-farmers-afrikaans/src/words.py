@@ -1,0 +1,65 @@
+# id, English in the app, suggestion, other words, note, where it was seen, sure (1) or not (0)
+PARTS=[
+("Die beeste",[
+ ("herd","Herd","Kudde",["Trop","Beeste"],"Die knoppie onderaan wat al die beeste wys.","Veeplaas, Republikein, Virbac",1),
+ ("group","Group 1","Trop 1",["Groep 1"],"’n Klomp beeste wat saam loop en saam kamp toe skuif.","MSD se Veevernuf: “die koeie en verse in die trop”",0),
+ ("steer","Steer","Os",["Tollie"],"Sê julle tollie vir ’n jong een en os vir ’n groot een?","ProAgri: “osse of tollies”. Veiling op Roedtan: “Speenkalwers/Tollies”",0),
+ ("calves","Heifer calf, bull calf","Verskalf, bulkalf",["Koeikalf, bulkalf"],"","AgriOrbit: “bulkalwers”. Verskalf nog nie gesien nie",0),
+ ("mother","Mother","Ma",["Moer","Moeder"],"","’n Tuli-boer: “hul ma se gewig”. Veilingkatalogus: “Moer”",0),
+ ("father","Father","Vaar",["Pa","Bul"],"","Veilingkatalogus: “Vaar”",0),
+ ("kind","Kind (cow, bull, calf)","Soort",["Tipe","Geslag"],"Geslag kan ook beteken dat hy geslag is. Daarom liewer nie.","",0),
+]),
+("Plaatjies en merke",[
+ ("tag","Ear tag","Plaatjie",["Oorplaatjie","Oormerk","Nommer"],"Oormerk is gewoonlik ’n merk wat in die oor gesny word.","ProAgri, RPO en ’n kursus vir plaaswerkers: “oorplaatjies”",1),
+ ("brand","Brand (the job)","Brand",["Brandmerk","Merk"],"","Kursus: “hoe beeste gebrand word”",1),
+ ("mark","Mark of the farm","Brandmerk",["Merk","Plaasmerk"],"Soos KB3.","Handleiding teen veediefstal",1),
+ ("tattoo","Tattoo","Tatoeëer",["Tatoe","Tattoo"],"","Handleiding teen veediefstal",1),
+]),
+("By die drukgang",[
+ ("crush","Crush","Drukgang",["Crush","Gang"],"","ProAgri, AgriOrbit, RPO en Elsenburg se woordeboek",1),
+ ("session","Session","Sessie",["Ronde","Werk","Werksdag"],"Een keer se werk by die drukgang, van begin tot einde.","",0),
+ ("vaccinate","Vaccinate","Ent",["Inent","Spuit"],"","ProAgri: “weeg, doseer, ent”. Saai: “ent” en “self te spuit”",1),
+ ("deworm","Deworm","Doseer",["Ontwurm"],"Beteken doseer by julle net vir wurms, of ook ander middels?","ProAgri: “Doseer vir melklintwurm”. Virbac: “ontwurm”",0),
+ ("dip","Dip","Dip",["Spuit","Opgiet"],"","Kursus: “hoe beeste gedip word”. Veeplaas: “Bosluisdip”",1),
+ ("castrate","Castrate","Kastreer",["Sny","Rekkies aansit"],"","Kursus: “Kastreer rekkies”",1),
+ ("dehorn","Dehorn","Onthoring",["Horings brand"],"","Kursus en Tuli-joernaal",1),
+ ("condition","Condition, 1 to 5","Kondisie",["Kondisiepunt"],"","Republikein: “as hul kondisie goed is”",1),
+ ("pregcheck","Pregnancy (the job)","Dragtigheid",["Toets","Voel","Skandeer"],"Wat sê julle as die veearts kom kyk watter koeie dragtig is?","BKB: “Dragtigheidstatus”",0),
+ ("empty","Not pregnant","Leeg",["Nie dragtig nie","Oop"],"","Tuli-joernaal: “nie-dragtige verse”. Leeg nog nie gesien nie",0),
+ ("inspect","Inspect (hoof, eye, udder)","Kyk deur",["Nagaan","Inspekteer"],"","",0),
+ ("skip","Skip","Slaan oor",["Los hom"],"","",0),
+]),
+("Kalwers, koop en verkoop",[
+ ("birth","Birth","Kalwing",["Geboorte","Nuwe kalf"],"Die knoppie om ’n nuwe kalf by te sit.","Kursus: “hulpverlening met kalwing”",0),
+ ("death","Death, died","Vrek",["Dood"],"","OFM: “beeste van gif vrek”. Veeplaas ook",1),
+ ("missing","Missing","Weg",["Vermis","Soek"],"","Handleiding teen veediefstal: “vermis word”",0),
+ ("case","Police case number","Saaknommer",["MAS-nommer"],"","Die handleiding sê “MAS-nommer”",0),
+ ("move","Move a group","Skuif",["Trek","Jaag aan"],"Na ’n ander kamp toe.","",0),
+ ("abattoir","Abattoir","Slagpale",["Abattoir"],"","Veeplaas: “abattoir”",0),
+]),
+("Siekte en medisyne",[
+ ("treat","Treat","Dokter",["Behandel","Medisyne gee"],"","ProAgri: “weeg, doseer, ent, dokter, KI of brand”",1),
+ ("lame","Lame","Kreupel",["Mank"],"","’n Inligtingstuk oor bek-en-klouseer sê altwee",0),
+ ("medicine","Medicine","Medisyne",["Middel"],"","",1),
+ ("batch","Batch","Lotnommer",["Batch","Bondelnommer"],"Soos dit op die bottel staan.","Elanco se etiket: “Lot nr.”",1),
+ ("withdrawal","Days no slaughter","Onttrekkingsperiode",["Dae voor slag","Withdrawal"],"Hoeveel dae jy ná die middel nie mag slag nie.","MSD, Elanco en Design Biologix se voubiljette",1),
+]),
+("Hoe die app praat",[
+ ("you","You","jy",["u"],"Hoe moet die app met ’n ouer boer praat?","",0),
+ ("save","Save","Stoor",["Bêre"],"","",1),
+ ("undo","Undo","Vat terug",["Maak ongedaan","Kanselleer"],"","",0),
+ ("attention","Needs attention","Kyk hierna",["Aandag nodig","Moet nog"],"","",0),
+ ("comma","348.5 kg","348,5 kg",["348.5 kg"],"Op papier is dit ’n komma. Die skaal wys dalk ’n punt.","MSD se etiket: “3,5%”",0),
+]),
+]
+SURE=[("cow","Cow","Koei"),("heifer","Heifer","Vers"),("bull","Bull","Bul"),("calf","Calf","Kalf"),("cattle","14 cattle","14 beeste"),("breed","Breed","Ras"),("born","Born","Gebore"),("colour","Colour","Kleur"),("farm","Farm","Plaas"),("camp","Camp","Kamp"),("weigh","Weigh","Weeg"),("weight","Weight","Gewig"),("pregnant","Pregnant","Dragtig"),("wean","Wean","Speen"),("count","Count","Tel"),("bought","Bought","Gekoop"),("sold","Sold","Verkoop"),("vaccine","Vaccine","Entstof"),("dose","Dose","Dosis"),("expires","Expires","Verval"),("vet","Vet","Veearts"),("nosignal","No signal","Geen sein"),("roles","Farmer, foreman, worker","Boer, voorman, werker")]
+LINES=[
+ ("until","No slaughter until 7 Jan","Mag nie geslag word nie, tot en met 7 Jan","7 Jan tel nog saam. “Voor 7 Jan” sou ’n dag te vroeg wees."),
+ ("given","Yes, vaccine given","Ja, entstof gegee",""),
+ ("dosefor","6 ml for 312 kg, weighed today","6 ml vir 312 kg, vandag geweeg",""),
+ ("much","Much more than the label. Type it again.","Baie meer as wat op die etiket staan. Tik dit weer in.",""),
+ ("expired","This bottle has expired. Check with your vet.","Hierdie bottel het verval. Vra jou veearts.",""),
+ ("young","The label says from 6 months. The age is not known.","Die etiket sê van 6 maande af. Ons weet nie hoe oud die dier is nie.",""),
+ ("before","Already had Sample Vaccine on 14 Dec","Het al op 14 Des Sample Vaccine gekry",""),
+ ("sold","0017 was sold, but may not be slaughtered until 7 Jan. That was not known at the sale.","0017 is verkoop, maar mag nie geslag word nie, tot en met 7 Jan. Niemand het dit met die verkoop geweet nie.",""),
+]

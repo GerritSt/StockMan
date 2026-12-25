@@ -37,6 +37,7 @@ For a new screen or flow Gerrit tries working versions with the same features an
 | [25 December 2026, round 23](2026-12-25-weaning-list/README.md) | The weaning list in two parts, Going and Staying, beside the two pens | The list, without changes |
 | [25 December 2026, round 24](2026-12-25-account-and-records/README.md) | Three ways to show your account, and three to take all records out in one Excel file | The account folds open on the profile. The records: the file itself, for farmers only, with full control of its columns and sheets |
 | [25 December 2026, round 25](2026-12-25-control-of-the-file/README.md) | Three ways to leave out, move and rename the columns and sheets of that file | Two parts: a list with In the file and Left out. Only a heading can be renamed, and the file always has separate sheets |
+| [25 December 2026, farmers' Afrikaans](2026-12-25-farmers-afrikaans/README.md) | The words for the app in Afrikaans, and three screens beside the English | Waiting for his review |
 
 ## Save a design and its feedback
 
