@@ -34,6 +34,8 @@ where pronamespace = 'public'::regnamespace and proname in ('share_farm', 'my_fa
 
 ### Let people sign in with Google
 
+**Done on 25 December 2026** for StockMan and StockMan Demo, except publishing in step 2: Google asks for a web page first, so the app stays on Testing. These steps are for a new project.
+
 About ten more minutes, and free. Email and password work without it. The app shows **Continue with Google** by itself once this is done, also in an app that is on a phone already.
 
 1. **Tell Google about StockMan.** On [console.cloud.google.com/auth/overview](https://console.cloud.google.com/auth/overview), make a new project named StockMan. Use the app name StockMan and choose **External**. Leave out the logo, because Google first wants to check one.
