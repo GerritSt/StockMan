@@ -1,20 +1,22 @@
 name: StockMan Try, the signed file
-# Installs the file that Gerrit downloads on an Android phone in the computer, over the one before it when
-# both are on the branch, and walks through it.
+# On an Android phone in the computer: does every job once with the file that Gerrit downloads, and installs
+# it over the one before. The pictures and what stopped come in try/.
 on:
   push:
     branches: [try/on-my-phone]
-    paths: ['try/*.apk']
+    paths: ['try/*.apk', 'tools/try-on-phone.py', '.github/workflows/try-signed-file.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   phone:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        what: [day, update]
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
       - run: |
           sudo chown "$(id -un)" /dev/kvm
           export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"; mkdir -p "$ANDROID_AVD_HOME" "$RUNNER_TEMP/pictures"
@@ -25,5 +27,14 @@ jobs:
           [ -f "$ANDROID_AVD_HOME/p.ini" ] || printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-33\n' "$ANDROID_AVD_HOME/p.avd" > "$ANDROID_AVD_HOME/p.ini"
           nohup emulator -avd p -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/emu.log" 2>&1 &
           for i in $(seq 80); do [ "$(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done
-          for file in $(ls try/*.apk | sort -V); do echo "$file"; adb install -r "$file"; done
-          python3 tools/try-on-phone.py "$RUNNER_TEMP/pictures"
+          new=$(ls try/*.apk | sort -V | tail -1); old=$(ls try/*.apk | sort -V | tail -2 | head -1)
+          if [ "${{ matrix.what }}" = day ]; then adb install "$new"; fi
+          python3 -u tools/try-on-phone.py ${{ matrix.what }} "$RUNNER_TEMP/pictures" "$old" "$new" || echo 'Something stopped'
+      - name: Keep the pictures and what stopped
+        if: always()
+        run: |
+          rm -rf "try/${{ matrix.what }}" && mkdir -p try && cp -r "$RUNNER_TEMP/pictures" "try/${{ matrix.what }}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "try/${{ matrix.what }}" && git commit -m 'Keep the pictures of ${{ matrix.what }}'
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 3; done

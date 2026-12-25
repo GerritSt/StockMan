@@ -1,11 +1,11 @@
 name: StockMan Try
 # Makes an app to look at StockMan on one phone, without the online project or the signing key, and puts it
 # on this branch in try/made-on-github. Claude then signs it with the key of StockMan Try, which never comes
-# in this repository, so that a new file installs over the last one. It has its own app ID.
+# in this repository, so that a new file installs over the last one. It has its own app ID. try-signed-file.yml then tries it.
 on:
   push:
     branches: [try/on-my-phone]
-    paths-ignore: ['try/**']
+    paths-ignore: ['try/**', 'tools/try-on-phone.py', '.github/**']
 permissions:
   contents: write
 concurrency:
@@ -30,37 +30,15 @@ jobs:
           keytool -genkeypair -keystore "$STOCKMAN_KEY_FILE" -storetype PKCS12 -alias stockman -keyalg RSA -validity 3650 -dname 'CN=StockMan Try' -storepass:env STOCKMAN_KEY_PASSWORD
           number=$(date -u +%y%m%d%H%M | cut -c 1-9)
           flutter build apk --release --flavor tryout -t lib/try_main.dart --build-number="$number" --dart-define=STOCKMAN_BUILD="$number"
-          mkdir -p "$RUNNER_TEMP/out/pictures"
+          mkdir -p "$RUNNER_TEMP/out"
           cp build/app/outputs/flutter-apk/app-tryout-release.apk "$RUNNER_TEMP/out/StockMan-Try.apk"
           tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 | sort -V | tail -1)
           "$tools/apksigner" verify --verbose "$RUNNER_TEMP/out/StockMan-Try.apk" | head -5
           "$tools/aapt2" dump badging "$RUNNER_TEMP/out/StockMan-Try.apk" | grep -E '^(package|application-label:|native-code|minSdk|targetSdk)'
-      - name: Try it on an Android phone in the computer
-        id: walk
-        # The pictures on the branch show where it stopped.
-        continue-on-error: true
-        run: |
-          sudo chown "$(id -un)" /dev/kvm
-          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"; mkdir -p "$ANDROID_AVD_HOME"
-          S="$ANDROID_HOME/cmdline-tools/latest/bin"; image='system-images;android-33;google_apis;x86_64'
-          (yes || true) | "$S/sdkmanager" "$image" emulator platform-tools > /dev/null 2>&1
-          echo no | "$S/avdmanager" create avd -n p -k "$image" -d pixel_2 -p "$ANDROID_AVD_HOME/p.avd" > /dev/null 2>&1
-          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
-          [ -f "$ANDROID_AVD_HOME/p.ini" ] || printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-33\n' "$ANDROID_AVD_HOME/p.avd" > "$ANDROID_AVD_HOME/p.ini"
-          nohup emulator -avd p -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/emu.log" 2>&1 &
-          for i in $(seq 80); do [ "$(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done
-          adb install "$RUNNER_TEMP/out/StockMan-Try.apk"
-          python3 tools/try-on-phone.py "$RUNNER_TEMP/out/pictures"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: StockMan-Try
-          path: ${{ runner.temp }}/out
-          retention-days: 30
       - name: Put the file on this branch
         # A push with this token starts no new run.
         run: |
-          mkdir -p try/made-on-github && cp "$RUNNER_TEMP/out/StockMan-Try.apk" try/made-on-github/ && cp "$RUNNER_TEMP"/out/pictures/*.png try/
+          mkdir -p try/made-on-github && cp "$RUNNER_TEMP/out/StockMan-Try.apk" try/made-on-github/
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f try && git commit -m 'Keep the new try-out app until it is signed (walk: ${{ steps.walk.outcome }})' && git push
+          git add -f try && git commit -m 'Keep the new try-out app until it is signed' && git push
