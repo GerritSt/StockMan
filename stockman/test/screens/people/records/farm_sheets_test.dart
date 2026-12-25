@@ -262,7 +262,7 @@ void main() {
         ], father: id('204'));
         await book.changeTag(id('18'), tag: '180', colour: 'white', reason: 'Lost');
         final file = farmExcel(farmSheets(book.farm));
-        keepExample('all-records.xlsx', file);
+        keepExample(spoken == Language.english ? 'all-records.xlsx' : 'all-records-afrikaans.xlsx', file);
 
         final empty = await openBook(MemoryStore(), device: 'phone-b');
         await empty.startFarm(name: 'Empty farm', personName: 'Ben');

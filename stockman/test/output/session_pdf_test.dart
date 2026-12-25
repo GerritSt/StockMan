@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/session_report.dart';
 import 'package:stockman/output/report_table.dart';
 import 'package:stockman/output/session_pdf.dart';
+import 'package:stockman/words/words.dart';
 
 import 'known_answers.dart';
 
@@ -33,6 +34,16 @@ void main() {
     expect(page, contains('Vaccine: Sample, batch 007, expires June 2027'));
     expect(page, contains('0017 Bonsmara cow 348.5 Given 17 Angus heifer 312 Skipped'));
     expect(page, contains('Vaccine skipped: Needs review Average of 2 330 Recorded by Zoë Signed Date'));
+  });
+
+  test('it prints in the language of the phone', () async {
+    language = Language.afrikaans;
+    addTearDown(() => language = Language.english);
+    final page = pagesOf(await sessionPdf(ReportTable(knownAnswers, appWords))).single;
+    expect(page, contains(tr('Page {page} of {all}', {'page': 1, 'all': 1})));
+    expect(page, contains('${tr('Group {name}', {'name': '1'})} Môreson, 4 Januarie 2027 2 beeste'));
+    expect(page, contains('0017 Bonsmara-koei 348.5'));
+    expect(page, isNot(contains('Recorded by')));
   });
 
   test('100 cattle take several pages, each with the headings and its number', () async {
