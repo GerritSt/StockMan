@@ -28,6 +28,8 @@ import 'animal_jobs/treat.dart';
 import 'animal_jobs/waiting_sheet.dart';
 import 'animal_top.dart';
 import 'card_notices.dart';
+import 'in_and_out/birth.dart';
+import 'in_and_out/sell.dart';
 import 'pick_breed.dart';
 
 export 'card_notices.dart' show animalNotices;
@@ -37,18 +39,18 @@ Future<void> openAnimal(BuildContext context, String animalId, {AnimalJob? job})
   final seen = FarmScope.of(context).seen;
   seen.value = {...seen.value, animalId};
   final overPopup = ModalRoute.of(context) is PopupRoute;
-  return showPopupWithPad(context, builder: (_) => _AnimalCard(animalId, job, staysOpen: overPopup));
+  return showPopupWithPad(context, builder: (_) => _AnimalCard(animalId, job, inSession: overPopup));
 }
 
 class _AnimalCard extends StatefulWidget {
-  const _AnimalCard(this.animalId, this.job, {required this.staysOpen});
+  const _AnimalCard(this.animalId, this.job, {required this.inSession});
 
   final String animalId;
   final AnimalJob? job;
 
-  /// Whether the card stays after saving, with Undo at its top. In a session it opens over the popup that
-  /// weighs or vaccinates, and that would cover an Undo at the bottom of the page.
-  final bool staysOpen;
+  /// Opened over the popup that weighs or vaccinates. That popup would cover an Undo at the bottom of the
+  /// page, so the card then stays open after saving, with Undo at its top.
+  final bool inSession;
 
   @override
   State<_AnimalCard> createState() => _AnimalCardState();
@@ -68,10 +70,25 @@ class _AnimalCardState extends State<_AnimalCard> {
     _problem = null;
   });
 
+  /// Birth and Sell have a page of their own. It takes the place of the card.
+  void _pick(AnimalJob job) {
+    final pages = Navigator.of(context), id = widget.animalId;
+    switch (job) {
+      case AnimalJob.birth:
+        pages.pop();
+        openBirth(pages.context, id);
+      case AnimalJob.sell:
+        pages.pop();
+        openSell(pages.context, [id]);
+      default:
+        _open(job);
+    }
+  }
+
   void _onSaved(Record record, String words) {
     final book = FarmScope.of(context).book;
     final said = '${words[0].toUpperCase()}${words.substring(1)}';
-    if (widget.staysOpen) {
+    if (widget.inSession) {
       _open(null);
       return setState(() => _saved = (record: record, said: said));
     }
@@ -144,7 +161,7 @@ class _AnimalCardState extends State<_AnimalCard> {
               button: OutlinedButton(onPressed: () => _undo(record), child: const Text('Undo')),
             ),
           CardNotices(animal, onAnswer: (waiting) => _answer(card, waiting)),
-          if (inHerd) JobButtons(animal, onPicked: _open),
+          if (inHerd) JobButtons(animal, inSession: widget.inSession, onPicked: _pick),
           _BreedLine(
             animal.breed,
             // Once it is known it stays.
@@ -164,6 +181,7 @@ class _AnimalCardState extends State<_AnimalCard> {
     AnimalJob.missing => MissingForm(card),
     AnimalJob.death => DeathForm(card),
     AnimalJob.check => CheckForm(card),
+    AnimalJob.birth || AnimalJob.sell => throw StateError('${job.name} has a page of its own'),
   };
 }
 

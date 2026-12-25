@@ -11,6 +11,7 @@ void main() {
   setUpAll(loadFonts);
 
   testWidgets('the card stays open, with Undo at its top', (tester) async {
+    onPhone(tester);
     await openWork(tester, fill: startAll);
     await tapOn(tester, find.textContaining('Continue'));
     await openAnimal(tester, '0017');
@@ -18,6 +19,7 @@ void main() {
     bool isMissing() => book.farm.waiting(cow, Waits.missing) != null;
 
     await tapOn(tester, 'Something else for 0017');
+    expect(find.text('Sell'), findsNothing, reason: 'its page would cover the popup of the session');
     await tapOn(tester, 'Missing');
     await tapOn(tester, 'Mark 0017 as missing');
     expect(isMissing(), isTrue);

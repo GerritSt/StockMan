@@ -8,13 +8,14 @@ import '../../../farm/treatment.dart';
 import '../../farm_scope.dart';
 import '../../look/choices.dart';
 import '../../look/form_rows.dart';
+import '../../look/last_look.dart';
+import '../../look/popup.dart';
 import '../../words/check_words.dart';
 import '../../words/day_words.dart';
 import '../../words/job_words.dart';
 import '../animal_top.dart';
 import 'check.dart';
 import 'job_form.dart';
-import 'last_look.dart';
 
 /// Records what is wrong with an animal and what it was given.
 class TreatForm extends StatefulWidget {
@@ -90,21 +91,23 @@ class _TreatFormState extends State<TreatForm> {
     ];
     final record = await (medicine == null
         ? save()
-        : lastLook(
+        : showSheet<Record>(
             context,
             title: 'Medicine given to ${card.who}?',
-            animal: AnimalInSheet(card.animal),
-            rows: {
-              'Problem': _problemWords,
-              'Medicine': medicine,
-              'Dose': mlWords(_ml!),
-              'No slaughter': _days == 0 ? '0 days' : 'until ${day(_day.plus(_days!))}',
-              'Check again': _checkAgain == 0 ? 'No' : day(_today.plus(_checkAgain!)),
-              if (_day != _today) 'Given': day(_day),
-            },
-            warnings: warnings,
-            yes: warnings.isEmpty ? 'Yes, medicine given' : 'Yes, given anyway',
-            save: save,
+            builder: (_) => LastLook(
+              top: AnimalInSheet(card.animal),
+              facts: [
+                ('Problem', _problemWords),
+                ('Medicine', medicine),
+                ('Dose', mlWords(_ml!)),
+                ('No slaughter', _days == 0 ? '0 days' : 'until ${day(_day.plus(_days!))}'),
+                ('Check again', _checkAgain == 0 ? 'No' : day(_today.plus(_checkAgain!))),
+                if (_day != _today) ('Given', day(_day)),
+              ],
+              warnings: warnings,
+              button: warnings.isEmpty ? 'Yes, medicine given' : 'Yes, given anyway',
+              onSave: save,
+            ),
           ));
     if (record != null && mounted) card.onSaved(record, '${card.who} treated');
   }

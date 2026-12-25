@@ -1,4 +1,6 @@
+import 'package:flutter/material.dart' show TextField;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:stockman/farm/attention.dart';
 import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/in_and_out.dart';
 import 'package:stockman/screens/words/event_words.dart';
@@ -87,5 +89,44 @@ void main() {
     expect(find.textContaining('Record the death'), findsNothing);
     expect(find.text('Sold today, to A neighbour'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('birth and sell open their own page, and Undo stands on the page below', (tester) async {
+    final book = await smallFarm(MemoryStore());
+    await openCard(tester, book, '0017');
+    await savePicture(tester, 'animal-jobs-card-all');
+    await tapOn(tester, 'Birth');
+    expect(find.text('Choose heifer or bull'), findsOneWidget);
+    await tapOn(tester, 'Heifer');
+    await tapOn(tester, 'Save heifer calf for 0017');
+    expect(book.farm.cattle, hasLength(5));
+    await tapOn(tester, 'Undo');
+    expect(book.farm.cattle, hasLength(4));
+
+    await tapOn(tester, 'Open');
+    await tapOn(tester, 'Sell');
+    await tapOn(tester, 'Farmer');
+    await tester.enterText(find.byType(TextField).first, 'A neighbour');
+    await tester.pumpAndSettle();
+    await tapOn(tester, 'Sell 0017');
+    await tapOn(tester, 'Yes, sold');
+    expect([for (final one in book.farm.cattle) one.tag], ['17', '18', '204'], reason: 'only 0017 is sold');
+    await tapOn(tester, 'Undo');
+    expect(book.farm.cattle, hasLength(4));
+  });
+
+  testWidgets('no birth for a bull, no sale by a worker, neither for one that is missing', (tester) async {
+    final book = await smallFarm(MemoryStore());
+    await openCard(tester, book, '204');
+    expect(find.text('Birth'), findsNothing);
+    expect(find.text('Sell'), findsOneWidget);
+    await book.markMissing([animal(book, '18').id]);
+    await openCard(tester, book, '18');
+    expect(find.text('Birth'), findsNothing);
+    expect(find.text('Sell'), findsNothing);
+    await becomeWorker(book);
+    await openCard(tester, book, '0017');
+    expect(find.text('Birth'), findsOneWidget);
+    expect(find.text('Sell'), findsNothing);
   });
 }

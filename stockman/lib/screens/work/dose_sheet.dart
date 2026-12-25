@@ -9,6 +9,7 @@ import '../../farm/problems.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../look/ear_tag.dart';
+import '../look/last_look.dart' show quickTapRest;
 import '../look/look.dart';
 import '../look/popup.dart';
 import '../words/animal_words.dart';
@@ -30,10 +31,6 @@ Future<void> openDose(
   title: '${jobResult(job.id)} given to ${tagWords(animal)}?',
   builder: (_) => _DoseSheet(sessionId, animal, job),
 );
-
-/// Nothing can be tapped for this long after a save, and right after this sheet opens. So a second quick
-/// tap never lands on another button.
-const quickTapRest = Duration(milliseconds: 400);
 
 class _DoseSheet extends StatefulWidget {
   const _DoseSheet(this.sessionId, this.animal, this.job);

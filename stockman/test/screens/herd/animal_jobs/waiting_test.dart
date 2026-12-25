@@ -90,7 +90,8 @@ void main() {
     await tapOn(tester, 'Custom');
     expect(isOff(tester, 'Choose the day'), isTrue);
     await tapOn(tester, 'Day');
-    await tapOn(tester, '9');
+    await tester.tap(find.text('9'));
+    await tester.pumpAndSettle();
     await tapOn(tester, 'OK');
     await tapOn(tester, 'Time');
     await tapOn(tester, 'OK');

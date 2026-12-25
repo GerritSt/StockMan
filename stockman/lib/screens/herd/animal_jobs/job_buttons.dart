@@ -8,14 +8,19 @@ import '../../look/ear_tag.dart';
 import '../../look/look.dart';
 
 /// What can be recorded for one animal from its card. [check] has its button at the notice it answers.
-enum AnimalJob { treat, newTag, changeGroup, remind, missing, death, check }
+enum AnimalJob { treat, newTag, changeGroup, remind, birth, sell, missing, death, check }
 
 /// The jobs that have a button for this animal and this person, in their order on the card.
-List<AnimalJob> jobsFor(FarmScope scope, Animal animal) => [
+///
+/// Birth and Sell have a page of their own, so they are left out [inSession], where the popup of the session
+/// stands below the card.
+List<AnimalJob> jobsFor(FarmScope scope, Animal animal, {required bool inSession}) => [
   for (final job in AnimalJob.values)
     if (switch (job) {
       AnimalJob.treat || AnimalJob.newTag || AnimalJob.remind => scope.can(Act.recordWork),
       AnimalJob.missing => scope.can(Act.recordWork) && !animal.isMissing,
+      AnimalJob.birth => !inSession && scope.can(Act.recordWork) && animal.canCalve && !animal.isMissing,
+      AnimalJob.sell => !inSession && scope.can(Act.changeHerd) && !animal.isMissing,
       AnimalJob.changeGroup || AnimalJob.death => scope.can(Act.changeHerd),
       AnimalJob.check => false,
     })
@@ -24,9 +29,10 @@ List<AnimalJob> jobsFor(FarmScope scope, Animal animal) => [
 
 /// The buttons of the card, three beside each other.
 class JobButtons extends StatelessWidget {
-  const JobButtons(this.animal, {super.key, required this.onPicked});
+  const JobButtons(this.animal, {super.key, required this.inSession, required this.onPicked});
 
   final Animal animal;
+  final bool inSession;
   final ValueChanged<AnimalJob> onPicked;
 
   @override
@@ -38,7 +44,7 @@ class JobButtons extends StatelessWidget {
     child: BoxGrid(
       inRow: 3,
       children: [
-        for (final job in jobsFor(FarmScope.of(context), animal))
+        for (final job in jobsFor(FarmScope.of(context), animal, inSession: inSession))
           OutlinedButton(
             onPressed: () => onPicked(job),
             style: OutlinedButton.styleFrom(
@@ -67,6 +73,8 @@ class JobButtons extends StatelessWidget {
     AnimalJob.treat => const Icon(Icons.medical_services_outlined),
     AnimalJob.changeGroup => const Icon(Icons.swap_horiz),
     AnimalJob.remind => const Icon(Icons.flag_outlined),
+    AnimalJob.birth => const Icon(Icons.add_circle_outline),
+    AnimalJob.sell => const Icon(Icons.sell_outlined),
     AnimalJob.missing => const Icon(Icons.help_outline),
     AnimalJob.death => const Icon(Icons.remove_circle_outline),
     AnimalJob.check => const Icon(Icons.check),
@@ -79,6 +87,8 @@ String jobButtonWords(AnimalJob job, Animal animal) => switch (job) {
   AnimalJob.newTag => animal.tag.isEmpty ? 'First tag' : 'New tag',
   AnimalJob.changeGroup => animal.group == null ? 'Put in a group' : 'Change group',
   AnimalJob.remind => 'Remind me',
+  AnimalJob.birth => 'Birth',
+  AnimalJob.sell => 'Sell',
   AnimalJob.missing => 'Missing',
   AnimalJob.death => 'Death',
   AnimalJob.check => 'Check',

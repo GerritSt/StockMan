@@ -80,6 +80,8 @@ class CheckAgainLine extends StatelessWidget {
     'Check again',
     child: Choices<int>(
       const {1: '1 day', 3: '3 days', 7: '7 days', 0: 'No'},
+      // Large letters need more room.
+      inRow: MediaQuery.textScalerOf(context).scale(10) >= 12.5 ? 2 : 4,
       picked: picked,
       onPicked: onPicked,
     ),

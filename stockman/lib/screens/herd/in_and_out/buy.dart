@@ -11,6 +11,7 @@ import '../../farm_scope.dart';
 import '../../look/choices.dart';
 import '../../look/ear_tag.dart';
 import '../../look/form_rows.dart';
+import '../../look/last_look.dart';
 import '../../look/look.dart';
 import '../../look/popup.dart';
 import '../../look/undo_bar.dart';
@@ -23,8 +24,8 @@ import '../../words/question_words.dart';
 import '../animal_details.dart';
 import '../typed_tag.dart';
 import 'form_page.dart';
-import 'last_look.dart';
 import 'price.dart';
+import 'tags_in_sheet.dart';
 
 /// Adds cattle that were bought, all from one seller.
 Future<void> openBuy(BuildContext context) {
@@ -98,15 +99,14 @@ class _BuyPageState extends State<_BuyPage> {
     final group = FarmScope.of(context).farm.group(_group ?? '');
     final into = group == null ? '' : ' to ${groupTitle(group.name)}';
     final who = _bought.length == 1 ? _bought.single.tag : cattleWords(_bought.length);
-    late final Record record;
-    final saved = await showSheet<bool>(
+    final record = await showSheet<Record>(
       context,
       title: 'Add ${cattleWords(_bought.length)}?',
       builder: (sheet) => LastLook(
-        tags: [for (final one in _bought) (one.tag, one.details.colour)],
+        top: TagsInSheet([for (final one in _bought) (one.tag, one.details.colour)]),
         facts: _facts(FarmScope.of(sheet)),
         button: 'Yes, add ${_bought.length == 1 ? who : 'them'}',
-        onSave: () async => record = await book.buyCattle(
+        onSave: () => book.buyCattle(
           [for (final one in _bought) one.details.withTag(one.tag, group: group?.id)],
           from: _from.text,
           cents: centsOf(_price.text),
@@ -114,7 +114,7 @@ class _BuyPageState extends State<_BuyPage> {
         ),
       ),
     );
-    if (saved != true || !mounted) return;
+    if (record == null || !mounted) return;
     showUndo(messenger, '$who added$into', () => book.undo(record));
     Navigator.of(context).pop();
   }
