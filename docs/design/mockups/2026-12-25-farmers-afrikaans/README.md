@@ -3,12 +3,12 @@ title: "Farmers' Afrikaans: the words, and three screens"
 summary: A page where Gerrit, Ignus and other farmers choose or type the words for the app, with three screens in Afrikaans beside the English.
 status: draft
 share: false
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Farmers' Afrikaans: the words, and three screens
 
-**Waiting for Gerrit since 25 December 2026.** Part of [the plan](../../../plans/afrikaans.md). Open [index.html](index.html) in a browser. All cattle, people and medicine are made up. It approves no building.
+**The app is in Afrikaans since 26 December 2026, with these words.** The page stays open for corrections. Part of [the plan](../../../plans/afrikaans.md). Open [index.html](index.html) in a browser. All cattle, people and medicine are made up.
 
 This is no round of three designs. The screens look as they do today and only the words change.
 
@@ -36,4 +36,6 @@ The words are in [src/words.py](src/words.py). In `src/`, run `python3 build.py`
 
 ## Result
 
-Nothing yet. Save each answer here in the farmer's own words, with the area and never the name.
+- **Gerrit, 25 December 2026:** the herd is **trop**, and Group 1 is **Groep 1**. Both are in the app. Nothing answered yet on the other words or the 8 sentences.
+
+Save each answer here in the farmer's own words, with the area and never the name.

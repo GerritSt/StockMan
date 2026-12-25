@@ -1,14 +1,27 @@
 ---
 title: StockMan in farmers' own Afrikaans
 summary: How the app gets a second language in the words farmers use, how those words keep improving, and in which order it is built.
-status: draft
+status: living
 share: true
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # StockMan in farmers' own Afrikaans
 
-**A plan for Gerrit to agree to. Nothing is built.** He asked on 25 December 2026: "something that will build trust with farmers is if the app is in their home language Afrikaans, and such Afrikaans that contains their dialect, words they us that is not necessarily correct when translating from English. Some of these farmers really don't like English never mind understanding it."
+**Built on 26 December 2026, on [feature/ignus-version](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/docs/build-log/afrikaans.md).** Gerrit said on 25 December: "add afrikaans language using the most reasonable dialect while keeping a way for us to easily adjust words", and wanted it in the copy of 26 December. What was built differs from this plan in four places, see below. He first asked on 25 December 2026: "something that will build trust with farmers is if the app is in their home language Afrikaans, and such Afrikaans that contains their dialect, words they us that is not necessarily correct when translating from English. Some of these farmers really don't like English never mind understanding it."
+
+## What was built otherwise
+
+| The plan | What was built, and why |
+| --- | --- |
+| After 4 January | In the copy of 26 December, because Gerrit asked for it. The first page asks the language, so the test of 2 January can still be done in English. |
+| Every text gets a new name, and a small function when something is inside | The English sentence stays in the code and the Afrikaans stands beside it in a list. The code still reads like the screen, and the tests of the English stayed as they were. A test names a text without Afrikaans. |
+| New fixed names for the ready answers in records | The English word is the fixed name, and each phone shows it in its own language. Older records need no change. |
+| Ons sê dit anders opens a list of words | It is a fourth choice in Send feedback, where the farmer types the word. A list can come later. |
+
+**The texts on doses, bottles and days without slaughter are still in English.** Their Afrikaans is written. Gerrit checks it first.
+
+**Words Gerrit chose so far:** trop for the herd, and groep for a group.
 
 ## The short answer
 
@@ -111,7 +124,6 @@ Building stops on the evening of 1 January, the words are not settled, and a hal
 
 ## To decide
 
-- Gerrit: is this the way, with one farmers' Afrikaans and plain Dart?
-- Gerrit: may the English say "up to and including 7 Jan" as well?
-- Ignus: the words marked as unsure, first of all trop or groep, os or tollie, and ma or moer.
-- Who checks the medicine texts beside Gerrit?
+- Gerrit: is the Afrikaans of the medicine texts right? The eight main sentences stand on the [word page](../design/mockups/2026-12-25-farmers-afrikaans/README.md).
+- Ignus: the words marked as unsure, first of all os or tollie, ma or moer, and plaatjie or oormerk.
+- Who reads the medicine texts with a bottle in hand, beside Gerrit?
