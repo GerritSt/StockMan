@@ -8,7 +8,7 @@ updated: 2026-12-25
 
 # Design round 30: how the camera opens
 
-**Waiting for Gerrit's pick.** Open [index.html](index.html) in a browser. Design only. It does not approve building.
+**Gerrit picked Full screen, reached from the top** ([result](#result)). Open [index.html](index.html) in a browser. Design only. It does not approve building.
 
 **Why.** In [round 29](../2026-12-25-show-stockman/README.md#result) Gerrit didn't approve how the camera opens: "the first time you open it vs the next times should probably be different", and it should be reached "from all over the app, but it should not take to much extra visual space". He didn't say what was wrong with the look, so these three differ from it and from each other.
 
@@ -42,6 +42,18 @@ updated: 2026-12-25
 ## Broken on purpose
 
 Full screen breaks "words on actions, not only icons" after the first time.
+
+## Result
+
+**Reviewed by Gerrit on 25 December 2026.** **Full screen,** for farmers and as his own favourite. The bar with the corner sign: **No.** Keeping photos that can't be read: **Yes.**
+
+> I think the button should be at the top, it should have some alternate effects on the icon to show it is not for regular photos such as maybe a twinkle or start around the camera. Then also we can refine the photos and the help page for this, currently the photos and message is a bit to much AI generated.
+>
+> Then I think the contextual meaning inside of these photos ultimately decides that action that should be taken. We need some system that can easily adjust for dynamic information that could be presented through the photo. Meta data of the photo is also very important. What kind of photos could present itself and how will we handle them
+
+**What follows.** The place at the top replaces the bar of round 29. The sign, the photos, the words and what a photo leads to go into [round 31](../2026-12-25-what-a-photo-says/README.md) and the [plan for the kinds of photos](../../../plans/stages/3-beta/photo-kinds.md).
+
+**Tried.** He opened all three, took a photo and saved it in Full screen, and opened it there a second time.
 
 ## Checked
 

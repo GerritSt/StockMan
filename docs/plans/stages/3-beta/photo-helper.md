@@ -1,6 +1,6 @@
 ---
 title: Stage 3 · The photo helper
-summary: One camera that reads a medicine label or a page with weights and keeps other photos, what the farmer checks, and what still waits for the trial.
+summary: One camera at the top of every page that reads a photo and keeps the rest, what the farmer checks, and what still waits for the trial.
 status: draft
 share: false
 updated: 2026-12-25
@@ -8,7 +8,7 @@ updated: 2026-12-25
 
 # The photo helper
 
-**Nothing is built.** On 25 December 2026 Gerrit wrote: "lets get designing on a in app foto helper". The same day he picked how the farmer checks a photo: [Beside](../../../design/mockups/2026-12-25-photo-helper/README.md#result), with the photo above the form. He also picked the name [Show StockMan](../../../design/mockups/2026-12-25-show-stockman/README.md#result), and for farmers a place in the bar at the bottom. **How the camera opens and how the other pages reach it are open** and wait for his pick in [round 30](../../../design/mockups/2026-12-25-camera-opens/README.md).
+**Nothing is built.** On 25 December 2026 Gerrit wrote: "lets get designing on a in app foto helper". The same day he picked how the farmer checks a photo: [Beside](../../../design/mockups/2026-12-25-photo-helper/README.md#result), with the photo above the form. He also picked the name [Show StockMan](../../../design/mockups/2026-12-25-show-stockman/README.md#result), a place [at the top of every page](../../../design/mockups/2026-12-25-camera-opens/README.md#result), a camera on the full screen, and that photos it can't read are kept too. **Its sign, the words of the help page and how one photo leads to several records** wait for him in [round 31](../../../design/mockups/2026-12-25-what-a-photo-says/README.md). The [plan for the kinds of photos](photo-kinds.md) says what can turn up.
 
 **One camera for anything the farmer can see.** He takes a photo of a medicine label or a page with weights. StockMan fills in the record, and the farmer checks it before anything is saved.
 
@@ -19,24 +19,24 @@ updated: 2026-12-25
 - The camera "should somehow show to the farmer that he can use this photo function for anything visual, any help he needs that he can see", and activities should remind him of it: "for example be used for vaccine products or weighing or importing old notes"
 - A chat helper in the same place, and a photo straight to a vet, come in the future
 
-The [research](../../../research/photo-help.md#gerrits-direction) has his full words. **Everything below is Claude's suggestion.** He picked Beside, the name and the bar. Nothing more is decided.
+The [research](../../../research/photo-help.md#gerrits-direction) has his full words. **Everything below is Claude's suggestion.** He picked Beside, the name, the place at the top, the full screen and keeping other photos. Nothing more is decided.
 
 ## What the farmer does
 
-1. **Tap Show StockMan** in the bar at the bottom, or the camera sign in the corner of another page. The first time it shows what it is good for, and after that it goes to the camera at once. A photo that is already on the phone, such as one from WhatsApp, works too.
-2. **See what the app thinks it is.** "This looks like a medicine label." One tap changes that.
+1. **Tap the camera** at the top of any page. The first time it says what it is good for, and after that it opens at once. A photo that is already on the phone, such as one from WhatsApp, works too.
+2. **See what it found.** One photo can hold several things. Each has its own line that says where it goes, and can be left out.
 3. **Check it.** The photo stands on top, and below it the same form as when the farmer types. The photo moves to the line that he taps.
 4. **Save.** The button says what it saves, such as Save 38 weights. The whole photo can be taken back.
 
 **Reminders inside activities** stand where the typing starts: a new bottle, Add a product under Medicine, weighing, and old weights under Add cattle.
 
-**Anything else can be kept,** with an animal, a camp or the farm and in his own words, and sent on to his vet. This is a suggestion that needs no AI, and he has not answered it yet. The camera never says what is wrong with an animal.
+**Anything else can be kept,** with an animal, a camp or the farm and in his own words, and sent on to his vet. He said yes to this on 25 December. It needs no AI. The camera never says what is wrong with an animal.
 
 ## The choices
 
 | Choice | Suggested | Why |
 | --- | --- | --- |
-| **Name and place** | **Picked:** Show StockMan, in the bar at the bottom of the main pages. Suggested for every other page: one small sign in the corner at the top | He wants it "from all over the app", without "to much extra visual space". A sign in the header that is there takes no extra room. |
+| **Name and place** | **Picked:** Show StockMan, a camera at the top of every page | He wants it "from all over the app", without "to much extra visual space". |
 | **First photos** | A medicine label, and a page with weights of cattle that are in the herd | Every new bottle asks for its batch and expiry again. With weights the app knows the tags and the earlier weights, so it can catch mistakes. |
 | **Who may use it** | Farmer and foreman | The farmer says yes to sending photos, once for the farm. |
 | **Days no slaughter** | The farmer always types them | A wrong number can send meat with medicine in it to slaughter. When the photo says something else, the app asks to look again. |
@@ -46,7 +46,7 @@ The [research](../../../research/photo-help.md#gerrits-direction) has his full w
 | What happens | What the farmer sees |
 | --- | --- |
 | **A value can't be read** | Its place stays empty. The app never guesses. |
-| **The app doesn't know what the photo is** | "What is this?" with Medicine label, Page with weights and Something else. Something else is not read. Round 29 suggests that it can be kept. |
+| **The app doesn't know what the photo is** | "What is this?" with Medicine label, Page with weights and Something else. Something else is not read, and he can keep it. |
 | **A tag that isn't in the herd or stands twice, or an odd weight** | The same questions as with a list from Excel. The rest can be saved, and the questions wait under Needs attention. |
 | **A wrong number that looks right** | The real danger, because nothing marks it. The farmer reads down the page beside the photo. The photo stays with the record, and all of it can be taken back later. |
 | **No signal** | The photo waits under Needs attention. It is read when there is signal, and then waits there to be checked. Typing always works. |
@@ -89,11 +89,11 @@ He picked the first, for farmers and as his own favourite:
 | Step | When |
 | --- | --- |
 | How to check | [Beside](../../../design/mockups/2026-12-25-photo-helper/README.md#result), picked on 25 December |
-| Name and place | [Show StockMan, in the bar](../../../design/mockups/2026-12-25-show-stockman/README.md#result), picked on 25 December |
-| How it opens, and the sign on other pages | [Drawn on 25 December](../../../design/mockups/2026-12-25-camera-opens/README.md), waiting for his pick |
+| Name, place and opening | [Show StockMan, at the top, full screen](../../../design/mockups/2026-12-25-camera-opens/README.md#result), picked on 25 December |
+| The sign, the help page, and several things on one photo | [Drawn on 25 December](../../../design/mockups/2026-12-25-what-a-photo-says/README.md), waiting for his answers |
 | The trial | Before 4 January, if Gerrit wants to run it |
 | Look at three bottles and one written page with Ignus | 4 January |
-| Build and test, estimated at 3 hours for the label with its server part and 2 hours for the page. Reminders and keeping other photos add about 2 hours | After 4 January, on Gerrit's "Build it" |
+| Build and test, estimated at [9 hours for the first photos](photo-kinds.md#when) | After 4 January, on Gerrit's "Build it" |
 
 **It stays out of Ignus's version.** It needs a server part and a message about privacy, and nobody knows yet how well it reads. If the trial passes, a label could be ready to try on Gerrit's own phone in the week of 11 January. That is an estimate and not a promise. A paid account for the app is a separate yes.
 

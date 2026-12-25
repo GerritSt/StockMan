@@ -71,7 +71,7 @@ All stages are proposals.
 
 ## How it works for the farmer
 
-The [plan for the photo helper](../plans/stages/3-beta/photo-helper.md) works this out further.
+The [plan for the photo helper](../plans/stages/3-beta/photo-helper.md) works this out further, and [what a photo can lead to](../plans/stages/3-beta/photo-kinds.md) lists the kinds of photos and what their own data is good for.
 
 1. **Take the photo** in the one place for photos, or where the job is, such as at a product. The app says what it thinks the photo is.
 2. **Say yes to sending it,** once, before the farm's first photo. The app only knows the kind after a photo was sent, so it can't ask for each kind.

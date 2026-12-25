@@ -42,7 +42,8 @@ For a new screen or flow Gerrit tries working versions with the same features an
 | [25 December 2026, round 27](2026-12-25-old-weights/README.md) | Three ways to bring old weights in with the cattle list | The farmer's own sheet, because “familiarity is best and easy to understand” |
 | [25 December 2026, round 28](2026-12-25-photo-helper/README.md) | Three ways to check what the app read from a photo, for a page with weights and a medicine label | Beside: the photo on top, and the form that exists below it. The button needs another name and place, see round 29 |
 | [25 December 2026, round 29](2026-12-25-show-stockman/README.md) | Three places for the camera, three names for it, and reminders inside activities | In the bar for farmers, At the top as his own favourite, and the name Show StockMan. The way it opens was not approved, see round 30 |
-| [25 December 2026, round 30](2026-12-25-camera-opens/README.md) | Three ways for the camera to open, the first time and after that, and one small way to reach it from every page | Waiting for his pick |
+| [25 December 2026, round 30](2026-12-25-camera-opens/README.md) | Three ways for the camera to open, the first time and after that, and one small way to reach it from every page | Full screen, and the button at the top instead of in the bar. Other photos are kept too |
+| [25 December 2026, round 31](2026-12-25-what-a-photo-says/README.md) | Three signs for the camera, a new help page, and one photo that says several things | Waiting for his answers |
 
 ## Save a design and its feedback
 

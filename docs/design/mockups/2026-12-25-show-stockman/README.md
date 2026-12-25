@@ -8,7 +8,7 @@ updated: 2026-12-25
 
 # Design round 29: the camera's name and place
 
-**The name is Show StockMan, and the place for farmers is the bar** ([result](#result)). Open [index.html](index.html) in a browser. Design only. It does not approve building.
+**The name is Show StockMan** ([result](#result)). The place was the bar for farmers, and he changed it to the top in [round 30](../2026-12-25-camera-opens/README.md#result). Open [index.html](index.html) in a browser. Design only. It does not approve building.
 
 **Why.** After [round 28](../2026-12-25-photo-helper/README.md#result) Gerrit said about Take a photo: "This should somehow show to the farmer that he can use this photo function for anything visual, any help he needs that he can see." He also wants reminders inside activities, "for example be used for vaccine products or weighing or importing old notes".
 
