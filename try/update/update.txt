@@ -1,4 +1,4 @@
 ok  before-update
 ok  install over it  Performing Streamed Install
 Success
-STOPPED  after-update  "Find a tag number" is not there. There is: ['Herd', '100 cattle', 'Tag, low to high, tap to sort', 'Kind, tap to sort', 'Group, tap to sort', 'Weight, tap to sort', '0063, blue tag\nCow\nBonsmara\nGroup 3\nCamp\nRiver\n431\n13 Nov', '0101, blue tag\nCow\nBonsmara\nGroup 4\nCamp\nHill\n410\n13 Nov', '0102, yellow tag\nCow\nAngus\nGroup 4\nCamp\nHill\n417\n13 Nov', '0103, green tag\nCow\nNguni\nGroup 4\nCamp\nHill\n424\n13 Nov', '0104, blue tag\nCow\nBonsmara\nGroup 4\nCamp\nHill\n431\n13 Nov', '0105, yellow tag\nCow\nAngus\nGroup 4\nCamp\nHill\n438\n13 Nov', '0106, green tag\nCow\nNguni\nGroup 4\nCamp\nHill\n445\n13 Nov', '0107, blue tag\nCow\nBonsmara\nGroup 4\nCamp\nHill\n452\n13 Nov', '0108, yellow tag\nCow\nAngus\nGroup 4\nCamp\nHill\n459\n13 Nov', 'Farm', '3\nWork', 'Herd']
+ok  after-update
