@@ -10,12 +10,13 @@ updated: 2026-12-25
 
 The checks F1 to F15 in the [release record](../../release.json) decide whether Ignus gets this version on 4 January. **Every one has to pass on the same file.**
 
-**Take `mvp.7`.** It has all seventeen common jobs, sign-in with Google, loading a list from Excel and the visit of the vet. The common jobs get five more checks, F16 to F20, which are steps 25 to 36 below. The two newest parts are steps 37 to 40. [All its automatic tests pass](../../../releases/v1.0.0-mvp.7.md). Only a phone can show Google's real page, so step 2 matters.
+**On 2 January, take the copy that is made on the evening of 1 January.** This page then names it. **Until then `mvp.8` is there to try,** with everything of 25 December: all fifty steps below fit it. It has all seventeen common jobs, sign-in with Google, loading a list from Excel, the visit of the vet and the simple features. The common jobs get five more checks, F16 to F20, which are steps 25 to 36 below. The newer parts are steps 37 to 50. [All its automatic tests pass](../../../releases/v1.0.0-mvp.8.md). Only a phone can show a real sign-in with Google, so step 2 matters.
 
-**Two older files stay ready.**
+**Three older files stay ready.**
 
 | When this fails on the phones | Use |
 | --- | --- |
+| Only one of the simple features, steps 41 to 50 | `mvp.7`, the same app without those |
 | Only the Excel list or the visit of the vet, steps 37 to 40 | `mvp.6`, the same app without those two |
 | One of the other fifteen jobs, steps 25 to 36 | `mvp.2`, which only weighs and vaccinates |
 
@@ -88,7 +89,7 @@ Not for `mvp.2`. **Do steps 25 to 35 on phone A straight after step 3,** before 
 
 ## An Excel list and the vet
 
-Only for `mvp.7`. **Do steps 37 to 39 on phone A straight after step 35,** still on the sample farm. Do step 40 after step 36. First download the [list with invented cattle](https://github.com/GerritSt/StockMan/raw/development/docs/plans/stages/2-field-mvp/cattle-list-for-2-january.xlsx) on phone A. It has ten rows, with some mistakes in it on purpose.
+For `mvp.7` and later. **Do steps 37 to 39 on phone A straight after step 35,** still on the sample farm. Do step 40 after step 36. First download the [list with invented cattle](https://github.com/GerritSt/StockMan/raw/development/docs/plans/stages/2-field-mvp/cattle-list-for-2-january.xlsx) on phone A. It has ten rows, with some mistakes in it on purpose.
 
 | | Do this | This must happen |
 | --- | --- | --- |
@@ -99,7 +100,7 @@ Only for `mvp.7`. **Do steps 37 to 39 on phone A straight after step 35,** still
 
 ## The simple features
 
-Only for the copy that is made on the evening of 1 January, because `mvp.7` doesn't have them. A computer walks steps 41 to 46 in every test of the app, and has a test for each thing in 48 to 50.
+For `mvp.8` and later. A computer walks steps 41 to 46 in every test of the app, and has a test for each thing in 48 to 50.
 
 **Do steps 41 to 45 on phone A straight after step 39,** before anything else changes the sample farm. Do steps 48 to 50 on phone A straight after step 45. Do steps 46 and 47 on phone B after step 23.
 

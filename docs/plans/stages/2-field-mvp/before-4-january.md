@@ -8,25 +8,31 @@ updated: 2026-12-25
 
 # What Gerrit does before 4 January
 
-**The app is built, with [all seventeen common jobs](../../../build-log/all-jobs-day.md).** The copy to use is `mvp.7`. It also [loads a cattle list from Excel](../../../build-log/load-excel-list.md) and has the [visit of the vet](../../../build-log/vet-visit.md), which you asked for on 25 December. [All its automatic tests pass](../../../releases/v1.0.0-mvp.7.md). Two older copies stay ready, and [no computer test found a failure](../../../build-log/test-mvp-1.md) in them. `mvp.6` is the same app without those two parts. `mvp.2` only weighs and vaccinates. What the app can do is in the [build log](../../../build-log/README.md). These steps are left for you, because they need your accounts, your key or your phones.
+**The app is built, with [all seventeen common jobs](../../../build-log/all-jobs-day.md).** The copy to try now is `mvp.8`. It has everything of 25 December: [lists from Excel](../../../build-log/load-excel-list.md), the [visit of the vet](../../../build-log/vet-visit.md) and the [simple features](simple-features.md). [All its automatic tests pass](../../../releases/v1.0.0-mvp.8.md). The copy for 2 January is made on the evening of 1 January. Three older copies stay ready. `mvp.7` is the same app without the simple features, and `mvp.6` also without the Excel list and the vet. `mvp.2` only weighs and vaccinates. What the app can do is in the [build log](../../../build-log/README.md). These steps are left for you, because they need your accounts, your key or your phones.
 
 ## Before 2 January, on your laptop
 
 | | Step | Why |
 | --- | --- | --- |
 | 1 | **Done on 25 December: the [online service](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/supabase/README.md#put-it-online) is online.** Email and password are switched on. No phone has used it yet. | Without it nobody can make an account, so nobody gets into the app. |
-| 2 | **[Make the signing key](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/docs/development/signing-key.md)** and keep it in two places. | A phone only takes an update with the same key. If the key is lost, every tester has to remove the app and loses their records. |
-| 3 | **[Give GitHub the four secrets](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/docs/development/signing-key.md#4-give-it-to-github)** from steps 1 and 2. | Then GitHub can make the file for the phones. |
+| 2 | **Done on 25 December: the [signing key](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/docs/development/signing-key.md) is made.** Keep a second copy of it before real cattle go in. | A phone only takes an update with the same key. If the key is lost, every tester has to remove the app and loses their records. |
+| 3 | **Done on 25 December: GitHub has the [four secrets](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/docs/development/signing-key.md#4-give-it-to-github)** and makes the signed files by itself. | So every new copy gets a file without any step from you. |
 
 **Done on 25 December: [sign in with Google](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/supabase/README.md#let-people-sign-in-with-google) is switched on.** The way from StockMan to Google's page was tried in a browser on a computer. Nobody has chosen an account yet, so step 2 of the [test](test-on-2-january.md) is the first real sign-in. It needs no new file. If it fails, email and password work.
 
 Never paste a key, a password or the settings file in a chat.
 
-**Your phone has an older StockMan Demo.** It was signed with another key, so it has to be removed once, and its records go with it. Do that just before you install the new file.
+## Try `mvp.8` on your own phone
 
-**The fixed copy is already there.** So after setting the secrets, open [the run of `mvp.7` on GitHub](https://github.com/GerritSt/StockMan/actions/runs/51756025044) and choose **Re-run all jobs**. Only if an older copy is needed, do the same with [the run of `mvp.6`](https://github.com/GerritSt/StockMan/actions/runs/51742954262) or [the run of `mvp.2`](https://github.com/GerritSt/StockMan/actions/runs/51668447459).
+This is optional, and the sooner the better: what you find now can still be repaired before 2 January.
 
-**A later copy may replace `mvp.7`,** when some of the [simple features](simple-features.md) come in before 2 January. This page then names it. Your key and secrets stay the same, and GitHub makes that file by itself.
+1. On the laptop, open [the run of `mvp.8`](https://github.com/GerritSt/StockMan/actions/runs/51834506822), signed in to GitHub. Under **Artifacts**, download **StockMan-Demo** and extract the zip.
+2. **Remove the old StockMan Demo from the phone. Its records go with it,** because it was signed with another key. Write down or export first what you want to keep. This is needed only once.
+3. Send the `.apk` file to yourself, for example on WhatsApp, and tap it on the phone. Allow the install when Android asks.
+
+**From now on, install each new file over the old one** and don't remove the app. Then the records stay.
+
+Older copies have their own runs: [`mvp.7`](https://github.com/GerritSt/StockMan/actions/runs/51756025044), [`mvp.6`](https://github.com/GerritSt/StockMan/actions/runs/51742954262) and [`mvp.2`](https://github.com/GerritSt/StockMan/actions/runs/51668447459). A phone refuses to go back to an older file. Then use **Re-run all jobs** on that run, which gives the file a higher number.
 
 ## On 2 January, with two Android phones
 
