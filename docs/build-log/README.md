@@ -48,9 +48,12 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | Task | What you get | Finished |
 | --- | --- | --- |
 | [Add cattle by tag, and sort them](add-by-tag.md) | Type tag after tag and each one is an animal at once, with the breed in eight parts. Cattle without a group can be typed or ticked into one. | 2026-12-24 |
+| [Other jobs on the card of an animal](animal-jobs.md) | Open an animal anywhere and record a treatment, a new tag, missing, a death or a reminder. Each can be undone. | 2026-12-25 |
 | [The app for Ignus](app-for-ignus.md) | All pieces are together. A test does a whole small day in the app, on one phone and on two, and opens every page. | 2026-12-24 |
+| [A birth, buying cattle and selling cattle](cattle-in-out-pages.md) | Three pages with which cattle join and leave the herd. Each can be undone, and an abattoir asks about the slaughter date. | 2026-12-25 |
 | [Clear out the old app](clear-old-app.md) | The old app is gone from the project. Its safe way of saving and its Excel writer stay. | 2026-12-24 |
 | [Skip, correct and finish a session](correct-and-finish.md) | Skip a job, change a weight, take back a dose, finish with one reason for what is left, or throw a session away. | 2026-12-24 |
+| [Dip, count and what needs attention](dip-count-attention.md) | You can dip and count whole groups, start other jobs from the Work page, and see in one list what is waiting. | 2026-12-25 |
 | [Checks and report](farm-answers.md) | The app notices an odd weight or dose, sees when two phones disagree, and sums up a session once for Excel, Word and print. | 2026-12-24 |
 | [Farm record](farm-record.md) | Cattle, groups, camps, bottles, people and sessions are kept in one list on the phone, with a sample farm of 100 cattle. | 2026-12-24 |
 | [Farm service](farm-service.md) | The online part of a shared farm. It passes records between phones, only for the people on that farm. | 2026-12-24 |
@@ -60,14 +63,16 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | [Rename a group and move it to another camp](groups-and-camps.md) | A group has its own page. You can make a group, rename it, put cattle in it and move the whole group to another camp. | 2026-12-24 |
 | [Find any animal and see its history](herd-and-animal.md) | The herd is one list you can sort, search and filter. A tap on an animal opens its card with everything that happened to it. | 2026-12-24 |
 | [Look and three pages](look-and-pages.md) | The app now looks like the design you approved, with a Farm, a Work and a Herd page. Every later screen is made from the same parts. | 2026-12-24 |
+| [The farm remembers the other common jobs](other-jobs-record.md) | The other fifteen jobs can be saved, undone and told back. The pages for them come next. | 2026-12-24 |
 | [Medicine and feedback in the profile](profile-extras.md) | The profile shows the medicine you used before and lets you send feedback from your phone. | 2026-12-24 |
 | [Profiles and joining](profiles-and-joining.md) | The farmer invites someone with a code, and farmer, foreman and worker each see the pages for their work. | 2026-12-24 |
 | [Send the code, and ask what you think](send-code.md) | An invite code goes straight to WhatsApp or email, and the sample farm asks for feedback once the three small jobs are done. | 2026-12-24 |
-| [The test by computer](test-mvp-1.md) | Someone who built none of the app tried it on a fixed copy and found no failure. Your walk with two phones comes next. | 2026-12-24 |
 | [Excel, Word and print](session-files.md) | One session comes out as an Excel file, a Word file or a printed A4 page, and all three say the same. | 2026-12-24 |
+| [Seven jobs in one session](session-jobs.md) | Ear tags, condition, pregnancy, inspect and deworm stand beside weigh and vaccinate, with one Save. | 2026-12-25 |
 | [Share between phones](share-between-phones.md) | Two phones on one farm send each other what was recorded, also after hours without signal. | 2026-12-24 |
 | [Account and start](sign-in-and-people.md) | Someone makes an account once, picks the sample farm or their own, and after that the app opens without signal. | 2026-12-24 |
 | [The whole app on a very small phone](small-phones.md) | Every step on a narrow phone with large letters, from the first tag to the Excel file. Seven faults were repaired. | 2026-12-24 |
 | [Take over a session](take-over.md) | See how far someone else is with a session, and take it over. Never two people recording in one session. | 2026-12-24 |
+| [The test by computer](test-mvp-1.md) | Someone who built none of the app tried it on a fixed copy and found no failure. The phones come on 2 January. | 2026-12-24 |
 | [When two phones disagree](two-phones-one-herd.md) | See what others did while you had no signal. When you both changed the same thing, the app asks one plain question. | 2026-12-24 |
 | [The Work page](work-page.md) | Work shows everything that was done, with who and when, and a worker has a Work page of their own. | 2026-12-24 |

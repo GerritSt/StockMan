@@ -144,6 +144,8 @@ int saved(MemoryStore store, String job) =>
 /// Goes on with the open session. A farmer reads how far it is on the button, a worker above it.
 Future<void> openTable(WidgetTester tester, {int done = 0}) async {
   expect(find.textContaining('$done of 5 done'), findsOneWidget);
+  await tester.ensureVisible(find.textContaining('Continue'));
+  await tester.pumpAndSettle();
   await tester.tap(find.textContaining('Continue'));
   await tester.pumpAndSettle();
 }

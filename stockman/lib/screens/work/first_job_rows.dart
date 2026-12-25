@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../farm/cattle.dart';
 import '../../farm/farm.dart';
 import '../../farm/first_jobs.dart';
 import '../../farm/jobs/vaccinate.dart';
@@ -11,41 +12,37 @@ import '../herd/herd_page.dart';
 import '../look/look.dart';
 import '../words/group_words.dart';
 import '../people/feedback.dart';
-import 'count_waiting.dart';
 import 'new_session.dart';
 import 'session_page.dart';
 
-/// The small jobs on the sample farm that are still to do, for Needs attention.
-class FirstJobRows extends StatelessWidget {
-  const FirstJobRows({super.key});
+/// The small jobs that are still to do on the sample farm.
+List<FirstJob> firstJobsOf(FarmScope scope) => firstJobs(
+  scope.farm,
+  found: scope.seen.value.any((animal) => scope.farm.animal(animal)?.tag == '0017'),
+  person: scope.book.me.person,
+);
+
+/// One of them, for Needs attention.
+class FirstJobRow extends StatelessWidget {
+  const FirstJobRow(this.job, {super.key});
+
+  final FirstJob job;
 
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder(
-    valueListenable: FarmScope.of(context).seen,
-    builder: (context, _, _) => Column(
-      children: [
-        for (final job in firstJobsOf(FarmScope.of(context)))
-          switch (job) {
-            FirstJob.find0017 => _Row('Find 0017', 'There is also a 17', onTap: () => openFindTag(context)),
-            FirstJob.weighAndVaccinate => _Row(
-              'Weigh and vaccinate ${_group(FarmScope.of(context).farm)}',
-              'Type any weights',
-              onTap: () => _weighAndVaccinate(context),
-            ),
-            FirstJob.correctAndFinish => _Row(
-              'Correct one weight and finish',
-              'In the same session',
-              onTap: () => _weighAndVaccinate(context),
-            ),
-            FirstJob.tellUs => _Row(
-              'Tell us what you think',
-              'You tried all three',
-              onTap: () => _tellUs(context),
-            ),
-          },
-      ],
+  Widget build(BuildContext context) => switch (job) {
+    FirstJob.find0017 => _Row('Find 0017', 'There is also a 17', onTap: () => openFindTag(context)),
+    FirstJob.weighAndVaccinate => _Row(
+      'Weigh and vaccinate ${_group(FarmScope.of(context).farm)}',
+      'Type any weights',
+      onTap: () => _weighAndVaccinate(context),
     ),
-  );
+    FirstJob.correctAndFinish => _Row(
+      'Correct one weight and finish',
+      'In the same session',
+      onTap: () => _weighAndVaccinate(context),
+    ),
+    FirstJob.tellUs => _Row('Tell us what you think', 'You tried all three', onTap: () => _tellUs(context)),
+  };
 
   /// The row goes as soon as the question is open. Feedback can always be sent from the profile.
   Future<void> _tellUs(BuildContext context) async {

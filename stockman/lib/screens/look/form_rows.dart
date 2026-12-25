@@ -32,7 +32,7 @@ class FormLine extends StatelessWidget {
           ),
       ],
     );
-    final large = MediaQuery.textScalerOf(context).scale(10) > 13;
+    final large = MediaQuery.textScalerOf(context).scale(10) >= 13;
     return Container(
       constraints: const BoxConstraints(minHeight: 60),
       decoration: const BoxDecoration(
@@ -51,13 +51,14 @@ class FormLine extends StatelessWidget {
   }
 }
 
-/// A line to type in. [unit] stands behind it, such as kg or ml.
+/// A line to type in. [before] stands in front, such as R, and [unit] behind it, such as kg or ml.
 class FormField extends StatelessWidget {
   const FormField(
     this.title,
     this.text, {
     super.key,
     this.hint,
+    this.before,
     this.unit,
     this.most = 40,
     this.number = false,
@@ -68,7 +69,7 @@ class FormField extends StatelessWidget {
 
   final String title;
   final TextEditingController text;
-  final String? hint, unit, note, warning;
+  final String? hint, before, unit, note, warning;
   final int most;
   final bool number;
 
@@ -83,6 +84,7 @@ class FormField extends StatelessWidget {
     child: Row(
       spacing: 8,
       children: [
+        if (before case final before?) Text(before, style: Look.plain.copyWith(color: Look.quiet)),
         Expanded(
           child: Semantics(
             label: title,

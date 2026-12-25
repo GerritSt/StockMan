@@ -2,11 +2,15 @@ import 'breed.dart';
 import 'cattle.dart';
 import 'farm_book.dart';
 import 'groups.dart';
+import 'in_and_out.dart';
+import 'jobs/condition.dart';
 import 'jobs/dose.dart';
+import 'jobs/pregnancy.dart';
 import 'jobs/vaccinate.dart';
 import 'jobs/weigh.dart';
 import 'medicine.dart';
 import 'sessions.dart';
+import 'treatment.dart';
 
 /// A farm to play with: 100 invented cattle, 6 groups, and half a year of history.
 ///
@@ -73,6 +77,19 @@ extension SampleFarm on FarmBook {
       }
       await book.finishSession(session);
 
+      daysAgo(70);
+      final checked = await book.startSession(groups: [groups[4]], jobs: const [Condition(), Pregnancy()]);
+      for (final (index, one) in _herd.where((one) => one.group == 5).indexed) {
+        final due = book.today.plus(120 + index % 3 * 30).text.substring(0, 7);
+        await book.recordAll(checked, byTag[one.tag]!, {
+          const Condition(): {Condition.score: 2 + index % 3},
+          const Pregnancy(): index % 4 == 3
+              ? {Pregnancy.state: Pregnancy.notPregnant}
+              : {Pregnancy.state: Pregnancy.pregnant, Pregnancy.due: due},
+        });
+      }
+      await book.finishSession(checked);
+
       daysAgo(42);
       await weighAll((one) => one.kg);
 
@@ -81,10 +98,24 @@ extension SampleFarm on FarmBook {
       await move(6, 'South');
       daysAgo(21);
       await move(1, 'Ridge');
+      daysAgo(18);
+      await book.recordBirth(byTag['0305']!, const [NewCalf(sex: NewCalf.female, tag: '0340', grams: 34000)]);
+      daysAgo(16);
+      await book.sellCattle([byTag[_sold.tag]!], to: 'auction', buyer: 'Sample Auction');
       daysAgo(14);
       await move(2, 'Valley');
       daysAgo(9);
       await move(4, 'Hill');
+      // Its check is today, so a new farmer sees what waiting work looks like.
+      daysAgo(3);
+      await book.treat(
+        byTag['0203']!,
+        problem: 'Lame',
+        medicine: 'Sample LA',
+        given: 8500,
+        noSlaughter: 14,
+        checkAfter: 3,
+      );
     });
   }
 }
@@ -137,10 +168,14 @@ const _few = <_One>[
   (tag: 'C-14', breed: 'angus', kind: 'calf', colour: 'green', group: 3, kg: 133, gain: 20),
 ];
 
+/// It was sold, so the herd has one that left.
+const _One _sold = (tag: '0126', breed: 'nguni', kind: 'cow', colour: 'green', group: 4, kg: 405, gain: 2);
+
 /// The few with a story of their own, then cows to make it a real herd.
 final List<_One> _herd = [
   ..._few,
-  for (final (group, first, count) in const [(4, 101, 25), (5, 201, 24), (6, 301, 23), (0, 401, 5)])
+  _sold,
+  for (final (group, first, count) in const [(4, 101, 25), (5, 201, 24), (6, 301, 22), (0, 401, 5)])
     for (var i = 0; i < count; i++)
       (
         tag: '0${first + i}',

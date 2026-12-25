@@ -410,7 +410,12 @@ void main() {
 String _shown(Farm farm) => [
   for (final animal in farm.cattle)
     '${animal.tag} ${animal.colour} ${animal.group} ${animal.breed?.name} ${animal.noSlaughterUntil}',
-  for (final group in farm.groups) '${group.name} ${group.camp} ${group.cattle.length}',
+  for (final animal in farm.gone) '${animal.tag} left',
+  for (final animal in farm.cattle)
+    for (final one in farm.attentionOf(animal.id))
+      '${one.waits} ${one.of} ${one.words} ${one.on} ${one.quiet}',
+  for (final group in farm.groups)
+    '${group.name} ${group.camp} ${group.cattle.length} ${farm.countOf(group.id)?.counted}',
   for (final camp in farm.camps) farm.campName(camp),
   for (final session in farm.sessions)
     '${session.open} ${[for (final job in session.jobs) session.left(job)]} ${session.animals}',

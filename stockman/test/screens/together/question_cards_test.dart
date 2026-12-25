@@ -148,11 +148,12 @@ void main() {
     // The heading and the button at the bottom count her.
     expect(find.text('1').hitTestable(), findsNWidgets(2));
     await tapOn(tester, 'No tag yet');
-    expect(isOff(tester, 'Type a tag'), isTrue);
+    await tapOn(tester, 'First tag');
+    expect(find.text('Was 0450'), findsOneWidget);
+    expect(isOff(tester, 'Type the new number'), isTrue);
     await type(tester, '0450');
     await tester.pumpAndSettle();
-    expect(find.text('0450 is already in the herd'), findsOneWidget);
-    expect(isOff(tester, 'Save tag 0450'), isTrue);
+    expect(isOff(tester, '0450 is already in the herd'), isTrue);
     await tapOn(tester, find.byIcon(Icons.backspace_outlined));
     await type(tester, '1');
     await tester.pumpAndSettle();
@@ -308,6 +309,7 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
     await tapOn(tester, 'No tag yet');
+    await tapOn(tester, 'First tag');
     await type(tester, '0451');
     await tester.pumpAndSettle();
     expect(find.text('Save tag 0451'), findsOneWidget);

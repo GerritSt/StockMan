@@ -32,6 +32,8 @@ flowchart LR
 
 **Inside `screens/`,** the folders are places in the app: `farm/`, `herd/`, `work/`, `people/`, `start/` and `together/` for what two phones share. `look/` has the parts that every page uses, such as the ear tag and the number pad. `words/` has the sentences.
 
+**The seventeen common jobs** each have one place. What you do at the crush is in `screens/work/`. What you do for one animal is in `screens/herd/animal_jobs/`, and cattle that come or go are in `screens/herd/in_and_out/`. Dipping, counting and moving whole groups are in `screens/farm/`. Their rules are in `farm/`: `treatment.dart`, `attention.dart`, `in_and_out.dart`, `whole_group.dart` and `groups.dart`.
+
 ## Follow one tap
 
 You weigh 0017 at 348.5 kg.

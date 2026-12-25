@@ -9,15 +9,14 @@ import '../herd/herd_page.dart';
 import '../look/header.dart';
 import '../look/look.dart';
 import '../people/profile_page.dart';
-import '../together/question_cards.dart';
 import '../together/what_changed.dart';
 import '../words/session_words.dart';
-import 'count_waiting.dart';
-import 'first_job_rows.dart';
+import 'attention_list.dart';
 import 'new_session.dart';
 import 'others_at_work.dart';
 import 'session_page.dart';
 import 'work_done_row.dart';
+import 'work_tiles.dart';
 import 'worker_page.dart';
 
 /// Where work starts and goes on, what needs attention, and what was done.
@@ -60,20 +59,9 @@ class WorkPage extends StatelessWidget {
               ],
             ),
           ),
+          const WorkTiles(),
           const OthersAtWork(),
-          CountWaiting(
-            builder: (waiting) => PartHeading('Needs attention', number: waiting == 0 ? null : waiting),
-          ),
-          const QuestionCards(),
-          const FirstJobRows(),
-          CountWaiting(
-            builder: (waiting) => waiting > 0
-                ? const SizedBox.shrink()
-                : Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: Look.side, vertical: 14),
-                    child: Text('Nothing needs attention', style: Look.plain.copyWith(color: Look.quiet)),
-                  ),
-          ),
+          const AttentionList(),
           if (done.isNotEmpty) const PartHeading('Done'),
           for (final work in done.take(3)) WorkDoneRow(work),
           if (done.length > 3)

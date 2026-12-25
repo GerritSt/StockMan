@@ -10,6 +10,7 @@ import '../../farm/sessions.dart';
 import '../../farm/take_over.dart';
 import '../farm_scope.dart';
 import '../herd/animal_card.dart';
+import '../look/last_look.dart' show quickTapRest;
 import '../look/look.dart';
 import '../look/number_pad.dart';
 import '../look/popup.dart';
