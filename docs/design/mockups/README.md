@@ -40,6 +40,7 @@ For a new screen or flow Gerrit tries working versions with the same features an
 | [25 December 2026, farmers' Afrikaans](2026-12-25-farmers-afrikaans/README.md) | The words for the app in Afrikaans, and three screens beside the English | Waiting for his review |
 | [25 December 2026, round 26](2026-12-25-one-familiar-feel/README.md) | Ten differences between the older and the newer screens, each with now and after, and two larger ideas for later | Nine fixes, and a smaller plus button on the herd list. The tidying stays out, because small irregularities feel more natural |
 | [25 December 2026, round 27](2026-12-25-old-weights/README.md) | Three ways to bring old weights in with the cattle list | The farmer's own sheet, because “familiarity is best and easy to understand” |
+| [25 December 2026, round 28](2026-12-25-photo-helper/README.md) | Three ways to check what the app read from a photo, for a page with weights and a medicine label | Waiting for his pick |
 
 ## Save a design and its feedback
 

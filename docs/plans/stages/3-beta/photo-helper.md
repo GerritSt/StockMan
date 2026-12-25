@@ -8,7 +8,7 @@ updated: 2026-12-25
 
 # The photo helper
 
-**A plan for Gerrit to agree to. Nothing is drawn or built.** On 25 December 2026 he wrote: "lets get designing on a in app foto helper". Three working versions follow when he agrees.
+**Nothing is built.** On 25 December 2026 Gerrit wrote: "lets get designing on a in app foto helper". The same day he agreed to draw three versions of this plan. They are in [round 28](../../../design/mockups/2026-12-25-photo-helper/README.md) and wait for his pick.
 
 **One Take a photo button on the Work page.** The farmer takes a photo of a medicine label or a page with weights. StockMan fills in the record, and the farmer checks it before anything is saved.
 
@@ -18,7 +18,7 @@ updated: 2026-12-25
 - AI works "in the backend", and not "as a main marketing point"
 - A chat helper in the same place, and a photo straight to a vet, come in the future
 
-The [research](../../../research/photo-help.md#gerrits-direction) has his full words. **Everything below is Claude's suggestion.**
+The [research](../../../research/photo-help.md#gerrits-direction) has his full words. **Everything below is Claude's suggestion.** He agreed to draw it, and nothing more is decided.
 
 ## What the farmer does
 
@@ -73,7 +73,7 @@ The [trial](../../../research/photo-help.md#try-it-before-building) with 35 inve
 
 A pass on invented photos is not enough. Real handwriting and real bottles come after it.
 
-## Three versions to draw
+## Three versions
 
 The same features, and a different way to check:
 
@@ -85,7 +85,7 @@ The same features, and a different way to check:
 
 | Step | When |
 | --- | --- |
-| Three versions, about half an hour of work | After Gerrit agrees to this plan |
+| Three versions | [Drawn on 25 December](../../../design/mockups/2026-12-25-photo-helper/README.md), waiting for his pick |
 | The trial | Before 4 January, if Gerrit wants to run it |
 | Look at three bottles and one written page with Ignus | 4 January |
 | Build and test, estimated at 3 hours for the label with its server part and 2 hours for the page | After 4 January, on Gerrit's "Build it" |
