@@ -1,16 +1,36 @@
 ---
-title: How the hours were estimated
+title: How the hours were found
 summary: Where the hours on the Work page come from, how sure they are and how to correct them.
 status: draft
 share: false
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
-# How the hours were estimated
+# How the hours were found
 
-On 24 December 2026 Gerrit asked for the time of all StockMan work so far, per task, with his own reviews included. Nobody kept time, so every number here is an estimate and none is confirmed. The live numbers are in each [task file](../../tasks/) and on the hub's Work page.
+**The rule since 25 December 2026:** no task is done without the time it really took, measured by the session that did it, and Gerrit's own time stays apart. How to measure is in the [task format](../../site/README.md#tasks). The project's checks refuse a finished task without its time. The live numbers are in each [task file](../../tasks/) and on the hub's Work page. Gerrit has confirmed none of them yet.
 
-**Up to 24 December, 12:56:** about 116.8 hours. That is 89.8 hours of work and 27 hours of Gerrit's reviews.
+## 24 and 25 December
+
+| Day | Work | Gerrit's own time | How sure |
+| --- | --- | --- | --- |
+| 24 December | about 20 h | about 2.5 h | Fairly sure |
+| 25 December, until 20:45 | about 19 h | about 4 h | Work: measured, apart from StockMan Try and the steps Gerrit did himself. His own time: rough |
+
+- **Work is the running time of the sessions.** Several ran at the same time, so a day can hold more of it than a clock does.
+- **Measured** (`time: measured`) means the time between the start and end that a session reported in its chat, without the stops at a usage limit. One session with a known running time of 36.5 minutes came out exactly right this way. Where one session built several tasks, its time is split by the steps and commits, so the total is surer than each part.
+- **The tasks of 24 December after 12:56** carry the number that the session wrote down itself. They fit the times of claiming and finishing.
+- **Six numbers were too high** and are corrected. Sessions had written a guess close to the estimate: five more jobs (4 to 0.6), all jobs in one day (2 to 1), dip and count (2 to 1), the record of the other jobs (1 to 0.5) and cattle in and out (1 to 0.6). A sixth, showing the hours on the hub, had only its estimate of 0.5 and took 0.2.
+- **Gerrit's own time** is from "ready" to his answer, at most 30 minutes a round. He may have looked longer, or been away.
+- **Not in a task here yet:** 0.8 hours of 24 December on app files for testers. That task is still on `feature/ignus-version` and gets its time when it comes in.
+
+**Can't be measured from here:** work on the laptop outside the chats, trying the app or reading without writing back, and talks with Ignus. Gerrit can say those hours, and they become a task.
+
+## Up to 24 December, 12:56
+
+On 24 December 2026 Gerrit asked for the time of all StockMan work so far, per task, with his own reviews included. Nobody had kept time, so every number in this part is an estimate. On 25 December they were written into the tasks as `actual`, with `time: estimated`.
+
+Together about 116.8 hours. That is 89.8 hours of work and 27 hours of Gerrit's reviews.
 
 | Period | Tasks | Work | Gerrit's reviews |
 | --- | --- | --- | --- |
@@ -18,13 +38,13 @@ On 24 December 2026 Gerrit asked for the time of all StockMan work so far, per t
 | With Codex and Claude, 11 to 21 December 2026 | 34 | 33 h | 12 h |
 | With Claude in the project chat, 21 to 24 December 2026 | 42 | 11.8 h | 15 h |
 
-## What the numbers mean
+### What the numbers mean
 
 - **Work** is the time of whoever did the task. For Claude and Codex it is running time, which is much shorter than a person would need. For the 45 hours in 2025 and January 2026 it is Gerrit's own coding.
 - **Reviews** is Gerrit's time to read, try, answer and decide.
-- **The first estimate** stays in each task as it was set before the work. It describes the size of the task, so it is often far above the running time.
+- **The first estimate** stays in each task as it was set before the work. It describes the size of the task, so it is often far above the running time. For work of these weeks that had no estimate before, the time found stands in both places.
 
-## How sure they are
+### How sure they are
 
 | Evidence | How it was used | How sure |
 | --- | --- | --- |
@@ -36,11 +56,11 @@ On 24 December 2026 Gerrit asked for the time of all StockMan work so far, per t
 
 ## Correcting them
 
-Gerrit can say "the guided review took 2 hours" or "these are right". An agent then sets `actual` or `review` in the task and adds `confirmed: yes`. From now on each task gets its hours when it finishes. The format is in the [hub guide](../../site/README.md#tasks).
+Gerrit can say "the guided review took 2 hours" or "these are right". An agent then sets `actual` or `review` in the task and adds `confirmed: yes`.
 
 ## Every task
 
-These are the numbers as first estimated. Later corrections go in the task files only.
+These are the numbers up to 24 December, 12:56, as first estimated. Later corrections go in the task files only.
 
 | Task | Work | Review | Evidence |
 | --- | --- | --- | --- |

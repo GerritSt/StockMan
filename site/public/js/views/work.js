@@ -18,7 +18,7 @@ function row(t, w, kind, owner) {
   const est = t.estimate ? `est. ${h(t.estimate)}` : "no estimate";
   const review = w.numbers && t.review ? `<small class="wsub">+ ${h(t.review)} ${esc(reviewOf(owner))}</small>` : "";
   const nums = !w.numbers ? "" : kind === "done"
-    ? (t.basis === "none" ? `<small>not recorded · ${est}</small>${review}` : `${h(t.hours)}${review}<small class="wsub">${t.basis === "estimate" ? "estimate, not confirmed" : `${est}${t.basis === "recorded" ? " · not confirmed" : " · confirmed"}`}</small>`)
+    ? (t.basis === "none" ? `<small>time missing · ${est}</small>${review}` : `${h(t.hours)}${review}<small class="wsub">${est}${t.basis === "confirmed" ? " · confirmed" : `${t.time ? ` · ${t.time}` : ""} · not confirmed`}</small>`)
     : t.actual ? `${h(t.actual)} <small>of ${t.estimate ? h(t.estimate) : "?"}</small>${review}` : t.estimate ? `<small>est.</small> ${h(t.estimate)}` : `<small>no estimate</small>`;
   const tokens = w.numbers && t.tokens ? `<small class="wtok">${tok(t.tokens)} tokens</small>` : "";
   const body = t.body ? `<details><summary>${esc(t.title)}</summary><p class="wbody">${esc(t.body)}</p></details>` : `<b>${esc(t.title)}</b>`;
@@ -29,11 +29,12 @@ const list = (items, w, kind, empty, owner) => items.length ? `<ul class="wlist"
 
 function html(w, owner) {
   const t = w.totals, acc = t && t.accuracy;
-  const stats = t ? `<div class="stats tstats"><div><div class="num">${t.spent ? h(t.spent) : "–"}</div><small>${t.spent ? (t.unconfirmed ? `spent so far, ${t.toConfirm === w.doneCount ? "all" : "partly"} estimated` : "spent so far") : "spent: not recorded yet"}${t.review ? `: ${h(t.work)} work and ${h(t.review)} ${esc(owner ? `${owner}'s reviews` : "reviews")}` : ""}</small></div>` +
+  const stats = t ? `<div class="stats tstats"><div><div class="num">${t.spent ? h(t.spent) : "–"}</div><small>${t.spent ? (t.toConfirm ? `spent so far, ${t.toConfirm === w.doneCount ? "none" : "not all"} confirmed` : "spent so far") : "spent: not recorded yet"}${t.review ? `: ${h(t.work)} work and ${h(t.review)} ${esc(owner ? `${owner}'s reviews` : "reviews")}` : ""}</small></div>` +
     `<div><div class="num">${h(t.left)}</div><small>estimated still to do</small></div>` +
     `<div><div class="num">${w.doneCount}</div><small>${w.doneCount === 1 ? "task" : "tasks"} done</small></div>` +
     `<div><div class="num">${acc ? Math.round((acc.actual / acc.estimate) * 100) + "%" : "–"}</div><small>${acc ? `actual against estimate, over ${plural(acc.tasks, "confirmed task", "confirmed tasks")}` : "actual against estimate: nothing confirmed yet"}</small></div></div>` +
-    [t.toConfirm ? `${plural(t.toConfirm, "done task", "done tasks")} (${h(t.unconfirmed)}) still need their time confirmed. Until then it is an estimate.` : "",
+    [t.toConfirm ? `${plural(t.toConfirm, "done task", "done tasks")} (${h(t.unconfirmed)}) still need their time confirmed.` : "",
+     t.noTime ? `${plural(t.noTime, "done task has", "done tasks have")} no time yet, so the hours above are too low.` : "",
      t.noEstimate ? `${plural(t.noEstimate, "task has", "tasks have")} no estimate yet.` : "",
      t.tokens ? `AI tokens so far: ${tok(t.tokens)}.` : ""].filter(Boolean).map(s => `<p class="lead wnote">${esc(s)}</p>`).join("") : "";
   const phases = w.byPhase.length ? `<div class="card"><h3>By phase</h3><div class="bars">${w.byPhase.map(p =>

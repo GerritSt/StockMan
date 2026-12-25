@@ -261,7 +261,7 @@ export function verify(branch, ready = false) {
   if (!ready && marker === git('rev-parse','HEAD') && !changed.length) return t.id;
   const local = parse(t.id,read(file));
   const finishing = local.status === 'done';
-  const header = finishing ? local.header.replace(/^status: done$/m,'status: todo').replace(/\ndone: \d{4}-\d\d-\d\d$/m,'').replace(/\nactual: [\d.]+$/m,'') : local.header;
+  const header = finishing ? local.header.replace(/^status: done$/m,'status: todo').replace(/\n(?:done: \d{4}-\d\d-\d\d|actual: [\d.]+|review: [\d.]+|time: (?:measured|estimated))$/gm,'') : local.header;
   assert.equal(header,t.header,'Assignment changed. Reconcile with the published design.');
   assert(local.body.startsWith(t.body.trimEnd()), 'Preserve the issued task and append progress');
   for (const label of ready || finishing ? ['Understanding','Evidence','Next'] : ['Understanding']) {
@@ -270,6 +270,7 @@ export function verify(branch, ready = false) {
   }
   if (ready || finishing) {
     assert(finishing && local.done,'Set status to done and add a done date for the final candidate.');
+    assert(Number(local.actual) > 0 && ['measured','estimated'].includes(local.time),'Add the hours it really took: actual, and time: measured or estimated.');
     assert(changed.some(path => path !== file),'No implementation changes to deliver');
   }
   return t.id;

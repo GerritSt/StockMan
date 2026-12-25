@@ -4,6 +4,8 @@ status: done
 phase: Build
 who: Claude
 estimate: 0.2
+actual: 0.2
+time: estimated
 review: 0.1
 created: 2026-12-22
 done: 2026-12-23

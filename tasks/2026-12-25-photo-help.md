@@ -4,6 +4,9 @@ status: in_progress
 who: Claude, for Gerrit's review
 phase: Design
 estimate: 3
+actual: 0.4
+time: measured
+review: 0.1
 created: 2026-12-25
 from: Gerrit asked on 25 December 2026 for a general helper where a farmer gives photos of sicknesses, products, paper notes, herd lists or rainfall
 ---

@@ -5,7 +5,8 @@ done: 2026-12-25
 phase: Build
 who: Unclaimed
 estimate: 3
-actual: 1
+actual: 0.6
+time: measured
 order: 22
 created: 2026-12-24
 from: Gerrit asked on 24 December 2026 to add the other activities to Ignus's version

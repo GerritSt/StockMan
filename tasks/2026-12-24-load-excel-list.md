@@ -5,6 +5,9 @@ done: 2026-12-25
 phase: Build
 who: Claude, reviewed by Gerrit
 estimate: 6
+actual: 0.8
+time: measured
+review: 0.1
 created: 2026-12-24
 from: Gerrit asked on 24 December 2026, after trying the first version, to build everything that was designed
 ---

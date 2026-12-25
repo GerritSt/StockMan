@@ -4,6 +4,8 @@ status: done
 phase: Testing
 who: Claude, with Gerrit
 estimate: 0.5
+actual: 0.5
+time: estimated
 review: 0.4
 created: 2026-12-22
 done: 2026-12-23

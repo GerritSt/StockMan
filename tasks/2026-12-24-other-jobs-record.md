@@ -2,7 +2,8 @@
 title: The farm remembers the other common jobs
 status: done
 done: 2026-12-25
-actual: 1
+actual: 0.5
+time: measured
 phase: Build
 who: Unclaimed
 estimate: 4

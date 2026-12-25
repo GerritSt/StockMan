@@ -5,6 +5,8 @@ done: 2026-12-24
 phase: Build
 who: Claude, for review by Gerrit
 estimate: 1
+actual: 0.4
+time: estimated
 created: 2026-12-24
 from: A part of the app for Ignus that could be built before the rest was finished
 ---

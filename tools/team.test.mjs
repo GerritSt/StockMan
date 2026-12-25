@@ -182,7 +182,7 @@ test('independent sessions race for one task, publish progress and integrate sep
     git(work,'push','origin','HEAD');
     assert.match(node(repo,'board'),/Checking tag text/);
     const path = join(work,task(name));
-    writeFileSync(path,readFileSync(path,'utf8').replace('status: todo','status: done\ndone: 2026-12-21') +
+    writeFileSync(path,readFileSync(path,'utf8').replace('status: todo','status: done\ndone: 2026-12-21\nactual: 0.5\ntime: measured\nreview: 0.2') +
       'Evidence: Checked 0017 and 17.\nNext: Rehearse offline.\n');
     commit(work);
     assert.match(node(work,'ready'),/Scope verified/);
@@ -413,6 +413,9 @@ test('app code gathers on the build branch while the owner reads the log on deve
   const path = join(work,task('capture'));
   writeFileSync(path,readFileSync(path,'utf8').replace('status: todo','status: done\ndone: 2026-12-22\nactual: 0.5')+
     '\nUnderstanding: Save a tag.\nEvidence: Saved 0017.\nNext: Nothing.\n');
+  commit(work);
+  assert.throws(() => node(work,'ready'),/hours it really took/);
+  writeFileSync(path,readFileSync(path,'utf8').replace('actual: 0.5','actual: 0.5\ntime: measured'));
   commit(work);
   assert.match(node(work,'ready'),/Scope verified/);
   assert.throws(() => node(work,'log',id('capture')),/Bring the finished task/);
