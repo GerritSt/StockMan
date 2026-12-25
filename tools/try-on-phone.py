@@ -275,9 +275,12 @@ def birth():
     tap('0008')
     look('birth-6-mother')
     tap('Heifer')
-    write('C-20', above='Tag colour')
+    write('C-20')
     look('birth-7-calf')
     tap('Save heifer calf for 0008')
+    look('birth-8-saved')
+    to_work()
+    see('Calf of 0008 born')
 
 
 if what == 'birth':
