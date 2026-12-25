@@ -1,8 +1,8 @@
-STOPPED 1-choose: "Welcome, Dora" is not there. There is: ['Are you on a farm already?', 'StockMan could not look for your farms.', 'This needs signal. Try again.', 'Try again', 'Go on without']
+WORKED  1-choose   (StockMan pages open in Android: 1)
 WORKED  2-again-without-signal   (StockMan pages open in Android: 1)
 WORKED  3-back-without-choosing   (StockMan pages open in Android: 1)
 WORKED  4-cancel   (StockMan pages open in Android: 1)
-STOPPED 5-try-again: "Welcome, Dora" is not there. There is: ['Are you on a farm already?', 'StockMan could not look for your farms.', 'This needs signal. Try again.', 'Try again', 'Go on without']
-        process b'9317' then b''
-STOPPED 6-app-closed-by-the-phone: "Welcome, Dora" is not there. There is: ['Are you on a farm already?', 'StockMan could not look for your farms.', 'This needs signal. Try again.', 'Try again', 'Go on without']
+WORKED  5-try-again   (StockMan pages open in Android: 1)
+        process b'7922' then b''
+WORKED  6-app-closed-by-the-phone   (StockMan pages open in Android: 1)
 WORKED  7-no-signal   (StockMan pages open in Android: 1)
