@@ -73,6 +73,7 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | [Old weights with the cattle list](old-weights.md) | Weights from the farmer's list come in on the day they were weighed, with the questions on the farmer's own sheet. | 2026-12-25 |
 | [The farm remembers the other common jobs](other-jobs-record.md) | The other fifteen jobs can be saved, undone and told back. The pages for them come next. | 2026-12-24 |
 | [Medicine and feedback in the profile](profile-extras.md) | The profile shows the medicine you used before and lets you send feedback from your phone. | 2026-12-24 |
+| [Photos of cattle, the farm and people](photos.md) | Photos on the card of an animal, your own photo of the farm on the first page, and one of each person. | 2026-12-26 |
 | [Profiles and joining](profiles-and-joining.md) | The farmer invites someone with a code, and farmer, foreman and worker each see the pages for their work. | 2026-12-24 |
 | [Take all your records out](records-out.md) | Everything on the farm in one Excel file. You decide which columns and sheets are in it. | 2026-12-25 |
 | [Send the code, and ask what you think](send-code.md) | An invite code goes straight to WhatsApp or email, and the sample farm asks for feedback once the three small jobs are done. | 2026-12-24 |

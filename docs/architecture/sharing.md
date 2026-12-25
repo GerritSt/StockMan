@@ -47,7 +47,7 @@ This follows Gerrit's rule of 23 December: farmer and foreman may do the same, a
 - **The order** is the service's numbers first, then what this phone has not sent.
 - **Someone who is removed** gets no more records. The farm closes on their phone at the next contact. What they had not sent stays on the phone and is not sent.
 - **Someone who is busy with a session** is asked for it first, by taking over. If their phone can't be reached, for example because it is lost, they can still be removed after a warning. The session then stops with what had arrived, and someone else can take it over.
-- **Photos** stay on the phone that took them, for now.
+- **Photos** of cattle, the farm and people go last, one in each contact, so that nothing waits for more than one photo. After an answer that didn't come, the phone asks for 25 records at a time, and then for one. [More](../build-log/photos.md#with-weak-signal-and-between-two-phones). The photo of a vet's report goes with its own record.
 
 ## When two phones disagree
 

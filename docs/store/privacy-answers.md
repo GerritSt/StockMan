@@ -21,7 +21,8 @@ updated: 2026-12-24
 | A made-up number for the person and for the phone, new for each farm | In every record | With the records | `farm/record.dart` |
 | Feedback | Not kept | Not to us. The phone asks which app to send it with. It holds the text and the app's version. | `screens/people/feedback.dart` |
 | Excel, Word and printed files | Where the person saves them | Never by the app | `output/`, `main.dart` |
-| Photos, location, contacts, camera, microphone | Not used | Never | One Android permission: internet |
+| Photos that someone takes or chooses: of cattle, the farm, themselves, and a vet's report | In the farm's own files. Removing one only hides it. The place where it was taken is left out, but not yet from a vet's report. | **Only after the first person is invited.** Then to everyone on that farm. | `farm/photos.dart`, `farm/vet_visit.dart` |
+| Location, contacts, microphone | Not used | Never | One Android permission: internet. The phone's own camera takes a photo. |
 | Adverts, analytics, crash reports | None in the packages it uses | Never | `pubspec.yaml` |
 
 **What the service keeps when an account is deleted:** the farm's records, with the person's made-up number and their name inside them. No function to delete an account exists yet. See the [task](../../tasks/2026-12-24-account-for-the-stores.md).
@@ -44,7 +45,7 @@ Google counts data as collected when it leaves the phone. Data that a service ha
 | User IDs | Yes | No | Yes | App functionality, account management |
 | Other user-generated content: the farm's records | Yes | No | No, only when a farm is shared | App functionality |
 | Device or other IDs: the made-up number for each phone | Yes, to be safe | No | No, only when a farm is shared | App functionality |
-| Everything else, such as location, photos, contacts, health, money, app activity, crash logs | No | No | | |
+| Everything else, such as location, contacts, health, money, app activity, crash logs | No | No | | |
 
 ## Google · the other forms
 

@@ -130,6 +130,18 @@ For `mvp.9` and later. [Old weights](../../../build-log/old-weights.md) came int
 | 52 | Open 0017. Compare its weight on top with its history. Then open 0713. | The weight on top of 0017 is still the newest one of StockMan. Three older weights say **From your list**, on 12 Nov 2025, 14 Mar and 20 Jun 2026. 0713 has only two. |
 | 53 | On Herd, tap the **+**, **From an Excel list**, **Take it back**, and then **Only the 23 old weights**. Tap **Take it back** once more. | First the weights go and the seven cattle stay. Then the herd is as it was before step 51. |
 
+## Photos
+
+For the copy of 26 December and later. [Photos](../../../build-log/photos.md) came in on that day. A computer tests each of these things, but only you can test a real camera.
+
+**Do step 54 on phone A straight after step 53. Do steps 55 and 56 after step 40,** while both phones share the farm.
+
+| | Do this | This must happen |
+| --- | --- | --- |
+| 54 | On the Farm page, tap **Add your photo** and take one of anything. Then tap the photo and **Remove photo**. | Your photo stands on the page, the right way up. After removing it, StockMan's own photo is back. |
+| 55 | Flight mode on A. Open 0042, tap **Add photo** twice, once with the camera and once with a photo from WhatsApp. Then weigh another animal in a session. Switch flight mode off. | Both photos stand on the card at once. On B the weight comes first, and the photos follow by themselves. |
+| 56 | On B, tap your name on the profile and add a photo of yourself. | It takes the place of your letter, on B and in the list of people on A. |
+
 **Two things that are meant to be so.** One person who signs in on two phones counts as one, so both phones can record in the same session. And a phone that is switched off can't give its session up, so the other one waits.
 
 ## What the computer covers

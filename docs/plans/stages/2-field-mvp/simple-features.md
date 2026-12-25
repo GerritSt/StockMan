@@ -133,7 +133,7 @@ Six pieces, drawn in three rounds. Each round gives three working versions with 
 | **Looking around without an account** | It changes the first pages, which the phone test starts with. |
 | **Old weights from Excel** | Asked for again on 25 December, after the list came in. **In Ignus's version since that evening,** [built and tested](../../../build-log/old-weights.md). |
 | **Statistics** | Gerrit wants to hear first what farmers need. |
-| **Photos of animals** | They have to reach the other phone with weak signal. They stay in [Beta](../3-beta/beta.md). |
+| **Photos of animals** | Asked for again on 25 December, with photos of the farm and of people. [Built](../../../build-log/photos.md) on 26 December for Ignus's version. |
 | **More than one reminder for each animal** | Ignus has to say whether he needs it. |
 | **Mating, bull tests, disease tests, feed and rain** | Each needs a farmer who asks for it. |
 

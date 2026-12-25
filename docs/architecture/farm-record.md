@@ -125,7 +125,7 @@ The later jobs add their own kinds of record in the same way: treated, born, bou
 3. Only then does the screen say it is saved. If writing fails, what was typed stays on the screen.
 4. If the phone dies while writing, the half line is dropped at the next start. Everything before it stays.
 
-Opening the app reads the list once. After that the farm is in memory, so searching and tapping don't wait for the file. Photos are separate files, and the list only holds their name.
+Opening the app reads the list once. After that the farm is in memory, so searching and tapping don't wait for the file. Photos stand in the list too, made small, so that they are saved and sent like everything else. When a farm gets thousands of them, they need a place of their own and the list keeps only their name.
 
 **Android's automatic copy to a Google account is switched off** for this version. A restored copy on a second phone would look like the same phone twice. Our own backup comes with sharing.
 
