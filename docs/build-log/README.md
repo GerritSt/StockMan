@@ -60,6 +60,7 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | [Farm service](farm-service.md) | The online part of a shared farm. It passes records between phones, only for the people on that farm. | 2026-12-24 |
 | [Three small jobs on the sample farm](first-jobs.md) | The sample farm shows three things to try under Needs attention, and each one goes when it is done. | 2026-12-24 |
 | [First working slice](first-slice.md) | Weigh 0017, close the app, find the weight again and make the Excel file. Every part of the new app exists once. | 2026-12-24 |
+| [Sign in with Google](google-sign-in.md) | One tap on Continue with Google makes an account or signs in. Email and password stay. | 2026-12-25 |
 | [Weigh and vaccinate in one session](group-session.md) | Pick the groups, the jobs and the bottle on one page, and record a weight and a dose for each animal. | 2026-12-24 |
 | [Sign in with Google](google-sign-in.md) | One tap on Continue with Google makes an account or signs in. Email and password stay. | 2026-12-25 |
 | [Rename a group and move it to another camp](groups-and-camps.md) | A group has its own page. You can make a group, rename it, put cattle in it and move the whole group to another camp. | 2026-12-24 |

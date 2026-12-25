@@ -44,7 +44,7 @@ In `stockman/lib/`:
 
 ## Still open
 
-- **Google and Supabase must be switched on once.** The steps are under [Let people sign in with Google](https://github.com/GerritSt/StockMan/blob/feature/google-sign-in/supabase/README.md#let-people-sign-in-with-google).
+- **Google and Supabase must be switched on once.** The steps are under [Let people sign in with Google](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/supabase/README.md#let-people-sign-in-with-google).
 - **Google's page says "to continue to" and the address of the Supabase project,** not StockMan. That needs our own web address, so it is for later.
 - **Before real farms use it, switch Confirm email on.** While it is off, someone can make an account with another person's email address. If that person later comes with Google, both are in the same account.
 - StockMan Try has no online service, so it has no Google button.
