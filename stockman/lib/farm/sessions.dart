@@ -29,10 +29,13 @@ class Session {
     }
     for (final record in farm.history(id)) {
       _bottles.addAll(bottlesIn(record));
-      final skipped = farm.wasTakenBack(record) ? const <String, List<String>>{} : _skippedIn(record, id);
-      for (final MapEntry(key: job, value: animals) in skipped.entries) {
-        for (final animal in animals) {
-          _skips[(animal, job)] = record;
+      if (!farm.wasTakenBack(record)) {
+        for (final (why, skipped) in _skippedIn(farm, record, id)) {
+          for (final MapEntry(key: job, value: animals) in skipped.entries) {
+            for (final animal in (animals! as List).cast<String>()) {
+              _skips[(animal, job)] = why;
+            }
+          }
         }
       }
       if (jobOf(record.kind) == null || record.corrects != null) continue;
@@ -40,8 +43,9 @@ class Session {
       _results[key] = Result(farm, record, before: _results[key]);
       _skips.remove(key);
     }
-    // Another phone can take an animal away without knowing of this session.
-    for (final animal in animals) {
+    // Another phone can take an animal away without knowing of this session. Once it is finished, the record
+    // of that says why, so nothing changes any more.
+    for (final animal in open ? animals : const <String>[]) {
       final gone = _whyGone(farm, animal);
       if (gone == null) continue;
       _skips.addAll({
@@ -86,6 +90,17 @@ class Session {
   /// The record that skipped this job for this animal, with the reason. Null when it was done after all.
   Record? skip(String animal, Job job) => _skips[(animal, job.id)];
 
+  /// The jobs that were skipped because an animal was sold, died or is missing.
+  Data get _skippedAsGone {
+    final gone = <String, Map<String, List<String>>>{};
+    for (final MapEntry(key: (animal, job), value: why) in _skips.entries) {
+      // What someone skipped here belongs to this session itself.
+      if (why.session == id) continue;
+      ((gone[why.id] ??= {})[job] ??= []).add(animal);
+    }
+    return gone;
+  }
+
   /// Whether this job is done for this kind of animal. A bull has no pregnancy check.
   bool isFor(String animal, Job job) => !_notFor.contains((animal, job.id));
 
@@ -113,7 +128,10 @@ class Session {
   static Record? _whyGone(Farm farm, String animal) {
     final how = farm.now(animal, What.left);
     if (how == 'sold' || how == 'died') return farm.changes(animal, What.left).last.record;
-    return farm.now(animal, What.missing) == null ? null : farm.changes(animal, What.missing).last.record;
+    if (farm.now(animal, What.missing) == null) return null;
+    // Later someone can have said to stop asking, and it is missing all the same.
+    final said = [for (final one in farm.changes(animal, What.missing)) one.record];
+    return said.lastWhere((record) => record.kind == 'missing', orElse: () => said.last);
   }
 
   static String _tag(Farm farm, String animal) => farm.now(animal, What.tag) as String? ?? '';
@@ -142,12 +160,20 @@ class Result {
   Data get data => job.read(latest.v, latest.data);
 }
 
-/// Which animals were skipped for which job of this session, in one record.
-Map<String, List<String>> _skippedIn(Record record, String session) => {
-  for (final skipped in [record.data['skipped'], (record.data[_elsewhere] as Data?)?[session]])
-    for (final MapEntry(key: job, value: animals) in (skipped as Data? ?? const {}).entries)
-      job: (animals as List).cast(),
-};
+/// Which animals were skipped for which job of this session in one record, each time with the record that
+/// says why.
+List<(Record why, Data skipped)> _skippedIn(Farm farm, Record record, String session) => [
+  if (record.data['skipped'] case final Data skipped) (record, skipped),
+  if (record.data[_elsewhere] case final Data sessions)
+    if (sessions[session] case final Data skipped) (record, skipped),
+  if (record.data[_gone] case final Data reasons)
+    for (final MapEntry(key: why, value: skipped) in reasons.entries)
+      (farm.record(why) ?? record, skipped as Data),
+];
+
+/// What was skipped in a session when it was finished, because an animal was sold, died or was missing. It
+/// stands below the ID of the record of that, and stays when the animal comes back later.
+const _gone = 'gone';
 
 /// The jobs that were skipped in each open session, because an animal was sold, died or went missing.
 const _elsewhere = 'skippedIn';
@@ -384,12 +410,12 @@ extension SessionActions on FarmBook {
       for (final job in now.jobs)
         if (now.left(job) > 0) job.id: now.animals.where((animal) => now.toDo(animal, job)).toList(),
     };
-    final why = reason?.trim() ?? '';
+    final why = reason?.trim() ?? '', gone = now._skippedAsGone;
     if (left.isNotEmpty && why.isEmpty) throw FarmProblem.empty;
     return Entry(
       'session-finished',
       session: session,
-      data: left.isEmpty ? const {} : {'skipped': left},
+      data: {if (left.isNotEmpty) 'skipped': left, if (gone.isNotEmpty) _gone: gone},
       changes: [Change(session, What.open, false)],
       reason: left.isEmpty ? null : why,
     );
