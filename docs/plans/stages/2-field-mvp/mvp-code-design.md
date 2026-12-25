@@ -31,9 +31,9 @@ The old app leaves the project first. The new one is in `stockman/lib`, one fold
 | `farm/` | The farm: what happened, the rules, the checks and the answers. Plain Dart only. | Nothing else |
 | `farm/jobs/` | One file for each job, such as weigh and vaccinate | `farm/` |
 | `storage/` | Keep records and photos on the phone | `farm/` |
-| `account/` | Register, sign in, stay signed in, sign out | Nothing else |
+| `account/` | Register, sign in, stay signed in, change the password, sign out | Nothing else |
 | `sharing/` | Send and fetch the records of a shared farm | `farm/`, `storage/` |
-| `output/` | Turn a session report into Excel, Word or a printed page | `farm/` |
+| `output/` | Turn a session report into Excel, Word or a printed page, and the whole farm into Excel | `farm/` |
 | `screens/` | What the farmer sees and taps, in folders by place: `farm/`, `herd/`, `work/`, `people/`, `start/`, `together/`. `look/` holds shared parts and `words/` the sentences. | All of the above |
 | `main.dart` | Connects the parts and starts the app | All of the above |
 
@@ -170,6 +170,14 @@ On 24 December 2026 at 23:51 in South Africa, after trying the app, Gerrit wrote
 - **It changes** `kind`, `group`, and `sex` where nobody knew it.
 - **It holds** the group they came from and went to, the weights in whole grams by calf, and the mother of each calf on that day. The mothers are in `about` too, so that their history shows it.
 - **`Farm.results`** gives such a weight as a result of Weigh. So the herd list, a dose by weight and the check on odd weights count it without knowing of weaning.
+
+**The account and the file, 25 December 2026.** No new word in the records.
+
+- **`Account.changePassword`** signs in with the old password and only then saves the new one. When an answer gets lost it says that nobody knows, and never that it failed. `User.signsInWith` says password, Google or both.
+- **`Act.takeRecordsOut`** is the first act that only a farmer has.
+- **`farm/records_out.dart`** gives the weights and doses that count. `screens/people/records/` turns them into a `FileSheet` with words, because `output/` knows no words.
+- **`FileChoice`** in `output/` holds only what differs from the whole file. So a column that is new is always in it. The phone keeps it beside the farm in `file-choice.jsonl`, and it never goes online.
+- **The headings of the cattle** are words that `farm/list/` reads, so that the sheet loads back.
 
 **What this version leaves out:** the vet's visit page, photos, places to inject, and sorting by more than one heading.
 

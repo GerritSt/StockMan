@@ -8,7 +8,7 @@ updated: 2026-12-25
 
 # The simple features still missing
 
-**Gerrit asked for this on 25 December 2026:** "we can also bring in simple things such weaning, branding, fixing details, account page etc. Identify these simple things that still needs designing and tasks... We can continue with improvements until 2 Jan". So weaning and branding move from after launch into the field MVP. Gerrit agreed the same day: "Yes I agree with the plan". The eight without a design [are built](../../../build-log/small-fixes.md). Round A is settled and [built](../../../build-log/fix-an-animal.md). [Round B](../../../design/mockups/2026-12-25-calves/README.md) is reviewed: the crush becomes columns with all three jobs, and weaning is still to settle.
+**Gerrit asked for this on 25 December 2026:** "we can also bring in simple things such weaning, branding, fixing details, account page etc. Identify these simple things that still needs designing and tasks... We can continue with improvements until 2 Jan". So weaning and branding move from after launch into the field MVP. Gerrit agreed the same day: "Yes I agree with the plan". The eight without a design [are built](../../../build-log/small-fixes.md). Round A is settled and [built](../../../build-log/fix-an-animal.md). [Round B](../../../design/mockups/2026-12-25-calves/README.md) is reviewed: the crush became [columns with all three jobs](../../../build-log/crush-jobs.md), and [weaning](../../../build-log/wean-calves.md) one list in two parts. Round C is [the account](../../../build-log/account-page.md) and [the file with all records](../../../build-log/records-out.md). **All of it is built since 25 December.**
 
 ## What "until 2 January" means
 
@@ -19,7 +19,7 @@ updated: 2026-12-25
 | 25 to 27 December | The small gaps without a design are closed. Drawings for A, then B, then C. |
 | Until Wednesday 30 December | Gerrit picks. What is not picked by then follows after 4 January. |
 | Friday 1 January, evening | Building stops. A new fixed copy is made and tested by a chat that built none of it. |
-| Saturday 2 January | The walk with two phones. It gets a few steps more. |
+| Saturday 2 January | The walk with two phones. It got [seven steps more](test-on-2-january.md#the-simple-features). |
 | Sunday 3 January | Repairs only |
 
 The copy `mvp.6` stays as it is. Ignus gets that one if something new fails.

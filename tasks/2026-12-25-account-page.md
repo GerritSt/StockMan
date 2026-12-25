@@ -1,12 +1,15 @@
 ---
 title: A page for your account
-status: todo
+status: done
 phase: Build
 who: Claude, designed with Gerrit
 estimate: 3
 created: 2026-12-25
+done: 2026-12-25
 from: Gerrit asked on 25 December 2026 for an "account page"
 ---
+
+**Built on 25 December 2026.** See the [build log](../docs/build-log/account-page.md).
 
 **Settled** in [design round 24](../docs/design/mockups/2026-12-25-account-and-records/README.md): the account folds open below the name on the profile. The plan stands in [the simple features](../docs/plans/stages/2-field-mvp/simple-features.md#the-account-page).
 

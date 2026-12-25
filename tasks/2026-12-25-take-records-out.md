@@ -1,12 +1,15 @@
 ---
 title: Take all your records out in one Excel file
-status: todo
+status: done
 phase: Build
 who: Claude, designed with Gerrit
 estimate: 4
 created: 2026-12-25
+done: 2026-12-25
 from: Gerrit asked on 25 December 2026 to bring in the simple things that are still missing
 ---
+
+**Built on 25 December 2026.** See the [build log](../docs/build-log/records-out.md).
 
 **Settled** in [design round 24](../docs/design/mockups/2026-12-25-account-and-records/README.md): the file itself is shown before it is saved, and only a farmer sees it. The plan stands in [the simple features](../docs/plans/stages/2-field-mvp/simple-features.md#take-your-records-out).
 

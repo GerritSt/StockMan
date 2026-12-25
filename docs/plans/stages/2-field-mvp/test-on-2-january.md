@@ -97,6 +97,22 @@ Only for `mvp.7`. **Do steps 37 to 39 on phone A straight after step 35,** still
 | 39 | On Work, tap **Vet's visit**. Type a name for the vet and choose **Sick animal**. Choose 0042 and 44, **Sample LA** and **Comes later**, and save. | It asks **Medicine given to 2 cattle?** and saves only after your yes. Both cards show until when there is no slaughter. The report waits under Needs attention. |
 | 40 | Both phones have signal. On B, tap that report and take a photo of a page with small writing. On A, open the card of 0042 and tap **Report**. | You can read the page on both phones, and it no longer waits on either. |
 
+## The simple features
+
+Only for the copy that is made on the evening of 1 January, because `mvp.7` doesn't have them. A computer walks steps 41 to 46 in every test of the app.
+
+**Do steps 41 to 45 on phone A straight after step 39,** before anything else changes the sample farm. Do steps 46 and 47 on phone B after step 23.
+
+| | Do this | This must happen |
+| --- | --- | --- |
+| 41 | Open 0029, tap **Fix details**, then **Change** beside Kind. Choose Cow and save. Then tap **Undo**. | The button says **0029 is a cow**. After it the card says what the kind was. After Undo she is a heifer again. |
+| 42 | Start a session with Group 3, **Brand** and **Castrate**, and type **KB3**. Brand and castrate B-07. Then finish the session with one reason. | Each job has a button that names the job and B-07. Afterwards B-07 is a steer. |
+| 43 | On Work, tap **Wean** and choose Group 3. Let C-14 stay. Weigh C-11 at **152**, choose Heifer, and send it to Group 1. | The button says **Wean 1 calf**. C-11 is a heifer in Group 1, and C-14 is still a calf. |
+| 44 | On your profile, tap **Take my records out**, then **Send it to someone**. Send it to yourself and open it in Excel. | Four sheets. 0017 still has its zeros. B-07 is a steer with KB3, and the weight of C-11 is 152. |
+| 45 | Tap **Change the columns**. Leave out **Tag colour** and call **Kind** something else. Leave out the sheet **Weights**. Close the app, open the file again and send it. | The file is still the way you left it, on the phone and in Excel. **Put all back** gives the whole file. |
+| 46 | On B, tap your name on the profile, then **Change** beside Password. First type a wrong old password, then the right one. | First it says that the old password is wrong. Then it is changed, and the farm stays open. After signing out, only the new password works. |
+| 47 | On B, look for **Take my records out** on the profile. | It is not there, because only a farmer may do that. |
+
 **Two things that are meant to be so.** One person who signs in on two phones counts as one, so both phones can record in the same session. And a phone that is switched off can't give its session up, so the other one waits.
 
 ## What the computer covers

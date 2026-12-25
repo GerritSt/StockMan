@@ -47,6 +47,7 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 
 | Task | What you get | Finished |
 | --- | --- | --- |
+| [Your account](account-page.md) | Your name, email and password fold open on the profile, and there you sign out. | 2026-12-25 |
 | [Add cattle by tag, and sort them](add-by-tag.md) | Type tag after tag and each one is an animal at once, with the breed in eight parts. Cattle without a group can be typed or ticked into one. | 2026-12-24 |
 | [One farm day with all seventeen jobs](all-jobs-day.md) | Every common job works on one day, after the app is closed, and between two phones without signal. | 2026-12-25 |
 | [Other jobs on the card of an animal](animal-jobs.md) | Open an animal anywhere and record a treatment, a new tag, missing, a death or a reminder. Each can be undone. | 2026-12-25 |
@@ -71,6 +72,7 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 | [The farm remembers the other common jobs](other-jobs-record.md) | The other fifteen jobs can be saved, undone and told back. The pages for them come next. | 2026-12-24 |
 | [Medicine and feedback in the profile](profile-extras.md) | The profile shows the medicine you used before and lets you send feedback from your phone. | 2026-12-24 |
 | [Profiles and joining](profiles-and-joining.md) | The farmer invites someone with a code, and farmer, foreman and worker each see the pages for their work. | 2026-12-24 |
+| [Take all your records out](records-out.md) | Everything on the farm in one Excel file. You decide which columns and sheets are in it. | 2026-12-25 |
 | [Send the code, and ask what you think](send-code.md) | An invite code goes straight to WhatsApp or email, and the sample farm asks for feedback once the three small jobs are done. | 2026-12-24 |
 | [Excel, Word and print](session-files.md) | One session comes out as an Excel file, a Word file or a printed A4 page, and all three say the same. | 2026-12-24 |
 | [Seven jobs in one session](session-jobs.md) | Ear tags, condition, pregnancy, inspect and deworm stand beside weigh and vaccinate, with one Save. | 2026-12-25 |

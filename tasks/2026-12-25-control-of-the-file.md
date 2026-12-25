@@ -1,12 +1,15 @@
 ---
 title: Decide which columns and sheets are in your file
-status: todo
+status: done
 phase: Build
 who: Claude, designed with Gerrit
 estimate: 3
 created: 2026-12-25
+done: 2026-12-25
 from: Gerrit asked on 25 December 2026 for "full control of what they export"
 ---
+
+**Built on 25 December 2026.** See the [build log](../docs/build-log/records-out.md).
 
 **Settled** in [design round 25](../docs/design/mockups/2026-12-25-control-of-the-file/README.md): a list with **In the file** and **Left out**, as when weaning calves.
 
