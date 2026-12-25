@@ -38,6 +38,7 @@ node_modules/
 *.jpg
 !stockman/assets/images/*.jpg
 *.png
+!stockman/assets/images/*.png
 # Screenshots of design rounds are kept
 !docs/design/mockups/**/*.png
 !docs/build-log/pictures/*.png
