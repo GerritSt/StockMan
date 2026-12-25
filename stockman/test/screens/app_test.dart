@@ -10,9 +10,10 @@ import 'package:stockman/farm/people.dart';
 import 'package:stockman/farm/record.dart';
 import 'package:stockman/farm/sessions.dart';
 import 'package:stockman/screens/app.dart';
+import 'package:stockman/screens/farm_scope.dart';
 import 'package:stockman/screens/look/ear_tag.dart';
 import 'package:stockman/screens/look/header.dart';
-import 'package:stockman/screens/work/work_page.dart';
+import 'package:stockman/screens/words/session_words.dart';
 import 'package:stockman/storage/farm_files.dart';
 
 import '../pictures.dart';
@@ -21,12 +22,18 @@ import '../stand_ins.dart';
 const _me = FarmOnPhone(farm: 'farm', person: 'anna', device: 'phone-a');
 
 /// Opens the app on a farm that is on the phone already. [fill] puts something in it first.
-Future<void> openApp(WidgetTester tester, {Future<void> Function(FarmBook book)? fill}) async {
+Future<void> openApp(
+  WidgetTester tester, {
+  Future<void> Function(FarmBook book)? fill,
+  bool sample = true,
+  PickFile? pickFile,
+  TakePhoto? takePhoto,
+}) async {
   final files = MemoryFiles();
   final book = await openBook(await files.open(_me));
-  await book.startFarm(name: 'Sample Farm', personName: 'Anna', sample: true);
+  await book.startFarm(name: 'Sample Farm', personName: 'Anna', sample: sample);
   await fill?.call(book);
-  final phone = testPhone(files: files);
+  final phone = testPhone(files: files, pickFile: pickFile, takePhoto: takePhoto);
   await files.remember(phone.account.user!.id, _me);
 
   await tester.pumpWidget(StockMan(key: UniqueKey(), phone: phone));
@@ -165,7 +172,7 @@ void main() {
 
   testWidgets('an empty farm says what comes first', (tester) async {
     onPhone(tester);
-    await openApp(tester);
+    await openApp(tester, sample: false);
     expect(find.text('No cattle yet'), findsOneWidget);
     expect(find.text('Groups and camps'), findsNothing);
     await savePicture(tester, 'look-and-pages-empty');
@@ -185,7 +192,7 @@ void main() {
     await goTo(tester, 'Work');
     expect(button('Start new session'), findsOneWidget);
     await goTo(tester, 'Herd');
-    expect(find.text('Add cattle'), findsNothing);
+    expect(find.byTooltip('Add cattle'), findsNothing);
     expect(find.byTooltip('Groups and camps'), findsNothing);
     expect(find.text('Put in a group'), findsNothing);
   });

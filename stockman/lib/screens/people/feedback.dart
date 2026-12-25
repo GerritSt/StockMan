@@ -48,6 +48,8 @@ class _FeedbackState extends State<_Feedback> {
     children: [
       Choices<String>(
         {for (final kind in _kinds) kind: kind},
+        // On a narrow phone or with large text a word would be cut in two.
+        inRow: MediaQuery.sizeOf(context).width < MediaQuery.textScalerOf(context).scale(340) ? 1 : null,
         picked: _kind,
         onPicked: (kind) => setState(() => _kind = _kind == kind ? null : kind),
       ),
@@ -59,6 +61,8 @@ class _FeedbackState extends State<_Feedback> {
           minLines: 4,
           maxLines: 4,
           maxLength: 300,
+          // From the first line, so that Send stays above the keyboard.
+          scrollPadding: const EdgeInsets.fromLTRB(20, 20, 20, 190),
           textCapitalization: TextCapitalization.sentences,
           decoration: const InputDecoration(hintText: 'Say it in your own words', counterText: ''),
         ),

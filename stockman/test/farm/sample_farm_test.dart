@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:stockman/farm/attention.dart';
 import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
+import 'package:stockman/farm/jobs/pregnancy.dart';
 import 'package:stockman/farm/jobs/vaccinate.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/medicine.dart';
@@ -43,10 +45,26 @@ void main() {
     final weights = book.farm.results(tagged('0017').id, const Weigh());
     expect(weights.map((one) => one.data[Weigh.grams]), [310000, 334000]);
     expect(weights.last.latest.on.daysUntil(book.today), 42);
-    expect(book.farm.sessions.map((session) => session.open), [false, false, false]);
+    expect(book.farm.sessions.map((session) => session.open), [false, false, false, false]);
     final vaccine = book.farm.productsFor(const Vaccinate()).single;
     expect((vaccine.name, vaccine.lastBottle!.batch), ('Sample Vaccine', '007'));
-    expect(book.farm.cattle.where((animal) => animal.mayNotBeSlaughtered(book.today)), isEmpty);
+  });
+
+  test('it shows the other jobs as well: one to check today, a birth, a sale and calves on their way', () {
+    final [waiting] = book.farm.attention(book.today);
+    expect((waiting.waits, waiting.of), (Waits.check, tagged('0203').id));
+    expect(
+      [
+        for (final animal in book.farm.cattle)
+          if (animal.mayNotBeSlaughtered(book.today)) animal.tag,
+      ],
+      ['0203'],
+    );
+    expect(tagged('0340').mother, tagged('0305').id);
+    expect(book.farm.gone.single.tag, '0126');
+    final checked = book.farm.sessions.firstWhere((session) => session.jobs.contains(const Pregnancy()));
+    expect(checked.animals, hasLength(24));
+    expect(checked.left(const Pregnancy()), 0);
   });
 
   test('its breeds are pure, mixed, partly known, not sure and not filled in', () {

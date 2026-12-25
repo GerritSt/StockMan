@@ -6,6 +6,7 @@ import 'package:stockman/farm/breed.dart';
 import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
+import 'package:stockman/farm/jobs/dose.dart';
 import 'package:stockman/farm/jobs/vaccinate.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/medicine.dart';
@@ -140,7 +141,17 @@ Future<void> openAnimal(WidgetTester tester, String tag) async {
 int saved(MemoryStore store, String job) =>
     store.own.where((record) => record.kind == job && record.on.text == '2027-01-04').length;
 
-Future<void> openTable(WidgetTester tester) => tap(tester, 'Continue Group 2, 0 of 5 done');
+/// Goes on with the open session. A farmer reads how far it is on the button, a worker above it.
+Future<void> openTable(WidgetTester tester, {int done = 0}) async {
+  // The button stands at the top, and the page can have been scrolled.
+  await tester.drag(find.byType(ListView).last, const Offset(0, 900));
+  await tester.pumpAndSettle();
+  expect(find.textContaining('$done of 5 done'), findsOneWidget);
+  await tester.ensureVisible(find.textContaining('Continue'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.textContaining('Continue'));
+  await tester.pumpAndSettle();
+}
 
 void main() {
   setUpAll(loadFonts);
@@ -153,10 +164,10 @@ void main() {
       await openAnimal(tester, '0017');
       expect(find.text('Bonsmara cow'), findsOneWidget);
       expect(find.text('17 is also in the herd'), findsOneWidget);
-      expect(find.text('340 kg on 12 Nov 2026'), findsOneWidget);
+      expect(find.text('340 kg on 12 Nov'), findsOneWidget);
 
       await type(tester, '348.5');
-      expect(find.text('+8.5 kg since 12 Nov 2026'), findsOneWidget);
+      expect(find.text('+8.5 kg since 12 Nov'), findsOneWidget);
       await tap(tester, 'Save 348.5 kg for 0017');
       expect(find.text('1 of 2 jobs done'), findsOneWidget);
       expect(sessionOf(tester).result(idOf(bookOf(tester), '0017'), const Weigh())!.data, {
@@ -168,7 +179,7 @@ void main() {
       expect(find.text('Vaccine given to 0017?'), findsOneWidget);
       expect(find.text('Sample Vaccine, 2\u00A0ml'), findsOneWidget);
       expect(find.text('007'), findsOneWidget);
-      expect(find.text('until 25 Jan'), findsOneWidget);
+      expect(find.text('up to and including 25 Jan'), findsOneWidget);
       expect(saved(store, 'vaccinate'), 0);
       await tap(tester, 'Yes, vaccine given');
       expect(saved(store, 'vaccinate'), 1);
@@ -345,12 +356,12 @@ void main() {
     await openTable(tester);
     await openAnimal(tester, '0011');
     await tap(tester, 'Give to 0011');
-    expect(find.text('9 ml for 438 kg, weighed 12 Nov 2026'), findsOneWidget);
+    expect(find.text('9 ml for 438 kg, weighed 12 Nov'), findsOneWidget);
     expect(canTap(tester, 'Fill in the dose'), isFalse);
     await savePicture(tester, 'group-session-dose-by-weight');
     await tap(tester, 'Use 9 ml');
     await tap(tester, 'Yes, vaccine given');
-    expect(store.own.last.data[Vaccinate.given], 9000);
+    expect(store.own.last.data[Dose.given], 9000);
     await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();
 
@@ -360,7 +371,7 @@ void main() {
     await tester.enterText(find.byType(TextField), '7,5');
     await tester.pumpAndSettle();
     await tap(tester, 'Yes, vaccine given');
-    expect(store.own.last.data[Vaccinate.given], 7500);
+    expect(store.own.last.data[Dose.given], 7500);
   });
 
   testWidgets('after closing the app the session goes on', (tester) async {
@@ -440,6 +451,27 @@ void main() {
     expect(bookOf(tester).farm.group(bookOf(tester).farm.groups.first.id)!.cattle, hasLength(1));
   });
 
+  testWidgets('a search finds an old tag, in this session and in other groups', (tester) async {
+    onPhone(tester, width: 320, height: 600, text: 1.3);
+    await openWork(
+      tester,
+      fill: (book) async {
+        await startBoth(book);
+        await book.changeTag(idOf(book, '0011'), tag: '301', colour: 'green', reason: 'Lost');
+        await book.changeTag(idOf(book, '204'), tag: '302', colour: 'green', reason: 'Lost');
+      },
+    );
+    await openTable(tester);
+    await tester.tap(find.byTooltip('Find a tag number').hitTestable());
+    await tester.pumpAndSettle();
+    for (final (typed, tag) in [('0011', '301'), ('204', '302')]) {
+      await tester.enterText(find.byType(TextField), typed);
+      await tester.pumpAndSettle();
+      expect(tester.widgetList<EarTag>(find.byType(EarTag)).map((one) => one.tag), [tag]);
+      expect(find.text('Was $typed').hitTestable(), findsOneWidget);
+    }
+  });
+
   for (final (width, height, text, name) in [(360.0, 780.0, 1.0, ''), (320.0, 600.0, 1.3, '-small')]) {
     testWidgets('pictures at $width wide with text $text times', (tester) async {
       onPhone(tester, width: width, height: height, text: text);
@@ -455,11 +487,11 @@ void main() {
             id,
             idOf(book, 'N-02'),
             const Vaccinate(),
-            Vaccinate.dataOf(book.farm.session(id)!.bottle(const Vaccinate())!),
+            Dose.dataOf(book.farm.session(id)!.bottle(const Vaccinate())!),
           );
         },
       );
-      await tap(tester, 'Continue Group 2, 1 of 5 done');
+      await openTable(tester, done: 1);
       await picture('table');
       await openAnimal(tester, '0011');
       await type(tester, '700');

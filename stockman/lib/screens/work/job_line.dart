@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../look/look.dart';
+import '../look/word_button.dart';
 
 /// One job in the popup of an animal: its name on the left, and what is done or to do beside it.
 class JobLine extends StatelessWidget {
@@ -85,25 +86,34 @@ class Outcome extends StatelessWidget {
   final VoidCallback? onChange;
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      sign,
-      const SizedBox(width: 9),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: Look.heading.copyWith(fontSize: 17, color: warns ? Look.warning : null)),
-            for (final line in lines) Text(line, style: Look.small.copyWith(fontSize: 14, height: 1.25)),
-          ],
-        ),
-      ),
-      if (onChange != null)
-        TextButton(
-          onPressed: onChange,
-          style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 6)),
-          child: const Text('Change'),
-        ),
-    ],
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, space) {
+      // On a narrow phone or with large text the button goes below. Beside it words would be cut in two.
+      final narrow = space.maxWidth < MediaQuery.textScalerOf(context).scale(200);
+      final change = onChange == null
+          ? null
+          : Transform.translate(
+              // Below the result its first letter stands under the words, not the edge of the button.
+              offset: Offset(narrow ? -8 : 0, 0),
+              child: WordButton('Change', onPressed: onChange),
+            );
+      return Row(
+        children: [
+          sign,
+          const SizedBox(width: 9),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: Look.heading.copyWith(fontSize: 17, color: warns ? Look.warning : null)),
+                for (final line in lines) Text(line, style: Look.small.copyWith(fontSize: 14, height: 1.25)),
+                if (narrow) ?change,
+              ],
+            ),
+          ),
+          if (!narrow) ?change,
+        ],
+      );
+    },
   );
 }

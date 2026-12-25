@@ -5,6 +5,8 @@ import 'package:stockman/account/account.dart';
 import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
+import 'package:stockman/farm/jobs/all_jobs.dart';
+import 'package:stockman/farm/jobs/once.dart';
 import 'package:stockman/farm/people.dart';
 import 'package:stockman/farm/record.dart';
 import 'package:stockman/farm/record_store.dart';
@@ -16,6 +18,12 @@ import 'account/stand_in_account.dart';
 import 'sharing/stand_in_service.dart';
 
 /// Stand-ins for the phone and the internet, for every test that needs them.
+
+/// The jobs that are done again and again. Those that are done once, such as branding, have tests of their own.
+final everydayJobs = [
+  for (final job in allJobs)
+    if (job is! OnceJob) job,
+];
 
 /// Keeps records in memory. Set [fails] to try a phone that can't write.
 class MemoryStore implements RecordStore {
@@ -56,6 +64,15 @@ class MemoryFiles implements FarmFiles {
   @override
   Future<void> forget(String account, FarmOnPhone farm) async =>
       _farms[account]?.removeWhere((one) => one.farm == farm.farm);
+
+  final choices = <String, Map<String, Object?>>{};
+
+  @override
+  Future<Map<String, Object?>?> fileChoice(FarmOnPhone farm) async => choices[farm.device];
+
+  @override
+  Future<void> keepFileChoice(FarmOnPhone farm, Map<String, Object?> choice) async =>
+      choices[farm.device] = choice;
 
   @override
   Future<RecordStore> open(FarmOnPhone farm) async => stores[farm.device] ??= MemoryStore();
@@ -107,6 +124,9 @@ Phone testPhone({
   FarmFiles? files,
   Map<String, Uint8List>? saved,
   SendText? sendText,
+  SendFile? sendFile,
+  PickFile? pickFile,
+  TakePhoto? takePhoto,
   Account? account,
   FarmService? service,
   Clock? clock,
@@ -123,6 +143,9 @@ Phone testPhone({
       saved?[name] = bytes;
       return true;
     },
+    pickFile: pickFile ?? () async => null,
+    takePhoto: takePhoto ?? ({required camera}) async => null,
     sendText: sendText ?? (_) async => true,
+    sendFile: sendFile ?? (_, _) async => true,
   );
 }

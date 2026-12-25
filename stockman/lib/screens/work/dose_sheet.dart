@@ -3,14 +3,16 @@ import 'package:flutter/material.dart';
 import '../../farm/cattle.dart';
 import '../../farm/checks.dart';
 import '../../farm/jobs/job.dart';
-import '../../farm/jobs/vaccinate.dart';
+import '../../farm/jobs/dose.dart';
 import '../../farm/medicine.dart';
 import '../../farm/problems.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../look/ear_tag.dart';
+import '../look/last_look.dart' show quickTapRest;
 import '../look/look.dart';
 import '../look/popup.dart';
+import '../look/word_button.dart';
 import '../words/animal_words.dart';
 import '../words/check_words.dart';
 import '../words/day_words.dart';
@@ -30,10 +32,6 @@ Future<void> openDose(
   title: '${jobResult(job.id)} given to ${tagWords(animal)}?',
   builder: (_) => _DoseSheet(sessionId, animal, job),
 );
-
-/// Nothing can be tapped for this long after a save, and right after this sheet opens. So a second quick
-/// tap never lands on another button.
-const quickTapRest = Duration(milliseconds: 400);
 
 class _DoseSheet extends StatefulWidget {
   const _DoseSheet(this.sessionId, this.animal, this.job);
@@ -72,7 +70,7 @@ class _DoseSheetState extends State<_DoseSheet> {
     try {
       await FarmScope.of(
         context,
-      ).book.record(widget.sessionId, widget.animal.id, widget.job, Vaccinate.dataOf(bottle, given: given));
+      ).book.record(widget.sessionId, widget.animal.id, widget.job, Dose.dataOf(bottle, given: given));
     } on FarmProblem catch (problem) {
       if (!mounted) return;
       setState(() {
@@ -98,7 +96,7 @@ class _DoseSheetState extends State<_DoseSheet> {
       session: widget.sessionId,
       animal: widget.animal.id,
       job: widget.job,
-      data: Vaccinate.dataOf(bottle),
+      data: Dose.dataOf(bottle),
     );
     final product = jobResult(widget.job.id);
     return PopScope(
@@ -132,7 +130,7 @@ class _DoseSheetState extends State<_DoseSheet> {
           if (bottle.label.noSlaughter > 0)
             _Row(
               'No slaughter',
-              'until ${dayWords(scope.book.today.plus(bottle.label.noSlaughter), today: scope.book.today)}',
+              lastDayWords(scope.book.today.plus(bottle.label.noSlaughter), today: scope.book.today),
             ),
           const SizedBox(height: 10),
           if (byWeight) ..._dose(checks.where((check) => check.about == Looks.doseForAnimal).firstOrNull),
@@ -167,6 +165,8 @@ class _DoseSheetState extends State<_DoseSheet> {
   List<Widget> _dose(Check? worked) => [
     TextField(
       controller: _ml,
+      // The worked out dose and the buttons below it stay above the keyboard.
+      scrollPadding: const EdgeInsets.fromLTRB(20, 20, 20, 190),
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
       decoration: const InputDecoration(labelText: 'Dose given', suffixText: 'ml'),
       onChanged: (_) => setState(() => _problem = null),
@@ -177,9 +177,12 @@ class _DoseSheetState extends State<_DoseSheet> {
         child: Text(checkWords(worked), style: Look.small),
       ),
     if (worked?.facts['dose'] case final int dose when Label.doseFrom(_ml.text) != dose)
-      OutlinedButton(
-        onPressed: () => setState(() => _ml.text = numberWords(dose / 1000)),
-        child: Text('Use ${mlWords(dose)}'),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: WordButton(
+          'Use ${mlWords(dose)}',
+          onPressed: () => setState(() => _ml.text = numberWords(dose / 1000)),
+        ),
       ),
     const SizedBox(height: 6),
   ];
@@ -207,9 +210,6 @@ class _Row extends StatelessWidget {
     ),
   );
 }
-
-/// The tag in a sentence. An animal can be in the herd before it has one.
-String tagWords(Animal animal) => animal.tag.isEmpty ? 'this animal' : animal.tag;
 
 /// What it is, such as Bonsmara cow.
 String kindOf(Animal animal) => animalWords(animal.kind, switch (animal.breed) {

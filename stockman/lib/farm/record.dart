@@ -129,6 +129,19 @@ abstract final class What {
   // An animal. Its kind is cow, heifer, bull, steer or calf.
   static const tag = 'tag', colour = 'colour', kind = 'kind', born = 'born', breed = 'breed', group = 'group';
 
+  /// Female or male, and the IDs of its parents.
+  static const sex = 'sex', mother = 'mother', father = 'father';
+
+  /// What waits for someone, see `attention.dart`. Each is empty again when it is solved.
+  static const missing = 'missing', check = 'check', reminder = 'reminder', count = 'count';
+
+  /// It stays without a tag, so nobody has to give it one.
+  static const untagged = 'untagged';
+
+  /// What the app has no place of its own for, such as a column of the farmer's own list: the name of each
+  /// and what stands in it. It is shown and never calculated with.
+  static const details = 'details';
+
   /// Two phones added the same animal. This one is the other one.
   static const sameAs = 'sameAs';
 

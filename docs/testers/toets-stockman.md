@@ -48,7 +48,7 @@ Onderaan is drie bladsye: **Farm** (die plaas), **Work** (die werk) en **Herd** 
    - **Correct one weight and finish.** Tik op 'n gewig wat jy gestoor het, tik 'n ander een in en sê hoekom. Tik dan op **Finish session**. Jy hoef nie die hele groep te doen nie.
 2. **Vat die resultate saam.** Tik nadat jy klaar is op **Print**, **Word** of **Excel**.
 3. **Sonder sein.** Skakel vliegtuigmodus aan, maak die app toe en weer oop. Is alles nog daar?
-4. **Jou eie manier.** Tik op **Herd**, dan op **Add cattle**, en voeg 'n paar oorplaatjienommers by wat jy uitdink. Tik op **Farm** op 'n groep en skuif dit na 'n ander kamp.
+4. **Jou eie manier.** Tik op **Herd**, dan op die **+** (Add cattle), en voeg 'n paar oorplaatjienommers by wat jy uitdink. Tik op **Farm** op 'n groep en skuif dit na 'n ander kamp.
 
 Probeer dit ook buite, in die son en met een hand.
 

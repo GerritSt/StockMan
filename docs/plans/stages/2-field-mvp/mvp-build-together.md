@@ -74,6 +74,15 @@ flowchart LR
   t15["15 Two phones disagree"] --> t18["18 The app for Ignus"]
   t16["16 Profiles and joining"] --> t18["18 The app for Ignus"]
   t17["17 Take over a session"] --> t18["18 The app for Ignus"]
+  t18["18 The app for Ignus"] --> t19["19 The other jobs"]
+  t19["19 The other jobs"] --> t20["20 Session jobs"]
+  t19["19 The other jobs"] --> t21["21 One animal"]
+  t19["19 The other jobs"] --> t22["22 In and out"]
+  t19["19 The other jobs"] --> t23["23 Dip and count"]
+  t20["20 Session jobs"] --> t24["24 All jobs, one day"]
+  t21["21 One animal"] --> t24["24 All jobs, one day"]
+  t22["22 In and out"] --> t24["24 All jobs, one day"]
+  t23["23 Dip and count"] --> t24["24 All jobs, one day"]
 ```
 
 | | Task | Waits for | Check |
@@ -96,6 +105,12 @@ flowchart LR
 | 16 | [Profiles and joining](../../../../tasks/2026-12-24-profiles-and-joining.md) | 8, 7 | F13 |
 | 17 | [Take over a session](../../../../tasks/2026-12-24-take-over.md) | 14, 7 | F15 |
 | 18 | [The app for Ignus](../../../../tasks/2026-12-23-app-for-ignus.md) | 10, 15, 16, 17 | F1 |
+| 19 | [The farm remembers the other common jobs](../../../../tasks/2026-12-24-other-jobs-record.md) | 18 | F16 |
+| 20 | [Five more jobs in a session](../../../../tasks/2026-12-24-session-jobs.md) | 19 | F16 |
+| 21 | [One animal at any time: treat, new tag, missing, death and a reminder](../../../../tasks/2026-12-24-animal-jobs.md) | 19 | F17 |
+| 22 | [Cattle in and out: birth, buy and sell](../../../../tasks/2026-12-24-cattle-in-out-pages.md) | 19 | F18 |
+| 23 | [Dip, count and what needs attention](../../../../tasks/2026-12-24-dip-count-attention.md) | 19 | F19 |
+| 24 | [All jobs on one farm day](../../../../tasks/2026-12-24-all-jobs-day.md) | 20, 21, 22, 23 | F20 |
 
 **Tasks that can run at the same time never own the same file.** This was checked for every pair.
 
@@ -143,12 +158,7 @@ He asked for code that is "easy for me to understand therefore modular and in go
 
 ## What only Gerrit can do
 
-None of this holds up the other tasks. The steps are in the [plan](mvp-build-plan.md#sign-in).
-
-1. A new, empty Supabase project with **Confirm email** off, and its address and public key in the settings file on his laptop. Needed before anyone can sign in on a real phone.
-2. Paste the file of the farm service into that project, once task 2 is done.
-3. Look at the app on his own Android phone, and have a second Android phone ready for 2 January.
-4. Say yes before the app code goes into development, and before `main` changes.
+None of this holds up the other tasks. The steps, in order and with their guides, are in [What Gerrit does before 4 January](before-4-january.md).
 
 ## If time runs short
 

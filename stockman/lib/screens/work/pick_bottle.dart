@@ -6,6 +6,7 @@ import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
+import '../look/word_button.dart';
 import '../words/job_words.dart';
 import 'bottle_form.dart';
 
@@ -277,7 +278,7 @@ class _BottlePopupState extends State<_BottlePopup> {
           ],
         ),
       ),
-      TextButton(onPressed: () => _go(_Asks.label), child: const Text('Change')),
+      WordButton('Change', label: 'Change the dose', onPressed: () => _go(_Asks.label)),
     ],
   );
 }

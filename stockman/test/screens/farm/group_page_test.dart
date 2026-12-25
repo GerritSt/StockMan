@@ -156,6 +156,7 @@ void main() {
   testWidgets('cattle from the rest of the herd are ticked into it', (tester) async {
     await openGroup(tester, 'Group 2');
     final before = book.farm.groups[1].cattle.length;
+    final eight = book.farm.cattle.singleWhere((animal) => animal.tag == '0008').id;
     await tapOn(tester, find.text('Add cattle'));
     await savePicture(tester, 'groups-and-camps-add-cattle');
     await tapOn(tester, find.text('Tick them in the list'));
@@ -173,6 +174,13 @@ void main() {
     // With those of the start of the farm, because that was the same day.
     expect(find.text('${before + 2} cattle put in Group 2'), findsOneWidget);
     expect(find.text('${before + 2} cattle'), findsOneWidget);
+
+    // 0008 and 0014 go back to the group that they came from.
+    expect(find.text('2 cattle put in Group 2'), findsOneWidget);
+    await tapOn(tester, find.text('Undo'));
+    expect(find.text('Undone'), findsWidgets);
+    expect(book.farm.groups[1].cattle, hasLength(before));
+    expect(book.farm.animal(eight)!.group, book.farm.groups[0].id);
   });
 
   testWidgets('cattle that came in one after another are one line', (tester) async {

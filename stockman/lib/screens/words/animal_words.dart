@@ -1,4 +1,5 @@
 import '../../farm/breed.dart';
+import '../../farm/cattle.dart';
 
 /// What an animal is, in a few words: Cow, or Bonsmara × Angus cow. [breed] is its short name.
 String animalWords(String kind, [String breed = '']) {
@@ -30,3 +31,6 @@ String shareWords(int share, int of) =>
       '7/8': '⅞',
     }['$share/$of'] ??
     '$share/$of';
+
+/// The tag in a sentence. An animal can be in the herd before it has one.
+String tagWords(Animal animal) => animal.tag.isEmpty ? 'this animal' : animal.tag;

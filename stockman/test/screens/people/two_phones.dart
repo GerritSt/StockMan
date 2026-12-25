@@ -19,6 +19,9 @@ class Someone {
   final StandInService service;
   var files = MemoryFiles();
 
+  /// The texts that went to the phone, to send with WhatsApp or email.
+  final sent = <String>[];
+
   static Future<Someone> withPhone(String name, Online online) async {
     final account = StandInAccount();
     await account.register(name: name, email: '${name.toLowerCase()}@example.com', password: 'sample-pass');
@@ -26,8 +29,17 @@ class Someone {
   }
 
   /// Opens the app on this phone, as if it was closed before.
-  Future<void> pickUp(WidgetTester tester, {Clock? clock}) =>
-      openStockMan(tester, files: files, account: account, service: service, clock: clock);
+  Future<void> pickUp(WidgetTester tester, {Clock? clock}) => openStockMan(
+    tester,
+    files: files,
+    account: account,
+    service: service,
+    clock: clock,
+    sendText: (text) async {
+      sent.add(text);
+      return true;
+    },
+  );
 }
 
 /// Goes back to the page with the buttons at the bottom.

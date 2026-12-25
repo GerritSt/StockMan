@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../account/account.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
+import '../look/word_button.dart';
 import 'form_page.dart';
+import 'google_button.dart';
 
 /// Creating an account and signing in. The start page shows it when nobody is signed in.
 class AccountPages extends StatelessWidget {
@@ -15,8 +18,14 @@ class AccountPages extends StatelessWidget {
   @override
   Widget build(BuildContext context) => WelcomePhoto(
     children: [
-      FilledButton(
-        style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: Look.text),
+      const GoogleButton(),
+      OutlinedButton(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size.fromHeight(54),
+          foregroundColor: Colors.white,
+          side: const BorderSide(color: Colors.white),
+          textStyle: Look.button,
+        ),
         onPressed: () => _open(context, isNew: true),
         child: const Text('Create an account'),
       ),
@@ -106,8 +115,6 @@ class _AccountFormState extends State<_AccountForm> {
       _password = TextEditingController();
   bool _showPassword = false;
 
-  static const _shortest = 8;
-
   @override
   void dispose() {
     _name.dispose();
@@ -118,13 +125,12 @@ class _AccountFormState extends State<_AccountForm> {
 
   /// The first thing that is still missing, or null.
   String? get _missing {
-    final email = _email.text.trim(), short = _shortest - _password.text.length;
+    final email = _email.text.trim();
     if (_isNew && _name.text.trim().isEmpty) return 'Enter your name';
     if (email.isEmpty) return 'Enter your email';
     if (!RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(email)) return 'Check the email';
     if (_password.text.isEmpty) return 'Enter a password';
-    if (_isNew && short > 0) return short == 1 ? '1 more character' : '$short more characters';
-    return null;
+    return _isNew ? tooShort(_password.text) : null;
   }
 
   Future<void> _send() async {
@@ -132,7 +138,12 @@ class _AccountFormState extends State<_AccountForm> {
     if (_isNew) {
       await account.register(name: _name.text, email: _email.text, password: _password.text);
     } else {
-      await account.signIn(email: _email.text, password: _password.text);
+      try {
+        await account.signIn(email: _email.text, password: _password.text);
+      } on AccountProblem catch (problem) {
+        if (problem != AccountProblem.wrongPassword || !await account.offersGoogle) rethrow;
+        throw AccountProblem.wrongPasswordOrGoogle;
+      }
     }
     // The phone may offer to keep the password.
     TextInput.finishAutofillContext();
@@ -148,9 +159,9 @@ class _AccountFormState extends State<_AccountForm> {
       button: _isNew ? 'Create account' : 'Sign in',
       missing: _missing,
       onDone: _send,
-      below: TextButton(
+      below: WordButton(
+        _isNew ? 'I already have an account' : 'Create an account',
         onPressed: () => setState(() => _isNew = !_isNew),
-        child: Text(_isNew ? 'I already have an account' : 'Create an account'),
       ),
       fields: [
         if (_isNew)
@@ -174,9 +185,9 @@ class _AccountFormState extends State<_AccountForm> {
           longest: 60,
           hidden: !_showPassword,
           fillIn: _isNew ? AutofillHints.newPassword : AutofillHints.password,
-          beside: OutlinedButton(
+          beside: WordButton(
+            _showPassword ? 'Hide' : 'Show',
             onPressed: () => setState(() => _showPassword = !_showPassword),
-            child: Text(_showPassword ? 'Hide' : 'Show'),
           ),
         ),
       ],

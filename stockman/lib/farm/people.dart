@@ -14,16 +14,20 @@ enum Act {
   changePeople,
   answerQuestions,
 
+  /// Everything on the farm in one file that leaves the phone.
+  takeRecordsOut,
+
   /// Things that everyone may do for themselves, such as changing their own name.
   own,
 }
 
 /// The table of profiles in docs/architecture/sharing.md. It stands nowhere else.
 bool may(Profile profile, Act act) => switch (profile) {
-  Profile.farmer || Profile.foreman => true,
+  Profile.farmer => true,
+  Profile.foreman => act != Act.takeRecordsOut,
   Profile.worker => switch (act) {
     Act.recordWork || Act.addTagInSession || Act.own => true,
-    Act.changeHerd || Act.changePeople || Act.answerQuestions => false,
+    Act.changeHerd || Act.changePeople || Act.answerQuestions || Act.takeRecordsOut => false,
   },
 };
 

@@ -3,7 +3,7 @@ title: Stage 2 · What the field MVP is
 summary: Two people run one farm's cattle work on StockMan for a week, then more testers join.
 status: draft
 share: true
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Stage 2 · Field MVP
@@ -73,7 +73,7 @@ They are built last and must not hold up the farm's week. If recording is ready 
 ### Can wait
 
 - **For Beta:** animal photos, separate reports for each cattle owner, help pages.
-- **After that:** estimated weights, forecasts, weaning and branding pages, a farm map that shows which cattle are in which camp, reminders sent to the phone, scales and tag readers. See the [later list](../../product-experience.md#nice-to-haves).
+- **After that:** estimated weights, forecasts, a farm map that shows which cattle are in which camp, reminders sent to the phone, scales and tag readers. See the [later list](../../product-experience.md#nice-to-haves).
 
 [Product experience](../../product-experience.md#mvp--one-complete-working-day) compares the core job with what the app does today.
 
@@ -205,6 +205,7 @@ This is the largest piece of building in the field MVP. The [business account](.
 **Agreed by Gerrit on 22 December 2026 and widened by him on 23 December**, from the [activity list](https://github.com/GerritSt/StockMan/blob/development/docs/research/livestock-activities.md). This sets the scope and does not approve building.
 
 - **Already in the app:** weigh and vaccinate. Record the vaccine's expiry date with the product and batch.
+- **Added by Gerrit on 25 December:** wean and brand. They still need a design, with other [simple features](simple-features.md).
 - **Next to Excel:** print a finished session or save it as Word. The [design](../../../design/brief.md#when-something-goes-wrong-or-changes) is agreed.
 - **New, animal by animal:** check ear tags, inspect an animal (such as hooves, eyes or udder), score body condition, deworm and check pregnancy.
 - **New, on their own page:** treat, dip, birth, death, buy, sell, move, count, new tag and missing.

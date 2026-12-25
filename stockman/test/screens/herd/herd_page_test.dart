@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm_book.dart';
+import 'package:stockman/farm/attention.dart';
 import 'package:stockman/farm/groups.dart';
+import 'package:stockman/farm/in_and_out.dart';
+import 'package:stockman/farm/treatment.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/people.dart';
 import 'package:stockman/farm/record.dart';
@@ -73,7 +76,7 @@ void main() {
     await tap(tester, heading('Kind'));
     expect(tags(tester).take(3), ['0008', '0011', '0017']);
     await tap(tester, heading('Kind'));
-    expect(tags(tester).take(3), ['C-11', 'C-14', '44']);
+    expect(tags(tester).take(3), ['0340', 'C-11', 'C-14']);
 
     await tap(tester, heading('Group'));
     expect(tags(tester).take(3), ['0008', '0011', '0014']);
@@ -98,6 +101,9 @@ void main() {
     expect(tags(tester).last, '5');
     await tap(tester, heading('Group'));
     expect(tags(tester), ['204', '17', '0017', '18', '5']);
+
+    await tap(tester, find.byTooltip('Filter'));
+    expect(find.text('Sold or dead'), findsNothing, reason: 'none left this herd yet');
   });
 
   testWidgets('the filter only filters, and each filter in use has a label that takes it off', (
@@ -162,16 +168,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('N-05').hitTestable(), findsOneWidget);
     expect(tags(tester).length, inInclusiveRange(8, 20));
-    // The headings stay, and Add cattle is only a plus now.
+    // The headings stay. Add cattle is only a plus, with its name for a screen reader.
     expect(heading('Weight').hitTestable(), findsOneWidget);
     expect(find.text('Add cattle').hitTestable(), findsNothing);
-    expect(find.byTooltip('Add cattle'), findsOneWidget);
+    final plus = tester.getSize(find.byTooltip('Add cattle'));
+    expect(plus.shortestSide, inInclusiveRange(48, 56), reason: 'easy to hit, and small');
   });
 
   test('sorting by weight and finding a tag stay far under 100 ms with 100 cattle', () async {
-    final farm = (await sampleFarm()).farm;
+    final book = await sampleFarm(), farm = book.farm;
     final watch = Stopwatch()..start();
-    final byWeight = (HerdView()..sortBy(HerdColumn.weight)).cattleOf(farm);
+    final byWeight = (HerdView()..sortBy(HerdColumn.weight)).cattleOf(farm, book.today);
     final found = farm.find('17');
     expect(watch.elapsedMilliseconds, lessThan(100));
     expect((byWeight.first.tag, found.first.tag), ('C-14', '17'));
@@ -236,7 +243,7 @@ void main() {
       (_) => Entry('dosed', about: [cow], changes: [Change(cow, What.noSlaughterUntil, '2027-01-25')]),
     );
     await showHerd(tester, book);
-    expect(find.text('No slaughter until 25 Jan'), findsOneWidget);
+    expect(find.text('No slaughter up to and including 25 Jan'), findsOneWidget);
     await savePicture(tester, 'herd-and-animal-slaughter');
     debugDisableShadows = true;
   });
@@ -265,7 +272,9 @@ void main() {
     final book = await sampleFarm();
     await showHerd(tester, book);
     expect(find.text('5 without a group'), findsOneWidget);
-    await tap(tester, find.text('Add cattle'));
+    await tap(tester, find.byTooltip('Add cattle'));
+    await savePicture(tester, 'cattle-in-out-pages-add');
+    await tap(tester, find.text('Type the tags'));
     expect(find.text('0 added'), findsOneWidget);
     await tap(tester, find.byType(BackButton));
     await tap(tester, find.text('Put in a group'));
@@ -281,13 +290,44 @@ void main() {
       (_) => Entry('profile-changed', changes: [Change('anna', What.profile, Profile.worker.name)]),
     );
     await tester.pumpAndSettle();
-    for (final words in ['Add cattle', '5 without a group', 'Put in a group']) {
+    for (final words in ['5 without a group', 'Put in a group']) {
       expect(find.text(words), findsNothing);
     }
+    expect(find.byTooltip('Add cattle'), findsNothing);
     expect(find.byTooltip('Groups and camps'), findsNothing);
     await tap(tester, heading('Weight'));
     await tap(tester, find.text('C-14'));
     expect(find.text('Angus calf'), findsOneWidget);
+  });
+
+  testWidgets('the filter finds the cattle that need attention, and those that were sold or died', (
+    tester,
+  ) async {
+    onPhone(tester);
+    final book = await sampleFarm();
+    String id(String tag) => book.farm.cattle.singleWhere((animal) => animal.tag == tag).id;
+    await showHerd(tester, book);
+    final waiting = book.farm.attention(book.today).map((one) => one.of).toSet().length;
+    await book.treat(id('0017'), problem: 'Eye', checkAfter: 0);
+    await book.sellCattle([id('0008')], to: 'auction', buyer: 'Sample Auctions');
+    await book.recordDeath(id('0011'), cause: 'Lightning');
+    await tester.pumpAndSettle();
+    await tap(tester, find.byTooltip('Filter'));
+    await tap(tester, find.text('Needs attention'));
+    await tap(tester, find.text('Show ${waiting + 1 == 1 ? '1 animal' : '${waiting + 1} cattle'}'));
+    expect(tags(tester), contains('0017'));
+
+    await tap(tester, find.byTooltip('Filter'));
+    await tap(tester, find.text('Sold or dead'));
+    await savePicture(tester, 'cattle-in-out-pages-filter');
+    await tap(tester, find.text('Show 3 cattle'));
+    // 0126 was sold before in the sample farm.
+    expect(tags(tester), ['0008', '0011', '0126']);
+    expect(find.textContaining('Sold'), findsWidgets);
+    expect(find.textContaining('Died'), findsOneWidget);
+    await savePicture(tester, 'cattle-in-out-pages-gone');
+    await tap(tester, find.bySemanticsLabel('Remove Sold or dead'));
+    expect(tags(tester).first, '0014');
   });
 
   for (final (width, height, text) in [(360.0, 720.0, 1.0), (320.0, 600.0, 1.3)]) {

@@ -8,10 +8,10 @@ import '../look/land_photo.dart';
 import '../look/look.dart';
 import '../words/count_words.dart';
 import '../words/day_words.dart';
+import '../words/session_words.dart';
 import 'record_popup.dart';
 import 'session_files.dart';
 import 'session_summary.dart';
-import 'work_page.dart';
 
 /// Shows what came of a session right after it was finished, in the place of the page it was recorded on.
 void showFinished(NavigatorState pages, String sessionId) =>

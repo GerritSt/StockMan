@@ -8,16 +8,29 @@ const mayUse = {
   'account': <String>{},
   'storage': {'farm'},
   'output': {'farm'},
+  'input': {'farm'},
   'sharing': {'farm', 'storage'},
-  'screens': {'farm', 'account', 'storage', 'output', 'sharing'},
+  'screens': {'farm', 'account', 'storage', 'input', 'output', 'sharing'},
 };
 
 /// Packages and parts of Dart that only one folder needs.
 const packages = {
-  'farm': {'dart:async', 'dart:convert', 'dart:math'},
-  'account': {'dart:async', 'dart:convert', 'dart:io', 'package:supabase_flutter/', 'package:path_provider/'},
+  'farm': {'dart:async', 'dart:convert', 'dart:math', 'dart:typed_data'},
+  'account': {
+    'dart:async',
+    'dart:convert',
+    'dart:io',
+    'package:supabase_flutter/',
+    'package:path_provider/',
+    // Only for phone_browser.dart, which opens the page of Google.
+    'package:app_links/',
+    'package:flutter/services.dart',
+    'package:flutter/widgets.dart',
+    'package:url_launcher/',
+  },
   'storage': {'dart:async', 'dart:convert', 'dart:io', 'dart:typed_data'},
   'output': {'dart:convert', 'dart:typed_data', 'package:archive/', 'package:pdf/'},
+  'input': {'dart:convert', 'package:archive/'},
   'sharing': {'dart:async', 'dart:convert', 'package:supabase_flutter/'},
   'screens': {
     'dart:async',

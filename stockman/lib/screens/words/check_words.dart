@@ -7,10 +7,13 @@ String checkWords(Check check) {
   final facts = check.facts;
   String day() => dayWords(Day(facts['on'] as String), today: Day(facts['today'] as String));
   return switch (check.about) {
+    Looks.unusualWeight when facts.isEmpty => 'That is very heavy. Read the scale again.',
     Looks.unusualWeight => 'Far from ${_number(facts['last'])} kg. Read the scale again.',
     Looks.doseForAnimal when facts.isEmpty => 'No weight yet to work out the dose. Read the label.',
     Looks.doseForAnimal =>
       '${_number(facts['dose'])} ml for ${_number(facts['grams'])} kg, weighed ${_inside(day())}',
+    Looks.unusualDose =>
+      '${facts['more'] == true ? 'Much more' : 'Much less'} than the label. Type it again.',
     Looks.tooYoung when facts['months'] == null =>
       'The label says from ${_months(facts['youngest'])}. The age is not known.',
     Looks.tooYoung => 'The label says from ${_months(facts['youngest'])}. This one is ${facts['months']}.',

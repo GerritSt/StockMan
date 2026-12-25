@@ -8,7 +8,7 @@ import '../look/look.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
 import '../words/profile_words.dart';
-import '../work/work_page.dart';
+import '../words/session_words.dart';
 import 'change_person.dart';
 import 'pick_profile.dart';
 
@@ -64,7 +64,11 @@ class _PersonSheetState extends State<_PersonSheet> {
           onSave: picked == now || stays ? null : () => _change(scope, picked),
         ),
         const SizedBox(height: 4),
-        TextButton(onPressed: _takeOff, child: Text('Take $name off the farm')),
+        TextButton(
+          onPressed: _takeOff,
+          style: TextButton.styleFrom(foregroundColor: Look.warning),
+          child: Text('Take $name off the farm'),
+        ),
         TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close')),
       ],
     );
@@ -101,7 +105,7 @@ class _TakeOffSheet extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(
-                '$name is busy with ${sessionName(farm, session)}. It stops with the ${_done(session)} of '
+                '$name is busy with ${sessionName(farm, session)}. It stops with the ${cattleDone(session)} of '
                 '${session.animals.length} that arrived. What is only on that phone won\'t come in.',
                 style: Look.strong.copyWith(color: Look.warning),
               ),
@@ -122,7 +126,4 @@ class _TakeOffSheet extends StatelessWidget {
       ],
     );
   }
-
-  int _done(Session session) =>
-      session.animals.where((animal) => !session.jobs.any((job) => session.toDo(animal, job))).length;
 }

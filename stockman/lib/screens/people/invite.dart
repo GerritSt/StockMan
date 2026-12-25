@@ -111,14 +111,12 @@ class _ShowCode extends StatefulWidget {
 class _ShowCodeState extends State<_ShowCode> {
   bool _copied = false;
 
+  String _message(String farm) =>
+      'Join $farm in StockMan. Create an account, choose Join a farm and type ${widget.code.inWords}. '
+      'The code works once, until tomorrow.';
+
   Future<void> _copy(String farm) async {
-    await Clipboard.setData(
-      ClipboardData(
-        text:
-            'Join $farm in StockMan. Create an account, choose Join a farm and type ${widget.code.inWords}. '
-            'The code works once, until tomorrow.',
-      ),
-    );
+    await Clipboard.setData(ClipboardData(text: _message(farm)));
     if (mounted) setState(() => _copied = true);
   }
 
@@ -131,7 +129,7 @@ class _ShowCodeState extends State<_ShowCode> {
 
   @override
   Widget build(BuildContext context) {
-    final scope = FarmScope.of(context);
+    final scope = FarmScope.of(context), phone = AppScope.of(context).phone;
     final close = TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close'));
     if (openCode(scope.book) != widget.code) {
       return Column(
@@ -167,14 +165,20 @@ class _ShowCodeState extends State<_ShowCode> {
           ),
         ),
         const SizedBox(height: 12),
-        FilledButton(
+        SaveButton(
+          'Send the code',
+          whileBusy: 'One moment',
+          onSave: () => phone.sendText(_message(scope.farm.farmName)),
+        ),
+        const SizedBox(height: 4),
+        TextButton(
           onPressed: () => _copy(scope.farm.farmName),
           child: Text(_copied ? 'Copied. Paste it in a message' : 'Copy the code'),
         ),
         const SizedBox(height: 4),
         SaveButton(
           'Take the code back',
-          quiet: true,
+          warns: true,
           whileBusy: 'One moment',
           onSave: () => _takeBack(scope),
         ),

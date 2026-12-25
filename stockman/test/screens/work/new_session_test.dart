@@ -33,7 +33,7 @@ void main() {
       await tap(tester, 'Vaccinate');
       expect(canTap(tester, 'Choose the vaccine bottle'), isFalse);
 
-      await tap(tester, 'Choose the bottle');
+      await tap(tester, 'Choose');
       await tap(tester, 'Sample Vaccine');
       expect(canTap(tester, 'Compare the bottle'), isFalse);
       await tap(tester, 'It matches the bottle');
@@ -56,7 +56,7 @@ void main() {
       // Back goes to Work, not to the page that is done.
       await tester.pageBack();
       await tester.pumpAndSettle();
-      expect(button('Continue Group 2, 0 of 5 done'), findsOneWidget);
+      await openTable(tester);
     });
   }
 

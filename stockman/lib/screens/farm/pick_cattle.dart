@@ -2,24 +2,27 @@ import 'package:flutter/material.dart';
 
 import '../../farm/cattle.dart';
 import '../farm_scope.dart';
+import '../herd/herd_filter.dart';
 import '../herd/herd_list.dart';
 import '../look/choices.dart';
 import '../look/ear_tag.dart';
 import '../look/header.dart';
 import '../look/look.dart';
+import '../look/word_button.dart';
 import '../words/count_words.dart';
 
 /// Lets someone tick animals out of [cattle]. Gives their IDs, or null when they went back.
 ///
 /// [button] gives the words on the button for that many, and it can't be tapped at none unless
-/// [noneIsFine]. [confirm] can ask once more before the list closes. What was ticked stays when the
-/// answer is no.
+/// [noneIsFine]. Without [tickAll] each animal has to be ticked by itself. [confirm] can ask once more
+/// before the list closes. What was ticked stays when the answer is no.
 Future<List<String>?> pickCattle(
   BuildContext context, {
   required String title,
   required List<Animal> cattle,
   required String Function(int ticked) button,
   bool noneIsFine = false,
+  bool tickAll = true,
   List<String> ticked = const [],
   Future<bool> Function(BuildContext context, List<String> ticked)? confirm,
 }) {
@@ -32,6 +35,7 @@ Future<List<String>?> pickCattle(
         cattle: cattle,
         button: button,
         noneIsFine: noneIsFine,
+        tickAll: tickAll,
         ticked: ticked,
         confirm: confirm,
       ),
@@ -45,6 +49,7 @@ class _PickCattle extends StatefulWidget {
     required this.cattle,
     required this.button,
     required this.noneIsFine,
+    required this.tickAll,
     required this.ticked,
     required this.confirm,
   });
@@ -52,7 +57,7 @@ class _PickCattle extends StatefulWidget {
   final String title;
   final List<Animal> cattle;
   final String Function(int ticked) button;
-  final bool noneIsFine;
+  final bool noneIsFine, tickAll;
   final List<String> ticked;
   final Future<bool> Function(BuildContext context, List<String> ticked)? confirm;
 
@@ -62,11 +67,19 @@ class _PickCattle extends StatefulWidget {
 
 class _PickCattleState extends State<_PickCattle> {
   late final _ticked = {...widget.ticked};
+  late final _view = HerdView(among: {for (final animal in widget.cattle) animal.id})..addListener(_redraw);
   final _typed = TextEditingController();
   bool _finding = false;
 
+  /// With fewer than this, everything is seen with a little scrolling.
+  static const _many = 25;
+  bool get _canFilter => widget.tickAll && widget.cattle.length >= _many;
+
+  void _redraw() => setState(() {});
+
   @override
   void dispose() {
+    _view.dispose();
     _typed.dispose();
     super.dispose();
   }
@@ -83,11 +96,11 @@ class _PickCattleState extends State<_PickCattle> {
 
   /// While someone looks for a tag, only what is found, with the exact tag first.
   List<Animal> _shown(BuildContext context) {
-    if (_typed.text.trim().isEmpty) return widget.cattle;
-    final here = {for (final animal in widget.cattle) animal.id};
+    final scope = FarmScope.of(context);
+    if (_typed.text.trim().isEmpty) return _view.cattleOf(scope.farm, scope.book.today);
     return [
-      for (final animal in FarmScope.of(context).farm.find(_typed.text))
-        if (here.contains(animal.id)) animal,
+      for (final animal in scope.farm.find(_typed.text))
+        if (_view.among!.contains(animal.id)) animal,
     ];
   }
 
@@ -144,16 +157,18 @@ class _PickCattleState extends State<_PickCattle> {
           child: Row(
             children: [
               Expanded(child: Text(cattleWords(shown.length), style: Look.strong)),
-              if (shown.isNotEmpty)
-                TextButton(
+              if (shown.isNotEmpty && widget.tickAll)
+                WordButton(
+                  all ? 'Tick none' : 'Tick these ${shown.length}',
                   onPressed: () => _tick(shown, !all),
-                  child: Text(all ? 'Tick none' : 'Tick these ${shown.length}'),
                 ),
+              if (_canFilter && !_finding) FilterButton(_view),
             ],
           ),
         ),
         const Divider(height: 1, color: Look.line),
-        HerdHeadings(last: _atEnd(null)),
+        if (_view.filtered && !_finding) FilterLabels(_view),
+        HerdHeadings(sortedBy: _view.column, turned: _view.turned, onSort: _view.sortBy, last: _atEnd(null)),
         Expanded(
           child: ListView.builder(
             itemCount: shown.length,
@@ -161,7 +176,12 @@ class _PickCattleState extends State<_PickCattle> {
               final animal = shown[index], ticked = _ticked.contains(animal.id);
               return Semantics(
                 checked: ticked,
-                child: HerdRow(animal, last: _atEnd(TickBox(ticked)), onTap: () => _tick([animal], !ticked)),
+                child: HerdRow(
+                  animal,
+                  last: _atEnd(TickBox(ticked)),
+                  was: FarmScope.of(context).farm.foundBy(animal, _typed.text),
+                  onTap: () => _tick([animal], !ticked),
+                ),
               );
             },
           ),

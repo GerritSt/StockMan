@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/cattle.dart';
 import '../../farm/farm.dart';
 import '../../farm/groups.dart';
+import '../../farm/jobs/job.dart';
 import '../../farm/session_report.dart';
 import '../../farm/sessions.dart';
 import '../../farm/take_over.dart';
@@ -10,16 +11,18 @@ import '../farm_scope.dart';
 import '../herd/add_cattle.dart';
 import '../look/header.dart';
 import '../look/look.dart';
-import 'dose_sheet.dart';
+import '../words/animal_words.dart';
+import '../words/question_words.dart';
+import '../words/session_words.dart';
 import 'finish_session.dart';
 import 'record_popup.dart';
 import 'session_bottom.dart';
 import 'session_files.dart';
 import 'session_menu.dart';
+import 'session_order.dart';
 import 'session_search.dart';
 import 'session_table.dart';
 import 'take_over_bar.dart';
-import 'work_page.dart';
 
 /// The page of a session: its cattle in a table, and a tap on one opens the popup to record in.
 Future<void> openSession(BuildContext context, String sessionId) =>
@@ -37,6 +40,7 @@ class _SessionPage extends StatefulWidget {
 class _SessionPageState extends State<_SessionPage> {
   final _typed = TextEditingController();
   bool _finding = false, _onlyToDo = false;
+  var _order = const SessionOrder();
 
   /// The animal that was open last, so that the farmer finds the place again.
   String? _last;
@@ -47,11 +51,11 @@ class _SessionPageState extends State<_SessionPage> {
     super.dispose();
   }
 
-  Future<void> _open(String animal) async {
+  Future<void> _open(String animal, [Job? job]) async {
     // Two quick taps open one popup.
     if (!ModalRoute.of(context)!.isCurrent) return;
     setState(() => _last = animal);
-    await openRecord(context, sessionId: widget.sessionId, animalId: animal);
+    await openRecord(context, sessionId: widget.sessionId, animalId: animal, first: job);
   }
 
   /// Keeps the session on this phone for a while, because something of it is open.
@@ -106,10 +110,8 @@ class _SessionPageState extends State<_SessionPage> {
         ),
       );
     }
-    final toDo = [
-      for (final animal in session.animals)
-        if (session.jobs.any((job) => session.toDo(animal, job))) animal,
-    ];
+    final toDo = const SessionOrder().of(session, onlyToDo: true);
+    final toDoHere = session.animals.where((animal) => _order.isToDo(session, animal)).length;
     return Scaffold(
       appBar: FarmHeader(
         sessionName(farm, session),
@@ -134,16 +136,17 @@ class _SessionPageState extends State<_SessionPage> {
           _WhereAndWhich(
             camps: _camps(farm, session),
             all: session.animals.length,
-            toDo: toDo.length,
+            toDo: toDoHere,
             onlyToDo: _onlyToDo,
             onPicked: (only) => setState(() => _onlyToDo = only),
           ),
           const DoubleLine(),
-          SessionColumnNames(session),
           Expanded(
             child: SessionTable(
               session,
-              animals: _onlyToDo ? toDo : session.animals,
+              animals: _order.of(session, onlyToDo: _onlyToDo),
+              order: _order,
+              onOrder: (order) => setState(() => _order = order),
               last: _last,
               mayRecord: mayRecord,
               onTap: _open,
@@ -169,7 +172,10 @@ class _SessionPageState extends State<_SessionPage> {
                         context,
                         session.id,
                         onAnimal: _open,
-                        onMore: () => setState(() => _onlyToDo = true),
+                        onMore: () => setState(() {
+                          _onlyToDo = true;
+                          _order = const SessionOrder();
+                        }),
                       ),
                     )
                   : null,
@@ -182,7 +188,8 @@ class _SessionPageState extends State<_SessionPage> {
   }
 
   String _camps(Farm farm, Session session) => {
-    for (final id in session.groups) farm.campName(farm.group(id)?.camp),
+    for (final id in session.groups)
+      if (farm.group(id) case final group?) campNow(farm, group),
   }.where((name) => name.isNotEmpty).join(', ');
 }
 

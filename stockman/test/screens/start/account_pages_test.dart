@@ -96,6 +96,23 @@ void main() {
     expect(find.text('Welcome, Anna'), findsOneWidget);
   });
 
+  testWidgets('a wrong password reminds of Google, where that works', (tester) async {
+    onPhone(tester, width: 320, height: 600, text: 1.3);
+    final account = await open(tester);
+    account.google = true;
+    await tap(tester, 'Sign in');
+    await type(tester, 'Email', 'dora@example.com');
+    await type(tester, 'Password', 'something');
+    await tester.tap(find.byType(FilledButton));
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        'The email or password is wrong. If you used Google before, go back and choose Continue with Google.',
+      ),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('what was typed stays when someone has an account already', (tester) async {
     await open(tester);
     await tap(tester, 'Create an account');
@@ -143,6 +160,8 @@ void main() {
       await fillIn(tester);
       tester.view.viewInsets = const FakeViewPadding(bottom: 270 * 2);
       account.problem = AccountProblem.serviceDown;
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Create account'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Create account'));
       await tester.pumpAndSettle();

@@ -15,6 +15,7 @@ class SaveButton extends StatefulWidget {
     this.whileBusy,
     this.quiet = false,
     this.warns = false,
+    this.outlined = false,
   });
 
   /// What will be saved, such as "Move Group 2 to Dam". Or what is still missing, while [onSave] is null.
@@ -29,6 +30,9 @@ class SaveButton extends StatefulWidget {
 
   /// For something that is hard to undo. It then looks less like the button to choose.
   final bool warns;
+
+  /// For another answer beside the main button.
+  final bool outlined;
 
   @override
   State<SaveButton> createState() => _SaveButtonState();
@@ -72,6 +76,8 @@ class _SaveButtonState extends State<SaveButton> {
           style: TextButton.styleFrom(foregroundColor: widget.warns ? Look.warning : null),
           child: _words,
         )
+      else if (widget.outlined)
+        OutlinedButton(onPressed: _onPressed, child: _words)
       else
         FilledButton(onPressed: _onPressed, child: _words),
     ],

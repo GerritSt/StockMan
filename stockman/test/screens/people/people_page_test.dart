@@ -85,7 +85,24 @@ void main() {
     expect(find.text('Code for a worker'), findsOneWidget);
   });
 
-  testWidgets('the code can be put in a message', (tester) async {
+  testWidgets('the code goes to the phone to be sent, and can be sent again', (tester) async {
+    onPhone(tester);
+    final anna = await alone(tester);
+    await tap(tester, 'Invite someone');
+    await tap(tester, 'Worker');
+    await tap(tester, 'Make a code');
+    expect(mainButton(tester), ('Send the code', true));
+    await tap(tester, 'Send the code');
+    expect(anna.sent, [
+      'Join Sample Farm in StockMan. Create an account, choose Join a farm and type ${shownCode(tester)}. '
+          'The code works once, until tomorrow.',
+    ]);
+    // The code stays, because nobody can know whether it arrived.
+    await tap(tester, 'Send the code');
+    expect(anna.sent, hasLength(2));
+  });
+
+  testWidgets('the code can be copied and put in a message', (tester) async {
     String? copied;
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
       if (call.method == 'Clipboard.setData') copied = (call.arguments as Map)['text'] as String;

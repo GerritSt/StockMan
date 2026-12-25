@@ -1,14 +1,14 @@
 ---
 title: Common farm jobs on the first farm
 summary: Which 17 cattle jobs the first farm version covers, how each one works and what is not settled.
-status: draft
+status: living
 share: true
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Common farm jobs
 
-**Scope agreed, screens in draft.** On 23 December 2026 Gerrit chose all 17 jobs before the first farm starts. The day before he had asked to get all the common activities ready, because nobody knows yet which ones the first farm does most. The [study](https://claude.ai/artifact/VZBe88vmyZgSPAHP4hY5V3) ([source](mockups/common-activities.html)) lets you try all 17 with invented cattle. This is design only. No building is approved.
+**Being built.** On 23 December 2026 Gerrit chose all 17 jobs before the first farm starts. The day before he had asked to get all the common activities ready, because nobody knows yet which ones the first farm does most. The [study](https://claude.ai/artifact/VZBe88vmyZgSPAHP4hY5V3) ([source](mockups/common-activities.html)) lets you try all 17 with invented cattle. On 24 December 2026 he asked to add them to [the version for Ignus](../plans/stages/2-field-mvp/mvp-code-design.md#the-other-common-jobs), with the newer screens he reviewed in [round 17](mockups/2026-12-24-fourth-review/README.md). Where this page and those screens differ, the screens count.
 
 ## What the first farm version has
 
@@ -22,7 +22,9 @@ updated: 2026-12-23
 | Treat, pregnancy check | Production | **Field MVP** |
 | Birth, buy, move (also between groups), new tag, missing | First after launch | **Field MVP** |
 
-**Still later.** Weaning can be recorded as a weighing and a move until it gets its own page. Branding, bulls and mating, artificial insemination, castration, dehorning, disease tests, transport papers, feed, water and grazing keep their agreed stage. See the [activity list](../research/livestock-activities.md).
+**Next.** On 25 December 2026 Gerrit asked for weaning and branding too. They are planned with castrating and dehorning in the [simple features](../plans/stages/2-field-mvp/simple-features.md).
+
+**Still later.** Bulls and mating, artificial insemination, disease tests, transport papers, feed, water and grazing keep their agreed stage. See the [activity list](../research/livestock-activities.md).
 
 **What it costs.** Twelve jobs move forward, so the first farm starts later. Ten of the seventeen need their own page. Full breeding management stays out. Births and pregnancy checks enter only in this simple form. The farm's own register stays the official record.
 

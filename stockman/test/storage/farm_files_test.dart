@@ -37,6 +37,24 @@ void main() {
     expect((await openBook(await FarmFiles(folder).open(sample))).farm.groups, hasLength(1));
   });
 
+  test('the choice for the file with all records stays on the phone, for each farm its own', () async {
+    final files = FarmFiles(folder);
+    await files.open(sample);
+    expect(await files.fileChoice(sample), isNull);
+    await files.keepFileChoice(sample, {
+      'Cattle': {'out': true},
+    });
+    await files.keepFileChoice(sample, {
+      'Weights': {'out': true},
+    });
+    expect(await FarmFiles(folder).fileChoice(sample), {
+      'Weights': {'out': true},
+    });
+    expect(await files.fileChoice(own), isNull);
+    // It is no part of the farm itself.
+    expect((await (await files.open(sample)).read()).own, isEmpty);
+  });
+
   test('what came from the service is kept with its numbers', () async {
     final store = await FarmFiles(folder).open(sample);
     final book = await openBook(store);

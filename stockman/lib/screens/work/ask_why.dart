@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../farm/jobs/dehorn.dart';
 import '../../farm/jobs/job.dart';
+import '../../farm/jobs/once.dart';
 import '../../farm/record.dart';
 import '../look/look.dart';
+import '../look/popup.dart';
 import '../look/save_button.dart';
 import '../words/job_words.dart';
 
@@ -25,8 +28,9 @@ class WhyQuestion {
   const WhyQuestion._(this.title, this.reasons, this.button, {this.line = ''});
 
   WhyQuestion.skip(Job job, String tag)
-    : this._('Why skip the ${_name(job)} for $tag?', const [
-        Reason.needsReview,
+    : this._('Why skip ${job is OnceJob ? '' : 'the '}${_name(job)} for $tag?', [
+        if (job is Dehorn) 'No horns',
+        if (job is OnceJob) 'Later' else Reason.needsReview,
         Reason.absent,
       ], 'Skip ${_name(job)} for $tag');
 
@@ -34,13 +38,18 @@ class WhyQuestion {
     : this._(
         'Why change the ${_name(job)} of $tag?',
         const ['Entered wrong', 'Checked again', 'Wrong animal'],
-        'Change $tag to ${resultWords(job, to)}',
+        'Change $tag to ${resultInside(job, to)}',
         line: '${resultWords(job, from)} to ${resultWords(job, to)}',
       );
 
   /// A job that needed its own confirming, such as a dose, was not done after all. Another value is
   /// taken away.
-  factory WhyQuestion.takeBack(Job job, String tag) => job.confirmed
+  factory WhyQuestion.takeBack(Job job, String tag) => job is OnceJob
+      ? WhyQuestion._('Why is $tag not ${onceWords(job, null)} after all?', const [
+          'Tapped by mistake',
+          'Wrong animal',
+        ], 'Mark $tag as not ${onceWords(job, null)}')
+      : job.confirmed
       ? WhyQuestion._('Why was the ${_name(job)} for $tag not given?', const [
           'Tapped by mistake',
           'Wrong animal',
@@ -57,7 +66,7 @@ class WhyQuestion {
   final String line;
   final List<String> reasons;
 
-  static String _name(Job job) => jobResult(job.id).toLowerCase();
+  static String _name(Job job) => jobInside(job.id);
 }
 
 /// Shows the question. Nothing is saved without a reason.
@@ -109,9 +118,10 @@ class ReasonPicker extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 8,
       children: [
-        Wrap(spacing: 8, runSpacing: 8, children: [for (final one in reasons) _button(one)]),
+        Wrap(spacing: 8, runSpacing: 8, children: [for (final one in reasons) _button(context, one)]),
         TextField(
           maxLength: 120,
+          scrollPadding: roomForButton,
           textCapitalization: TextCapitalization.sentences,
           decoration: const InputDecoration(hintText: 'Other reason or note', counterText: ''),
           onChanged: (note) => onChanged(Reason(picked: reason.picked, note: note)),
@@ -120,13 +130,28 @@ class ReasonPicker extends StatelessWidget {
     ),
   );
 
-  Widget _button(String one) {
+  void _pick(BuildContext context, String? one) {
+    onChanged(Reason(picked: one, note: reason.note));
+    // The button that is on now stands last. On a small phone it can be out of sight.
+    final scroll = Scrollable.maybeOf(context)?.position;
+    if (one == null || scroll == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!context.mounted || scroll.maxScrollExtent == 0) return;
+      scroll.animateTo(
+        scroll.maxScrollExtent,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOut,
+      );
+    });
+  }
+
+  Widget _button(BuildContext context, String one) {
     final picked = one == reason.picked;
     return Semantics(
       selected: picked,
       child: OutlinedButton(
         // A second tap takes it away again.
-        onPressed: () => onChanged(Reason(picked: picked ? null : one, note: reason.note)),
+        onPressed: () => _pick(context, picked ? null : one),
         style: OutlinedButton.styleFrom(
           foregroundColor: picked ? Colors.white : Look.text,
           backgroundColor: picked ? Look.main : Look.background,

@@ -27,14 +27,15 @@ void main() {
   }
 
   List<Product> products() => book.farm.productsFor(const Vaccinate());
+  List<Product> all() => [for (final use in Use.all) ...book.farm.productsTo(use)];
 
   testWidgets('it shows what was used, and a new product is typed once', (tester) async {
     onPhone(tester);
     await open(tester);
-    final before = products().length;
+    final before = all().length;
     await savePicture(tester, 'profile-extras-medicine');
 
-    await tester.tap(find.byTooltip('Add a product'));
+    await tester.tap(find.text('Add a product'));
     await tester.pumpAndSettle();
     await savePicture(tester, 'profile-extras-add-product');
     expect(mainButton(tester), ('Enter the name', false));
@@ -94,7 +95,7 @@ void main() {
     await open(
       tester,
       first: () async {
-        for (final product in products()) {
+        for (final product in all()) {
           await book.removeProduct(product.id);
         }
       },

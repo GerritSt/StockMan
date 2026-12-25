@@ -3,47 +3,57 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 
-/// Makes an Excel file with one sheet. A number stays a number. Everything else is text, so 0017 keeps
-/// its zeros and a name that starts with = is never run as a formula.
-///
-/// The first of the [rows] has the headings. They are bold and stay in view. [widths] has the width of each
-/// column, counted in letters.
-Uint8List excelFile({required String sheet, required List<List<Object>> rows, List<int> widths = const []}) {
+/// One sheet of an Excel file. The first of the [rows] has the headings. They are bold and stay in view.
+/// [widths] has the width of each column, counted in letters.
+typedef ExcelSheet = ({String name, List<List<Object>> rows, List<int> widths});
+
+/// Makes an Excel file with one sheet.
+Uint8List excelFile({required String sheet, required List<List<Object>> rows, List<int> widths = const []}) =>
+    excelBook([(name: sheet, rows: rows, widths: widths)]);
+
+/// Makes an Excel file. A number stays a number. Everything else is text, so 0017 keeps its zeros and a name
+/// that starts with = is never run as a formula.
+Uint8List excelBook(List<ExcelSheet> sheets) => zipOf({
+  '[Content_Types].xml':
+      '<Types xmlns="$_office/package/2006/content-types">'
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+      '<Default Extension="xml" ContentType="application/xml"/>'
+      '<Override PartName="/xl/workbook.xml" ContentType="$_excel.sheet.main+xml"/>'
+      '<Override PartName="/xl/styles.xml" ContentType="$_excel.styles+xml"/>'
+      '${[for (var n = 1; n <= sheets.length; n++) '<Override PartName="/xl/worksheets/sheet$n.xml" ContentType="$_excel.worksheet+xml"/>'].join()}'
+      '</Types>',
+  '_rels/.rels': linksTo([('officeDocument', 'xl/workbook.xml')]),
+  'xl/workbook.xml':
+      '<workbook xmlns="$_sheets" xmlns:r="$_links"><sheets>'
+      '${[for (final (index, sheet) in sheets.indexed) '<sheet name="${xmlText(sheet.name)}" sheetId="${index + 1}" r:id="rId${index + 1}"/>'].join()}'
+      '</sheets></workbook>',
+  'xl/_rels/workbook.xml.rels': linksTo([
+    for (var n = 1; n <= sheets.length; n++) ('worksheet', 'worksheets/sheet$n.xml'),
+    ('styles', 'styles.xml'),
+  ]),
+  'xl/styles.xml': _styles,
+  for (final (index, sheet) in sheets.indexed) 'xl/worksheets/sheet${index + 1}.xml': _sheetOf(sheet),
+});
+
+String _sheetOf(ExcelSheet sheet) {
   final columns = [
-    for (final (index, width) in widths.indexed)
+    for (final (index, width) in sheet.widths.indexed)
       '<col min="${index + 1}" max="${index + 1}" width="$width" customWidth="1"/>',
   ];
   final cells = StringBuffer();
-  for (final (index, row) in rows.indexed) {
+  for (final (index, row) in sheet.rows.indexed) {
     cells.write('<row r="${index + 1}">');
     for (final (column, value) in row.indexed) {
       cells.write(_cell('${columnName(column)}${index + 1}', value, bold: index == 0));
     }
     cells.write('</row>');
   }
-  return zipOf({
-    '[Content_Types].xml':
-        '<Types xmlns="$_office/package/2006/content-types">'
-        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
-        '<Default Extension="xml" ContentType="application/xml"/>'
-        '<Override PartName="/xl/workbook.xml" ContentType="$_excel.sheet.main+xml"/>'
-        '<Override PartName="/xl/styles.xml" ContentType="$_excel.styles+xml"/>'
-        '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="$_excel.worksheet+xml"/>'
-        '</Types>',
-    '_rels/.rels': linksTo({'officeDocument': 'xl/workbook.xml'}),
-    'xl/workbook.xml':
-        '<workbook xmlns="$_sheets" xmlns:r="$_links">'
-        '<sheets><sheet name="${xmlText(sheet)}" sheetId="1" r:id="rId1"/></sheets></workbook>',
-    'xl/_rels/workbook.xml.rels': linksTo({'worksheet': 'worksheets/sheet1.xml', 'styles': 'styles.xml'}),
-    'xl/styles.xml': _styles,
-    'xl/worksheets/sheet1.xml':
-        '<worksheet xmlns="$_sheets">'
-        '<sheetViews><sheetView workbookViewId="0">'
-        '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>'
-        '</sheetView></sheetViews>'
-        '${columns.isEmpty ? '' : '<cols>${columns.join()}</cols>'}'
-        '<sheetData>$cells</sheetData></worksheet>',
-  });
+  return '<worksheet xmlns="$_sheets">'
+      '<sheetViews><sheetView workbookViewId="0">'
+      '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>'
+      '</sheetView></sheetViews>'
+      '${columns.isEmpty ? '' : '<cols>${columns.join()}</cols>'}'
+      '<sheetData>$cells</sheetData></worksheet>';
 }
 
 /// Excel and Word files are both a zip with text files inside.
@@ -63,9 +73,9 @@ String columnName(int column) =>
 
 /// Says which other text files inside the zip belong to this one: the kind of each, and where it stands.
 /// The first gets the name rId1, the second rId2.
-String linksTo(Map<String, String> files) {
+String linksTo(List<(String kind, String place)> files) {
   final links = [
-    for (final (index, MapEntry(key: kind, value: place)) in files.entries.indexed)
+    for (final (index, (kind, place)) in files.indexed)
       '<Relationship Id="rId${index + 1}" Type="$_links/$kind" Target="$place"/>',
   ];
   return '<Relationships xmlns="$_office/package/2006/relationships">${links.join()}</Relationships>';

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm_book.dart';
+import 'package:stockman/farm/jobs/dose.dart';
 import 'package:stockman/farm/jobs/vaccinate.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/people.dart';
@@ -23,7 +24,7 @@ Future<void> giveDose(FarmBook book, String session, String tag) => book.record(
   session,
   idOf(book, tag),
   const Vaccinate(),
-  Vaccinate.dataOf(book.farm.session(session)!.bottle(const Vaccinate())!),
+  Dose.dataOf(book.farm.session(session)!.bottle(const Vaccinate())!),
 );
 
 /// The line of a job in the popup of an animal: 0 for weight, 1 for the vaccine.
@@ -38,7 +39,7 @@ Future<void> note(WidgetTester tester, String words) async {
 }
 
 Future<void> openHalfDone(WidgetTester tester) =>
-    tester.tap(find.textContaining('Continue Group 2')).then((_) => tester.pumpAndSettle());
+    tester.tap(find.textContaining('Continue')).then((_) => tester.pumpAndSettle());
 
 void main() {
   setUpAll(loadFonts);

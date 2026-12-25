@@ -3,7 +3,7 @@ title: StockMan stages side by side
 summary: One folder per stage, with who it is for, what it does and how it is tested.
 status: draft
 share: false
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # StockMan stages side by side
@@ -31,7 +31,7 @@ Each stage has its own folder with two pages. The first defines the stage. The s
 | Cattle | Invented | Real, after the safety checks pass | Real | Real |
 | Phones | One | Two, one for each person. Both see the same herd. One person records in a session at a time and can hand it over. | Each farm's own phones | Any supported phone |
 | Where records live | On the phone | On the phone and in the farm's account | The same, with tested backup and recovery | The same |
-| How they get the app | Local install | Store test channels, by invitation (proposed). A local install for the first phone checks. | Google Play test version, and Apple's TestFlight | Google Play and the App Store |
+| How they get the app | Local install | The Demo app by hand for invented cattle. The real app through the store test channels, by invitation ([proposed](2-field-mvp/mvp-to-stores.md#the-path)). | Google Play test version, and Apple's TestFlight | Google Play and the App Store |
 | Help from the founders | They are the testers | There on the first crush day, then on call | Normal support route | The same |
 | The farm's own register | Not involved | Stays the official record | Kept beside StockMan (proposed) | StockMan can replace it |
 | Question it answers | Does the job work? | Can a family run its cattle work on it for a week? | Do farmers start and come back without us? | Can a farm rely on it? |
@@ -43,10 +43,9 @@ Agreed by Gerrit on 22 December 2026 and changed by him on 23 December: the fiel
 | Stage | Added here |
 | --- | --- |
 | Alpha | Weigh, vaccinate |
-| Field MVP | The vaccine's expiry date, and 15 more jobs: check ear tags, inspect, score body condition, deworm, check pregnancy, treat, dip, birth, death, buy, sell, move a group to another camp or an animal to another group, count, new tag, missing |
+| Field MVP | The vaccine's expiry date, and 17 more jobs. Weaning and branding came in on 25 December 2026. The others are check ear tags, inspect, score body condition, deworm, check pregnancy, treat, dip, birth, death, buy, sell, move a group to another camp or an animal to another group, count, new tag, missing |
 | Beta | No new job |
 | Production | No new job |
-| First after launch | Weaning and branding |
 
 ## Rules for every stage
 

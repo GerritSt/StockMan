@@ -37,7 +37,7 @@ Future<void> showCard(
 void main() {
   setUpAll(loadFonts);
 
-  testWidgets('puts this animal in another group, and the card shows it', (tester) async {
+  testWidgets('puts this animal in another group, and Undo puts it back', (tester) async {
     final book = await smallFarm(MemoryStore());
     await showCard(tester, book, '0017');
     await tapOn(tester, 'Change group');
@@ -46,14 +46,18 @@ void main() {
     expect(find.text('Group 1'), findsOneWidget, reason: 'only where it is now, and not to pick');
     expect(isOff(tester, 'Choose the group'), isTrue);
     await tapOn(tester, 'Group 2');
-    expect(find.text('Group 2 is in Valley'), findsOneWidget);
+    expect(find.text('Valley'), findsOneWidget, reason: 'the camp stands below the group');
     expect(groupOf(book, '0017'), '1', reason: 'nothing is saved before the button');
 
     await tapOn(tester, 'Put 0017 in Group 2');
     expect(groupOf(book, '0017'), '2');
     expect(groupOf(book, '17'), '1', reason: 'the look-alike stays where it is');
-    expect(find.text('Change group'), findsOneWidget);
-    expect(find.text('Put in Group 2'), findsOneWidget, reason: 'it stands in the history');
+    expect(find.text('0017 is in Group 2, Valley'), findsOneWidget);
+    await tapOn(tester, 'Undo');
+    expect(groupOf(book, '0017'), '1');
+    await tapOn(tester, 'Open');
+    expect(find.text('Put in Group 2'), findsOneWidget, reason: 'both stand in the history');
+    expect(find.text('Undone'), findsWidgets);
   });
 
   testWidgets('back changes nothing', (tester) async {
@@ -63,6 +67,7 @@ void main() {
     await tapOn(tester, 'Group 2');
     await tester.tap(find.byTooltip('Back to the card'));
     await tester.pumpAndSettle();
+    await tapOn(tester, 'Close without saving');
     expect(find.text('Joined the herd'), findsOneWidget);
     expect(groupOf(book, '0017'), '1');
   });
@@ -94,42 +99,17 @@ void main() {
     expect(groupOf(book, '0017'), '2');
   });
 
-  testWidgets('a breed can be added while nobody knows it, and stays after that', (tester) async {
-    final store = MemoryStore(), book = await smallFarm(store);
-    await showCard(tester, book, '17');
-    await tapOn(tester, 'Add');
-    expect(find.text('Breed of 17'), findsOneWidget);
-    await tapOn(tester, 'Cancel');
-    expect(animal(book, '17').breed, isNull);
-
-    await tapOn(tester, 'Add');
-    await tapOn(tester, 'Not sure');
-    await tapOn(tester, 'Save as not sure');
-    expect(find.text('Add'), findsOneWidget, reason: 'someone may still find out');
-
-    await tapOn(tester, 'Add');
-    if (find.text('Clear').evaluate().isNotEmpty) await tapOn(tester, 'Clear');
-    await tapOn(tester, 'Angus');
-    store.fails = true;
-    await tapOn(tester, 'Use Angus');
-    expect(find.textContaining('Not saved'), findsOneWidget);
-    store.fails = false;
-    await tapOn(tester, 'Add');
-    if (find.text('Clear').evaluate().isNotEmpty) await tapOn(tester, 'Clear');
-    await tapOn(tester, 'Angus');
-    await tapOn(tester, 'Use Angus');
-    expect(find.textContaining('Not saved'), findsNothing);
-    expect(animal(book, '17').breed!.name, 'Angus');
-    expect(find.text('Angus heifer'), findsOneWidget);
-    expect(find.text('Add'), findsNothing);
-  });
-
-  testWidgets('a worker sees the card without the buttons', (tester) async {
+  testWidgets('a worker has no button for what changes the herd', (tester) async {
     final book = await smallFarm(MemoryStore());
     await becomeWorker(book);
     await showCard(tester, book, '0017');
     expect(find.text('Joined the herd'), findsOneWidget);
-    expect(find.text('Change group'), findsNothing);
+    for (final job in ['Change group', 'Death']) {
+      expect(find.text(job), findsNothing);
+    }
+    for (final job in ['Treat', 'New tag', 'Remind me', 'Missing']) {
+      expect(find.text(job), findsOneWidget);
+    }
     expect(find.text('Add'), findsNothing);
   });
 

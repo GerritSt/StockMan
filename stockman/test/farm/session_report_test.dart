@@ -3,6 +3,7 @@ import 'package:stockman/farm/breed.dart';
 import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
+import 'package:stockman/farm/jobs/dose.dart';
 import 'package:stockman/farm/jobs/vaccinate.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/medicine.dart';
@@ -32,7 +33,7 @@ void main() {
   String idOf(String tag) => book.farm.cattle.singleWhere((animal) => animal.tag == tag).id;
   Future<void> weighs(String tag, int grams) => book.record(id, idOf(tag), weigh, {Weigh.grams: grams});
   Future<void> doses(String tag, [Bottle? from]) =>
-      book.record(id, idOf(tag), vaccinate, Vaccinate.dataOf(from ?? bottle));
+      book.record(id, idOf(tag), vaccinate, Dose.dataOf(from ?? bottle));
   SessionReport report() => SessionReport.of(book.farm, id);
   ReportRow row(String tag) => report().rows.singleWhere((row) => row.tag == tag);
 
@@ -55,6 +56,14 @@ void main() {
     await doses('0017');
     expect(row('0017').results.map(said), ['done · 348.5', 'done · 007']);
     expect(row('18').results.map(said), ['left', 'left'], reason: 'what is not done yet is shown');
+  });
+
+  test('a dose keeps how much was typed, and never takes it from the label', () async {
+    await book.record(id, idOf('0017'), vaccinate, Dose.dataOf(bottle, given: 6500));
+    await doses('17');
+    expect((row('0017').results.last.given, row('17').results.last.given), (6500, null));
+    await book.takeBack(id, idOf('0017'), vaccinate, reason: 'Not given');
+    expect((row('0017').results.last.outcome, row('0017').results.last.given), (Outcome.left, null));
   });
 
   test('its top says where, when, who and with which bottle', () async {

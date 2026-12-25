@@ -1,11 +1,14 @@
 import 'dart:io';
 
+import 'package:stockman/farm/jobs/all_jobs.dart';
 import 'package:stockman/farm/record.dart';
 import 'package:stockman/farm/session_report.dart';
 import 'package:stockman/output/report_table.dart';
 import 'package:stockman/screens/words/animal_words.dart';
 import 'package:stockman/screens/words/group_words.dart';
 import 'package:stockman/screens/words/job_words.dart';
+
+import '../stand_ins.dart';
 
 /// Reports that were filled in by hand, so a mistake in the farm can't hide a mistake in a file.
 
@@ -14,6 +17,8 @@ const appWords = FileWords(
   jobTitle: jobTitle,
   jobColumn: jobResult,
   jobDone: jobDone,
+  ml: mlWords,
+  picked: pickedWords,
   groupTitle: groupTitle,
   animal: animalWords,
 );
@@ -55,6 +60,97 @@ final knownAnswers = SessionReport(
         ReportResult(Outcome.skipped, reason: 'Needs review'),
       ],
     ),
+  ],
+);
+
+/// All seven jobs in one session, with a cow, and a bull that has no pregnancy check.
+final sevenJobs = SessionReport(
+  farm: 'Sample Farm',
+  day: Day('2027-01-04'),
+  groups: const ['1', 'Speenkalwers'],
+  camps: const ['Hill', 'Valley'],
+  people: const ['Anna'],
+  jobs: [for (final job in everydayJobs) ReportJob(job.id, unit: job.unit)],
+  bottles: const [
+    ReportBottle(product: 'Sample Wormer', batch: 'W1', expires: '2027-08'),
+    ReportBottle(product: 'Sample Vaccine', batch: '007', expires: '2027-06'),
+  ],
+  rows: const [
+    ReportRow(
+      tag: '0017',
+      colour: 'blue',
+      kind: 'cow',
+      breed: 'Bonsmara',
+      group: '1',
+      camp: 'Hill',
+      results: [
+        ReportResult(Outcome.done, value: 351),
+        ReportResult(Outcome.done, value: {'state': 'damaged'}),
+        ReportResult(Outcome.done, value: 3, reason: 'Checked again', earlier: [4]),
+        ReportResult(Outcome.done, value: {'state': 'pregnant', 'due': '2027-06'}),
+        ReportResult(
+          Outcome.done,
+          value: {'state': 'check-again', 'part': 'hoof', 'note': 'limps on the left side'},
+        ),
+        ReportResult(
+          Outcome.done,
+          bottle: ReportBottle(product: 'Sample Wormer', batch: 'W1', expires: '2027-08'),
+          given: 6500,
+        ),
+        ReportResult(
+          Outcome.done,
+          bottle: ReportBottle(product: 'Sample Vaccine', batch: '007', expires: '2027-06'),
+        ),
+      ],
+    ),
+    ReportRow(
+      tag: '204',
+      colour: 'green',
+      kind: 'bull',
+      breed: 'Bonsmara × Angus',
+      group: 'Speenkalwers',
+      camp: 'Valley',
+      results: [
+        ReportResult(Outcome.done, value: 812.5),
+        ReportResult(Outcome.done, value: {'state': 'readable'}),
+        ReportResult(Outcome.skipped, reason: 'Needs review'),
+        ReportResult(Outcome.notAsked),
+        ReportResult(Outcome.done, value: {'state': 'ok'}),
+        ReportResult(Outcome.left),
+        ReportResult(Outcome.left),
+      ],
+    ),
+  ],
+);
+
+/// All ten jobs, the widest paper there is: the cow has a mark, and the calf also lost its horns.
+final tenJobs = SessionReport(
+  farm: sevenJobs.farm,
+  day: sevenJobs.day,
+  groups: sevenJobs.groups,
+  people: sevenJobs.people,
+  jobs: [for (final job in allJobs) ReportJob(job.id, unit: job.unit)],
+  bottles: sevenJobs.bottles,
+  rows: [
+    for (final row in sevenJobs.rows)
+      ReportRow(
+        tag: row.tag,
+        colour: row.colour,
+        kind: row.kind,
+        breed: row.breed,
+        group: row.group,
+        results: [
+          ...row.results.take(5),
+          const ReportResult(Outcome.done, value: {'mark': 'KB3', 'tattoo': true}),
+          row.kind == 'cow'
+              ? const ReportResult(Outcome.notAsked)
+              : const ReportResult(Outcome.done, reason: 'Entered wrong', earlier: [null]),
+          row.kind == 'cow'
+              ? const ReportResult(Outcome.notAsked)
+              : const ReportResult(Outcome.skipped, reason: 'No horns'),
+          ...row.results.skip(5),
+        ],
+      ),
   ],
 );
 

@@ -10,7 +10,7 @@ Future<Uint8List> sessionPdf(ReportTable table) {
   final pages = Document(title: _printable('${table.title}, ${table.day}'), creator: 'StockMan')
     ..addPage(
       MultiPage(
-        pageFormat: PdfPageFormat.a4,
+        pageFormat: table.onItsSide ? PdfPageFormat.a4.landscape : PdfPageFormat.a4,
         margin: const EdgeInsets.fromLTRB(45, 51, 45, 36),
         // The package stops at 20 pages, in case something never ends. Here every page has cattle on it.
         maxPages: 20 + table.rows.length,
@@ -60,11 +60,15 @@ Widget _top(ReportTable table) => Column(
 /// note. The headings stand again on every page.
 Widget _cattle(ReportTable table) {
   final columns = table.columns;
+  final size = table.small ? 8.5 : 11.0, headingSize = table.small ? 8.0 : 10.0;
+  final left = table.small ? 3.0 : 5.0,
+      right = table.small ? 2.0 : 4.0,
+      afterNumber = table.small ? 8.0 : 14.0;
 
   Widget cell(Widget text, {required int width, bool onRight = false}) => Expanded(
     flex: width,
     child: Container(
-      padding: EdgeInsets.fromLTRB(5, 5, onRight ? 14 : 4, 5),
+      padding: EdgeInsets.fromLTRB(left, 5, onRight ? afterNumber : right, 5),
       alignment: onRight ? Alignment.topRight : Alignment.topLeft,
       child: text,
     ),
@@ -84,7 +88,7 @@ Widget _cattle(ReportTable table) {
       row(
         cells([
           for (final (index, one) in animal.cells.indexed)
-            _text(one.text, bold: index == 0, italic: one.noResult),
+            _text(one.text, bold: index == 0, italic: one.noResult, size: size),
         ]),
       ),
       if (animal.note case final note?)
@@ -93,7 +97,10 @@ Widget _cattle(ReportTable table) {
             Spacer(flex: columns.first.width),
             Expanded(
               flex: columns.skip(1).fold(0, (sum, column) => sum + column.width),
-              child: Padding(padding: const EdgeInsets.fromLTRB(5, 0, 4, 6), child: _text(note, size: 10)),
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(left, 0, right, 6),
+                child: _text(note, size: table.small ? size : 10),
+              ),
             ),
           ],
         ),
@@ -101,7 +108,7 @@ Widget _cattle(ReportTable table) {
     ],
   );
 
-  final headings = [for (final column in columns) _text(column.title, bold: true, size: 10)];
+  final headings = [for (final column in columns) _text(column.title, bold: true, size: headingSize)];
   return Table(
     defaultColumnWidth: const FlexColumnWidth(),
     children: [
@@ -116,8 +123,8 @@ Widget _cattle(ReportTable table) {
         TableRow(
           children: [
             row([
-              cell(_text(average.title, bold: true), width: columns[0].width + columns[1].width),
-              ...cells([for (final text in average.cells) _text(text, bold: true)], from: 2),
+              cell(_text(average.title, bold: true, size: size), width: columns[0].width + columns[1].width),
+              ...cells([for (final text in average.cells) _text(text, bold: true, size: size)], from: 2),
             ]),
           ],
         ),

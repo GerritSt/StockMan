@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StockMan calves</title>
+<meta name="claude:search" content="Working phone screens for a cattle record app, in two parts: weaning calves, and branding, castrating and dehorning at the crush. Each part has three versions. Switch between them, do the same few jobs in each, then mark which one you prefer. A clickable prototype with invented cattle.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+{{base}}
+.bar{flex-wrap:wrap}.parts{display:grid;grid-template-columns:1fr 1fr;flex:1}.parts button{min-height:44px;font-weight:500;font-size:16px;color:var(--soft);border-bottom:2px solid var(--line)}.parts [aria-pressed=true]{background:none;color:var(--ink);font-weight:700;border-color:var(--on)}
+.vers{flex:1;grid-template-columns:auto auto auto}.vers button{padding:0 5px;font-size:14.5px;white-space:nowrap}#ph{height:calc(100svh - 118px)}.lnk2{min-height:46px;padding:0 4px;font-weight:500;font-size:14.5px;text-decoration:underline;white-space:nowrap}
+@media(min-width:760px){.lnk2{display:none}#ph{height:min(780px,calc(100svh - 142px))}}
+.page{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column}.page .in{flex:1;overflow-y:auto;overscroll-behavior:contain}
+#ph .hd .back{width:44px;height:48px;margin-left:-12px;display:grid;place-items:center}#ph .hd small{font-size:15px;font-weight:500;color:var(--quiet)}
+.u{min-height:48px;padding:0 8px;font-weight:500;color:var(--main);font-size:16px;text-decoration:underline;text-underline-offset:3px;text-align:center}.u.w{color:var(--warn)}
+.ln{grid-template-columns:60px 1fr auto}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{min-height:48px;padding:0 14px;border:1px solid var(--edge);border-radius:12px;background:#fff;font-weight:500}.chip[aria-pressed=true]{background:var(--main);color:#fff;border-color:var(--main)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);background:#e6eadf;gap:1px;border-block:1px solid #e6eadf}.pad button{min-height:50px;background:#fff;font-size:23px;font-weight:500}.pad button:active{background:var(--tint)}
+.kg{font-size:38px;font-weight:700;line-height:1.1}.kg.e{color:#a9b09f}.kg small{font-size:19px;font-weight:500;color:var(--quiet)}
+.page>.toast{position:static;margin:0 10px 10px;flex:none}
+.nr{font-style:normal;margin-right:4px}@media(max-width:350px){.nr{display:none}.vers button{font-size:13.5px}}
+@media(max-height:690px){.one svg.tg{width:74px;height:68px}.pad button{min-height:42px}.kg{font-size:30px}.one b.n{margin-top:0;font-size:18px}.tile{min-height:52px}}
+/* weaning, list */
+.w1{grid-template-columns:52px 72px 1fr 82px}.w1:after{left:124px}.w1.row{min-height:62px}.tk{width:52px;height:60px;display:grid;place-items:center}.tk i{width:26px;height:26px;border:2px solid var(--edge);border-radius:7px;display:grid;place-items:center;color:#fff}.tk[aria-checked=true] i{background:var(--main);border-color:var(--main)}
+.w1.off svg.tg{opacity:.45}.wt{min-height:60px;font-weight:500;font-size:17px}.wt.e{color:#a1a896}.w1 .txt{text-align:left;padding-left:12px}
+.askr{padding:4px 14px 12px 136px;border-bottom:1px solid var(--rule);background:var(--pick)}.askr p{font-weight:500;margin-bottom:6px}
+/* weaning, one by one */
+.one{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 14px 8px;animation:next .24s ease-out}@keyframes next{from{transform:translateX(42px);opacity:0}}.one b.n{font-size:20px;margin-top:4px}.one p{color:var(--quiet)}
+.prog{height:4px;background:var(--rule);flex:none}.prog i{display:block;height:4px;background:var(--main);transition:width .25s}
+.start{padding:18px 18px 8px}.start h2{font-size:27px;line-height:1.15;margin:0 0 6px}.start h3{font-size:17px;margin:22px 0 8px}
+/* weaning, two pens */
+.pen{position:relative;padding:10px 12px 12px;min-height:150px}.pen header{display:flex;align-items:center;justify-content:space-between;min-height:44px}.pen header b{font-size:18px}.pen header span{color:var(--quiet)}
+.pen.a{background:linear-gradient(#eef3e2,#e5ecd4)}.pen.b{background:linear-gradient(#f4f1e6,#ece6d3);flex:1}
+.tags{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 4px}.tags button{min-height:72px;display:grid;justify-items:center;align-content:center;border-radius:12px;font-size:14px;font-weight:500;position:relative}.tags button:active{transform:scale(.95)}.tags small{color:var(--quiet)}
+.fence{height:58px;position:relative;display:flex;justify-content:center;align-items:center;background:linear-gradient(#e5ecd4 50%,#f4f1e6 50%)}.fence:before,.fence:after{content:"";position:absolute;top:8px;bottom:8px;width:calc(50% - 98px);background:linear-gradient(#0000 9px,#7a6848 9px 14px,#0000 14px 27px,#7a6848 27px 32px,#0000 32px),repeating-linear-gradient(90deg,#665538 0 6px,#0000 6px 34px)}.fence:before{left:0}.fence:after{right:0;transform:scaleX(-1)}.fence .chip{width:180px;border:2px solid #665538;border-radius:8px;color:#3d331f}
+.qm{position:absolute;right:8px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--warn);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+/* the crush */
+.c1{grid-template-columns:74px repeat(3,1fr)}.c1:after{left:74px}.c1.row{min-height:62px}.ok{color:var(--main)}.nil{color:var(--quiet);font-size:14.5px}.todo i{display:inline-block;width:22px;height:22px;border:2px solid var(--edge);border-radius:50%}
+.mark{font-weight:900;letter-spacing:.06em;color:#5b3218;font-size:34px;line-height:1}.mk{width:150px;height:62px;border:1px solid var(--edge);border-radius:12px;text-align:center;text-transform:uppercase;background:#fff;user-select:text;-webkit-user-select:text}
+.jl{padding:10px 14px;border-bottom:1px solid var(--rule)}.jl>div{display:flex;align-items:center;min-height:48px;gap:8px}.jl>div>b{flex:1;font-weight:500}.jl .p{min-height:50px;width:auto;flex:1}.jl .done{color:var(--main);display:flex;align-items:center;gap:6px;font-weight:500}
+.tiles{display:grid;gap:8px;width:100%;margin-top:14px}.tile{display:grid;grid-template-columns:40px 1fr auto;align-items:center;min-height:62px;border:2px solid var(--edge);border-radius:14px;padding:0 6px 0 12px;text-align:left;font-size:18px;font-weight:500;background:#fff;width:100%}.tile small{display:block;font-weight:400;color:var(--quiet);font-size:14.5px}.tile.on{border-color:var(--main);background:var(--pick)}.tile .bx{width:28px;height:28px;border:2px solid var(--edge);border-radius:50%;display:grid;place-items:center;color:#fff}.tile.on .bx{background:var(--main);border-color:var(--main)}
+.irons{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--rule)}.irons button{min-height:88px;display:grid;place-content:center;justify-items:center;gap:4px;font-weight:500;color:var(--quiet);border-bottom:4px solid #0000}.irons [aria-pressed=true]{background:var(--pick);color:var(--main);border-color:var(--main)}.irons .mark{font-size:24px;color:inherit}.irons button+button{border-left:1px solid var(--rule)}
+.herdt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 12px}.herdt button{position:relative;min-height:112px;display:grid;justify-items:center;align-content:center;gap:4px;border-radius:14px;font-size:14.5px;color:var(--quiet)}.herdt button:active{transform:scale(.95)}.herdt .st{background:var(--pick);color:var(--main);font-weight:500}.herdt .stamp{position:absolute;top:6px;right:6px;background:#5b3218;color:#fff;border-radius:7px;font-weight:900;font-size:14px;padding:2px 7px;transform:rotate(7deg);animation:stamp .2s ease-out}@keyframes stamp{from{transform:rotate(-8deg) scale(2.2);opacity:0}}.herdt.no button:not(.st){outline:2px dashed var(--warn);outline-offset:-2px}
+.end{padding:30px 20px;text-align:center}.end h2{font-size:26px;line-height:1.15;margin:12px 0 6px}.end .ln{text-align:left}
+</style></head><body><div class="wrap"><div class="left"><div class="bar"><div class="parts" id="parts"></div><div style="flex-basis:100%;height:0"></div><div class="vers" id="vers"></div><button class="lnk2" id="goj">What to try</button></div><div id="ph"></div></div>
+<div class="side" id="side"><h1 id="ttl"></h1><p id="about"></p>
+<ul id="todo"></ul><button class="lnk" id="again">Start this version again</button>
+<h2 id="pt"></h2>
+<div class="q" data-q="work"><p>Which would you rather work with?</p><div></div></div>
+<div class="q" data-q="look"><p>Which one looks best?</p><div></div></div>
+<div class="q" data-q="farm"><p>Which would work best for farmers?</p><div></div></div>
+<div class="q" id="which"><p>Which jobs should the app get?</p><div style="grid-template-columns:1fr 1fr"></div></div>
+<div class="q"><p><label for="why">Why, or what should change?</label></p><textarea id="why" maxlength="1500"></textarea></div>
+<button class="act" id="other"></button><button class="act" id="copy">Copy my picks</button><p class="soft" id="note" role="status"></p>
+<p class="soft" style="margin-top:28px">All cattle and weights are made up. A weaned heifer calf becomes a heifer. A weaned bull calf becomes a bull, or a steer when castrating was recorded.</p></div></div>
+<script>
+{{script}}
+</script></body></html>

@@ -50,4 +50,33 @@ void main() {
     expect('<w:cantSplit/>'.allMatches(page), hasLength(rowsOf(page).length));
     expect(texts(page), contains('Not done: Weight 3, Vaccine 3'));
   });
+
+  test('a page with seven jobs lies on its side', () {
+    final file = sessionWord(ReportTable(sevenJobs, appWords));
+    keepExample('seven-jobs.docx', file);
+    final page = pageOf(file);
+    expect(page, contains('<w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/>'));
+    expect(rowsOf(page)[1], [
+      '0017', 'Bonsmara cow', 'Group 1', '351', 'Damaged', '3', 'Pregnant, due Jun 2027', //
+      'Check again, hoof, limps on the left side', '6.5 ml, batch W1', 'Given, batch 007',
+    ]);
+    final widths = [
+      for (final width in RegExp(r'<w:gridCol w:w="(\d+)"').allMatches(page)) int.parse(width[1]!),
+    ];
+    expect(widths.reduce((a, b) => a + b), inInclusiveRange(15000, 15024), reason: 'it fills the page');
+    expect(pageOf(sessionWord(ReportTable(knownAnswers, appWords))), isNot(contains('landscape')));
+  });
+
+  test('ten jobs still fit, with the mark in words', () {
+    final file = sessionWord(ReportTable(tenJobs, appWords));
+    keepExample('ten-jobs.docx', file);
+    final rows = rowsOf(pageOf(file));
+    expect(rows.first, hasLength(13));
+    expect(rows[1].sublist(8, 11), ['KB3, tattoo', '–', '–']);
+    expect(rows.firstWhere((row) => row.first == '204').sublist(8, 11), [
+      'KB3, tattoo',
+      'Castrated',
+      'Skipped',
+    ]);
+  });
 }

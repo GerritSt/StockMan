@@ -29,6 +29,9 @@ Future<T?> showPopupWithPad<T>(BuildContext context, {required WidgetBuilder bui
 
 /// The box itself. The [top] and [bottom] stay in view while the middle scrolls. A [pad] stands at the
 /// bottom of the screen, and the box never goes behind it or behind the phone's own keyboard.
+///
+/// The top of the box stays in one place when the keyboard comes up. If it moved, a second tap on a field
+/// would land on what is now below that finger, such as another animal.
 class Popup extends StatelessWidget {
   const Popup({super.key, this.top, required this.child, this.bottom, this.pad});
 
@@ -36,18 +39,20 @@ class Popup extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-    child: SafeArea(
-      child: LayoutBuilder(
-        builder: (context, space) => Column(
+  Widget build(BuildContext context) {
+    // The keyboard does not count here. Else the box would move when it comes up.
+    final phone = MediaQuery.of(context), room = phone.size.height - phone.viewPadding.vertical;
+    return Padding(
+      padding: EdgeInsets.only(bottom: phone.viewInsets.bottom),
+      child: SafeArea(
+        child: Column(
           children: [
             Expanded(
               child: Align(
                 alignment: Alignment.topCenter,
                 child: Padding(
                   // Below the header when there is room, else at the very top.
-                  padding: EdgeInsets.fromLTRB(10, space.maxHeight > 640 ? 76 : 6, 10, 10),
+                  padding: EdgeInsets.fromLTRB(10, room > 640 ? 76 : 6, 10, 10),
                   child: _box(),
                 ),
               ),
@@ -56,8 +61,8 @@ class Popup extends StatelessWidget {
           ],
         ),
       ),
-    ),
-  );
+    );
+  }
 
   Widget _box() => Material(
     color: Look.background,
@@ -73,12 +78,49 @@ class Popup extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ?top,
-        Flexible(child: SingleChildScrollView(child: child)),
+        Flexible(child: _Scrolls(child: child)),
         ?bottom,
       ],
     ),
   );
 }
+
+/// What does not fit on the phone scrolls. A bar at the side says that there is more, because a sheet can
+/// end just above its button. Scrolling puts the keyboard away.
+class _Scrolls extends StatefulWidget {
+  const _Scrolls({this.padding, required this.child});
+
+  final EdgeInsets? padding;
+  final Widget child;
+
+  @override
+  State<_Scrolls> createState() => _ScrollsState();
+}
+
+class _ScrollsState extends State<_Scrolls> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scrollbar(
+    controller: _scroll,
+    thumbVisibility: true,
+    child: SingleChildScrollView(
+      controller: _scroll,
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      padding: widget.padding,
+      child: widget.child,
+    ),
+  );
+}
+
+/// For a field with a button right below it. The keyboard then leaves room for both.
+const roomForButton = EdgeInsets.fromLTRB(20, 4, 20, 85);
 
 /// The top of a popup about one animal: its tag, what it is, and a cross to close.
 class AnimalTop extends StatelessWidget {
@@ -140,7 +182,7 @@ Future<T?> showSheet<T>(
   builder: (context) => Padding(
     padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
     child: SafeArea(
-      child: SingleChildScrollView(
+      child: _Scrolls(
         padding: const EdgeInsets.fromLTRB(Look.side, 20, Look.side, 14),
         child: Column(
           mainAxisSize: MainAxisSize.min,

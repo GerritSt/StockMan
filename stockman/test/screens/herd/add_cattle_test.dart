@@ -180,8 +180,8 @@ void main() {
       expect(isOff(tester, '900 is in the list already'), isTrue);
 
       await tapOn(tester, find.byTooltip('Back'));
-      expect(find.text('900 not saved'), findsOneWidget);
-      await tapOn(tester, 'Stay here');
+      expect(find.text('900 is not saved'), findsOneWidget);
+      await tapOn(tester, 'Keep recording');
       store.fails = false;
       await tapOn(tester, rowOf('900'));
       await tapOn(tester, 'Try again');

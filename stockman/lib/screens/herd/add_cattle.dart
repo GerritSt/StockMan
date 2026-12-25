@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/cattle.dart';
 import '../../farm/groups.dart';
 import '../../farm/people.dart';
+import '../farm/pick_groups.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../look/ear_tag.dart';
@@ -34,6 +35,7 @@ class AddCattlePage extends StatefulWidget {
 class _AddCattlePageState extends State<AddCattlePage> {
   final _typed = ValueNotifier('');
   final _scroll = ScrollController();
+  final _hint = GlobalKey();
   late final TagList _list = TagList(FarmScope.of(context).book)..addListener(() => setState(() {}));
   late String? _group = widget.groupId;
   var _details = const AnimalDetails();
@@ -47,6 +49,7 @@ class _AddCattlePageState extends State<AddCattlePage> {
     // The big tag comes back into view as soon as someone types.
     _typed.addListener(() {
       if (_scroll.hasClients && _scroll.offset > 0) _scroll.jumpTo(0);
+      WidgetsBinding.instance.addPostFrameCallback((_) => _showWarning());
     });
   }
 
@@ -56,6 +59,13 @@ class _AddCattlePageState extends State<AddCattlePage> {
     _typed.dispose();
     _scroll.dispose();
     super.dispose();
+  }
+
+  /// On a small phone the line below the tag can be behind the keys. A warning must be seen.
+  void _showWarning() {
+    final line = _hint.currentContext;
+    if (line == null || !_read().warns) return;
+    Scrollable.ensureVisible(line, alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd);
   }
 
   TypedTag _read() {
@@ -101,8 +111,9 @@ class _AddCattlePageState extends State<AddCattlePage> {
                     child: const Text('Type the tag again'),
                   )
                 : FilledButton(onPressed: () => close(() => _list.save(row)), child: const Text('Try again')),
-            OutlinedButton(
+            TextButton(
               onPressed: () => close(() => _list.remove(row)),
+              style: TextButton.styleFrom(foregroundColor: Look.warning),
               child: Text(row.isNew ? 'Remove it' : 'Take it out of $group'),
             ),
             TextButton(onPressed: () => Navigator.of(sheet).pop(), child: const Text('Close')),
@@ -139,6 +150,7 @@ class _AddCattlePageState extends State<AddCattlePage> {
           children: [
             Choices(
               {for (final group in FarmScope.of(context).farm.groups) group.id: groupTitle(group.name)},
+              small: campsUnder(FarmScope.of(context).farm),
               inRow: 3,
               picked: _group,
               onPicked: (group) => change(() => _group = group),
@@ -166,13 +178,17 @@ class _AddCattlePageState extends State<AddCattlePage> {
     final tags = _list.unsaved.map((row) => row.tag).join(', ');
     final leave = await showSheet<bool>(
       context,
-      title: '$tags not saved',
+      title: '$tags ${_list.unsaved.length == 1 ? 'is' : 'are'} not saved',
       builder: (sheet) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 8,
         children: [
-          FilledButton(onPressed: () => Navigator.of(sheet).pop(false), child: const Text('Stay here')),
-          OutlinedButton(onPressed: () => Navigator.of(sheet).pop(true), child: const Text('Leave without')),
+          FilledButton(onPressed: () => Navigator.of(sheet).pop(false), child: const Text('Keep recording')),
+          TextButton(
+            onPressed: () => Navigator.of(sheet).pop(true),
+            style: TextButton.styleFrom(foregroundColor: Look.warning),
+            child: const Text('Close without saving'),
+          ),
         ],
       ),
     );
@@ -242,6 +258,7 @@ class _AddCattlePageState extends State<AddCattlePage> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: Look.side),
           child: Text(
+            key: _hint,
             read.hint,
             textAlign: TextAlign.center,
             style: read.warns ? Look.strong.copyWith(color: Look.warning) : Look.small,
@@ -256,7 +273,10 @@ class _AddCattlePageState extends State<AddCattlePage> {
 
   Widget _bigTag(String colour) => _typed.value.isEmpty
       ? BlankTag(colour: colour, width: 116)
-      : EarTag(tag: _typed.value, colour: colour, width: 116);
+      // As large as the empty one, also with large letters. Else the page jumps at the first key.
+      : MediaQuery.withNoTextScaling(
+          child: EarTag(tag: _typed.value, colour: colour, width: 116),
+        );
 
   Widget _tagWithDetails(String colour) {
     void change(AnimalDetails details) => setState(() => _details = details);

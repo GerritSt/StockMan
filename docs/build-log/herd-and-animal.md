@@ -72,7 +72,7 @@ Not tried on a phone yet. A phone must show how the list scrolls and how it read
 
 ## Still open
 
-- **First tag** still opens an empty page. Another task fills it.
+- **First tag** got its page in [When two phones disagree](two-phones-one-herd.md).
 - **New tag** for a lost or damaged tag comes later. The design for Ignus leaves it out.
 - An animal that got a new tag is not found by its old tag. The old tag does stand in its history.
 - Photos of animals come later.

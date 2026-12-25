@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
+import 'package:stockman/farm/jobs/dose.dart';
 import 'package:stockman/farm/jobs/vaccinate.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/medicine.dart';
@@ -134,7 +135,7 @@ void main() {
 
   test('a discarded session counts for nothing and stays in the history', () async {
     await weighs('0017', 348500);
-    await book.record(id, idOf('0017'), vaccinate, Vaccinate.dataOf(bottle));
+    await book.record(id, idOf('0017'), vaccinate, Dose.dataOf(bottle));
     expect(book.farm.animal(idOf('0017'))!.noSlaughterUntil, isNotNull);
     await book.discardSession(id, reason: 'Wrong group');
     expect(book.farm.sessions, isEmpty);

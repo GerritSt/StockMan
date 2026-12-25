@@ -32,6 +32,23 @@ where pronamespace = 'public'::regnamespace and proname in ('share_farm', 'my_fa
 4. **Set the sign-in.** Under **Authentication**, open the sign-in providers. Under **Email**, switch off **Confirm email**, because Ignus would never get that email. Leave **anonymous sign-ins** off.
 5. **Give the app its address.** Under **Connect** or **Settings > API Keys** are the project's address and its publishable key. Put these two in the settings file on the laptop, as the [plan](../docs/plans/stages/2-field-mvp/mvp-build-plan.md#sign-in) says. Never use the secret key.
 
+### Let people sign in with Google
+
+About ten more minutes, and free. Email and password work without it. The app shows **Continue with Google** by itself once this is done, also in an app that is on a phone already.
+
+1. **Tell Google about StockMan.** On [console.cloud.google.com/auth/overview](https://console.cloud.google.com/auth/overview), make a new project named StockMan. Use the app name StockMan and choose **External**. Leave out the logo, because Google first wants to check one.
+2. **Who may sign in.** Under **Audience**, choose **Publish app** if Google lets you. It may first ask for a web page and a privacy policy. Then leave it on **Testing**. Google [lets everyone in](https://support.google.com/cloud/answer/15549945) there too, as long as the app only asks for a name and an email address.
+3. **Make the client.** Under **Clients**, make one of the type **Web application**. That is right for the phone too, because Google's page opens in the phone's browser. Under **Authorized redirect URIs**, paste the callback address that Supabase shows at **Authentication** > **Sign In / Providers** > **Google**. It ends in `/auth/v1/callback`.
+4. **Give Supabase the client.** On that same page of Supabase, switch Google on and paste the client ID and the client secret. The secret belongs only there, never in the app, a chat or Git. Leave **Skip nonce checks** and **Allow users without an email** off.
+5. **Let Supabase open the app again.** Under **Authentication** > **URL Configuration** > **Redirect URLs**, add these two lines exactly. The first is StockMan Demo and the second is StockMan. An app with another ID needs its own line.
+
+```
+com.svd.stockman.demo://signed-in
+com.svd.stockman://signed-in
+```
+
+Google's page says "to continue to" and the address of the project, not StockMan. That stays so until StockMan has its own web address. If the browser ends on a page that can't be opened after choosing an account, look at step 5 first.
+
 Supabase may warn that signed-in people can call these functions, or that tables have no policies. Both are meant to be so. Every function first asks who is calling, and nobody can open a table.
 
 A free project pauses after about a week with little use. The phones keep working and send later. Open the dashboard to wake it.

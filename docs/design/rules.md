@@ -3,7 +3,7 @@ title: Design rules
 summary: Gerrit's general rules for how an app looks, works and flows.
 status: agreed
 share: false
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Design rules
@@ -14,6 +14,7 @@ Gerrit's general rules for how an app looks, works and flows, in every project. 
 - **Professional and reliable.** The app should look and feel like something people can depend on.
 - **Immediate and smooth, with realtime information.** Screens open from data already on the device. A change shows at once and syncs in the background. Pages feel side by side.
 - **The build must look like the agreed design.** Matching behaviour alone is not enough.
+- **One familiar feel throughout.** "The familiar feel and continuous UX throughout all activities and screens is good design." A new activity looks and works like the ones that are there.
 - **Real choices.** For a new screen or flow, show working versions with the same features and completely different designs.
 - **Show him the plan first.** Run a new design or design process by him before building it.
 - **His taste and what suits the users are two things.** Ask about both and record them apart. A choice made for the users steers the project and goes in the [brief](brief.md). It is not a rule about his taste.

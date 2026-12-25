@@ -72,4 +72,15 @@ void main() {
     expect(rows.map((row) => row['Value before']), ['438.5, 338', 'Given']);
     expect(rows.map((row) => row['Status']), ['Done', 'Not done']);
   });
+
+  test('seven jobs, without a row for a pregnancy check of the bull', () {
+    final rows = read(sessionExcel(sevenJobs, appWords));
+    expect(rows.where((row) => row['Tag'] == '0017'), hasLength(7));
+    expect(rows.where((row) => row['Tag'] == '204'), hasLength(6));
+    final doses = {
+      for (final row in rows.where((row) => row['Tag'] == '0017')) row['Job']: (row['Result'], row['Unit']),
+    };
+    expect(doses['Deworm'], (6.5, 'ml'), reason: 'a number that can be added up');
+    expect(doses['Vaccinate'], ('', ''), reason: 'nobody typed how much');
+  });
 }

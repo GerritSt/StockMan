@@ -9,6 +9,9 @@ enum FarmProblem implements Exception {
   /// This tag is already on an animal in the herd.
   tagInUse,
 
+  /// This tag belonged to an animal that was sold or died.
+  tagHasLeft,
+
   /// There is already a group, camp or product with this name.
   nameInUse,
 
@@ -32,6 +35,9 @@ enum FarmProblem implements Exception {
 
   /// This animal already has a breed.
   breedKnown,
+
+  /// This photo is too large to send to another phone.
+  photoTooLarge,
 
   /// A farm needs a farmer.
   lastFarmer,

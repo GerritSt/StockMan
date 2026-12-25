@@ -39,7 +39,7 @@ void main() {
       await tap(tester, 'Group 2');
       await tap(tester, 'Weigh');
       await tap(tester, 'Vaccinate');
-      await tap(tester, 'Choose the bottle');
+      await tap(tester, 'Choose');
       await tap(tester, 'Sample Vaccine');
       await tap(tester, 'It matches the bottle');
       await tap(tester, 'Use this bottle');
@@ -71,7 +71,7 @@ void main() {
 
       // The app is closed in between, and nothing is lost.
       await openWork(tester, files: files, saved: exported);
-      await tap(tester, 'Continue Group 2, 1 of 5 done');
+      await openTable(tester, done: 1);
       await openAnimal(tester, '0017');
       expect(find.text('Tick removed: Tapped by mistake'), findsOneWidget);
       await giveTo(tester, '0017');

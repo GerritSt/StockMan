@@ -32,27 +32,73 @@ class Choices<T> extends StatelessWidget {
     gap: 5,
     children: [
       for (final MapEntry(key: value, value: words) in options.entries)
-        _Tappable(
-          picked: value == picked,
-          solid: true,
-          onTap: () => onPicked(value),
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 46),
-            alignment: Alignment.center,
-            padding: const EdgeInsets.all(4),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _words(words, picked: value == picked),
-                if (small[value] case final line?) _smallLine(line, picked: value == picked),
-              ],
-            ),
-          ),
-        ),
+        _Choice(words, small[value], picked: value == picked, onTap: () => onPicked(value)),
     ],
   );
+}
 
-  Widget _words(String words, {required bool picked}) {
+/// The same, but more than one can be picked. A tap on one that is picked lets it go.
+class ManyChoices<T> extends StatelessWidget {
+  const ManyChoices(
+    this.options, {
+    super.key,
+    this.small = const {},
+    required this.picked,
+    required this.onTap,
+    this.inRow,
+  });
+
+  final Map<T, String> options, small;
+  final Set<T> picked;
+  final ValueChanged<T> onTap;
+  final int? inRow;
+
+  @override
+  Widget build(BuildContext context) => BoxGrid(
+    inRow: inRow ?? options.length,
+    gap: 5,
+    children: [
+      for (final MapEntry(key: value, value: words) in options.entries)
+        _Choice(words, small[value], picked: picked.contains(value), many: true, onTap: () => onTap(value)),
+    ],
+  );
+}
+
+class _Choice extends StatelessWidget {
+  const _Choice(this.words, this.line, {required this.picked, this.many = false, required this.onTap});
+
+  final String words;
+  final String? line;
+  final bool picked, many;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => _Tappable(
+    picked: picked,
+    solid: true,
+    checkbox: many,
+    onTap: onTap,
+    child: Container(
+      constraints: const BoxConstraints(minHeight: 46),
+      alignment: Alignment.center,
+      padding: const EdgeInsets.all(4),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _title(),
+          if (line case final line?)
+            Text(
+              line,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Look.small.copyWith(fontSize: 13, color: picked ? Colors.white : Look.quiet),
+            ),
+        ],
+      ),
+    ),
+  );
+
+  Widget _title() {
     final text = Text(
       words,
       textAlign: TextAlign.center,
@@ -61,13 +107,6 @@ class Choices<T> extends StatelessWidget {
     // A single word gets smaller on a narrow phone. It is never cut in two.
     return words.contains(' ') ? text : FittedBox(fit: BoxFit.scaleDown, child: text);
   }
-
-  Widget _smallLine(String line, {required bool picked}) => Text(
-    line,
-    maxLines: 1,
-    overflow: TextOverflow.ellipsis,
-    style: Look.small.copyWith(fontSize: 13, color: picked ? Colors.white : Look.quiet),
-  );
 }
 
 /// A box with a name and small lines, such as a group with its cattle and camp.
@@ -97,7 +136,7 @@ class BoxButton extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: Look.heading, maxLines: 2, overflow: TextOverflow.ellipsis),
+                Text(title, style: Look.heading, maxLines: 3, overflow: TextOverflow.ellipsis),
                 ...lines,
               ],
             ),
@@ -295,7 +334,7 @@ class _Tappable extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     button: !checkbox,
     checked: checkbox ? picked : null,
-    selected: solid ? picked : null,
+    selected: solid && !checkbox ? picked : null,
     child: Material(
       color: !picked ? Look.background : (solid ? Look.main : Look.picked),
       clipBehavior: Clip.antiAlias,

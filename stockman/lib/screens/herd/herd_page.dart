@@ -1,16 +1,20 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/cattle.dart';
+import '../../farm/groups.dart';
 import '../../farm/people.dart';
 import '../farm/group_page.dart';
 import '../farm_scope.dart';
 import '../look/header.dart';
 import '../look/look.dart';
 import '../look/page_bar.dart';
-import '../look/popup.dart';
+import '../look/ways.dart';
 import 'add_cattle.dart';
+import 'from_list/choose_file.dart';
 import 'herd_filter.dart';
 import 'herd_list.dart';
+import 'in_and_out/birth.dart';
+import 'in_and_out/buy.dart';
 import 'sort_cattle.dart';
 
 /// Looks for a tag in the whole herd, from any page.
@@ -35,10 +39,14 @@ class FindTagButton extends StatelessWidget {
 
 /// The whole herd in one list.
 class HerdPage extends StatefulWidget {
-  const HerdPage({super.key, this.groupId});
+  const HerdPage({super.key, this.groupId, this.scroll});
 
   /// Starts with only this group.
   final String? groupId;
+
+  /// Given by the main pages, which float [AddCattleButton] over this one themselves. Only there does what was
+  /// just saved, with its Undo, come to stand above that button.
+  final ScrollController? scroll;
 
   @override
   State<HerdPage> createState() => _HerdPageState();
@@ -46,7 +54,7 @@ class HerdPage extends StatefulWidget {
 
 class _HerdPageState extends State<HerdPage> {
   late final _view = HerdView(groupId: widget.groupId)..addListener(_toTop);
-  final _scroll = ScrollController();
+  late final _scroll = widget.scroll ?? ScrollController();
 
   /// Another order or filter starts at the first animal again.
   void _toTop() {
@@ -56,7 +64,7 @@ class _HerdPageState extends State<HerdPage> {
   @override
   void dispose() {
     _view.dispose();
-    _scroll.dispose();
+    if (widget.scroll == null) _scroll.dispose();
     super.dispose();
   }
 
@@ -77,15 +85,15 @@ class _HerdPageState extends State<HerdPage> {
         ],
       ),
       body: ListenableBuilder(listenable: _view, builder: (context, _) => _list(context, mayChange)),
-      floatingActionButton: mayChange ? _AddCattle(_scroll) : null,
+      floatingActionButton: widget.scroll == null ? AddCattleButton(_scroll) : null,
       // Opened for one group, it lies on top of the pages below and needs their buttons itself.
       bottomNavigationBar: widget.groupId == null ? null : const PageBar(at: MainPage.herd),
     );
   }
 
   Widget _list(BuildContext context, bool mayChange) {
-    final farm = FarmScope.of(context).farm;
-    final cattle = _view.cattleOf(farm), alone = farm.withoutGroup.length;
+    final scope = FarmScope.of(context), farm = scope.farm;
+    final cattle = _view.cattleOf(farm, scope.book.today), alone = farm.withoutGroup.length;
     return Column(
       children: [
         _Count(_view, shown: cattle.length),
@@ -114,30 +122,11 @@ class _HerdPageState extends State<HerdPage> {
     );
   }
 
-  Future<void> _openGroupsAndCamps(BuildContext context) => showSheet(
-    context,
-    title: 'Groups and camps',
-    builder: (sheet) => Column(
-      children: [
-        for (final (name, sign, open) in [
-          ('New group', Icons.grid_view, openNewGroup),
-          ('New camp', Icons.place_outlined, openNewCamp),
-        ])
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            horizontalTitleGap: 16,
-            leading: Icon(sign),
-            title: Text(name, style: Look.strong.copyWith(fontSize: 18)),
-            onTap: () {
-              Navigator.of(sheet).pop();
-              open(context);
-            },
-          ),
-        const SizedBox(height: 8),
-        TextButton(onPressed: () => Navigator.of(sheet).pop(), child: const Text('Close')),
-      ],
-    ),
-  );
+  Future<void> _openGroupsAndCamps(BuildContext context) => openWays(context, 'Groups and camps', [
+    ('New group', Icons.grid_view, openNewGroup),
+    ('New camp', Icons.place_outlined, openNewCamp),
+    if (FarmScope.of(context).farm.camps.isNotEmpty) ('Change a camp', Icons.edit_outlined, openChangeCamp),
+  ]);
 }
 
 /// The herd while someone types a tag number. The exact tag comes first.
@@ -171,7 +160,10 @@ class _FindTagPageState extends State<FindTagPage> {
           if (found.isEmpty) return _Nothing('No $typed here');
           return ListView.builder(
             itemCount: found.length,
-            itemBuilder: (context, index) => HerdRow(found[index]),
+            itemBuilder: (context, index) => HerdRow(
+              found[index],
+              was: farm.foundBy(found[index], typed) ?? farm.foundBy(found[index], typed.toUpperCase()),
+            ),
           );
         },
       ),
@@ -191,24 +183,41 @@ class _Nothing extends StatelessWidget {
   );
 }
 
-/// Floats over the list. It shrinks to a plus when the farmer scrolls down, so that it covers less.
-class _AddCattle extends StatelessWidget {
-  const _AddCattle(this.scroll);
+/// Floats over the list as only a plus, so that it covers as little of the list as it can.
+class AddCattleButton extends StatelessWidget {
+  const AddCattleButton(this.scroll, {super.key});
 
   final ScrollController scroll;
 
+  Future<void> _askHow(BuildContext context) => openWays(context, 'Add cattle', [
+    for (final (name, sign, open) in const [
+      ('Type the tags', Icons.keyboard_outlined, openAddCattle),
+      ('From an Excel list', Icons.table_chart_outlined, openChooseFile),
+      ('Born here', Icons.add_circle_outline, openBirth),
+      ('Bought', Icons.download_outlined, openBuy),
+    ])
+      (name, sign, (context) => _thenToTop(context, open)),
+  ]);
+
+  /// Goes to the top of the list once there are more cattle. How many still have no group stands there.
+  Future<void> _thenToTop(BuildContext context, Future<void> Function(BuildContext context) open) async {
+    final book = FarmScope.of(context).book, before = book.farm.cattle.length;
+    await open(context);
+    if (book.farm.cattle.length > before && scroll.hasClients) scroll.jumpTo(0);
+  }
+
   @override
-  Widget build(BuildContext context) => ListenableBuilder(
-    listenable: scroll,
-    builder: (context, _) => FloatingActionButton.extended(
-      tooltip: 'Add cattle',
-      heroTag: null,
-      isExtended: !scroll.hasClients || scroll.offset < 40,
-      onPressed: () => openAddCattle(context),
-      icon: const Icon(Icons.add),
-      label: const Text('Add cattle'),
-    ),
-  );
+  Widget build(BuildContext context) => !FarmScope.of(context).can(Act.changeHerd)
+      ? const SizedBox.shrink()
+      : SizedBox.square(
+          dimension: 52,
+          child: FloatingActionButton(
+            tooltip: 'Add cattle',
+            heroTag: null,
+            onPressed: () => _askHow(context),
+            child: const Icon(Icons.add, size: 26),
+          ),
+        );
 }
 
 /// How many cattle the list shows, and the button that opens the filter.
@@ -218,9 +227,14 @@ class _Count extends StatelessWidget {
   final HerdView view;
   final int shown;
 
+  /// 7 of 100 cattle. Those that left the herd are no part of it.
+  String _ofAll(int herd) {
+    if (view.gone) return shown == 1 ? ' animal' : ' cattle';
+    return '${view.filtered ? ' of $herd' : ''} ${herd == 1 ? 'animal' : 'cattle'}';
+  }
+
   @override
   Widget build(BuildContext context) {
-    final all = FarmScope.of(context).farm.cattle.length;
     return Container(
       constraints: const BoxConstraints(minHeight: 48),
       padding: const EdgeInsets.only(left: Look.side, right: 6),
@@ -234,26 +248,13 @@ class _Count extends StatelessWidget {
               TextSpan(
                 children: [
                   TextSpan(text: '$shown', style: Look.heading),
-                  TextSpan(text: '${view.filtered ? ' of $all' : ''} ${all == 1 ? 'animal' : 'cattle'}'),
+                  TextSpan(text: _ofAll(FarmScope.of(context).farm.cattle.length)),
                 ],
               ),
               style: Look.plain,
             ),
           ),
-          IconButton(
-            tooltip: 'Filter',
-            isSelected: view.filtered,
-            color: Look.main,
-            style: view.filtered
-                ? IconButton.styleFrom(
-                    backgroundColor: Look.main,
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                  )
-                : null,
-            icon: const Icon(Icons.filter_list),
-            onPressed: () => showSheet<void>(context, title: 'Filter', builder: (_) => FilterSheet(view)),
-          ),
+          FilterButton(view),
         ],
       ),
     );

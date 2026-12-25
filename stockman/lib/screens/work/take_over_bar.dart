@@ -8,8 +8,9 @@ import '../farm_scope.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
 import '../look/save_button.dart';
+import '../look/word_button.dart';
 import '../words/problem_words.dart';
-import 'work_page.dart';
+import '../words/session_words.dart';
 
 /// On a session that someone else records in: who that is, and asking to take over. Empty otherwise.
 class TakeOverBar extends StatelessWidget {
@@ -40,9 +41,9 @@ class TakeOverBar extends StatelessWidget {
             ),
           ),
           if (waiting)
-            TextButton(onPressed: () => _stopWaiting(context), child: const Text('Stop waiting'))
+            WordButton('Stop waiting', onPressed: () => _stopWaiting(context))
           else if (session.recorder != book.me.person)
-            TextButton(onPressed: () => _askTakeOver(context, session), child: const Text('Take over')),
+            WordButton('Take over', onPressed: () => _askTakeOver(context, session)),
         ],
       ),
     );
@@ -92,7 +93,7 @@ class _TakeOver extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(doneWords(session), style: Look.strong),
+        Text(progressWords(session), style: Look.strong),
         const SizedBox(height: 8),
         Text(
           farm.has(session.recorder)
@@ -118,12 +119,4 @@ class _TakeOver extends StatelessWidget {
     await book.takeOver(sessionId);
     sheet.pop();
   }
-}
-
-/// Such as "3 of 5 done".
-String doneWords(Session session) {
-  final done = session.animals
-      .where((animal) => !session.jobs.any((job) => session.toDo(animal, job)))
-      .length;
-  return '$done of ${session.animals.length} done';
 }

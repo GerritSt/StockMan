@@ -4,76 +4,19 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/account/account.dart';
 import 'package:stockman/account/supabase_account.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show AuthFlowType, GoTrueClient;
+import 'package:supabase_flutter/supabase_flutter.dart' show GoTrueClient;
 
-/// Plays the online service on this computer. Its answers were copied from a real Supabase sign-in service.
-class _Service {
-  _Service._(this._server) : _port = _server.port {
-    _server.listen((request) async {
-      final body = await utf8.decoder.bind(request).join();
-      asked.add((request.uri.toString(), body.isEmpty ? null : jsonDecode(body)));
-      if (silent) return;
-      request.response
-        ..statusCode = status
-        ..headers.contentType = ContentType.json
-        ..headers.set('X-Supabase-Api-Version', '2024-01-01')
-        ..write(answer);
-      await request.response.close();
-    });
-  }
-
-  static Future<_Service> start() async =>
-      _Service._(await HttpServer.bind(InternetAddress.loopbackIPv4, 0)).._welcome();
-
-  final HttpServer _server;
-  final int _port;
-  final asked = <(String, Object?)>[];
-  int status = 200;
-  String answer = '';
-
-  /// Takes the question and never answers, as with a very weak signal.
-  bool silent = false;
-
-  void say(int status, String answer) {
-    this.status = status;
-    this.answer = answer;
-  }
-
-  void _welcome() => say(200, jsonEncode(_session()));
-
-  Future<void> stop() => _server.close(force: true);
-
-  GoTrueClient get client =>
-      GoTrueClient(url: 'http://localhost:$_port', autoRefreshToken: false, flowType: AuthFlowType.implicit);
-}
-
-Map<String, Object?> _session({Map<String, Object?> about = const {'name': 'Anna'}}) => {
-  // A key that ran out long ago.
-  'access_token': 'x.${base64Url.encode(utf8.encode('{"exp":1000000000}'))}.x',
-  'token_type': 'bearer',
-  'expires_in': 3600,
-  'refresh_token': 'sample',
-  'user': _person(about),
-};
-
-Map<String, Object?> _person(Map<String, Object?> about) => {
-  'id': '8b0e958a-7319-487d-ae40-0490b6947df1',
-  'aud': 'authenticated',
-  'email': 'anna@example.com',
-  'app_metadata': <String, Object?>{},
-  'user_metadata': about,
-  'created_at': '2026-12-24T12:06:15Z',
-};
+import 'sign_in_service.dart';
 
 void main() {
   late Directory folder;
   late File file;
-  late _Service service;
+  late SignInService service;
 
   setUp(() async {
     folder = Directory.systemTemp.createTempSync('stockman');
     file = File('${folder.path}/stockman/signed-in.json');
-    service = await _Service.start();
+    service = await SignInService.start();
   });
   tearDown(() async {
     await service.stop();
@@ -158,14 +101,14 @@ void main() {
   });
 
   test('a service that first wants to see the email is not set up for this app', () async {
-    service.say(200, jsonEncode(_person({'name': 'Anna'})));
+    service.say(200, jsonEncode(person({'name': 'Anna'})));
     final account = await open();
     await expectLater(register(account), throwsA(AccountProblem.notReady));
     expect(account.user, isNull);
   });
 
   test('an account without a name is called after its email', () async {
-    service.say(200, jsonEncode(_session(about: const {})));
+    service.say(200, jsonEncode(session(about: const {})));
     final account = await open();
     await signIn(account);
     expect(account.user!.name, 'anna');
@@ -189,5 +132,85 @@ void main() {
     expect(account.user, isNull);
     await signIn(account);
     expect((await open()).user!.name, 'Anna');
+  });
+
+  group('changing the password', () {
+    final fine = (200, jsonEncode(session())), saved = (200, jsonEncode(person({'name': 'Anna'})));
+    const wrong = (400, '{"code":"invalid_credentials","message":"Invalid login"}');
+
+    Future<void> change(Account account) => account.changePassword(old: 'sample-pass', fresh: 'another-pass');
+
+    /// Signed in, with what the service was asked after that.
+    Future<SupabaseAccount> signedIn(List<(int, String)?> next) async {
+      final account = await open();
+      await signIn(account);
+      service.asked.clear();
+      service.next.addAll(next);
+      return account;
+    }
+
+    test('it asks whether the old one is right before it saves the new one', () async {
+      final account = await signedIn([fine, saved]);
+      await change(account);
+      final [(first, signIn), (second, update)] = service.asked;
+      expect(first, startsWith('/token'));
+      expect(signIn, containsPair('password', 'sample-pass'));
+      expect(second, startsWith('/user'));
+      expect(update, {'password': 'another-pass'});
+      expect(account.user!.name, 'Anna');
+    });
+
+    test('a wrong old password saves nothing', () async {
+      final account = await signedIn([wrong, wrong]);
+      await expectLater(change(account), throwsA(AccountProblem.wrongOldPassword));
+      expect(service.asked.where((asked) => asked.$1.startsWith('/user')), isEmpty);
+      expect(account.user!.name, 'Anna');
+    });
+
+    test('without signal nothing is saved, and the person stays signed in', () async {
+      final account = await signedIn([null]);
+      await expectLater(change(account), throwsA(AccountProblem.noSignal));
+      expect(service.asked, hasLength(1));
+      expect((await open()).user!.name, 'Anna');
+    });
+
+    test('when the answer got lost it says so, and trying again finds that it was saved', () async {
+      final account = await signedIn([fine, null]);
+      await expectLater(change(account), throwsA(AccountProblem.passwordNotSure));
+      expect(account.user!.name, 'Anna');
+      service.next.addAll([wrong, fine]);
+      await change(account);
+      expect(service.asked.last.$2, containsPair('password', 'another-pass'));
+    });
+
+    for (final code in ['weak_password', 'same_password']) {
+      test('$code asks for another one', () async {
+        final account = await signedIn([fine, (422, '{"code":"$code","message":"No"}')]);
+        await expectLater(change(account), throwsA(AccountProblem.passwordRefused));
+      });
+    }
+  });
+
+  for (final (ways, expected) in [
+    (['email'], {SignInWay.password}),
+    (['google'], {SignInWay.google}),
+    (['email', 'google'], {SignInWay.password, SignInWay.google}),
+  ]) {
+    test('it remembers that someone signs in with ${ways.join(' and ')}', () async {
+      service.say(200, jsonEncode(session(ways: ways)));
+      await signIn(await open());
+      expect((await open(online: false)).user!.signsInWith, expected);
+    });
+  }
+
+  test('someone who signed in with an older version of the app stays signed in', () async {
+    await file.create(recursive: true);
+    await file.writeAsString('{"id":"1","name":"Anna","email":"anna@example.com"}');
+    expect((await open(online: false)).user!.signsInWith, {SignInWay.password});
+
+    service.say(200, jsonEncode(session(ways: ['google'])));
+    final client = service.client;
+    await client.signInWithPassword(email: 'anna@example.com', password: 'sample-pass');
+    expect((await open(client: client)).user!.signsInWith, {SignInWay.google});
   });
 }

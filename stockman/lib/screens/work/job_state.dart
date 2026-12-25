@@ -3,14 +3,16 @@ import 'package:flutter/material.dart';
 import '../../farm/cattle.dart';
 import '../../farm/farm_book.dart';
 import '../../farm/jobs/job.dart';
+import '../../farm/jobs/once.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
 import '../look/look.dart';
+import '../words/animal_words.dart';
 import '../words/day_words.dart';
 import '../words/job_words.dart';
 import 'changed_results.dart';
-import 'dose_sheet.dart';
+import 'job_choices.dart';
 import 'job_line.dart';
 import 'signs.dart';
 
@@ -21,6 +23,8 @@ class JobState extends StatelessWidget {
     this.animal,
     this.job, {
     super.key,
+    this.typed = '',
+    this.again = false,
     required this.onDo,
     required this.onSkip,
     required this.onChange,
@@ -29,6 +33,12 @@ class JobState extends StatelessWidget {
   final Session session;
   final Animal animal;
   final Job job;
+
+  /// A weight that is typed and not saved yet, while the number pad is away.
+  final String typed;
+
+  /// Whether it was skipped, and can be done after all.
+  final bool again;
 
   /// Null for someone who only looks, who then can't skip or change either.
   final VoidCallback? onDo;
@@ -47,7 +57,7 @@ class JobState extends StatelessWidget {
         name,
         child: Outcome(
           sign: const DoneSign(),
-          title: resultWords(job, result.data) ?? 'Given',
+          title: resultWords(job, result.data) ?? jobDone(job.id),
           lines: [
             if (weight != null && changes.isEmpty)
               sinceLast(book, session, animal.id, job, result.data[weight] as int),
@@ -57,7 +67,7 @@ class JobState extends StatelessWidget {
         ),
       );
     }
-    if (skip != null) {
+    if (skip != null && !again) {
       return JobLine(
         name,
         child: Outcome(
@@ -71,21 +81,35 @@ class JobState extends StatelessWidget {
     }
     return JobLine(
       name,
-      action: onDo == null ? null : 'Skip',
+      action: onDo == null ? null : (again ? 'Keep' : 'Skip'),
       onAction: onSkip,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          onDo != null && job.confirmed
-              ? _giveButton()
-              : Text('Not done', style: Look.plain.copyWith(color: Look.quiet)),
+          if (onDo == null)
+            Text('Not done', style: Look.plain.copyWith(color: Look.quiet))
+          else if (job is OnceJob)
+            FilledButton(
+              onPressed: onDo,
+              child: Text(
+                '${tagWords(animal)} is ${onceWords(job, session.mark)}',
+                textAlign: TextAlign.center,
+              ),
+            )
+          else if (job.confirmed)
+            _button(const TickBox(false), 'Give to ${tagWords(animal)}')
+          else
+            _button(
+              const Icon(Icons.add, color: Look.main),
+              typed.isEmpty ? 'Add ${jobInside(job.id)}' : '$typed ${job.unit}, not saved',
+            ),
           for (final change in changes) Text(change, style: Look.small.copyWith(fontSize: 14)),
         ],
       ),
     );
   }
 
-  Widget _giveButton() => OutlinedButton(
+  Widget _button(Widget sign, String words) => OutlinedButton(
     onPressed: onDo,
     style: OutlinedButton.styleFrom(
       foregroundColor: Look.text,
@@ -94,9 +118,9 @@ class JobState extends StatelessWidget {
     ),
     child: Row(
       children: [
-        const TickBox(false),
+        sign,
         const SizedBox(width: 10),
-        Expanded(child: Text('Give to ${tagWords(animal)}')),
+        Expanded(child: Text(words)),
       ],
     ),
   );
@@ -108,15 +132,10 @@ String sinceLast(FarmBook book, Session session, String animal, Job job, int? gr
       .results(animal, job)
       .where((one) => one.latest.session != session.id && !one.latest.on.isAfter(session.day))
       .lastOrNull;
-  if (last == null) return 'First ${jobResult(job.id).toLowerCase()}';
+  if (last == null) return 'First ${jobInside(job.id)}';
   final today = book.today, on = last.latest.on, words = dayWords(on, today: today);
   final near = on.daysUntil(today) < 2, day = near ? words.toLowerCase() : words;
   if (grams == null) return '${resultWords(job, last.data)} ${near ? '' : 'on '}$day';
   final gain = grams - (last.data[job.partFor(Asks.weight)] as int);
   return '${gain < 0 ? '−' : '+'}${numberWords(gain.abs() / 1000)} ${job.unit} since $day';
-}
-
-extension JobParts on Job {
-  /// The name under which it saves what is asked, such as a weight. Null when the job does not ask that.
-  String? partFor(Asks asks) => parts.where((part) => part.asks == asks).firstOrNull?.name;
 }

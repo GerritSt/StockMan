@@ -91,6 +91,8 @@ Added on 24 December 2026. [This trial](../../design-lab/weight-estimates/simple
 
 All three caught about three in four swapped digits, so the simplest gain is fewer false stops. **Agreed by Gerrit on 24 December 2026, with 49% after 120 days:** use the last rule, with a limit of 12% up to 30 days, 17% up to 60 and 26% up to 120. After that, say nothing about small differences. Until ten animals are weighed there is only the last weight, which needs 17%, 27% and 49%. Gerrit said yes to typing a weight twice when it is more than 12% from expected.
 
+**A first weight has nothing to be compared with.** Gerrit chose on 24 December 2026 to ask twice above 1500 kg. That number is a suggestion to catch an extra digit. It was not checked on real herds, and a wrong 900 kg for a calf still gets through.
+
 **Limits of these trials.** The results follow from the assumptions, so they rank the methods and say little about one farm. Adult weights, sex differences and how far a farm departs from the averages are guesses. The group step used all the other animals weighed that day. Early in a session there are only a few, so the first animals get a wider range. Earlier weights are assumed correct. Pregnancy, calving, illness and a change of camp are left out. A cow's weight depends heavily on the first two, so start with growing animals.
 
 ## What a farmer would see

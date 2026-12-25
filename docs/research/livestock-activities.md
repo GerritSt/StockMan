@@ -3,23 +3,22 @@ title: What livestock farmers do
 summary: Every regular livestock job, what the farmer records for it and the product stage Gerrit agreed for it.
 status: agreed
 share: true
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # What livestock farmers do
 
 **Question.** Which jobs do livestock farmers do, and at which product stage should StockMan support each one?
 
-**Gerrit agreed the stage for every activity on 22 December 2026. On 23 December he moved 12 jobs forward**, so the field MVP has all [17 common jobs](../design/common-activities.md) before the first farm starts. "After launch" means after Production launches. Nothing here changes the [active release](../plans/release.json) or approves building. The list covers cattle in full, because the first customer is a commercial beef farmer in South Africa. Jobs that only other livestock need are in [their own table](#sheep-goats-pigs-and-dairy).
+**Gerrit agreed the stage for every activity on 22 December 2026. On 23 December he moved 12 jobs forward**, so the field MVP has all [17 common jobs](../design/common-activities.md) before the first farm starts. **On 25 December he asked for weaning and branding before 2 January 2027.** "After launch" means after Production launches. Nothing here changes the [active release](../plans/release.json) or approves building. The list covers cattle in full, because the first customer is a commercial beef farmer in South Africa. Jobs that only other livestock need are in [their own table](#sheep-goats-pigs-and-dairy).
 
 ## The short version
 
 | Stage | Activities | Why here |
 | --- | --- | --- |
 | **Alpha** | Weigh, vaccinate | Already agreed. |
-| **Field MVP** | Check ear tags, inspect, body condition, deworm, dip, treat, pregnancy check, birth, death, buy, sell, move, sort into groups, count, new tag, theft or loss | Nobody knows yet which jobs the first farm does most, so all the common ones are ready. |
+| **Field MVP** | Check ear tags, inspect, body condition, deworm, dip, treat, pregnancy check, birth, death, buy, sell, move, sort into groups, count, new tag, theft or loss, wean, brand | Nobody knows yet which jobs the first farm does most, so all the common ones are ready. |
 | **Beta and Production** | No new job | Deaths and sales must still pass their checks before the public joins. |
-| **After launch, first** | Wean, brand | A weighing and a move cover weaning until then. |
 | **After launch, later** | Mating, artificial insemination, bull tests, castration, dehorning, disease tests, feed, water, grazing and more | Useful, but each needs a farmer who asks for it. |
 
 **What the decision means.** The list in StockMan follows births, purchases, sales, deaths and moves. The farm's own register stays the official record during the field MVP. Loading the spreadsheet again must not bring back an animal recorded as sold or dead, or remove one added in the app. The sale page only knows about treatments recorded in StockMan. It must never call an animal safe to slaughter.
@@ -65,7 +64,7 @@ A dagger (†) marks a job or timing taken from general farming knowledge, witho
 | Record a birth | At birth. One source weighs calves within three days [5] | Mother, date, sex, one or more calves, problems | Own page | Field MVP |
 | Castrate | Best before two months [6] | Calf, method, date | Same, custom form | After launch, later |
 | Dehorn | Hot iron at three to six weeks [7] | Calf, method, date | Same, custom form | After launch, later |
-| Wean | At six to nine months [5] | Calf, mother, date, weight | Own page | After launch, first |
+| Wean | At six to nine months [5] | Calf, mother, date, weight | Own page | Field MVP |
 | Choose heifers to keep and cows to cull | At weaning and after pregnancy checks [2] [5] | Keep, sell or cull, and the reason | Extended | After launch, later |
 
 ### Identity and numbers
@@ -74,7 +73,7 @@ A dagger (†) marks a job or timing taken from general farming knowledge, witho
 | --- | --- | --- | --- | --- |
 | Check ear tags | Whenever cattle are handled † | Readable, damaged or missing | Same, custom form | Field MVP |
 | Tag, or replace a tag | Early in life or when lost | Old tag, new tag, date | Own page | Field MVP |
-| Brand or tattoo | Cattle must be marked by six months, and bought animals within 14 days [8] [9] | Mark, date | Same as tagging | After launch, first |
+| Brand or tattoo | Cattle must be marked by six months, and bought animals within 14 days [8] [9] | Mark, date | Same as tagging | Field MVP |
 | Count the herd | At least monthly [10] | Number or tags seen, difference, camp | Small own page | Field MVP |
 | Sort animals into groups † | After weighing or weaning | Animals, new group | Own page | Field MVP |
 

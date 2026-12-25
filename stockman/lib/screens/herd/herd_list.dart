@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/cattle.dart';
+import '../../farm/farm.dart';
 import '../../farm/groups.dart';
 import '../../farm/jobs/weigh.dart';
+import '../../farm/record.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../look/ear_tag.dart';
 import '../look/look.dart';
+import '../together/camp_of.dart';
 import '../words/animal_words.dart';
 import '../words/day_words.dart';
 import '../words/group_words.dart';
@@ -81,7 +84,7 @@ class HerdHeadings extends StatelessWidget {
 
 /// One animal in the list. A tap opens its card, unless the page does something else [onTap].
 class HerdRow extends StatelessWidget {
-  const HerdRow(this.animal, {super.key, this.onTap, this.last});
+  const HerdRow(this.animal, {super.key, this.onTap, this.last, this.was});
 
   final Animal animal;
   final VoidCallback? onTap;
@@ -89,10 +92,20 @@ class HerdRow extends StatelessWidget {
   /// Something at the end of the row, such as a box to tick.
   final Widget? last;
 
+  /// The older tag that a search found it by.
+  final String? was;
+
+  /// Sold 24 Dec, or Died yesterday.
+  String _leftWords(Farm farm, Day today) {
+    final day = dayWords(farm.changes(animal.id, What.left).last.record.on, today: today);
+    return '${animal.left == 'sold' ? 'Sold' : 'Died'} ${day == 'Today' || day == 'Yesterday' ? day.toLowerCase() : day}';
+  }
+
   @override
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), farm = scope.farm, today = scope.book.today;
-    final group = animal.group == null ? null : farm.group(animal.group!);
+    // The group of an animal that left can stand in another camp by now.
+    final group = animal.group == null || animal.left != null ? null : farm.group(animal.group!);
     final weight = farm.lastWeight(animal.id);
     return MergeSemantics(
       child: InkWell(
@@ -102,17 +115,17 @@ class HerdRow extends StatelessWidget {
           cells: [
             EarTag(tag: animal.tag, colour: animal.colour),
             _Cell(kindWords(animal.kind), small: animal.breed?.name),
-            _Cell(
-              group == null ? '–' : groupTitle(group.name),
-              below: group == null ? null : CampName(farm.campName(group.camp)),
-            ),
+            _Cell(group == null ? '–' : groupTitle(group.name), below: group == null ? null : CampOf(group)),
             _Cell(
               // The heading says Weight, so the number needs no unit.
               weight == null ? '–' : resultWords(const Weigh(), weight.data)!.replaceFirst(' kg', ''),
               small: weight == null ? null : dayWords(weight.latest.on, today: today),
             ),
           ],
-          notices: animalNotices(farm, animal, today),
+          notices: [
+            if (was != null) 'Was $was',
+            if (animal.left == null) ...animalNotices(farm, animal, today) else _leftWords(farm, today),
+          ],
           last: last,
         ),
       ),

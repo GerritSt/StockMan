@@ -4,6 +4,7 @@ import 'package:stockman/farm/breed.dart';
 import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
+import 'package:stockman/farm/jobs/dose.dart';
 import 'package:stockman/farm/jobs/vaccinate.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
 import 'package:stockman/farm/medicine.dart';
@@ -76,7 +77,7 @@ void main() {
 
     await showCard(tester, book, idOf(book, '17'));
     expect(find.text('17, not 0017'), findsOneWidget);
-    expect(find.textContaining('Not known'), findsOneWidget);
+    expect(find.text('Not known'), findsNWidgets(4), reason: 'breed, born, mother and father');
     await showCard(tester, book, idOf(book, '204'));
     expect(find.textContaining(', not '), findsNothing);
     await tester.tap(find.byTooltip('Close'));
@@ -97,7 +98,7 @@ void main() {
     );
     await book.record(session, cow, weigh, {Weigh.grams: 438000});
     await book.correct(session, cow, weigh, {Weigh.grams: 348500}, reason: 'Entered wrong');
-    await book.record(session, cow, vaccinate, Vaccinate.dataOf(bottle, given: 6500));
+    await book.record(session, cow, vaccinate, Dose.dataOf(bottle, given: 6500));
     await book.takeBack(session, cow, vaccinate, reason: 'Wrong animal');
     // What is left is skipped while finishing, and that stands in the history too.
     await book.finishSession(session, reason: 'Rain');
@@ -108,8 +109,7 @@ void main() {
     await showCard(tester, book, cow);
 
     final words = wordsOn(tester).where((one) => !RegExp(r'^(Today|Anna, \d\d:\d\d)$').hasMatch(one));
-    // Below the breed and its button.
-    expect(words.skipWhile((one) => !one.startsWith('Breed')).skip(2), [
+    expect(words.skipWhile((one) => one != 'Fix history').skip(1), [
       'Put in Group 2',
       'From Group 1',
       'Moved to Valley',
@@ -145,9 +145,9 @@ void main() {
       jobs: const [Vaccinate()],
       bottles: {'vaccinate': bottle},
     );
-    await book.record(session, cow, const Vaccinate(), Vaccinate.dataOf(bottle));
+    await book.record(session, cow, const Vaccinate(), Dose.dataOf(bottle));
     await showCard(tester, book, cow);
-    expect(find.text('No slaughter until 25 Jan'), findsOneWidget);
+    expect(find.text('No slaughter up to and including 25 Jan'), findsOneWidget);
     expect(find.text('Sample Vaccine, batch 007'), findsOneWidget);
   });
 
@@ -160,40 +160,6 @@ void main() {
     expect(find.textContaining('Moved to'), findsNothing);
     await showCard(tester, book, idOf(book, '0017'));
     expect(find.text('Moved to Valley'), findsOneWidget);
-  });
-
-  testWidgets('an animal that lost its tag can get its first one, but not from a worker', (tester) async {
-    final book = await smallFarm(MemoryStore()), cow = idOf(book, '18');
-    await book.save(
-      Act.answerQuestions,
-      (_) => Entry('question-answered', about: [cow], changes: [Change(cow, What.tag, '')]),
-    );
-    await showCard(tester, book, cow);
-    expect(find.text('No tag yet'), findsOneWidget);
-    expect(find.text('Tag 18 went to another animal'), findsOneWidget);
-    await tester.tap(find.widgetWithText(OutlinedButton, 'First tag'));
-    await tester.pumpAndSettle();
-    expect(find.text('First tag'), findsOneWidget);
-
-    await book.changeTag(cow, tag: '181', colour: 'blue');
-    await showCard(tester, book, cow);
-    expect(find.text('First tag 181'), findsOneWidget);
-    await book.changeTag(cow, tag: '182', colour: 'blue', reason: 'Lost');
-    await tester.pumpAndSettle();
-    expect(find.text('New tag 182'), findsOneWidget);
-    expect(find.text('Was 181'), findsOneWidget);
-
-    await book.changeTag(cow, tag: '18', colour: 'blue');
-    await book.save(
-      Act.changePeople,
-      (_) => Entry(
-        'profile-changed',
-        changes: [Change('anna', What.profile, Profile.worker.name), Change(cow, What.tag, '')],
-      ),
-    );
-    await showCard(tester, book, cow);
-    expect(find.text('No tag yet'), findsOneWidget);
-    expect(find.byType(OutlinedButton), findsNothing);
   });
 
   testWidgets('one animal that two phones added has the history of both', (tester) async {

@@ -6,9 +6,10 @@ import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../look/ear_tag.dart';
 import '../look/look.dart';
+import '../look/word_button.dart';
+import '../words/animal_words.dart';
 import '../words/job_words.dart';
 import 'changed_results.dart';
-import 'dose_sheet.dart';
 
 /// What came of a session: how many for each job, which cattle were not done, and what was changed.
 /// Finishing shows it before and after, so nothing is hidden.
@@ -31,7 +32,7 @@ class SessionSummary extends StatelessWidget {
     final farm = FarmScope.of(context).farm, changed = changedIn(farm, session);
     final notDone = [
       for (final animal in session.animals)
-        if (session.jobs.any((job) => session.result(animal, job) == null)) animal,
+        if (session.jobsOf(animal).any((job) => session.result(animal, job) == null)) animal,
     ];
     final shown = onMore == null ? notDone : notDone.take(_most).toList();
     return Column(
@@ -80,7 +81,7 @@ class SessionSummary extends StatelessWidget {
                     ),
                   ),
               if (notDone.length > shown.length)
-                TextButton(onPressed: onMore, child: Text('${notDone.length - shown.length} more')),
+                WordButton('${notDone.length - shown.length} more', onPressed: onMore),
             ],
           ),
         ],
@@ -96,8 +97,9 @@ class SessionSummary extends StatelessWidget {
 
   List<(int, String)> _counts(Job job) {
     final left = session.left(job);
-    final done = session.animals.where((animal) => session.result(animal, job) != null).length;
-    final skipped = session.animals.length - done - left;
+    final cattle = session.animals.where((animal) => session.isFor(animal, job));
+    final done = cattle.where((animal) => session.result(animal, job) != null).length;
+    final skipped = cattle.length - done - left;
     return [(done, 'done'), if (left > 0) (left, 'not done'), if (skipped > 0) (skipped, 'skipped')];
   }
 
