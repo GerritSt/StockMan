@@ -8,7 +8,7 @@ updated: 2026-12-25
 
 # Old weights from the farmer's list
 
-**Gerrit asked for this on 25 December 2026,** as a part of getting a farm's data in at the start: "Is this old weights from excel a part of data importation for intial onboarding into the app? if so yes lets do it". He agreed the same day to draw three versions of this plan. They are in [round 27](../../../design/mockups/2026-12-25-old-weights/README.md), and he picked **Your sheet** that evening. [It is built](../../../build-log/old-weights.md) and waits for his yes to come into Ignus's version.
+**Gerrit asked for this on 25 December 2026,** as a part of getting a farm's data in at the start: "Is this old weights from excel a part of data importation for intial onboarding into the app? if so yes lets do it". He agreed the same day to draw three versions of this plan. They are in [round 27](../../../design/mockups/2026-12-25-old-weights/README.md), and he picked **Your sheet** that evening. [It is built](../../../build-log/old-weights.md), and in Ignus's version since the same evening, on his words "Bring old weights in".
 
 **Today** [loading a list](../../../build-log/load-excel-list.md) finds the weight columns, counts them and leaves them out. This is the first part of [phase 2 of the loading](../../../architecture/farm-data-loading.md#phase-2--before-other-testers). The other parts of phase 2 stay out, and none of them is needed for this one.
 

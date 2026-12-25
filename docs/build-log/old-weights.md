@@ -6,7 +6,7 @@ updated: 2026-12-25
 
 # Old weights with the cattle list
 
-**It is built and waits on its own copy of the code** until Gerrit says it may come into Ignus's version. This is **Your sheet**, which Gerrit picked on 25 December in [round 27](../design/mockups/2026-12-25-old-weights/README.md): "familiarity is best and easy to understand".
+**This is in Ignus's version since 25 December.** Gerrit said "Bring old weights in". `mvp.8` doesn't have it, and the next copy does. It is **Your sheet**, which Gerrit picked on 25 December in [round 27](../design/mockups/2026-12-25-old-weights/README.md): "familiarity is best and easy to understand".
 
 ## What it does
 
@@ -41,7 +41,7 @@ updated: 2026-12-25
 - `stockman/lib/farm/sessions.dart` puts all weights in the order of their days.
 - `stockman/lib/screens/herd/from_list/sheet_table.dart` is the sheet, and `weight_questions.dart` has the questions above it.
 
-The code is on [feature/old-weights](https://github.com/GerritSt/StockMan/compare/feature/ignus-version...feature/old-weights).
+The change by itself is in [these four steps](https://github.com/GerritSt/StockMan/compare/58c71bd...6cfb849).
 
 ## How it was tested
 

@@ -10,12 +10,13 @@ updated: 2026-12-25
 
 The checks F1 to F15 in the [release record](../../release.json) decide whether Ignus gets this version on 4 January. **Every one has to pass on the same file.**
 
-**On 2 January, take the copy that is made on the evening of 1 January.** This page then names it. **Until then `mvp.8` is there to try,** with everything of 25 December: all fifty steps below fit it. It has all seventeen common jobs, sign-in with Google, loading a list from Excel, the visit of the vet and the simple features. The common jobs get five more checks, F16 to F20, which are steps 25 to 36 below. The newer parts are steps 37 to 50. [All its automatic tests pass](../../../releases/v1.0.0-mvp.8.md). Only a phone can show a real sign-in with Google, so step 2 matters.
+**On 2 January, take the copy that is made on the evening of 1 January.** This page then names it. **Until then `mvp.8` is there to try,** with everything of 25 December but the old weights: steps 1 to 50 below fit it. It has all seventeen common jobs, sign-in with Google, loading a list from Excel, the visit of the vet and the simple features. The common jobs get five more checks, F16 to F20, which are steps 25 to 36 below. The newer parts are steps 37 to 50. [All its automatic tests pass](../../../releases/v1.0.0-mvp.8.md). Only a phone can show a real sign-in with Google, so step 2 matters.
 
-**Three older files stay ready.**
+**Four older files stay ready.**
 
 | When this fails on the phones | Use |
 | --- | --- |
+| Only the old weights, steps 51 to 53 | `mvp.8`, the same app without those |
 | Only one of the simple features, steps 41 to 50 | `mvp.7`, the same app without those |
 | Only the Excel list or the visit of the vet, steps 37 to 40 | `mvp.6`, the same app without those two |
 | One of the other fifteen jobs, steps 25 to 36 | `mvp.2`, which only weighs and vaccinates |
@@ -119,7 +120,7 @@ For `mvp.8` and later. A computer walks steps 41 to 46 in every test of the app,
 
 ## Old weights
 
-**Only for a copy that has them.** They are [built and tested](../../../build-log/old-weights.md), and `mvp.8` doesn't have them. They come in only when Gerrit says so, before the evening of 1 January. A computer walks these steps in every test of that version.
+For copies after `mvp.8`. [Old weights](../../../build-log/old-weights.md) came into Ignus's version on the evening of 25 December, so the copy of 1 January has them. A computer walks these steps in every test of that version.
 
 **Do steps 51 to 53 on phone A straight after step 50.** First download the [list with invented old weights](https://github.com/GerritSt/StockMan/raw/development/docs/plans/stages/2-field-mvp/old-weights-for-2-january.xlsx) on phone A. It has eight rows, and one weight in it is wrong on purpose.
 

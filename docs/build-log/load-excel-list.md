@@ -66,7 +66,7 @@ All lists were invented. No farmer's own file was used.
 
 ## Still open
 
-- **Old weights are counted, not loaded.** [Loading them](old-weights.md) is built since 25 December, and waits for Gerrit before it comes into Ignus's version.
+- **Old weights** come in with the list since the evening of 25 December. They have [a page of their own](old-weights.md). `mvp.8` and older copies only count them.
 - **A list that only says male or female.** The app keeps that word on the animal, but can't tell a cow from a heifer.
 - **Birth date, kind and mother can't be added on the animal later.** No agreed screen has a place for it. Only the breed can.
 - **Your own columns** are on the animal's card, and not yet in Excel files that the app makes.

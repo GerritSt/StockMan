@@ -13,7 +13,7 @@ from: Gerrit asked on 25 December 2026 to load old weights from Excel when a far
 
 **Started** 25 December 2026, 19:31 UTC, after Gerrit's pick of Your sheet in [the design](2026-12-25-design-old-weights.md). The [plan](../docs/plans/stages/2-field-mvp/old-weights.md) has the rules.
 
-**Built and tested** the same evening, by 20:15 UTC, on `feature/old-weights`. What it does and how it was tested stands in [the build log](../docs/build-log/old-weights.md). **It waits for Gerrit's yes** to come into Ignus's version, by the evening of 1 January.
+**Built and tested** the same evening, by 20:15 UTC, on `feature/old-weights`. What it does and how it was tested stands in [the build log](../docs/build-log/old-weights.md). **In Ignus's version** since 20:48 UTC, after Gerrit wrote "Bring old weights in".
 
 **Not tested:** a real phone, and the real list of a farmer. Steps 51 to 53 of [the test on 2 January](../docs/plans/stages/2-field-mvp/test-on-2-january.md#old-weights) are for the phone.
 

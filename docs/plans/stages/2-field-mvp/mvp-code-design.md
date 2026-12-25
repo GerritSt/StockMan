@@ -171,7 +171,7 @@ On 24 December 2026 at 23:51 in South Africa, after trying the app, Gerrit wrote
 - **It holds** the group they came from and went to, the weights in whole grams by calf, and the mother of each calf on that day. The mothers are in `about` too, so that their history shows it.
 - **`Farm.results`** gives such a weight as a result of Weigh. So the herd list, a dose by weight and the check on odd weights count it without knowing of weaning.
 
-**Old weights from a list, 25 December 2026.** On `feature/old-weights`, not in Ignus's version yet.
+**Old weights from a list, 25 December 2026.** Three new kinds of record.
 
 | Kind of record | What it holds |
 | --- | --- |
