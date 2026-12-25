@@ -1,14 +1,14 @@
 ---
 title: "Design round 26: one familiar feel on every screen"
 summary: Ten differences between the older screens and the newer ones, each with a picture of now and after, and two larger ideas for later.
-status: draft
+status: active
 share: false
 updated: 2026-12-25
 ---
 
 # Design round 26: one familiar feel on every screen
 
-**Waiting for his review.** Gerrit asked on 25 December 2026 to check all older screens against the newer ones and see what doesn't match before anything changes. Open [index.html](index.html) in a browser. For each difference he says **Yes, do it** or **Leave it**. Design only. It does not approve building.
+**Reviewed on 25 December 2026.** [The result](#result) is below. Gerrit asked on 25 December 2026 to check all older screens against the newer ones and see what doesn't match before anything changes. Open [index.html](index.html) in a browser. For each difference he says **Yes, do it** or **Leave it**. Design only. It does not approve building.
 
 Every page and popup of `feature/ignus-version` at `904f627` was drawn by the picture tests, at 360 by 780 and 320 by 600, with normal letters and letters of 1.3 times. The pictures under **After** come from a trial copy that is not on GitHub. No real phone was used.
 
@@ -35,4 +35,18 @@ These change how a page works, so they get a plan first and then three versions:
 
 ## Result
 
-Not reviewed yet.
+Gerrit went through all of it on 25 December 2026.
+
+| | His answer | In his words |
+| --- | --- | --- |
+| 1 to 9 | Yes, do it | |
+| 10, tidying | Leave it | “I like the irregularities here as it feels more natural” |
+| The floating Add cattle button | Yes | “Just make the button smaller for on phone view, only the plus” |
+| Two ways to pick groups | Yes, make a plan | |
+
+What comes of it:
+
+- **1 to 9 are being built** in one go, with the last day without slaughter first.
+- **10 stays as it is.** Rows, headings, letters and words keep their small differences.
+- **The floating button** needs no versions, because he said what it should be: a small button with only the plus. It keeps its name for a screen reader.
+- **Picking groups** gets a plan and three versions after the phone test on 2 January.
