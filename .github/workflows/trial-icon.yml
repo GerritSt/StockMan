@@ -1,0 +1,62 @@
+name: Trial of the icon on a phone
+on:
+  push:
+    branches: ['fix/tester-files-trial']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: feature/app-icon, persist-credentials: false}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, flutter-version: '3.32.8'}
+      - working-directory: stockman
+        run: |
+          cp .env.example .env
+          flutter pub get --enforce-lockfile > /dev/null
+          flutter build apk --debug --flavor demo --dart-define-from-file=.env -t lib/main.dart
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 | sort -V | tail -1)
+          "$tools/aapt2" dump badging build/app/outputs/flutter-apk/app-demo-debug.apk | grep -E "^application" | sort -u
+      - uses: actions/upload-artifact@v4
+        with: {name: icon-app, path: stockman/build/app/outputs/flutter-apk/app-demo-debug.apk, retention-days: 1}
+  phone:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions: {contents: write}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: {api: [33, 24]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: fix/tester-files-trial}
+      - uses: actions/download-artifact@v4
+        with: {name: icon-app, path: '${{ runner.temp }}/app'}
+      - name: Show the icon
+        continue-on-error: true
+        shell: bash {0}
+        run: |
+          sudo chown "$(id -un)" /dev/kvm
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"; mkdir -p "$ANDROID_AVD_HOME" shots
+          S="$ANDROID_HOME/cmdline-tools/latest/bin"; image='system-images;android-${{ matrix.api }};google_apis;x86_64'
+          "$S/sdkmanager" "$image" emulator platform-tools < <(yes) > /dev/null 2>&1
+          echo no | "$S/avdmanager" create avd -n p -k "$image" -d pixel_2 -p "$ANDROID_AVD_HOME/p.avd" > /dev/null 2>&1
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          [ -f "$ANDROID_AVD_HOME/p.ini" ] || printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-${{ matrix.api }}\n' "$ANDROID_AVD_HOME/p.avd" > "$ANDROID_AVD_HOME/p.ini"
+          nohup emulator -avd p -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/emu.log" 2>&1 &
+          for i in $(seq 80); do [ "$(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done
+          adb install "$RUNNER_TEMP"/app/*.apk; sleep 15
+          shot() { adb exec-out screencap -p > "shots/${{ matrix.api }}-$1.png"; ls -la "shots/${{ matrix.api }}-$1.png"; }
+          adb shell input keyevent HOME; sleep 4; adb shell input swipe 540 1700 540 300 200; sleep 5; shot drawer
+          adb shell am start -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:com.svd.stockman.demo > /dev/null; sleep 6; shot details
+          adb shell input keyevent HOME; sleep 3
+          adb shell am start -n com.svd.stockman.demo/com.example.stockman.MainActivity > /dev/null; sleep 0.4; shot opening1; shot opening2
+          sleep 25; shot open; echo "crashes: $(adb logcat -d -b crash | grep -c com.svd.stockman)"
+          git config user.name trial; git config user.email trial@users.noreply.github.com
+          git add shots && git commit -q -m "Pictures of the icon on Android ${{ matrix.api }} [skip ci]" && git push -q origin HEAD:fix/tester-files-trial
