@@ -53,7 +53,7 @@ The screens, in `stockman/lib/screens/together/`:
 - `what_changed.dart` is the green line, its list, and the news with OK.
 - `question_cards.dart` is the list of questions, and `question_sheet.dart` is one question.
 - `camp_of.dart` shows one camp, or both.
-- `first_tag.dart` is the first tag.
+- The first tag is typed on the card of the animal now, in `stockman/lib/screens/herd/animal_jobs/new_tag.dart`.
 
 The sentences are in `stockman/lib/screens/words/`, in `news_words.dart` and `question_words.dart`.
 

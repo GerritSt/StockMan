@@ -45,6 +45,9 @@ class Animal {
   final Breed? breed;
   final Day? born;
 
+  /// Whether it can have a calf.
+  bool get canCalve => kind == 'cow' || kind == 'heifer';
+
   /// Why it is not in the herd any more: sold, died or same. Null while it is.
   final String? left;
 
@@ -136,6 +139,14 @@ extension Cattle on Farm {
   /// Whether this tag belonged to an animal that was sold or died. Nobody else gets it, so that two histories
   /// never mix.
   bool tagHasLeft(String tag) => gone.any((animal) => animal.tag == tag.trim());
+
+  /// The tags that this animal had before, the last one first.
+  List<String> oldTags(String animal) {
+    final tags = {for (final one in changes(animal, What.tag).reversed) one.to as String};
+    return [...tags]
+      ..remove('')
+      ..remove(now(animal, What.tag));
+  }
 
   /// The colours to pick from: those every farm starts with, then those this farm added.
   List<String> get tagColours => {
@@ -237,7 +248,7 @@ extension CattleActions on FarmBook {
   Record _adding(Farm farm, String animal) => farm.changes(animal, What.type).first.record;
 
   /// Puts animals in a group, wherever they were before. Without a [group] they are in none again.
-  Future<void> sortInto(String? group, List<String> animals) => save(Act.changeHerd, (farm) {
+  Future<Record> sortInto(String? group, List<String> animals) => save(Act.changeHerd, (farm) {
     if (animals.isEmpty) throw FarmProblem.empty;
     if (![?group, ...animals].every(farm.has)) throw FarmProblem.gone;
     return Entry(

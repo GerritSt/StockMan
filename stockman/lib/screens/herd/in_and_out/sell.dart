@@ -11,6 +11,7 @@ import '../../farm/pick_cattle.dart';
 import '../../farm_scope.dart';
 import '../../look/choices.dart';
 import '../../look/form_rows.dart';
+import '../../look/last_look.dart';
 import '../../look/look.dart';
 import '../../look/popup.dart';
 import '../../look/undo_bar.dart';
@@ -18,9 +19,9 @@ import '../../words/count_words.dart';
 import '../../words/day_words.dart';
 import '../../words/event_words.dart';
 import 'form_page.dart';
-import 'last_look.dart';
 import 'price.dart';
 import 'slaughter_dates.dart';
+import 'tags_in_sheet.dart';
 
 /// Sells cattle, all to one buyer. Without [animalIds] it first asks which ones.
 Future<void> openSell(BuildContext context, [List<String> animalIds = const []]) async {
@@ -112,19 +113,18 @@ class _SellPageState extends State<_SellPage> {
   Future<void> _lastLook() async {
     final messenger = ScaffoldMessenger.of(context), book = FarmScope.of(context).book;
     final cattle = _cattle(book.farm), who = _who(cattle);
-    late final Record record;
-    final saved = await showSheet<bool>(
+    final record = await showSheet<Record>(
       context,
       title: '$who sold?',
       builder: (sheet) {
         final scope = FarmScope.of(sheet);
         return LastLook(
-          tags: [for (final animal in cattle) (animal.tag, animal.colour)],
+          top: TagsInSheet([for (final animal in cattle) (animal.tag, animal.colour)]),
           warnings: _slaughterLines(scope),
           facts: _facts(scope, cattle.length),
           note: cattle.length == 1 ? 'Its history stays.' : 'Their history stays.',
           button: 'Yes, sold',
-          onSave: () async => record = await book.sellCattle(
+          onSave: () => book.sellCattle(
             [for (final animal in cattle) animal.id],
             to: _to!,
             buyer: _buyer.text,
@@ -134,7 +134,7 @@ class _SellPageState extends State<_SellPage> {
         );
       },
     );
-    if (saved != true || !mounted) return;
+    if (record == null || !mounted) return;
     showUndo(messenger, '$who sold', () => book.undo(record));
     Navigator.of(context).pop();
   }

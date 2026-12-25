@@ -2,7 +2,6 @@ import '../../farm/attention.dart';
 import '../../farm/cattle.dart';
 import '../../farm/farm.dart';
 import '../../farm/record.dart';
-import '../together/first_tag.dart' show lastTag;
 import 'animal_words.dart';
 import 'count_words.dart';
 import 'day_words.dart';
@@ -178,6 +177,16 @@ String attentionWords(Attention one, {required Day today}) {
   };
 }
 
+/// How an animal left the herd: "Died yesterday, illness" or "Sold 14 Dec, to Karoo Auctions".
+String leftWords(Farm farm, Animal animal, {required Day today}) {
+  final record = farm.changes(animal.id, What.left).last.record;
+  final (title, lines) = eventWords(farm, record, animal: animal.id, today: today)!;
+  return [
+    '$title ${_inside(dayWords(record.on, today: today))}',
+    if (lines.isNotEmpty) _small(lines.first),
+  ].join(', ');
+}
+
 /// The same as a title with a small line below it, for the list of everything that waits.
 (String, String) attentionRow(Farm farm, Attention one, {required Day today}) {
   final day = one.on == null ? '' : _inside(dayWords(one.on!, today: today));
@@ -189,7 +198,7 @@ String attentionWords(Attention one, {required Day today}) {
     case Waits.reminder:
       return (one.words, 'Reminder, $day${_at(one.time)}');
     case Waits.noTag:
-      final animal = farm.animal(one.of)!, before = lastTag(farm, one.of);
+      final animal = farm.animal(one.of)!, before = farm.oldTags(one.of).firstOrNull;
       return (
         'No tag yet',
         [animalWords(animal.kind, animal.breed?.name ?? ''), if (before != null) 'was $before'].join(', '),

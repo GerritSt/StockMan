@@ -6,7 +6,6 @@ import '../farm_scope.dart';
 import '../words/question_words.dart';
 import 'question_sheet.dart';
 
-export 'first_tag.dart';
 export 'question_sheet.dart';
 
 /// What two phones disagree on about one group, on its page. Empty for someone who may not answer.
