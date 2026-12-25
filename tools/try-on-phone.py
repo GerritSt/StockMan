@@ -64,16 +64,16 @@ def tap(*all_words, first=False):
         touch(x, y)
 
 
-def write(words, beside=None):
-    """Types in the field with this title beside or above it, or in the only field."""
+def write(words, above=None):
+    """Types in the first field, or in the one just above these words."""
+    parts = []
     for _ in range(6):
         parts = screen()
         fields = [one for one in parts if one[3]]
-        title = matches([one for one in parts if not one[3]], beside, False) if beside else None
-        if beside and title:
-            near = [one for one in fields if -60 <= one[2] - title[2] <= 200]
-            fields = sorted(near, key=lambda one: abs(one[2] - title[2]) + abs(one[1] - title[1]) / 10)
-        if fields and (title or not beside):
+        if above:
+            line = matches([one for one in parts if not one[3]], above, True)
+            fields = sorted((one for one in fields if line and one[2] < line[2]), key=lambda one: -one[2])
+        if fields:
             touch(*fields[0][1:3])
             adb('shell', 'input', 'text', words.replace(' ', '%s'))
             time.sleep(0.7)
@@ -83,7 +83,7 @@ def write(words, beside=None):
             return
         adb('shell', 'input', 'swipe', '540', '1250', '540', '850', '400')
         time.sleep(0.5)
-    raise Stopped(f'No field for "{beside}". There is: {[one[0] for one in parts if one[0]]}')
+    raise Stopped(f'No field above "{above}". There is: {[one[0] for one in parts if one[0]]}')
 
 
 def keys(number):
@@ -106,8 +106,13 @@ def to_work():
     tap('Work')
 
 
+def search():
+    """The sign at the top has no words that adb can read. This is its place on this phone."""
+    touch(864, 143)
+
+
 def card(tag):
-    tap('Find a tag number')
+    search()
     write(tag)
     tap(tag)
 
@@ -150,7 +155,7 @@ def session():
     tap('Weigh', 'Ear tags', 'Condition', 'Pregnancy', 'Inspect', 'Deworm', 'Vaccinate')
     tap('Choose the bottle', first=True)
     tap('Sample Wormer')
-    write('W1', 'Batch')
+    write('W1')
     tap('Month', 'Jun', 'Year', '2028')
     bottle()
     tap('Choose the bottle', 'Sample Vaccine')
@@ -211,10 +216,11 @@ def count():
 
 
 def birth():
-    tap('Birth', 'Choose the mother')
+    tap('Birth')
+    tap('Choose the mother', first=True)
     write('0008')
     tap('0008', 'Heifer')
-    write('C-20', 'Tag')
+    write('C-20', above='Tag colour')
     tap('Save heifer calf for 0008')
 
 
@@ -222,13 +228,13 @@ def buy():
     tap('Buy cattle')
     write('0450')
     tap('Heifer', 'Add')
-    write('Sample Stud', 'Bought from')
+    write('Sample Stud', above='Group')
     tap('Group 2', 'Add 0450 to Group 2', 'Yes, add 0450')
 
 
 def sell():
     tap('Sell cattle', '0011', 'Use 1 animal', 'Farmer')
-    write('Sample Farmer', 'Name')
+    write('Sample Farmer')
     tap('Sell 0011', 'Yes, sold')
 
 
@@ -262,7 +268,7 @@ else:
     print(said)
     results.append(('install over it', 'Success' in said, said))
     print(adb('shell', 'dumpsys', 'package', APP).decode().split('versionCode=')[1][:9])
-    job('after-update', lambda: (tap('Herd', 'Find a tag number'), write('0042'), see('293')))
+    job('after-update', lambda: (card('0042'), see('293')))
 
 lines = [f'{"ok" if good else "STOPPED"}  {name}  {problem}'.strip() for name, good, problem in results]
 open(f'{out}/{what}.txt', 'w').write('\n'.join(lines) + '\n')
