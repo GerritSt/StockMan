@@ -8,7 +8,7 @@ updated: 2026-12-25
 
 # What Gerrit does before 4 January
 
-**The app is built, with [all seventeen common jobs](../../../build-log/all-jobs-day.md).** The copy to use is `mvp.4`. It is `mvp.3`, in which the computer test [found no failure](../../../build-log/test-mvp-1.md), with [three small repairs](../../../build-log/three-small-repairs.md). The same test runs again on it. An older copy, `mvp.2`, only weighs and vaccinates, and was tested the same way. Ignus gets that one if a new job fails on the phones. What the app can do is in the [build log](../../../build-log/README.md). These steps are left for you, because they need your accounts, your key or your phones.
+**The app is built, with [all seventeen common jobs](../../../build-log/all-jobs-day.md).** The copy to use is `mvp.5`. It is `mvp.3`, in which the computer test [found no failure](../../../build-log/test-mvp-1.md), with [three small repairs](../../../build-log/three-small-repairs.md). The same test runs again on it. An older copy, `mvp.2`, only weighs and vaccinates, and was tested the same way. Ignus gets that one if a new job fails on the phones. What the app can do is in the [build log](../../../build-log/README.md). These steps are left for you, because they need your accounts, your key or your phones.
 
 ## Before 2 January, on your laptop
 
@@ -22,7 +22,7 @@ Never paste a key, a password or the settings file in a chat.
 
 **Your phone has an older StockMan Demo.** It was signed with another key, so it has to be removed once, and its records go with it. Do that just before you install the new file.
 
-**The fixed copy is already there.** So after setting the secrets, open [the run of `mvp.4` on GitHub](https://github.com/GerritSt/StockMan/actions/runs/51733056679) and choose **Re-run all jobs**. Only if the older copy is needed, do the same with [the run of `mvp.2`](https://github.com/GerritSt/StockMan/actions/runs/51668447459).
+**The fixed copy is already there.** So after setting the secrets, open [the run of `mvp.5` on GitHub](https://github.com/GerritSt/StockMan/actions/runs/51736152443) and choose **Re-run all jobs**. Only if the older copy is needed, do the same with [the run of `mvp.2`](https://github.com/GerritSt/StockMan/actions/runs/51668447459).
 
 ## On 2 January, with two Android phones
 
