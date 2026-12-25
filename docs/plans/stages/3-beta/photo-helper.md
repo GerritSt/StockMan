@@ -8,7 +8,9 @@ updated: 2026-12-25
 
 # The photo helper
 
-**Nothing is built.** On 25 December 2026 Gerrit wrote: "lets get designing on a in app foto helper". The same day he picked how the farmer checks a photo: [Beside](../../../design/mockups/2026-12-25-photo-helper/README.md#result), with the photo above the form. He also picked the name [Show StockMan](../../../design/mockups/2026-12-25-show-stockman/README.md#result), a place [at the top of every page](../../../design/mockups/2026-12-25-camera-opens/README.md#result), a camera on the full screen, and that photos it can't read are kept too. **Its sign, the words of the help page and how one photo leads to several records** wait for him in [round 31](../../../design/mockups/2026-12-25-what-a-photo-says/README.md). The [plan for the kinds of photos](photo-kinds.md) says what can turn up.
+**Nothing is built.** On 25 December 2026 Gerrit wrote: "lets get designing on a in app foto helper". The same day he picked how the farmer checks a photo: [Beside](../../../design/mockups/2026-12-25-photo-helper/README.md#result), with the photo above the form. He also picked the name [Show StockMan](../../../design/mockups/2026-12-25-show-stockman/README.md#result), a place [at the top of every page](../../../design/mockups/2026-12-25-camera-opens/README.md#result), a camera on the full screen, and that photos it can't read are kept too. Its sign is [the ear tag](../../../design/mockups/2026-12-25-what-a-photo-says/README.md#result), the same size as the search sign.
+
+**Not settled:** how the AI turns a photo into records. He wants that less "in a box", in stages, with the backend talked through. The proposal is in [the stages and backend](photo-backend.md). The [kinds of photos](photo-kinds.md) are examples of what can turn up.
 
 **One camera for anything the farmer can see.** He takes a photo of a medicine label or a page with weights. StockMan fills in the record, and the farmer checks it before anything is saved.
 
@@ -37,7 +39,7 @@ The [research](../../../research/photo-help.md#gerrits-direction) has his full w
 | Choice | Suggested | Why |
 | --- | --- | --- |
 | **Name and place** | **Picked:** Show StockMan, a camera at the top of every page | He wants it "from all over the app", without "to much extra visual space". |
-| **First photos** | A medicine label, and a page with weights of cattle that are in the herd | Every new bottle asks for its batch and expiry again. With weights the app knows the tags and the earlier weights, so it can catch mistakes. |
+| **First photos** | **His choice:** medicine, and a list with cattle tags and "potential weights" | Every new bottle asks for its batch and expiry again. With weights the app knows the tags and the earlier weights, so it can catch mistakes. |
 | **Who may use it** | Farmer and foreman | The farmer says yes to sending photos, once for the farm. |
 | **Days no slaughter** | The farmer always types them | A wrong number can send meat with medicine in it to slaughter. When the photo says something else, the app asks to look again. |
 
@@ -90,10 +92,11 @@ He picked the first, for farmers and as his own favourite:
 | --- | --- |
 | How to check | [Beside](../../../design/mockups/2026-12-25-photo-helper/README.md#result), picked on 25 December |
 | Name, place and opening | [Show StockMan, at the top, full screen](../../../design/mockups/2026-12-25-camera-opens/README.md#result), picked on 25 December |
-| The sign, the help page, and several things on one photo | [Drawn on 25 December](../../../design/mockups/2026-12-25-what-a-photo-says/README.md), waiting for his answers |
+| The sign, the help page, and several things on one photo | [The ear tag](../../../design/mockups/2026-12-25-what-a-photo-says/README.md#result), picked on 25 December. The other two are nearly right, and he didn't say what is missing |
+| The stages and the backend | [Proposed on 25 December](photo-backend.md), to talk through |
 | The trial | Before 4 January, if Gerrit wants to run it |
 | Look at three bottles and one written page with Ignus | 4 January |
-| Build and test, estimated at [9 hours for the first photos](photo-kinds.md#when) | After 4 January, on Gerrit's "Build it" |
+| Build and test, estimated at [11 hours for the first prototype](photo-backend.md#the-stages) | After 4 January, on Gerrit's "Build it" |
 
 **It stays out of Ignus's version.** It needs a server part and a message about privacy, and nobody knows yet how well it reads. If the trial passes, a label could be ready to try on Gerrit's own phone in the week of 11 January. That is an estimate and not a promise. A paid account for the app is a separate yes.
 
@@ -106,7 +109,7 @@ Herd lists on paper, reports of the vet, sale slips, rain pages, photos of anima
 - **Keeping a photo is not reading it.** A farm that says no to sending photos can still keep them. A photo that the farmer chooses to keep before it is read is not sent.
 - **A page with weights is saved like [old weights](../2-field-mvp/old-weights.md):** one record for each weighing day, with the same questions. Build it after that is in.
 - **A label becomes a product and its bottle.** The batch and expiry belong to the bottle and not to the product, so they are offered at the next session with it.
-- **The app calls one function on the server.** The key of the AI company stands there and never in the app or this repository. The function checks who asks and how many photos the farm used, and keeps no copy.
+- **The app calls one function on the server,** as in [the backend](photo-backend.md#the-backend). The key of the AI company stands there and never in the app or this repository. The function checks who asks and how many photos the farm used, and keeps no copy.
 - **Photos are made smaller to 1600 dots today,** at a quality chosen for the vet's report. The trial should say if small handwriting needs more.
 - **OpenRouter can be asked per photo to use only services that [don't keep it](https://openrouter.ai/docs/guides/features/zdr)** (read on 25 December from a copy of 5 November). It is then a second company that handles the photo, so the message has to name it. Decide after the trial.
 

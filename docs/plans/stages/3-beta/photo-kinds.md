@@ -8,7 +8,9 @@ updated: 2026-12-25
 
 # What a photo can lead to
 
-**A plan, and nothing is built.** Gerrit asked on 25 December 2026: "What kind of photos could present itself and how will we handle them". This belongs to [the photo helper](photo-helper.md). **He decided** that the camera also keeps photos it can't read. The rest is Claude's suggestion.
+**Not settled, and nothing is built.** After reading it Gerrit found that it puts "the results of what a photo could be to much in a box". So the fixed recipes that stood here are gone. [The stages and backend](photo-backend.md) proposes something freer, for him to talk through. Read the table of photos as examples and not as a fixed list. What the photo's own data is good for still stands as a suggestion.
+
+Gerrit asked on 25 December 2026: "What kind of photos could present itself and how will we handle them". This belongs to [the photo helper](photo-helper.md). **He decided** that the camera also keeps photos it can't read. The rest is Claude's suggestion.
 
 **The main change: StockMan sorts what stands on a photo, and not only the photo.** One notebook page can hold four weights, a lame heifer and a day to dip. Each becomes its own part with its own place. The farmer sees all of them, leaves out what he doesn't want, and saves. [Try it in round 31](../../../design/mockups/2026-12-25-what-a-photo-says/README.md).
 
@@ -18,13 +20,7 @@ updated: 2026-12-25
 
 ## From photo to record
 
-1. **Read.** The AI writes down what stands there, each part with its own words and its place on the photo. It gets the list of tags, and never chooses an action.
-2. **Match.** Ordinary code compares each part with a fixed list of recipes. A weight with a known tag is a weighing. "Dip weer 14 Jan" is a reminder.
-3. **Check.** Code looks at tags, dates and odd weights, as with a list from Excel.
-4. **Show.** Every part stands below the photo, with where it will go. Nothing is saved yet.
-5. **Save.** All parts keep a link to the photo, and can be taken back together or apart.
-
-**What fits no recipe is never thrown away.** It stays with the photo as a note.
+[The steps a photo goes through](photo-backend.md#the-steps-a-photo-goes-through) are on their own page now. What fits no action is never thrown away: it stays with the photo as a note.
 
 **Where the camera was opened helps.** From the card of 0021, a photo of an animal is about 0021. From a new bottle, a label is this bottle. It only sets the first guess.
 
@@ -54,16 +50,9 @@ updated: 2026-12-25
 
 ## Adding a new kind
 
-**One recipe is one small description:** what it is called, which values it has, which checks run, where it goes and what the button says.
+**A new kind of photo needs nothing new,** as long as StockMan has a place for what stands on it. The model picks from [StockMan's own actions](photo-backend.md#the-backend). Something without a place, such as rain or costs, first needs that page in the app and then its action.
 
-| The new kind | What it takes |
-| --- | --- |
-| Goes to a place that StockMan has, such as another layout of a vet's paper | A recipe on the server, tested with ten photos. No new version of the app |
-| Needs a new place, such as rain or costs | That page in the app first, then the recipe |
-
-**What to add next comes from the farms.** StockMan counts how many parts ended as a note, by kind and without the photo or the words. The kind that turns up most is next.
-
-**The list of places is fixed in the app.** Words on a photo can therefore never make StockMan do something else, also when somebody writes an order on a page.
+**What to add next comes from the farms.** StockMan counts how many parts ended as a note, without the photo or the words.
 
 ## What the photo's own data is good for
 
@@ -103,14 +92,7 @@ The limits of the [plan](photo-helper.md) stay. Three places need care:
 
 ## When
 
-| Step | Work, estimated | When |
-| --- | --- | --- |
-| Camera, help page, keeping photos | 3 hours | After 4 January, on "Build it" |
-| Parts and recipes, with label and weights | 6 hours | After the trial passes |
-| Mixed notes and the vet's paper | 3 hours | After farmers used the first ones |
-| Everything else | Not estimated | By what turns up most |
-
-This replaces the 7 hours in the first plan for the label, the page, the reminders and keeping photos. **The trial now tests only single kinds.** Mixed pages and vet's papers need about ten more photos in it. Real photos are better than drawn ones: ask Ignus on 4 January for a vaccine bottle, a notebook page and a vet's paper, without names of people.
+The [stages](photo-backend.md#the-stages) say what comes first, with the hours. The trial now tests only single kinds. Mixed pages and vet's papers need about ten more photos in it. Real photos are better than drawn ones: ask Ignus on 4 January for a vaccine bottle, a notebook page and a vet's paper, without names of people.
 
 ## Open
 

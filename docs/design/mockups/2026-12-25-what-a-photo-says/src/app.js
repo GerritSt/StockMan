@@ -13,12 +13,12 @@ const tag=(t,w=50)=>{const i=TAGS.indexOf(t),[f,e,n]=CO[t.length<3?'y':'bg'[i%2]
 Object.assign(IC,{paper:'M6 3.500h9l3.500 3.500v13.500H6zM9 9h6M9 12.500h6M9 16h4',vial:'M9 3.500h6v3H9zM8.500 6.500h7l1 3v11h-9v-11zM7.500 12h9M7.500 17h9',bell:'M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.500h4',note:'M5 4.500h14v11l-4.500 4.500H5zM19 15.500h-4.500V20M8.500 9h7M8.500 12.500h4',ok:'m5 12.500 4.500 4.500L19 7.500'});
 // ---------- the sign: a camera that is clearly not the ordinary one ----------
 const CAM='M3.500 9h4L9 6.500h6L16.500 9h4v11.500h-17z',ST='M0 -5C.5 -1.200 1.200 -.5 5 0C1.200 .5 .5 1.200 0 5C-.5 1.200 -1.200 .5 -5 0C-1.200 -.5 -.5 -1.200 0 -5z';
-const svg=(b,z)=>`<svg class="sg" width="${z}" height="${z}" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${b}</svg>`;
+const svg=(b,z)=>`<svg class="sg" width="${z}" height="${z}" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${b}</svg>`;
 const SIGN=[
  z=>svg(`<path d="M16.500 6.500H9L7.500 9h-4v12.500h17V14"/><circle cx="12" cy="15" r="3.300"/><g transform="translate(21.800 6.300)"><path class="tw" d="${ST}" transform="scale(1.100)" fill="#c08a2e" stroke="none"/></g>`,z),
  z=>svg(`<path d="${CAM}" transform="translate(2 -.5)"/><g transform="translate(14 14.200)"><path class="tw" d="${ST}" transform="scale(1.050)" fill="#c08a2e" stroke="none"/></g>`,z),
  z=>svg(`<path d="M14.500 6.500H9L7.500 9h-4v12.500h17V17"/><circle cx="11" cy="15.500" r="3"/><g class="sw"><path d="M18.800 2.500h5.400l2.800 3.200v7.300h-11V5.700z" fill="#f4d774" stroke="#8a6d12" stroke-width="1.500"/><circle cx="21.500" cy="6" r="1" fill="#8a6d12" stroke="none"/></g>`,z)];
-const cam=(z=31)=>B('cam','tc',SIGN[S.v](z),'aria-label="Show StockMan"');
+const cam=(z=27)=>B('cam','tc',SIGN[S.v](z),'aria-label="Show StockMan"');
 const hd=(t,b='',more='',line=1)=>`<div class="hd">${b?B(b,'back',ic('back'),'aria-label="Back"'):''}<span>${t}</span>${more}</div>${line?'<div class="dl"></div>':''}`;
 const signs=()=>cam()+B('none','tc',ic('find',25),'aria-label="Find a tag number"')+'<i class="me" style="--s:34px">S</i>';
 const bar=on=>`<div class="nv">${[['farm','Farm','farm'],['work','Work','work'],['herd','Herd','tag']].map(([p,n,i])=>B('to',on==p?'on':'',ic(i,25)+n,`data-p="${p}" ${on==p?'aria-current="page"':''}`)).join('')}</div>`;

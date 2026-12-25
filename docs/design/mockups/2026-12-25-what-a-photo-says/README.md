@@ -8,7 +8,20 @@ updated: 2026-12-25
 
 # Design round 31: what a photo says
 
-**Waiting for Gerrit's answers.** Open [index.html](index.html) in a browser. Design only. It does not approve building.
+**Reviewed by Gerrit on 25 December 2026.** Open [index.html](index.html) in a browser. Design only. It does not approve building.
+
+## Result
+
+- **The sign: Ear tag,** for farmers and as his own favourite.
+- **What a photo says, with several parts: Nearly.** The words of the first page and the help page: **Nearly.**
+- **The place in a photo:** no answer.
+- Tried: the camera at the top, the notebook page, and a picture from WhatsApp. The vet's paper and the help page were not ticked off.
+
+> Maybe make the icon a bit smaller so that it has the same visual pallet as the search icon.
+>
+> Also I think we need to discuss a bit more on how this VLM will actually execute tasks etc. as currently I think we placing the results of what a photo could be to much in a box. Maybe lets determine different stages of the photo helper and talk more on the architecture and design of the actual backend on this. This can be a whole section on its own. I think for first prototype it should be able to identify medicine and also list with cattle tags and potential weights etc.
+
+**What follows.** The sign now has the height and the line of the search sign, here and in the app later. The rest is in [the stages and backend](../../../plans/stages/3-beta/photo-backend.md), to talk through with him.
 
 **Why.** After [round 30](../2026-12-25-camera-opens/README.md#result) he wants the camera at the top with a sign that shows "it is not for regular photos", photos and words that are less "AI generated", and a way to act on what a photo says. The [plan for the kinds of photos](../../../plans/stages/3-beta/photo-kinds.md) goes with this round.
 
