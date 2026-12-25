@@ -29,11 +29,15 @@ void main() {
     'person': ['Work', '(Your profile)', 'People', 'Anna'],
     'medicine': ['Work', '(Your profile)', 'Medicine'],
     'feedback': ['Work', '(Your profile)', 'Send feedback'],
+    'birth': ['Work', 'Birth'],
+    'treat': ['Herd', '0017', 'Treat', 'Lame', 'Sample LA'],
+    'new-tag': ['Herd', '0017', 'New tag'],
+    'remind': ['Herd', '0017', 'Remind me'],
+    'missing': ['Herd', '0017', 'Missing'],
   };
   const forWhoChangesTheHerd = {
     'earlier-work': ['Work', 'All earlier work'],
     'move-from-work': ['Work', 'Move a group'],
-    'sell': ['Work', 'Sell cattle'],
     'dip-of-group': ['Farm', 'Group 2', 'Dip'],
     'farm': ['Farm'],
     'group': ['Farm', 'Group 2'],
@@ -42,13 +46,14 @@ void main() {
     'add-to-group': ['Farm', 'Group 2', 'Add cattle'],
     'add-how': ['Herd', 'Add cattle'],
     'add-cattle': ['Herd', 'Add cattle', 'Type the tags'],
-    'birth': ['Herd', 'Add cattle', 'Born here'],
     'buy': ['Herd', 'Add cattle', 'Bought'],
     'sort': ['Herd', 'Put in a group'],
     'groups-and-camps': ['Herd', '(Groups and camps)'],
     'new-group': ['Herd', '(Groups and camps)', 'New group'],
     'new-camp': ['Herd', '(Groups and camps)', 'New camp'],
     'change-group': ['Herd', '0017', 'Change group'],
+    'sell': ['Work', 'Sell cattle', '0017', 'Use 1 animal'],
+    'death': ['Herd', '0017', 'Death'],
     'invite': ['Work', '(Your profile)', 'People', 'Invite someone'],
   };
 

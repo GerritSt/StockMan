@@ -76,7 +76,7 @@ void main() {
     await tap(tester, heading('Kind'));
     expect(tags(tester).take(3), ['0008', '0011', '0017']);
     await tap(tester, heading('Kind'));
-    expect(tags(tester).take(3), ['C-11', 'C-14', '44']);
+    expect(tags(tester).take(3), ['0340', 'C-11', 'C-14']);
 
     await tap(tester, heading('Group'));
     expect(tags(tester).take(3), ['0008', '0011', '0014']);
@@ -101,6 +101,9 @@ void main() {
     expect(tags(tester).last, '5');
     await tap(tester, heading('Group'));
     expect(tags(tester), ['204', '17', '0017', '18', '5']);
+
+    await tap(tester, find.byTooltip('Filter'));
+    expect(find.text('Sold or dead'), findsNothing, reason: 'none left this herd yet');
   });
 
   testWidgets('the filter only filters, and each filter in use has a label that takes it off', (
@@ -302,10 +305,6 @@ void main() {
     final book = await sampleFarm();
     String id(String tag) => book.farm.cattle.singleWhere((animal) => animal.tag == tag).id;
     await showHerd(tester, book);
-    await tap(tester, find.byTooltip('Filter'));
-    expect(find.text('Sold or dead'), findsNothing, reason: 'none left the herd yet');
-    await tap(tester, find.text('Show 100 cattle'));
-
     final waiting = book.farm.attention(book.today).map((one) => one.of).toSet().length;
     await book.treat(id('0017'), problem: 'Eye', checkAfter: 0);
     await book.sellCattle([id('0008')], to: 'auction', buyer: 'Sample Auctions');
@@ -319,8 +318,9 @@ void main() {
     await tap(tester, find.byTooltip('Filter'));
     await tap(tester, find.text('Sold or dead'));
     await savePicture(tester, 'cattle-in-out-pages-filter');
-    await tap(tester, find.text('Show 2 cattle'));
-    expect(tags(tester), ['0008', '0011']);
+    await tap(tester, find.text('Show 3 cattle'));
+    // 0126 was sold before in the sample farm.
+    expect(tags(tester), ['0008', '0011', '0126']);
     expect(find.textContaining('Sold'), findsWidgets);
     expect(find.textContaining('Died'), findsOneWidget);
     await savePicture(tester, 'cattle-in-out-pages-gone');
