@@ -6,18 +6,19 @@ updated: 2026-12-25
 
 # The test by computer
 
-**Nothing failed in the copy for 2 January.** It has all seventeen jobs, the three small repairs that you chose and sign-in with Google. An agent that built none of the app tried everything a computer can try. None of the twenty checks is ticked off yet, because each also needs a phone or your own online project.
+**Nothing failed in `mvp.6`, the last copy that was tested this way.** It has all seventeen jobs, the three small repairs that you chose and sign-in with Google. An agent that built none of the app tried everything a computer can try. **`mvp.7` came after it** and adds the Excel list and the visit of the vet. All its automatic tests pass, but the agent that built those two parts ran them. None of the twenty checks is ticked off yet, because each also needs a phone or your own online project.
 
 ## What it does
 
-There are two fixed copies of the app. They don't change any more, and the file for the phones is made from them. So you test exactly what the computer tested.
+There are three fixed copies of the app. They don't change any more, and the file for the phones is made from them. So you test exactly what the computer tested.
 
-- **[mvp.6](https://github.com/GerritSt/StockMan/tree/test/v1.0.0-mvp.6)** has all seventeen common jobs, the [three small repairs](three-small-repairs.md) and [sign-in with Google](google-sign-in.md). Take this one on 2 January. It replaces `mvp.3`, `mvp.4` and `mvp.5`.
+- **[mvp.7](https://github.com/GerritSt/StockMan/tree/test/v1.0.0-mvp.7)** has everything of `mvp.6`, [loading a list from Excel](load-excel-list.md) and the [visit of the vet](vet-visit.md). Take this one.
+- **[mvp.6](https://github.com/GerritSt/StockMan/tree/test/v1.0.0-mvp.6)** has all seventeen common jobs, the [three small repairs](three-small-repairs.md) and [sign-in with Google](google-sign-in.md). It stays ready if only the two newest parts fail. It replaces `mvp.3`, `mvp.4` and `mvp.5`.
 - **[mvp.2](https://github.com/GerritSt/StockMan/tree/test/v1.0.0-mvp.2)** only weighs and vaccinates. It stays ready for Ignus if one of the new jobs fails on the phones.
 
 ## Where to look
 
-- The full report of [mvp.6](../releases/v1.0.0-mvp.6.md) and of [mvp.2](../releases/v1.0.0-mvp.2.md), with every number.
+- The full report of [mvp.7](../releases/v1.0.0-mvp.7.md), of [mvp.6](../releases/v1.0.0-mvp.6.md) and of [mvp.2](../releases/v1.0.0-mvp.2.md), with every number.
 - [The test on 2 January](../plans/stages/2-field-mvp/test-on-2-january.md), which is your walk with two phones.
 
 ## How sign-in with Google was tested
@@ -89,6 +90,7 @@ There are two fixed copies of the app. They don't change any more, and the file 
 
 ## Still open
 
+- A test of the last copy before 2 January, by an agent that built none of it.
 - The file for the phones. It needs your [last steps](../plans/stages/2-field-mvp/before-4-january.md) first.
 - Your walk on 2 January. If a step fails, tell the agent its number.
 - Small points for after 4 January: [nine](../releases/v1.0.0-mvp.6.md#for-after-4-january) and [four older ones](../releases/v1.0.0-mvp.2.md#for-after-4-january).

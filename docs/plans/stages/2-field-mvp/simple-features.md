@@ -139,7 +139,7 @@ Six pieces, drawn in three rounds. Each round gives three working versions with 
 ## Before any of this goes to Ignus
 
 - **It is a change of an approved version.** On Gerrit's yes, the [release record](../../release.json) goes back to building, gets these tasks and one check for each, and the [code design](mvp-code-design.md) gets the new kinds of records.
-- **Excel loading and the vet's visit come in first.** They change the same pages: the herd list, the animal's card and the Work page. These tasks start from there.
+- **Excel loading and the vet's visit are in,** since 25 December, in the copy `mvp.7`. They changed the same pages: the herd list, the animal's card and the Work page. These tasks start from there.
 - **An older example farm must still open,** as with every new kind of record.
 
 Back to [what the field MVP is](field-mvp.md) and [how it is built](mvp-build-plan.md).
