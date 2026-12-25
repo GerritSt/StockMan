@@ -6,6 +6,7 @@ import 'jobs/brand.dart';
 import 'jobs/job.dart';
 import 'jobs/once.dart';
 import 'jobs/weigh.dart';
+import 'list/old_weights.dart';
 import 'medicine.dart';
 import 'people.dart';
 import 'problems.dart';
@@ -153,10 +154,10 @@ class Result {
   /// A dose that was taken back and then given has a result [before] this one.
   Result(Farm farm, Record record, {Result? before}) : this._(farm, record, null, before);
 
-  /// The weight of one animal that was weighed when it was weaned, outside a session.
-  Result.weaned(Farm farm, Record record, String animal) : this._(farm, record, animal, null);
+  /// The weight of one animal outside a session: when it was weaned, or from the farmer's old list.
+  Result.outside(Farm farm, Record record, String animal) : this._(farm, record, animal, null);
 
-  Result._(Farm farm, Record record, this._weanedCalf, Result? before)
+  Result._(Farm farm, Record record, this._outside, Result? before)
     : latest = farm.latest(record),
       earlier = [
         ...?before?.earlier,
@@ -170,13 +171,13 @@ class Result {
   /// What it said before, the first one first.
   final List<Record> earlier;
 
-  final String? _weanedCalf;
+  final String? _outside;
 
   bool get takenBack => latest.corrects != null && latest.data.isEmpty;
 
-  Job get job => _weanedCalf == null ? jobOf(latest.kind)! : const Weigh();
-  Data get data => switch (_weanedCalf) {
-    final calf? => {Weigh.grams: weightWhenWeaned(latest, calf)},
+  Job get job => _outside == null ? jobOf(latest.kind)! : const Weigh();
+  Data get data => switch (_outside) {
+    final animal? => {Weigh.grams: weightWhenWeaned(latest, animal) ?? weightFromList(latest, animal)},
     null => job.read(latest.v, latest.data),
   };
 }
@@ -216,19 +217,31 @@ extension Sessions on Farm {
 
   bool wasDiscarded(Record record) => record.session != null && now(record.session!, What.left) != null;
 
-  /// The results of one animal for one job that count, the first one first.
-  List<Result> results(String animal, Job job) => [
-    for (final record in history(animal))
-      if (record.corrects == null && !wasDiscarded(record))
-        if (_resultIn(record, animal, job) case final result? when !result.takenBack) result,
-  ];
+  /// The results of one animal for one job that count, by the day of the work. So a weight from years ago
+  /// that is loaded today is not the last one. Of the same day, the one that was saved first is first.
+  List<Result> results(String animal, Job job) {
+    final all = [
+      for (final record in history(animal))
+        if (record.corrects == null && !wasDiscarded(record))
+          if (_resultIn(record, animal, job) case final result? when !result.takenBack) result,
+    ];
+    final byDay = all.indexed.toList()
+      ..sort((a, b) {
+        final day = a.$2.latest.on.text.compareTo(b.$2.latest.on.text);
+        return day != 0 ? day : a.$1.compareTo(b.$1);
+      });
+    return [for (final (_, result) in byDay) result];
+  }
 
   Result? _resultIn(Record record, String animal, Job job) {
     if (record.kind == job.id) return Result(this, record);
     if (job is! Weigh) return null;
     // Two phones may have added the same animal.
-    final weighed = [animal, ...twins(animal)].where((one) => weightWhenWeaned(record, one) != null);
-    return weighed.isEmpty ? null : Result.weaned(this, record, weighed.first);
+    final weighed = [
+      animal,
+      ...twins(animal),
+    ].where((one) => weightWhenWeaned(record, one) != null || oldWeightIn(record, one) != null);
+    return weighed.isEmpty ? null : Result.outside(this, record, weighed.first);
   }
 
   /// What must be added to a record that takes these animals away: their jobs in open sessions are not to do
@@ -248,6 +261,7 @@ extension Sessions on Farm {
     return (about: skips.keys.toList(), data: skips.isEmpty ? const {} : {_elsewhere: skips});
   }
 
+  /// The weight of the latest day on which it was weighed. A dose by weight uses it.
   Result? lastWeight(String animal) => results(animal, const Weigh()).lastOrNull;
 }
 

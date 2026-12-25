@@ -1,6 +1,7 @@
 import 'cattle.dart';
 import 'farm.dart';
 import 'farm_book.dart';
+import 'list/old_weights.dart';
 import 'people.dart';
 import 'problems.dart';
 import 'record.dart';
@@ -27,6 +28,8 @@ const _undoable = {
   'breed-added': Act.changeHerd,
   'details-fixed': Act.changeHerd,
   'weaned': Act.changeHerd,
+  oldWeights: Act.changeHerd,
+  oldWeightWrong: Act.changeHerd,
 };
 
 /// The animal that a treatment was first written down for, and the ID of that record.

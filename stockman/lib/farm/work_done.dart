@@ -1,5 +1,6 @@
 import 'farm.dart';
 import 'list/loads.dart';
+import 'list/old_weights.dart';
 import 'record.dart';
 import 'sessions.dart';
 
@@ -89,6 +90,8 @@ extension WorkDoneOnFarm on Farm {
         day: record.on,
         cattle: record.changes.where((change) => change.what == What.group).length,
       ),
+      // Weights that came with cattle stand in the line of that load.
+      weightsLoaded when record == loadWith(record)?.records.first => WorkDone(record, day: record.on),
       _ when _otherJobs.contains(record.kind) => WorkDone(record, day: record.on),
       _ => null,
     };

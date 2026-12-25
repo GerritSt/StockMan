@@ -4,6 +4,8 @@ import '../record.dart';
 import '../sessions.dart';
 import 'list_animal.dart';
 import 'list_check.dart';
+import 'list_weight.dart';
+import 'old_weights.dart';
 import 'reading_plan.dart';
 
 /// Where the record of a load keeps what it knows of the list. Its other parts are those of any cattle that
@@ -33,17 +35,37 @@ class ListLoad {
     for (final record in records) ...((record.data[listPart]! as Data)['answers'] as Map? ?? const {}).cast(),
   };
 
-  /// The cattle of this load that are in the herd now.
-  List<String> get cattle => [
+  /// The records that brought its old weights. These can go without the cattle.
+  List<Record> get weightRecords => [
     for (final record in records)
-      for (final id in record.about)
-        if (_farm.has(id)) id,
+      if (_ofWeights(record)) record,
   ];
 
+  static bool _ofWeights(Record record) => record.kind == weightsLoaded || record.kind == oldWeights;
+
+  Set<String> get _loaded => {
+    for (final record in records)
+      if (!_ofWeights(record)) ...record.about,
+  };
+
+  /// The cattle of this load that are in the herd now.
+  List<String> get cattle => _loaded.where(_farm.has).toList();
+
+  /// How many old weights it brought. One that was found wrong later doesn't count.
+  int get weights => weightRecords.fold(0, (sum, record) => sum + _farm.oldWeightsIn(record).length);
+
   /// What still waits. A row whose animal came into the herd in another way asks nothing any more.
-  ListCheck get check => ListCheck(_farm, [
+  ListCheck get check => ListCheck(_farm, waitingRows, weights: waitingWeights, answers: answers);
+
+  List<ListAnimal> get waitingRows => [
     for (final row in _receipt['waiting'] as List? ?? const []) ListAnimal.fromData(row as Data),
-  ], answers: answers);
+  ];
+
+  List<ListWeight> get waitingWeights => [
+    for (final record in records)
+      for (final weight in (record.data[listPart]! as Data)['waitingWeights'] as List? ?? const [])
+        ListWeight.fromData(weight as Data),
+  ];
 
   /// The groups that this load made.
   Iterable<String> get groupsMade => [
@@ -52,13 +74,16 @@ class ListLoad {
         if (change.what == What.type && change.to == Type.group) change.of,
   ];
 
-  /// Until something is recorded for one of its cattle. Putting them in a group doesn't count.
+  /// Until something is recorded for one of its cattle. Putting them in a group doesn't count, and neither does
+  /// an old weight that was taken back.
   bool get canTakeBack {
-    final all = {for (final record in records) ...record.about}, loaded = {for (final one in records) one.id};
-    return all.every(
-          (animal) =>
-              _farm.history(animal).every((one) => loaded.contains(one.id) || one.kind == 'cattle-sorted'),
-        ) &&
+    final all = _loaded;
+    bool isNoWork(Record one) =>
+        loadOf(_farm.original(one)) == id ||
+        one.kind == 'cattle-sorted' ||
+        one.kind == oldWeightWrong ||
+        _ofWeights(one) && _farm.wasTakenBack(one);
+    return all.every((animal) => _farm.history(animal).every(isNoWork)) &&
         !_farm.sessions.any((session) => session.animals.any(all.contains));
   }
 
@@ -89,6 +114,10 @@ extension Loads on Farm {
     ];
   });
 
+  /// The load that a record is a part of. Null for any other record, and after the load was taken back.
+  ListLoad? loadWith(Record record) =>
+      worked('loads by id', () => {for (final load in loads) load.id: load})[loadOf(record)];
+
   /// The rows that are in the herd without a tag. Loading the list again must not add them twice.
   List<RowMark> get loadedRows => worked('loaded rows', () {
     return [
@@ -96,7 +125,7 @@ extension Loads on Farm {
         for (final record in load.records)
           for (final MapEntry(key: animal, value: row) in _rowsOf(record).entries)
             if (has(animal) && row['mark'] != null)
-              (id: '${row['sheet']}:${row['row']}', mark: row['mark']! as String),
+              (id: '${row['sheet']}:${row['row']}', mark: row['mark']! as String, animal: animal),
     ];
   });
 
@@ -106,7 +135,7 @@ extension Loads on Farm {
       for (final load in loads)
         for (final record in load.records)
           for (final row in (record.data[listPart]! as Data)['out'] as List? ?? const [])
-            (id: (row as Data)['id']! as String, mark: row['mark']! as String),
+            (id: (row as Data)['id']! as String, mark: row['mark']! as String, animal: null),
     ];
   });
 

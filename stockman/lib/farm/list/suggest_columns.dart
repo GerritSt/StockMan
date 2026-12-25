@@ -26,6 +26,7 @@ Map<String, Suggestion> suggestColumns(ListTable table, {ReadingPlan? earlier}) 
       }
     }
   }
+  _daysOfWeights(table, all);
   _oneOfEach(table, all, keep: earlier?.columns.keys.toSet() ?? const {});
   for (final sheet in {for (final row in table.rows) row.sheet}) {
     final columns = table.columns.where((column) => column.sheets.contains(sheet));
@@ -36,6 +37,7 @@ Map<String, Suggestion> suggestColumns(ListTable table, {ReadingPlan? earlier}) 
 
 Suggestion _suggest(ListColumn column, List<String> values) {
   if (isOwnHeading(column.heading)) return const Suggestion(ColumnUse.leftOut);
+  if (isBirthWeight(column.heading)) return Suggestion(ColumnUse.own(column.heading));
   final field = fieldOfHeading(column.heading);
   if (values.isEmpty) return Suggestion(field == null ? ColumnUse.leftOut : ColumnUse(field));
   if (field != null) {
@@ -48,7 +50,7 @@ Suggestion _suggest(ListColumn column, List<String> values) {
       likely: [use, if (other != null) ColumnUse(other), ColumnUse.leftOut],
     );
   }
-  final other = _fieldOfValues(values);
+  final other = _isDayWithNumbers(column.heading, values) ? ListField.weight : _fieldOfValues(values);
   if (other != null) {
     return Suggestion(ColumnUse(other), sure: false, likely: [ColumnUse(other), ColumnUse.leftOut]);
   }
@@ -59,6 +61,28 @@ Suggestion _suggest(ListColumn column, List<String> values) {
   );
 }
 
+/// Such as 12/11/2025 with 348 and 412 below it. That is how many farmers write down a weighing.
+bool _isDayWithNumbers(String heading, List<String> values) =>
+    (dayOf(heading) != null || dayOf(heading, monthFirst: true) != null) &&
+    _part(values, (value) => gramsOf(value) != null) > 0.6;
+
+/// A column called only Datum has the days of the weights, when it stands on a sheet with a weight that has no
+/// day of its own.
+void _daysOfWeights(ListTable table, Map<String, Suggestion> all) {
+  for (final column in table.columns.where((one) => isAnyDay(one.heading))) {
+    if (all[column.key]!.sure || !_fits(ListField.weighedOn, table.valuesIn(column).toList())) continue;
+    final weighed = table.columns.any(
+      (one) =>
+          one.isBeside(column) &&
+          all[one.key]!.use.field == ListField.weight &&
+          !_saysDay.hasMatch(one.heading),
+    );
+    if (weighed) all[column.key] = const Suggestion(ColumnUse(ListField.weighedOn));
+  }
+}
+
+final _saysDay = RegExp(r'\d');
+
 /// Whether what stands in the column can be what its heading says.
 bool _fits(ListField field, List<String> values) => switch (field) {
   ListField.tag || ListField.oldTag || ListField.mother => _part(values, _isTagLike) > 0.5,
@@ -67,8 +91,8 @@ bool _fits(ListField field, List<String> values) => switch (field) {
     _part(values, (value) => colourOf(value) != null) > 0.6 &&
         _part(values, (value) => const {'red', 'black', 'brown'}.contains(colourOf(value))) < 0.5,
   ListField.kind => _part(values, (value) => kindOf(value) != null) > 0.6,
-  ListField.born => _part(values, isDate) > 0.6,
-  ListField.weight => _part(values, _isNumber) > 0.6,
+  ListField.born || ListField.weighedOn => _part(values, isDate) > 0.6,
+  ListField.weight => _part(values, (value) => gramsOf(value) != null) > 0.6,
   _ => true,
 };
 
@@ -141,8 +165,6 @@ void _findTag(ListTable table, Iterable<ListColumn> columns, Map<String, Suggest
 double _part(List<String> values, bool Function(String value) test) =>
     values.isEmpty ? 0 : values.where(test).length / values.length;
 
-final _number = RegExp(r'^\d+([.,]\d+)?( ?kg)?$', caseSensitive: false);
-bool _isNumber(String value) => _number.hasMatch(value.replaceAll(' ', ''));
 bool _isTagLike(String value) =>
     value.length <= 15 && value.contains(RegExp(r'\d')) && !value.contains('/') && dayOf(value) == null;
 

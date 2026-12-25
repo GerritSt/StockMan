@@ -160,7 +160,7 @@ Check? _farFrom(Result last, int grams, List<double> changes, Day day) {
   );
 }
 
-/// The last weight from another session. The weight that is being corrected says nothing about itself.
+/// The weight of the latest day from another session. The weight that is being corrected says nothing about itself.
 Result? _weightBefore(Farm farm, Session session, String animal) =>
     farm.results(animal, const Weigh()).where((result) => result.latest.session != session.id).lastOrNull;
 

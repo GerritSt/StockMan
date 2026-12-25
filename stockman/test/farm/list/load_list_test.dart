@@ -111,11 +111,11 @@ void main() {
     expect((now().id, now().file), (id, 'beeste.xlsx'));
 
     final [twice, noTag] = now().check.unanswered.toList();
-    expect(await book.answerList(id, twice, Says.bothAreRight), 2);
+    expect(await book.answerList(id, twice, Says.bothAreRight), (cattle: 2, weights: 0));
     // A tag belongs to one animal. The second one waits for a tag of its own.
     final without = book.farm.cattle.singleWhere((one) => one.tag.isEmpty);
     expect(book.farm.detailsOf(without.id), {Kept.tag: 'C-1'});
-    expect(await book.answerList(id, noTag, Says.leaveOut), 0);
+    expect(await book.answerList(id, noTag, Says.leaveOut), (cattle: 0, weights: 0));
     expect(now().check.unanswered, isEmpty);
     expect(book.farm.cattle, hasLength(before + 2));
 

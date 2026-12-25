@@ -45,10 +45,9 @@ extension RecordsOut on Farm {
 
   /// The weights of one animal, the last day first.
   List<WeightOut> weightsOut(String animal) {
-    final all = _byDay(results(animal, const Weigh()), (one) => one.latest.on);
     final weights = <WeightOut>[];
     int? before;
-    for (final result in all) {
+    for (final result in results(animal, const Weigh())) {
       final grams = result.data[Weigh.grams]! as int;
       weights.add(WeightOut(result.latest, grams: grams, gained: before == null ? null : grams - before));
       before = grams;

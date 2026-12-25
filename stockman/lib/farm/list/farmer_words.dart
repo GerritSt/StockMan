@@ -25,12 +25,30 @@ ListField? fieldOfHeading(String heading) {
   final words = plainWords(heading);
   if (_headings[words] case final field?) return field;
   // Such as "Gewig 12/11" and "Weight (kg)": the first word says it and the rest is a date or a unit.
-  final first = words.split(' ').first;
-  if (const {'gewig', 'weight', 'massa', 'mass', 'speengewig', 'geboortegewig'}.contains(first)) {
-    return ListField.weight;
-  }
-  return null;
+  return _weightWords.contains(words.split(' ').first) ? ListField.weight : null;
 }
+
+const _weightWords = {
+  'gewig',
+  'gewigte',
+  'weight',
+  'weights',
+  'massa',
+  'mass',
+  'speengewig',
+  'kg',
+  'weeg',
+  'geweeg',
+  'weighed', //
+};
+
+/// Whether this is what a calf weighed at birth. That is no weighing, so it stays in the farmer's words.
+bool isBirthWeight(String heading) => plainWords(heading).startsWith(_birthWeight);
+final _birthWeight = RegExp(r'(geboorte ?(gewig|massa)|birth ?(weight|mass))');
+
+/// Whether a heading is only a day, such as Datum. Beside a weight it is the day of the weighing.
+bool isAnyDay(String heading) =>
+    const {'datum', 'date', 'dag', 'day', 'datums', 'dates'}.contains(plainWords(heading));
 
 /// Whether a heading can also mean something else, such as Nr. A clearer heading then wins.
 bool isVagueHeading(String heading) => _vague.contains(plainWords(heading));
@@ -65,7 +83,11 @@ const _headingWords = {
       'moer, moer nr, moer nommer, moer no, moernommer, ma, moeder, mother, mother tag, mother no, '
       'mother nr, mother id, dam, dam id, dam no, dam nr, dam tag, ma nr, ma se nommer',
   ListField.weight:
-      'kg, laaste gewig, last weight, speen gewig, weaning weight, birth weight, geboorte gewig',
+      'laaste gewig, last weight, speen gewig, weaning weight, live weight, lewende gewig, lewende massa',
+  ListField.weighedOn:
+      'weighed on, weigh date, weighing date, weight date, date weighed, day weighed, date of weighing, '
+      'geweeg op, weegdatum, weeg datum, weegdag, datum geweeg, dag geweeg, gewig datum, gewigdatum, '
+      'datum van weeg',
   ListField.gone:
       'status, sold, dead, sold or dead, verkoop, verkoop dood, verkoop of dood, dood, uit, uit kudde, left',
   ListField.group: 'groep, groepe, group, herd group, trop, troep, mob, groep nr, group no, group name',
@@ -186,7 +208,8 @@ bool isOwnHeading(String heading) => _ownHeadings.contains(plainWords(heading));
 const _ownHeadings = {
   'camp',
   'status since',
-  'weighed on',
+  'since last',
+  'since last kg',
   'no slaughter until',
   'no slaughter up to and including',
 };
@@ -241,6 +264,113 @@ bool putsMonthFirst(Iterable<String> dates) {
   }
   return monthFirst;
 }
+
+/// What a heading such as "Gewig 12/11/2025" says about the day of the weighing.
+///
+/// Without a whole day it says what is missing, and [near] is where the farmer starts to look: the last such
+/// day that has passed, or the month. The app never fills it in by itself.
+({Day? day, Day? near, DayMisses? misses}) dayInHeading(
+  String heading, {
+  required Day today,
+  bool monthFirst = false,
+}) {
+  final year = int.parse(today.text.substring(0, 4));
+  ({Day? day, Day? near, DayMisses? misses}) whole(Day day) => day.isAfter(today)
+      ? (day: null, near: today, misses: DayMisses.passed)
+      : (day: day, near: day, misses: null);
+  // The last such day or month that has passed.
+  Day? last(int month, int date) {
+    for (final from in [year, year - 1, year - 2, year - 3, year - 4]) {
+      final day = _day('$from', '$month', '$date');
+      if (day != null && !day.isAfter(today)) return day;
+    }
+    return null;
+  }
+
+  ({Day? day, Day? near, DayMisses? misses}) onlyMonth(int? month, String? of) {
+    if (month == null || month < 1 || month > 12) return (day: null, near: null, misses: DayMisses.all);
+    final day = of == null ? last(month, 1) : _day(of, '$month', '1');
+    return (day: null, near: day == null || day.isAfter(today) ? null : day, misses: DayMisses.date);
+  }
+
+  final numbers = RegExp(r'\d+').allMatches(heading).map((match) => match[0]!).toList();
+  final words = plainWords(heading);
+  if (_wholeInside.firstMatch(heading) case final match?) {
+    if (dayOf(match[0]!.replaceAll(' ', '/'), monthFirst: monthFirst) case final day?) return whole(day);
+  }
+  if (_namedInside.allMatches(words).where((one) => _monthOf(one[2]!) != null).firstOrNull
+      case final match?) {
+    final month = _monthOf(match[2]!)!;
+    if (match[3] == null) {
+      final near = last(month, int.parse(match[1]!));
+      if (near != null) return (day: null, near: near, misses: DayMisses.year);
+    } else if (_day(match[3]!, '$month', match[1]!) case final day?) {
+      return whole(day);
+    }
+  }
+  if (_monthInside.allMatches(words).where((one) => _monthOf(one[1]!) != null).firstOrNull
+      case final match?) {
+    return onlyMonth(_monthOf(match[1]!), match[2]);
+  }
+  if (_twoInside.firstMatch(heading) case final match?) {
+    final [first, second] = [int.parse(match[1]!), int.parse(match[2]!)];
+    if (match[2]!.length == 4) return onlyMonth(first, match[2]);
+    final (date, month) = monthFirst ? (second, first) : (first, second);
+    final near = month > 12 || month < 1 ? null : last(month, date);
+    if (near != null) return (day: null, near: near, misses: DayMisses.year);
+    return onlyMonth(first, match[2]!.length == 2 ? match[2] : null);
+  }
+  final only = numbers.where(isYear).firstOrNull;
+  if (only != null) {
+    final day = _day(only, '1', '1')!;
+    return (day: null, near: day.isAfter(today) ? null : day, misses: DayMisses.month);
+  }
+  return (day: null, near: null, misses: DayMisses.all);
+}
+
+/// What a heading leaves out of the day.
+enum DayMisses {
+  /// 12/11 says no year, Mrt 2026 no date and 2026 no month.
+  year,
+  date,
+  month,
+  all,
+
+  /// The day is still to come, so it can't be right.
+  passed,
+}
+
+final _wholeInside = RegExp(
+  r'(?<!\d)(\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}([-/. ])\d{1,2}\2(\d{4}|\d{2}))(?!\d)',
+);
+final _twoInside = RegExp(r'(?<!\d)(\d{1,2})[-/.](\d{4}|\d{1,2})(?!\d)');
+final _namedInside = RegExp(r'(?<!\d)(\d{1,2}) ?([a-z]{3,})(?: (\d{4}|\d{2})(?!\d))?');
+final _monthInside = RegExp(r'(?<![a-z])([a-z]{3,})(?: (\d{4}|\d{2})(?!\d))?');
+
+int? _monthOf(String word) {
+  final at = _monthNames.indexWhere(
+    (names) => names.split(' ').any((name) => name.startsWith(word) || name == word),
+  );
+  return at < 0 ? null : at + 1;
+}
+
+const _monthNames = [
+  'januarie january', 'februarie february', 'maart march mrt', 'april', 'mei may', 'junie june', //
+  'julie july', 'augustus august', 'september sept', 'oktober october', 'november', 'desember december',
+];
+
+/// Whole grams of a weight such as 348, 348,5 or 348.5 kg. Null for anything else, such as "siek", a dash or
+/// zero. 1.234 is no weight either, because nobody can say whether it means 1234.
+int? gramsOf(String text) {
+  final match = _kilos.firstMatch(text.trim());
+  if (match == null || match[2]?.length == 3) return null;
+  // Excel can show more parts than a scale has. They are smaller than a gram.
+  final part = double.parse('0.${match[2] ?? 0}');
+  final grams = int.parse(match[1]!) * 1000 + (part * 1000).round();
+  return grams == 0 ? null : grams;
+}
+
+final _kilos = RegExp(r'^(\d{1,4})(?:[.,](\d+))? ?(?:kg)?$', caseSensitive: false);
 
 /// Whether this can be a birth date, also when it is only a year.
 bool isDate(String text) => dayOf(text) != null || dayOf(text, monthFirst: true) != null || isYear(text);

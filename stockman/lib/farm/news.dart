@@ -1,6 +1,7 @@
 import 'farm.dart';
 import 'farm_book.dart';
 import 'in_and_out.dart';
+import 'list/old_weights.dart';
 import 'people.dart';
 import 'record.dart';
 import 'take_over.dart';
@@ -51,6 +52,8 @@ const _small = {
   'product-removed',
   'list-answered',
   'products-kept',
+  // One line says how many weights a list had.
+  oldWeights,
 };
 
 extension FarmNews on Farm {
@@ -95,7 +98,9 @@ extension FarmNews on Farm {
 
   /// A second answer to the same question doesn't count, so nobody has to hear of it.
   bool _isSmall(Record record) =>
-      _small.contains(record.kind) || record.answers != null && answer(record.answers!) != record;
+      _small.contains(record.kind) ||
+      record.kind == weightsLoaded && weightsIn(original(record)) == 0 ||
+      record.answers != null && answer(record.answers!) != record;
 
   bool _isNotice(Record record) {
     if (record.answers != null) return answer(record.answers!) == record;

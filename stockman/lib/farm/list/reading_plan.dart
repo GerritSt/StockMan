@@ -9,8 +9,9 @@ enum ListField {
   born,
   mother,
 
-  /// Counted and shown, but not loaded yet.
+  /// In kg. The day stands in the heading, in the column [weighedOn] beside it, or the farmer gives it.
   weight,
+  weighedOn,
 
   /// Sold or dead. Those cattle stay out.
   gone,
@@ -19,8 +20,8 @@ enum ListField {
   oldTag,
   note;
 
-  /// Several columns can hold weights or notes. Of the others there is one.
-  bool get canRepeat => this == weight || this == note;
+  /// Several columns can hold weights, their days or notes. Of the others there is one.
+  bool get canRepeat => this == weight || this == weighedOn || this == note;
 }
 
 /// What happens with one column: it is a [field], it keeps the farmer's [ownName], or it is left out.
