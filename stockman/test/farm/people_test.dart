@@ -26,11 +26,12 @@ void main() {
         Act.changeHerd: false,
         Act.changePeople: false,
         Act.answerQuestions: false,
+        Act.takeRecordsOut: false,
         Act.own: true,
       },
     );
     for (final act in Act.values) {
-      expect((may(Profile.farmer, act), may(Profile.foreman, act)), (true, true));
+      expect((may(Profile.farmer, act), may(Profile.foreman, act)), (true, act != Act.takeRecordsOut));
     }
   });
 

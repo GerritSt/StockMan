@@ -35,6 +35,7 @@ Map<String, Suggestion> suggestColumns(ListTable table, {ReadingPlan? earlier}) 
 }
 
 Suggestion _suggest(ListColumn column, List<String> values) {
+  if (isOwnHeading(column.heading)) return const Suggestion(ColumnUse.leftOut);
   final field = fieldOfHeading(column.heading);
   if (values.isEmpty) return Suggestion(field == null ? ColumnUse.leftOut : ColumnUse(field));
   if (field != null) {

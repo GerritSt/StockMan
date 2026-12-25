@@ -28,6 +28,9 @@ import 'vet_words.dart';
       .firstOrNull
       ?.to;
   String day(Object? on) => dayWords(Day(on! as String), today: today);
+  // The price is that of all of them together, so the history of one animal says so.
+  final many = record.about.where((id) => farm.now(id, What.type) == Type.animal).length;
+  final forAll = here && many > 1 && data['cents'] != null ? ' for ${cattleWords(many)}' : '';
   final until = switch (data['noSlaughter']) {
     final int days when days > 0 => 'No slaughter until ${day(record.on.plus(days).text)}',
     _ => null,
@@ -75,13 +78,13 @@ import 'vet_words.dart';
     'sold' => (
       '${who}sold',
       [
-        'To ${data['buyer']}${_price(data)}',
+        'To ${data['buyer']}${_price(data)}$forAll',
         if (data['early'] case final List<Object?> early when animal == null || early.contains(animal))
           'Before the slaughter date${animal == null ? ' of ${cattleWords(early.length)}' : ''}',
       ],
     ),
     'returned' => ('${who}put back in the herd', const <String>[]),
-    'bought' => ('${who}bought', ['From ${data['from']}${_price(data)}']),
+    'bought' => ('${who}bought', ['From ${data['from']}${_price(data)}$forAll']),
     'born' => _birth(farm, record, animal),
     'dipped' => (
       here ? 'dipped' : '${_list(_groups(farm, data['groups']))} dipped',

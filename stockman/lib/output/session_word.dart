@@ -16,8 +16,8 @@ Uint8List sessionWord(ReportTable table) => zipOf({
       '<Override PartName="/word/styles.xml" ContentType="$_word.styles+xml"/>'
       '<Override PartName="/word/footer.xml" ContentType="$_word.footer+xml"/>'
       '</Types>',
-  '_rels/.rels': linksTo({'officeDocument': 'word/document.xml'}),
-  'word/_rels/document.xml.rels': linksTo({'styles': 'styles.xml', 'footer': 'footer.xml'}),
+  '_rels/.rels': linksTo([('officeDocument', 'word/document.xml')]),
+  'word/_rels/document.xml.rels': linksTo([('styles', 'styles.xml'), ('footer', 'footer.xml')]),
   'word/document.xml':
       '<w:document $_names><w:body>'
       '${_top(table)}${_cattle(table)}${_bottom(table)}${_paper(table)}'

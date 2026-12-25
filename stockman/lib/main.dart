@@ -41,6 +41,7 @@ Future<void> main() async {
         pickFile: _pickFile,
         takePhoto: _takePhoto,
         sendText: _sendText,
+        sendFile: _sendFile,
       ),
     ),
   );
@@ -91,3 +92,15 @@ Future<bool> _sendText(String text) async {
   final result = await SharePlus.instance.share(ShareParams(text: text));
   return result.status != ShareResultStatus.dismissed;
 }
+
+Future<bool> _sendFile(String name, Uint8List bytes) async {
+  final result = await SharePlus.instance.share(
+    ShareParams(
+      files: [XFile.fromData(bytes, mimeType: _excelFile)],
+      fileNameOverrides: [name],
+    ),
+  );
+  return result.status != ShareResultStatus.dismissed;
+}
+
+const _excelFile = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';

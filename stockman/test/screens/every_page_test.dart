@@ -25,6 +25,7 @@ void main() {
     'filter': ['Herd', '(Filter)'],
     'animal': ['Herd', '0017'],
     'profile': ['Work', '(Your profile)'],
+    'account': ['Work', '(Your profile)', 'Your account'],
     'people': ['Work', '(Your profile)', 'People'],
     'person': ['Work', '(Your profile)', 'People', 'Anna'],
     'medicine': ['Work', '(Your profile)', 'Medicine'],
@@ -34,6 +35,10 @@ void main() {
     'new-tag': ['Herd', '0017', 'New tag'],
     'remind': ['Herd', '0017', 'Remind me'],
     'missing': ['Herd', '0017', 'Missing'],
+  };
+  const forFarmers = {
+    'records-out': ['Work', '(Your profile)', 'Take my records out'],
+    'columns': ['Work', '(Your profile)', 'Take my records out', 'Change the columns'],
   };
   const forWhoChangesTheHerd = {
     'earlier-work': ['Work', 'All earlier work'],
@@ -68,7 +73,11 @@ void main() {
         onPhone(tester, width: width, height: height, text: text);
         final (_, ben) = await farmOfTwo(tester, profile: profile);
         ben.service.noSignal = true;
-        final ways = {...forEveryone, if (profile != Profile.worker) ...forWhoChangesTheHerd};
+        final ways = {
+          ...forEveryone,
+          if (profile != Profile.worker) ...forWhoChangesTheHerd,
+          if (profile == Profile.farmer) ...forFarmers,
+        };
         for (final MapEntry(key: name, value: way) in ways.entries) {
           await ben.pickUp(tester);
           for (final step in way) {

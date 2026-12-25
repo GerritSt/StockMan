@@ -24,6 +24,7 @@ class Phone {
     required this.pickFile,
     required this.takePhoto,
     required this.sendText,
+    required this.sendFile,
   });
 
   final Account account;
@@ -35,6 +36,7 @@ class Phone {
   final PickFile pickFile;
   final TakePhoto takePhoto;
   final SendText sendText;
+  final SendFile sendFile;
 }
 
 /// Asks the person where to save a file. False when they changed their mind.
@@ -48,6 +50,9 @@ typedef TakePhoto = Future<Uint8List?> Function({required bool camera});
 
 /// Asks the person how to send a text, such as with WhatsApp or email. False when they changed their mind.
 typedef SendText = Future<bool> Function(String text);
+
+/// Asks the person how to send a file, such as with WhatsApp or email. False when they changed their mind.
+typedef SendFile = Future<bool> Function(String name, Uint8List bytes);
 
 /// Every screen reaches the phone through this, and can open or leave a farm.
 class AppScope extends InheritedWidget {

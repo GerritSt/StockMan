@@ -3,6 +3,7 @@ import 'package:flutter/rendering.dart';
 
 import '../../farm/cattle.dart';
 import '../../farm/record.dart';
+import '../look/count_heading.dart';
 import '../look/look.dart';
 import 'wean_row.dart';
 
@@ -76,7 +77,7 @@ class _WeanPartsState extends State<WeanParts> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _look();
     });
-    final staying = _Heading('Staying', widget.staying.length);
+    final staying = CountHeading('Staying', widget.staying.length);
     return NotificationListener<ScrollMetricsNotification>(
       onNotification: (_) {
         _look();
@@ -94,7 +95,11 @@ class _WeanPartsState extends State<WeanParts> {
               controller: _scroll,
               slivers: [
                 SliverList.list(children: widget.above),
-                _part(_Heading('Going', widget.going.length, weights: true), widget.going, 'No calf goes'),
+                _part(
+                  CountHeading('Going', widget.going.length, end: _weights),
+                  widget.going,
+                  'No calf goes',
+                ),
                 _part(staying, widget.staying, 'No calf stays with its mother', key: _stayingAt),
               ],
             ),
@@ -116,7 +121,16 @@ class _WeanPartsState extends State<WeanParts> {
     );
   }
 
-  Widget _part(_Heading heading, List<Animal> calves, String none, {Key? key}) => SliverMainAxisGroup(
+  /// Stands above the weights.
+  Widget get _weights => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Text('Weight, kg', style: Look.small),
+      SizedBox(width: weanMoveWide(context) + 6),
+    ],
+  );
+
+  Widget _part(CountHeading heading, List<Animal> calves, String none, {Key? key}) => SliverMainAxisGroup(
     slivers: [
       PinnedHeaderSliver(key: key, child: heading),
       if (calves.isEmpty)
@@ -140,47 +154,5 @@ class _WeanPartsState extends State<WeanParts> {
     onMove: () => widget.onMove(calf.id),
     onWeigh: () => widget.onWeigh(calf),
     onSex: (sex) => widget.onSex(calf.id, sex),
-  );
-}
-
-class _Heading extends StatelessWidget {
-  const _Heading(this.title, this.count, {this.weights = false});
-
-  final String title;
-  final int count;
-
-  /// Whether the weights stand below it.
-  final bool weights;
-
-  @override
-  Widget build(BuildContext context) => ColoredBox(
-    color: Look.tint,
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const DoubleLine(),
-        Container(
-          constraints: const BoxConstraints(minHeight: 44),
-          padding: const EdgeInsets.only(left: Look.boxSide),
-          decoration: const BoxDecoration(
-            border: Border(bottom: BorderSide(color: Look.line)),
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Semantics(
-                  liveRegion: true,
-                  child: Text('$title  $count', style: Look.heading.copyWith(fontSize: 18, color: Look.main)),
-                ),
-              ),
-              if (weights) ...[
-                Text('Weight, kg', style: Look.small),
-                SizedBox(width: weanMoveWide(context) + 6),
-              ],
-            ],
-          ),
-        ),
-      ],
-    ),
   );
 }

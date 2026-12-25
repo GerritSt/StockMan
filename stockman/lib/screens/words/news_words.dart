@@ -25,16 +25,17 @@ String changesWords(Farm farm, List<Done> work) {
 (String, String) doneWords(Farm farm, Done done, {required Day today}) {
   if (done.session != null) return _sessionWords(farm, farm.session(done.session!));
   final record = done.record, first = farm.original(record);
-  if (record.corrects == null) return _recordWords(farm, record, today);
+  if (record.corrects == null) return recordWords(farm, record, today);
   if (first.kind == 'cattle-added') return ('${_cattle(first)} taken back', 'Added by mistake');
   final counts = record.data.isNotEmpty || record.changes.isNotEmpty;
   return (
-    '${_recordWords(farm, first, today).$1}, ${counts ? 'counts again' : 'undone'}',
+    '${recordWords(farm, first, today).$1}, ${counts ? 'counts again' : 'undone'}',
     record.reason ?? '',
   );
 }
 
-(String, String) _recordWords(Farm farm, Record record, Day today) {
+/// What one record says that belongs to no session, and a small line that can be empty.
+(String, String) recordWords(Farm farm, Record record, Day today) {
   if (eventWords(farm, record, today: today) case (final title, final lines)) {
     return (title, lines.join('. '));
   }
@@ -76,8 +77,14 @@ String changesWords(Farm farm, List<Done> work) {
     case 'camp-renamed':
       return ('${before(What.name) ?? ''} is now $name', 'New name');
     case 'group-moved':
-      final from = farm.campName(before(What.camp));
-      return ('${groupNow(farm, record.about.first)} moved to $camp', from.isEmpty ? '' : 'From $from');
+      // Those that stayed behind can have got a new group, which has a camp too.
+      final group = record.about.first;
+      final moved = record.changes.lastWhere((one) => one.of == group && one.what == What.camp).to;
+      final from = farm.campName(farm.before(record, group, What.camp) as String?);
+      return (
+        '${groupNow(farm, group)} moved to ${farm.campName(moved as String?)}',
+        from.isEmpty ? '' : 'From $from',
+      );
     case 'group-removed' || 'camp-removed':
       return ('${groupTitle(name)} removed', '');
     case 'farm-renamed':

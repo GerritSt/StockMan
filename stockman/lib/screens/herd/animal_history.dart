@@ -34,22 +34,20 @@ typedef AnimalEvent = ({
 List<AnimalEvent> historyOf(Farm farm, String animal, Day today) {
   final events = <AnimalEvent>[];
   for (final record in farm.records) {
-    // A correction is told together with what it corrects.
-    final (title, lines) = record.corrects != null ? _nothing : _told(farm, record, animal, today);
-    if (title.isEmpty) continue;
-    final undone = jobOf(record.kind) == null && farm.wasTakenBack(record);
-    // Whoever saw to the animal wrote it down first, also when someone else moved it here.
-    final wrote = farm.movedFrom(record)?.first ?? record;
+    final told = toldOf(farm, record, animal, today);
+    if (told == null) continue;
+    final (title, lines) = told;
+    final undone = undoneWords(farm, record);
     final event = (
       on: record.on,
       title: title,
       lines: [
         ...lines,
-        ?whoWords(farm, wrote, today: today),
+        ?whoWords(farm, whoWrote(farm, record), today: today),
       ],
       record: record,
-      undone: undone ? _undoneWords(farm, record) : null,
-      visit: record.kind == 'vet-visited' && !undone ? record.id : null,
+      undone: undone,
+      visit: record.kind == 'vet-visited' && undone == null ? record.id : null,
     );
     final later = events.indexWhere((other) => other.on.isAfter(record.on));
     events.insert(later < 0 ? events.length : later, event);
@@ -57,8 +55,21 @@ List<AnimalEvent> historyOf(Farm farm, String animal, Day today) {
   return events;
 }
 
-/// Undone, Taken back by Anna, wrong animal, or Moved to 17, wrong animal.
-String _undoneWords(Farm farm, Record record) {
+/// What a record says about this animal, as a title and small lines. Null when it says nothing about it, and
+/// for a correction, because that is told together with what it corrects.
+(String, List<String>)? toldOf(Farm farm, Record record, String animal, Day today) {
+  if (record.corrects != null) return null;
+  final told = _told(farm, record, animal, today);
+  return told.$1.isEmpty ? null : told;
+}
+
+/// Whoever saw to the animal wrote it down first, also when someone else moved it here.
+Record whoWrote(Farm farm, Record record) => farm.movedFrom(record)?.first ?? record;
+
+/// Undone, Taken back by Anna, wrong animal, or Moved to 17, wrong animal. Null when it counts, and for a job
+/// at the crush, which says so itself.
+String? undoneWords(Farm farm, Record record) {
+  if (jobOf(record.kind) != null || !farm.wasTakenBack(record)) return null;
   final back = farm.latest(record), reason = back.reason?.toLowerCase();
   if (reason == null) return 'Undone';
   final moved = farm.movedTo(record),

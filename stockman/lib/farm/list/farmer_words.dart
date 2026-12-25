@@ -135,6 +135,7 @@ const _totals = {
 /// A breed of one name, with the name that the app uses for it. "Kruis" is a mix that nobody can say. Null
 /// when the shares are not clear, such as in "Bonsmara x Angus".
 Breed? breedOf(String text) {
+  if (_ownBreed(text) case final own?) return own;
   final words = plainWords(text);
   if (const {
     'kruis',
@@ -156,6 +157,33 @@ Breed? breedOf(String text) {
   final name = text.trim();
   return Breed.pure(name[0].toUpperCase() + name.substring(1));
 }
+
+/// A breed as StockMan writes it in its own file, such as ⅝ Bonsmara, ⅜ Angus. Null for any other words.
+Breed? _ownBreed(String text) {
+  if (text.trim() == 'Mixed, not sure') return Breed.notSure;
+  final parts = <BreedPart>[];
+  for (final written in text.split(', ')) {
+    final match = RegExp(r'^([½¼¾⅛⅜⅝⅞]|\d+/\d+) (.+)$').firstMatch(written.trim());
+    if (match == null) return null;
+    final [share, of] = [
+      for (final number in (_shares[match[1]!] ?? match[1]!).split('/')) int.parse(number),
+    ];
+    if (share == 0 || of == 0) return null;
+    parts.add(BreedPart(match[2] == 'not known' ? null : match[2], share, of));
+  }
+  try {
+    return Breed(parts);
+  } on ArgumentError {
+    // Someone changed the shares, and they are no whole any more.
+    return null;
+  }
+}
+
+const _shares = {'½': '1/2', '¼': '1/4', '¾': '3/4', '⅛': '1/8', '⅜': '3/8', '⅝': '5/8', '⅞': '7/8'};
+
+/// Headings of StockMan's own file that say nothing for a list of cattle, because they belong to the work.
+bool isOwnHeading(String heading) => _ownHeadings.contains(plainWords(heading));
+const _ownHeadings = {'camp', 'status since', 'weighed on', 'no slaughter until'};
 
 /// Whether the app knows this breed by name.
 bool isKnownBreed(String text) => _breeds.containsKey(plainWords(text));

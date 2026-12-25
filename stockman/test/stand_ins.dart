@@ -65,6 +65,15 @@ class MemoryFiles implements FarmFiles {
   Future<void> forget(String account, FarmOnPhone farm) async =>
       _farms[account]?.removeWhere((one) => one.farm == farm.farm);
 
+  final choices = <String, Map<String, Object?>>{};
+
+  @override
+  Future<Map<String, Object?>?> fileChoice(FarmOnPhone farm) async => choices[farm.device];
+
+  @override
+  Future<void> keepFileChoice(FarmOnPhone farm, Map<String, Object?> choice) async =>
+      choices[farm.device] = choice;
+
   @override
   Future<RecordStore> open(FarmOnPhone farm) async => stores[farm.device] ??= MemoryStore();
 }
@@ -115,6 +124,7 @@ Phone testPhone({
   FarmFiles? files,
   Map<String, Uint8List>? saved,
   SendText? sendText,
+  SendFile? sendFile,
   PickFile? pickFile,
   TakePhoto? takePhoto,
   Account? account,
@@ -136,5 +146,6 @@ Phone testPhone({
     pickFile: pickFile ?? () async => null,
     takePhoto: takePhoto ?? ({required camera}) async => null,
     sendText: sendText ?? (_) async => true,
+    sendFile: sendFile ?? (_, _) async => true,
   );
 }

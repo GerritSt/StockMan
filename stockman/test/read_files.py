@@ -121,8 +121,20 @@ def many_cattle(folder):
     has("Print", pages[0], "Not done: Weight 3, Vaccine 3")
 
 
+def all_records(folder):
+    """The file with everything on a farm has four sheets, and 0017 is still 0017."""
+    book = load_workbook(folder / "all-records.xlsx")
+    same("All records, sheets", book.sheetnames, ["Cattle", "Weights", "Medicine", "Everything else"])
+    first, *cattle = book["Cattle"].iter_rows(values_only=True)
+    same("All records, first headings", first[:5], ("Tag", "Tag colour", "Kind", "Breed", "Born"))
+    same("All records, tags", [row[0] for row in cattle], ["17", "0017", "031", "032", "180", "204"])
+    weights = list(book["Weights"].iter_rows(values_only=True))[1:]
+    same("All records, weights", [(row[0], row[2]) for row in weights], [("17", 312.5), ("0017", 351)])
+
+
 if __name__ == "__main__":
     folder = Path(sys.argv[1])
     known_answers(folder)
     many_cattle(folder)
+    all_records(folder)
     print("Excel, Word and print say the same.")

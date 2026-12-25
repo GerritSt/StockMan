@@ -45,10 +45,23 @@ class FarmFiles {
 
   /// The records of a farm. Two accounts on one phone have the same farm twice, each with its own files.
   Future<RecordStore> open(FarmOnPhone farm) async {
-    final folder = Directory('${_folder.path}/farms/${farm.farm}-${farm.device}');
+    final folder = _folderOf(farm);
     await folder.create(recursive: true);
     return FarmFile(folder);
   }
+
+  /// What someone chose for the file with all records of this farm. Null when they never changed it.
+  Future<Line?> fileChoice(FarmOnPhone farm) async => (await _choices(farm).read()).lastOrNull;
+
+  /// It stays on this phone. It says how someone likes a file, and nothing about the farm.
+  Future<void> keepFileChoice(FarmOnPhone farm, Line choice) async {
+    final file = _choices(farm);
+    await file.read();
+    await file.add([choice]);
+  }
+
+  PhoneFile _choices(FarmOnPhone farm) => PhoneFile(File('${_folderOf(farm).path}/file-choice.jsonl'));
+  Directory _folderOf(FarmOnPhone farm) => Directory('${_folder.path}/farms/${farm.farm}-${farm.device}');
 
   PhoneFile _list(String account) => PhoneFile(File('${_folder.path}/farms-of-$account.jsonl'));
 }

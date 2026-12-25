@@ -17,6 +17,7 @@ import 'join_farm.dart';
 import 'medicine_page.dart';
 import 'my_account.dart';
 import 'people_page.dart';
+import 'records/records_page.dart';
 
 /// The person in the header of a page, which opens their profile.
 class ProfileButton extends StatelessWidget {
@@ -116,6 +117,12 @@ class _ProfilePageState extends State<_ProfilePage> {
               onTap: () => _whereRecordsAre(context, shared: shared),
             ),
           ),
+          if (scope.can(Act.takeRecordsOut))
+            _Row(
+              'Take my records out',
+              below: 'All of them in one Excel file',
+              onTap: () => openRecordsOut(context),
+            ),
         ],
       ),
     );

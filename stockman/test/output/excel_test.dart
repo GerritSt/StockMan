@@ -34,4 +34,29 @@ void main() {
   test('columns go on after Z', () {
     expect([0, 25, 26, 51, 52, 701, 702].map(columnName), ['A', 'Z', 'AA', 'AZ', 'BA', 'ZZ', 'AAA']);
   });
+
+  test('several sheets stand beside each other, each with its own name', () {
+    final zip = ZipDecoder().decodeBytes(
+      excelBook([
+        for (final name in ['Cattle', 'Weights', 'Everything else'])
+          (
+            name: name,
+            widths: const <int>[],
+            rows: [
+              [name],
+            ],
+          ),
+      ]),
+    );
+    String part(String name) => utf8.decode(zip.findFile(name)!.content);
+    expect(
+      RegExp(
+        'sheet name="([^"]+)" sheetId="(.)" r:id="(.{4})"',
+      ).allMatches(part('xl/workbook.xml')).map((one) => (one[1], one[2], one[3])),
+      [('Cattle', '1', 'rId1'), ('Weights', '2', 'rId2'), ('Everything else', '3', 'rId3')],
+    );
+    expect(part('xl/_rels/workbook.xml.rels'), contains('Id="rId4" Type='));
+    expect(part('xl/worksheets/sheet3.xml'), contains('Everything else'));
+    expect(part('[Content_Types].xml'), contains('/xl/worksheets/sheet3.xml'));
+  });
 }

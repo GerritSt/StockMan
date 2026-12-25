@@ -32,6 +32,7 @@ void main() {
           pickFile: phone.pickFile,
           takePhoto: phone.takePhoto,
           sendText: phone.sendText,
+          sendFile: phone.sendFile,
         ),
         openFarm: (_) async {},
         leaveFarm: () {},
