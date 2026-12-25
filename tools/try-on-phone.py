@@ -226,15 +226,6 @@ def count():
     tap('Save 7 for Group 3', 'Done')
 
 
-def birth():
-    tap('Birth')
-    tap('Choose the mother', first=True)
-    write('0008')
-    tap('0008', 'Heifer')
-    write('C-20', above='Tag colour')
-    tap('Save heifer calf for 0008')
-
-
 def buy():
     tap('Buy cattle')
     write('0450')
@@ -265,14 +256,14 @@ def look(name):
     print('---', name, *[(one[0][:40], *one[1:]) for one in screen()][:12], sep='\n', flush=True)
 
 
-def birth_slowly():
+def birth():
     tap('Birth')
     look('birth-1-page')
     tap('Choose the mother', first=True)
     time.sleep(2)
     look('birth-2-list')
-    x, y = next(one[1:3] for one in screen() if one[3])
-    touch(x, y)
+    # Android says that the whole box is the field, so this is the place of the field itself.
+    touch(540, 510)
     time.sleep(2)
     look('birth-3-field-tapped')
     adb('shell', 'input', 'text', '0008')
@@ -292,7 +283,7 @@ def birth_slowly():
 if what == 'birth':
     adb('shell', 'pm', 'clear', APP)
     new_account()
-    job('birth', birth_slowly)
+    job('birth', birth)
 elif what == 'day':
     adb('shell', 'pm', 'clear', APP)
     new_account()
