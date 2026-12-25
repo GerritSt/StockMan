@@ -1,6 +1,6 @@
 ---
 title: Load old weights with the cattle list
-status: todo
+status: in_progress
 phase: Build
 who: Claude, designed with Gerrit
 estimate: 2
@@ -8,7 +8,7 @@ created: 2026-12-25
 from: Gerrit asked on 25 December 2026 to load old weights from Excel when a farm starts with the app
 ---
 
-**Waits for** Gerrit's pick in [the design](2026-12-25-design-old-weights.md). The [plan](../docs/plans/stages/2-field-mvp/old-weights.md) has the rules.
+**Started** 25 December 2026, 19:31 UTC, after Gerrit's pick of Your sheet in [the design](2026-12-25-design-old-weights.md). The [plan](../docs/plans/stages/2-field-mvp/old-weights.md) has the rules.
 
 **Build.** First the latest weight by the day it was weighed. Then weight columns with their days, also for cattle that are in the herd already, and taking them back. Last a sheet with a row for each weighing.
 
