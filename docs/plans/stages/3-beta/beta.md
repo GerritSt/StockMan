@@ -61,7 +61,7 @@ His starting point:
 - It names no disease and no treatment.
 - A [trial with invented photos](../../../research/photo-help.md#try-it-before-building) decides whether it is built at all.
 
-The reasons, costs and rules are in the [research](../../../research/photo-help.md). The [plan for the photo helper](photo-helper.md) says what the farmer sees. He picked how a photo is checked. The name and place of the camera wait for his pick. None of this approves building.
+The reasons, costs and rules are in the [research](../../../research/photo-help.md). The [plan for the photo helper](photo-helper.md) says what the farmer sees. He picked how a photo is checked, the name Show StockMan and a place in the bar. How the camera opens waits for his pick. None of this approves building.
 
 ## Activities
 

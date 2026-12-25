@@ -8,7 +8,7 @@ updated: 2026-12-25
 
 # The photo helper
 
-**Nothing is built.** On 25 December 2026 Gerrit wrote: "lets get designing on a in app foto helper". The same day he picked how the farmer checks a photo: [Beside](../../../design/mockups/2026-12-25-photo-helper/README.md#result), with the photo above the form. **The name of the button, its place and the reminders in activities are open** and wait for his pick in [round 29](../../../design/mockups/2026-12-25-show-stockman/README.md).
+**Nothing is built.** On 25 December 2026 Gerrit wrote: "lets get designing on a in app foto helper". The same day he picked how the farmer checks a photo: [Beside](../../../design/mockups/2026-12-25-photo-helper/README.md#result), with the photo above the form. He also picked the name [Show StockMan](../../../design/mockups/2026-12-25-show-stockman/README.md#result), and for farmers a place in the bar at the bottom. **How the camera opens and how the other pages reach it are open** and wait for his pick in [round 30](../../../design/mockups/2026-12-25-camera-opens/README.md).
 
 **One camera for anything the farmer can see.** He takes a photo of a medicine label or a page with weights. StockMan fills in the record, and the farmer checks it before anything is saved.
 
@@ -19,24 +19,24 @@ updated: 2026-12-25
 - The camera "should somehow show to the farmer that he can use this photo function for anything visual, any help he needs that he can see", and activities should remind him of it: "for example be used for vaccine products or weighing or importing old notes"
 - A chat helper in the same place, and a photo straight to a vet, come in the future
 
-The [research](../../../research/photo-help.md#gerrits-direction) has his full words. **Everything below is Claude's suggestion.** He agreed to draw it and picked Beside. Nothing more is decided.
+The [research](../../../research/photo-help.md#gerrits-direction) has his full words. **Everything below is Claude's suggestion.** He picked Beside, the name and the bar. Nothing more is decided.
 
 ## What the farmer does
 
-1. **Open the camera.** Its name and place are in round 29. A photo that is already on the phone, such as one from WhatsApp, works too.
+1. **Tap Show StockMan** in the bar at the bottom, or the camera sign in the corner of another page. The first time it shows what it is good for, and after that it goes to the camera at once. A photo that is already on the phone, such as one from WhatsApp, works too.
 2. **See what the app thinks it is.** "This looks like a medicine label." One tap changes that.
 3. **Check it.** The photo stands on top, and below it the same form as when the farmer types. The photo moves to the line that he taps.
 4. **Save.** The button says what it saves, such as Save 38 weights. The whole photo can be taken back.
 
 **Reminders inside activities** stand where the typing starts: a new bottle, Add a product under Medicine, weighing, and old weights under Add cattle.
 
-**Anything else can be kept,** with an animal, a camp or the farm and in his own words, and sent on to his vet. This is a new suggestion in round 29 that needs no AI. The camera never says what is wrong with an animal.
+**Anything else can be kept,** with an animal, a camp or the farm and in his own words, and sent on to his vet. This is a suggestion that needs no AI, and he has not answered it yet. The camera never says what is wrong with an animal.
 
 ## The choices
 
 | Choice | Suggested | Why |
 | --- | --- | --- |
-| **Name and place** | Show StockMan, in the bar at the bottom of every main page | Gerrit found Take a photo on Work wrongly named and placed. This name fits anything he can see. The chat helper can live there later. |
+| **Name and place** | **Picked:** Show StockMan, in the bar at the bottom of the main pages. Suggested for every other page: one small sign in the corner at the top | He wants it "from all over the app", without "to much extra visual space". A sign in the header that is there takes no extra room. |
 | **First photos** | A medicine label, and a page with weights of cattle that are in the herd | Every new bottle asks for its batch and expiry again. With weights the app knows the tags and the earlier weights, so it can catch mistakes. |
 | **Who may use it** | Farmer and foreman | The farmer says yes to sending photos, once for the farm. |
 | **Days no slaughter** | The farmer always types them | A wrong number can send meat with medicine in it to slaughter. When the photo says something else, the app asks to look again. |
@@ -89,7 +89,8 @@ He picked the first, for farmers and as his own favourite:
 | Step | When |
 | --- | --- |
 | How to check | [Beside](../../../design/mockups/2026-12-25-photo-helper/README.md#result), picked on 25 December |
-| Name, place and reminders | [Drawn on 25 December](../../../design/mockups/2026-12-25-show-stockman/README.md), waiting for his pick |
+| Name and place | [Show StockMan, in the bar](../../../design/mockups/2026-12-25-show-stockman/README.md#result), picked on 25 December |
+| How it opens, and the sign on other pages | [Drawn on 25 December](../../../design/mockups/2026-12-25-camera-opens/README.md), waiting for his pick |
 | The trial | Before 4 January, if Gerrit wants to run it |
 | Look at three bottles and one written page with Ignus | 4 January |
 | Build and test, estimated at 3 hours for the label with its server part and 2 hours for the page. Reminders and keeping other photos add about 2 hours | After 4 January, on Gerrit's "Build it" |

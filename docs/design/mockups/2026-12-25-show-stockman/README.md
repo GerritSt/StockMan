@@ -8,7 +8,7 @@ updated: 2026-12-25
 
 # Design round 29: the camera's name and place
 
-**Waiting for Gerrit's pick.** Open [index.html](index.html) in a browser. Design only. It does not approve building.
+**The name is Show StockMan, and the place for farmers is the bar** ([result](#result)). Open [index.html](index.html) in a browser. Design only. It does not approve building.
 
 **Why.** After [round 28](../2026-12-25-photo-helper/README.md#result) Gerrit said about Take a photo: "This should somehow show to the farmer that he can use this photo function for anything visual, any help he needs that he can see." He also wants reminders inside activities, "for example be used for vaccine products or weighing or importing old notes".
 
@@ -51,7 +51,17 @@ The same places in every version: **a new bottle** when vaccinating, **weights t
 
 ## Broken on purpose
 
-At the top breaks "words on actions, not only icons". The page doesn't say so. Tell him after his pick.
+At the top breaks "words on actions, not only icons".
+
+## Result
+
+**Reviewed by Gerrit on 25 December 2026.** For farmers **In the bar**, his own favourite **At the top**, and the name **Show StockMan**.
+
+> I do not approve of the opening look for the camera. Also the first time you open it vs the next times should probably be different. I feel the camera should be access from all over the app, but it should not take to much extra visual space in the UI.
+
+**What follows.** How the camera opens, and how it is reached from the other pages, go into [round 30](../2026-12-25-camera-opens/README.md). He didn't comment on keeping photos that can't be read, so that stays open.
+
+**Tried.** The page kept only "What can it do?", in At the top. The reminders inside jobs were not opened there.
 
 ## Not in this round
 
