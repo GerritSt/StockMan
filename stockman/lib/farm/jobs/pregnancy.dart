@@ -1,3 +1,4 @@
+import '../farm.dart';
 import '../record.dart';
 import 'job.dart';
 
@@ -20,7 +21,7 @@ class Pregnancy extends Job {
   ];
 
   @override
-  bool isFor(String kind) => kind == 'cow' || kind == 'heifer';
+  bool isFor(Farm farm, String animal) => const {'cow', 'heifer'}.contains(farm.now(animal, What.kind));
 
   @override
   Object? result(Data data) => data;

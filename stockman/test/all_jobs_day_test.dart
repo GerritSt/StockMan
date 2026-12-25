@@ -4,7 +4,6 @@ import 'package:stockman/farm/attention.dart';
 import 'package:stockman/farm/cattle.dart';
 import 'package:stockman/farm/farm.dart';
 import 'package:stockman/farm/groups.dart';
-import 'package:stockman/farm/jobs/all_jobs.dart';
 import 'package:stockman/farm/sessions.dart';
 import 'package:stockman/screens/look/form_rows.dart';
 
@@ -198,7 +197,7 @@ void main() {
       // Closed and opened once more, everything is there exactly once.
       await openApp();
       final now = farm(), session = now.sessions.first, cow = tagged('0042').id;
-      for (final job in allJobs) {
+      for (final job in everydayJobs) {
         expect(session.result(cow, job), isNotNull, reason: job.id);
       }
       expect(session.open, isFalse);

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
-import 'package:stockman/farm/jobs/all_jobs.dart';
 import 'package:stockman/farm/jobs/condition.dart';
 import 'package:stockman/farm/jobs/ear_tag.dart';
 import 'package:stockman/farm/jobs/inspect.dart';
@@ -32,7 +31,7 @@ Future<String> startAll(FarmBook book) async {
   );
   return book.startSession(
     groups: [for (final group in book.farm.groups) group.id],
-    jobs: allJobs,
+    jobs: everydayJobs,
     bottles: {
       'deworm': await bottle(
         'deworm',

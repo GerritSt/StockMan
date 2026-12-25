@@ -53,7 +53,7 @@ void main() {
     },
   );
 
-  test('a calf is a heifer calf or a bull calf, and a steer is male', () async {
+  test('a calf is a heifer calf, a bull calf or a steer calf', () async {
     final cow = idOf('17');
     await book.fixDetail(cow, Detail.kind, bullCalf);
     expect((book.farm.animal(cow)!.kind, book.farm.animal(cow)!.sex), ('calf', NewCalf.male));
@@ -61,7 +61,9 @@ void main() {
     await book.fixDetail(cow, Detail.kind, heiferCalf);
     expect(book.farm.animal(cow)!.sex, NewCalf.female);
     await book.fixDetail(cow, Detail.kind, 'steer');
-    expect(book.farm.animal(cow)!.sex, NewCalf.male);
+    expect(book.farm.animal(cow)!.sex, NewCalf.steer);
+    await book.fixDetail(cow, Detail.kind, steerCalf);
+    expect((book.farm.animal(cow)!.kind, now(cow, Detail.kind)), ('calf', steerCalf));
   });
 
   test('a year or a month is enough for a birth date, and no day is made up', () async {

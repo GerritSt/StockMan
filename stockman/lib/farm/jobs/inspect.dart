@@ -1,3 +1,4 @@
+import '../farm.dart';
 import '../record.dart';
 import 'job.dart';
 
@@ -21,7 +22,7 @@ class Inspect extends Job {
   /// What must be looked at again shows up tomorrow. OK changes nothing, so what a treatment asked to look at
   /// stays.
   @override
-  List<Change> changes(String animal, Data data, Day on) => [
+  List<Change> changes(Farm farm, String animal, Data data, Day on) => [
     if (data[state] == checkAgain)
       Change(animal, What.check, {
         'why': switch (data[part]) {

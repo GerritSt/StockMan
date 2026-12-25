@@ -11,7 +11,8 @@ import 'sessions.dart';
 class NewCalf {
   const NewCalf({required this.sex, this.bornDead = false, this.tag = '', this.colour = '', this.grams});
 
-  static const female = 'female', male = 'male';
+  /// A calf that was castrated is no bull any more, but still a calf.
+  static const female = 'female', male = 'male', steer = 'steer';
 
   /// [female] or [male].
   final String sex;

@@ -4,6 +4,7 @@ import '../../farm/cattle.dart';
 import '../../farm/farm.dart';
 import '../../farm/groups.dart';
 import '../../farm/jobs/all_jobs.dart';
+import '../../farm/jobs/brand.dart';
 import '../../farm/jobs/job.dart';
 import '../../farm/medicine.dart';
 import '../../farm/sessions.dart';
@@ -17,6 +18,7 @@ import '../words/count_words.dart';
 import '../words/group_words.dart';
 import '../words/job_words.dart';
 import 'jobs_to_pick.dart';
+import 'mark_field.dart';
 import 'others_at_work.dart';
 import 'pick_bottle.dart';
 import 'session_page.dart';
@@ -44,6 +46,9 @@ class _NewSessionState extends State<_NewSession> {
   /// The bottle for each job that needs one. Each was compared with the real one.
   final _bottles = <Job, Bottle>{};
 
+  /// The mark for branding. It starts with the one that was used last.
+  late Mark? _mark = FarmScope.of(context).farm.lastMark;
+
   /// In the order in which they are done at the crush.
   List<Job> get _chosen => allJobs.where(_jobs.contains).toList();
 
@@ -64,6 +69,7 @@ class _NewSessionState extends State<_NewSession> {
         for (final job in _chosen)
           if (job.needsBottle) job.id: _bottles[job]!,
       },
+      mark: _chosen.any((job) => job.needsMark) ? _mark : null,
     );
     if (!mounted) return;
     Navigator.of(context).pop();
@@ -83,6 +89,7 @@ class _NewSessionState extends State<_NewSession> {
       if (job.needsBottle && _bottles[job] == null) {
         return 'Choose the ${jobInside(job.id)} bottle';
       }
+      if (job.needsMark && _mark == null) return 'Type the mark of the farm';
     }
     return null;
   }
@@ -99,6 +106,13 @@ class _NewSessionState extends State<_NewSession> {
           ..._whichCattle(farm),
           const _Heading('Jobs'),
           JobTicks(picked: _jobs, onTap: (job) => _tick(_jobs, job)),
+          if (_chosen.any((job) => job.needsMark)) ...[
+            const _Heading('Mark of the farm'),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Look.boxSide),
+              child: MarkField(_mark, onChanged: (mark) => setState(() => _mark = mark)),
+            ),
+          ],
           for (final job in _chosen)
             if (job.needsBottle) ...[
               _Heading('${jobResult(job.id)} bottle'),

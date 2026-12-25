@@ -51,7 +51,7 @@ class Animal {
   /// Why it is not in the herd any more: sold, died or same. Null while it is.
   final String? left;
 
-  /// Of a calf that was born here: female or male, and the IDs of its parents when they are known.
+  /// Female, male or steer when that is known, and the IDs of its parents when they are known.
   final String? sex, mother, father;
 
   /// It still belongs to the herd and to its group, but nobody knows where it is.

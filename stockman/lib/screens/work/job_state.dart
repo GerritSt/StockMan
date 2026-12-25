@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/cattle.dart';
 import '../../farm/farm_book.dart';
 import '../../farm/jobs/job.dart';
+import '../../farm/jobs/once.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
 import '../look/choices.dart';
@@ -23,6 +24,7 @@ class JobState extends StatelessWidget {
     this.job, {
     super.key,
     this.typed = '',
+    this.again = false,
     required this.onDo,
     required this.onSkip,
     required this.onChange,
@@ -34,6 +36,9 @@ class JobState extends StatelessWidget {
 
   /// A weight that is typed and not saved yet, while the number pad is away.
   final String typed;
+
+  /// Whether it was skipped, and can be done after all.
+  final bool again;
 
   /// Null for someone who only looks, who then can't skip or change either.
   final VoidCallback? onDo;
@@ -52,7 +57,7 @@ class JobState extends StatelessWidget {
         name,
         child: Outcome(
           sign: const DoneSign(),
-          title: resultWords(job, result.data) ?? 'Given',
+          title: resultWords(job, result.data) ?? jobDone(job.id),
           lines: [
             if (weight != null && changes.isEmpty)
               sinceLast(book, session, animal.id, job, result.data[weight] as int),
@@ -62,7 +67,7 @@ class JobState extends StatelessWidget {
         ),
       );
     }
-    if (skip != null) {
+    if (skip != null && !again) {
       return JobLine(
         name,
         child: Outcome(
@@ -76,13 +81,21 @@ class JobState extends StatelessWidget {
     }
     return JobLine(
       name,
-      action: onDo == null ? null : 'Skip',
+      action: onDo == null ? null : (again ? 'Keep' : 'Skip'),
       onAction: onSkip,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (onDo == null)
             Text('Not done', style: Look.plain.copyWith(color: Look.quiet))
+          else if (job is OnceJob)
+            FilledButton(
+              onPressed: onDo,
+              child: Text(
+                '${tagWords(animal)} is ${onceWords(job, session.mark)}',
+                textAlign: TextAlign.center,
+              ),
+            )
           else if (job.confirmed)
             _button(const TickBox(false), 'Give to ${tagWords(animal)}')
           else

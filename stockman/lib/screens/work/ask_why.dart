@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../farm/jobs/dehorn.dart';
 import '../../farm/jobs/job.dart';
+import '../../farm/jobs/once.dart';
 import '../../farm/record.dart';
 import '../look/look.dart';
 import '../look/popup.dart';
@@ -26,8 +28,9 @@ class WhyQuestion {
   const WhyQuestion._(this.title, this.reasons, this.button, {this.line = ''});
 
   WhyQuestion.skip(Job job, String tag)
-    : this._('Why skip the ${_name(job)} for $tag?', const [
-        Reason.needsReview,
+    : this._('Why skip ${job is OnceJob ? '' : 'the '}${_name(job)} for $tag?', [
+        if (job is Dehorn) 'No horns',
+        if (job is OnceJob) 'Later' else Reason.needsReview,
         Reason.absent,
       ], 'Skip ${_name(job)} for $tag');
 
@@ -41,7 +44,12 @@ class WhyQuestion {
 
   /// A job that needed its own confirming, such as a dose, was not done after all. Another value is
   /// taken away.
-  factory WhyQuestion.takeBack(Job job, String tag) => job.confirmed
+  factory WhyQuestion.takeBack(Job job, String tag) => job is OnceJob
+      ? WhyQuestion._('Why is $tag not ${onceWords(job, null)} after all?', const [
+          'Tapped by mistake',
+          'Wrong animal',
+        ], 'Mark $tag as not ${onceWords(job, null)}')
+      : job.confirmed
       ? WhyQuestion._('Why was the ${_name(job)} for $tag not given?', const [
           'Tapped by mistake',
           'Wrong animal',

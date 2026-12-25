@@ -10,6 +10,7 @@ import '../look/save_button.dart';
 import '../words/session_words.dart';
 import 'add_jobs.dart';
 import 'ask_why.dart';
+import 'mark_field.dart';
 import 'record_popup.dart';
 import 'session_files.dart';
 
@@ -27,6 +28,13 @@ Future<void> openSessionMenu(BuildContext context, Session session) async {
             onPressed: () => Navigator.of(sheet).pop(_Picked.addJobs),
             child: const Text('Add jobs'),
           ),
+        if (session.mark case final mark? when mayRecordIn(scope, session)) ...[
+          const SizedBox(height: 8),
+          OutlinedButton(
+            onPressed: () => Navigator.of(sheet).pop(_Picked.changeMark),
+            child: Text('Change the mark ${mark.text}'),
+          ),
+        ],
         const SizedBox(height: 10),
         Text('Export without finishing', style: Look.small),
         const SizedBox(height: 8),
@@ -44,12 +52,13 @@ Future<void> openSessionMenu(BuildContext context, Session session) async {
   );
   if (picked == null || !context.mounted) return;
   if (picked == _Picked.addJobs) return openAddJobs(context, session.id);
+  if (picked == _Picked.changeMark) return openChangeMark(context, session.id);
   final page = Navigator.of(context);
   final gone = await showSheet<bool>(context, title: 'Discard $name?', builder: (_) => _Discard(session.id));
   if (gone == true) page.pop();
 }
 
-enum _Picked { addJobs, discard }
+enum _Picked { addJobs, changeMark, discard }
 
 final _warning = TextButton.styleFrom(foregroundColor: Look.warning);
 

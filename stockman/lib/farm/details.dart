@@ -11,9 +11,10 @@ import 'record.dart';
 /// What an animal is and where it comes from, in the order of its card. Each can be put right later.
 enum Detail { kind, breed, born, mother, father, colour }
 
-/// What can be picked for [Detail.kind]. A calf is a heifer calf or a bull calf.
-const heiferCalf = 'heifer calf', bullCalf = 'bull calf';
-const kindsToPick = ['cow', 'heifer', 'bull', 'steer', heiferCalf, bullCalf];
+/// What can be picked for [Detail.kind]. A calf is a heifer calf, a bull calf, or a steer calf when it
+/// was castrated.
+const heiferCalf = 'heifer calf', bullCalf = 'bull calf', steerCalf = 'steer calf';
+const kindsToPick = ['cow', 'heifer', 'bull', 'steer', heiferCalf, bullCalf, steerCalf];
 
 /// A birth date as far as the farmer knows it: 2021, 2021-09 or 2021-09-03.
 extension type const Born(String text) {
@@ -36,6 +37,7 @@ extension Details on Farm {
     (null || '', _) => null,
     ('calf', NewCalf.female) => heiferCalf,
     ('calf', NewCalf.male) => bullCalf,
+    ('calf', NewCalf.steer) => steerCalf,
     (final kind, _) => kind as String,
   };
 
@@ -89,9 +91,13 @@ extension DetailActions on FarmBook {
   });
 
   List<Change> _kind(Farm farm, String animal, String to) {
-    final sex = const {'cow', 'heifer', heiferCalf}.contains(to) ? NewCalf.female : NewCalf.male;
+    final sex = switch (to) {
+      'cow' || 'heifer' || heiferCalf => NewCalf.female,
+      'steer' || steerCalf => NewCalf.steer,
+      _ => NewCalf.male,
+    };
     return [
-      Change(animal, What.kind, to == heiferCalf || to == bullCalf ? 'calf' : to),
+      Change(animal, What.kind, const {heiferCalf, bullCalf, steerCalf}.contains(to) ? 'calf' : to),
       if (farm.now(animal, What.sex) != sex) Change(animal, What.sex, sex),
     ];
   }

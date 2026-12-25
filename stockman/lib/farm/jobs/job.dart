@@ -1,3 +1,4 @@
+import '../farm.dart';
 import '../record.dart';
 
 /// Something that is done to an animal at the crush. Each job is one file in this folder.
@@ -19,8 +20,9 @@ abstract class Job {
   /// Needs its own confirming step after the others, because it can't be undone.
   bool get confirmed => false;
 
-  /// Whether it is done for this kind of animal, such as cow. For the others it is never to do.
-  bool isFor(String kind) => true;
+  /// Whether it can be done to this animal as it is now. A bull has no pregnancy check, and an animal is
+  /// branded once. For the others it is never to do.
+  bool isFor(Farm farm, String animal) => true;
 
   /// The parts that are asked after what was picked so far. A due month only belongs to a pregnant cow.
   Iterable<Part> asked(Data data) =>
@@ -30,7 +32,7 @@ abstract class Job {
   bool isComplete(Data data) => asked(data).every((part) => part.optional || data[part.name] != null);
 
   /// What is different on the farm after this was done on that day.
-  List<Change> changes(String animal, Data data, Day on) => const [];
+  List<Change> changes(Farm farm, String animal, Data data, Day on) => const [];
 
   /// Reads what an older version of this job saved as if it was saved today.
   Data read(int version, Data data) => data;
@@ -76,4 +78,7 @@ enum Asks {
 
   /// The bottle that was picked for the session, with its dose.
   bottle,
+
+  /// The mark of the farm that was typed for the session.
+  mark,
 }

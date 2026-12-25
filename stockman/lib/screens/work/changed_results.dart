@@ -1,6 +1,7 @@
 import '../../farm/farm.dart';
 import '../../farm/jobs/all_jobs.dart';
 import '../../farm/jobs/job.dart';
+import '../../farm/jobs/once.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
 import '../words/job_words.dart';
@@ -22,6 +23,7 @@ class ChangedResult {
 
   /// For the line of the animal itself: Was 448 kg, or Tick removed.
   String get was => switch (from) {
+    _ when job is OnceJob && to == null => 'Not ${onceWords(job, null)}',
     null => 'Tick removed',
     final from when to == null => '$from removed',
     final from => 'Was $from',
@@ -31,6 +33,7 @@ class ChangedResult {
   String get words {
     final name = job.unit == null ? '${jobResult(job.id)}: ' : '';
     return switch (from) {
+      _ when job is OnceJob && to == null => 'Not ${onceWords(job, null)}',
       null => '${jobResult(job.id)} not given',
       final from when to == null => '$name$from removed',
       final from => '$name$from to $to',

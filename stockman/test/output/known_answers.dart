@@ -1,12 +1,13 @@
 import 'dart:io';
 
-import 'package:stockman/farm/jobs/all_jobs.dart';
 import 'package:stockman/farm/record.dart';
 import 'package:stockman/farm/session_report.dart';
 import 'package:stockman/output/report_table.dart';
 import 'package:stockman/screens/words/animal_words.dart';
 import 'package:stockman/screens/words/group_words.dart';
 import 'package:stockman/screens/words/job_words.dart';
+
+import '../stand_ins.dart';
 
 /// Reports that were filled in by hand, so a mistake in the farm can't hide a mistake in a file.
 
@@ -68,7 +69,7 @@ final sevenJobs = SessionReport(
   groups: const ['1', 'Speenkalwers'],
   camps: const ['Hill', 'Valley'],
   people: const ['Anna'],
-  jobs: [for (final job in allJobs) ReportJob(job.id, unit: job.unit)],
+  jobs: [for (final job in everydayJobs) ReportJob(job.id, unit: job.unit)],
   bottles: const [
     ReportBottle(product: 'Sample Wormer', batch: 'W1', expires: '2027-08'),
     ReportBottle(product: 'Sample Vaccine', batch: '007', expires: '2027-06'),

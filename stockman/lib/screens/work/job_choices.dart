@@ -57,7 +57,7 @@ class JobChoices extends StatelessWidget {
       decoration: const InputDecoration(isDense: true, hintText: 'Note', counterText: ''),
       onChanged: (note) => _add(part, note.trim().isEmpty ? null : note.trim()),
     ),
-    Asks.weight || Asks.bottle => null,
+    Asks.weight || Asks.bottle || Asks.mark => null,
   };
 
   /// The next nine months, and the one that was picked before.

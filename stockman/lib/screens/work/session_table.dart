@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../farm/cattle.dart';
+import '../../farm/jobs/brand.dart';
 import '../../farm/jobs/job.dart';
 import '../../farm/sessions.dart';
 import '../farm_scope.dart';
@@ -204,7 +205,7 @@ class SessionRow extends StatelessWidget {
             ],
           ),
         ),
-        others: [for (final job in session.jobs) _cell(job, _result(animal, job))],
+        others: [for (final job in session.jobs) _cell(job, _result(context, animal, job))],
       ),
     );
   }
@@ -219,7 +220,7 @@ class SessionRow extends StatelessWidget {
     ),
   );
 
-  Widget _result(Animal animal, Job job) {
+  Widget _result(BuildContext context, Animal animal, Job job) {
     if (session.result(animal.id, job) case final result?) {
       final words = cellWords(job, result.data);
       if (words == null) return const DoneSign();
@@ -231,8 +232,9 @@ class SessionRow extends StatelessWidget {
     }
     if (session.skip(animal.id, job) != null) return const SkippedSign();
     if (!mayRecord || !session.isFor(animal.id, job)) {
+      final mark = job is Brand ? FarmScope.of(context).farm.results(animal.id, job).lastOrNull?.data : null;
       return Text(
-        '–',
+        mark == null || session.isFor(animal.id, job) ? '–' : Mark.fromData(mark).text,
         style: Look.plain.copyWith(color: Look.quiet),
         semanticsLabel: session.isFor(animal.id, job) ? 'Not done' : 'Not for this animal',
       );

@@ -3,6 +3,7 @@ import '../../farm/cattle.dart';
 import '../../farm/farm.dart';
 import '../../farm/groups.dart';
 import '../../farm/jobs/all_jobs.dart';
+import '../../farm/jobs/brand.dart';
 import '../../farm/jobs/job.dart';
 import '../../farm/jobs/dose.dart';
 import '../../farm/list/loads.dart';
@@ -132,21 +133,25 @@ Change? _moveOf(Farm farm, Record record, String animal) => record.changes
 (String, List<String>) _workTold(Farm farm, Result result, Job job) {
   final all = [...result.earlier, result.latest];
   String value(Record record) => [
-    ?resultWords(job, job.read(record.v, record.data)),
+    if (job is Brand) Mark.fromData(record.data).text else ?resultWords(job, job.read(record.v, record.data)),
     if (job is Dose) _bottleWords(job.read(record.v, record.data)),
   ].join(', ');
   final title = switch (job.id) {
     'weigh' => result.takenBack ? 'Weight taken back' : 'Weighed',
     'vaccinate' => result.takenBack ? 'Not vaccinated after all' : 'Vaccinated',
+    'brand' || 'castrate' || 'dehorn' when result.takenBack => 'Not ${onceWords(job, null)} after all',
+    'brand' when result.data[Brand.tattoo] == true => 'Tattooed',
+    'brand' => 'Branded',
+    'castrate' || 'dehorn' => jobDone(job.id),
     'deworm' => result.takenBack ? 'Not dewormed after all' : 'Dewormed',
     final id => result.takenBack ? '${jobResult(id)} taken back' : jobResult(id),
   };
   return (
     title,
     [
-      if (!result.takenBack) value(result.latest),
+      if (!result.takenBack && value(result.latest).isNotEmpty) value(result.latest),
       for (var i = all.length - 1; i > 0; i--)
-        '${all[i - 1].data.isEmpty ? 'Was taken back' : 'Was ${value(all[i - 1])}'}: ${all[i].reason}',
+        '${all[i - 1].data.isEmpty ? 'Was taken back' : 'Was ${value(all[i - 1]).isEmpty ? 'done' : value(all[i - 1])}'}: ${all[i].reason}',
       ?_ignored(farm, result.latest),
     ],
   );

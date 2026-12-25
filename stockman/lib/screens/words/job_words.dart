@@ -1,6 +1,8 @@
+import '../../farm/jobs/brand.dart';
 import '../../farm/jobs/ear_tag.dart';
 import '../../farm/jobs/inspect.dart';
 import '../../farm/jobs/job.dart';
+import '../../farm/jobs/once.dart';
 import '../../farm/jobs/pregnancy.dart';
 import '../../farm/medicine.dart';
 import '../../farm/record.dart';
@@ -13,6 +15,9 @@ String jobTitle(String job) => switch (job) {
   'condition' => 'Condition',
   'pregnancy' => 'Pregnancy',
   'inspect' => 'Inspect',
+  'brand' => 'Brand',
+  'castrate' => 'Castrate',
+  'dehorn' => 'Dehorn',
   'deworm' => 'Deworm',
   'vaccinate' => 'Vaccinate',
   Use.treat => 'Treat',
@@ -29,6 +34,7 @@ String jobResult(String job) => switch (job) {
   'inspect' => 'Inspection',
   'deworm' => 'Dewormer',
   'vaccinate' => 'Vaccine',
+  'brand' || 'castrate' || 'dehorn' => jobTitle(job),
   _ => job,
 };
 
@@ -41,7 +47,19 @@ String jobColumn(String job) => switch (job) {
 };
 
 /// What stands in a file when a job was done and there is no number or text to show.
-String jobDone(String job) => job == 'vaccinate' || job == 'deworm' ? 'Given' : 'Done';
+String jobDone(String job) => switch (job) {
+  'vaccinate' || 'deworm' => 'Given',
+  'castrate' => 'Castrated',
+  'dehorn' => 'Dehorned',
+  _ => 'Done',
+};
+
+/// What a [OnceJob] did, inside a sentence: 0017 is branded KB3.
+String onceWords(Job job, Mark? mark) => switch (job) {
+  Brand() when mark != null => mark.tattoo ? 'tattooed ${mark.text}' : 'branded ${mark.text}',
+  Brand() => 'branded',
+  _ => jobDone(job.id).toLowerCase(),
+};
 
 /// What was recorded, such as 348.5 kg. Null when there is no more to say than that it was done.
 String? resultWords(Job job, Data data) => switch (resultShort(job, data)) {
@@ -56,9 +74,20 @@ String? resultShort(Job job, Data data) => switch (job.result(data)) {
   _ => null,
 };
 
+/// What an animal had done to it before this session: Has KB3, or Dehorned already. Null when it had not, or
+/// when it can be done again.
+String? doneBefore(Job job, Data? data) => switch (job) {
+  OnceJob() when data == null => null,
+  Brand() => 'Has ${Mark.fromData(data!).text}',
+  OnceJob() => '${jobDone(job.id)} already',
+  _ => null,
+};
+
 /// Everything that was picked for a job, such as "Pregnant, due Jun 2027" or "Check again, hoof, limps".
 String pickedWords(String job, Data picked) => [
-  choiceWords(job, picked['state'] ?? ''),
+  ?picked[Brand.mark] as String?,
+  if (picked[Brand.tattoo] == true) 'tattoo',
+  if (picked['state'] case final state?) choiceWords(job, state),
   if (picked[Pregnancy.due] case final String month) 'due ${monthWords(month)}',
   if (picked[Inspect.part] case final String part) choiceWords(job, part).toLowerCase(),
   ?picked[Inspect.note],
@@ -84,6 +113,8 @@ String choiceWords(String job, Object choice) => switch (choice) {
 /// What was recorded, inside a sentence that doesn't name the job, such as "312 kg", "condition 2" or
 /// "pregnant, due Jun 2027".
 String resultInside(Job job, Data data) => switch ((job.id, resultWords(job, data))) {
+  ('castrate' || 'dehorn', _) => jobDone(job.id).toLowerCase(),
+  ('brand', _) => onceWords(job, Mark.fromData(data)),
   (_, null) => '${jobInside(job.id)} given',
   ('ear-tag' || 'condition' || 'inspect', final words?) => '${jobInside(job.id)} ${_small(words)}',
   ('pregnancy', final words?) => data['state'] == Pregnancy.unsure ? 'pregnancy unsure' : _small(words),
@@ -94,7 +125,8 @@ String resultInside(Job job, Data data) => switch ((job.id, resultWords(job, dat
 String _small(String words) => words.startsWith('OK') ? words : words[0].toLowerCase() + words.substring(1);
 
 /// The shortest words for the table of a session, and whether they ask to look again.
-(String, bool)? cellWords(Job job, Data data) => switch (data['state']) {
+(String, bool)? cellWords(Job job, Data data) => switch (data['state'] ?? data[Brand.mark]) {
+  final String mark when job is Brand => (mark, false),
   CheckEarTag.damaged || CheckEarTag.missing => (choiceWords(job.id, data['state']!), true),
   Pregnancy.pregnant => ('Yes', false),
   Pregnancy.notPregnant => ('No', false),
@@ -109,6 +141,9 @@ String _small(String words) => words.startsWith('OK') ? words : words[0].toLower
 /// What a job is called inside a sentence, such as "Skip pregnancy check for 0017".
 String jobInside(String job) => switch (job) {
   'pregnancy' => 'pregnancy check',
+  'brand' => 'branding',
+  'castrate' => 'castrating',
+  'dehorn' => 'dehorning',
   _ => jobResult(job).toLowerCase(),
 };
 

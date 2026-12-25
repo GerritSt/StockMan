@@ -9,12 +9,16 @@ import 'package:stockman/farm/details.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
 import 'package:stockman/farm/in_and_out.dart';
+import 'package:stockman/farm/jobs/brand.dart';
+import 'package:stockman/farm/jobs/castrate.dart';
 import 'package:stockman/farm/jobs/condition.dart';
+import 'package:stockman/farm/jobs/dehorn.dart';
 import 'package:stockman/farm/jobs/deworm.dart';
 import 'package:stockman/farm/jobs/dose.dart';
 import 'package:stockman/farm/jobs/ear_tag.dart';
 import 'package:stockman/farm/jobs/inspect.dart';
 import 'package:stockman/farm/jobs/job.dart';
+import 'package:stockman/farm/jobs/once.dart';
 import 'package:stockman/farm/jobs/pregnancy.dart';
 import 'package:stockman/farm/jobs/vaccinate.dart';
 import 'package:stockman/farm/jobs/weigh.dart';
@@ -152,6 +156,12 @@ void main() {
     expect(farm.latest(farm.movedFrom(moved)!.first).reason, wrongAnimal);
     expect(tagged('18').noSlaughterUntil, const Day('2027-01-11'), reason: 'taken back, and put back');
     expect(farm.vetVisits.single.cattle, 1);
+    final bull = tagged('204'), session = farm.sessions.single;
+    expect(
+      (bull.kind, farm.lastMark!.text, '${session.result(bull.id, const Brand())!.data}'),
+      ('steer', 'KB3', '{mark: KB3}'),
+    );
+    expect(session.left(const Castrate()), 0);
     expect(farm.records.map((record) => record.kind).toSet(), containsAll(_newInVersion3));
   });
 
@@ -185,8 +195,11 @@ const _newInVersion2 = {
   'bought', 'born', 'dipped', 'counted',
 };
 
-/// Version 3 brought the vet's visit, and what puts an animal and its history right.
-const _newInVersion3 = {'vet-visited', 'vet-report-added', 'details-fixed', 'products-kept'};
+/// Version 3 brought the vet's visit, what puts an animal and its history right, and the jobs that are done once.
+const _newInVersion3 = {
+  'vet-visited', 'vet-report-added', 'details-fixed', 'products-kept', 'mark-changed', 'brand', 'castrate', //
+  'dehorn',
+};
 
 /// A small farm where everything was put right at least once.
 Future<void> _putRightOnce(MemoryStore store) async {
@@ -213,6 +226,17 @@ Future<void> _putRightOnce(MemoryStore store) async {
     report: VetReport.later,
   );
   await book.addReport(visit.id, null);
+
+  final session = await book.startSession(
+    groups: [book.farm.groups.last.id],
+    jobs: const [Brand(), Castrate(), Dehorn()],
+    mark: Mark.typed('KB8', tattoo: true),
+  );
+  await book.changeMark(session, Mark.typed('KB3', tattoo: false)!);
+  final bull = idOf('204');
+  await book.record(session, bull, const Brand(), book.farm.session(session)!.mark!.toData());
+  await book.record(session, bull, const Castrate(), OnceJob.done);
+  await book.record(session, bull, const Dehorn(), OnceJob.done);
 }
 
 /// A small farm where every action of the other jobs was done at least once.

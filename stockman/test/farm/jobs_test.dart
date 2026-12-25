@@ -4,7 +4,6 @@ import 'package:stockman/farm/checks.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
 import 'package:stockman/farm/in_and_out.dart';
-import 'package:stockman/farm/jobs/all_jobs.dart';
 import 'package:stockman/farm/jobs/condition.dart';
 import 'package:stockman/farm/jobs/deworm.dart';
 import 'package:stockman/farm/jobs/dose.dart';
@@ -46,7 +45,7 @@ void main() {
     vaccine = await bottle('vaccinate', 'Vaccine', 21);
     id = await book.startSession(
       groups: [for (final group in book.farm.groups) group.id],
-      jobs: allJobs,
+      jobs: everydayJobs,
       bottles: {'deworm': wormer, 'vaccinate': vaccine},
     );
   });
@@ -102,7 +101,7 @@ void main() {
     await book.finishSession(id, reason: 'Animal absent');
     final report = SessionReport.of(book.farm, id);
     final bull = report.rows.singleWhere((row) => row.tag == '204');
-    expect(bull.results[allJobs.indexOf(pregnancy)].outcome, Outcome.notAsked);
+    expect(bull.results[everydayJobs.indexOf(pregnancy)].outcome, Outcome.notAsked);
     expect(session().skip(idOf('204'), pregnancy), isNull);
   });
 

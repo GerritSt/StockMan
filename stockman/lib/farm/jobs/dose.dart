@@ -1,3 +1,4 @@
+import '../farm.dart';
 import '../medicine.dart';
 import '../record.dart';
 import 'job.dart';
@@ -24,10 +25,11 @@ abstract class Dose extends Job {
   bool get confirmed => true;
 
   @override
-  List<Change> changes(String animal, Data data, Day on) => switch (bottleOf(data).label.noSlaughter) {
-    0 => const [],
-    final days => [Change(animal, What.noSlaughterUntil, on.plus(days).text)],
-  };
+  List<Change> changes(Farm farm, String animal, Data data, Day on) =>
+      switch (bottleOf(data).label.noSlaughter) {
+        0 => const [],
+        final days => [Change(animal, What.noSlaughterUntil, on.plus(days).text)],
+      };
 
   @override
   Object? result(Data data) => null;

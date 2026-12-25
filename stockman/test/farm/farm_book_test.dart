@@ -9,6 +9,7 @@ import 'package:stockman/farm/farm.dart';
 import 'package:stockman/farm/farm_book.dart';
 import 'package:stockman/farm/groups.dart';
 import 'package:stockman/farm/in_and_out.dart';
+import 'package:stockman/farm/jobs/brand.dart';
 import 'package:stockman/farm/jobs/condition.dart';
 import 'package:stockman/farm/jobs/dose.dart';
 import 'package:stockman/farm/jobs/vaccinate.dart';
@@ -123,6 +124,10 @@ final everyAction = <String, (Act, Future<void> Function(FarmBook book, Prepared
   'change the bottle': (
     Act.recordWork,
     (book, on) => book.changeBottle(on.session, const Vaccinate(), on.bottle),
+  ),
+  'change the mark': (
+    Act.recordWork,
+    (book, on) => book.changeMark(on.session, Mark.typed('KB3', tattoo: false)!),
   ),
   'add to a session': (Act.recordWork, (book, on) => book.addToSession(on.session, on.unsorted)),
   'record a weight': (

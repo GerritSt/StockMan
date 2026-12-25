@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../farm/cattle.dart';
 import '../../farm/checks.dart';
 import '../../farm/farm_book.dart';
+import '../../farm/jobs/brand.dart';
 import '../../farm/jobs/job.dart';
+import '../../farm/jobs/once.dart';
 import '../../farm/problems.dart';
 import '../../farm/record.dart';
 import '../../farm/sessions.dart';
@@ -73,6 +77,9 @@ class _RecordPopupState extends State<_RecordPopup> {
   /// Whether a sheet or card over this popup is open.
   bool _elsewhere = false, _opened = false;
 
+  /// Something was saved with one tap. The next tap would land on the job below it.
+  bool _rests = false;
+
   /// Keeps the session on this phone while something is half done here.
   late final _phone = GivesUp(_book);
 
@@ -108,6 +115,7 @@ class _RecordPopupState extends State<_RecordPopup> {
         !_entered.isEmpty ||
         _asking != null ||
         _saved != null ||
+        _rests ||
         _elsewhere,
   );
 
@@ -179,6 +187,31 @@ class _RecordPopupState extends State<_RecordPopup> {
     _entered.forget(job);
     if (_changing == job) _changing = null;
     if (job == _entered.weightJob) _pad = false;
+  }
+
+  /// Saves something like branding at once, because its button names the job and the tag.
+  Future<void> _doOnce(OnceJob job) async {
+    if (_rests) return;
+    setState(() {
+      _rests = true;
+      _problem = null;
+    });
+    _keepSession();
+    try {
+      await _book.record(widget.sessionId, widget.animalId, job, switch (job) {
+        Brand() => _session.mark!.toData(),
+        _ => OnceJob.done,
+      });
+      if (_changing == job) _changing = null;
+    } on FarmProblem catch (problem) {
+      _problem = problemWords(problem);
+    }
+    if (mounted) setState(() {});
+    await Future<void>.delayed(quickTapRest);
+    if (!mounted) return;
+    setState(() => _rests = false);
+    _keepSession();
+    if (_problem == null) _closeWhenDone();
   }
 
   Future<void> _give(Job job) async {
@@ -290,7 +323,7 @@ class _RecordPopupState extends State<_RecordPopup> {
 
   @override
   Widget build(BuildContext context) {
-    final asking = _asking, resting = _saved != null || (asking?.saved ?? false);
+    final asking = _asking, resting = _saved != null || _rests || (asking?.saved ?? false);
     final weighing = _weighing;
     return PopScope(
       canPop: _entered.isEmpty && !resting,
@@ -321,8 +354,17 @@ class _RecordPopupState extends State<_RecordPopup> {
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    // With the number pad it stands beside the weight.
+                    if (_problem case final problem? when weighing == null)
+                      Padding(padding: const EdgeInsets.fromLTRB(12, 8, 12, 8), child: WarningLine(problem)),
                     for (final job in _session.jobsOf(widget.animalId))
                       job == weighing ? _typing(job) : (_isOpen(job) ? _choices(job) : _state(job)),
+                    for (final job in _session.jobs)
+                      if (_doneBefore(job) case final words?)
+                        JobLine(
+                          jobResult(job.id),
+                          child: Text(words, style: Look.plain.copyWith(color: Look.quiet)),
+                        ),
                     if (_mayRecord) _somethingElseButton(),
                     const SizedBox(height: 4),
                   ],
@@ -344,10 +386,24 @@ class _RecordPopupState extends State<_RecordPopup> {
     _animal,
     job,
     typed: job == _entered.weightJob ? _entered.typed.value : '',
-    onDo: _mayRecord ? () => job.confirmed ? _give(job) : _change(job) : null,
-    onSkip: () => _skip(job),
-    onChange: () => job.confirmed ? _takeBack(job) : _change(job),
+    again: job is OnceJob && _changing == job,
+    onDo: _mayRecord ? () => _do(job) : null,
+    onSkip: () => _changing == job ? setState(() => _changing = null) : _skip(job),
+    onChange: () => job.confirmed || job is OnceJob ? _takeBack(job) : _change(job),
   );
+
+  /// Says why something like branding is not asked for this animal.
+  String? _doneBefore(Job job) => _session.isFor(widget.animalId, job)
+      ? null
+      : doneBefore(job, _book.farm.results(widget.animalId, job).lastOrNull?.data);
+
+  void _do(Job job) {
+    if (job.confirmed) return unawaited(_give(job));
+    if (job is! OnceJob) return _change(job);
+    // One that was skipped shows its button again first.
+    final skipped = _session.skip(widget.animalId, job) != null;
+    skipped && _changing != job ? setState(() => _changing = job) : unawaited(_doOnce(job));
+  }
 
   Widget _choices(Job job) {
     final changing = _changing == job;
