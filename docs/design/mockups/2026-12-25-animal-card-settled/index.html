@@ -46,9 +46,9 @@ small.warn,.warn{color:var(--warn)!important}
 .pop .in{padding-bottom:0}.grid .cor{background:var(--tint);border-color:var(--main)}
 #settled{flex:1;font-size:18px;padding-left:6px}
 .sech{display:flex;align-items:center;justify-content:space-between;padding:12px 10px 6px 14px;font-size:17px;border-bottom:1px solid var(--rule)}.ed+.sech,.ln+.sech{margin-top:10px}
-.fixb{display:flex;align-items:center;gap:7px;min-height:46px;padding:0 14px;border:1px solid var(--main);border-radius:12px;color:var(--main);font-weight:500;font-size:16px;background:#fff}.fixb[aria-pressed=true]{background:var(--main);color:#fff}
-.nudge{animation:nudge .5s}@keyframes nudge{30%{transform:scale(1.07);background:var(--pick)}60%{transform:none}}
-.act2{min-height:44px;min-width:76px;padding:0 12px;border:1px solid var(--edge);border-radius:10px;font-weight:500;color:var(--main);background:#fff;font-size:15.5px;animation:fade .2s}.held{background:var(--pick)}.nk{color:var(--quiet);font-weight:400!important}
+.fixb{display:flex;align-items:center;gap:6px;min-height:48px;padding:0 6px;color:var(--main);font-weight:500;font-size:16px;text-decoration:underline;text-underline-offset:3px}.fixb[aria-pressed=true]{background:none;color:var(--main);font-weight:700}
+.nudge{animation:nudge .5s}@keyframes nudge{30%{transform:scale(1.07);background:var(--pick)}60%{transform:none;background:none}}
+.act2{min-height:48px;min-width:64px;margin:-7px -8px -7px 0;padding:0 8px;text-align:right;font-weight:500;color:var(--main);font-size:16px;text-decoration:underline;text-underline-offset:3px;animation:fade .2s}.held{background:var(--pick)}.nk{color:var(--quiet);font-weight:400!important}
 @media(max-width:340px){.face{width:44px;height:44px}.top{gap:8px;padding-left:10px}}
 .sec{padding:14px 14px 6px;font-weight:700}
 .ln{display:grid;grid-template-columns:92px 1fr auto;gap:6px;align-items:center;width:100%;min-height:52px;padding:7px 14px;border-bottom:1px solid var(--rule);text-align:left}.ln>span:first-child{color:var(--quiet)}.ln b{font-weight:500;display:block}.ln small{color:var(--quiet);font-size:14.5px;display:block}

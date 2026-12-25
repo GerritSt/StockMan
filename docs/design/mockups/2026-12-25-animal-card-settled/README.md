@@ -36,6 +36,10 @@ Asked "should the app offer to move it to the right one?", Gerrit said on 25 Dec
 
 Moving is one save. So the date never stands on both animals or on neither. The dose stays as it was given. The app doesn't work out another one.
 
+## The small buttons
+
+Drawn first as buttons with a border. Gerrit on 25 December 2026: "Nearly. Maybe keep it that simple minimal button you showed earlier". So **Fix details**, **Fix history**, **Add**, **Change**, **Close**, **Wrong** and **Done** are plain underlined words, without a border or a fill, as in version 1 of round 20. The place to tap stays 48 high. Only the button that saves is a full button.
+
 ## Rules
 
 - A farmer and a foreman may do all of this. A worker only takes back or moves their own entry of that day, and sees no Fix details.
