@@ -8,7 +8,7 @@ updated: 2026-12-25
 
 # The simple features still missing
 
-**Gerrit asked for this on 25 December 2026:** "we can also bring in simple things such weaning, branding, fixing details, account page etc. Identify these simple things that still needs designing and tasks... We can continue with improvements until 2 Jan". So weaning and branding move from after launch into the field MVP. The list, the order and the plans below are **proposed**. Nothing here is drawn or built yet.
+**Gerrit asked for this on 25 December 2026:** "we can also bring in simple things such weaning, branding, fixing details, account page etc. Identify these simple things that still needs designing and tasks... We can continue with improvements until 2 Jan". So weaning and branding move from after launch into the field MVP. Gerrit agreed the same day: "Yes I agree with the plan". The eight without a design are being built. Round A is drawn and [waits for his picks](../../../design/mockups/2026-12-25-fix-an-animal/README.md).
 
 ## What "until 2 January" means
 

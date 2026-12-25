@@ -8,7 +8,7 @@ created: 2026-12-25
 from: Gerrit asked on 25 December 2026 for "fixing details"
 ---
 
-**Waits for Gerrit's pick** in design round A. The plan stands in [the simple features](../docs/plans/stages/2-field-mvp/simple-features.md#fix-an-animals-details). Don't build it before.
+**Waits for Gerrit's pick** in [design round 20](../docs/design/mockups/2026-12-25-fix-an-animal/README.md). The plan stands in [the simple features](../docs/plans/stages/2-field-mvp/simple-features.md#fix-an-animals-details). Don't build it before.
 
 **Build.** From the card of an animal: change its kind, male or female, breed, birth date, mother, father and tag colour. Old and new stand beside each other before saving. One record, `details-fixed`, with every change in it. The history says "Breed was Angus, now Bonsmara".
 

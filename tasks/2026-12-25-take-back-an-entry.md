@@ -8,7 +8,7 @@ created: 2026-12-25
 from: Gerrit asked on 25 December 2026 to bring in the simple things that are still missing
 ---
 
-**Waits for Gerrit's pick** in design round A. The plan stands in [the simple features](../docs/plans/stages/2-field-mvp/simple-features.md#take-back-an-earlier-entry). Don't build it before.
+**Waits for Gerrit's pick** in [design round 20](../docs/design/mockups/2026-12-25-fix-an-animal/README.md). The plan stands in [the simple features](../docs/plans/stages/2-field-mvp/simple-features.md#take-back-an-earlier-entry). Don't build it before.
 
 **Build.** A tap on a line in the history shows what was recorded, by whom and when, with **This is wrong**, a reason, and a last look. `farm/undo.dart` already has the rule and refuses when something later builds on it. It gets a reason, and who may do it later than right after saving.
 
