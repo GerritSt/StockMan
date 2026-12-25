@@ -8,7 +8,7 @@ updated: 2026-12-25
 
 The computer test of the version with all seventeen jobs found no failed check, but these three small faults. Two are in [its report](https://github.com/GerritSt/StockMan/blob/development/docs/releases/v1.0.0-mvp.3.md), and the first came up when StockMan Try was walked through on a simulated phone.
 
-**These repairs are on their own branch, `fix/popup-stays-put`.** They are not in the tested copy, and go into Ignus's version only on Gerrit's yes.
+**Gerrit chose to bring them in on 25 December 2026.** They are in the test copy `v1.0.0-mvp.4`.
 
 ## What was repaired
 
