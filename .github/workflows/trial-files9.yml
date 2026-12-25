@@ -1,4 +1,4 @@
-name: Trial of the real mvp.8 file
+name: Trial of the real mvp.9 file
 on:
   push:
     branches: ['fix/tester-files-trial']
@@ -14,10 +14,10 @@ jobs:
         env: {GH_TOKEN: '${{ github.token }}', R: '${{ github.repository }}'}
         run: |
           for i in $(seq 80); do
-            new=$(gh api "repos/$R/actions/workflows/tester-files.yml/runs?branch=test/v1.0.0-mvp.8&per_page=1" --jq '.workflow_runs[0]|select(.conclusion=="success").id'); [ -n "$new" ] && break; sleep 20
+            new=$(gh api "repos/$R/actions/workflows/tester-files.yml/runs?branch=test/v1.0.0-mvp.9&per_page=1" --jq '.workflow_runs[0]|select(.conclusion=="success").id'); [ -n "$new" ] && break; sleep 20
           done
           mkdir -p "$RUNNER_TEMP/f/old" "$RUNNER_TEMP/f/new"
-          gh run download 51756025044 -R "$R" -n StockMan-Demo -D "$RUNNER_TEMP/f/old"
+          gh run download 51834506822 -R "$R" -n StockMan-Demo -D "$RUNNER_TEMP/f/old"
           gh run download "$new" -R "$R" -n StockMan-Demo -D "$RUNNER_TEMP/f/new"
           ls -la "$RUNNER_TEMP"/f/*
       - name: Install, update and open
@@ -39,11 +39,11 @@ jobs:
           # What stands on the screen, without any web address.
           words() { adb shell uiautomator dump /sdcard/w.xml > /dev/null 2>&1; adb shell cat /sdcard/w.xml | grep -oE '(text|content-desc)="[^"]+"' | sed -E 's/https?:[^" ]+//g; s/[a-z0-9]{15,}\.supabase\.co/(the project)/g' | sort -u | head -${1:-40}; }
           press() { adb shell uiautomator dump /sdcard/w.xml > /dev/null 2>&1; b=$(adb shell cat /sdcard/w.xml | tr '>' '\n' | grep -F "$1" | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | tail -1 | grep -oE '[0-9]+' | tr '\n' ' '); set -- $b; [ $# = 4 ] && adb shell input tap $((($1+$3)/2)) $((($2+$4)/2)) || echo "not found"; }
-          echo "=== mvp.7"; adb install "$RUNNER_TEMP"/f/old/*.apk
+          echo "=== mvp.8"; adb install "$RUNNER_TEMP"/f/old/*.apk
           adb shell am start -W -n $page | grep Status; sleep 15; words
           adb root > /dev/null; sleep 4; adb wait-for-device
           adb shell "mkdir -p /data/data/$app/files/stockman; echo kept > /data/data/$app/files/stockman/marker"
-          echo "=== update to mvp.8"; adb install -r "$RUNNER_TEMP"/f/new/*.apk
+          echo "=== update to mvp.9"; adb install -r "$RUNNER_TEMP"/f/new/*.apk
           adb shell cat /data/data/$app/files/stockman/marker; adb shell dumpsys package $app | grep versionCode
           adb shell am start -W -n $page | grep Status; sleep 15; words
           echo "=== Continue with Google"; press 'Continue with Google'; sleep 25
