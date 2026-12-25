@@ -10,4 +10,4 @@ http.createServer((q,r)=>{const u=new URL(q.url,'http://x');const j=o=>{r.setHea
  r.writeHead(404);r.end()}).listen(9001);
 // hosted-like front: /auth/v1 -> gotrue; port 9002 real google, 9003 google played by the stand-in
 for(const [port,sw] of [[9003,true]])http.createServer((q,r)=>{console.log(q.method,q.url);let p=q.url.replace('/auth/v1','');if(sw)p=p.replace('provider=google','provider=keycloak');
- const o=http.request({port:9999,host:'127.0.0.1',path:p,method:q.method,headers:q.headers},a=>{r.writeHead(a.statusCode,a.headers);a.pipe(r)});q.pipe(o)}).listen(port);
+ const o=http.request({port:9999,host:'127.0.0.1',path:p,method:q.method,headers:q.headers},a=>{r.writeHead(a.statusCode,a.headers);a.pipe(r)});o.on('error',e=>{console.log(e.message);r.writeHead(503);r.end()});q.pipe(o)}).listen(port);
