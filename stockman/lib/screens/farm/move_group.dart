@@ -16,9 +16,11 @@ import '../words/question_words.dart';
 import 'new_group.dart';
 import 'pick_camp.dart';
 import 'pick_cattle.dart';
+import 'pick_groups.dart';
 
-/// Moves a whole group to another camp. A few of its cattle can stay behind in another group.
-Future<void> openMoveGroup(BuildContext context, String groupId) {
+/// Moves a whole group to another camp. A few of its cattle can stay behind in another group. Without a
+/// [groupId] the page asks which group.
+Future<void> openMoveGroup(BuildContext context, [String? groupId]) {
   // A message from the page before would cover the button.
   ScaffoldMessenger.of(context).clearSnackBars();
   return Navigator.of(context).push(MaterialPageRoute(builder: (_) => _MoveGroup(groupId)));
@@ -36,14 +38,14 @@ enum _When { today, yesterday, earlier }
 class _MoveGroup extends StatefulWidget {
   const _MoveGroup(this.group);
 
-  final String group;
+  final String? group;
 
   @override
   State<_MoveGroup> createState() => _MoveGroupState();
 }
 
 class _MoveGroupState extends State<_MoveGroup> {
-  late String _group = widget.group;
+  late String? _group = widget.group;
   final _camp = PickedCamp();
 
   /// The cattle that were ticked to stay behind, and the group they go to. Null stands for a new group.
@@ -165,7 +167,7 @@ class _MoveGroupState extends State<_MoveGroup> {
 
   @override
   Widget build(BuildContext context) {
-    final farm = _farm, group = farm.group(_group);
+    final farm = _farm, group = _group == null ? null : farm.group(_group!);
     return Scaffold(
       appBar: const FarmHeader('Move a group'),
       body: SafeArea(
@@ -208,13 +210,7 @@ class _MoveGroupState extends State<_MoveGroup> {
     crossAxisAlignment: CrossAxisAlignment.start,
     spacing: 6,
     children: [
-      Choices(
-        {for (final one in farm.groups) one.id: groupTitle(one.name)},
-        small: {for (final one in farm.groups) one.id: campOrNone(farm, one)},
-        inRow: 3,
-        picked: _group,
-        onPicked: _pickGroup,
-      ),
+      PickGroups.one(picked: _group, onPicked: _pickGroup),
       if (group != null) Text(_standing(farm, group), style: Look.small),
     ],
   );
@@ -271,9 +267,6 @@ class _MoveGroupState extends State<_MoveGroup> {
     onPicked: _pickWhen,
   );
 }
-
-/// The camp of a group, or No camp.
-String campOrNone(Farm farm, Group group) => group.camp == null ? 'No camp' : campNow(farm, group);
 
 /// One part of the page: what it is about at the left, and the choice at the right.
 class _Part extends StatelessWidget {

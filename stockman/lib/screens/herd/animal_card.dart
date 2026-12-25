@@ -34,19 +34,18 @@ import 'pick_breed.dart';
 
 export 'card_notices.dart' show animalNotices;
 
-/// One animal with its history, as a popup over the page. With a [job] it opens with that form.
-Future<void> openAnimal(BuildContext context, String animalId, {AnimalJob? job}) {
+/// One animal with its history, as a popup over the page.
+Future<void> openAnimal(BuildContext context, String animalId) {
   final seen = FarmScope.of(context).seen;
   seen.value = {...seen.value, animalId};
   final overPopup = ModalRoute.of(context) is PopupRoute;
-  return showPopupWithPad(context, builder: (_) => _AnimalCard(animalId, job, inSession: overPopup));
+  return showPopupWithPad(context, builder: (_) => _AnimalCard(animalId, inSession: overPopup));
 }
 
 class _AnimalCard extends StatefulWidget {
-  const _AnimalCard(this.animalId, this.job, {required this.inSession});
+  const _AnimalCard(this.animalId, {required this.inSession});
 
   final String animalId;
-  final AnimalJob? job;
 
   /// Opened over the popup that weighs or vaccinates. That popup would cover an Undo at the bottom of the
   /// page, so the card then stays open after saving, with Undo at its top.
@@ -58,7 +57,7 @@ class _AnimalCard extends StatefulWidget {
 
 class _AnimalCardState extends State<_AnimalCard> {
   /// The job whose form is open. Null shows the card itself.
-  late AnimalJob? _job = widget.job;
+  AnimalJob? _job;
   String? _problem;
 
   /// What was just saved while the card stays open.

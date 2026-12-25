@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stockman/farm/farm.dart';
 import 'package:stockman/farm/groups.dart';
@@ -125,7 +126,17 @@ void main() {
     }
     expect(find.text('Where is Group 2?'), findsOneWidget);
     // Each moved it from the camp where they last knew it, not from the camp of the other.
+    await tester.scrollUntilVisible(
+      find.text('All earlier work'),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.textContaining('from Valley'), findsNWidgets(2));
+    await tester.scrollUntilVisible(
+      find.text('Where is Group 2?'),
+      -100,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tapOn(tester, 'Where is Group 2?');
     await tapOn(tester, 'Ridge');
     await tapOn(tester, 'Save the answer');

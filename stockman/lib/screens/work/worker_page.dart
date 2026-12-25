@@ -15,6 +15,7 @@ import 'new_session.dart';
 import 'others_at_work.dart';
 import 'session_page.dart';
 import 'work_done_row.dart';
+import 'work_tiles.dart';
 
 /// The Work page of a worker: the open session, finding an animal, and what they did today.
 class WorkerPage extends StatelessWidget {
@@ -55,6 +56,7 @@ class WorkerPage extends StatelessWidget {
               ],
             ),
           ),
+          const WorkTiles(),
           const PartHeading('My work today'),
           if (mine.isEmpty)
             Padding(

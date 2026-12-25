@@ -8,6 +8,7 @@ import '../farm_scope.dart';
 import '../look/day_row.dart';
 import '../words/count_words.dart';
 import '../words/day_words.dart';
+import '../words/event_words.dart';
 import '../words/group_words.dart';
 import '../words/question_words.dart';
 import '../words/session_words.dart';
@@ -51,7 +52,7 @@ class GroupHistory extends StatelessWidget {
     Record? before;
     var together = 0;
     for (final record in farm.records) {
-      if (farm.wasDiscarded(record)) continue;
+      if (farm.wasDiscarded(record) || farm.wasTakenBack(record)) continue;
       final came = _cameIn(farm, record);
       if (came > 0) {
         final goesOn = before != null && before.person == record.person && before.on == record.on;
@@ -120,6 +121,9 @@ class GroupHistory extends StatelessWidget {
           cattleWords(session.animals.length),
         );
       default:
+        if (eventWords(farm, record, today: today) case (final title, final lines)) {
+          return _Line(record.on, title, [...lines, ?whoWords(farm, record, today: today)], null);
+        }
         return line('Update the app to see this');
     }
   }

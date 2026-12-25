@@ -48,7 +48,7 @@ A very small phone with large letters:
 
 ## How it was tested
 
-All 849 tests of the app pass, and one is skipped because it needs the real online service. Of these, 46 are for the card and its jobs:
+All 876 tests of the app pass, and one is skipped because it needs the real online service. Of these, 46 are for the card and its jobs:
 
 - Every job is saved and undone. The treatment of 0017 does not touch 17.
 - A full phone: nothing is saved, what was typed stays, and a second try works.
