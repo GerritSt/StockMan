@@ -1,2 +1,3 @@
 GET /auth/v1/settings
 GET /auth/v1/settings
+GET /auth/v1/authorize?provider=google&redirect_to=com.svd.stockman.demo%3A%2F%2Fsigned-in&prompt=select_account&flow_type=pkce&code_challenge=qBk35U0JV98JO7xDGIysZnhkmTiIbCboq812D_DDM94&code_challenge_method=s256

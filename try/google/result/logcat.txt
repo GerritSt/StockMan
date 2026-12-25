@@ -1,150 +1,150 @@
-12-25 05:57:02.014  9144  9144 W d.stockman.demo: Known variants: atom, sandybridge, silvermont, kabylake, default
-12-25 05:57:02.150  9144  9144 D nativeloader: Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.extensions.jar. target_sdk_version=35, uses_libraries=ALL, library_path=/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/lib/x86_64:/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.svd.stockman.demo
-12-25 05:57:02.162  9144  9144 D nativeloader: Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.sidecar.jar. target_sdk_version=35, uses_libraries=ALL, library_path=/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/lib/x86_64:/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.svd.stockman.demo
-12-25 05:57:02.163  9144  9144 W ziparchive: Unable to open '/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.dm': No such file or directory
-12-25 05:57:02.163  9144  9144 W ziparchive: Unable to open '/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.dm': No such file or directory
-12-25 05:57:02.477  9144  9144 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/lib/x86_64:/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.svd.stockman.demo
-12-25 05:57:02.496  9144  9144 V GraphicsEnvironment: ANGLE Developer option for 'com.svd.stockman.demo' set to: 'default'
-12-25 05:57:02.496  9144  9144 V GraphicsEnvironment: ANGLE GameManagerService for com.svd.stockman.demo: false
-12-25 05:57:03.760  9144  9165 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/kernel_blob.bin
-12-25 05:57:03.761  9144  9165 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/vm_snapshot_data
-12-25 05:57:03.991  9144  9165 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/isolate_snapshot_data
-12-25 05:57:04.001  9144  9144 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getTouchX()F (blocked, linking, denied)
-12-25 05:57:04.001  9144  9144 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getTouchY()F (blocked, linking, denied)
-12-25 05:57:04.001  9144  9144 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getProgress()F (blocked, linking, denied)
-12-25 05:57:04.001  9144  9144 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getSwipeEdge()I (blocked, linking, denied)
-12-25 05:57:04.001  9144  9144 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getProgress()F (blocked, linking, denied)
-12-25 05:57:04.001  9144  9144 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getSwipeEdge()I (blocked, linking, denied)
-12-25 05:57:04.001  9144  9144 W d.stockman.demo: type=1400 audit(0.0:324): avc: denied { read } for name="max_map_count" dev="proc" ino=88494 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.svd.stockman.demo
-12-25 05:57:04.025  9144  9144 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(94)] Using the Impeller rendering backend (OpenGLES).
-12-25 05:57:04.141  9144  9174 I flutter : The Dart VM service is listening on http://127.0.0.1:36957/_AL958DJB5A=/
-12-25 05:57:04.353  9144  9144 D com.llfbandit.app_links: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svd.stockman.demo/com.example.stockman.MainActivity }
-12-25 05:57:04.380  9144  9144 W d.stockman.demo: Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (unsupported,test-api, reflection, allowed)
-12-25 05:57:04.380  9144  9144 W d.stockman.demo: Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (unsupported, reflection, allowed)
-12-25 05:57:04.380  9144  9144 W d.stockman.demo: Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (unsupported, reflection, allowed)
-12-25 05:57:04.380  9144  9144 W d.stockman.demo: Accessing hidden method Landroid/util/LongArray;->get(I)J (unsupported, reflection, allowed)
-12-25 05:57:04.398   488  1334 D CoreBackPreview: Window{5afb235 u0 com.svd.stockman.demo/com.example.stockman.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9aa103b, mPriority=0}
-12-25 05:57:04.613  9144  9144 I flutter : supabase.supabase_flutter: INFO: ***** Supabase init completed ***** 
-12-25 05:57:07.484   488   508 W ziparchive: Unable to open '/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.dm': No such file or directory
-12-25 05:57:07.489   488   508 I ActivityTaskManager: Displayed com.svd.stockman.demo/com.example.stockman.MainActivity: +6s137ms
-12-25 05:57:07.489   488   508 I ActivityTaskManager: Fully drawn com.svd.stockman.demo/com.example.stockman.MainActivity: +6s137ms
-12-25 05:57:07.489   488   512 W ziparchive: Unable to open '/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.dm': No such file or directory
-12-25 05:57:07.732  1506  1506 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.svd.stockman.demo fieldId=-1 fieldName=null extras=null}, false)
-12-25 05:57:08.345   488  2528 W InputManager-JNI: Input channel object '5e5bfe3 Splash Screen com.svd.stockman.demo (client)' was disposed without first being removed with the input manager!
-12-25 05:57:08.352   488  1921 D CoreBackPreview: Window{5e5bfe3 u0 Splash Screen com.svd.stockman.demo EXITING}: Setting back callback null
-12-25 05:57:09.698  9144  9208 D ProfileInstaller: Installing profile for com.svd.stockman.demo
-12-25 05:57:53.090  9144  9151 I d.stockman.demo: Compiler allocated 4355KB to compile void android.view.ViewRootImpl.performTraversals()
-12-25 05:59:40.616   488  2528 I ActivityManager: Force stopping com.svd.stockman.demo appid=10174 user=0: clear data
-12-25 05:59:40.630   488  2528 I ActivityManager: Killing 9144:com.svd.stockman.demo/u0a174 (adj 0): stop com.svd.stockman.demo due to clear data
-12-25 05:59:40.633   488  2528 W ActivityTaskManager: Force removing ActivityRecord{7b94d86 u0 com.svd.stockman.demo/com.example.stockman.MainActivity} t12 f}}: app died, no saved state
-12-25 05:59:40.668   488  2528 W InputManager-JNI: Input channel object '5afb235 com.svd.stockman.demo/com.example.stockman.MainActivity (client)' was disposed without first being removed with the input manager!
-12-25 05:59:40.696   488   519 I ActivityManager: Force stopping com.svd.stockman.demo appid=10174 user=-1: clearApplicationUserData
-12-25 05:59:40.748   488  1585 V ActivityManager: Got obituary of 9144:com.svd.stockman.demo
-12-25 05:59:40.796   984   984 D CarrierSvcBindHelper: onHandleForceStop: [com.svd.stockman.demo]
-12-25 05:59:41.432  1866  1866 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_DATA_CLEARED for com.svd.stockman.demo for u0
-12-25 05:59:41.538  7318  7435 I Icing   : doRemovePackageData com.svd.stockman.demo
-12-25 05:59:41.593  1615  2304 D MediaProvider: Deleted 0 Android/media items belonging to com.svd.stockman.demo on /data/user/0/com.google.android.providers.media.module/databases/external.db
-12-25 05:59:41.600  1615  2304 D MediaGrants: Removed 0 media_grants for com.svd.stockman.demo. Reason: Package orphaned
-12-25 05:59:41.656 10184 10184 W Monkey  : args: [-p, com.svd.stockman.demo, -c, android.intent.category.LAUNCHER, 1]
-12-25 05:59:41.658 10184 10184 W Monkey  :  arg: "com.svd.stockman.demo"
-12-25 05:59:41.659 10184 10184 W Monkey  : data="com.svd.stockman.demo"
-12-25 05:59:41.704   488  1585 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svd.stockman.demo/com.example.stockman.MainActivity} from uid 2000
-12-25 05:59:41.752   488  2528 D CoreBackPreview: Window{bc4e364 u0 Splash Screen com.svd.stockman.demo}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5af8282, mPriority=0}
-12-25 05:59:41.958   488   520 I ActivityManager: Start proc 10227:com.svd.stockman.demo/u0a174 for next-top-activity {com.svd.stockman.demo/com.example.stockman.MainActivity}
-12-25 05:59:42.044 10227 10227 I d.stockman.demo: Late-enabling -Xcheck:jni
-12-25 05:59:42.559 10227 10227 I d.stockman.demo: Using CollectorTypeCC GC.
-12-25 05:59:42.561 10227 10227 W d.stockman.demo: Unexpected CPU variant for x86: x86_64.
-12-25 05:59:42.561 10227 10227 W d.stockman.demo: Known variants: atom, sandybridge, silvermont, kabylake, default
-12-25 05:59:42.636 10227 10227 D nativeloader: Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.extensions.jar. target_sdk_version=35, uses_libraries=ALL, library_path=/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/lib/x86_64:/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.svd.stockman.demo
-12-25 05:59:42.643 10227 10227 D nativeloader: Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.sidecar.jar. target_sdk_version=35, uses_libraries=ALL, library_path=/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/lib/x86_64:/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.svd.stockman.demo
-12-25 05:59:42.648 10227 10227 W ziparchive: Unable to open '/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.dm': No such file or directory
-12-25 05:59:42.648 10227 10227 W ziparchive: Unable to open '/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.dm': No such file or directory
-12-25 05:59:42.875 10227 10227 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/lib/x86_64:/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.svd.stockman.demo
-12-25 05:59:42.898 10227 10227 V GraphicsEnvironment: ANGLE Developer option for 'com.svd.stockman.demo' set to: 'default'
-12-25 05:59:42.898 10227 10227 V GraphicsEnvironment: ANGLE GameManagerService for com.svd.stockman.demo: false
-12-25 05:59:43.971 10227 10249 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/kernel_blob.bin
-12-25 05:59:43.972 10227 10249 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/vm_snapshot_data
-12-25 05:59:44.119 10227 10249 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/isolate_snapshot_data
-12-25 05:59:44.145 10227 10227 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getTouchX()F (blocked, linking, denied)
-12-25 05:59:44.145 10227 10227 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getTouchY()F (blocked, linking, denied)
-12-25 05:59:44.146 10227 10227 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getProgress()F (blocked, linking, denied)
-12-25 05:59:44.146 10227 10227 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getSwipeEdge()I (blocked, linking, denied)
-12-25 05:59:44.146 10227 10227 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getProgress()F (blocked, linking, denied)
-12-25 05:59:44.146 10227 10227 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getSwipeEdge()I (blocked, linking, denied)
-12-25 05:59:44.161 10227 10227 W d.stockman.demo: type=1400 audit(0.0:325): avc: denied { read } for name="max_map_count" dev="proc" ino=88494 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.svd.stockman.demo
-12-25 05:59:44.273 10227 10227 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(94)] Using the Impeller rendering backend (OpenGLES).
-12-25 05:59:44.348 10227 10258 I flutter : The Dart VM service is listening on http://127.0.0.1:45289/kajTa4BvP8g=/
-12-25 05:59:44.615 10227 10227 D com.llfbandit.app_links: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svd.stockman.demo/com.example.stockman.MainActivity }
-12-25 05:59:44.645 10227 10227 W d.stockman.demo: Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (unsupported,test-api, reflection, allowed)
-12-25 05:59:44.646 10227 10227 W d.stockman.demo: Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (unsupported, reflection, allowed)
-12-25 05:59:44.646 10227 10227 W d.stockman.demo: Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (unsupported, reflection, allowed)
-12-25 05:59:44.646 10227 10227 W d.stockman.demo: Accessing hidden method Landroid/util/LongArray;->get(I)J (unsupported, reflection, allowed)
-12-25 05:59:44.680   488  1585 D CoreBackPreview: Window{aa61fb6 u0 com.svd.stockman.demo/com.example.stockman.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e3e9424, mPriority=0}
-12-25 05:59:44.881 10227 10227 I flutter : supabase.supabase_flutter: INFO: ***** Supabase init completed ***** 
-12-25 05:59:47.788   488   512 W ziparchive: Unable to open '/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.dm': No such file or directory
-12-25 05:59:47.790   488   508 W ziparchive: Unable to open '/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.dm': No such file or directory
-12-25 05:59:47.792   488   508 I ActivityTaskManager: Displayed com.svd.stockman.demo/com.example.stockman.MainActivity: +5s883ms
-12-25 05:59:47.792   488   508 I ActivityTaskManager: Fully drawn com.svd.stockman.demo/com.example.stockman.MainActivity: +5s883ms
-12-25 05:59:47.941  1506  1506 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.svd.stockman.demo fieldId=-1 fieldName=null extras=null}, false)
-12-25 05:59:48.576   488   503 D CoreBackPreview: Window{bc4e364 u0 Splash Screen com.svd.stockman.demo EXITING}: Setting back callback null
-12-25 05:59:48.576   488  1334 W InputManager-JNI: Input channel object 'bc4e364 Splash Screen com.svd.stockman.demo (client)' was disposed without first being removed with the input manager!
-12-25 05:59:50.287 10227 10284 D ProfileInstaller: Installing profile for com.svd.stockman.demo
-12-25 05:59:53.241 10227 10236 I d.stockman.demo: NativeAlloc concurrent copying GC freed 19962(1510KB) AllocSpace objects, 3(60KB) LOS objects, 49% free, 2613KB/5227KB, paused 61us,6us total 241.861ms
-12-25 06:00:34.518 10227 10235 I d.stockman.demo: Compiler allocated 4355KB to compile void android.view.ViewRootImpl.performTraversals()
-12-25 06:01:05.185   488  1588 I ActivityManager: Force stopping com.svd.stockman.demo appid=10174 user=0: clear data
-12-25 06:01:05.193   488  1588 I ActivityManager: Killing 10227:com.svd.stockman.demo/u0a174 (adj 0): stop com.svd.stockman.demo due to clear data
-12-25 06:01:05.200   488  1588 W ActivityTaskManager: Force removing ActivityRecord{f961591 u0 com.svd.stockman.demo/com.example.stockman.MainActivity} t13 f}}: app died, no saved state
-12-25 06:01:05.248   488  1588 W WindowManager: Exception thrown during dispatchAppVisibility Window{aa61fb6 u0 com.svd.stockman.demo/com.example.stockman.MainActivity}
-12-25 06:01:05.251   488  1588 W InputManager-JNI: Input channel object 'aa61fb6 com.svd.stockman.demo/com.example.stockman.MainActivity (client)' was disposed without first being removed with the input manager!
-12-25 06:01:05.312   488  1775 V ActivityManager: Got obituary of 10227:com.svd.stockman.demo
-12-25 06:01:05.344   488   519 I ActivityManager: Force stopping com.svd.stockman.demo appid=10174 user=-1: clearApplicationUserData
-12-25 06:01:05.592   984   984 D CarrierSvcBindHelper: onHandleForceStop: [com.svd.stockman.demo]
-12-25 06:01:06.082  1866  1866 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_DATA_CLEARED for com.svd.stockman.demo for u0
-12-25 06:01:06.187  7318  7435 I Icing   : doRemovePackageData com.svd.stockman.demo
-12-25 06:01:06.206  1615  2304 D MediaProvider: Deleted 0 Android/media items belonging to com.svd.stockman.demo on /data/user/0/com.google.android.providers.media.module/databases/external.db
-12-25 06:01:06.253  1615  2304 D MediaGrants: Removed 0 media_grants for com.svd.stockman.demo. Reason: Package orphaned
-12-25 06:01:06.423 10759 10759 W Monkey  : args: [-p, com.svd.stockman.demo, -c, android.intent.category.LAUNCHER, 1]
-12-25 06:01:06.423 10759 10759 W Monkey  :  arg: "com.svd.stockman.demo"
-12-25 06:01:06.424 10759 10759 W Monkey  : data="com.svd.stockman.demo"
-12-25 06:01:06.442   488  1771 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svd.stockman.demo/com.example.stockman.MainActivity} from uid 2000
-12-25 06:01:06.469   488   520 I ActivityManager: Start proc 10796:com.svd.stockman.demo/u0a174 for next-top-activity {com.svd.stockman.demo/com.example.stockman.MainActivity}
-12-25 06:01:06.480 10796 10796 I d.stockman.demo: Late-enabling -Xcheck:jni
-12-25 06:01:06.526   488  2528 D CoreBackPreview: Window{526af7c u0 Splash Screen com.svd.stockman.demo}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ac2a85a, mPriority=0}
-12-25 06:01:06.760 10796 10796 I d.stockman.demo: Using CollectorTypeCC GC.
-12-25 06:01:06.761 10796 10796 W d.stockman.demo: Unexpected CPU variant for x86: x86_64.
-12-25 06:01:06.761 10796 10796 W d.stockman.demo: Known variants: atom, sandybridge, silvermont, kabylake, default
-12-25 06:01:06.822 10796 10796 D nativeloader: Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.extensions.jar. target_sdk_version=35, uses_libraries=ALL, library_path=/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/lib/x86_64:/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.svd.stockman.demo
-12-25 06:01:06.823 10796 10796 D nativeloader: Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.sidecar.jar. target_sdk_version=35, uses_libraries=ALL, library_path=/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/lib/x86_64:/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.svd.stockman.demo
-12-25 06:01:06.824 10796 10796 W ziparchive: Unable to open '/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.dm': No such file or directory
-12-25 06:01:06.824 10796 10796 W ziparchive: Unable to open '/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.dm': No such file or directory
-12-25 06:01:07.217 10796 10796 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/lib/x86_64:/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.svd.stockman.demo
-12-25 06:01:07.226 10796 10796 V GraphicsEnvironment: ANGLE Developer option for 'com.svd.stockman.demo' set to: 'default'
-12-25 06:01:07.227 10796 10796 V GraphicsEnvironment: ANGLE GameManagerService for com.svd.stockman.demo: false
-12-25 06:01:08.281 10796 10818 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/kernel_blob.bin
-12-25 06:01:08.284 10796 10818 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/vm_snapshot_data
-12-25 06:01:08.474 10796 10818 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/isolate_snapshot_data
-12-25 06:01:08.513 10796 10796 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getTouchX()F (blocked, linking, denied)
-12-25 06:01:08.514 10796 10796 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getTouchY()F (blocked, linking, denied)
-12-25 06:01:08.514 10796 10796 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getProgress()F (blocked, linking, denied)
-12-25 06:01:08.514 10796 10796 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getSwipeEdge()I (blocked, linking, denied)
-12-25 06:01:08.514 10796 10796 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getProgress()F (blocked, linking, denied)
-12-25 06:01:08.514 10796 10796 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getSwipeEdge()I (blocked, linking, denied)
-12-25 06:01:08.525 10796 10796 W d.stockman.demo: type=1400 audit(0.0:326): avc: denied { read } for name="max_map_count" dev="proc" ino=88494 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.svd.stockman.demo
-12-25 06:01:08.699 10796 10796 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(94)] Using the Impeller rendering backend (OpenGLES).
-12-25 06:01:08.783 10796 10827 I flutter : The Dart VM service is listening on http://127.0.0.1:42685/9KFK7T9xIRk=/
-12-25 06:01:09.126 10796 10796 D com.llfbandit.app_links: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svd.stockman.demo/com.example.stockman.MainActivity }
-12-25 06:01:09.154 10796 10796 W d.stockman.demo: Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (unsupported,test-api, reflection, allowed)
-12-25 06:01:09.154 10796 10796 W d.stockman.demo: Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (unsupported, reflection, allowed)
-12-25 06:01:09.154 10796 10796 W d.stockman.demo: Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (unsupported, reflection, allowed)
-12-25 06:01:09.154 10796 10796 W d.stockman.demo: Accessing hidden method Landroid/util/LongArray;->get(I)J (unsupported, reflection, allowed)
-12-25 06:01:09.174   488  2528 D CoreBackPreview: Window{8cc9a61 u0 com.svd.stockman.demo/com.example.stockman.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@807c247, mPriority=0}
-12-25 06:01:09.364 10796 10796 I flutter : supabase.supabase_flutter: INFO: ***** Supabase init completed ***** 
-12-25 06:01:12.256   488   508 W ziparchive: Unable to open '/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.dm': No such file or directory
-12-25 06:01:12.258   488   508 I ActivityTaskManager: Displayed com.svd.stockman.demo/com.example.stockman.MainActivity: +5s814ms
-12-25 06:01:12.258   488   508 I ActivityTaskManager: Fully drawn com.svd.stockman.demo/com.example.stockman.MainActivity: +5s814ms
-12-25 06:01:12.258   488   512 W ziparchive: Unable to open '/data/app/~~wvC5dh-Swg_DshxL8emV1g==/com.svd.stockman.demo-liBI2YytjbmV2LsctZ0JRw==/base.dm': No such file or directory
-12-25 06:01:12.357  1506  1506 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.svd.stockman.demo fieldId=-1 fieldName=null extras=null}, false)
-12-25 06:01:12.898   488  1771 D CoreBackPreview: Window{526af7c u0 Splash Screen com.svd.stockman.demo EXITING}: Setting back callback null
-12-25 06:01:12.899   488  1732 W InputManager-JNI: Input channel object '526af7c Splash Screen com.svd.stockman.demo (client)' was disposed without first being removed with the input manager!
-12-25 06:01:14.591 10796 10860 D ProfileInstaller: Installing profile for com.svd.stockman.demo
-12-25 06:01:50.130 10796 10804 I d.stockman.demo: Compiler allocated 4355KB to compile void android.view.ViewRootImpl.performTraversals()
+12-25 06:13:07.203   489  2194 D CoreBackPreview: Window{1a347e8 u0 Splash Screen com.svd.stockman.demo}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9e624a6, mPriority=0}
+12-25 06:13:07.322  8559  8559 I d.stockman.demo: Using CollectorTypeCC GC.
+12-25 06:13:07.352  8559  8559 W d.stockman.demo: Unexpected CPU variant for x86: x86_64.
+12-25 06:13:07.352  8559  8559 W d.stockman.demo: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-25 06:13:07.460  8559  8559 D nativeloader: Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.extensions.jar. target_sdk_version=35, uses_libraries=ALL, library_path=/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/lib/x86_64:/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.svd.stockman.demo
+12-25 06:13:07.465  8559  8559 D nativeloader: Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.sidecar.jar. target_sdk_version=35, uses_libraries=ALL, library_path=/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/lib/x86_64:/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.svd.stockman.demo
+12-25 06:13:07.466  8559  8559 W ziparchive: Unable to open '/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.dm': No such file or directory
+12-25 06:13:07.472  8559  8559 W ziparchive: Unable to open '/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.dm': No such file or directory
+12-25 06:13:07.917  8559  8559 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/lib/x86_64:/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.svd.stockman.demo
+12-25 06:13:07.935  8559  8559 V GraphicsEnvironment: ANGLE Developer option for 'com.svd.stockman.demo' set to: 'default'
+12-25 06:13:07.939  8559  8559 V GraphicsEnvironment: ANGLE GameManagerService for com.svd.stockman.demo: false
+12-25 06:13:08.881  8559  8580 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/kernel_blob.bin
+12-25 06:13:08.882  8559  8580 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/vm_snapshot_data
+12-25 06:13:08.991  8559  8580 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/isolate_snapshot_data
+12-25 06:13:09.005  8559  8559 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getTouchX()F (blocked, linking, denied)
+12-25 06:13:09.005  8559  8559 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getTouchY()F (blocked, linking, denied)
+12-25 06:13:09.005  8559  8559 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getProgress()F (blocked, linking, denied)
+12-25 06:13:09.005  8559  8559 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getSwipeEdge()I (blocked, linking, denied)
+12-25 06:13:09.005  8559  8559 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getProgress()F (blocked, linking, denied)
+12-25 06:13:09.006  8559  8559 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getSwipeEdge()I (blocked, linking, denied)
+12-25 06:13:09.005  8559  8559 W d.stockman.demo: type=1400 audit(0.0:326): avc: denied { read } for name="max_map_count" dev="proc" ino=82652 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.svd.stockman.demo
+12-25 06:13:09.095  8559  8559 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(94)] Using the Impeller rendering backend (OpenGLES).
+12-25 06:13:09.154  8559  8589 I flutter : The Dart VM service is listening on http://127.0.0.1:38839/K9D9szOq8Gg=/
+12-25 06:13:09.693  8559  8559 D com.llfbandit.app_links: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svd.stockman.demo/com.example.stockman.MainActivity }
+12-25 06:13:09.739  8559  8559 W d.stockman.demo: Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (unsupported,test-api, reflection, allowed)
+12-25 06:13:09.740  8559  8559 W d.stockman.demo: Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (unsupported, reflection, allowed)
+12-25 06:13:09.740  8559  8559 W d.stockman.demo: Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (unsupported, reflection, allowed)
+12-25 06:13:09.740  8559  8559 W d.stockman.demo: Accessing hidden method Landroid/util/LongArray;->get(I)J (unsupported, reflection, allowed)
+12-25 06:13:09.776   489  2201 D CoreBackPreview: Window{3bae4b6 u0 com.svd.stockman.demo/com.example.stockman.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@456124, mPriority=0}
+12-25 06:13:09.895  8559  8559 I flutter : supabase.supabase_flutter: INFO: ***** Supabase init completed ***** 
+12-25 06:13:11.854   489   513 W ziparchive: Unable to open '/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.dm': No such file or directory
+12-25 06:13:11.854   489   509 W ziparchive: Unable to open '/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.dm': No such file or directory
+12-25 06:13:11.858   489   509 I ActivityTaskManager: Displayed com.svd.stockman.demo/com.example.stockman.MainActivity: +4s927ms
+12-25 06:13:11.858   489   509 I ActivityTaskManager: Fully drawn com.svd.stockman.demo/com.example.stockman.MainActivity: +4s927ms
+12-25 06:13:12.467   489  1026 D CoreBackPreview: Window{1a347e8 u0 Splash Screen com.svd.stockman.demo EXITING}: Setting back callback null
+12-25 06:13:12.512   489  2210 W InputManager-JNI: Input channel object '1a347e8 Splash Screen com.svd.stockman.demo (client)' was disposed without first being removed with the input manager!
+12-25 06:13:12.899  1473  1473 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.svd.stockman.demo fieldId=-1 fieldName=null extras=null}, false)
+12-25 06:13:15.258  8559  8628 D ProfileInstaller: Installing profile for com.svd.stockman.demo
+12-25 06:13:20.229  8559  8567 I d.stockman.demo: Compiler allocated 4355KB to compile void android.view.ViewRootImpl.performTraversals()
+12-25 06:15:51.024   489  2213 I ActivityManager: Force stopping com.svd.stockman.demo appid=10174 user=0: clear data
+12-25 06:15:51.032   489  2213 I ActivityManager: Killing 8559:com.svd.stockman.demo/u0a174 (adj 0): stop com.svd.stockman.demo due to clear data
+12-25 06:15:51.037   489  2213 W ActivityTaskManager: Force removing ActivityRecord{909daba u0 com.svd.stockman.demo/com.example.stockman.MainActivity} t14 f}}: app died, no saved state
+12-25 06:15:51.060   489  2213 W InputManager-JNI: Input channel object '3bae4b6 com.svd.stockman.demo/com.example.stockman.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 06:15:51.149   489   520 I ActivityManager: Force stopping com.svd.stockman.demo appid=10174 user=-1: clearApplicationUserData
+12-25 06:15:51.158   489   562 V ActivityManager: Got obituary of 8559:com.svd.stockman.demo
+12-25 06:15:51.258   971   971 D CarrierSvcBindHelper: onHandleForceStop: [com.svd.stockman.demo]
+12-25 06:15:51.555  5068  5068 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_DATA_CLEARED for com.svd.stockman.demo for u0
+12-25 06:15:51.644  6846  7128 I Icing   : doRemovePackageData com.svd.stockman.demo
+12-25 06:15:51.710  9672  9672 W Monkey  : args: [-p, com.svd.stockman.demo, -c, android.intent.category.LAUNCHER, 1]
+12-25 06:15:51.711  9672  9672 W Monkey  :  arg: "com.svd.stockman.demo"
+12-25 06:15:51.711  9672  9672 W Monkey  : data="com.svd.stockman.demo"
+12-25 06:15:51.726  1578  2302 D MediaProvider: Deleted 0 Android/media items belonging to com.svd.stockman.demo on /data/user/0/com.google.android.providers.media.module/databases/external.db
+12-25 06:15:51.727  1578  2302 D MediaGrants: Removed 0 media_grants for com.svd.stockman.demo. Reason: Package orphaned
+12-25 06:15:51.960   489   562 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svd.stockman.demo/com.example.stockman.MainActivity} from uid 2000
+12-25 06:15:52.164   489   521 I ActivityManager: Start proc 9715:com.svd.stockman.demo/u0a174 for next-top-activity {com.svd.stockman.demo/com.example.stockman.MainActivity}
+12-25 06:15:52.194  9715  9715 I d.stockman.demo: Late-enabling -Xcheck:jni
+12-25 06:15:52.493  9715  9715 I d.stockman.demo: Using CollectorTypeCC GC.
+12-25 06:15:52.517  9715  9715 W d.stockman.demo: Unexpected CPU variant for x86: x86_64.
+12-25 06:15:52.517  9715  9715 W d.stockman.demo: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-25 06:15:52.694   489  1569 D CoreBackPreview: Window{3e70b40 u0 Splash Screen com.svd.stockman.demo}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6f30258, mPriority=0}
+12-25 06:15:52.967  9715  9715 D nativeloader: Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.extensions.jar. target_sdk_version=35, uses_libraries=ALL, library_path=/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/lib/x86_64:/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.svd.stockman.demo
+12-25 06:15:52.969  9715  9715 D nativeloader: Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.sidecar.jar. target_sdk_version=35, uses_libraries=ALL, library_path=/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/lib/x86_64:/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.svd.stockman.demo
+12-25 06:15:52.970  9715  9715 W ziparchive: Unable to open '/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.dm': No such file or directory
+12-25 06:15:52.970  9715  9715 W ziparchive: Unable to open '/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.dm': No such file or directory
+12-25 06:15:53.432  9715  9715 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/lib/x86_64:/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.svd.stockman.demo
+12-25 06:15:53.451  9715  9715 V GraphicsEnvironment: ANGLE Developer option for 'com.svd.stockman.demo' set to: 'default'
+12-25 06:15:53.451  9715  9715 V GraphicsEnvironment: ANGLE GameManagerService for com.svd.stockman.demo: false
+12-25 06:15:54.598  9715  9738 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/kernel_blob.bin
+12-25 06:15:54.599  9715  9738 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/vm_snapshot_data
+12-25 06:15:54.706  9715  9738 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/isolate_snapshot_data
+12-25 06:15:54.726  9715  9715 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getTouchX()F (blocked, linking, denied)
+12-25 06:15:54.726  9715  9715 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getTouchY()F (blocked, linking, denied)
+12-25 06:15:54.727  9715  9715 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getProgress()F (blocked, linking, denied)
+12-25 06:15:54.727  9715  9715 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getSwipeEdge()I (blocked, linking, denied)
+12-25 06:15:54.727  9715  9715 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getProgress()F (blocked, linking, denied)
+12-25 06:15:54.727  9715  9715 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getSwipeEdge()I (blocked, linking, denied)
+12-25 06:15:54.733  9715  9715 W d.stockman.demo: type=1400 audit(0.0:327): avc: denied { read } for name="max_map_count" dev="proc" ino=105844 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.svd.stockman.demo
+12-25 06:15:54.851  9715  9715 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(94)] Using the Impeller rendering backend (OpenGLES).
+12-25 06:15:54.894  9715  9749 I flutter : The Dart VM service is listening on http://127.0.0.1:33757/4lCozwMTMMs=/
+12-25 06:15:55.319  9715  9715 D com.llfbandit.app_links: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svd.stockman.demo/com.example.stockman.MainActivity }
+12-25 06:15:55.342  9715  9715 W d.stockman.demo: Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (unsupported,test-api, reflection, allowed)
+12-25 06:15:55.343  9715  9715 W d.stockman.demo: Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (unsupported, reflection, allowed)
+12-25 06:15:55.343  9715  9715 W d.stockman.demo: Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (unsupported, reflection, allowed)
+12-25 06:15:55.343  9715  9715 W d.stockman.demo: Accessing hidden method Landroid/util/LongArray;->get(I)J (unsupported, reflection, allowed)
+12-25 06:15:55.368   489  2199 D CoreBackPreview: Window{4fa3ad0 u0 com.svd.stockman.demo/com.example.stockman.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d7f55ce, mPriority=0}
+12-25 06:15:55.494  9715  9715 I flutter : supabase.supabase_flutter: INFO: ***** Supabase init completed ***** 
+12-25 06:15:57.483   489   509 W ziparchive: Unable to open '/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.dm': No such file or directory
+12-25 06:15:57.486   489   509 I ActivityTaskManager: Displayed com.svd.stockman.demo/com.example.stockman.MainActivity: +5s522ms
+12-25 06:15:57.486   489   509 I ActivityTaskManager: Fully drawn com.svd.stockman.demo/com.example.stockman.MainActivity: +5s522ms
+12-25 06:15:57.486   489   513 W ziparchive: Unable to open '/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.dm': No such file or directory
+12-25 06:15:57.831  1473  1473 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.svd.stockman.demo fieldId=-1 fieldName=null extras=null}, false)
+12-25 06:15:58.005   489  1294 D CoreBackPreview: Window{3e70b40 u0 Splash Screen com.svd.stockman.demo EXITING}: Setting back callback null
+12-25 06:15:58.026   489   827 W InputManager-JNI: Input channel object '3e70b40 Splash Screen com.svd.stockman.demo (client)' was disposed without first being removed with the input manager!
+12-25 06:16:01.043  9715  9788 D ProfileInstaller: Installing profile for com.svd.stockman.demo
+12-25 06:16:16.377  9715  9722 I d.stockman.demo: Compiler allocated 4355KB to compile void android.view.ViewRootImpl.performTraversals()
+12-25 06:17:17.173   489  2213 I ActivityManager: Force stopping com.svd.stockman.demo appid=10174 user=0: clear data
+12-25 06:17:17.179   489  2213 I ActivityManager: Killing 9715:com.svd.stockman.demo/u0a174 (adj 0): stop com.svd.stockman.demo due to clear data
+12-25 06:17:17.182   489  2213 W ActivityTaskManager: Force removing ActivityRecord{404135b u0 com.svd.stockman.demo/com.example.stockman.MainActivity} t15 f}}: app died, no saved state
+12-25 06:17:17.208   489  2213 W InputManager-JNI: Input channel object '4fa3ad0 com.svd.stockman.demo/com.example.stockman.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 06:17:17.242   489   520 I ActivityManager: Force stopping com.svd.stockman.demo appid=10174 user=-1: clearApplicationUserData
+12-25 06:17:17.277   489  1294 V ActivityManager: Got obituary of 9715:com.svd.stockman.demo
+12-25 06:17:17.309   971   971 D CarrierSvcBindHelper: onHandleForceStop: [com.svd.stockman.demo]
+12-25 06:17:17.471  5068  5068 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_DATA_CLEARED for com.svd.stockman.demo for u0
+12-25 06:17:17.508  1578  2302 D MediaProvider: Deleted 0 Android/media items belonging to com.svd.stockman.demo on /data/user/0/com.google.android.providers.media.module/databases/external.db
+12-25 06:17:17.508  1578  2302 D MediaGrants: Removed 0 media_grants for com.svd.stockman.demo. Reason: Package orphaned
+12-25 06:17:17.545  6846  7128 I Icing   : doRemovePackageData com.svd.stockman.demo
+12-25 06:17:17.909 10325 10325 W Monkey  : args: [-p, com.svd.stockman.demo, -c, android.intent.category.LAUNCHER, 1]
+12-25 06:17:17.909 10325 10325 W Monkey  :  arg: "com.svd.stockman.demo"
+12-25 06:17:17.910 10325 10325 W Monkey  : data="com.svd.stockman.demo"
+12-25 06:17:17.974   489  1294 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svd.stockman.demo/com.example.stockman.MainActivity} from uid 2000
+12-25 06:17:18.148   489   521 I ActivityManager: Start proc 10357:com.svd.stockman.demo/u0a174 for next-top-activity {com.svd.stockman.demo/com.example.stockman.MainActivity}
+12-25 06:17:18.181 10357 10357 I d.stockman.demo: Late-enabling -Xcheck:jni
+12-25 06:17:18.541 10357 10357 I d.stockman.demo: Using CollectorTypeCC GC.
+12-25 06:17:18.542 10357 10357 W d.stockman.demo: Unexpected CPU variant for x86: x86_64.
+12-25 06:17:18.542 10357 10357 W d.stockman.demo: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-25 06:17:18.555   489   806 D CoreBackPreview: Window{cdf29b2 u0 Splash Screen com.svd.stockman.demo}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@11d4480, mPriority=0}
+12-25 06:17:18.796 10357 10357 D nativeloader: Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.extensions.jar. target_sdk_version=35, uses_libraries=ALL, library_path=/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/lib/x86_64:/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.svd.stockman.demo
+12-25 06:17:18.797 10357 10357 D nativeloader: Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.sidecar.jar. target_sdk_version=35, uses_libraries=ALL, library_path=/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/lib/x86_64:/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.svd.stockman.demo
+12-25 06:17:18.797 10357 10357 W ziparchive: Unable to open '/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.dm': No such file or directory
+12-25 06:17:18.797 10357 10357 W ziparchive: Unable to open '/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.dm': No such file or directory
+12-25 06:17:19.170 10357 10357 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/lib/x86_64:/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.svd.stockman.demo
+12-25 06:17:19.253 10357 10357 V GraphicsEnvironment: ANGLE Developer option for 'com.svd.stockman.demo' set to: 'default'
+12-25 06:17:19.254 10357 10357 V GraphicsEnvironment: ANGLE GameManagerService for com.svd.stockman.demo: false
+12-25 06:17:20.213 10357 10381 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/kernel_blob.bin
+12-25 06:17:20.213 10357 10381 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/vm_snapshot_data
+12-25 06:17:20.356 10357 10381 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/isolate_snapshot_data
+12-25 06:17:20.379 10357 10357 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getTouchX()F (blocked, linking, denied)
+12-25 06:17:20.379 10357 10357 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getTouchY()F (blocked, linking, denied)
+12-25 06:17:20.379 10357 10357 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getProgress()F (blocked, linking, denied)
+12-25 06:17:20.380 10357 10357 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getSwipeEdge()I (blocked, linking, denied)
+12-25 06:17:20.380 10357 10357 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getProgress()F (blocked, linking, denied)
+12-25 06:17:20.380 10357 10357 W d.stockman.demo: Accessing hidden method Landroid/window/BackEvent;->getSwipeEdge()I (blocked, linking, denied)
+12-25 06:17:20.389 10357 10357 W d.stockman.demo: type=1400 audit(0.0:328): avc: denied { read } for name="max_map_count" dev="proc" ino=113583 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.svd.stockman.demo
+12-25 06:17:20.450 10357 10357 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(94)] Using the Impeller rendering backend (OpenGLES).
+12-25 06:17:20.648 10357 10390 I flutter : The Dart VM service is listening on http://127.0.0.1:40357/lPZnjo6afq8=/
+12-25 06:17:21.055 10357 10357 D com.llfbandit.app_links: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svd.stockman.demo/com.example.stockman.MainActivity }
+12-25 06:17:21.090 10357 10357 W d.stockman.demo: Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (unsupported,test-api, reflection, allowed)
+12-25 06:17:21.090 10357 10357 W d.stockman.demo: Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (unsupported, reflection, allowed)
+12-25 06:17:21.090 10357 10357 W d.stockman.demo: Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (unsupported, reflection, allowed)
+12-25 06:17:21.090 10357 10357 W d.stockman.demo: Accessing hidden method Landroid/util/LongArray;->get(I)J (unsupported, reflection, allowed)
+12-25 06:17:21.109   489  2003 D CoreBackPreview: Window{9ce3ac2 u0 com.svd.stockman.demo/com.example.stockman.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b8ee410, mPriority=0}
+12-25 06:17:21.225 10357 10357 I flutter : supabase.supabase_flutter: INFO: ***** Supabase init completed ***** 
+12-25 06:17:23.226   489   513 W ziparchive: Unable to open '/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.dm': No such file or directory
+12-25 06:17:23.226   489   509 W ziparchive: Unable to open '/data/app/~~8eIatnAACGpNgGZcW0lnbg==/com.svd.stockman.demo-eX1QSBPD3vESqKEsSimiSw==/base.dm': No such file or directory
+12-25 06:17:23.228   489   509 I ActivityTaskManager: Displayed com.svd.stockman.demo/com.example.stockman.MainActivity: +5s252ms
+12-25 06:17:23.228   489   509 I ActivityTaskManager: Fully drawn com.svd.stockman.demo/com.example.stockman.MainActivity: +5s252ms
+12-25 06:17:23.284  1473  1473 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.svd.stockman.demo fieldId=-1 fieldName=null extras=null}, false)
+12-25 06:17:23.694   489   806 D CoreBackPreview: Window{cdf29b2 u0 Splash Screen com.svd.stockman.demo EXITING}: Setting back callback null
+12-25 06:17:23.695   489  2003 W InputManager-JNI: Input channel object 'cdf29b2 Splash Screen com.svd.stockman.demo (client)' was disposed without first being removed with the input manager!
+12-25 06:17:26.887 10357 10429 D ProfileInstaller: Installing profile for com.svd.stockman.demo
