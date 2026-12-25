@@ -1,0 +1,7 @@
+STOPPED 1-choose: "Continue with Google" is not there. There is: ['StockMan', 'Your herd, on your phone.', 'Create an account', 'Sign in']
+STOPPED 2-again-without-signal: "Are you on a farm already" is not there. There is: ['StockMan', 'Your herd, on your phone.', 'Create an account', 'Sign in']
+STOPPED 3-back-without-choosing: "Continue with Google" is not there. There is: ['StockMan', 'Your herd, on your phone.', 'Create an account', 'Sign in']
+STOPPED 4-cancel: "Continue with Google" is not there. There is: ['StockMan', 'Your herd, on your phone.', 'Create an account', 'Sign in']
+STOPPED 5-try-again: "Continue with Google" is not there. There is: ['StockMan', 'Your herd, on your phone.', 'Create an account', 'Sign in']
+STOPPED 6-app-closed-by-the-phone: "Continue with Google" is not there. There is: ['StockMan', 'Your herd, on your phone.', 'Create an account', 'Sign in']
+STOPPED 7-no-signal: "Continue with Google" is not there. There is: ['StockMan', 'Your herd, on your phone.', 'Create an account', 'Sign in']

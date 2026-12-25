@@ -1,0 +1,2 @@
+GET /auth/v1/settings
+GET /auth/v1/settings
