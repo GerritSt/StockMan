@@ -10,7 +10,7 @@ updated: 2026-12-25
 
 The checks F1 to F15 in the [release record](../../release.json) decide whether Ignus gets this version on 4 January. **Every one has to pass on the same file.**
 
-**There are two files to choose from.** Take `mvp.6`, which has all seventeen common jobs and sign-in with Google. It gets five more checks, F16 to F20, which are steps 25 to 36 below. `mvp.2` weighs and vaccinates only. Use it when one of those five fails on the phones. The computer test of `mvp.5`, the same app without Google, [found no failure](../../../releases/v1.0.0-mvp.5.md). The one of `mvp.6` is under way.
+**There are two files to choose from.** Take `mvp.6`, which has all seventeen common jobs and sign-in with Google. It gets five more checks, F16 to F20, which are steps 25 to 36 below. `mvp.2` weighs and vaccinates only. Use it when one of those five fails on the phones. The computer test of `mvp.6` [found no failure](../../../releases/v1.0.0-mvp.6.md). Only a phone can show Google's real page, so step 2 matters.
 
 - **An agent that built none of the app** first does everything a computer can do. It follows [how a release is tested](../../release-stages.md#3-test), makes the fixed copy and writes the report.
 - **Gerrit** then does the walk below, with two Android phones. Allow about an hour and a half.

@@ -8,7 +8,7 @@ updated: 2026-12-25
 
 # What Gerrit does before 4 January
 
-**The app is built, with [all seventeen common jobs](../../../build-log/all-jobs-day.md).** The copy to use is `mvp.6`. It has the [three small repairs](../../../build-log/three-small-repairs.md) that you chose and [sign-in with Google](../../../build-log/google-sign-in.md). `mvp.5`, the same app without Google, [passed the computer test](../../../build-log/test-mvp-1.md). An older copy, `mvp.2`, only weighs and vaccinates, and was tested the same way. Ignus gets that one if a new job fails on the phones. What the app can do is in the [build log](../../../build-log/README.md). These steps are left for you, because they need your accounts, your key or your phones.
+**The app is built, with [all seventeen common jobs](../../../build-log/all-jobs-day.md).** The copy to use is `mvp.6`. It has the [three small repairs](../../../build-log/three-small-repairs.md) that you chose and [sign-in with Google](../../../build-log/google-sign-in.md). Its computer test [found no failure](../../../build-log/test-mvp-1.md). An older copy, `mvp.2`, only weighs and vaccinates, and was tested the same way. Ignus gets that one if a new job fails on the phones. What the app can do is in the [build log](../../../build-log/README.md). These steps are left for you, because they need your accounts, your key or your phones.
 
 ## Before 2 January, on your laptop
 
@@ -29,7 +29,7 @@ Never paste a key, a password or the settings file in a chat.
 ## On 2 January, with two Android phones
 
 1. Download the file from GitHub, as [App files for testers](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/docs/development/tester-files.md#get-it-to-a-tester) says, and put it on both phones.
-2. Follow [the test on 2 January](test-on-2-january.md), step by step. The computer part of `mvp.6` is under way. `mvp.5`, the same app without Google, [passed it](../../../releases/v1.0.0-mvp.5.md).
+2. Follow [the test on 2 January](test-on-2-january.md), step by step. The computer part of `mvp.6` is [done](../../../releases/v1.0.0-mvp.6.md), and no check failed.
 
 ## What waits for your answer
 
