@@ -14,6 +14,8 @@ def see(words, patience=25):
     for _ in range(patience):
         parts=screen(); f=[p for p in parts if words in p[0]]
         if f: return f[-1]
+        no=[p for p in parts if p[0]=='No thanks']
+        if no: adb('shell','input','tap',str(no[0][1]),str(no[0][2]))
         time.sleep(1)
     raise Exception(f'"{words}" is not there. There is: {[p[0] for p in parts]}')
 def tap(words):
@@ -22,7 +24,14 @@ def picture(name): open(f'{out}/{name}.png','wb').write(adb('exec-out','screenca
 def start(): adb('shell','monkey','-p',APP,'-c','android.intent.category.LAUNCHER','1'); time.sleep(4)
 def fresh(): adb('shell','pm','clear',APP); start()
 def tasks(): return adb('shell','dumpsys','activity','activities').decode().count(f'ActivityRecord{{') , len(set(re.findall(r'ActivityRecord\{\w+ u0 com\.svd\.stockman\.demo[^}]*\}', adb('shell','dumpsys','activity','activities').decode())))
+def signal():
+    adb('shell','svc','wifi','enable'); adb('shell','svc','data','enable')
+    for _ in range(30):
+        if b' 0% packet loss' in adb('shell','ping','-c','1','-W','2','10.0.2.2'): break
+        time.sleep(1)
+    time.sleep(3)
 def one(name, walk):
+    signal()
     try: walk(); results.append(f'WORKED  {name}   (StockMan pages open in Android: {tasks()[1]})')
     except Exception as e: results.append(f'STOPPED {name}: {e}')
     picture(name)

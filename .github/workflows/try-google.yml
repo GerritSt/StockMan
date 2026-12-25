@@ -42,6 +42,7 @@ jobs:
           adb shell 'echo "_ --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'
           adb shell am set-debug-app --persistent com.android.chrome
           adb shell pm list packages | grep -i chrome
+          adb shell pm grant com.android.chrome android.permission.POST_NOTIFICATIONS
           adb install stockman/build/app/outputs/flutter-apk/app-demo-debug.apk
           timeout 1200 python3 -u try/google/walk.py "$R"
           adb logcat -d | grep -iE 'app_links|stockman|flutter' | tail -150 > "$R/logcat.txt"
