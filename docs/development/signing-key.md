@@ -19,27 +19,39 @@ updated: 2026-12-25
 
 ## 1. Make the key
 
-Let your password manager make a password of **24 letters and numbers, without other signs**. Save it there as "StockMan signing key".
-
-Then open PowerShell. It doesn't matter in which folder. **First find `keytool.exe`,** the program that makes keys. It comes with Java and Android Studio, and doesn't stand in the same place on every laptop:
+Open PowerShell. It doesn't matter in which folder. **First find `keytool.exe`,** the program that makes keys. It comes with Java and Android Studio, and doesn't stand in the same place on every laptop:
 
 ```powershell
 $keytool = Get-ChildItem "C:\Program Files", "$env:LOCALAPPDATA\Programs", "$HOME\.jdks", "$HOME\.gradle", "C:\" -Filter keytool.exe -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
 if ($keytool) { "Found: $keytool" } else { "Not found" }
 ```
 
-This can take a few minutes. PowerShell remembers the place until you close the window, so do steps 1 to 3 in one window, or run these lines again. If it says **Not found**, `flutter doctor -v` shows where Java is, in the line "Java binary at". `keytool.exe` is in the same folder.
+This can take a few minutes. PowerShell remembers the place until you close the window, so do steps 1 to 4 in one window, or run these lines again. If it says **Not found**, `flutter doctor -v` shows where Java is, in the line "Java binary at". `keytool.exe` is in the same folder.
 
-**Then make the key:**
+**Then make the key.** Paste this whole block and press Enter. It makes the password too and fills it in, so nothing can go wrong while you type it:
 
 ```powershell
-mkdir "$HOME\stockman-key"
-& $keytool -genkeypair -keystore "$HOME\stockman-key\stockman.jks" -storetype PKCS12 -alias stockman -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=StockMan"
+$jks = "$HOME\stockman-key\stockman.jks"
+if (Test-Path $jks) {
+  "There is a key already, so nothing was made: $jks"
+} else {
+  New-Item -ItemType Directory -Force "$HOME\stockman-key" | Out-Null
+  $chars = [char[]]"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+  $bytes = New-Object byte[] 24
+  [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+  $env:STOCKMAN_PW = -join ($bytes | ForEach-Object { $chars[$_ % 62] })
+  & $keytool -genkeypair -keystore $jks -storetype PKCS12 -alias stockman -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=StockMan" "-storepass:env" STOCKMAN_PW
+  & $keytool -list -alias stockman -keystore $jks "-storepass:env" STOCKMAN_PW
+  Set-Clipboard $env:STOCKMAN_PW
+  Remove-Item Env:STOCKMAN_PW
+}
 ```
 
-It asks for the password twice. Nothing shows while you type or paste it. The key is now `stockman.jks` in the folder `stockman-key` of your own user folder. That is outside the project, and it stays there. Copy the lines as they are, because the app looks for the name `stockman`.
+It ends with a line that says "fingerprint". **The password is now on the clipboard and nowhere else.** Paste it at once in the place where you keep your passwords, as "StockMan signing key", and save.
 
-If `mkdir` says that the folder exists already, go on. It does no harm.
+The key is `stockman.jks` in the folder `stockman-key` of your own user folder. That is outside the project, and it stays there.
+
+**If there is a key already,** first be sure that no tester's phone needs it. Then give the old file another name, and paste the block again.
 
 ## 2. Look at its sign
 
@@ -47,7 +59,9 @@ If `mkdir` says that the folder exists already, go on. It does no harm.
 & $keytool -list -v -alias stockman -keystore "$HOME\stockman-key\stockman.jks" | Select-String "SHA256:"
 ```
 
-This long row of letters and numbers is the sign of your key. It isn't secret. You compare it with GitHub's in step 5.
+It asks for the password. **Copy it from the place where you saved it,** because that shows that your saved one is right. Nothing shows while you paste. If no line with "SHA256:" comes, the saved password is not the one of this key. Settle that before you go on.
+
+The long row of letters and numbers is the sign of your key. It isn't secret. You compare it with GitHub's in step 5.
 
 ## 3. Back it up in two places
 
@@ -64,12 +78,12 @@ This puts the key on the clipboard as text:
 [Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\stockman-key\stockman.jks")) | Set-Clipboard
 ```
 
-On GitHub, open the project's **Settings**, then **Secrets and variables** and **Actions**. Choose **New repository secret** for each of these four, with exactly these names:
+On GitHub, open the project's **Settings**, then **Secrets and variables** and **Actions**. Choose **New repository secret** for each of these four, with exactly these names. To change one later, use the pencil beside it.
 
 | Name | What to paste |
 | --- | --- |
 | `STOCKMAN_KEY` | What is on the clipboard now |
-| `STOCKMAN_KEY_PASSWORD` | The password of the key |
+| `STOCKMAN_KEY_PASSWORD` | The password, copied from the place where you saved it, with no space or empty line around it |
 | `SUPABASE_URL` | The address of the new Supabase project |
 | `SUPABASE_ANON_KEY` | Its **publishable** key, never the secret one |
 
@@ -81,7 +95,7 @@ Until all four are there, GitHub makes no file and sends no email about it.
 
 ## 5. Make the first file
 
-Do this once the new signing is in the version you want to send.
+Do this once the new signing is in the version you want to send. If GitHub's run stops with "keystore password was incorrect", the key and the password don't belong together. Do step 2 again, paste both secrets again, and choose **Re-run all jobs** on the same run.
 
 - **On GitHub:** follow [App files for testers](tester-files.md). The page of the run shows the sign of the key. It must be the same as in step 2.
 - **On your laptop:** in the folder `stockman`, copy `android/key.properties.example`, name the copy `android/key.properties` and fill in its two lines. Git ignores the copy. Use `/` in the path.
