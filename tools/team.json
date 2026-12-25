@@ -4,6 +4,7 @@
   "open": [
     "stockman/lib/screens/together/question_cards.dart",
     "stockman/lib/screens/herd/in_and_out/",
+    "stockman/test/farm/sample_farm_test.dart",
     "stockman/test/two_phones_day_test.dart",
     "stockman/test/output/report_table_test.dart",
     "stockman/test/output/session_word_test.dart",
