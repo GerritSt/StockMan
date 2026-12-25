@@ -84,13 +84,16 @@ class HerdHeadings extends StatelessWidget {
 
 /// One animal in the list. A tap opens its card, unless the page does something else [onTap].
 class HerdRow extends StatelessWidget {
-  const HerdRow(this.animal, {super.key, this.onTap, this.last});
+  const HerdRow(this.animal, {super.key, this.onTap, this.last, this.was});
 
   final Animal animal;
   final VoidCallback? onTap;
 
   /// Something at the end of the row, such as a box to tick.
   final Widget? last;
+
+  /// The older tag that a search found it by.
+  final String? was;
 
   /// Sold 24 Dec, or Died yesterday.
   String _leftWords(Farm farm, Day today) {
@@ -119,7 +122,10 @@ class HerdRow extends StatelessWidget {
               small: weight == null ? null : dayWords(weight.latest.on, today: today),
             ),
           ],
-          notices: animal.left == null ? animalNotices(farm, animal, today) : [_leftWords(farm, today)],
+          notices: [
+            if (was != null) 'Was $was',
+            if (animal.left == null) ...animalNotices(farm, animal, today) else _leftWords(farm, today),
+          ],
           last: last,
         ),
       ),

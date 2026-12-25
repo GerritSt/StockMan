@@ -29,6 +29,7 @@ import 'move_group.dart';
 import 'new_group.dart';
 import 'pick_cattle.dart';
 
+export 'change_camp.dart' show openChangeCamp;
 export 'new_group.dart' show openNewCamp;
 
 /// One group: its cattle, its name and its camp.

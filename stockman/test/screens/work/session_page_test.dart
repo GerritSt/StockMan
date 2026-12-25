@@ -451,6 +451,27 @@ void main() {
     expect(bookOf(tester).farm.group(bookOf(tester).farm.groups.first.id)!.cattle, hasLength(1));
   });
 
+  testWidgets('a search finds an old tag, in this session and in other groups', (tester) async {
+    onPhone(tester, width: 320, height: 600, text: 1.3);
+    await openWork(
+      tester,
+      fill: (book) async {
+        await startBoth(book);
+        await book.changeTag(idOf(book, '0011'), tag: '301', colour: 'green', reason: 'Lost');
+        await book.changeTag(idOf(book, '204'), tag: '302', colour: 'green', reason: 'Lost');
+      },
+    );
+    await openTable(tester);
+    await tester.tap(find.byTooltip('Find a tag number').hitTestable());
+    await tester.pumpAndSettle();
+    for (final (typed, tag) in [('0011', '301'), ('204', '302')]) {
+      await tester.enterText(find.byType(TextField), typed);
+      await tester.pumpAndSettle();
+      expect(tester.widgetList<EarTag>(find.byType(EarTag)).map((one) => one.tag), [tag]);
+      expect(find.text('Was $typed').hitTestable(), findsOneWidget);
+    }
+  });
+
   for (final (width, height, text, name) in [(360.0, 780.0, 1.0, ''), (320.0, 600.0, 1.3, '-small')]) {
     testWidgets('pictures at $width wide with text $text times', (tester) async {
       onPhone(tester, width: width, height: height, text: text);

@@ -175,7 +175,12 @@ class _PickCattleState extends State<_PickCattle> {
               final animal = shown[index], ticked = _ticked.contains(animal.id);
               return Semantics(
                 checked: ticked,
-                child: HerdRow(animal, last: _atEnd(TickBox(ticked)), onTap: () => _tick([animal], !ticked)),
+                child: HerdRow(
+                  animal,
+                  last: _atEnd(TickBox(ticked)),
+                  was: FarmScope.of(context).farm.foundBy(animal, _typed.text),
+                  onTap: () => _tick([animal], !ticked),
+                ),
               );
             },
           ),

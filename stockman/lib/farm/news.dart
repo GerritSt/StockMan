@@ -1,5 +1,6 @@
 import 'farm.dart';
 import 'farm_book.dart';
+import 'in_and_out.dart';
 import 'people.dart';
 import 'record.dart';
 import 'take_over.dart';
@@ -12,7 +13,8 @@ class News {
   final List<Done> work;
 
   /// What everyone on the farm should know, the oldest first. Each stays until someone taps OK: who came or
-  /// left, whose profile changed, who took over a session, and who answered a question.
+  /// left, whose profile changed, who took over a session, who answered a question, and a dose that shows that
+  /// something was sold too early.
   final List<Record> notices;
 }
 
@@ -70,6 +72,9 @@ extension FarmNews on Farm {
         work.add(record);
       }
     }
+    // The seller has to know it too. It hangs on the dose, so that another dose tells it again.
+    final early = {for (final one in soldTooEarly) one.dose};
+    notices.addAll(early.where((dose) => !knew(joined, dose) && !putAway.contains(dose.id)));
     return News(work: summed(work), notices: notices);
   });
 

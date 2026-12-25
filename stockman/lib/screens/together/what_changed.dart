@@ -28,7 +28,10 @@ class WhatChanged extends StatelessWidget {
       children: [
         if (news.work.isNotEmpty) _WorkStrip(news.work),
         for (final record in news.notices.take(_notices))
-          _NoticeStrip(noticeWords(farm, record, me: me), onOk: () => _putAway(context, scope.book, record)),
+          _NoticeStrip(
+            noticeWords(farm, record, me: me, today: scope.book.today),
+            onOk: () => _putAway(context, scope.book, record),
+          ),
       ],
     );
   }

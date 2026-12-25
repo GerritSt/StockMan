@@ -1,6 +1,7 @@
 import '../../farm/breed.dart';
 import '../../farm/farm.dart';
 import '../../farm/groups.dart';
+import '../../farm/in_and_out.dart';
 import '../../farm/list/loads.dart';
 import '../../farm/news.dart';
 import '../../farm/people.dart';
@@ -68,6 +69,8 @@ String changesWords(Farm farm, List<Done> work) {
       return ('$name added', 'New camp');
     case 'group-renamed':
       return ('${groupTitle(before(What.name) ?? '')} is now ${groupTitle(name)}', 'New name');
+    case 'camp-renamed':
+      return ('${before(What.name) ?? ''} is now $name', 'New name');
     case 'group-moved':
       final from = farm.campName(before(What.camp));
       return ('${groupNow(farm, record.about.first)} moved to $camp', from.isEmpty ? '' : 'From $from');
@@ -76,7 +79,10 @@ String changesWords(Farm farm, List<Done> work) {
     case 'farm-renamed':
       return ('The farm is now called $name', '');
     default:
-      return (_isNotice(record) ? noticeWords(farm, record, me: '') : 'Update the app to see this', '');
+      return (
+        _isNotice(record) ? noticeWords(farm, record, me: '', today: today) : 'Update the app to see this',
+        '',
+      );
   }
 }
 
@@ -107,7 +113,7 @@ bool _isNotice(Record record) =>
     record.changes.any((one) => const {What.profile, What.recorder, What.left}.contains(one.what));
 
 /// What everyone should know: Ben joined as foreman. [me] is who reads it.
-String noticeWords(Farm farm, Record record, {required String me}) {
+String noticeWords(Farm farm, Record record, {required String me, required Day today}) {
   final by = farm.personName(record.person);
   if (record.answers != null) return '$by answered: ${answerWords(farm, record)}';
   if (farm.takeover(record) case final taken?) {
@@ -116,6 +122,8 @@ String noticeWords(Farm farm, Record record, {required String me}) {
     final mine = taken.from == me ? '. What you saved is in it.' : '';
     return '${farm.personName(taken.by)} took over $name$mine';
   }
+  final early = farm.soldTooEarly.where((one) => one.dose == record).toList();
+  if (early.isNotEmpty) return soldTooEarlyWords(farm, early, today: today);
   final person = record.about.firstOrNull ?? '', who = person == me ? 'you' : farm.personName(person);
   final profile = record.changes.where((one) => one.what == What.profile).firstOrNull?.to;
   return switch (record.kind) {

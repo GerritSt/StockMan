@@ -65,6 +65,8 @@ extension InAndOut on FarmBook {
         if (note.trim().isNotEmpty) 'note': note.trim(),
       },
       changes: [
+        // With her first calf she is a cow, also when it was born dead.
+        if (cow.kind == 'heifer') Change(mother, What.kind, 'cow'),
         for (final (index, calf) in calves.indexed)
           if (ids[index] case final id?) ...[
             Change(id, What.type, Type.animal),
@@ -164,7 +166,26 @@ extension InAndOut on FarmBook {
   });
 }
 
+/// An animal that was sold while a dose still kept it from slaughter, and nobody knew that at the sale.
+typedef SoldTooEarly = ({String animal, Record sale, Record dose, Day until});
+
 extension SlaughterDates on Farm {
+  /// The dose came from another phone after the sale. What the seller did know stands in the sale itself.
+  List<SoldTooEarly> get soldTooEarly => worked('soldTooEarly', () {
+    final found = <SoldTooEarly>[];
+    for (final animal in gone.where((one) => one.left == 'sold')) {
+      final sale = changes(animal.id, What.left).last.record;
+      final known = (sale.data['early'] as List? ?? const []).contains(animal.id);
+      if (known || !animal.mayNotBeSlaughtered(sale.on)) continue;
+      final until = animal.noSlaughterUntil!;
+      final dose = [animal.id, ...twins(animal.id)]
+          .expand((one) => changes(one, What.noSlaughterUntil))
+          .firstWhere((one) => one.to == until.text && !wasDiscarded(one.record));
+      found.add((animal: animal.id, sale: sale, dose: dose.record, until: until));
+    }
+    return found;
+  });
+
   /// Those of [animals] that a dose, a treatment or a dip still keeps from slaughter on that day.
   List<String> notForSlaughter(List<String> animals, Day on) => [
     for (final id in animals)

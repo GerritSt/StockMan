@@ -113,8 +113,21 @@ class _StockManState extends State<StockMan> {
 }
 
 /// The pages that this person needs, one of them open.
-class FarmPages extends StatelessWidget {
+class FarmPages extends StatefulWidget {
   const FarmPages({super.key});
+
+  @override
+  State<FarmPages> createState() => _FarmPagesState();
+}
+
+class _FarmPagesState extends State<FarmPages> {
+  final _herd = ScrollController();
+
+  @override
+  void dispose() {
+    _herd.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -130,11 +143,12 @@ class FarmPages extends StatelessWidget {
               child: switch (page) {
                 MainPage.farm => const FarmPage(),
                 MainPage.work => const WorkPage(),
-                MainPage.herd => const HerdPage(),
+                MainPage.herd => HerdPage(scroll: _herd),
               },
             ),
         ],
       ),
+      floatingActionButton: scope.page == MainPage.herd ? AddCattleButton(_herd) : null,
       bottomNavigationBar: const PageBar(),
     );
   }

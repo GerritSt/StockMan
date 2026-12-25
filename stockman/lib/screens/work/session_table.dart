@@ -170,12 +170,16 @@ class SessionRow extends StatelessWidget {
     this.animalId, {
     super.key,
     this.last = false,
+    this.was,
     required this.mayRecord,
     required this.onTap,
   });
 
   final Session session;
   final String animalId;
+
+  /// The older tag that a search found it by.
+  final String? was;
   final bool last, mayRecord;
 
   /// Gives the job as well when its own column was tapped.
@@ -190,7 +194,16 @@ class SessionRow extends StatelessWidget {
       child: ColumnsRow(
         height: 58,
         colour: colour,
-        tag: _cell(null, EarTag(tag: animal.tag, colour: animal.colour)),
+        tag: _cell(
+          null,
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              EarTag(tag: animal.tag, colour: animal.colour),
+              if (was != null) Text('Was $was', style: Look.small.copyWith(color: Look.warning)),
+            ],
+          ),
+        ),
         others: [for (final job in session.jobs) _cell(job, _result(animal, job))],
       ),
     );

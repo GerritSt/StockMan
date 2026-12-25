@@ -59,7 +59,13 @@ class FoundInSession extends StatelessWidget {
               children: [
                 SessionColumnNames(session),
                 for (final animal in here)
-                  SessionRow(session, animal, mayRecord: onAdd != null, onTap: (job) => onTap(animal, job)),
+                  SessionRow(
+                    session,
+                    animal,
+                    was: farm.foundBy(farm.animal(animal)!, typed),
+                    mayRecord: onAdd != null,
+                    onTap: (job) => onTap(animal, job),
+                  ),
               ],
             ),
           ),
@@ -70,6 +76,10 @@ class FoundInSession extends StatelessWidget {
             ListTile(
               leading: EarTag(tag: animal.tag, colour: animal.colour),
               title: Text(kindOf(animal)),
+              subtitle: switch (farm.foundBy(animal, typed)) {
+                final was? => Text('Was $was'),
+                null => null,
+              },
               trailing: Text('Add', style: Look.strong.copyWith(color: Look.main)),
               onTap: () => onAdd!(animal),
             ),

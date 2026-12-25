@@ -1,6 +1,7 @@
 import '../../farm/attention.dart';
 import '../../farm/cattle.dart';
 import '../../farm/farm.dart';
+import '../../farm/in_and_out.dart';
 import '../../farm/record.dart';
 import 'animal_words.dart';
 import 'count_words.dart';
@@ -189,6 +190,15 @@ String leftWords(Farm farm, Animal animal, {required Day today}) {
     '$title ${_inside(dayWords(record.on, today: today))}',
     if (lines.isNotEmpty) _small(lines.first),
   ].join(', ');
+}
+
+/// 0017 was sold to Karoo Auctions, but may not be slaughtered until 7 Jan. Of several animals that one dose
+/// kept from slaughter, the buyers are all named.
+String soldTooEarlyWords(Farm farm, List<SoldTooEarly> sold, {required Day today}) {
+  final one = sold.length == 1, buyers = {for (final each in sold) '${each.sale.data['buyer']}'};
+  return '${one ? _tag(farm, sold.single.animal) : cattleWords(sold.length)} ${one ? 'was' : 'were'} sold to '
+      '${_list(buyers.toList())}, but may not be slaughtered until '
+      '${_inside(dayWords(sold.first.until, today: today))}. That was not known at the sale.';
 }
 
 /// The same as a title with a small line below it, for the list of everything that waits.

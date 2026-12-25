@@ -124,14 +124,26 @@ extension Cattle on Farm {
       if (animal.tag.isEmpty && now(animal.id, What.untagged) != true) animal,
   ];
 
-  /// Animals whose tag has this text in it. The exact tag comes first.
+  /// Animals whose tag has this text in it. The exact tag comes first. After those come the ones that had such
+  /// a tag before, so that a number that someone else carries now never opens the wrong animal.
   List<Animal> find(String text) {
+    final typed = text.trim(), exact = <Animal>[], part = <Animal>[], wasExact = <Animal>[], was = <Animal>[];
+    for (final animal in cattle) {
+      if (animal.tag.contains(typed)) {
+        (animal.tag == typed ? exact : part).add(animal);
+      } else if (foundBy(animal, typed) case final old?) {
+        (old == typed ? wasExact : was).add(animal);
+      }
+    }
+    return [...exact, ...part, ...wasExact, ...was];
+  }
+
+  /// The older tag that [find] knew this animal by. Null when its tag of now has the text in it.
+  String? foundBy(Animal animal, String text) {
     final typed = text.trim();
-    final found = [
-      for (final animal in cattle)
-        if (animal.tag.contains(typed)) animal,
-    ];
-    return [...found.where((a) => a.tag == typed), ...found.where((a) => a.tag != typed)];
+    if (typed.isEmpty || animal.tag.contains(typed)) return null;
+    final old = oldTags(animal.id).where((tag) => tag.contains(typed));
+    return old.where((tag) => tag == typed).firstOrNull ?? old.firstOrNull;
   }
 
   bool tagInUse(String tag) => cattle.any((animal) => animal.tag == tag.trim());

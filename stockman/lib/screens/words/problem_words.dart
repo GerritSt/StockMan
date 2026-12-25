@@ -20,6 +20,8 @@ String problemWords(Object problem) => switch (problem) {
   FarmProblem.lastFarmer => 'A farm needs a farmer.',
   AccountProblem.noSignal || ServiceProblem.noSignal => 'This needs signal. Try again.',
   AccountProblem.wrongPassword => 'The email or password is wrong.',
+  AccountProblem.wrongPasswordOrGoogle =>
+    'The email or password is wrong. If you used Google before, go back and choose Continue with Google.',
   AccountProblem.emailInUse => 'This email already has an account.',
   AccountProblem.emailRefused => 'This email can\'t be used. Check it.',
   AccountProblem.tooManyTries => 'Too many tries. Wait a few minutes.',

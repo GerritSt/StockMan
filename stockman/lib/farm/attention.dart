@@ -58,7 +58,7 @@ extension AttentionOnFarm on Farm {
     if (!has(animal)) return const [];
     final tag = now(animal, What.tag) as String? ?? '';
     return [
-      if (now(animal, What.check) case final Data check)
+      if (_check(animal) case final Data check)
         Attention(Waits.check, animal, words: check['why'] as String, on: Day(check['on'] as String)),
       if (now(animal, What.missing) case final Data missing)
         Attention(
@@ -79,6 +79,10 @@ extension AttentionOnFarm on Farm {
       if (tag.isEmpty) Attention(Waits.noTag, animal, quiet: now(animal, What.untagged) == true),
     ];
   }
+
+  /// What a session that was thrown away asked to look at doesn't count.
+  Object? _check(String animal) =>
+      changes(animal, What.check).where((one) => !wasDiscarded(one.record)).lastOrNull?.to;
 
   Attention? waiting(String animal, Waits waits) =>
       attentionOf(animal).where((one) => one.waits == waits).firstOrNull;

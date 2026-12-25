@@ -32,6 +32,9 @@ class User {
 enum AccountProblem implements Exception {
   noSignal,
   wrongPassword,
+
+  /// The same, while this person may have made the account with Google. Such an account has no password.
+  wrongPasswordOrGoogle,
   emailInUse,
 
   /// The service doesn't accept this address, for example because it does not exist.

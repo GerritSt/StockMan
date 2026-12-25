@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../farm/attention.dart';
 import '../../farm/cattle.dart';
 import '../../farm/farm.dart';
+import '../../farm/in_and_out.dart';
 import '../../farm/people.dart';
 import '../../farm/questions.dart';
 import '../../farm/record.dart';
@@ -47,7 +48,15 @@ class CardNotices extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), farm = scope.farm, today = scope.book.today;
-    if (_hasLeft(animal)) return NoticeLine(leftWords(farm, animal, today: today));
+    if (_hasLeft(animal)) {
+      return Column(
+        children: [
+          NoticeLine(leftWords(farm, animal, today: today)),
+          for (final one in farm.soldTooEarly.where((one) => one.animal == animal.id))
+            NoticeLine(soldTooEarlyWords(farm, [one], today: today)),
+        ],
+      );
+    }
     return Column(
       children: [
         for (final one in farm.attentionOf(animal.id))

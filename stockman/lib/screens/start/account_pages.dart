@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../account/account.dart';
 import '../farm_scope.dart';
 import '../look/look.dart';
 import 'form_page.dart';
@@ -139,7 +140,12 @@ class _AccountFormState extends State<_AccountForm> {
     if (_isNew) {
       await account.register(name: _name.text, email: _email.text, password: _password.text);
     } else {
-      await account.signIn(email: _email.text, password: _password.text);
+      try {
+        await account.signIn(email: _email.text, password: _password.text);
+      } on AccountProblem catch (problem) {
+        if (problem != AccountProblem.wrongPassword || !await account.offersGoogle) rethrow;
+        throw AccountProblem.wrongPasswordOrGoogle;
+      }
     }
     // The phone may offer to keep the password.
     TextInput.finishAutofillContext();
