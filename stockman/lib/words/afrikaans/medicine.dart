@@ -1,7 +1,7 @@
 /// The texts about doses, bottles and slaughter. A wrong word here can hurt an animal or a person. Gerrit agreed to
 /// them on 26 December 2026.
 ///
-/// Change one or add one, and he has to read it again.
+/// Change one or add one, and he has to read it again. He was asked about slagdatum and etiket, and kept both.
 const medicineInAfrikaans = {
   'No slaughter': 'Mag nie geslag word nie',
   'No slaughter today': 'Mag nie vandag geslag word nie',

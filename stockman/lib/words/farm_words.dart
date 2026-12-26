@@ -61,7 +61,7 @@ const farmWords = {
   'treated': 'gedokter',
   'lame': 'kreupel', // Or: mank.
   'medicine': 'medisyne',
-  'batch': 'lotnommer', // Or: batch. As it stands on the bottle.
+  'batch': 'lotnommer', // Gerrit kept this one. As it stands on the bottle.
   // How the app talks.
   'save': 'stoor', // Or: bêre.
   'saved': 'gestoor',
