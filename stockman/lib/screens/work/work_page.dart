@@ -10,7 +10,7 @@ import '../herd/herd_page.dart';
 import '../look/header.dart';
 import '../look/look.dart';
 import '../look/word_button.dart';
-import '../people/profile_page.dart';
+import '../settings/settings_page.dart';
 import '../together/what_changed.dart';
 import '../words/session_words.dart';
 import 'attention_list.dart';
@@ -35,7 +35,7 @@ class WorkPage extends StatelessWidget {
     final mine = farm.sessions.where((one) => scope.book.mayRecordIn(one.id));
     final done = farm.workDone;
     return Scaffold(
-      appBar: FarmHeader(tr('Work'), actions: [FindTagButton(), ProfileButton()]),
+      appBar: FarmHeader(tr('Work'), actions: [FindTagButton(), SettingsButton()]),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 16),
         children: [

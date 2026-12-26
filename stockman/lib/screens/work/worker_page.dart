@@ -9,7 +9,7 @@ import '../farm_scope.dart';
 import '../herd/herd_page.dart';
 import '../look/header.dart';
 import '../look/look.dart';
-import '../people/profile_page.dart';
+import '../settings/settings_page.dart';
 import '../together/what_changed.dart';
 import '../words/session_words.dart';
 import 'new_session.dart';
@@ -30,7 +30,7 @@ class WorkerPage extends StatelessWidget {
       (work) => work.record.person == book.me.person && work.record.on == book.today,
     );
     return Scaffold(
-      appBar: FarmHeader(tr('Work'), actions: [FindTagButton(), ProfileButton()]),
+      appBar: FarmHeader(tr('Work'), actions: [FindTagButton(), SettingsButton()]),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 16),
         children: [

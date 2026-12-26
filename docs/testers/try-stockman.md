@@ -54,7 +54,7 @@ Try it outside too, in the sun and with one hand.
 
 ## 4. Tell us
 
-1. Tap the round button with your letter, at the top right. Then tap **Send feedback**.
+1. Tap the gear at the top right, for **Settings**. Then tap **Talk to us**.
 2. Choose **Something is wrong**, **I miss something** or **I like this**.
 3. Say it in your own words and tap **Send**. Your phone asks how to send it. Choose WhatsApp, or what you normally use, and send it to Gerrit.
 

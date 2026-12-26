@@ -19,6 +19,7 @@ import '../../pictures.dart';
 import '../app_test.dart' show designFarm, openApp;
 import '../farm/open_farm.dart';
 import '../herd/on_farm.dart' show becomeWorker;
+import '../people/two_phones.dart' show openFarmPart;
 
 /// The three places for a photo, the way someone uses them. The photos are of nobody and of no real farm.
 void main() {
@@ -121,9 +122,9 @@ void main() {
 
     testWidgets('a person has a photo in the place of the letter, $width wide', (tester) async {
       await open(tester, width: width, height: height, text: text);
-      await tester.tap(find.byTooltip('Your profile'));
+      await tester.tap(find.byTooltip('Settings'));
       await tester.pumpAndSettle();
-      await tap(tester, 'Your account');
+      await tap(tester, 'Your details');
       expect(find.text('Not yet'), findsOneWidget);
       await tapOn(tester, find.bySemanticsLabel('Add photo'));
       expect(find.text('Photo of you'), findsOneWidget);
@@ -141,11 +142,13 @@ void main() {
       await savePicture(tester, 'photos-profile$small');
       expect(tester.widget<PersonSign>(find.byType(PersonSign)).photo, withoutPlace(herd));
 
-      await tapOn(tester, find.text('People'));
+      await openFarmPart(tester, 'People on the farm');
       expect(tester.widget<PersonSign>(find.byType(PersonSign).last).photo, isNotNull);
       await savePicture(tester, 'photos-people$small');
-      await tester.pageBack();
-      await tester.pumpAndSettle();
+      for (var page = 0; page < 2; page++) {
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+      }
 
       await toTheTop();
       await tapOn(tester, find.bySemanticsLabel('Change photo'));

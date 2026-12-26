@@ -14,7 +14,7 @@ void main() {
   setUpAll(loadFonts);
   tearDown(() => language = Language.english);
 
-  testWidgets('the first page asks the language, and the profile changes it, on this phone only', (
+  testWidgets('the first page asks the language, and the settings change it, on this phone only', (
     tester,
   ) async {
     onPhone(tester);
@@ -30,13 +30,13 @@ void main() {
     await openStockMan(tester, files: files, account: await anna());
     await tapOn(tester, tr('Try a sample farm'));
     final told = openFarm(tester).farm.records.length;
-    await tapOn(tester, find.byTooltip(tr('Your profile')));
-    await tapOn(tester, 'Taal (Language)');
+    await tapOn(tester, find.byTooltip(tr('Settings')));
+    await tapOn(tester, 'Taal');
     await savePicture(tester, 'afrikaans/choose-language');
     await tapOn(tester, 'English');
     expect(files.chosenLanguage, 'en');
     // The page that was open stays open, and only its words change.
-    expect(find.text('Profile'), findsWidgets);
+    expect(find.text('Settings'), findsWidgets);
     expect(openFarm(tester).farm.records, hasLength(told));
   });
 

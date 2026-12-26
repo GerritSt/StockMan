@@ -5,6 +5,7 @@ import 'package:stockman/farm/people.dart';
 
 import '../../account/stand_in_account.dart';
 import '../../sharing/stand_in_service.dart';
+import '../../day_steps.dart';
 import '../../stand_ins.dart';
 import '../start/open_app.dart';
 
@@ -52,9 +53,15 @@ Future<void> backToFarm(WidgetTester tester) async {
 
 Future<void> openPeoplePage(WidgetTester tester) async {
   await backToFarm(tester);
-  await tester.tap(find.byTooltip('Your profile'));
+  await tester.tap(find.byTooltip('Settings'));
   await tester.pumpAndSettle();
-  await tap(tester, 'People');
+  await openFarmPart(tester, 'People on the farm');
+}
+
+/// From the settings to a line of the farm, such as its people. A worker reads another line on the photo.
+Future<void> openFarmPart(WidgetTester tester, String line) async {
+  await tapOn(tester, find.textContaining('eople and medicine'));
+  await tap(tester, line);
 }
 
 /// Makes a code on the phone that is shown now, and gives it back as it stands on the screen.

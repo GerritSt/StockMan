@@ -8,10 +8,10 @@ updated: 2026-12-26
 
 ## What it does
 
-- **Choose Afrikaans or English** on the first page, or later on the profile under **Language (Taal)**. The app starts in the language of the phone and remembers the choice.
+- **Choose Afrikaans or English** on the first page, or later in **Settings** under **Language**. The app starts in the language of the phone and remembers the choice.
 - **Each person has their own.** One phone can be in Afrikaans and another in English on the same farm. The records are the same.
 - **Files follow the phone.** Excel, Word and print come in the language of the person who makes them, and StockMan reads its own Excel file back in both.
-- **Say it your way.** In Afrikaans, Send feedback has one more choice: **Ons sê dit anders.**
+- **Say it your way.** In Afrikaans, Talk to us has one more choice: **Ons sê dit anders.**
 
 ![The first page, the farm, the work and an animal](pictures/afrikaans-pages-1.png)
 

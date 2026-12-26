@@ -40,7 +40,7 @@ class _PeoplePageState extends State<_PeoplePage> {
     final scope = FarmScope.of(context), farm = scope.farm, me = scope.book.me.person;
     final mayChange = scope.can(Act.changePeople), code = mayChange ? openCode(scope.book) : null;
     return Scaffold(
-      appBar: FarmHeader(tr('People')),
+      appBar: FarmHeader(tr('People on the farm')),
       body: ListView(
         children: [
           _PersonRow(

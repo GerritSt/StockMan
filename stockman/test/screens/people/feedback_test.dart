@@ -22,9 +22,9 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tap(tester, 'Try a sample farm');
-    await tester.tap(find.byTooltip('Your profile'));
+    await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
-    await tap(tester, 'Send feedback');
+    await tap(tester, 'Talk to us');
   }
 
   testWidgets('it sends only what was typed and the version, and stays when they change their mind', (
@@ -52,7 +52,7 @@ void main() {
     await tap(tester, 'Send');
     expect(sent.last, 'A list of bulls\n\nStockMan $appVersion');
     expect(find.text('Say it in your own words'), findsNothing);
-    expect(find.text('Where are my records?'), findsOneWidget);
+    expect(find.text('My records'), findsOneWidget);
   });
 
   testWidgets('when the phone can\'t send, it says so and keeps the words', (tester) async {

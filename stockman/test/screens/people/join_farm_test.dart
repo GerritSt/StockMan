@@ -110,16 +110,18 @@ void main() {
     await tap(tester, 'Start');
     await openFarm(tester).renameMe('Ben Botha');
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Your profile'));
+    await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
+    await tap(tester, 'Another farm');
     await join(tester, code);
     await tap(tester, 'Open the farm');
     final book = openFarm(tester);
     expect((book.farm.farmName, book.farm.personName(book.me.person)), ('Sample Farm', 'Ben Botha'));
     expect(await ben.files.of(ben.account.user!.id), hasLength(2));
 
-    await tester.tap(find.byTooltip('Your profile'));
+    await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
+    await tap(tester, 'Another farm');
     await tap(tester, 'Go to my own farm');
     expect(openFarm(tester).farm.farmName, 'Doornhoek');
   });
@@ -128,8 +130,9 @@ void main() {
     final (anna, _, code) = await invited(tester, 'Worker');
     await anna.pickUp(tester);
     final book = openFarm(tester);
-    await tester.tap(find.byTooltip('Your profile'));
+    await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
+    await tap(tester, 'Another farm');
     await join(tester, code);
     expect(openFarm(tester), same(book));
     expect(book.profile, Profile.farmer);

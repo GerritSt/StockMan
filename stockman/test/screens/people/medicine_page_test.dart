@@ -8,6 +8,7 @@ import 'package:stockman/farm/record.dart';
 import '../../pictures.dart';
 import '../../stand_ins.dart';
 import '../start/open_app.dart';
+import 'two_phones.dart' show openFarmPart;
 
 void main() {
   setUpAll(loadFonts);
@@ -21,9 +22,9 @@ void main() {
     await tap(tester, 'Try a sample farm');
     book = openFarm(tester);
     await first?.call();
-    await tester.tap(find.byTooltip('Your profile'));
+    await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
-    await tap(tester, 'Medicine');
+    await openFarmPart(tester, 'Medicine we use');
   }
 
   List<Product> products() => book.farm.productsFor(const Vaccinate());

@@ -27,7 +27,7 @@ class _MedicinePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final medicine = medicineOf(FarmScope.of(context).farm);
     return Scaffold(
-      appBar: FarmHeader(tr('Medicine')),
+      appBar: FarmHeader(tr('Medicine we use')),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 20),
         children: [

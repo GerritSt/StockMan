@@ -10,8 +10,8 @@ import '../herd/herd_page.dart';
 import '../look/choices.dart';
 import '../look/header.dart';
 import '../look/look.dart';
-import '../people/profile_page.dart';
 import '../photos/farm_photo.dart';
+import '../settings/settings_page.dart';
 import '../together/camp_of.dart';
 import '../together/what_changed.dart';
 import '../words/count_words.dart';
@@ -27,7 +27,7 @@ class FarmPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final scope = FarmScope.of(context), farm = scope.farm;
     return Scaffold(
-      appBar: FarmHeader('StockMan', line: false, actions: [const FindTagButton(), const ProfileButton()]),
+      appBar: FarmHeader('StockMan', line: false, actions: [const FindTagButton(), const SettingsButton()]),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 16),
         children: [

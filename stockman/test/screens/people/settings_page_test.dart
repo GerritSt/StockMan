@@ -10,6 +10,7 @@ import 'package:stockman/farm/record.dart';
 import 'package:stockman/screens/app.dart';
 
 import '../../account/stand_in_account.dart';
+import '../../day_steps.dart';
 import '../../pictures.dart';
 import '../../stand_ins.dart';
 import '../start/open_app.dart';
@@ -17,28 +18,30 @@ import '../start/open_app.dart';
 void main() {
   setUpAll(loadFonts);
 
-  Future<void> openProfile(WidgetTester tester) async {
-    await tester.tap(find.byTooltip('Your profile'));
+  Future<void> openSettings(WidgetTester tester) async {
+    await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
   }
 
-  /// Anna on her sample farm, with her profile open.
+  /// Anna on her sample farm, with the settings open.
   Future<StandInAccount> open(WidgetTester tester, {MemoryFiles? files}) async {
     final account = await anna();
     await openStockMan(tester, files: files ?? MemoryFiles(), account: account);
     await tap(tester, 'Try a sample farm');
-    await openProfile(tester);
+    await openSettings(tester);
     return account;
   }
 
   testWidgets('it shows who I am and changes my name, also on what I recorded', (tester) async {
     onPhone(tester);
     await open(tester);
-    expect(find.text('anna@example.com'), findsOneWidget);
-    expect(find.text('Farmer'), findsOneWidget);
-    await savePicture(tester, 'sign-in-and-people-profile');
+    expect(find.text('Anna'), findsOneWidget);
+    expect(find.text('Sample Farm'), findsOneWidget);
+    expect(find.text('anna@example.com'), findsNothing);
+    await savePicture(tester, 'settings');
 
-    await tap(tester, 'Your account');
+    await tap(tester, 'Your details');
+    expect(find.text('anna@example.com'), findsOneWidget);
     await savePicture(tester, 'account-page-open');
     await tester.tap(find.bySemanticsLabel('Change name'));
     await tester.pumpAndSettle();
@@ -57,7 +60,7 @@ void main() {
   });
 
   Future<void> openPassword(WidgetTester tester) async {
-    await tap(tester, 'Your account');
+    await tap(tester, 'Your details');
     await tester.tap(find.bySemanticsLabel('Change password'));
     await tester.pumpAndSettle();
   }
@@ -126,12 +129,11 @@ void main() {
     await account.signInWithGoogle();
     await openStockMan(tester, files: MemoryFiles(), account: account);
     await tap(tester, 'Try a sample farm');
-    await openProfile(tester);
-    await tap(tester, 'Your account');
+    await openSettings(tester);
+    await tap(tester, 'Your details');
     expect(find.text('Google'), findsOneWidget);
     expect(find.text('Password'), findsNothing);
-    expect(find.text('U.S. Department of Agriculture, CC BY 2.0'), findsOneWidget);
-    await tap(tester, 'Close');
+    await tap(tester, 'Your details');
     expect(find.text('Google'), findsNothing);
   });
 
@@ -139,6 +141,7 @@ void main() {
     final files = MemoryFiles();
     await open(tester, files: files);
     files.stores.values.single.fails = true;
+    await tapOn(tester, 'Photo, people and medicine');
     await tap(tester, 'Name of the farm');
     await tester.enterText(find.byType(TextField), 'Rietvlei');
     await tap(tester, 'Save');
@@ -155,6 +158,7 @@ void main() {
     final account = await open(tester, files: files);
     await openFarm(tester).renameMe('Anna Botha');
     await tester.pumpAndSettle();
+    await tap(tester, 'Another farm');
     await tap(tester, 'Go to my own farm');
     await type(tester, 'Name of your farm', 'Doornhoek');
     await tap(tester, 'Start');
@@ -163,10 +167,12 @@ void main() {
     await openFarm(tester).addCattle([const NewAnimal(tag: '0450', colour: 'blue', kind: 'cow')]);
     await tester.pumpAndSettle();
 
-    await openProfile(tester);
+    await openSettings(tester);
+    await tap(tester, 'Another farm');
     await tap(tester, 'Go to the sample farm');
     expect(openFarm(tester).farm.cattle, hasLength(100));
-    await openProfile(tester);
+    await openSettings(tester);
+    await tap(tester, 'Another farm');
     await tap(tester, 'Go to my own farm');
     expect(openFarm(tester).farm.cattle.single.tag, '0450');
     expect(await files.of(account.user!.id), hasLength(2));
@@ -177,7 +183,7 @@ void main() {
     final files = MemoryFiles();
     final account = await open(tester, files: files);
     final farm = openFarm(tester).me.farm;
-    await tap(tester, 'Your account');
+    await tap(tester, 'Your details');
     await tap(tester, 'Sign out');
     await savePicture(tester, 'sign-in-and-people-sign-out');
     await tap(tester, 'Cancel');
@@ -200,11 +206,26 @@ void main() {
 
   testWidgets('it says where the records are', (tester) async {
     await open(tester);
-    await scrollTo(tester, 'Only on this phone');
     expect(find.text('Only on this phone'), findsOneWidget);
-    await tap(tester, 'Where are my records?');
+    await tap(tester, 'My records');
     expect(find.textContaining('Another phone starts empty'), findsOneWidget);
     await tap(tester, 'Close');
+
+    await tap(tester, 'StockMan 1.0.0');
+    expect(find.textContaining('U.S. Department of Agriculture, CC BY 2.0'), findsOneWidget);
+  });
+
+  testWidgets('a second quick tap in a sheet does not close the page below it', (tester) async {
+    onPhone(tester);
+    await open(tester);
+    await tap(tester, 'My records');
+    final excel = find.text('Get my records in Excel');
+    await tester.tap(excel);
+    await tester.tap(excel, warnIfMissed: false);
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Your details'), findsOneWidget);
   });
 
   testWidgets('a worker can not rename the farm', (tester) async {
@@ -216,10 +237,13 @@ void main() {
       (_) => Entry('profile-changed', changes: [Change(me, What.profile, Profile.worker.name)]),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Worker'), findsOneWidget);
-    await tap(tester, 'Name of the farm');
-    expect(find.byType(TextField), findsNothing);
-    await tap(tester, 'Your account');
+    await tapOn(tester, 'People and medicine');
+    expect(find.text('You are a worker'), findsOneWidget);
+    expect(find.text('Name of the farm'), findsNothing);
+    expect(find.text('Photo of the farm'), findsNothing);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tap(tester, 'Your details');
     await tester.tap(find.bySemanticsLabel('Change name'));
     await tester.pumpAndSettle();
     expect(find.byType(TextField), findsOneWidget);
@@ -242,22 +266,28 @@ void main() {
       await tester.pumpAndSettle();
       await tap(tester, 'Sign out');
       await tap(tester, 'Cancel');
+      await tapOn(tester, 'Photo, people and medicine');
       await tap(tester, 'Name of the farm');
       tester.view.viewInsets = const FakeViewPadding(bottom: 270 * 2);
       await tester.pumpAndSettle();
       expect(find.text('Save').hitTestable(), findsOneWidget);
       tester.view.viewInsets = FakeViewPadding.zero;
       await tap(tester, 'Cancel');
-      await tap(tester, 'Where are my records?');
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(ListView), const Offset(0, 2000));
+      await tester.pumpAndSettle();
+      await tap(tester, 'Your details');
+      if (width == 320 && text == 1.3) await savePicture(tester, 'settings-small');
+      await tap(tester, 'My records');
       await tap(tester, 'Close');
-      if (width == 320 && text == 1.3) await savePicture(tester, 'sign-in-and-people-profile-small');
     });
   }
 
   testWidgets('it says when nothing is sent any more because the sign-in was refused', (tester) async {
     onPhone(tester, height: 900);
     final (anna, _) = await farmOfTwo(tester);
-    await openProfile(tester);
+    await openSettings(tester);
     expect(find.text('On this phone and online'), findsOneWidget);
     anna.service.problems.addAll({
       for (final function in ['send', 'fetch']) function: ServiceProblem.notSignedIn,

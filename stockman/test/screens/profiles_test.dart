@@ -6,6 +6,7 @@ import 'package:stockman/farm/people.dart';
 import 'package:stockman/farm/sessions.dart';
 import 'package:stockman/screens/look/ear_tag.dart';
 
+import '../day_steps.dart';
 import '../pictures.dart';
 import 'people/two_phones.dart';
 import 'start/open_app.dart';
@@ -90,12 +91,18 @@ void main() {
       await tester.pumpAndSettle();
 
       await goTo(tester, 'Work');
-      await tester.tap(find.byTooltip('Your profile'));
+      await tester.tap(find.byTooltip('Settings'));
       await tester.pumpAndSettle();
-      await tap(tester, 'Name of the farm');
-      expect(find.text('Save'), may ? findsOneWidget : findsNothing);
-      if (may) await tap(tester, 'Cancel');
-      await tap(tester, 'People');
+      await tapOn(tester, may ? 'Photo, people and medicine' : 'People and medicine');
+      for (final line in ['Name of the farm', 'Photo of the farm']) {
+        expect(find.text(line), may ? findsOneWidget : findsNothing);
+      }
+      if (may) {
+        await tap(tester, 'Name of the farm');
+        expect(find.text('Save'), findsOneWidget);
+        await tap(tester, 'Cancel');
+      }
+      await tap(tester, 'People on the farm');
       expect(find.text('Invite someone'), may ? findsOneWidget : findsNothing);
       await tap(tester, 'Anna');
       expect(find.text('Take Anna off the farm'), may ? findsOneWidget : findsNothing);

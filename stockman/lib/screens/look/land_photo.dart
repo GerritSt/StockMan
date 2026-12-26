@@ -13,6 +13,7 @@ class LandPhoto extends StatelessWidget {
     this.height = 150,
     this.photo,
     this.onTap,
+    this.opens = false,
   });
 
   final String title, line;
@@ -22,6 +23,9 @@ class LandPhoto extends StatelessWidget {
   final Uint8List? photo;
 
   final VoidCallback? onTap;
+
+  /// Whether an arrow says that a tap opens a page.
+  final bool opens;
 
   /// The photo of the app itself.
   static const standard = AssetImage('assets/images/sample_farm.jpg');
@@ -52,12 +56,20 @@ class LandPhoto extends StatelessWidget {
               colors: [Color(0x00141A0D), Color(0xCC141A0D)],
             ),
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(title, style: Look.sheetTitle.copyWith(color: Colors.white, height: 1.1)),
-              Text(line, style: Look.plain.copyWith(color: Colors.white)),
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: Look.sheetTitle.copyWith(color: Colors.white, height: 1.1)),
+                    Text(line, style: Look.plain.copyWith(color: Colors.white)),
+                  ],
+                ),
+              ),
+              if (opens) const Icon(Icons.chevron_right, color: Colors.white),
             ],
           ),
         ),

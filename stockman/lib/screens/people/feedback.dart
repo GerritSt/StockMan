@@ -14,7 +14,7 @@ const appVersion = '1.0.0+${String.fromEnvironment('STOCKMAN_BUILD', defaultValu
 ///
 /// Nothing from the farm goes along: only what the person picked and typed, and the version of the app.
 Future<void> openFeedback(BuildContext context) =>
-    showSheet(context, title: tr('Send feedback'), builder: (_) => const _Feedback());
+    showSheet(context, title: tr('Talk to us'), builder: (_) => const _Feedback());
 
 class _Feedback extends StatefulWidget {
   const _Feedback();

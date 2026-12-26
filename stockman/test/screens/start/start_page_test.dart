@@ -39,8 +39,9 @@ void main() {
     final files = MemoryFiles(), account = await anna();
     await openStockMan(tester, files: files, account: account);
     await tap(tester, 'Try a sample farm');
-    await tester.tap(find.byTooltip('Your profile'));
+    await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
+    await tap(tester, 'Another farm');
     await tap(tester, 'Go to my own farm');
     await type(tester, 'Name of your farm', 'Doornhoek');
     await tap(tester, 'Start');
@@ -98,8 +99,9 @@ void main() {
       await tap(tester, 'Try a sample farm');
       await makeCode(tester, 'Worker');
       await backToFarm(tester);
-      await tester.tap(find.byTooltip('Your profile'));
+      await tester.tap(find.byTooltip('Settings'));
       await tester.pumpAndSettle();
+      await tap(tester, 'Another farm');
       await tap(tester, 'Go to my own farm');
       await type(tester, 'Name of your farm', 'Doornhoek');
       await tap(tester, 'Start');
@@ -124,8 +126,9 @@ void main() {
       expect((book.farm.farmName, book.profile, book.farm.people.length), ('Doornhoek', Profile.farmer, 1));
       expect(await anna.files.of(anna.account.user!.id), hasLength(2));
 
-      await tester.tap(find.byTooltip('Your profile'));
+      await tester.tap(find.byTooltip('Settings'));
       await tester.pumpAndSettle();
+      await tap(tester, 'Another farm');
       await tap(tester, 'Go to the sample farm');
       expect(openFarm(tester).farm.cattle, hasLength(100));
     });

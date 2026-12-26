@@ -96,7 +96,7 @@ class _RecordsPageState extends State<RecordsPage> {
       final name = fileName(farm.farmName, book.today), sheet = _sheets[_tab];
       final isIn = choice.hasSheet(sheet), shown = choice.shown(sheet);
       return Scaffold(
-        appBar: FarmHeader(tr('Take my records out')),
+        appBar: FarmHeader(tr('Get my records in Excel')),
         body: ListView(
           padding: const EdgeInsets.only(bottom: 12),
           children: [

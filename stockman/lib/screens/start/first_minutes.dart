@@ -65,7 +65,7 @@ class _FirstMinutesState extends State<FirstMinutes> {
             onTap: () => openNewFarm(context, personName: name),
           ),
           _Way(tr('Join a farm'), tr('With the code someone gave you'), onTap: () => openJoinFarm(context)),
-          Text(tr('You can change between farms in your profile.'), style: Look.small),
+          Text(tr('You can change between farms in Settings.'), style: Look.small),
           Align(
             alignment: Alignment.centerRight,
             child: WordButton(tr('Sign out'), onPressed: account.signOut),

@@ -120,8 +120,9 @@ void main() {
       await tester.pumpAndSettle();
 
       // 44. Everything in one file, sent as it is.
-      await tap(find.byTooltip('Your profile'));
-      await tap('Take my records out');
+      await tap(find.byTooltip('Settings'));
+      await tap('My records');
+      await tap('Get my records in Excel');
       expect(find.text('4 sheets, with everything in it'), findsOneWidget);
       await tap('Send it to someone');
       final whole = sheetsOf(sent);
@@ -144,8 +145,9 @@ void main() {
       await tap(find.text('Weights').last);
       await tap('Leave this sheet out');
       await openApp();
-      await tap(find.byTooltip('Your profile'));
-      await tap('Take my records out');
+      await tap(find.byTooltip('Settings'));
+      await tap('My records');
+      await tap('Get my records in Excel');
       expect(find.text('3 sheets, without Weights, 1 column left out'), findsOneWidget);
       await tap('Send it to someone');
       final own = sheetsOf(sent);
@@ -169,7 +171,7 @@ void main() {
 
       await tester.drag(find.byType(ListView).last, const Offset(0, 2000));
       await tester.pumpAndSettle();
-      await tap('Your account');
+      await tap('Your details');
       await tap(find.bySemanticsLabel('Change password'));
       await fill('Old password', 'not-this-one');
       await fill('New password, at least 8 characters', 'another-pass');

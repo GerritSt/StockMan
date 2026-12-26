@@ -27,14 +27,13 @@ void main() {
     'herd': ['Herd'],
     'filter': ['Herd', '(Filter)'],
     'animal': ['Herd', '0017'],
-    'profile': ['Work', '(Your profile)'],
-    'account': ['Work', '(Your profile)', 'Your account'],
-    'people': ['Work', '(Your profile)', 'People'],
-    'person': ['Work', '(Your profile)', 'People', 'Anna'],
-    'medicine': ['Work', '(Your profile)', 'Medicine'],
-    'new-product': ['Work', '(Your profile)', 'Medicine', 'Add a product'],
-    'product': ['Work', '(Your profile)', 'Medicine', 'Sample Vaccine'],
-    'feedback': ['Work', '(Your profile)', 'Send feedback'],
+    'settings': ['Work', '(Settings)'],
+    'account': ['Work', '(Settings)', 'Your details'],
+    'language': ['Work', '(Settings)', 'Language'],
+    'my-records': ['Work', '(Settings)', 'My records'],
+    'another-farm': ['Work', '(Settings)', 'Another farm'],
+    'feedback': ['Work', '(Settings)', 'Talk to us'],
+    'about': ['Work', '(Settings)', 'StockMan 1.0.0'],
     'birth': ['Work', 'Birth'],
     'treat': ['Herd', '0017', 'Treat', 'Lame', 'Sample LA'],
     'new-tag': ['Herd', '0017', 'New tag'],
@@ -42,8 +41,8 @@ void main() {
     'missing': ['Herd', '0017', 'Missing'],
   };
   const forFarmers = {
-    'records-out': ['Work', '(Your profile)', 'Take my records out'],
-    'columns': ['Work', '(Your profile)', 'Take my records out', 'Change the columns'],
+    'records-out': ['Work', '(Settings)', 'My records', 'Get my records in Excel'],
+    'columns': ['Work', '(Settings)', 'My records', 'Get my records in Excel', 'Change the columns'],
   };
   const forWhoChangesTheHerd = {
     'earlier-work': ['Work', 'All earlier work'],
@@ -67,7 +66,7 @@ void main() {
     'change-group': ['Herd', '0017', 'Change group'],
     'sell': ['Work', 'Sell cattle', '0017', 'Use 1 animal'],
     'death': ['Herd', '0017', 'Death'],
-    'invite': ['Work', '(Your profile)', 'People', 'Invite someone'],
+    'invite': ['Work', '(Settings)', 'Photo, people and medicine', 'People on the farm', 'Invite someone'],
   };
 
   for (final (spoken, profile) in [
@@ -82,8 +81,19 @@ void main() {
           final (_, ben) = await farmOfTwo(tester, profile: profile);
           ben.service.noSignal = true;
           language = spoken;
+          final farm = [
+            'Work',
+            '(Settings)',
+            profile == Profile.worker ? 'People and medicine' : 'Photo, people and medicine',
+          ];
           final ways = {
             ...forEveryone,
+            'farm-settings': farm,
+            'people': [...farm, 'People on the farm'],
+            'person': [...farm, 'People on the farm', 'Anna'],
+            'medicine': [...farm, 'Medicine we use'],
+            'new-product': [...farm, 'Medicine we use', 'Add a product'],
+            'product': [...farm, 'Medicine we use', 'Sample Vaccine'],
             if (profile != Profile.worker) ...forWhoChangesTheHerd,
             if (profile == Profile.farmer) ...forFarmers,
           };

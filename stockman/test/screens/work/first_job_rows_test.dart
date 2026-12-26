@@ -121,7 +121,7 @@ void main() {
     await savePicture(tester, 'send-code-tell-us');
 
     await tap(tester, 'Tell us what you think');
-    expect(find.text('Send feedback'), findsOneWidget);
+    expect(find.text('Talk to us'), findsOneWidget);
     await tap(tester, 'Cancel');
     expect(find.text('Tell us what you think'), findsNothing);
     expect(find.text('1'), findsNWidgets(2));
@@ -142,7 +142,7 @@ void main() {
     await tester.pumpAndSettle();
     files.stores.values.single.fails = true;
     await tap(tester, 'Tell us what you think');
-    expect(find.text('Send feedback'), findsOneWidget);
+    expect(find.text('Talk to us'), findsOneWidget);
     await tap(tester, 'Cancel');
     expect(find.text('Tell us what you think'), findsOneWidget);
   });

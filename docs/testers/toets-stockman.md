@@ -54,7 +54,7 @@ Probeer dit ook buite, in die son en met een hand.
 
 ## 4. Laat weet ons
 
-1. Tik op die ronde knoppie met jou letter, regs bo. Tik dan op **Stuur terugvoer**.
+1. Tik op die ratjie regs bo, vir **Instellings**. Tik dan op **Praat met ons**.
 2. Kies **Iets is verkeerd**, **Iets kort** of **Ek hou hiervan**. Is 'n woord in die app nie die een wat jy gebruik nie, kies dan **Ons sê dit anders**.
 3. Sê dit in jou eie woorde, in Afrikaans of Engels, en tik op **Stuur**. Jou foon vra hoe om dit te stuur. Kies WhatsApp, of wat jy gewoonlik gebruik, en stuur dit vir Gerrit.
 

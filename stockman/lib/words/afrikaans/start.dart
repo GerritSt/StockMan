@@ -23,9 +23,9 @@ const startInAfrikaans = {
   'Start with my own cattle': 'Begin met my eie beeste',
   'Type the tags. They stay on this phone only, for now.':
       'Tik die nommers in. Hulle bly vir eers net op hierdie foon.',
-  'Join a farm': 'Kom by ’n plaas',
+  'Join a farm': 'Sluit aan by ’n plaas',
   'With the code someone gave you': 'Met die kode wat iemand vir jou gegee het',
-  'You can change between farms in your profile.': 'Jy kan in jou profiel tussen plase wissel.',
+  'You can change between farms in Settings.': 'Jy kan onder Instellings tussen plase wissel.',
   'Sign out': 'Teken uit',
   'Start a farm': 'Begin ’n plaas',
   'Start': 'Begin',

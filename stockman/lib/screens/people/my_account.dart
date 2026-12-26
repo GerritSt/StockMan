@@ -16,9 +16,8 @@ import '../photos/ask_photo.dart';
 import '../photos/one_photo.dart';
 import '../words/photo_words.dart';
 import 'edit_account.dart';
-import 'feedback.dart';
 
-/// The person on top of the profile. A tap folds their account open below it, and each line of it opens where
+/// The person on top of the settings. A tap folds their details open below it, and each line of it opens where
 /// it stands, as on the card of an animal.
 class MyAccount extends StatefulWidget {
   const MyAccount({super.key});
@@ -51,7 +50,6 @@ class _MyAccountState extends State<MyAccount> {
         _Me(
           name: name,
           photo: photo?.bytes,
-          email: user?.email ?? '',
           folded: _folded,
           onTap: () => setState(() {
             _folded = !_folded;
@@ -109,13 +107,12 @@ class _MyAccountState extends State<MyAccount> {
                 },
               ),
             ),
-          _line(tr('Version'), appVersion.split('+').first),
-          _line(tr('Farm photo'), 'U.S. Department of Agriculture, CC BY 2.0'),
           Container(
             decoration: const BoxDecoration(
-              border: Border(top: BorderSide(color: Look.line)),
+              border: Border.symmetric(horizontal: BorderSide(color: Look.line)),
             ),
-            padding: const EdgeInsets.fromLTRB(Look.side - 8, 4, Look.side - 8, 0),
+            padding: const EdgeInsets.fromLTRB(Look.side - 8, 4, Look.side - 8, 4),
+            margin: const EdgeInsets.only(bottom: 14),
             alignment: Alignment.centerLeft,
             child: WordButton(tr('Sign out'), onPressed: () => _askSignOut(context)),
           ),
@@ -151,17 +148,11 @@ class _MyAccountState extends State<MyAccount> {
   }
 }
 
-/// The first letter, the name and the email address.
+/// The photo or first letter, and the name.
 class _Me extends StatelessWidget {
-  const _Me({
-    required this.name,
-    required this.photo,
-    required this.email,
-    required this.folded,
-    required this.onTap,
-  });
+  const _Me({required this.name, required this.photo, required this.folded, required this.onTap});
 
-  final String name, email;
+  final String name;
   final Uint8List? photo;
   final bool folded;
   final VoidCallback onTap;
@@ -182,15 +173,12 @@ class _Me extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(name, style: Look.heading.copyWith(fontSize: 22, height: 1.2)),
-                  Text(email, style: Look.small),
+                  Text(tr('Your details'), style: Look.plain.copyWith(color: Look.quiet)),
                 ],
               ),
             ),
             const SizedBox(width: 10),
-            Text(
-              folded ? tr('Your account') : tr('Close'),
-              style: Look.strong.copyWith(color: Look.main, decoration: TextDecoration.underline),
-            ),
+            Icon(folded ? Icons.expand_more : Icons.expand_less, color: Look.main),
           ],
         ),
       ),

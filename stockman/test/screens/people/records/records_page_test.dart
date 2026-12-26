@@ -41,9 +41,10 @@ void main() {
     );
     await tester.pumpAndSettle();
     if (find.text('Try a sample farm').evaluate().isNotEmpty) await tap(tester, 'Try a sample farm');
-    await tester.tap(find.byTooltip('Your profile'));
+    await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
-    await tap(tester, 'Take my records out');
+    await tap(tester, 'My records');
+    await tap(tester, 'Get my records in Excel');
   }
 
   Future<void> press(WidgetTester tester, String label) async {
@@ -173,13 +174,11 @@ void main() {
       onPhone(tester);
       final (_, ben) = await farmOfTwo(tester, profile: profile);
       await ben.pickUp(tester);
-      await tester.tap(find.byTooltip('Your profile'));
+      await tester.tap(find.byTooltip('Settings'));
       await tester.pumpAndSettle();
-      await scrollTo(tester, 'Where are my records?');
-      await tester.drag(find.byType(ListView).last, const Offset(0, -400));
-      await tester.pumpAndSettle();
-      expect(find.text('Send feedback'), findsOneWidget);
-      expect(find.text('Take my records out'), findsNothing);
+      await tap(tester, 'My records');
+      expect(find.textContaining('On this phone first'), findsOneWidget);
+      expect(find.text('Get my records in Excel'), findsNothing);
     });
   }
 

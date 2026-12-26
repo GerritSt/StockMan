@@ -44,7 +44,6 @@ const farmInAfrikaans = {
   'Choose the product': 'Kies die middel',
   'Nobody was dipped': 'Niemand is [dipped] nie',
   'Yes, dipped': 'Ja, [dipped]',
-  'Your profile': 'Jou profiel',
   'Sample farm, nothing here is real': 'Voorbeeldplaas, niks hier is eg nie',
   'Mark {who} as missing?': 'Merk {who} as [missing]?',
   'Not saved': 'Nie [saved] nie',

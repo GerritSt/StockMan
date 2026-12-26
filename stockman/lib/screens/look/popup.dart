@@ -165,6 +165,13 @@ class AnimalTop extends StatelessWidget {
   );
 }
 
+/// Closes this sheet and goes on with [next]. A second quick tap does nothing, so it never closes the page too.
+void closeThen(BuildContext sheet, VoidCallback next) {
+  if (!(ModalRoute.of(sheet)?.isCurrent ?? false)) return;
+  Navigator.of(sheet).pop();
+  next();
+}
+
 /// Shows a sheet from below, for a choice or a last look. It moves up with the keyboard, so no button is
 /// covered. A [corner] is something small beside the title, such as Clear.
 Future<T?> showSheet<T>(

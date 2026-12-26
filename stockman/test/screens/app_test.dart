@@ -244,8 +244,9 @@ void main() {
     testWidgets('of the last farm stops when another one opens', (tester) async {
       final (anna, _) = await farmOfTwo(tester);
       final last = openFarm(tester);
-      await tester.tap(find.byTooltip('Your profile'));
+      await tester.tap(find.byTooltip('Settings'));
       await tester.pumpAndSettle();
+      await tap(tester, 'Another farm');
       await tap(tester, 'Go to my own farm');
       await type(tester, 'Name of your farm', 'Doornhoek');
       await tap(tester, 'Start');

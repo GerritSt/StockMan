@@ -252,7 +252,7 @@ const wordsInAfrikaans = {
   '. What you saved is in it.': '. Wat jy [saved] het, is daarin.',
   '{person} took over {name}{mine}': '{person} het {name} oorgeneem{mine}',
   'you': 'jou',
-  '{by} joined as {role}': '{by} het bygekom as {role}',
+  '{by} joined as {role}': '{by} het aangesluit as {role}',
   '{by} took {who} off the farm': '{by} het {who} van die plaas afgehaal',
   '{by} made {who} {role}': '{by} het {who} {role} gemaak',
   'Update the app to see what {by} did': 'Kry die nuutste StockMan om te sien wat {by} gedoen het',
