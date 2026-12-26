@@ -8,7 +8,7 @@ updated: 2026-12-26
 
 # Design round 32: settings in the place of the profile
 
-**Waiting for Gerrit's pick.** He asked on 26 December 2026 to "change the your profile page to the settings page. And it should be seen in such a way that a farmer would understand it", and said yes to [the plan](../../../../tasks/2026-12-26-design-settings.md) with a thumbs-up. Open [index.html](index.html) in a browser. Design only. It does not approve building.
+**Reviewed on 26 December 2026.** [The result](#result) is below. He asked on 26 December 2026 to "change the your profile page to the settings page. And it should be seen in such a way that a farmer would understand it", and said yes to [the plan](../../../../tasks/2026-12-26-design-settings.md) with a thumbs-up. Open [index.html](index.html) in a browser. Design only. It does not approve building.
 
 ## The job
 
@@ -42,3 +42,18 @@ Open Settings with the gear, change the language, find out where your records ar
 A script pressed every button in all three versions, in both languages, as a farmer and as a worker, and did the six jobs. No error, and no word without Afrikaans. Every version was drawn at 360 and 320 wide to see that the words fit. The pictures come from that drawing program, with another font. **Not tried in a real browser or on a phone,** because this session has none that can open the page.
 
 Change a file in `src/`, then run `python3 build.py` there.
+
+## Result
+
+**Reviewed by Gerrit on 26 December 2026.**
+
+| Work with | Looks | For farmers |
+| --- | --- | --- |
+| One list | Large blocks | Large blocks |
+
+> refine the actual button looks. I don't think the outline is needed for the button Your details.
+> Also the Join a farm translates to Sluit aan by n plaas.
+
+**What follows.** Large blocks, because this page is for farmers. [Round 33](../2026-12-26-settings-blocks/README.md) gives them a finer look and takes over what makes One list quick for himself.
+
+**Broken on purpose.** In sentences broke "one familiar feel", and he passed it over. Large blocks gave up the account that folds open, which he picked in round 24. Round 33 brings it back.

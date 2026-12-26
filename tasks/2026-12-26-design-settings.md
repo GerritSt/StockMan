@@ -4,13 +4,14 @@ status: in_progress
 phase: Design
 who: Claude, reviewed by Gerrit
 estimate: 2.5
-actual: 0.2
+actual: 0.3
 time: measured
+review: 0.5
 created: 2026-12-26
 from: Gerrit asked on 26 December 2026, 09:24 in South Africa, to "change the your profile page to the settings page. And it should be seen in such a way that a farmer would understand it"
 ---
 
-**Started** 26 December 2026, 07:25 UTC. Plan and three versions done at 07:36 UTC. First the plan below, then three working versions with the same features, then his pick. Building gets a task of its own.
+**Started** 26 December 2026, 07:25 UTC. Plan and three versions done at 07:36 UTC. After his review the finer blocks, 11:03 to 11:07 UTC. First the plan below, then three working versions with the same features, then his pick. Building gets a task of its own.
 
 **For the farmer.** Someone who isn't used to settings pages finds what they want at once. **Failure to prevent:** a farmer who landed in the wrong language, or who wonders where his records are, gives up. **Not in this:** new settings, changes of the online service, an app file.
 
@@ -62,3 +63,5 @@ He gave a thumbs-up to the plan with the gear as the suggestion.
 3. **In sentences:** "You are Anna, the farmer of Sample Farm. The app speaks English." A tap on an underlined word changes it.
 
 **Later, not in this plan.** Delete my account and the privacy policy need a place for [the stores](2026-12-24-account-for-the-stores.md). Your details and About StockMan have room for them.
+
+**After round 32** he picked Large blocks for looks and for farmers, and asked for a finer look: [round 33](../docs/design/mockups/2026-12-26-settings-blocks/README.md). His own time is an estimate, at most 30 minutes a round.
