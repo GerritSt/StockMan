@@ -46,20 +46,22 @@ class _PhotosSectionState extends State<PhotosSection> {
     }
   }
 
-  void _show(FarmPhoto photo) {
+  Future<void> _remove(FarmPhoto photo) async {
     final book = FarmScope.of(context).book, record = photo.record;
-    openPhoto(
-      context,
-      photo,
-      title: photoOfAnimalWords(widget.animal.tag),
-      onRemove: !book.mayTakeBack(record)
-          ? null
-          : () async {
-              await book.takeBackLater(record, reason: 'Photo removed');
-              if (mounted) widget.onSaved(tr('The photo is removed'), () => book.putBack(record));
-            },
-    );
+    try {
+      await book.takeBackLater(record, reason: 'Photo removed');
+      if (mounted) widget.onSaved(tr('The photo is removed'), () => book.putBack(record));
+    } catch (problem) {
+      if (mounted) widget.onProblem(problemWords(problem));
+    }
   }
+
+  void _show(FarmPhoto photo) => openPhoto(
+    context,
+    photo,
+    title: photoOfAnimalWords(widget.animal.tag),
+    onRemove: FarmScope.of(context).book.mayTakeBack(photo.record) ? () => _remove(photo) : null,
+  );
 
   @override
   Widget build(BuildContext context) {

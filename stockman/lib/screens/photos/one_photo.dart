@@ -4,55 +4,29 @@ import '../../farm/farm_book.dart';
 import '../../farm/photos.dart';
 import '../../words/words.dart';
 import '../farm_scope.dart';
-import '../look/look.dart';
-import '../look/popup.dart';
-import '../look/save_button.dart';
 import '../words/photo_words.dart';
 import '../words/problem_words.dart';
 import 'ask_photo.dart';
-import 'photo_box.dart';
+import 'large_photo.dart';
 
-/// Shows one photo large, with who added it. [onChange] and [onRemove] are null for someone who may not do that.
+/// Opens one photo large, with who added it. [onChange] and [onRemove] are null for someone who may not do that.
 Future<void> openPhoto(
   BuildContext context,
   FarmPhoto photo, {
   required String title,
   VoidCallback? onChange,
-  Future<void> Function()? onRemove,
+  VoidCallback? onRemove,
 }) {
   final scope = FarmScope.of(context);
-  final added = photoAddedWords(scope.farm, photo, today: scope.book.today);
-  return showSheet(
+  return showLargePhoto(
     context,
+    MemoryImage(photo.bytes),
     title: title,
-    builder: (sheet) => Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        PhotoBox(photo.bytes, label: title),
-        const SizedBox(height: 8),
-        Text(added, style: Look.small),
-        const SizedBox(height: 8),
-        if (onChange != null)
-          FilledButton(
-            onPressed: () {
-              Navigator.of(sheet).pop();
-              onChange();
-            },
-            child: Text(tr('Change photo')),
-          ),
-        if (onRemove != null)
-          SaveButton(
-            tr('Remove photo'),
-            quiet: true,
-            warns: true,
-            onSave: () async {
-              await onRemove();
-              if (sheet.mounted) Navigator.of(sheet).pop();
-            },
-          ),
-        TextButton(onPressed: () => Navigator.of(sheet).pop(), child: Text(tr('Close'))),
-      ],
-    ),
+    line: photoAddedWords(scope.farm, photo, today: scope.book.today),
+    buttons: [
+      if (onChange != null) (words: tr('Change photo'), onTap: onChange),
+      if (onRemove != null) (words: tr('Remove photo'), onTap: onRemove),
+    ],
   );
 }
 
@@ -72,7 +46,9 @@ Future<void> openFacePhoto(
     onChange: () {
       if (context.mounted) askFacePhoto(context, of, title: title, size: size);
     },
-    onRemove: () => removeFacePhoto(context, of),
+    onRemove: () {
+      if (context.mounted) removeFacePhoto(context, of);
+    },
   );
 }
 
