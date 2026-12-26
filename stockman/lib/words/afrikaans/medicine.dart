@@ -1,11 +1,9 @@
-/// The texts about doses, bottles and slaughter. A wrong word here can hurt an animal or a person, so they are
-/// only used once Gerrit has read them all. Until then they stay in English, and the rest is in Afrikaans.
+/// The texts about doses, bottles and slaughter. A wrong word here can hurt an animal or a person. Gerrit agreed to
+/// them on 26 December 2026.
 ///
-/// Change one, and somebody has to read it again.
-const medicineIsChecked = false;
-
+/// Change one or add one, and he has to read it again.
 const medicineInAfrikaans = {
-  'No slaughter': '[NoSlaughter]',
+  'No slaughter': 'Mag nie geslag word nie',
   'No slaughter today': 'Mag nie vandag geslag word nie',
   'No slaughter {day}': 'Mag nie geslag word nie, {day}',
   'no slaughter {day}': 'mag nie geslag word nie, {day}',
@@ -13,7 +11,7 @@ const medicineInAfrikaans = {
   '{who}: no slaughter {until}': '{who}: mag nie geslag word nie, {until}',
   'up to and including {day}': 'tot en met {day}',
   'No slaughter {day} goes too{stays}': '“Mag nie geslag word nie, {day}” val ook weg{stays}',
-  '. {day} of another dose stays': '. {day} van ’n ander dosis bly',
+  '. {day} of another dose stays': '. Dié tot en met {day}, van ’n ander dosis, bly',
   'No slaughter up to and including': 'Mag nie geslag word nie, tot en met',
   '0 days': '0 dae',
   '1 day no slaughter': '1 dag [noSlaughter]',
@@ -65,8 +63,8 @@ const medicineInAfrikaans = {
   'Ask the vet': 'Vra die veearts',
   'This bottle has expired. Check with your vet.': 'Hierdie bottel het verval. Vra jou veearts.',
   'This bottle expired in {month}': 'Hierdie bottel het in {month} verval',
-  'Expired': 'Verval',
-  'expired': 'verval',
+  'Expired': 'Het verval',
+  'expired': 'het verval',
   'expires': 'verval',
   'Youngest, months': 'Jongste, maande',
   'from {months}': 'van {months} af',

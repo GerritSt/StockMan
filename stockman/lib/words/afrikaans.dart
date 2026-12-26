@@ -25,5 +25,5 @@ const afrikaans = {
   ...peopleInAfrikaans,
   ...startInAfrikaans,
   ...photosInAfrikaans,
-  if (medicineIsChecked) ...medicineInAfrikaans,
+  ...medicineInAfrikaans,
 };

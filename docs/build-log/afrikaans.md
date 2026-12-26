@@ -27,9 +27,11 @@ The word then changes on every page, in every button and in every file. A whole 
 
 Gerrit can also choose on his [word page](https://github.com/GerritSt/StockMan/blob/development/docs/design/mockups/2026-12-25-farmers-afrikaans/README.md) and leave the file to Claude. His first two choices are in: **trop** for the herd and **groep** for a group.
 
-## Still in English on purpose
+## Texts about medicine
 
-**About 60 texts on doses, bottles and days without slaughter.** A wrong word there can hurt an animal or a person who eats the meat. Their Afrikaans is written and waits in `afrikaans/medicine.dart`. After Gerrit has checked them, `medicineIsChecked` becomes `true` and they are in.
+**65 texts on doses, bottles and days without slaughter** stand apart in `afrikaans/medicine.dart`, because a wrong word there can hurt an animal or a person who eats the meat. Gerrit agreed to them on 26 December, after reading the eight main ones. A test fills each one in and checks that both languages say the same numbers, units and days. Whoever changes one shows it to him first.
+
+Two were made clearer when they went in. A bottle that is too old says **het verval**, because "verval" alone is also what a good bottle says. And the date line says **Mag nie geslag word nie**, because Onttrekkingsperiode broke in two on a phone.
 
 ## Where to look
 
@@ -46,7 +48,6 @@ All tests of the app passed on the computer. New ones:
 - Every page opens in Afrikaans for a farmer, a foreman and a worker, also on a very small phone with letters 1.3 times as large.
 - The same work in both languages gives the same records.
 - The Excel file of a farm in Afrikaans loads into an empty farm, which then has the same herd.
-- What nobody checked about medicine stays in English.
 
 The photos of cattle, the farm and people were built at the same time, and have their Afrikaans too.
 
@@ -62,6 +63,6 @@ Not tried on a phone yet, and no farmer has read it.
 
 ## Still open
 
-- Gerrit checks the texts on medicine, beside the English.
+- Someone who doses cattle reads the texts on medicine with a bottle in hand.
 - Ignus reads the farm words. The most doubtful are ma or moer, os or tollie, and plaatjie or oormerk.
 - The steps for 2 January are written in English. Choose English for that test, or follow them by place.
