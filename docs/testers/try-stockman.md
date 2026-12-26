@@ -3,12 +3,14 @@ title: Try StockMan
 summary: For testers. How to install the app, what to try, what to be careful with, and how to tell us what you think.
 status: draft
 share: true
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 # Try StockMan
 
 Thank you for helping. StockMan keeps your herd on your phone, and works without signal. This is a first version, so you will find mistakes. That is what we want to hear about.
+
+The app is in English or Afrikaans. Choose **English** on the first page. There is also a [guide in Afrikaans](toets-stockman.md).
 
 **Two things to remember:**
 
@@ -27,14 +29,13 @@ You need an Android phone with Android 6 or newer. It doesn't work on an iPhone 
 
 The words can differ a little on your phone. **If it won't go on, stop.** Send Gerrit a picture of what it says, and don't change other safety settings.
 
-## 2. Make an account
+## 2. Sign in
 
 You need signal for this, only once.
 
-1. Tap **Create an account**.
-2. Fill in your name, your email and a password of at least 8 characters. Use one that you don't use anywhere else, and write it down. The app can't send you a new one yet.
-3. Tap **Create account**.
-4. Choose **Try a sample farm**. It has 100 made-up cattle.
+1. Tap **English**, if it isn't chosen yet.
+2. Tap **Continue with Google** and choose your Google account. Or tap **Create an account** and fill in your name, your email and a password of at least 8 characters. Use one that you don't use anywhere else, and write it down, because the app can't send you a new one yet. Then tap **Create account**.
+3. Choose **Try a sample farm**. It has 100 made-up cattle.
 
 ## 3. Try these
 
@@ -47,6 +48,7 @@ At the bottom are three pages: **Farm**, **Work** and **Herd**.
 2. **Take the results with you.** After finishing, tap **Print**, **Word** or **Excel**.
 3. **No signal.** Switch on flight mode, close the app and open it again. Is everything still there?
 4. **Your own way.** Tap **Herd**, then the **+** (Add cattle), and add a few tags that you make up. On **Farm**, tap a group and move it to another camp.
+5. **A photo.** On **Farm**, tap the large photo, then **Add your photo**, and take one of anything.
 
 Try it outside too, in the sun and with one hand.
 
