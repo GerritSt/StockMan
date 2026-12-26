@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/dark_green"/>
-    <foreground android:drawable="@drawable/bull"/>
+    <background android:drawable="@drawable/icon_ground"/>
+    <foreground android:drawable="@drawable/icon_bull"/>
     <!-- For phones that give every icon the colours of the wallpaper. -->
     <monochrome android:drawable="@drawable/bull"/>
 </adaptive-icon>

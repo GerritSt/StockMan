@@ -13,14 +13,28 @@ void main() {
 
   final bull = inside(
     read('$res/values/bull.xml'),
-    '<string name="bull_[a-z]+" translatable="false">',
+    '<string name="bull_(?:horns|head)" translatable="false">',
     '</string>',
   );
 
   test('Android draws the same bull as the picture of it', () {
-    final picture = inside(read('assets/icon/stockman.svg'), 'fill="#DDD7CB" d="', '"');
+    final picture = read('assets/icon/stockman.svg');
     expect(bull, hasLength(2));
-    expect(bull, picture);
+    expect(inside(picture, '<path id="(?:horns|head)" d="', '"'), bull);
+    final shadow = inside(read('$res/values/bull.xml'), '"bull_long_shadow" translatable="false">', '<');
+    expect(shadow, hasLength(1));
+    expect(inside(picture, '<path id="long" d="', '"'), shadow);
+  });
+
+  test('the horns have the colour of the face', () {
+    final light = inside(
+      read('$res/drawable/icon_bull.xml').replaceAll('\n', ' '),
+      '<gradient ',
+      '</gradient>',
+    );
+    // The first is the long shadow, then the head, and the horns over it.
+    expect(light, hasLength(3));
+    expect(light[1], light[2]);
   });
 
   test('no phone cuts off the horns, however it shapes its icons', () {
@@ -38,8 +52,8 @@ void main() {
     expect(read('android/app/src/main/AndroidManifest.xml'), contains('android:icon="@mipmap/ic_launcher"'));
     final icon = read('$res/mipmap-anydpi-v26/ic_launcher.xml');
     expect(inside(icon, '<(?:background|foreground|monochrome) android:drawable="', '"'), [
-      '@color/dark_green',
-      '@drawable/bull',
+      '@drawable/icon_ground',
+      '@drawable/icon_bull',
       '@drawable/bull',
     ]);
   });
