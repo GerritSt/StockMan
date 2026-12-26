@@ -16,13 +16,13 @@ updated: 2026-12-26
 
 ![The first page, StockMan's own photo opened, and the farmer's own photo opened](pictures/photos-farm.png)
 
-**A person.** Under **Your account** stands a line **Photo** with **Add**. The photo takes the place of the letter at the top of every page, on the profile and in the list of people. Everyone changes only their own.
+**A person.** Under **Your account** stands a line **Photo** with **Add**. The photo takes the place of the letter at the top of every page, on the profile and in the list of people. Everyone changes only their own. It opens large, the same as the photo of the farm.
 
 ![The profile and the list of people](pictures/photos-people.png)
 
-**An animal.** Its card has a part **Photos** with **Add photo**. An animal can have many, the newest first. A tap shows one large, with who added it and when. Everyone on the farm may add one. A worker removes only their own of that day.
+**An animal.** Its card has a part **Photos** with **Add photo**. An animal can have many, the newest first. A tap opens one large over the whole phone, the same as the photo of the farm, with who added it and when. Gerrit said yes to that on 26 December, and it came in after `mvp.11`. Everyone on the farm may add one. A worker removes only their own of that day.
 
-![The card without photos, with two, and one opened](pictures/photos-animal.png)
+![The card with two photos, one opened large, and a photo of a person opened large](pictures/photos-animal.png)
 
 **Each photo can be taken now or chosen on the phone,** such as one from WhatsApp.
 
