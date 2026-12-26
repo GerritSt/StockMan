@@ -12,7 +12,8 @@ updated: 2026-12-26
 
 This is no round of three designs. The screens look as they do today and only the words change.
 
-- **Woorde.** 39 words to choose, 23 that are probably right, and 8 sentences on medicine and slaughter that must be exact. Each word has a suggestion, other words, where it was seen, and a place to type your own. **Nog onseker** marks the 22 that Claude doubts most.
+- **Woorde.** 39 words to choose, and 23 that are probably right. Each word has a suggestion, other words, where it was seen, and a place to type your own. **Nog onseker** marks the 22 that Claude doubts most.
+- **Medisyne.** Every text in the app about doses, bottles and slaughter, English beside Afrikaans. The 20 to read slowly stand first. Each can be changed.
 - **Skerms.** Three screens that use the chosen words at once. A tap on a word goes back to it.
 - **On paper.** [Three pages to print](words-on-paper.pdf), with room to write.
 
@@ -28,14 +29,15 @@ The shared page saves answers only for someone who is signed in and may write to
 
 ## Checked
 
-A computer chose words, typed its own, filled in a part at once, changed a sentence, saw the words change on the screens, and joined answers from two phones. Nothing falls off the page at 320, 360 and 1,200 pixels. Not tried on a real phone.
+A computer chose words, typed its own, filled in a part at once, changed a sentence, saw the words change on the screens, and joined answers from two phones. Nothing falls off the page at 320, 360 and 1,200 pixels. The Medisyne part was only tried by running its code, not looked at in a browser. Not tried on a real phone.
 
 ## Change it
 
-The words are in [src/words.py](src/words.py). In `src/`, run `python3 build.py` for the page and `python3 paper.py` for the paper as a web page to print.
+The words are in [src/words.py](src/words.py) and the medicine texts in [src/medicine.py](src/medicine.py). In `src/`, run `python3 build.py` for the page and `python3 paper.py` for the paper as a web page to print.
 
 ## Result
 
-- **Gerrit, 25 December 2026:** the herd is **trop**, and Group 1 is **Groep 1**. Both are in the app. Nothing answered yet on the other words or the 8 sentences.
+- **Gerrit, 25 December 2026:** the herd is **trop**, and Group 1 is **Groep 1**. Both are in the app. Nothing answered yet on the other words.
+- **Gerrit, 26 December 2026:** a thumbs-up on the 8 medicine sentences, and on putting all 65 texts in that Afrikaans. He gets the full list on the page to check.
 
 Save each answer here in the farmer's own words, with the area and never the name.

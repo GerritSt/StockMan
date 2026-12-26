@@ -19,7 +19,7 @@ updated: 2026-12-26
 | New fixed names for the ready answers in records | The English word is the fixed name, and each phone shows it in its own language. Older records need no change. |
 | Ons sê dit anders opens a list of words | It is a fourth choice in Send feedback, where the farmer types the word. A list can come later. |
 
-**The texts on doses, bottles and days without slaughter are still in English.** Their Afrikaans is written. Gerrit checks it first.
+**The texts on doses, bottles and days without slaughter are in Afrikaans since 26 December 2026.** Gerrit agreed after reading the eight main ones. The whole list stands under Medisyne on the [word page](../design/mockups/2026-12-25-farmers-afrikaans/README.md).
 
 **Words Gerrit chose so far:** trop for the herd, and groep for a group.
 
@@ -124,6 +124,6 @@ Building stops on the evening of 1 January, the words are not settled, and a hal
 
 ## To decide
 
-- Gerrit: is the Afrikaans of the medicine texts right? The eight main sentences stand on the [word page](../design/mockups/2026-12-25-farmers-afrikaans/README.md).
+- Gerrit: the medicine texts he has not read yet. The 20 that say something new stand first on the [word page](../design/mockups/2026-12-25-farmers-afrikaans/README.md).
 - Ignus: the words marked as unsure, first of all os or tollie, ma or moer, and plaatjie or oormerk.
 - Who reads the medicine texts with a bottle in hand, beside Gerrit?

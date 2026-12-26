@@ -15,6 +15,7 @@ h1,h2,h3,p{margin:0}:focus-visible{outline:3px solid #2f7df6;outline-offset:2px}
 .bar>div{display:flex;align-items:stretch;gap:20px}
 .bar button{min-height:54px;font-weight:500;font-size:17px;color:var(--soft);border-bottom:3px solid #0000}.bar [aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--on)}
 #count{margin-left:auto;align-self:center;color:var(--soft);font-size:15px}
+@media(max-width:380px){.bar>div{gap:14px}.bar button{font-size:16px}#count{font-size:14px}}
 h1{font-size:32px;line-height:1.08;padding:24px 0 8px;color:var(--on)}.lead{font-size:17px;max-width:36em}
 h2{font-size:20px;padding:34px 0 8px;border-bottom:3px double var(--on)}
 .w{padding:14px 0 16px;border-bottom:1px solid var(--line)}
@@ -26,6 +27,7 @@ h2{font-size:20px;padding:34px 0 8px;border-bottom:3px double var(--on)}
 .no{margin-top:8px;font-size:15px}.src{font-size:14px;color:var(--soft);margin-top:4px}
 input,textarea{width:100%;min-height:50px;border:1px solid var(--edge);border-radius:12px;background:var(--bg);padding:11px 14px;font-size:17px}.w input,.w textarea{margin-top:8px}
 .big{font-size:19px;font-weight:500;line-height:1.3;margin-top:4px}
+.m{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center}.m .no{margin-top:4px;color:var(--soft)}.m textarea{grid-column:1/-1}.m .u{white-space:nowrap}
 .act{display:block;width:100%;min-height:54px;border-radius:12px;background:var(--on);color:var(--onink);font-weight:500;font-size:17px;margin-top:16px}
 .u{min-height:48px;font-weight:500;color:var(--on);text-decoration:underline;text-underline-offset:3px;font-size:16px}
 details summary{min-height:48px;display:flex;align-items:center;font-weight:500;cursor:pointer;color:var(--on);text-decoration:underline;text-underline-offset:3px}
@@ -55,15 +57,18 @@ label{display:block;font-weight:500;margin:18px 0 8px}.soft{color:var(--soft);fo
 @media(max-width:350px){.jb{grid-template-columns:82px 1fr;padding-inline:10px}.cs{gap:4px}.cs>span{font-size:13px}.jb u{font-size:14px}.jb>div:first-child{font-size:15px}}
 .ph [data-w]{text-decoration:underline dotted #aeb9a0 2px;text-underline-offset:4px;cursor:pointer}.ph .p [data-w],.ph .cs .o [data-w]{text-decoration-color:#c5dba4}
 </style></head><body>
-<div class="bar"><div><button data-tab="words" aria-pressed="true">Woorde</button><button data-tab="screens" aria-pressed="false">Skerms</button><span id="count" role="status"></span></div></div>
+<div class="bar"><div><button data-tab="words" aria-pressed="true">Woorde</button><button data-tab="medicine" aria-pressed="false">Medisyne</button><button data-tab="screens" aria-pressed="false">Skerms</button><span id="count" role="status"></span></div></div>
 <main id="words"><h1>Hoe sê julle dit op die plaas?</h1>
-<p class="lead">Tik op die woord wat julle gebruik, of tik julle eie woord in. Die eerste woord is net ’n voorstel. By “Nog onseker” help jy ons die meeste. Die woorde gaan in StockMan, ’n app vir beesboere.</p>
+<p class="lead">Tik op die woord wat julle gebruik, of tik julle eie woord in. Die eerste woord is net ’n voorstel. By “Nog onseker” help jy ons die meeste. Die woorde is in StockMan, ’n app vir beesboere.</p>
 <div id="list"></div>
 <div class="end"><h2>Nog iets?</h2>
 <label for="more">Watter woorde kort nog, of klink verkeerd?</label><textarea id="more" rows="4" maxlength="2000"></textarea>
 <label for="where">Naby watter dorp boer jy?</label><input id="where" maxlength="80" autocomplete="off">
 <button class="act" id="copy">Kopieer my antwoorde</button><p class="soft" id="note" role="status" style="margin-top:10px"></p>
 <textarea id="out" rows="7" readonly hidden aria-label="My antwoorde"></textarea></div></main>
+<main id="medicine" hidden><h1>Medisyne en slag</h1>
+<p class="lead">Elke teks in StockMan oor dosisse, bottels en slag. Klink een verkeerd, tik <b>Sê anders</b> en skryf dit soos dit moet wees.</p>
+<div id="med"></div><div class="end"><p class="soft" id="note3" role="status"></p></div></main>
 <main id="screens" hidden><h1>So klink dit in die app</h1>
 <p class="lead">Dit gebruik die woorde wat jy gekies het. Tik op ’n woord met stippels onder om hom te verander.</p>
 <div id="shots"></div><div class="end"><button class="act" data-tab="words">Terug na die woorde</button><p class="soft" id="note2" role="status" style="margin-top:10px"></p><p class="soft" style="margin-top:22px">Alle beeste, mense en middels hier is uitgedink.</p></div></main>
@@ -75,9 +80,9 @@ label{display:block;font-weight:500;margin:18px 0 8px}.soft{color:var(--soft);fo
 {
 "id": "herd",
 "en": "Herd",
-"word": "Kudde",
+"word": "Trop",
 "other": [
-"Trop",
+"Kudde",
 "Beeste"
 ],
 "note": "Die knoppie onderaan wat al die beeste wys.",
@@ -87,9 +92,9 @@ label{display:block;font-weight:500;margin:18px 0 8px}.soft{color:var(--soft);fo
 {
 "id": "group",
 "en": "Group 1",
-"word": "Trop 1",
+"word": "Groep 1",
 "other": [
-"Groep 1"
+"Trop 1"
 ],
 "note": "’n Klomp beeste wat saam loop en saam kamp toe skuif.",
 "src": "MSD se Veevernuf: “die koeie en verse in die trop”",
@@ -322,9 +327,9 @@ label{display:block;font-weight:500;margin:18px 0 8px}.soft{color:var(--soft);fo
 {
 "id": "empty",
 "en": "Not pregnant",
-"word": "Leeg",
+"word": "Nie dragtig nie",
 "other": [
-"Nie dragtig nie",
+"Leeg",
 "Oop"
 ],
 "note": "",
@@ -545,11 +550,11 @@ label{display:block;font-weight:500;margin:18px 0 8px}.soft{color:var(--soft);fo
 {
 "id": "comma",
 "en": "348.5 kg",
-"word": "348,5 kg",
+"word": "348.5 kg",
 "other": [
-"348.5 kg"
+"348,5 kg"
 ],
-"note": "Op papier is dit ’n komma. Die skaal wys dalk ’n punt.",
+"note": "Die app wys ’n punt, soos die skaal en die knoppies.",
 "src": "MSD se etiket: “3,5%”",
 "sure": 0
 }
@@ -673,54 +678,403 @@ label{display:block;font-weight:500;margin:18px 0 8px}.soft{color:var(--soft);fo
 "word": "Boer, voorman, werker"
 }
 ],
+"med": [
+{
+"name": "Lees dié stadig",
 "lines": [
 {
-"id": "until",
-"en": "No slaughter until 7 Jan",
-"word": "Mag nie geslag word nie, tot en met 7 Jan",
-"note": "7 Jan tel nog saam. “Voor 7 Jan” sou ’n dag te vroeg wees."
+"id": "21-days-no-slaughter",
+"en": "21 days no slaughter",
+"word": "21 dae onttrekkingsperiode",
+"note": "Onttrekkingsperiode was nie in die 8 sinne nie. So staan dit op Suid-Afrikaanse etikette."
 },
 {
-"id": "given",
+"id": "1-day-no-slaughter",
+"en": "1 day no slaughter",
+"word": "1 dag onttrekkingsperiode",
+"note": ""
+},
+{
+"id": "days-no-slaughter",
+"en": "Days no slaughter",
+"word": "Dae onttrekkingsperiode",
+"note": ""
+},
+{
+"id": "enter-the-days-no-slaughter",
+"en": "Enter the days no slaughter",
+"word": "Tik die dae onttrekkingsperiode in",
+"note": ""
+},
+{
+"id": "before-the-slaughter-date",
+"en": "Before the slaughter date",
+"word": "Voor die slagdatum",
+"note": "By ’n bees wat verkoop is terwyl hy nog nie geslag mag word nie."
+},
+{
+"id": "before-the-slaughter-date-of-2-cattle",
+"en": "Before the slaughter date of 2 cattle",
+"word": "Voor die slagdatum van 2 beeste",
+"note": ""
+},
+{
+"id": "check-the-slaughter-date",
+"en": "Check the slaughter date",
+"word": "Kyk weer na die slagdatum",
+"note": ""
+},
+{
+"id": "sell-before-that-date-anyway",
+"en": "Sell before that date anyway",
+"word": "Verkoop tog voor daardie datum",
+"note": "Die knoppie as jy tog wil verkoop."
+},
+{
+"id": "no-slaughter-up-to-and-including-7-jan-goes-too",
+"en": "No slaughter up to and including 7 Jan goes too",
+"word": "“Mag nie geslag word nie, tot en met 7 Jan” val ook weg",
+"note": "As jy ’n dosis terugvat, gaan sy datum saam."
+},
+{
+"id": "9-jan-of-another-dose-stays",
+"en": "9 Jan of another dose stays",
+"word": "Dié tot en met 9 Jan, van ’n ander dosis, bly",
+"note": "Nog ’n dosis hou die bees dan langer vas."
+},
+{
+"id": "6-5-ml-for-every-50-kg",
+"en": "6.5 ml for every 50 kg",
+"word": "6.5 ml vir elke 50 kg",
+"note": ""
+},
+{
+"id": "6-5-ml-each",
+"en": "6.5 ml each",
+"word": "6.5 ml elk",
+"note": "Vir elke bees, maak nie saak hoe swaar nie."
+},
+{
+"id": "no-weight-yet-to-work-out-the-dose-read-the-label",
+"en": "No weight yet to work out the dose. Read the label.",
+"word": "Nog geen gewig om die dosis uit te werk nie. Lees die etiket.",
+"note": ""
+},
+{
+"id": "much-less-than-the-label-type-it-again",
+"en": "Much less than the label. Type it again.",
+"word": "Baie minder as wat op die etiket staan. Tik dit weer in.",
+"note": ""
+},
+{
+"id": "as-last-time-check-the-label",
+"en": "As last time. Check the label.",
+"word": "Soos laas. Kyk op die etiket.",
+"note": "By die dae wat die app van laas af onthou."
+},
+{
+"id": "yes-given-anyway",
+"en": "Yes, given anyway",
+"word": "Ja, tog gegee",
+"note": "Die knoppie ná ’n waarskuwing."
+},
+{
+"id": "expired",
+"en": "Expired",
+"word": "Het verval",
+"note": "Net “verval” staan ook by ’n goeie bottel. Daarom “het” voor."
+},
+{
+"id": "this-bottle-expired-in-nov-2026",
+"en": "This bottle expired in Nov 2026",
+"word": "Hierdie bottel het in Nov 2026 verval",
+"note": ""
+},
+{
+"id": "expires",
+"en": "expires",
+"word": "verval",
+"note": "Soos in “verval Jan 2028”."
+},
+{
+"id": "the-label-says-from-6-months-this-one-is-4-months",
+"en": "The label says from 6 months. This one is 4 months.",
+"word": "Die etiket sê van 6 maande af. Hierdie een is 4 maande.",
+"note": ""
+}
+]
+},
+{
+"name": "Slag",
+"lines": [
+{
+"id": "no-slaughter",
+"en": "No slaughter",
+"word": "Mag nie geslag word nie",
+"note": ""
+},
+{
+"id": "no-slaughter-today",
+"en": "No slaughter today",
+"word": "Mag nie vandag geslag word nie",
+"note": ""
+},
+{
+"id": "no-slaughter-up-to-and-including-7-jan",
+"en": "No slaughter up to and including 7 Jan",
+"word": "Mag nie geslag word nie, tot en met 7 Jan",
+"note": ""
+},
+{
+"id": "0017-no-slaughter-up-to-and-including-7-jan",
+"en": "0017: no slaughter up to and including 7 Jan",
+"word": "0017: mag nie geslag word nie, tot en met 7 Jan",
+"note": ""
+},
+{
+"id": "up-to-and-including-7-jan",
+"en": "up to and including 7 Jan",
+"word": "tot en met 7 Jan",
+"note": ""
+},
+{
+"id": "no-slaughter-up-to-and-including",
+"en": "No slaughter up to and including",
+"word": "Mag nie geslag word nie, tot en met",
+"note": ""
+},
+{
+"id": "0-days",
+"en": "0 days",
+"word": "0 dae",
+"note": ""
+},
+{
+"id": "the-label-says-21-days",
+"en": "The label says 21 days",
+"word": "Die etiket sê 21 dae",
+"note": ""
+},
+{
+"id": "0017-was-sold-to-sample-auction-but-may-not-be-slaughtered-u",
+"en": "0017 was sold to Sample Auction, but may not be slaughtered up to and including 7 Jan. That was not known at the sale.",
+"word": "0017 is aan Sample Auction verkoop, maar mag nie geslag word nie, tot en met 7 Jan. Niemand het dit met die verkoop geweet nie.",
+"note": ""
+},
+{
+"id": "0017-and-0031-were-sold-to-sample-auction-but-may-not-be-sla",
+"en": "0017 and 0031 were sold to Sample Auction, but may not be slaughtered up to and including 7 Jan. That was not known at the sale.",
+"word": "0017 en 0031 is aan Sample Auction verkoop, maar mag nie geslag word nie, tot en met 7 Jan. Niemand het dit met die verkoop geweet nie.",
+"note": ""
+}
+]
+},
+{
+"name": "Gegee",
+"lines": [
+{
+"id": "yes-vaccine-given",
 "en": "Yes, vaccine given",
 "word": "Ja, entstof gegee",
 "note": ""
 },
 {
-"id": "dosefor",
+"id": "yes-medicine-given",
+"en": "Yes, medicine given",
+"word": "Ja, medisyne gegee",
+"note": ""
+},
+{
+"id": "medicine-given-to-0017",
+"en": "Medicine given to 0017?",
+"word": "Medisyne vir 0017 gegee?",
+"note": ""
+},
+{
+"id": "medicine-given",
+"en": "Medicine given",
+"word": "Medisyne gegee",
+"note": ""
+},
+{
+"id": "sample-la-given",
+"en": "Sample LA given",
+"word": "Sample LA gegee",
+"note": ""
+},
+{
+"id": "vaccine-given-to-0017",
+"en": "Vaccine given to 0017?",
+"word": "Entstof vir 0017 gegee?",
+"note": ""
+},
+{
+"id": "give-to-0017",
+"en": "Give to 0017",
+"word": "Gee vir 0017",
+"note": ""
+},
+{
+"id": "6-5-ml-sample-la-for-0017",
+"en": "6.5 ml Sample LA for 0017",
+"word": "6.5 ml Sample LA vir 0017",
+"note": ""
+},
+{
+"id": "give-ml",
+"en": "Give, ml",
+"word": "Gee, ml",
+"note": ""
+},
+{
+"id": "dose-given",
+"en": "Dose given",
+"word": "Dosis gegee",
+"note": ""
+},
+{
+"id": "already-had-sample-la-on-14-dec",
+"en": "Already had Sample LA on 14 Dec",
+"word": "Het al op 14 Des Sample LA gekry",
+"note": ""
+}
+]
+},
+{
+"name": "Die dosis",
+"lines": [
+{
+"id": "6-ml-for-312-kg-weighed-today",
 "en": "6 ml for 312 kg, weighed today",
 "word": "6 ml vir 312 kg, vandag geweeg",
 "note": ""
 },
 {
-"id": "much",
+"id": "dose-ml",
+"en": "Dose, ml",
+"word": "Dosis, ml",
+"note": ""
+},
+{
+"id": "for-every-kg",
+"en": "For every, kg",
+"word": "Vir elke, kg",
+"note": ""
+},
+{
+"id": "each-animal",
+"en": "Each animal",
+"word": "Per bees",
+"note": ""
+},
+{
+"id": "dose-again",
+"en": "Dose again",
+"word": "Dosis weer",
+"note": ""
+},
+{
+"id": "dose-on-the-label",
+"en": "Dose on the label",
+"word": "Dosis op die etiket",
+"note": ""
+},
+{
+"id": "2-ml-each-on-the-label",
+"en": "2 ml each on the label",
+"word": "2 ml elk op die etiket",
+"note": ""
+},
+{
+"id": "change-the-dose",
+"en": "Change the dose",
+"word": "Verander die dosis",
+"note": ""
+},
+{
+"id": "enter-the-dose",
+"en": "Enter the dose",
+"word": "Tik die dosis in",
+"note": ""
+},
+{
+"id": "check-the-dose",
+"en": "Check the dose",
+"word": "Kyk weer na die dosis",
+"note": ""
+},
+{
+"id": "fill-in-the-dose",
+"en": "Fill in the dose",
+"word": "Vul die dosis in",
+"note": ""
+},
+{
+"id": "use-6-5-ml",
+"en": "Use 6.5 ml",
+"word": "Gebruik 6.5 ml",
+"note": ""
+},
+{
+"id": "type-6-5-ml-again",
+"en": "Type 6.5 ml again",
+"word": "Tik 6.5 ml weer in",
+"note": ""
+},
+{
+"id": "much-more-than-the-label-type-it-again",
 "en": "Much more than the label. Type it again.",
 "word": "Baie meer as wat op die etiket staan. Tik dit weer in.",
 "note": ""
 },
 {
-"id": "expired",
+"id": "from-the-label",
+"en": "From the label",
+"word": "Van die etiket af",
+"note": ""
+}
+]
+},
+{
+"name": "Die bottel",
+"lines": [
+{
+"id": "compare-the-bottle",
+"en": "Compare the bottle",
+"word": "Vergelyk met die bottel",
+"note": ""
+},
+{
+"id": "ask-the-vet",
+"en": "Ask the vet",
+"word": "Vra die veearts",
+"note": ""
+},
+{
+"id": "this-bottle-has-expired-check-with-your-vet",
 "en": "This bottle has expired. Check with your vet.",
 "word": "Hierdie bottel het verval. Vra jou veearts.",
 "note": ""
 },
 {
-"id": "young",
+"id": "youngest-months",
+"en": "Youngest, months",
+"word": "Jongste, maande",
+"note": ""
+},
+{
+"id": "from-6-months",
+"en": "from 6 months",
+"word": "van 6 maande af",
+"note": ""
+},
+{
+"id": "the-label-says-from-6-months-the-age-is-not-known",
 "en": "The label says from 6 months. The age is not known.",
-"word": "Die etiket sê van 6 maande af. Ons weet nie hoe oud die dier is nie.",
+"word": "Die etiket sê van 6 maande af. Ons weet nie hoe oud die bees is nie.",
 "note": ""
-},
-{
-"id": "before",
-"en": "Already had Sample Vaccine on 14 Dec",
-"word": "Het al op 14 Des Sample Vaccine gekry",
-"note": ""
-},
-{
-"id": "sold",
-"en": "0017 was sold, but may not be slaughtered until 7 Jan. That was not known at the sale.",
-"word": "0017 is verkoop, maar mag nie geslag word nie, tot en met 7 Jan. Niemand het dit met die verkoop geweet nie.",
-"note": ""
+}
+]
 }
 ]
 }</script>
@@ -731,7 +1085,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const KEY='stockman-plaaswoorde-1';
 // A: what this person answered. Each answer has v (the word) and t (when), so two devices can be joined.
 let A={};try{A=JSON.parse(localStorage[KEY])||{}}catch{}
-const ALL={};for(const p of D.parts)for(const w of p.words)ALL[w.id]=w;for(const w of D.sure)ALL[w.id]=w;for(const l of D.lines)ALL['m-'+l.id]=l;
+const ALL={};for(const p of D.parts)for(const w of p.words)ALL[w.id]=w;for(const w of D.sure)ALL[w.id]=w;const LINES=D.med.flatMap(p=>p.lines);for(const l of LINES)ALL['m-'+l.id]=l;
 const val=i=>A[i]?.v,W=i=>val(i)||ALL[i].word;
 const set=(i,v)=>{A[i]={v,t:Date.now()};count();save()};
 
@@ -740,19 +1094,20 @@ const chip=(id,v,cls='')=>`<button data-id="${id}" data-v="${esc(v)}" class="${c
 const isOwn=w=>val(w.id)!=null&&![w.word,...w.other||[]].includes(val(w.id));
 const open={};
 const row=w=>{const own=isOwn(w)||open[w.id];return `<div class="w" id="w-${w.id}"><div class="en"><span lang="en">${esc(w.en)}</span>${w.sure===0?'<i>Nog onseker</i>':''}</div><div class="ch" role="group" aria-label="${esc(w.en)}">${[w.word,...w.other||[]].map(v=>chip(w.id,v)).join('')}<button class="own" data-own="${w.id}" aria-pressed="${!!own}">Ons sê iets anders</button></div>${own?`<input id="i-${w.id}" data-in="${w.id}" maxlength="60" autocomplete="off" aria-label="Ons sê, vir ${esc(w.en)}" placeholder="Ons sê …" value="${esc(isOwn(w)?val(w.id):'')}">`:''}${w.note?`<p class="no">${esc(w.note)}</p>`:''}${w.src?`<p class="src">Gesien by: ${esc(w.src)}</p>`:''}</div>`};
-const line=l=>{const id='m-'+l.id,own=open[id]||val(id)!=null&&val(id)!==l.word;return `<div class="w" id="w-${id}"><div class="en"><span lang="en">${esc(l.en)}</span></div><p class="big">${esc(l.word)}</p>${l.note?`<p class="no">${esc(l.note)}</p>`:''}<div class="ch"><button data-id="${id}" data-v="${esc(l.word)}" aria-pressed="${val(id)===l.word}">Dis reg so</button><button class="own" data-own="${id}" aria-pressed="${!!own}">Sê dit anders</button></div>${own?`<textarea id="i-${id}" data-in="${id}" rows="2" maxlength="200" aria-label="Sê dit so">${esc(own&&val(id)&&val(id)!==l.word?val(id):l.word)}</textarea>`:''}</div>`};
+const line=l=>{const id='m-'+l.id,own=open[id]||val(id)!=null&&val(id)!==l.word;return `<div class="w m" id="w-${id}"><div><span class="en" lang="en">${esc(l.en)}</span><p class="big">${esc(l.word)}</p>${l.note?`<p class="no">${esc(l.note)}</p>`:''}</div><button class="u" data-own="${id}" aria-expanded="${!!own}" aria-label="Sê dit anders: ${esc(l.word)}">Sê anders</button>${own?`<textarea id="i-${id}" data-in="${id}" rows="2" maxlength="300" aria-label="Sê dit so">${esc(own&&val(id)&&val(id)!==l.word?val(id):l.word)}</textarea>`:''}</div>`};
 const rest=k=>`<button class="u" data-rest="${k}">Die ander in hierdie deel is reg</button>`;
 function list(){$('list').innerHTML=D.parts.map((p,k)=>`<section id="p-${k}"><h2>${esc(p.name)}</h2>${p.words.map(row).join('')}${rest(k)}</section>`).join('')
- +`<section><h2>Hierdie sinne moet presies reg wees</h2><p class="no">Hulle gaan oor medisyne en slag. Lees elkeen stadig.</p>${D.lines.map(line).join('')}</section>`
- +`<section><h2>Hierdie is seker reg</h2><details id="sure"><summary>Kyk na ${D.sure.length} woorde soos koei, kamp en speen</summary>${D.sure.map(row).join('')}</details></section>`}
+ +`<section><h2>Hierdie is seker reg</h2><details id="sure"><summary>Kyk na ${D.sure.length} woorde soos koei, kamp en speen</summary>${D.sure.map(row).join('')}</details></section>`;
+ $('med').innerHTML=D.med.map((p,k)=>`<section><h2>${esc(p.name)}</h2>${k?'':'<p class="no">Hierdie sê iets wat nie in die 8 sinne gestaan het nie.</p>'}${p.lines.map(line).join('')}</section>`).join('')}
 const redo=id=>{const el=$('w-'+id),l=id.startsWith('m-');el.outerHTML=l?line(ALL[id]):row(ALL[id])};
-const need=[...D.parts.flatMap(p=>p.words.map(w=>w.id)),...D.lines.map(l=>'m-'+l.id)];
+const need=D.parts.flatMap(p=>p.words.map(w=>w.id));
 const count=()=>{const n=need.filter(i=>val(i)).length;$('count').textContent=n==need.length?'Alles beantwoord':`${n} van ${need.length}`};
-$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+const tapped=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.rest){for(const w of D.parts[d.rest].words)if(!val(w.id)&&!open[w.id]){A[w.id]={v:w.word,t:Date.now()};redo(w.id)}count();return save()}
- if(d.own){open[d.own]=1;redo(d.own);$('i-'+d.own).focus();return}
- if(d.id){delete open[d.id];set(d.id,val(d.id)===d.v?null:d.v);redo(d.id);$('w-'+d.id).querySelector(`[data-v]`)?.focus({preventScroll:true})}});
-$('list').addEventListener('input',e=>{const id=e.target.dataset.in;if(!id)return;const v=e.target.value.trim();set(id,v||null);for(const b of $('w-'+id).querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',b.dataset.v===v)});
+ if(d.own){if(d.own.startsWith('m-')&&$('i-'+d.own)){delete open[d.own];set(d.own,null);redo(d.own);return}open[d.own]=1;redo(d.own);$('i-'+d.own).focus();return}
+ if(d.id){delete open[d.id];set(d.id,val(d.id)===d.v?null:d.v);redo(d.id);$('w-'+d.id).querySelector(`[data-v]`)?.focus({preventScroll:true})}};
+const typed=e=>{const id=e.target.dataset.in;if(!id)return;const v=e.target.value.trim();set(id,v||null);for(const b of $('w-'+id).querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',b.dataset.v===v)};
+for(const i of ['list','med']){$(i).addEventListener('click',tapped);$(i).addEventListener('input',typed)}
 
 // ---------- the screens ----------
 const TAG={blue:['#BFD6E4','#7FA6BC','#17303F'],yellow:['#F6DA7C','#CFA93A','#40300A']};
@@ -769,11 +1124,11 @@ function shots(){
  {name:'Een dier by die drukgang',q:'crush',af:{k:'Bonsmara-koei',al:`17 is ook in die ${s('herd')}`,j:'3 take om te doen',w:S('weight'),kg:S('comma',kg(348.5)),b:'312 kg op 12 Nov',sk:S('skip'),pr:S('pregcheck'),c:[S('pregnant'),S('empty'),'Onseker'],v:S('vaccine'),g:'Gee vir 0017',sv:`${S('save')} ${kg(348.5)} kg vir 0017`,su:s('pregnant')},
   en:{k:'Bonsmara cow',al:'17 is also in the herd',j:'3 jobs to do',w:'Weight',kg:'348.5',b:'312 kg on 12 Nov',sk:'Skip',pr:'Pregnancy',c:['Pregnant','Not pregnant','Unsure'],v:'Vaccine',g:'Give to 0017',sv:'Save 348.5 kg for 0017',su:'pregnant'},
   draw:x=>`<div class="tp">${tag('0017','blue',66)}<div><b>${x.k}</b><small class="wn">${x.al}</small><small>${x.j}</small></div></div><div class="jb" style="background:#f0f5e6"><div>${x.w}<u>${x.sk}</u></div><div><p class="kg">${x.kg} <small>kg</small></p><small style="color:var(--q)">${x.b}</small></div></div><div class="jb"><div>${x.pr}<u>${x.sk}</u></div><div class="cs"><span class="o">${x.c[0]}</span><span>${x.c[1]}</span><span>${x.c[2]}</span></div></div><div class="jb"><div>${x.v}<u>${x.sk}</u></div><div class="bx"><i></i><span>${x.g}</span></div></div><div class="p">${x.sv}<small>${x.su}</small></div>`},
- {name:'Die laaste kyk voor ’n dosis',q:'dose',af:{h:`${S('vaccine')} vir 0017 gegee?`,k:'Bonsmara-koei',al:`17 is ook in die ${s('herd')}`,l:[[S('vaccine'),'Sample Vaccine'],[S('dose'),'1 ml vir elke 50 kg'],[S('batch'),'007'],[S('expires'),'Mei 2027'],['Mag nie geslag word nie',`tot en met 7 Jan`],['Gegee','7 ml']],g:`7 ml vir ${kg(348.5)} kg, vandag geweeg`,y:L('given'),n:'Nog nie'},
-  en:{h:'Vaccine given to 0017?',k:'Bonsmara cow',al:'17 is also in the herd',l:[['Vaccine','Sample Vaccine'],['Dose','1 ml for every 50 kg'],['Batch','007'],['Expires','May 2027'],['No slaughter','until 7 Jan'],['Dose given','7 ml']],g:'7 ml for 348.5 kg, weighed today',y:'Yes, vaccine given',n:'Not yet'},
+ {name:'Die laaste kyk voor ’n dosis',q:'dose',af:{h:`${S('vaccine')} vir 0017 gegee?`,k:'Bonsmara-koei',al:`17 is ook in die ${s('herd')}`,l:[[S('vaccine'),'Sample Vaccine'],[S('dose'),'1 ml vir elke 50 kg'],[S('batch'),'007'],[S('expires'),'Mei 2027'],['Mag nie geslag word nie',`tot en met 7 Jan`],['Gegee','7 ml']],g:`7 ml vir ${kg(348.5)} kg, vandag geweeg`,y:L('yes-vaccine-given'),n:'Nog nie'},
+  en:{h:'Vaccine given to 0017?',k:'Bonsmara cow',al:'17 is also in the herd',l:[['Vaccine','Sample Vaccine'],['Dose','1 ml for every 50 kg'],['Batch','007'],['Expires','May 2027'],['No slaughter','up to and including 7 Jan'],['Dose given','7 ml']],g:'7 ml for 348.5 kg, weighed today',y:'Yes, vaccine given',n:'Not yet'},
   draw:x=>`<h3>${x.h}</h3><div class="tp" style="padding:8px 16px">${tag('0017','blue',66)}<div><b>${x.k}</b><small class="wn">${x.al}</small></div></div>${x.l.map(r=>`<div class="li"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}<p style="color:var(--q);font-size:14.5px;padding:10px 16px 0">${x.g}</p><div class="p">${x.y}</div><div class="t">${x.n}</div>`}];
  const HEAR=['Ja','Amper','Nee'];
- $('shots').innerHTML=list.map(o=>`<section><h2>${o.name}</h2><div class="sw ${lang}"><div class="lang"><button data-lang="af" aria-pressed="${lang=='af'}">Afrikaans</button><button data-lang="en" aria-pressed="${lang=='en'}">Engels</button></div><div class="pair" style="margin-top:14px"><figure class="af-s"><figcaption>Afrikaans</figcaption><div class="ph">${o.draw(o.af)}</div></figure><figure class="en-s" lang="en"><figcaption>Engels, soos die app nou is</figcaption><div class="ph">${o.draw(o.en)}</div></figure></div></div>
+ $('shots').innerHTML=list.map(o=>`<section><h2>${o.name}</h2><div class="sw ${lang}"><div class="lang"><button data-lang="af" aria-pressed="${lang=='af'}">Afrikaans</button><button data-lang="en" aria-pressed="${lang=='en'}">Engels</button></div><div class="pair" style="margin-top:14px"><figure class="af-s"><figcaption>Afrikaans</figcaption><div class="ph">${o.draw(o.af)}</div></figure><figure class="en-s" lang="en"><figcaption>Engels</figcaption><div class="ph">${o.draw(o.en)}</div></figure></div></div>
  <label id="q-${o.q}">Klink dit soos julle praat?</label><div class="ch" role="group" aria-labelledby="q-${o.q}">${HEAR.map(v=>`<button data-hear="${o.q}" data-v="${v}" aria-pressed="${val('s-'+o.q)===v}">${v}</button>`).join('')}</div><label for="t-${o.q}">Wat klink verkeerd?</label><textarea id="t-${o.q}" data-say="${o.q}" rows="2" maxlength="600">${esc(val('st-'+o.q)||'')}</textarea></section>`).join('')}
 let lang='af';
 $('shots').addEventListener('click',e=>{const w=e.target.closest('[data-w]'),b=e.target.closest('button');
@@ -781,13 +1136,13 @@ $('shots').addEventListener('click',e=>{const w=e.target.closest('[data-w]'),b=e
  if(b?.dataset.lang){lang=b.dataset.lang;for(const s of document.querySelectorAll('.sw')){s.className='sw '+lang;for(const x of s.querySelectorAll('[data-lang]'))x.setAttribute('aria-pressed',x.dataset.lang==lang)}}
  if(b?.dataset.hear){const i='s-'+b.dataset.hear,v=b.dataset.v;set(i,val(i)===v?null:v);for(const x of b.parentNode.children)x.setAttribute('aria-pressed',val(i)===x.dataset.v)}});
 $('shots').addEventListener('input',e=>{const i=e.target.dataset.say;if(i)set('st-'+i,e.target.value.trim()||null)});
-let at={words:0,screens:0},now='words';
-function tab(to){at[now]=scrollY;now=to;if(to=='screens')shots();for(const m of ['words','screens'])$(m).hidden=m!=to;for(const b of document.querySelectorAll('.bar [data-tab]'))b.setAttribute('aria-pressed',b.dataset.tab==to);scrollTo(0,at[to])}
+let at={words:0,medicine:0,screens:0},now='words';
+function tab(to){at[now]=scrollY;now=to;if(to=='screens')shots();$('count').hidden=to!='words';for(const m of ['words','medicine','screens'])$(m).hidden=m!=to;for(const b of document.querySelectorAll('.bar [data-tab]'))b.setAttribute('aria-pressed',b.dataset.tab==to);scrollTo(0,at[to])}
 addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b&&b.dataset.tab!=now)tab(b.dataset.tab)});
-function jump(id){tab('words');if(D.sure.some(w=>w.id==id))$('sure').open=true;const el=$('w-'+id);el.scrollIntoView({block:'center'});el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),1700)}
+function jump(id){tab(id.startsWith('m-')?'medicine':'words');if(D.sure.some(w=>w.id==id))$('sure').open=true;const el=$('w-'+id);el.scrollIntoView({block:'center'});el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),1700)}
 
 // ---------- saving and sending ----------
-const say=t=>{$('note').textContent=t;$('note2').textContent=t};
+const say=t=>{$('note').textContent=t;$('note2').textContent=t;$('note3').textContent=t};
 function text(){const out=['StockMan se plaaswoorde'];if(val('where'))out.push('Naby '+val('where'));let same=0;
  for(const i of Object.keys(ALL)){const v=val(i);if(!v)continue;v===ALL[i].word?same++:out.push(`${ALL[i].en}: ${v}`)}
  out.push(`${same} van die voorstelle is reg`);for(const [q,n] of [['work','Werkblad'],['crush','Drukgang'],['dose','Dosis']]){const a=[val('s-'+q),val('st-'+q)].filter(Boolean);if(a.length)out.push(`${n} klink reg? ${a.join('. ')}`)}
@@ -802,7 +1157,8 @@ for(const i of ['more','where'])$(i).addEventListener('input',()=>set(i,$(i).val
 $('copy').onclick=()=>{const t=text(),show=()=>{$('out').hidden=false;$('out').value=t;$('out').focus();$('out').select();say('Hou jou vinger op die teks en kies kopieer.')};if(!navigator.clipboard)return show();navigator.clipboard.writeText(t).then(()=>say('Gekopieer. Plak dit nou in WhatsApp.'),show)};
 const all=()=>{list();fields();count();if(now=='screens')shots()};
 all();
-self.claude?.hot?.snapshot?.(()=>({A,now}));self.claude?.hot?.ready?.(d=>{if(d?.A&&join(d.A))all();if(d?.now=='screens')tab('screens')});
+if(location.hash=='#medisyne')tab('medicine');
+self.claude?.hot?.snapshot?.(()=>({A,now}));self.claude?.hot?.ready?.(d=>{if(d?.A&&join(d.A))all();if(d?.now&&d.now!='words')tab(d.now)});
 if(self.claude?.use)(async()=>{const db=await claude.use('db'),user=db&&await claude.use('user');if(!db||!user)return;const me=await user.id();if(!me)return;const d=db.doc('woorde/'+me),s=await d.get();if(s.exists&&join(s.data().a||{}))all();doc=d;here();if(Object.keys(A).length)send()})().catch(()=>{});
 
 }

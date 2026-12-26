@@ -1,8 +1,8 @@
 # id, English in the app, suggestion, other words, note, where it was seen, sure (1) or not (0)
 PARTS=[
 ("Die beeste",[
- ("herd","Herd","Kudde",["Trop","Beeste"],"Die knoppie onderaan wat al die beeste wys.","Veeplaas, Republikein, Virbac",1),
- ("group","Group 1","Trop 1",["Groep 1"],"’n Klomp beeste wat saam loop en saam kamp toe skuif.","MSD se Veevernuf: “die koeie en verse in die trop”",0),
+ ("herd","Herd","Trop",["Kudde","Beeste"],"Die knoppie onderaan wat al die beeste wys.","Veeplaas, Republikein, Virbac",1),
+ ("group","Group 1","Groep 1",["Trop 1"],"’n Klomp beeste wat saam loop en saam kamp toe skuif.","MSD se Veevernuf: “die koeie en verse in die trop”",0),
  ("steer","Steer","Os",["Tollie"],"Sê julle tollie vir ’n jong een en os vir ’n groot een?","ProAgri: “osse of tollies”. Veiling op Roedtan: “Speenkalwers/Tollies”",0),
  ("calves","Heifer calf, bull calf","Verskalf, bulkalf",["Koeikalf, bulkalf"],"","AgriOrbit: “bulkalwers”. Verskalf nog nie gesien nie",0),
  ("mother","Mother","Ma",["Moer","Moeder"],"","’n Tuli-boer: “hul ma se gewig”. Veilingkatalogus: “Moer”",0),
@@ -25,7 +25,7 @@ PARTS=[
  ("dehorn","Dehorn","Onthoring",["Horings brand"],"","Kursus en Tuli-joernaal",1),
  ("condition","Condition, 1 to 5","Kondisie",["Kondisiepunt"],"","Republikein: “as hul kondisie goed is”",1),
  ("pregcheck","Pregnancy (the job)","Dragtigheid",["Toets","Voel","Skandeer"],"Wat sê julle as die veearts kom kyk watter koeie dragtig is?","BKB: “Dragtigheidstatus”",0),
- ("empty","Not pregnant","Leeg",["Nie dragtig nie","Oop"],"","Tuli-joernaal: “nie-dragtige verse”. Leeg nog nie gesien nie",0),
+ ("empty","Not pregnant","Nie dragtig nie",["Leeg","Oop"],"","Tuli-joernaal: “nie-dragtige verse”. Leeg nog nie gesien nie",0),
  ("inspect","Inspect (hoof, eye, udder)","Kyk deur",["Nagaan","Inspekteer"],"","",0),
  ("skip","Skip","Slaan oor",["Los hom"],"","",0),
 ]),
@@ -49,7 +49,7 @@ PARTS=[
  ("save","Save","Stoor",["Bêre"],"","",1),
  ("undo","Undo","Vat terug",["Maak ongedaan","Kanselleer"],"","",0),
  ("attention","Needs attention","Kyk hierna",["Aandag nodig","Moet nog"],"","",0),
- ("comma","348.5 kg","348,5 kg",["348.5 kg"],"Op papier is dit ’n komma. Die skaal wys dalk ’n punt.","MSD se etiket: “3,5%”",0),
+ ("comma","348.5 kg","348.5 kg",["348,5 kg"],"Die app wys ’n punt, soos die skaal en die knoppies.","MSD se etiket: “3,5%”",0),
 ]),
 ]
 SURE=[("cow","Cow","Koei"),("heifer","Heifer","Vers"),("bull","Bull","Bul"),("calf","Calf","Kalf"),("cattle","14 cattle","14 beeste"),("breed","Breed","Ras"),("born","Born","Gebore"),("colour","Colour","Kleur"),("farm","Farm","Plaas"),("camp","Camp","Kamp"),("weigh","Weigh","Weeg"),("weight","Weight","Gewig"),("pregnant","Pregnant","Dragtig"),("wean","Wean","Speen"),("count","Count","Tel"),("bought","Bought","Gekoop"),("sold","Sold","Verkoop"),("vaccine","Vaccine","Entstof"),("dose","Dose","Dosis"),("expires","Expires","Verval"),("vet","Vet","Veearts"),("nosignal","No signal","Geen sein"),("roles","Farmer, foreman, worker","Boer, voorman, werker")]
