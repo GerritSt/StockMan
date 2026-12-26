@@ -10,12 +10,13 @@ updated: 2026-12-25
 
 The checks F1 to F15 in the [release record](../../release.json) decide whether Ignus gets this version on 4 January. **Every one has to pass on the same file.**
 
-**On 2 January, take the copy that is made on the evening of 1 January.** This page then names it. **Until then `mvp.11` is there to try:** all steps below fit it. Choose **English** on its first page for this walk, because the steps name the English buttons. It has all seventeen common jobs, sign-in with Google, loading a list from Excel, the visit of the vet, the simple features and old weights. The common jobs get five more checks, F16 to F20, which are steps 25 to 36 below. The newer parts are steps 37 to 53. [All its automatic tests pass](../../../releases/v1.0.0-mvp.9.md). Only a phone can show a real sign-in with Google, so step 2 matters.
+**On 2 January, take the copy that is made on the evening of 1 January.** This page then names it. **Until then `mvp.12` is there to try:** all steps below fit it. Older copies still have a profile where the steps say the gear. Choose **English** on its first page for this walk, because the steps name the English buttons. It has all seventeen common jobs, sign-in with Google, loading a list from Excel, the visit of the vet, the simple features and old weights. The common jobs get five more checks, F16 to F20, which are steps 25 to 36 below. The newer parts are steps 37 to 53. [All its automatic tests pass](../../../releases/v1.0.0-mvp.9.md). Only a phone can show a real sign-in with Google, so step 2 matters.
 
-**Six older files stay ready.**
+**Seven older files stay ready.**
 
 | When this fails on the phones | Use |
 | --- | --- |
+| Only the settings, or a photo of cattle or a person that opens large | `mvp.11`, the same app with the profile of before |
 | Only the way the photo of the farm opens, step 54, or a medicine text in Afrikaans | `mvp.10`, the same app without those |
 | Only the photos, steps 54 to 56, or the Afrikaans | `mvp.9`, the same app without those |
 | Only the old weights, steps 51 to 53 | `mvp.8`, the same app without those |
@@ -141,7 +142,7 @@ For the copy of 26 December and later. [Photos](../../../build-log/photos.md) ca
 | | Do this | This must happen |
 | --- | --- | --- |
 | 54 | On the Farm page, tap the photo, then **Add your photo**, and take one of anything. Tap the photo again and slide it, then **Remove photo**. | It opens large, and your photo stands on the page the right way up. After removing it, StockMan's own photo is back. |
-| 55 | Flight mode on A. Open 0042, tap **Add photo** twice, once with the camera and once with a photo from WhatsApp. Then weigh another animal in a session. Switch flight mode off. | Both photos stand on the card at once. On B the weight comes first, and the photos follow by themselves. |
+| 55 | Flight mode on A. Open 0042, tap **Add photo** twice, once with the camera and once with a photo from WhatsApp. Then weigh another animal in a session. Switch flight mode off. | Both photos stand on the card at once, and a tap opens one large. On B the weight comes first, and the photos follow by themselves. |
 | 56 | On B, tap the gear, then your name, and add a photo of yourself. | It takes the place of your letter, in the settings on B and in the list of people on A. |
 
 **Two things that are meant to be so.** One person who signs in on two phones counts as one, so both phones can record in the same session. And a phone that is switched off can't give its session up, so the other one waits.

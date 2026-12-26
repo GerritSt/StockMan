@@ -8,7 +8,7 @@ updated: 2026-12-25
 
 # What Gerrit does before 4 January
 
-**The app is built, with [all seventeen common jobs](../../../build-log/all-jobs-day.md).** The copy to try now is `mvp.11`. It has the [photos](../../../build-log/photos.md), the whole app in Afrikaans, your bull as the icon, and everything of 25 December: [lists from Excel](../../../build-log/load-excel-list.md), the [visit of the vet](../../../build-log/vet-visit.md), the [simple features](simple-features.md) and [old weights](../../../build-log/old-weights.md). [All its automatic tests pass](../../../releases/v1.0.0-mvp.9.md). The copy for 2 January is made on the evening of 1 January. Six older copies stay ready. `mvp.10` is the same app with the first page of before and the medicine texts in English, `mvp.9` has no photos and no Afrikaans, `mvp.8` also without the old weights, `mvp.7` also without the simple features, and `mvp.6` also without the Excel list and the vet. `mvp.2` only weighs and vaccinates. What the app can do is in the [build log](../../../build-log/README.md). These steps are left for you, because they need your accounts, your key or your phones.
+**The app is built, with [all seventeen common jobs](../../../build-log/all-jobs-day.md).** The copy to try now is `mvp.12`. It has the [settings](../../../build-log/settings-page.md) behind the gear, the [photos](../../../build-log/photos.md), the whole app in Afrikaans, your bull as the icon, and everything of 25 December: [lists from Excel](../../../build-log/load-excel-list.md), the [visit of the vet](../../../build-log/vet-visit.md), the [simple features](simple-features.md) and [old weights](../../../build-log/old-weights.md). [All its automatic tests pass](../../../releases/v1.0.0-mvp.9.md). The copy for 2 January is made on the evening of 1 January. Seven older copies stay ready. `mvp.11` is the same app with the profile of before, `mvp.10` is that one with the first page of before and the medicine texts in English, `mvp.9` has no photos and no Afrikaans, `mvp.8` also without the old weights, `mvp.7` also without the simple features, and `mvp.6` also without the Excel list and the vet. `mvp.2` only weighs and vaccinates. What the app can do is in the [build log](../../../build-log/README.md). These steps are left for you, because they need your accounts, your key or your phones.
 
 ## Before 2 January, on your laptop
 
@@ -26,13 +26,13 @@ Never paste a key, a password or the settings file in a chat.
 
 This is optional, and the sooner the better: what you find now can still be repaired before 2 January.
 
-1. On the laptop, open [the run of `mvp.11`](https://github.com/GerritSt/StockMan/actions/runs/51936430909), signed in to GitHub. Under **Artifacts**, download **StockMan-Demo** and extract the zip.
+1. On the laptop, open [the run of `mvp.12`](https://github.com/GerritSt/StockMan/actions/runs/51942201764), signed in to GitHub. Under **Artifacts**, download **StockMan-Demo** and extract the zip.
 2. **Only if a StockMan Demo from before 25 December is on the phone: remove it first. Its records go with it,** because it was signed with another key. Write down or export first what you want to keep. This is needed only once.
 3. Send the `.apk` file to yourself, for example on WhatsApp, and tap it on the phone. Allow the install when Android asks.
 
 **From now on, install each new file over the old one** and don't remove the app. Then the records stay.
 
-Older copies have their own runs: [`mvp.10`](https://github.com/GerritSt/StockMan/actions/runs/51867034074), [`mvp.9`](https://github.com/GerritSt/StockMan/actions/runs/51848731104), [`mvp.8`](https://github.com/GerritSt/StockMan/actions/runs/51834506822), [`mvp.7`](https://github.com/GerritSt/StockMan/actions/runs/51756025044), [`mvp.6`](https://github.com/GerritSt/StockMan/actions/runs/51742954262) and [`mvp.2`](https://github.com/GerritSt/StockMan/actions/runs/51668447459). A phone refuses to go back to an older file. Then use **Re-run all jobs** on that run, which gives the file a higher number.
+Older copies have their own runs: [`mvp.11`](https://github.com/GerritSt/StockMan/actions/runs/51936430909), [`mvp.10`](https://github.com/GerritSt/StockMan/actions/runs/51867034074), [`mvp.9`](https://github.com/GerritSt/StockMan/actions/runs/51848731104), [`mvp.8`](https://github.com/GerritSt/StockMan/actions/runs/51834506822), [`mvp.7`](https://github.com/GerritSt/StockMan/actions/runs/51756025044), [`mvp.6`](https://github.com/GerritSt/StockMan/actions/runs/51742954262) and [`mvp.2`](https://github.com/GerritSt/StockMan/actions/runs/51668447459). A phone refuses to go back to an older file. Then use **Re-run all jobs** on that run, which gives the file a higher number.
 
 ## On 2 January, with two Android phones
 
