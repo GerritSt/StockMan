@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../farm/farm_book.dart';
 import '../../farm/photos.dart';
 import '../../words/words.dart';
 import '../farm_scope.dart';
@@ -62,32 +63,46 @@ Future<void> openFacePhoto(
   required String title,
   required PhotoSize size,
 }) async {
-  final book = FarmScope.of(context).book, say = ScaffoldMessenger.of(context);
-  void tell(String words) => say.showSnackBar(SnackBar(content: Text(words)));
-
-  Future<void> ask() async {
-    try {
-      final photo = await askPhoto(context, title: title, size: size);
-      if (photo == null) return;
-      await book.addPhoto(of, photo);
-      tell(tr('The photo is saved'));
-    } catch (problem) {
-      tell(problemWords(problem));
-    }
-  }
-
-  final now = book.farm.facePhoto(of);
-  if (now == null) return ask();
+  final now = FarmScope.of(context).farm.facePhoto(of);
+  if (now == null) return askFacePhoto(context, of, title: title, size: size);
   await openPhoto(
     context,
     now,
     title: title,
     onChange: () {
-      if (context.mounted) ask();
+      if (context.mounted) askFacePhoto(context, of, title: title, size: size);
     },
-    onRemove: () async {
-      await book.removePhotos(of);
-      tell(tr('The photo is removed'));
-    },
+    onRemove: () => removeFacePhoto(context, of),
   );
+}
+
+/// Asks for the photo of the farm or of a person, and says below whether it is saved.
+Future<void> askFacePhoto(
+  BuildContext context,
+  String of, {
+  required String title,
+  required PhotoSize size,
+}) => _tell(context, tr('The photo is saved'), (book) async {
+  final photo = await askPhoto(context, title: title, size: size);
+  if (photo != null) await book.addPhoto(of, photo);
+  return photo != null;
+});
+
+/// Goes back to no photo of the farm or of a person, and says so below.
+Future<void> removeFacePhoto(BuildContext context, String of) =>
+    _tell(context, tr('The photo is removed'), (book) async {
+      await book.removePhotos(of);
+      return true;
+    });
+
+Future<void> _tell(BuildContext context, String done, Future<bool> Function(FarmBook book) save) async {
+  final book = FarmScope.of(context).book, below = ScaffoldMessenger.of(context);
+  String said;
+  try {
+    if (!await save(book)) return;
+    said = done;
+  } catch (problem) {
+    said = problemWords(problem);
+  }
+  below.showSnackBar(SnackBar(content: Text(said)));
 }
