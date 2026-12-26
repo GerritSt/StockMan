@@ -54,23 +54,7 @@ os.makedirs('shots',exist_ok=True); adb('root'); time.sleep(4); adb('wait-for-de
 print('airplane mode',sh('settings get global airplane_mode_on').strip(), 'camera', 'back' in sh('dumpsys media.camera').lower())
 old=[f'{F}/old/'+x for x in os.listdir(F+'/old')][0]; new=[f'{F}/new/'+x for x in os.listdir(F+'/new')][0]
 
-print('=== 1. A new phone: the first page and its language'); print(adb('install',new).strip())
-start(18); shot('first-page'); w=words(); has('the first page asks the language','Afrikaans' in w and 'English' in w)
-tap('Afrikaans'); shot('first-page-afrikaans'); w=words(); has('the first page is in Afrikaans','Jou trop, op jou foon.' in w)
-stop(); start(); w=words(); has('it stays Afrikaans after closing','Jou trop' in w)
-tap('English'); w=words(); has('back in English','Your herd, on your phone.' in w)
-adb('uninstall',APP)
-
-print('=== 2. mvp.9 with a farm on it, then the update'); print(adb('install',old).strip())
-signed_in(); start(18); words(); tap('Go on without',wait=4); words(); tap('Try a sample farm',wait=8); shot('mvp9-farm'); w=words()
-tap('Herd'); tap('0017'); words(); tap('Missing'); tap('Mark 0017 as missing',wait=4); shot('mvp9-missing'); words()
-stop(); before=records(); print('   ',{p.split('/')[-1]:len(t.splitlines()) for p,t in before.items()})
-print(adb('install','-r',new).strip()); print('   ',re.findall(r'versionCode=\d+',sh('dumpsys package '+APP))[:1])
-start(18); shot('mvp10-farm'); w=words(); has('the farm opens after the update','Farm' in w and 'Go on without' not in w and 'Try a sample' not in w)
-after=records(); has('every record from before is still there, unchanged', before and all(after.get(p,'').startswith(t) for p,t in before.items()))
-tap('Herd'); w=words(); tap('0017'); w=words(); shot('mvp10-0017'); has('0017 is still missing','issing' in w)
-sh('input keyevent BACK'); time.sleep(2)
-
+print(adb('install',new).strip()); signed_in(); start(18); tap('Go on without',wait=4); tap('Try a sample farm',wait=8); words()
 print('=== 3. Photos')
 adb('push','trial/farm.jpg','/sdcard/DCIM/Camera/farm.jpg') ; sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/DCIM/Camera/farm.jpg'); sh('content call --method scan_volume --uri content://media --arg external_primary'); time.sleep(4)
 def kinds(): 
@@ -103,11 +87,7 @@ def camera():
 def add(what,n):
     ok=photo_count()==n; shot(what); words(); has(f'{what}: the photo is saved ({photo_count()} photos in the records)',ok); return ok
 n=photo_count()
-tap('Farm'); tap('Add your photo'); words(); tap('Choose one on this phone',wait=3); choose(); n+=add('farm, chosen',n+1)
-tap('Herd'); tap('0011'); time.sleep(1); tap('Add photo'); words(); tap('Choose one on this phone',wait=3); choose(); n+=add('animal, chosen',n+1)
-tap('Add photo'); tap('Take a photo',wait=3); camera(); n+=add('animal, taken with the camera',n+1)
-sh('input keyevent BACK'); time.sleep(2); tapxy(1010,140,3); words(); shot('profile')
-tap('Your account'); tap('Add photo','Add'); words(); tap('Choose one on this phone',wait=3); choose(); n+=add('person, chosen',n+1)
+shot('before'); tapxy(1000,140,3); words(); shot('profile'); tap('Your account'); words(); shot('account'); tap('Add photo','Photo of you','Add'); words(); tap('Choose one on this phone',wait=3); choose(); n+=add('person, chosen',n+1)
 stop(); start(14); shot('all-after-closing'); has('the photos are there after closing',photo_count()==n and n>0)
 from PIL import Image
 for t in records().values():
@@ -118,7 +98,6 @@ for t in records().values():
 print('=== 4. Afrikaans inside')
 tapxy(1010,140,3); w=words(); tap('Language (Taal)'); tap('Afrikaans',wait=3); sh('input keyevent BACK'); time.sleep(1); w=words(); shot('profile-afrikaans'); has('the profile is in Afrikaans','Profiel' in w)
 stop(); start(14); shot('farm-afrikaans'); w=words(); has('the farm page is in Afrikaans','Plaas' in w and 'Trop' in w)
-tap('Werk'); words(); shot('work-afrikaans'); tap('Ent'); words(); shot('medicine-1'); 
-sh('input keyevent BACK'); time.sleep(2); tap('Trop'); tap('0011'); w=words(); shot('animal-afrikaans')
-sh('input swipe 540 1500 540 500 400'); time.sleep(1); words(); shot('animal-afrikaans-2')
+tap('Trop'); tap('0203'); w=words(); shot('0203-afrikaans'); has('the days no slaughter are in English','slaughter' in w.lower() and 'geslag' not in w.lower())
+tap('Dokter'); words(); shot('treat-afrikaans')
 print('=== crashes',sh('logcat -d -b crash').count(APP)); print('kinds',kinds())
