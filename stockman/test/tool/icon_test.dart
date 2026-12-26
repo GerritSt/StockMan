@@ -28,7 +28,7 @@ void main() {
 
   test('the horns have the colour of the face', () {
     final light = inside(
-      read('$res/drawable/icon_bull.xml').replaceAll('\n', ' '),
+      read('$res/drawable-v26/icon_bull.xml').replaceAll('\n', ' '),
       '<gradient ',
       '</gradient>',
     );

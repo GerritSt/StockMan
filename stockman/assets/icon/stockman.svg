@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="1024" height="1024">
-  <!-- The same drawing as android/app/src/main/res/drawable/icon_ground.xml and icon_bull.xml. -->
+  <!-- The same drawing as android/app/src/main/res/drawable-v26/icon_ground.xml and icon_bull.xml. -->
   <defs>
     <radialGradient id="ground" gradientUnits="userSpaceOnUse" cx="44" cy="26" r="62"><stop offset="0" stop-color="#41532C"/><stop offset="0.5" stop-color="#374723"/><stop offset="1" stop-color="#303E1E"/></radialGradient>
     <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="54" y1="32" x2="54" y2="82"><stop offset="0" stop-color="#E3DDD2"/><stop offset="1" stop-color="#D5CEC0"/></linearGradient>
