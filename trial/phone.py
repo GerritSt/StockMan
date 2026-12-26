@@ -23,8 +23,8 @@ def words(n=60):
     for w,*_ in nodes():
         w=re.sub(r'https?:\S+','',w)
         if w and w not in seen: seen.append(w)
-    print('   ',' | '.join(seen[:n]),flush=True); return ' | '.join(seen)
-num=0
+    ALL.append(' | '.join(seen)); print('   ',' | '.join(seen[:n]),flush=True); return ' | '.join(seen)
+ALL=[]; num=0
 def shot(name):
     global num; num+=1; open(f'shots/{num:02d}-{name}.png','wb').write(adb('exec-out','screencap','-p',raw=True))
 def tapxy(x,y,w=2): sh(f'input tap {x} {y}'); time.sleep(w)
@@ -54,8 +54,6 @@ os.makedirs('shots',exist_ok=True); adb('root'); time.sleep(4); adb('wait-for-de
 print('airplane mode',sh('settings get global airplane_mode_on').strip(), 'camera', 'back' in sh('dumpsys media.camera').lower())
 old=[f'{F}/old/'+x for x in os.listdir(F+'/old')][0]; new=[f'{F}/new/'+x for x in os.listdir(F+'/new')][0]
 
-print(adb('install',new).strip()); signed_in(); start(18); tap('Go on without',wait=4); tap('Try a sample farm',wait=8); words()
-print('=== 3. Photos')
 adb('push','trial/farm.jpg','/sdcard/DCIM/Camera/farm.jpg') ; sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/DCIM/Camera/farm.jpg'); sh('content call --method scan_volume --uri content://media --arg external_primary'); time.sleep(4)
 def kinds(): 
     c={}
@@ -73,31 +71,29 @@ def choose():
     hit=[n for n in N if ('icon_thumbnail' in n[1] or 'Photo taken' in n[0] or 'farm.jpg' in n[0])]
     if hit: b=hit[0][3]; tapxy((b[0]+b[2])//2,(b[1]+b[3])//2,5)
     else: tapxy(180,900,5)
-def camera():
-    time.sleep(5)
-    for allow in ('While using the app','Only this time','ALLOW','Allow','NEXT','Next'):
-        if any(n[0]==allow for n in nodes()): tap(allow,tries=1)
-    shot('camera'); N=nodes(); print('   ',[ (n[0],n[1].split('/')[-1]) for n in N if n[0] or n[1]][:25])
-    hit=[n for n in N if 'shutter' in n[1].lower() or n[0].lower()=='shutter']
-    if hit: b=hit[-1][3]; tapxy((b[0]+b[2])//2,(b[1]+b[3])//2,6)
-    else: sh('input keyevent KEYCODE_CAMERA'); time.sleep(6)
-    shot('camera-taken'); N=nodes(); print('   ',[ (n[0],n[1].split('/')[-1]) for n in N if n[0] or n[1]][:25])
-    hit=[n for n in N if n[1].endswith('done_button') or n[0] in('Done','OK')]
-    if hit: b=hit[-1][3]; tapxy((b[0]+b[2])//2,(b[1]+b[3])//2,6)
-def add(what,n):
-    ok=photo_count()==n; shot(what); words(); has(f'{what}: the photo is saved ({photo_count()} photos in the records)',ok); return ok
-n=photo_count()
-shot('before'); tapxy(1000,140,3); words(); shot('profile'); tap('Your account'); words(); shot('account'); tap('Add photo','Photo of you','Add'); words(); tap('Choose one on this phone',wait=3); choose(); n+=add('person, chosen',n+1)
-stop(); start(14); shot('all-after-closing'); has('the photos are there after closing',photo_count()==n and n>0)
-from PIL import Image
-for t in records().values():
-    for b in re.findall(r'"photo":"([A-Za-z0-9+/=]+)"',t):
-        d=base64.b64decode(b); im=Image.open(io.BytesIO(d)); e=im.getexif()
-        print('    a photo of',im.size,len(d)//1024,'kB, orientation',e.get(274),'place',dict(e.get_ifd(0x8825)),'phone',e.get(271))
-        has('no place, time or phone in it',b'SamplePhone' not in d and not e.get_ifd(0x8825) and not e.get(306))
-print('=== 4. Afrikaans inside')
-tapxy(1010,140,3); w=words(); tap('Language (Taal)'); tap('Afrikaans',wait=3); sh('input keyevent BACK'); time.sleep(1); w=words(); shot('profile-afrikaans'); has('the profile is in Afrikaans','Profiel' in w)
-stop(); start(14); shot('farm-afrikaans'); w=words(); has('the farm page is in Afrikaans','Plaas' in w and 'Trop' in w)
-tap('Trop'); tap('0203'); w=words(); shot('0203-afrikaans'); has('the days no slaughter are in English','slaughter' in w.lower() and 'geslag' not in w.lower())
-tap('Dokter'); words(); shot('treat-afrikaans')
+
+back=lambda:(sh('input keyevent BACK'),time.sleep(2))
+print('=== 1. mvp.10 with a farm, two photos and Afrikaans'); print(adb('install',old).strip()); signed_in(); start(18)
+tap('Go on without',wait=4); tap('Try a sample farm',wait=8); words()
+tap('Add your photo'); tap('Choose one on this phone',wait=3); choose()
+tap('Herd'); tap('0017'); tap('Missing'); tap('Mark 0017 as missing',wait=4)
+tap('0011'); tap('Add photo'); tap('Choose one on this phone',wait=3); choose(); back()
+tap('Farm'); tapxy(1000,140,3); tap('Language (Taal)'); tap('Afrikaans',wait=3); back(); shot('mvp10-profile'); words()
+stop(); before=records(); has('two photos in mvp.10',photo_count()==2); print('   ',{p.split('/')[-1]:len(t.splitlines()) for p,t in before.items()})
+print('=== 2. The update'); print(adb('install','-r',new).strip()); print('   ',re.findall(r'versionCode=\d+',sh('dumpsys package '+APP))[:1]); ALL.clear()
+start(18); shot('farm-after-update'); w=words(); has('the farm opens, still in Afrikaans','Plaas' in w and 'Trop' in w and 'Probeer' not in w)
+after=records(); has('every record from before is still there, unchanged',before and all(after.get(p,'').startswith(t) for p,t in before.items())); has('both photos are still there',photo_count()==2)
+has('no words for a photo on the first page','foto by' not in w)
+print('=== 3. The photo of the farm opens large'); tapxy(540,450,3); shot('large-photo'); w=words(); has('changing and removing stand there','Verander foto' in w and 'Haal foto af' in w)
+sh('input swipe 800 900 300 900 300'); time.sleep(1); shot('large-photo-moved'); back(); w=words(); has('back closes it and the farm is there','Trop' in w)
+print('=== 4. The words about slaughter'); tap('Werk'); w=words(); shot('work'); has('the Work page says it in Afrikaans','geslag' in w and 'slaughter' not in w.lower())
+tap('0203',last=False,wait=3); w=words(); shot('0203'); has('the card of 0203 says it','geslag' in w)
+tap('Dokter',wait=3); words(); shot('treat'); tap('Kreupel'); tap('Sample LA',wait=3); words(); shot('treat-medicine')
+sh('input swipe 540 1500 540 600 400'); time.sleep(1); words(); shot('treat-medicine-2')
+stop(); start(12); tap('Werk'); tap('Weeg en ent Groep 2',wait=4); words(); shot('session'); 
+stop(); start(12); tapxy(1000,140,3); tap('Medisyne',wait=3); words(); shot('medicine-list'); tap('Sample Vaccine',wait=3); words(); shot('medicine-one')
+every=' | '.join(ALL); has('onttrekkingsperiode is nowhere on these pages','onttrek' not in every.lower()); print('    all lines with slag:',sorted(set(re.findall(r'[^|/]*slag[^|/]*',every)))[:30])
+has('no English about slaughter','slaughter' not in every.lower())
+print('=== 5. Changing it back'); stop(); start(12); tapxy(540,450,3); tap('Haal foto af',wait=3); words(); shot('photo-removed'); back(); 
+stop(); start(12); w=words(); shot('own-photo-again'); has('it opens again after all this','Trop' in w)
 print('=== crashes',sh('logcat -d -b crash').count(APP)); print('kinds',kinds())
