@@ -31,7 +31,7 @@ Gerrit can also choose on his [word page](https://github.com/GerritSt/StockMan/b
 
 **65 texts on doses, bottles and days without slaughter** stand apart in `afrikaans/medicine.dart`, because a wrong word there can hurt an animal or a person who eats the meat. Gerrit agreed to them on 26 December, after reading the eight main ones. A test fills each one in and checks that both languages say the same numbers, units and days. Whoever changes one shows it to him first.
 
-Two were made clearer when they went in. A bottle that is too old says **het verval**, because "verval" alone is also what a good bottle says. And the date line says **Mag nie geslag word nie**, because Onttrekkingsperiode broke in two on a phone.
+Two were made clearer when they went in, and one after Gerrit read the list. A bottle that is too old says **het verval**, because "verval" alone is also what a good bottle says. And the date line says **Mag nie geslag word nie**, because the word on the label, onttrekkingsperiode, broke in two on a phone. Gerrit then said "I have no idea what onttrekkingsperiode mean" and chose **Mag vir 21 dae nie geslag word nie**. So that word is nowhere in the app.
 
 ## Where to look
 

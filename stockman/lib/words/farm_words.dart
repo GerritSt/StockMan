@@ -62,8 +62,6 @@ const farmWords = {
   'lame': 'kreupel', // Or: mank.
   'medicine': 'medisyne',
   'batch': 'lotnommer', // Or: batch. As it stands on the bottle.
-  'noSlaughter': 'onttrekkingsperiode',
-
   // How the app talks.
   'save': 'stoor', // Or: bêre.
   'saved': 'gestoor',

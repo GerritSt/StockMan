@@ -32,6 +32,8 @@ void main() {
     'people': ['Work', '(Your profile)', 'People'],
     'person': ['Work', '(Your profile)', 'People', 'Anna'],
     'medicine': ['Work', '(Your profile)', 'Medicine'],
+    'new-product': ['Work', '(Your profile)', 'Medicine', 'Add a product'],
+    'product': ['Work', '(Your profile)', 'Medicine', 'Sample Vaccine'],
     'feedback': ['Work', '(Your profile)', 'Send feedback'],
     'birth': ['Work', 'Birth'],
     'treat': ['Herd', '0017', 'Treat', 'Lame', 'Sample LA'],

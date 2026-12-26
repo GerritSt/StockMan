@@ -40,7 +40,7 @@ class CompareBottle extends StatelessWidget {
                 Text(doseWords(label), style: large),
                 if (label.youngest != null)
                   Text(tr('From {months}', {'months': monthsWords(label.youngest!)}), style: large),
-                if (label.noSlaughter > 0) Text(slaughterWords(label.noSlaughter), style: large),
+                if (label.noSlaughter > 0) Text(capital(slaughterWords(label.noSlaughter)), style: large),
                 if (bottle.expired(FarmScope.of(context).book.today))
                   WarningLine(tr('This bottle has expired. Check with your vet.')),
               ],
@@ -207,7 +207,7 @@ class ProductRow extends StatelessWidget {
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(labelWords(product.label)),
+          Text(capital(labelWords(product.label))),
           if (bottle != null)
             Text.rich(
               TextSpan(
