@@ -12,6 +12,7 @@ import 'package:stockman/farm/photos.dart';
 import 'package:stockman/farm/undo.dart';
 import 'package:stockman/screens/herd/animal_card.dart';
 import 'package:stockman/screens/look/header.dart';
+import 'package:stockman/screens/look/land_photo.dart';
 import 'package:stockman/screens/photos/photo_box.dart';
 
 import '../../pictures.dart';
@@ -40,6 +41,7 @@ void main() {
           await precacheImage(MemoryImage(photo.bytes), page);
         }
       }
+      await precacheImage(LandPhoto.standard, page);
     });
     await tester.pumpAndSettle();
   }
@@ -74,11 +76,19 @@ void main() {
     testWidgets('the farm gets its own photo on the first page, $width wide', (tester) async {
       await open(tester, width: width, height: height, text: text);
       await savePicture(tester, 'photos-farm-before$small');
+      // Nothing stands on the photo. A tap opens it large, and there it can be added.
+      expect(find.text('Add your photo'), findsNothing);
+      await tap(tester, 'Sample Farm');
+      await drawPhotos(tester);
+      expect(find.text('Photo of the farm'), findsOneWidget);
+      expect(find.text('Remove photo'), findsNothing);
+      await savePicture(tester, 'photos-farm-large-first$small');
       await tap(tester, 'Add your photo');
       await savePicture(tester, 'photos-ask$small');
       await tap(tester, 'Cancel');
       expect(bookOf(tester).farm.farmPhoto, isNull);
 
+      await tap(tester, 'Sample Farm');
       await tap(tester, 'Add your photo');
       await tap(tester, 'Choose one on this phone');
       expect(asked, [(false, 1200)]);
@@ -87,14 +97,14 @@ void main() {
       await tester.pumpAndSettle();
       await drawPhotos(tester);
       expect(bookOf(tester).farm.farmPhoto!.bytes, withoutPlace(herd));
-      // The words are gone. A tap on the photo itself opens it.
-      expect(find.text('Add your photo'), findsNothing);
       await savePicture(tester, 'photos-farm-after$small');
 
       await tap(tester, 'Sample Farm');
       expect(find.text('Photo of the farm'), findsOneWidget);
       expect(find.text('Added today by Anna'), findsOneWidget);
-      await savePicture(tester, 'photos-farm-open$small');
+      expect(find.text('Add your photo'), findsNothing);
+      await drawPhotos(tester);
+      await savePicture(tester, 'photos-farm-large$small');
       next = side;
       await tap(tester, 'Change photo');
       await tap(tester, 'Take a photo');
@@ -105,7 +115,8 @@ void main() {
       await tap(tester, 'Sample Farm');
       await tap(tester, 'Remove photo');
       expect(bookOf(tester).farm.farmPhoto, isNull);
-      expect(find.text('Add your photo'), findsOneWidget);
+      expect(find.text('The photo is removed'), findsOneWidget);
+      expect(find.text('Remove photo'), findsNothing);
     });
 
     testWidgets('a person has a photo in the place of the letter, $width wide', (tester) async {
@@ -172,6 +183,53 @@ void main() {
     });
   }
 
+  testWidgets('a wide photo opens larger than on the first page, slides to its edges and shows whole', (
+    tester,
+  ) async {
+    await open(tester);
+    Rect photo() {
+      // The whole photo is as wide as the phone, so this is where its edges are.
+      final box = tester.getRect(find.bySemanticsLabel('Photo of the farm').last);
+      return Rect.fromCenter(center: box.center, width: box.width, height: box.width * 464 / 820);
+    }
+
+    final home = tester.getSize(find.byType(LandPhoto)).height;
+    await tap(tester, 'Sample Farm');
+    await drawPhotos(tester);
+    expect(photo().height, greaterThan(home * 1.3));
+    final middle = photo().center.dy;
+
+    // Further than the photo goes, and down as well.
+    await tester.drag(find.byType(InteractiveViewer), const Offset(2000, 300));
+    await tester.pumpAndSettle();
+    expect(photo().left, closeTo(0, 1));
+    expect(photo().center.dy, closeTo(middle, 1));
+    await tester.drag(find.byType(InteractiveViewer), const Offset(-4000, 0));
+    await tester.pumpAndSettle();
+    expect(photo().right, closeTo(360, 1));
+
+    Future<void> twice() async {
+      await tester.tap(find.byType(InteractiveViewer));
+      await tester.pump(const Duration(milliseconds: 80));
+      await tester.tap(find.byType(InteractiveViewer));
+      await tester.pumpAndSettle();
+    }
+
+    await twice();
+    expect(photo().width, closeTo(360, 1));
+    await twice();
+    expect(photo().height, greaterThan(home * 1.3));
+
+    // Turned on its side, and back out with the button of the phone.
+    tester.view.physicalSize = const Size(780, 360) * 2;
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(InteractiveViewer), findsNothing);
+    expect(find.byType(LandPhoto), findsOneWidget);
+  });
+
   testWidgets('Undo right after adding takes the photo away again', (tester) async {
     await open(tester);
     await openCard(tester, '17');
@@ -213,7 +271,8 @@ void main() {
     await book.addPhoto('farm', herd);
     await becomeWorker(book);
     await tester.pumpAndSettle();
-    expect(find.text('Add your photo'), findsNothing);
+    // A worker has no first page of the farm, so there is no photo to change.
+    expect(find.byType(LandPhoto), findsNothing);
     final record = await book.addPhoto(cow, side);
     expect(book.mayTakeBack(record), isTrue);
   });
