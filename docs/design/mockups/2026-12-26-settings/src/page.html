@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StockMan settings, three designs</title>
+<meta name="claude:search" content="Working phone screens for the settings page of a cattle record app, in three designs: one list, large blocks, and plain sentences with words to tap. Try each in English or Afrikaans, as a farmer or a worker, then mark which one you prefer. A clickable prototype with an invented farm.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+{{base}}
+{{look}}
+#ph{--farm:url({{farm}})}
+</style></head><body><div class="wrap"><div class="left"><div class="bar"><div class="vers" id="vers"></div><button class="lnk2" id="goj">What to try</button></div><div id="ph"></div></div>
+<div class="side" id="side"><h1 id="ttl"></h1><p id="about"></p>
+<ul id="todo"></ul>
+<div class="as" id="aslang" role="group" aria-label="Language"></div><div class="as" id="asrole" role="group" aria-label="Who is using it"></div>
+<button class="lnk" id="again">Start this design again</button>
+<h2>Your picks</h2>
+<div class="q" data-q="work"><p>Which would you rather work with?</p><div></div></div>
+<div class="q" data-q="look"><p>Which one looks best?</p><div></div></div>
+<div class="q" data-q="farm"><p>Which would work best for farmers?</p><div></div></div>
+<div class="q"><p><label for="why">Why, or what should change?</label></p><textarea id="why" maxlength="1500"></textarea></div>
+<button class="act" id="copy">Copy my picks</button><p class="soft" id="note" role="status"></p>
+<p class="soft" style="margin-top:28px">Anna, Carl, their farm and all numbers are made up. Nothing you type or change here goes to the app. No password is typed on this page: a tap fills in an example.</p></div></div>
+<script>
+{
+{{words}}
+{{script}}
+}
+</script></body></html>

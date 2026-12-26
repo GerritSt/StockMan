@@ -4,11 +4,13 @@ status: in_progress
 phase: Design
 who: Claude, reviewed by Gerrit
 estimate: 2.5
+actual: 0.2
+time: measured
 created: 2026-12-26
 from: Gerrit asked on 26 December 2026, 09:24 in South Africa, to "change the your profile page to the settings page. And it should be seen in such a way that a farmer would understand it"
 ---
 
-**Started** 26 December 2026, 07:25 UTC. First the plan below, then three working versions with the same features, then his pick. Building gets a task of its own.
+**Started** 26 December 2026, 07:25 UTC. Plan and three versions done at 07:36 UTC. First the plan below, then three working versions with the same features, then his pick. Building gets a task of its own.
 
 **For the farmer.** Someone who isn't used to settings pages finds what they want at once. **Failure to prevent:** a farmer who landed in the wrong language, or who wonders where his records are, gives up. **Not in this:** new settings, changes of the online service, an app file.
 
@@ -26,7 +28,7 @@ Read in `feature/ignus-version` at `c9fa9aa`. Nobody gets this far without an ac
 
 The sample farm shows the same page, with Go to my own farm. It opens with the round sign at the top right of Farm and Work.
 
-## The plan · waits for Gerrit
+## The plan · yes on 26 December 2026, 09:28 in South Africa
 
 **Settings (Instellings).** Five parts, in this order.
 
@@ -51,7 +53,9 @@ The sample farm shows the same page, with Go to my own farm. It opens with the r
 - **The sign at the top right.** Suggested: a gear, as for the settings of a phone. His letter or photo then stands inside Settings and in the list of people. The other choice is to keep the round photo.
 - **When.** If he picks a version by 30 December it can be in the copy for 2 January, and so in the one for Ignus on 4 January. If not, the profile page stays as it is there. The test of 2 January then needs its steps 17, 44, 46, 47 and 56 in the new words.
 
-**Three versions to draw**
+He gave a thumbs-up to the plan with the gear as the suggestion.
+
+**Three versions, drawn in [round 32](../docs/design/mockups/2026-12-26-settings/README.md)**
 
 1. **One list:** every line on one page, in the five parts.
 2. **Large blocks:** the page shows only five blocks, and each opens its own part.
