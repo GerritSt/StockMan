@@ -92,7 +92,7 @@ The limits of the [plan](photo-helper.md) stay. Three places need care:
 
 ## When
 
-The [stages](photo-backend.md#the-stages) say what comes first, with the hours. The trial now tests only single kinds. Mixed pages and vet's papers need about ten more photos in it. Real photos are better than drawn ones: ask Ignus on 4 January for a vaccine bottle, a notebook page and a vet's paper, without names of people.
+The [stages](photo-backend.md#the-stages) say what comes first, with the hours. The trial tests single kinds with 35 photos, and [mixed pages with ten more](../../../research/photo-help.md#ten-mixed-photos). Real photos are better than drawn ones: ask Ignus on 4 January for a vaccine bottle, a notebook page and a vet's paper, without names of people.
 
 ## Open
 

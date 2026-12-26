@@ -128,7 +128,7 @@ flowchart LR
 
 | Stage | What the farmer can do | Before the next stage | Work, estimated |
 | --- | --- | --- | --- |
-| **0. Trial** | Nothing yet. Invented photos show which model reads well | The [marks of the trial](../../../research/photo-help.md#try-it-before-building), then ten mixed photos that test the choice of actions | Ready to run, the ten photos 1 hour |
+| **0. Trial** | Nothing yet. Invented photos show which model reads well | The [marks of the trial](../../../research/photo-help.md#try-it-before-building), then [the ten mixed photos](../../../research/photo-help.md#ten-mixed-photos) that test the choice of actions | Both parts are ready to run |
 | **1. First prototype** | Medicine and lists of tags with or without weights, on Gerrit's own phone. Other photos are kept | Real bottles and pages from Ignus. No wrong value left after the check, and faster than typing | 10 hours |
 | **2. Mixed pages** | Notes, reminders, births, the vet's paper. He can say "that is 0071" and the proposal changes | Farmers use it, and the counts show what they still type over | 4 hours |
 | **3. Looks things up** | It zooms in, checks a tag or asks one question before it proposes | Only where one look fails, and only if steps do better on the same photos | 6 hours |
