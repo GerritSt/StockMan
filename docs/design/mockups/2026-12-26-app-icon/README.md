@@ -8,6 +8,8 @@ updated: 2026-12-26
 
 # The app's icon: Gerrit's bull, made for a phone
 
+**The same evening it got [a little depth](../2026-12-26-icon-depth/README.md).** The shape on this page stays.
+
 ![The ear tag that stood in for an icon, Gerrit's logo and the new icon](icon.png)
 
 **The job.** The logo was never saved on GitHub, so the app showed an ear tag that stood in for it. Gerrit sent [the logo](stockman_logo_test_1.png) on 26 December 2026: "This is a very simple icon and you can use your discression on improvements if there is any".
