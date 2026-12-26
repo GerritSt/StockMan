@@ -1,4 +1,4 @@
-name: Trial of the real mvp.11 file
+name: Trial of the real mvp.12 file
 on:
   push:
     branches: ['fix/tester-files-trial']
@@ -16,14 +16,15 @@ jobs:
         env: {GH_TOKEN: '${{ github.token }}', R: '${{ github.repository }}'}
         run: |
           for i in $(seq 90); do
-            new=$(gh api "repos/$R/actions/workflows/tester-files.yml/runs?branch=test/v1.0.0-mvp.11&per_page=1" --jq '.workflow_runs[0]|select(.conclusion=="success").id'); [ -n "$new" ] && break; sleep 15
+            new=$(gh api "repos/$R/actions/workflows/tester-files.yml/runs?branch=test/v1.0.0-mvp.12&per_page=1" --jq '.workflow_runs[0]|select(.conclusion=="success").id'); [ -n "$new" ] && break; sleep 15
           done
-          mkdir -p "$RUNNER_TEMP/f/old" "$RUNNER_TEMP/f/new"
-          gh run download 51867034074 -R "$R" -n StockMan-Demo -D "$RUNNER_TEMP/f/old"
+          mkdir -p "$RUNNER_TEMP/f/mvp.10" "$RUNNER_TEMP/f/mvp.11" "$RUNNER_TEMP/f/new"
+          gh run download 51867034074 -R "$R" -n StockMan-Demo -D "$RUNNER_TEMP/f/mvp.10"
+          gh run download 51936430909 -R "$R" -n StockMan-Demo -D "$RUNNER_TEMP/f/mvp.11"
           gh run download "$new" -R "$R" -n StockMan-Demo -D "$RUNNER_TEMP/f/new"
           ls -la "$RUNNER_TEMP"/f/*
           tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 | sort -V | tail -1)
-          for w in old new; do "$tools/apksigner" verify --print-certs "$RUNNER_TEMP"/f/$w/*.apk 2>/dev/null | grep "SHA-256"; "$tools/aapt2" dump badging "$RUNNER_TEMP"/f/$w/*.apk | grep -E "^package|^application:|uses-permission"; done
+          for w in mvp.10 mvp.11 new; do "$tools/apksigner" verify --print-certs "$RUNNER_TEMP"/f/$w/*.apk 2>/dev/null | grep "SHA-256"; "$tools/aapt2" dump badging "$RUNNER_TEMP"/f/$w/*.apk | grep -E "^package|^application:|uses-permission"; done
       - name: Walk it
         continue-on-error: true
         shell: bash {0}
@@ -43,4 +44,4 @@ jobs:
         run: |
           for p in shots/*.png; do python3 -c "import sys;from PIL import Image;i=Image.open(sys.argv[1]).convert('RGB');i.resize((i.width//2,i.height//2)).save(sys.argv[1])" "$p" || true; done
           git config user.name trial; git config user.email trial@users.noreply.github.com
-          git add -f shots && git commit -q -m "Pictures of the signed mvp.11 file [skip ci]" && git push -q origin HEAD:fix/tester-files-trial
+          git add -f shots && git commit -q -m "Pictures of the signed mvp.12 file [skip ci]" && git push -q origin HEAD:fix/tester-files-trial
