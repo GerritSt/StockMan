@@ -42,7 +42,7 @@ PARTS=[
  ("lame","Lame","Kreupel",["Mank"],"","’n Inligtingstuk oor bek-en-klouseer sê altwee",0),
  ("medicine","Medicine","Medisyne",["Middel"],"","",1),
  ("batch","Batch","Lotnommer",["Batch","Bondelnommer"],"Soos dit op die bottel staan.","Elanco se etiket: “Lot nr.”",1),
- ("withdrawal","Days no slaughter","Onttrekkingsperiode",["Dae voor slag","Withdrawal"],"Hoeveel dae jy ná die middel nie mag slag nie.","MSD, Elanco en Design Biologix se voubiljette",1),
+ ("withdrawal","Days no slaughter","Mag vir 21 dae nie geslag word nie",["Dae voor slag","Withdrawal"],"Hoeveel dae jy ná die middel nie mag slag nie. Op die bottel kan daar onttrekkingsperiode staan.","",1),
 ]),
 ("Hoe die app praat",[
  ("you","You","jy",["u"],"Hoe moet die app met ’n ouer boer praat?","",0),

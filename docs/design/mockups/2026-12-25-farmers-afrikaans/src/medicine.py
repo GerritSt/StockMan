@@ -1,10 +1,10 @@
 # Every text about medicine and slaughter in the app: English, Afrikaans, a note. Made from a test of the app.
 MEDICINE=[
  ('Lees dié stadig',[
-  ('21 days no slaughter', '21 dae onttrekkingsperiode', 'Onttrekkingsperiode was nie in die 8 sinne nie. So staan dit op Suid-Afrikaanse etikette.'),
-  ('1 day no slaughter', '1 dag onttrekkingsperiode', ''),
-  ('Days no slaughter', 'Dae onttrekkingsperiode', ''),
-  ('Enter the days no slaughter', 'Tik die dae onttrekkingsperiode in', ''),
+  ('21 days no slaughter', 'Mag vir 21 dae nie geslag word nie', 'Op ’n bottel kan daar onttrekkingsperiode staan, en dit beteken dieselfde.'),
+  ('1 day no slaughter', 'Mag vir 1 dag nie geslag word nie', ''),
+  ('Days no slaughter', 'Mag nie geslag word nie, dae', ''),
+  ('Enter the days no slaughter', 'Tik in vir hoeveel dae hy nie geslag mag word nie', ''),
   ('Before the slaughter date', 'Voor die slagdatum', 'By ’n bees wat verkoop is terwyl hy nog nie geslag mag word nie.'),
   ('Before the slaughter date of 2 cattle', 'Voor die slagdatum van 2 beeste', ''),
   ('Check the slaughter date', 'Kyk weer na die slagdatum', ''),

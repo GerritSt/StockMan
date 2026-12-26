@@ -39,5 +39,6 @@ The words are in [src/words.py](src/words.py) and the medicine texts in [src/med
 
 - **Gerrit, 25 December 2026:** the herd is **trop**, and Group 1 is **Groep 1**. Both are in the app. Nothing answered yet on the other words.
 - **Gerrit, 26 December 2026:** a thumbs-up on the 8 medicine sentences, and on putting all 65 texts in that Afrikaans. He gets the full list on the page to check.
+- **Gerrit, 26 December 2026,** after reading it: "I have no idea what onttrekkingsperiode mean. just do something with 'slag'". He chose **Mag vir 21 dae nie geslag word nie**. It is in the app. The [paper](words-on-paper.pdf) still has the old word.
 
 Save each answer here in the farmer's own words, with the area and never the name.

@@ -99,7 +99,7 @@ The count comes from reading the code by computer, so it is close and not exact.
 
 **The danger is real.** "No slaughter until 7 Jan" means that 7 January itself still counts: the app blocks that day too. "Nie voor 7 Jan nie" would allow slaughter one day too early. So the text says **tot en met 7 Jan.** The English has the same weakness, and "up to and including 7 Jan" would be safer there too.
 
-The app keeps the words of the label where it can. All three South African leaflets and labels that were read in Afrikaans say [onttrekkingsperiode](../research/farmers-afrikaans.md#medicine-and-slaughter).
+The South African leaflets and labels that were read in Afrikaans say [onttrekkingsperiode](../research/farmers-afrikaans.md#medicine-and-slaughter). Gerrit, who speaks Afrikaans at home, did not know the word. So the app says **Mag vir 21 dae nie geslag word nie**. A plain sentence wins from the word on the label.
 
 ## The order
 
