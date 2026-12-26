@@ -149,6 +149,8 @@ void main() {
 
       await toTheTop();
       await tapOn(tester, find.bySemanticsLabel('Change photo'));
+      expect(find.byType(InteractiveViewer), findsOneWidget);
+      await savePicture(tester, 'photos-person-open$small');
       await tap(tester, 'Remove photo');
       expect(find.text('Not yet'), findsOneWidget);
       await toTheTop();
@@ -174,6 +176,8 @@ void main() {
       final book = bookOf(tester), cow = book.farm.cattle.singleWhere((one) => one.tag == '0017').id;
       await tapOn(tester, find.byType(PhotoBox).first);
       expect(find.text('Added today by Anna'), findsOneWidget);
+      expect(find.text('Change photo'), findsNothing);
+      expect(find.byType(InteractiveViewer), findsOneWidget);
       await savePicture(tester, 'photos-animal-open$small');
       await tap(tester, 'Remove photo');
       expect(book.farm.photosOf(cow).single.bytes, withoutPlace(herd));
@@ -260,6 +264,13 @@ void main() {
     await tap(tester, 'Add photo');
     await tap(tester, 'Take a photo');
     expect(find.text('Not saved. Try again.'), findsNothing);
+    expect(find.byType(PhotoBox), findsOneWidget);
+
+    // Removing it can go wrong as well. The card is there again and says so.
+    storeOf(tester).fails = true;
+    await tapOn(tester, find.byType(PhotoBox));
+    await tap(tester, 'Remove photo');
+    expect(find.text('Not saved. Try again.'), findsOneWidget);
     expect(find.byType(PhotoBox), findsOneWidget);
   });
 
