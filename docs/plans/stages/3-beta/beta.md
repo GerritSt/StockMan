@@ -61,7 +61,7 @@ His starting point:
 - It names no disease and no treatment.
 - A [trial with invented photos](../../../research/photo-help.md#try-it-before-building) decides whether it is built at all.
 
-The reasons, costs and rules are in the [research](../../../research/photo-help.md). The [plan for the photo helper](photo-helper.md) says what the farmer sees. He picked how a photo is checked, the name Show StockMan, a place at the top and a camera on the full screen. How the AI does its work, in which [stages and with which backend](photo-backend.md), is still to be talked through with him. None of this approves building.
+The reasons, costs and rules are in the [research](../../../research/photo-help.md). The [plan for the photo helper](photo-helper.md) says what the farmer sees. He picked how a photo is checked, the name Show StockMan, a place at the top and a camera on the full screen. How the AI does its work, in which [stages and with which backend](photo-backend.md), is a proposal. He decided that the AI only proposes and the farmer saves. None of this approves building.
 
 ## Activities
 

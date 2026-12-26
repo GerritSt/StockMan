@@ -10,7 +10,7 @@ updated: 2026-12-25
 
 **Nothing is built.** On 25 December 2026 Gerrit wrote: "lets get designing on a in app foto helper". The same day he picked how the farmer checks a photo: [Beside](../../../design/mockups/2026-12-25-photo-helper/README.md#result), with the photo above the form. He also picked the name [Show StockMan](../../../design/mockups/2026-12-25-show-stockman/README.md#result), a place [at the top of every page](../../../design/mockups/2026-12-25-camera-opens/README.md#result), a camera on the full screen, and that photos it can't read are kept too. Its sign is [the ear tag](../../../design/mockups/2026-12-25-what-a-photo-says/README.md#result), the same size as the search sign.
 
-**Not settled:** how the AI turns a photo into records. He wants that less "in a box", in stages, with the backend talked through. The proposal is in [the stages and backend](photo-backend.md). The [kinds of photos](photo-kinds.md) are examples of what can turn up.
+**Not settled:** how the AI turns a photo into records. He wants that less "in a box", in stages, with the backend talked through. **Decided on 26 December:** the AI only proposes, and the farmer saves. The rest of the proposal is in [the stages and backend](photo-backend.md). The [kinds of photos](photo-kinds.md) are examples of what can turn up.
 
 **One camera for anything the farmer can see.** He takes a photo of a medicine label or a page with weights. StockMan fills in the record, and the farmer checks it before anything is saved.
 
@@ -93,10 +93,10 @@ He picked the first, for farmers and as his own favourite:
 | How to check | [Beside](../../../design/mockups/2026-12-25-photo-helper/README.md#result), picked on 25 December |
 | Name, place and opening | [Show StockMan, at the top, full screen](../../../design/mockups/2026-12-25-camera-opens/README.md#result), picked on 25 December |
 | The sign, the help page, and several things on one photo | [The ear tag](../../../design/mockups/2026-12-25-what-a-photo-says/README.md#result), picked on 25 December. The other two are nearly right, and he didn't say what is missing |
-| The stages and the backend | [Proposed on 25 December](photo-backend.md), to talk through |
+| The stages and the backend | [Proposed on 25 December](photo-backend.md). It only proposes, decided on 26 December |
 | The trial | Before 4 January, if Gerrit wants to run it |
 | Look at three bottles and one written page with Ignus | 4 January |
-| Build and test, estimated at [11 hours for the first prototype](photo-backend.md#the-stages) | After 4 January, on Gerrit's "Build it" |
+| Build and test, estimated at [10 hours for the first prototype](photo-backend.md#the-stages) | After 4 January, on Gerrit's "Build it" |
 
 **It stays out of Ignus's version.** It needs a server part and a message about privacy, and nobody knows yet how well it reads. If the trial passes, a label could be ready to try on Gerrit's own phone in the week of 11 January. That is an estimate and not a promise. A paid account for the app is a separate yes.
 

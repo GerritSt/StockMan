@@ -8,7 +8,7 @@ updated: 2026-12-25
 
 # The photo helper's stages and backend
 
-**To talk through. Nothing here is decided and nothing is built.** This belongs to [the photo helper](photo-helper.md). It changes the recipes in the [plan for the kinds of photos](photo-kinds.md), which Gerrit found too much in a box.
+**Decided on 26 December 2026: it only proposes.** The AI picks and combines actions, and the farmer saves everything. Gerrit chose this over a helper that keeps photos and notes by itself. **The rest is Claude's proposal, and nothing is built.** This belongs to [the photo helper](photo-helper.md). It changes the recipes in the [plan for the kinds of photos](photo-kinds.md), which Gerrit found too much in a box.
 
 ## In his words
 
@@ -81,7 +81,7 @@ Nobody wrote a recipe for "a page with weights, a gap and a lame cow".
 
 **A separate reader first,** such as a service that only turns a page into text, can be put before any of them. It adds a second company that sees the photo. Leave it out unless the trial shows that the models read pages badly.
 
-**Claude's pick: B, built in the shape of C.** The model gets StockMan's actions as tools from the first day. The server allows one step. Allowing more later is a setting and a few look-up tools, not a new backend. D is left out.
+**Claude's pick: B, built in the shape of C.** The model gets StockMan's actions as tools from the first day. The server allows one step. Allowing more later is a setting and a few look-up tools, not a new backend. D is off, because Gerrit chose that it only proposes.
 
 ## The backend
 
@@ -129,18 +129,18 @@ flowchart LR
 | Stage | What the farmer can do | Before the next stage | Work, estimated |
 | --- | --- | --- | --- |
 | **0. Trial** | Nothing yet. Invented photos show which model reads well | The [marks of the trial](../../../research/photo-help.md#try-it-before-building), then ten mixed photos that test the choice of actions | Ready to run, the ten photos 1 hour |
-| **1. First prototype** | Medicine and lists of tags with or without weights, on Gerrit's own phone. Other photos are kept | Real bottles and pages from Ignus. No wrong value left after the check, and faster than typing | 11 hours |
+| **1. First prototype** | Medicine and lists of tags with or without weights, on Gerrit's own phone. Other photos are kept | Real bottles and pages from Ignus. No wrong value left after the check, and faster than typing | 10 hours |
 | **2. Mixed pages** | Notes, reminders, births, the vet's paper. He can say "that is 0071" and the proposal changes | Farmers use it, and the counts show what they still type over | 4 hours |
 | **3. Looks things up** | It zooms in, checks a tag or asks one question before it proposes | Only where one look fails, and only if steps do better on the same photos | 6 hours |
 | **4. Talks** | The chat helper and a photo to his vet in the same place | Not planned yet | Not estimated |
 
-Stage 1 is 3 hours for the camera, the help page and keeping photos, 3 for the server and 5 for the actions, the draft and the check. It replaces the 9 hours in the earlier plan. Stages 1 and later wait for the trial and Gerrit's "Build it", and stay out of Ignus's version.
+Stage 1 is 2 hours for the camera and the help page, 3 for the server and 5 for the actions, the draft and the check. It was 11 hours until 26 December, when [keeping photos and taking the place out](../../../build-log/photos.md) came into the app. Those photos are made small, 900 dots for an animal, so a page that has to be read needs a larger one for the AI. Stages 1 and later wait for the trial and Gerrit's "Build it", and stay out of Ignus's version.
 
 ## Where this meets the earlier limits
 
 | Limit | In this design |
 | --- | --- |
-| **Nothing is saved before the farmer checks it** | Holds. The model can only propose. Only D breaks it |
+| **Nothing is saved before the farmer checks it** | Holds, and Gerrit chose it again on 26 December. The model can only propose |
 | **The farmer types the days no slaughter** | Holds. No action has a place for it. If the model reads another number than he types, StockMan asks him to look again |
 | **No disease and no treatment is named** | Holds. There is no such action. What a vet or farmer wrote is copied as their words |
 | **AI is not a selling point** | Holds. It is called Show StockMan |
@@ -148,7 +148,7 @@ Stage 1 is 3 hours for the camera, the help page and keeping photos, 3 for the s
 
 ## For Gerrit to decide
 
-1. **May the helper ever save something by itself?** Suggested: no, it proposes and the farmer saves. The freer way is that it keeps photos and notes by itself, with a way to undo it, and still asks for weights and medicine. That changes his first limit.
-2. **Later, for stage 3: may tags and earlier records go to the AI company?** Not needed for the first prototype.
+1. **Decided: the helper never saves by itself.** "It only proposes", 26 December 2026.
+2. **Open, and only needed for stage 3: may tags and earlier records go to the AI company?** Not needed for the first prototype.
 
 Back to [the photo helper](photo-helper.md).
