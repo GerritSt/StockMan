@@ -139,7 +139,7 @@ For the copy of 26 December and later. [Photos](../../../build-log/photos.md) ca
 
 | | Do this | This must happen |
 | --- | --- | --- |
-| 54 | On the Farm page, tap **Add your photo** and take one of anything. Then tap the photo and **Remove photo**. | Your photo stands on the page, the right way up. After removing it, StockMan's own photo is back. |
+| 54 | On the Farm page, tap the photo, then **Add your photo**, and take one of anything. Tap the photo again and slide it, then **Remove photo**. | It opens large, and your photo stands on the page the right way up. After removing it, StockMan's own photo is back. |
 | 55 | Flight mode on A. Open 0042, tap **Add photo** twice, once with the camera and once with a photo from WhatsApp. Then weigh another animal in a session. Switch flight mode off. | Both photos stand on the card at once. On B the weight comes first, and the photos follow by themselves. |
 | 56 | On B, tap your name on the profile and add a photo of yourself. | It takes the place of your letter, on B and in the list of people on A. |
 

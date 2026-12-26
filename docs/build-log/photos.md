@@ -10,9 +10,11 @@ updated: 2026-12-26
 
 ## What it does
 
-**The farm.** While the first page still shows StockMan's own photo, **Add your photo** stands on it. After that the words are gone, and a tap on the photo opens it, with **Change photo** and **Remove photo**. The profile has a line **Photo of the farm** that does the same. The farmer and the foreman may do this, as with the name of the farm.
+**The farm.** Nothing stands on the photo of the first page but the name and the number of cattle. A tap opens the photo large over the whole phone. Only there stand **Change photo** and **Remove photo**, or **Add your photo** while the page still shows StockMan's own. A wide photo starts closer, because it would be a narrow strip on a phone that is held upright. It slides sideways, two fingers go closer or further, and two quick taps show all of it. The profile has a line **Photo of the farm** that opens the same. The farmer and the foreman may change it, as with the name of the farm. A worker has no Farm page.
 
-![The first page before and after, and the photo opened](pictures/photos-farm.png)
+**Changed on 26 December 2026.** At first **Add your photo** stood on the first page, and the photo opened in a sheet, smaller than on the page itself. Gerrit asked "that when you click on it, it enlarges the photo. And then you have an option to remove or change the photo so that there's no visual clutter that is unnecessary when you simply are on the home page". The copy `mvp.10` still has the first way.
+
+![The first page, StockMan's own photo opened, and the farmer's own photo opened](pictures/photos-farm.png)
 
 **A person.** Under **Your account** stands a line **Photo** with **Add**. The photo takes the place of the letter at the top of every page, on the profile and in the list of people. Everyone changes only their own.
 
@@ -59,6 +61,7 @@ All photos were made from StockMan's own photo of a farm. None is of a real farm
 | A service that can't give smaller parts, after hours without signal | The phone goes back to asking for everything, and gets it |
 | Closing and opening the app, and older example farms | Everything is there once |
 | All the older tests of the app | They pass. Together with 36 new ones there are 1214 |
+| Opening the photo of the farm, sliding past its edges, two quick taps, turning the phone and going back | The photo is larger than on the page, stops at its edges, and shows whole |
 | What each profile may do | A worker can't change the farm, or the photo of someone else |
 
 **Not tested:**
