@@ -41,7 +41,7 @@ PARTS=[
  ("treat","Treat","Dokter",["Behandel","Medisyne gee"],"","ProAgri: “weeg, doseer, ent, dokter, KI of brand”",1),
  ("lame","Lame","Kreupel",["Mank"],"","’n Inligtingstuk oor bek-en-klouseer sê altwee",0),
  ("medicine","Medicine","Medisyne",["Middel"],"","",1),
- ("batch","Batch","Lotnommer",["Batch","Bondelnommer"],"Soos dit op die bottel staan.","Elanco se etiket: “Lot nr.”",1),
+ ("batch","Batch","Lotnommer",["Batch","Bondelnommer"],"Soos dit op die bottel staan. Dit bly so, gekies op 26 Desember.","Elanco se etiket: “Lot nr.”",1),
  ("withdrawal","Days no slaughter","Mag vir 21 dae nie geslag word nie",["Dae voor slag","Withdrawal"],"Hoeveel dae jy ná die middel nie mag slag nie. Op die bottel kan daar onttrekkingsperiode staan.","",1),
 ]),
 ("Hoe die app praat",[
