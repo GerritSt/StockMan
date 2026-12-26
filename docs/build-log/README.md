@@ -47,7 +47,8 @@ Pictures of screens go in `docs/build-log/pictures/`, and their name starts with
 
 | Task | What you get | Finished |
 | --- | --- | --- |
-| [Your account](account-page.md) | Your name, email and password fold open on the profile, and there you sign out. | 2026-12-25 |
+| [Settings in the place of the profile](settings-page.md) | The gear opens one screen with you, the farm, and large blocks for the language, your records, another farm and talking to us. | 2026-12-26 |
+| [Your account](account-page.md) | Your name, email and password fold open in the settings, and there you sign out. | 2026-12-25 |
 | [Add cattle by tag, and sort them](add-by-tag.md) | Type tag after tag and each one is an animal at once, with the breed in eight parts. Cattle without a group can be typed or ticked into one. | 2026-12-24 |
 | [One familiar feel](one-familiar-feel.md) | The older screens now look and work like the newer ones, moving a group can be undone, and the last day without slaughter can't be misread. | 2026-12-25 |
 | [One farm day with all seventeen jobs](all-jobs-day.md) | Every common job works on one day, after the app is closed, and between two phones without signal. | 2026-12-25 |

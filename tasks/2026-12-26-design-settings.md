@@ -1,6 +1,6 @@
 ---
 title: Design the settings page, which takes the place of the profile
-status: in_progress
+status: done
 phase: Design
 who: Claude, reviewed by Gerrit
 estimate: 2.5
@@ -8,6 +8,7 @@ actual: 0.3
 time: measured
 review: 0.5
 created: 2026-12-26
+done: 2026-12-26
 from: Gerrit asked on 26 December 2026, 09:24 in South Africa, to "change the your profile page to the settings page. And it should be seen in such a way that a farmer would understand it"
 ---
 
@@ -44,7 +45,7 @@ The sample farm shows the same page, with Go to my own farm. It opens with the r
 | **My records** (My rekords) | Where are my records? | Waar is my rekords? | Under StockMan |
 | | Get my records in Excel | Kry my rekords in Excel | Take my records out, which can sound like deleting |
 | **Another farm** (’n Ander plaas) | Go to the sample farm, or to my own farm | Gaan na die voorbeeldplaas, Gaan na my eie plaas | Under Farm |
-| | Join a farm | Kom by ’n plaas | Under Farm |
+| | Join a farm | Kom by ’n plaas, later in his words Sluit aan by ’n plaas | Under Farm |
 | **StockMan** | Talk to us | Praat met ons | Send feedback |
 | | About StockMan: version, and who made the built-in photo | Oor StockMan | Inside Your account |
 
@@ -64,4 +65,4 @@ He gave a thumbs-up to the plan with the gear as the suggestion.
 
 **Later, not in this plan.** Delete my account and the privacy policy need a place for [the stores](2026-12-24-account-for-the-stores.md). Your details and About StockMan have room for them.
 
-**After round 32** he picked Large blocks for looks and for farmers, and asked for a finer look: [round 33](../docs/design/mockups/2026-12-26-settings-blocks/README.md). His own time is an estimate, at most 30 minutes a round.
+**After round 32** he picked Large blocks for looks and for farmers, and asked for a finer look: [round 33](../docs/design/mockups/2026-12-26-settings-blocks/README.md). "Build it" at 13:08 in South Africa; [building](2026-12-26-settings-page.md) has its own task. His own time is an estimate, at most 30 minutes a round.

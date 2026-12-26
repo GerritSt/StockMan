@@ -46,7 +46,7 @@ The count comes from reading the code by computer, so it is close and not exact.
 
 ## How it works for the farmer
 
-- **Choosing.** The first page asks **Afrikaans** or **English,** before signing in. It starts with the language of the phone, but asks anyway, because many Afrikaans people have an English phone. It can be changed on the profile at any time.
+- **Choosing.** The first page asks **Afrikaans** or **English,** before signing in. It starts with the language of the phone, but asks anyway, because many Afrikaans people have an English phone. It can be changed in Settings at any time.
 - **For each person, not for the farm.** The father can use Afrikaans and a worker English, on the same herd. A sale recorded in one language shows in the other.
 - **What someone typed stays as it was typed.** Notes, names of groups and camps, and names of medicine are never translated.
 - **Files and print** come in the language of the person who makes them. StockMan reads its own Excel file back in both.
@@ -73,7 +73,7 @@ The count comes from reading the code by computer, so it is close and not exact.
 
 ## How the words get better
 
-**In the app.** Under Send feedback on the profile stands **Ons sê dit anders.** It opens the list of main words. The farmer taps one, types their own, and sends it with WhatsApp or whatever the phone offers. This is the feedback page that exists, with one more choice. Nothing from the farm goes along.
+**In the app.** Under Talk to us in Settings stands **Ons sê dit anders.** It opens the list of main words. The farmer taps one, types their own, and sends it with WhatsApp or whatever the phone offers. This is the feedback page that exists, with one more choice. Nothing from the farm goes along.
 
 **Deciding.** Gerrit decides, as a native speaker, with Ignus beside him.
 

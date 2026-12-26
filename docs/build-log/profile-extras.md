@@ -6,6 +6,8 @@ updated: 2026-12-24
 
 # Medicine and feedback in the profile
 
+**Since 26 December 2026 the profile is called [Settings](settings-page.md),** with a gear at the top right.
+
 ## What it does
 
 - **Medicine** shows each product you used, with its dose, its days no slaughter and its last bottle. You type a label once and pick it in every session.

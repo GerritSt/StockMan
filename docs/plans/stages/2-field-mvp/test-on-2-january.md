@@ -62,7 +62,7 @@ Phone **B** is the second one. Start with the file and **Create an account**, wi
 
 | | Do this | This must happen | Check |
 | --- | --- | --- | --- |
-| 17 | On A, open your profile, **People**, **Invite someone**, **Worker**. On B, tap **Join a farm** and type the code. | B shows the same herd. It has only Work and Herd at the bottom. | F13 |
+| 17 | On A, tap the gear, the photo of the farm, **People on the farm**, **Invite someone**, **Worker**. On B, tap **Join a farm** and type the code. | B shows the same herd. It has only Work and Herd at the bottom. | F13 |
 | 18 | On A, make that person a foreman. | B gets the Farm page too. | F13 |
 | 19 | Flight mode on both. Start a session with a different group on each phone and weigh a few. Then switch flight mode off on B, and later on A. | Both phones show both sessions, with the right names, and every weight once. | F11 |
 | 20 | Do step 19 again, with A first. | The same. | F11 |
@@ -112,10 +112,10 @@ For `mvp.8` and later. A computer walks steps 41 to 46 in every test of the app,
 | 41 | Open 0029, tap **Fix details**, then **Change** beside Kind. Choose Cow and save. Then tap **Undo**. | The button says **0029 is a cow**. After it the card says what the kind was. After Undo she is a heifer again. |
 | 42 | Start a session with Group 3, **Brand** and **Castrate**, and type **KB3**. Brand and castrate B-07. Then finish the session with one reason. | Each job has a button that names the job and B-07. Afterwards B-07 is a steer. |
 | 43 | On Work, tap **Wean** and choose Group 3. Let C-14 stay. Weigh C-11 at **152**, choose Heifer, and send it to Group 1. | The button says **Wean 1 calf**. C-11 is a heifer in Group 1, and C-14 is still a calf. |
-| 44 | On your profile, tap **Take my records out**, then **Send it to someone**. Send it to yourself and open it in Excel. | Four sheets. 0017 still has its zeros. B-07 is a steer with KB3, and the weight of C-11 is 152. |
+| 44 | Tap the gear, **My records**, **Get my records in Excel**, then **Send it to someone**. Send it to yourself and open it in Excel. | Four sheets. 0017 still has its zeros. B-07 is a steer with KB3, and the weight of C-11 is 152. |
 | 45 | Tap **Change the columns**. Leave out **Tag colour** and call **Kind** something else. Leave out the sheet **Weights**. Close the app, open the file again and send it. | The file is still the way you left it, on the phone and in Excel. **Put all back** gives the whole file. |
-| 46 | On B, tap your name on the profile, then **Change** beside Password. First type a wrong old password, then the right one. | First it says that the old password is wrong. Then it is changed, and the farm stays open. After signing out, only the new password works. |
-| 47 | On B, look for **Take my records out** on the profile. | It is not there, because only a farmer may do that. |
+| 46 | On B, tap the gear, then your name, then **Change** beside Password. First type a wrong old password, then the right one. | First it says that the old password is wrong. Then it is changed, and the farm stays open. After signing out, only the new password works. |
+| 47 | On B, tap the gear, then **My records**, and look for **Get my records in Excel**. | It is not there, because only a farmer may do that. |
 | 48 | On A, open Group 4 and tap **Move**. Choose another camp and let one animal stay behind. Save, then tap **Undo** at the bottom. | It says where the group went. After Undo the group, its camp and that animal are as before. |
 | 49 | Tap **Move** again, choose a camp and go back with the arrow of the phone. | It asks **The move is not saved** before it closes. |
 | 50 | On the herd list, tap the **+** with your thumb, also with a glove or dirty hands. Then set the letters of the phone to large and open **Sell cattle**, **Dip** and **Move a group**. | The plus is easy to hit. Every title is whole, and **Choose** or **Change** stands beside what was chosen. |
@@ -142,7 +142,7 @@ For the copy of 26 December and later. [Photos](../../../build-log/photos.md) ca
 | --- | --- | --- |
 | 54 | On the Farm page, tap the photo, then **Add your photo**, and take one of anything. Tap the photo again and slide it, then **Remove photo**. | It opens large, and your photo stands on the page the right way up. After removing it, StockMan's own photo is back. |
 | 55 | Flight mode on A. Open 0042, tap **Add photo** twice, once with the camera and once with a photo from WhatsApp. Then weigh another animal in a session. Switch flight mode off. | Both photos stand on the card at once. On B the weight comes first, and the photos follow by themselves. |
-| 56 | On B, tap your name on the profile and add a photo of yourself. | It takes the place of your letter, on B and in the list of people on A. |
+| 56 | On B, tap the gear, then your name, and add a photo of yourself. | It takes the place of your letter, in the settings on B and in the list of people on A. |
 
 **Two things that are meant to be so.** One person who signs in on two phones counts as one, so both phones can record in the same session. And a phone that is switched off can't give its session up, so the other one waits.
 

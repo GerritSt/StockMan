@@ -6,6 +6,8 @@ updated: 2026-12-26
 
 # Photos of cattle, the farm and people
 
+**Since 26 December 2026 the profile is called [Settings](settings-page.md),** with a gear at the top right.
+
 **In Ignus's version since 26 December 2026,** for the copy that Gerrit asked for on that day: "everything can go into his version". He had asked for "Profile photos, photo change of the farm in home page, photos of cattle added". There was no round of three versions. The screens use the parts he agreed to before, so that he can change the look from here.
 
 ## What it does

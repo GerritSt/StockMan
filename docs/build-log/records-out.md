@@ -6,6 +6,8 @@ updated: 2026-12-25
 
 # Take all your records out
 
+**Since 26 December 2026 the profile is called [Settings](settings-page.md),** with a gear at the top right.
+
 The file, from [round 24](../design/mockups/2026-12-25-account-and-records/README.md#result), and Two parts, from [round 25](../design/mockups/2026-12-25-control-of-the-file/README.md#result). You picked both on 25 December.
 
 ## What it does

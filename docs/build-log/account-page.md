@@ -6,6 +6,8 @@ updated: 2026-12-25
 
 # Your account
 
+**Since 26 December 2026 the profile is called [Settings](settings-page.md),** with a gear at the top right.
+
 Folds open, which you picked on 25 December in [round 24](../design/mockups/2026-12-25-account-and-records/README.md#result).
 
 ## What it does

@@ -8,7 +8,7 @@ updated: 2026-12-26
 
 # Design round 33: the settings blocks with a finer look
 
-**Waiting for Gerrit's answer.** One design, beside the blocks as he tried them in [round 32](../2026-12-26-settings/README.md#result). He asked there to "refine the actual button looks", without the outline around Your details. Open [index.html](index.html) in a browser and switch between **New look** and **As you saw it**. Design only. It does not approve building.
+**"Build it", Gerrit said on 26 December 2026,** 13:08 in South Africa. [In Ignus's version](../../../build-log/settings-page.md) since that day. One design, beside the blocks as he tried them in [round 32](../2026-12-26-settings/README.md#result). He asked there to "refine the actual button looks", without the outline around Your details. Open [index.html](index.html) in a browser and switch between **New look** and **As you saw it**.
 
 ![English, Afrikaans, and your details open](1-new-look.png)
 
