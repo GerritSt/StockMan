@@ -13,24 +13,28 @@
             </gradient>
         </aapt:attr>
     </path>
-    <!-- The shadow close behind the bull. -->
-    <group android:translateX="0.5" android:translateY="1.5">
-        <path android:fillColor="#0710160A" android:pathData="@string/bull_horns"/>
-        <path android:strokeColor="#0710160A" android:strokeWidth="5.4" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
-        <path android:strokeColor="#0710160A" android:strokeWidth="4.5" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
-        <path android:strokeColor="#0710160A" android:strokeWidth="3.7" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
-        <path android:strokeColor="#0710160A" android:strokeWidth="3" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
-        <path android:strokeColor="#0710160A" android:strokeWidth="2.3" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
-        <path android:strokeColor="#0710160A" android:strokeWidth="1.6" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
-        <path android:strokeColor="#0710160A" android:strokeWidth="0.8" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
-        <path android:fillColor="#0710160A" android:pathData="@string/bull_head"/>
-        <path android:strokeColor="#0710160A" android:strokeWidth="5.4" android:strokeLineJoin="round" android:pathData="@string/bull_head"/>
-        <path android:strokeColor="#0710160A" android:strokeWidth="4.5" android:strokeLineJoin="round" android:pathData="@string/bull_head"/>
-        <path android:strokeColor="#0710160A" android:strokeWidth="3.7" android:strokeLineJoin="round" android:pathData="@string/bull_head"/>
-        <path android:strokeColor="#0710160A" android:strokeWidth="3" android:strokeLineJoin="round" android:pathData="@string/bull_head"/>
-        <path android:strokeColor="#0710160A" android:strokeWidth="2.3" android:strokeLineJoin="round" android:pathData="@string/bull_head"/>
-        <path android:strokeColor="#0710160A" android:strokeWidth="1.6" android:strokeLineJoin="round" android:pathData="@string/bull_head"/>
-        <path android:strokeColor="#0710160A" android:strokeWidth="0.8" android:strokeLineJoin="round" android:pathData="@string/bull_head"/>
+    <!-- The shadow of the whole bull, a little off the green. -->
+    <group android:translateX="1.5" android:translateY="2.6">
+        <path android:fillColor="#08000000" android:pathData="@string/bull_horns"/>
+        <path android:strokeColor="#08000000" android:strokeWidth="7.8" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
+        <path android:strokeColor="#08000000" android:strokeWidth="6.8" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
+        <path android:strokeColor="#08000000" android:strokeWidth="5.8" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
+        <path android:strokeColor="#08000000" android:strokeWidth="4.9" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
+        <path android:strokeColor="#08000000" android:strokeWidth="4" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
+        <path android:strokeColor="#08000000" android:strokeWidth="3.2" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
+        <path android:strokeColor="#08000000" android:strokeWidth="2.4" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
+        <path android:strokeColor="#08000000" android:strokeWidth="1.6" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
+        <path android:strokeColor="#08000000" android:strokeWidth="0.8" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
+        <path android:fillColor="#08000000" android:pathData="@string/bull_head"/>
+        <path android:strokeColor="#08000000" android:strokeWidth="7.8" android:strokeLineJoin="round" android:pathData="@string/bull_head"/>
+        <path android:strokeColor="#08000000" android:strokeWidth="6.8" android:strokeLineJoin="round" android:pathData="@string/bull_head"/>
+        <path android:strokeColor="#08000000" android:strokeWidth="5.8" android:strokeLineJoin="round" android:pathData="@string/bull_head"/>
+        <path android:strokeColor="#08000000" android:strokeWidth="4.9" android:strokeLineJoin="round" android:pathData="@string/bull_head"/>
+        <path android:strokeColor="#08000000" android:strokeWidth="4" android:strokeLineJoin="round" android:pathData="@string/bull_head"/>
+        <path android:strokeColor="#08000000" android:strokeWidth="3.2" android:strokeLineJoin="round" android:pathData="@string/bull_head"/>
+        <path android:strokeColor="#08000000" android:strokeWidth="2.4" android:strokeLineJoin="round" android:pathData="@string/bull_head"/>
+        <path android:strokeColor="#08000000" android:strokeWidth="1.6" android:strokeLineJoin="round" android:pathData="@string/bull_head"/>
+        <path android:strokeColor="#08000000" android:strokeWidth="0.8" android:strokeLineJoin="round" android:pathData="@string/bull_head"/>
     </group>
     <path android:pathData="@string/bull_head">
         <aapt:attr name="android:fillColor">
@@ -40,20 +44,6 @@
             </gradient>
         </aapt:attr>
     </path>
-    <!-- The shadow of the horns, only on the head. -->
-    <group>
-        <clip-path android:pathData="@string/bull_head"/>
-        <group android:translateX="0.4" android:translateY="3">
-            <path android:fillColor="#0B4A4431" android:pathData="@string/bull_horns"/>
-            <path android:strokeColor="#0B4A4431" android:strokeWidth="5.4" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
-            <path android:strokeColor="#0B4A4431" android:strokeWidth="4.5" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
-            <path android:strokeColor="#0B4A4431" android:strokeWidth="3.7" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
-            <path android:strokeColor="#0B4A4431" android:strokeWidth="3" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
-            <path android:strokeColor="#0B4A4431" android:strokeWidth="2.3" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
-            <path android:strokeColor="#0B4A4431" android:strokeWidth="1.6" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
-            <path android:strokeColor="#0B4A4431" android:strokeWidth="0.8" android:strokeLineJoin="round" android:pathData="@string/bull_horns"/>
-        </group>
-    </group>
     <path android:pathData="@string/bull_horns">
         <aapt:attr name="android:fillColor">
             <gradient android:type="linear" android:startX="54" android:startY="32" android:endX="54" android:endY="82">
