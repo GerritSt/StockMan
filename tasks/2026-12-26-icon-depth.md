@@ -17,4 +17,4 @@ Evidence: [the page with every step](../docs/design/mockups/2026-12-26-icon-dept
 
 The first build for Android failed: the soft parts can't be made for Android 6 and 7. They now stand apart for Android 8 and newer, and older phones keep the plain bull. The automatic tests alone didn't show that, only a real build did.
 
-Next: it goes into the next app file. `mvp.12` still has the plain bull.
+The next day Gerrit chose to [raise the whole bull](2026-12-27-test-copy-mvp-13.md) instead. This icon stays on the page, beside the new one.
