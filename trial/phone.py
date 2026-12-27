@@ -52,7 +52,7 @@ def offline(): sh('svc wifi disable'); sh('svc data disable'); sh('cmd connectiv
 
 os.makedirs('shots',exist_ok=True); adb('root'); time.sleep(4); adb('wait-for-device'); offline()
 print('airplane mode',sh('settings get global airplane_mode_on').strip(), 'camera', 'back' in sh('dumpsys media.camera').lower())
-olds={n:[f'{F}/{n}/'+x for x in os.listdir(f'{F}/{n}')][0] for n in ('mvp.10','mvp.11')}; new=[f'{F}/new/'+x for x in os.listdir(F+'/new')][0]
+olds={n:[f'{F}/{n}/'+x for x in os.listdir(f'{F}/{n}')][0] for n in ('mvp.10','mvp.12')}; new=[f'{F}/new/'+x for x in os.listdir(F+'/new')][0]
 
 adb('push','trial/farm.jpg','/sdcard/DCIM/Camera/farm.jpg') ; sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/DCIM/Camera/farm.jpg'); sh('content call --method scan_volume --uri content://media --arg external_primary'); time.sleep(4)
 def kinds(): 
@@ -82,20 +82,22 @@ def update_over(name):
     tap('Choose one on this phone',wait=3); choose()
     tap('Herd'); tap('0017'); tap('Missing'); tap('Mark 0017 as missing',wait=4)
     tap('0011'); tap('Add photo'); tap('Choose one on this phone',wait=3); choose(); back()
-    tap('Farm'); tapxy(1000,140,3); tap('Your account'); tap('Add photo','Add'); tap('Choose one on this phone',wait=3); choose()
-    tap('Language (Taal)'); tap('Afrikaans',wait=3); back(); stop()
+    tap('Farm'); tapxy(1000,140,3); tap('Your details' if name=='mvp.12' else 'Your account'); tap('Add photo','Add'); tap('Choose one on this phone',wait=3); choose()
+    if name=='mvp.12': tap('Your details',wait=2,last=False); tap('Language',last=False); tap('Afrikaans',wait=3); back(); back()
+    else: tap('Language (Taal)'); tap('Afrikaans',wait=3); back()
+    stop()
     before=records(); has(f'three photos in {name}',photo_count()==3); print('   ',{p.split('/')[-1]:len(t.splitlines()) for p,t in before.items()})
     print(adb('install','-r',new).strip()); print('   ',re.findall(r'versionCode=\d+',sh('dumpsys package '+APP))[:1]); ALL.clear()
     start(18); shot('after-'+name); w=words(); has('the farm opens, still in Afrikaans','Plaas' in w and 'Trop' in w and 'Probeer' not in w)
     after=records(); has('every record from before is still there, unchanged',before and all(after.get(p,'').startswith(t) for p,t in before.items())); has('all three photos are still there',photo_count()==3)
-update_over('mvp.10'); update_over('mvp.11')
+update_over('mvp.10'); update_over('mvp.12')
 print('=== Photos of cattle open large'); tap('Trop'); tap('0011',wait=3); words(); tap('Foto van 0011','Foto','Photo',wait=3); shot('cattle-photo-large'); words(); back(); shot('0011'); back()
 gear=lambda: tapxy(1000,140,3)
 def says(what,*need):
     w=words(); return has(what,all(n in w for n in need)) or print('      missing:',[n for n in need if n not in w])
 print('=== Settings'); tap('Plaas',last=True,wait=3); gear(); shot('settings')
-says('the gear opens Settings, all in Afrikaans','Instellings','Jou besonderhede','Taal','My rekords','’n Ander plaas','Praat met ons','StockMan 1.0.0')
-tap('Jou besonderhede',wait=3); shot('your-details'); says('your details fold open in place','Naam','anna@example.com','Wagwoord','Teken uit','Praat met ons')
+says('the gear opens Settings, all in Afrikaans','Instellings','Jou besonderhede','Taal','My rekords','’n Ander plaas','Praat met ons','Oor StockMan')
+tap('Jou besonderhede',wait=3); shot('your-details'); says('your details fold open in place','Naam','anna@example.com','Wagwoord','Teken uit')
 tap('Verander foto',wait=3); shot('own-photo-large'); says('your own photo opens large','Foto van jou','Verander foto','Haal foto af'); back()
 tap('Jou besonderhede',wait=2,last=False)
 tap('Foto, mense en medisyne',wait=3); shot('farm-settings'); says('the photo opens the page of the farm','Naam van die plaas','Foto van die plaas','Mense op die plaas','Medisyne wat ons gebruik')
@@ -108,8 +110,10 @@ tap('English',wait=3); shot('language-english'); back(); says('Settings are now 
 tap('Talk to us',wait=3); shot('talk-to-us'); says('Talk to us opens','I miss something','Send'); back()
 tap('StockMan 1.0.0','About StockMan',wait=3); shot('about'); says('About shows the version','Version 1.0.0'); back()
 tap('Another farm',wait=3); shot('another-farm'); says('Another farm has both ways','Go to my own farm','Join a farm')
-tap('Join a farm',wait=4); shot('join-a-farm'); says('Join a farm opens','Code','Join the farm'); back(); back()
+tap('Join a farm',wait=4); shot('join-a-farm'); says('Join a farm opens','Type the code'); back(); back()
 if 'Your details' not in words(): gear()
 tap('Your details',wait=3); tap('Sign out',wait=3); shot('sign-out'); tap('Sign out',wait=6); shot('first-page'); says('signing out leads to the first page with Google','Continue with Google')
 kept=records(); has('signing out kept every record on the phone',sum(len(t.splitlines()) for t in kept.values())>0)
+print('=== icon'); stop(); sh('input keyevent HOME'); time.sleep(3); sh('input swipe 540 1700 540 300 200'); time.sleep(4); shot('icon-among-apps')
+sh('input keyevent HOME'); time.sleep(2); sh(f'am start -n {PAGE}'); time.sleep(.4); shot('icon-opening'); time.sleep(12)
 print('=== crashes',sh('logcat -d -b crash').count(APP)); print('kinds',kinds())
