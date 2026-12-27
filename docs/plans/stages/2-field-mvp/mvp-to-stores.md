@@ -3,7 +3,7 @@ title: From the first farm to the app stores
 summary: The route from Ignus's phone to a Beta that anyone can get, what it needs, and who does what in which order.
 status: draft
 share: true
-updated: 2026-12-24
+updated: 2026-12-27
 ---
 
 # From the first farm to the app stores
@@ -36,8 +36,8 @@ The Demo app holds invented cattle, so nothing is lost if it is ever removed. Th
 | Way | Costs | Limit | Verdict |
 | --- | --- | --- | --- |
 | **By cable from the laptop** | Free | The phone must be here | **Yes, for 4 January.** Google exempts it from its developer checks. |
-| **Sending the file** | Free | Everyone installs each update by hand | **Yes, for the Demo app only.** Once Google's checks reach South Africa, an unknown developer's app needs a one-time setup with a day's wait on each phone. |
-| **Firebase App Distribution** | Free | 500 testers, a file stays 150 days | **Only as a bridge** if more than a few people test before the Google account is open. It is a better way to send files, but they are still installed from outside the store. |
+| **Sending the file** | Free | Everyone installs each update by hand | **Yes, for the Demo app only,** by WhatsApp until Google Play takes over. Gerrit decided that on 27 December 2026. Once Google's checks reach South Africa, an unknown developer's app needs a one-time setup with a day's wait on each phone. |
+| **Firebase App Distribution** | Free | 500 testers, a file stays 150 days | **No,** since 27 December 2026. It sends the whole file each time too, and they are still installed from outside the store. |
 | **Google's free account for small groups** | Free, no ID | 50 phones, each added with a code | **No.** It only takes an ID that Android has never seen, and it leads nowhere that the store account doesn't. |
 | **Google Play internal test** | 25 US dollars once | 100 people | **Yes, for the first farm.** Updates arrive by themselves, a new version within minutes. |
 | **Google Play closed and open test** | Included | Lists of 2,000 people, then anyone | **Yes, for the other testers and the Beta.** |
