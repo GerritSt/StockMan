@@ -1,7 +1,7 @@
 ---
 title: Account and start
 summary: Someone makes an account once, picks the sample farm or their own, and after that the app opens without signal.
-updated: 2026-12-24
+updated: 2026-12-27
 ---
 
 # Account and start
@@ -58,7 +58,7 @@ Not tried: a real phone, and the online project, which does not exist yet.
 
 ## Still open
 
-- **Nobody can sign in on a real phone yet.** That needs your new Supabase project and its address in the settings file, see [the steps](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/supabase/README.md#put-it-online). Until then the app says "Signing in is not set up in this app."
+- **Signing in on a real phone works since 27 December 2026,** with Google, on Gerrit's own phone. Email and a password, and joining a farm from a second phone, were not tried on real phones yet. That is the [test on 2 January](../plans/stages/2-field-mvp/test-on-2-january.md).
 - **People** and **Join a farm** open a page that says "Not built yet". They come with the task for profiles.
 - Left out for now, as the task allows when time is short: your photo, the breeds of the farm, the medicine list and sending feedback.
 - A forgotten password can't be reset in the app yet, as planned.

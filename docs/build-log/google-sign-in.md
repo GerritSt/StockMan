@@ -1,7 +1,7 @@
 ---
 title: Sign in with Google
 summary: One tap on Continue with Google makes an account or signs in. Email and password stay.
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Sign in with Google
@@ -34,7 +34,7 @@ In `stockman/lib/`:
 - **With Supabase's own sign-in program** on the computer: a new person, the same person again, the same address by email and by Google, and Cancel.
 - **On a simulated Android 13 phone,** from the tap on the button, through the browser and back: choosing, cancelling, going back without choosing, no signal, and opening again without signal. It also works when Android closes StockMan while the browser is open, which happens on phones with little memory.
 
-**Google's own page was played by a stand-in,** because the real one was not switched on yet. The first real sign-in is still to come, on a phone.
+**Google's own page was played by a stand-in,** because the real one was not switched on yet. The first real sign-in was on 27 December 2026, on Gerrit's own phone, and it worked.
 
 ## What I decided
 
@@ -44,7 +44,7 @@ In `stockman/lib/`:
 
 ## Still open
 
-- **The first real sign-in, on a phone.** Google and Supabase are [switched on](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/supabase/README.md#let-people-sign-in-with-google) since 25 December. In a browser on a computer the online service sends you on to Google's page to choose an account. Nobody has chosen one yet, so whether the secret from Google is right shows only on 2 January.
+- **Done: the first real sign-in, on a phone.** Google and Supabase are [switched on](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/supabase/README.md#let-people-sign-in-with-google) since 25 December. In a browser on a computer the online service sends you on to Google's page to choose an account. On 27 December Gerrit chose his account on his phone and came back in StockMan signed in. So the secret from Google is right. Not tried yet: going back without choosing an account, and a second phone.
 - **The app stays on Testing at Google.** Publishing asks for a web page and a privacy policy first. Google [lets everyone in](https://support.google.com/cloud/answer/15549945) on Testing too, because StockMan only asks for a name and an email address.
 - **Google's page says "to continue to" and the address of the Supabase project,** not StockMan. That needs our own web address, so it is for later.
 - **Before real farms use it, switch Confirm email on.** While it is off, someone can make an account with another person's email address. If that person later comes with Google, both are in the same account.

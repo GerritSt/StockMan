@@ -3,7 +3,7 @@ title: Stage 2 · What Gerrit does before 4 January
 summary: The few steps for Ignus's version that no agent can do, in order, with the decisions that wait.
 status: living
 share: true
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # What Gerrit does before 4 January
@@ -14,17 +14,17 @@ updated: 2026-12-25
 
 | | Step | Why |
 | --- | --- | --- |
-| 1 | **Done on 25 December: the [online service](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/supabase/README.md#put-it-online) is online.** Email and password are switched on. No phone has used it yet. | Without it nobody can make an account, so nobody gets into the app. |
+| 1 | **Done on 25 December: the [online service](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/supabase/README.md#put-it-online) is online.** Email and password are switched on. The first phone signed in on 27 December, with Google. Two phones have not shared a farm through it yet. | Without it nobody can make an account, so nobody gets into the app. |
 | 2 | **Done on 25 December: the [signing key](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/docs/development/signing-key.md) is made.** Keep a second copy of it before real cattle go in. | A phone only takes an update with the same key. If the key is lost, every tester has to remove the app and loses their records. |
 | 3 | **Done on 25 December: GitHub has the [four secrets](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/docs/development/signing-key.md#4-give-it-to-github)** and makes the signed files by itself. | So every new copy gets a file without any step from you. |
 
-**Done on 25 December: [sign in with Google](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/supabase/README.md#let-people-sign-in-with-google) is switched on.** The way from StockMan to Google's page was tried in a browser on a computer. Nobody has chosen an account yet, so step 2 of the [test](test-on-2-january.md) is the first real sign-in. It needs no new file. If it fails, email and password work.
+**Done on 25 December: [sign in with Google](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/supabase/README.md#let-people-sign-in-with-google) is switched on.** The way from StockMan to Google's page was tried in a browser on a computer. **On 27 December Gerrit signed in with it on his own phone, and it worked.** If it fails on another phone, email and password work.
 
 Never paste a key, a password or the settings file in a chat.
 
 ## Try the newest copy on your own phone
 
-This is optional, and the sooner the better: what you find now can still be repaired before 2 January.
+**Done on 27 December with the newest copy, `mvp.13`:** it updated the older one on your phone, and signing in with Google worked. Still open there, if you have a minute: take a photo of an animal with the phone's camera. The steps below stay for a next copy.
 
 1. On the laptop, open [the run of `mvp.13`](https://github.com/GerritSt/StockMan/actions/runs/52088649002), signed in to GitHub. Under **Artifacts**, download **StockMan-Demo** and extract the zip.
 2. **Only if a StockMan Demo from before 25 December is on the phone: remove it first. Its records go with it,** because it was signed with another key. Write down or export first what you want to keep. This is needed only once.

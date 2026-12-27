@@ -3,14 +3,14 @@ title: Stage 2 · The test on 2 January
 summary: The checks of Ignus's version as one walk with two Android phones, and what the computer checks first.
 status: living
 share: true
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # The test on 2 January
 
 The checks F1 to F15 in the [release record](../../release.json) decide whether Ignus gets this version on 4 January. **Every one has to pass on the same file.**
 
-**On 2 January, take the copy that is made on the evening of 1 January.** This page then names it. **Until then `mvp.13` is there to try:** all steps below fit it. Older copies still have a profile where the steps say the gear. Choose **English** on its first page for this walk, because the steps name the English buttons. It has all seventeen common jobs, sign-in with Google, loading a list from Excel, the visit of the vet, the simple features and old weights. The common jobs get five more checks, F16 to F20, which are steps 25 to 36 below. The newer parts are steps 37 to 53. [All its automatic tests pass](../../../releases/v1.0.0-mvp.9.md). Only a phone can show a real sign-in with Google, so step 2 matters.
+**On 2 January, take the copy that is made on the evening of 1 January.** This page then names it. **Until then `mvp.13` is there to try:** all steps below fit it. Older copies still have a profile where the steps say the gear. Choose **English** on its first page for this walk, because the steps name the English buttons. It has all seventeen common jobs, sign-in with Google, loading a list from Excel, the visit of the vet, the simple features and old weights. The common jobs get five more checks, F16 to F20, which are steps 25 to 36 below. The newer parts are steps 37 to 53. [All its automatic tests pass](../../../releases/v1.0.0-mvp.9.md). Signing in with Google worked on Gerrit's own phone on 27 December. Step 2 stays, because the walk takes a new copy and a second phone.
 
 **Eight older files stay ready.** `mvp.12` is the same app with the plain bull as its icon.
 

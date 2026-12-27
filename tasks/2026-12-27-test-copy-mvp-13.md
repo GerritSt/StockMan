@@ -17,4 +17,4 @@ The whole bull of the icon now stands a little off the green, and no shadow fall
 
 The time includes about 25 minutes of waiting for GitHub. Evidence: [report](../docs/releases/v1.0.0-mvp.13.md). All 1,243 tests pass. GitHub made the file and signed it with Gerrit's key. On a phone in the computer it went over `mvp.10` and `mvp.12` with every record and photo kept.
 
-Next: Gerrit [puts it on his own phone](../docs/plans/stages/2-field-mvp/before-4-january.md#try-the-newest-copy-on-your-own-phone), and reads the [Afrikaans page for testers](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/docs/testers/toets-stockman.md) once.
+Gerrit put it on his own phone the same day. It updated the older copy, and the first real sign-in with Google worked. Next: a photo with the camera of a real phone. Gerrit also reads the [Afrikaans page for testers](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/docs/testers/toets-stockman.md) once.
