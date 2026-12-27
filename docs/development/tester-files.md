@@ -3,7 +3,7 @@ title: App files for testers
 summary: When GitHub makes a file, how you get it to a tester, who else can see it, and what changes in 2027.
 status: living
 share: false
-updated: 2026-12-24
+updated: 2026-12-27
 ---
 
 # App files for testers
@@ -27,11 +27,19 @@ Each file gets a higher number by itself. It is the date and time in London: 261
 2. Check that the sign of the key on that page is [yours](signing-key.md#2-look-at-its-sign). You only need this the first time.
 3. Under **Artifacts**, download **StockMan-Demo**. It is a zip with one file in it, such as `StockMan-Demo-261224160.apk`.
 4. **Try it on your own phone first,** as an update over the previous one.
-5. Send the `.apk` file, not the zip, with the page for testers: [English](../testers/try-stockman.md) or [Afrikaans](../testers/toets-stockman.md).
+5. Send the `.apk` file, not the zip, by WhatsApp, with the page for testers: [English](../testers/try-stockman.md) or [Afrikaans](../testers/toets-stockman.md).
 
 **Nothing there although the app changed?** The page of the run says why. If the secrets were not set yet, set them and choose **Re-run all jobs** on that run.
 
 GitHub keeps a file for 90 days. Keep the one that a tester has.
+
+## An update is the whole file again
+
+**The tester gets the whole `.apk` each time, about 62 MB,** and taps it. It goes over the older one, and the records stay. Android can't install only the part that changed from a file that you send.
+
+**Gerrit decided on 27 December 2026:** "Let's just keep it through WhatsApp, and then when we actually connect it to Google Play, we can handle it through Google Play". Google Play normally sends only what changed.
+
+Not chosen: Firebase App Distribution, because it sends the whole file too, and Shorebird, which sends small updates but is one more service to look after.
 
 ## Who can see it
 
@@ -54,7 +62,7 @@ Google is going to check who made an app, also when it doesn't come from a store
 
 ## How this fits the plan
 
-**Proposed.** These files are the bridge until the business account at Google is open, which waits for Ignus after 4 January. Then testers move to Google's test channels, as in [the path to the stores](../plans/stages/2-field-mvp/mvp-to-stores.md). The permanent app ID is not chosen yet. A new ID is a new app on the phone, so what testers recorded before does not go along.
+**Decided on 27 December 2026.** These files, sent by WhatsApp, are the bridge until the business account at Google is open, which waits for Ignus after 4 January. Then testers move to Google's test channels, as in [the path to the stores](../plans/stages/2-field-mvp/mvp-to-stores.md). The permanent app ID is not chosen yet. A new ID is a new app on the phone, so what testers recorded before does not go along.
 
 ## For agents
 
