@@ -3,7 +3,7 @@ title: Stage 2 · The test on 2 January
 summary: The checks of Ignus's version as one walk with two Android phones, and what the computer checks first.
 status: living
 share: true
-updated: 2026-12-27
+updated: 2027-01-01
 ---
 
 # The test on 2 January
@@ -11,6 +11,8 @@ updated: 2026-12-27
 The checks F1 to F15 in the [release record](../../release.json) decide whether Ignus gets this version on 4 January. **Every one has to pass on the same file.**
 
 **On 2 January, take the copy that is made on the evening of 1 January.** This page then names it. **Until then `mvp.13` is there to try:** all steps below fit it. Older copies still have a profile where the steps say the gear. Choose **English** on its first page for this walk, because the steps name the English buttons. It has all seventeen common jobs, sign-in with Google, loading a list from Excel, the visit of the vet, the simple features and old weights. The common jobs get five more checks, F16 to F20, which are steps 25 to 36 below. The newer parts are steps 37 to 53. [All its automatic tests pass](../../../releases/v1.0.0-mvp.9.md). Signing in with Google worked on Gerrit's own phone on 27 December. Step 2 stays, because the walk takes a new copy and a second phone.
+
+**Checked on the morning of 1 January: nothing in the app has changed since `mvp.13`.** A copy made tonight would be the same app with a higher number. So `mvp.13` can be the copy for this walk, unless something still goes into the app today. Gerrit chooses.
 
 **Eight older files stay ready.** `mvp.12` is the same app with the plain bull as its icon.
 
@@ -28,6 +30,16 @@ The checks F1 to F15 in the [release record](../../release.json) decide whether 
 - **Gerrit** then does the walk below, with two Android phones. Allow about an hour and a half.
 
 First do the [three steps before 2 January](before-4-january.md). Use invented cattle only.
+
+## Have this ready
+
+1. **Phone A is the phone that never had StockMan Demo.** The steps name cattle and weights of an untouched sample farm, and StockMan makes that farm only once for each account on a phone. **Try a sample farm** opens the old one again, with everything you changed in it.
+2. **Phone B is the phone that has StockMan already.** Before step 17, tap the gear, then your name, and **Sign out**. Its records stay on it. Then make the other account with another email.
+3. **Only phones that had StockMan before?** On phone A, sign out too and choose **Create an account** with an email that was not used on it. That account gets a new sample farm. Do step 2 with Google on phone B. Never remove the app for this.
+4. **The file for both phones:** download it from [the run of `mvp.13`](https://github.com/GerritSt/StockMan/actions/runs/52088649002) and keep it.
+5. **The newer file for step 16:** after that download, choose **Re-run all jobs** on the same run. It takes about a quarter of an hour, so start it before the walk.
+6. **The two Excel lists** for steps 37 and 51, on phone A: the [cattle](https://github.com/GerritSt/StockMan/raw/development/docs/plans/stages/2-field-mvp/cattle-list-for-2-january.xlsx) and the [old weights](https://github.com/GerritSt/StockMan/raw/development/docs/plans/stages/2-field-mvp/old-weights-for-2-january.xlsx).
+7. **Signal for the first steps.** The free online service sleeps after about a week without use. It was last used on 27 December, as far as we know. If signing in fails on both phones, open the Supabase dashboard and wake the project that the app uses. The older project that Supabase paused on 28 December is another one, so leave that asleep.
 
 **Stop and take a picture when a record is lost, doubled or on the wrong animal.** Don't remove the app, because the records go with it.
 

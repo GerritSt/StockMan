@@ -3,12 +3,12 @@ title: Stage 2 · What Gerrit does before 4 January
 summary: The few steps for Ignus's version that no agent can do, in order, with the decisions that wait.
 status: living
 share: true
-updated: 2026-12-27
+updated: 2027-01-01
 ---
 
 # What Gerrit does before 4 January
 
-**The app is built, with [all seventeen common jobs](../../../build-log/all-jobs-day.md).** The copy to try now is `mvp.13`. It has the [settings](../../../build-log/settings-page.md) behind the gear, the [photos](../../../build-log/photos.md), the whole app in Afrikaans, your bull as the icon, and everything of 25 December: [lists from Excel](../../../build-log/load-excel-list.md), the [visit of the vet](../../../build-log/vet-visit.md), the [simple features](simple-features.md) and [old weights](../../../build-log/old-weights.md). [All its automatic tests pass](../../../releases/v1.0.0-mvp.9.md). The copy for 2 January is made on the evening of 1 January. Eight older copies stay ready. `mvp.12` is the same app with the plain bull as its icon, `mvp.11` is that one with the profile of before, `mvp.10` is that one with the first page of before and the medicine texts in English, `mvp.9` has no photos and no Afrikaans, `mvp.8` also without the old weights, `mvp.7` also without the simple features, and `mvp.6` also without the Excel list and the vet. `mvp.2` only weighs and vaccinates. What the app can do is in the [build log](../../../build-log/README.md). These steps are left for you, because they need your accounts, your key or your phones.
+**The app is built, with [all seventeen common jobs](../../../build-log/all-jobs-day.md).** The copy to try now is `mvp.13`. It has the [settings](../../../build-log/settings-page.md) behind the gear, the [photos](../../../build-log/photos.md), the whole app in Afrikaans, your bull as the icon, and everything of 25 December: [lists from Excel](../../../build-log/load-excel-list.md), the [visit of the vet](../../../build-log/vet-visit.md), the [simple features](simple-features.md) and [old weights](../../../build-log/old-weights.md). [All its automatic tests pass](../../../releases/v1.0.0-mvp.9.md). The copy for 2 January is made on the evening of 1 January. Nothing in the app has changed since `mvp.13`, so that one can be it, if Gerrit says so. Eight older copies stay ready. `mvp.12` is the same app with the plain bull as its icon, `mvp.11` is that one with the profile of before, `mvp.10` is that one with the first page of before and the medicine texts in English, `mvp.9` has no photos and no Afrikaans, `mvp.8` also without the old weights, `mvp.7` also without the simple features, and `mvp.6` also without the Excel list and the vet. `mvp.2` only weighs and vaccinates. What the app can do is in the [build log](../../../build-log/README.md). These steps are left for you, because they need your accounts, your key or your phones.
 
 ## Before 2 January, on your laptop
 
@@ -37,7 +37,7 @@ Older copies have their own runs: [`mvp.12`](https://github.com/GerritSt/StockMa
 ## On 2 January, with two Android phones
 
 1. Download the file from GitHub, as [App files for testers](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/docs/development/tester-files.md#get-it-to-a-tester) says, and put it on both phones.
-2. Follow [the test on 2 January](test-on-2-january.md), step by step. Download the [list with invented cattle](https://github.com/GerritSt/StockMan/raw/development/docs/plans/stages/2-field-mvp/cattle-list-for-2-january.xlsx) on phone A first, for step 37.
+2. Follow [the test on 2 January](test-on-2-january.md), step by step. Its list [Have this ready](test-on-2-january.md#have-this-ready) says which phone is which. Download the [list with invented cattle](https://github.com/GerritSt/StockMan/raw/development/docs/plans/stages/2-field-mvp/cattle-list-for-2-january.xlsx) on phone A first, for step 37.
 
 ## What waits for your answer
 
