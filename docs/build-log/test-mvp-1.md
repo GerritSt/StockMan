@@ -1,12 +1,12 @@
 ---
 title: The test by computer
 summary: Someone who built none of the app tried it on a fixed copy and found no failure. The phones come on 2 January.
-updated: 2026-12-25
+updated: 2027-01-01
 ---
 
 # The test by computer
 
-**Nothing failed in `mvp.6`, the last copy that was tested this way.** It has all seventeen jobs, the three small repairs that you chose and sign-in with Google. An agent that built none of the app tried everything a computer can try. **`mvp.7` to `mvp.13` came after it.** `mvp.7` adds the Excel list and the visit of the vet, `mvp.8` the [simple features](../plans/stages/2-field-mvp/simple-features.md), `mvp.9` the [old weights](old-weights.md), `mvp.10` the [photos](photos.md), Afrikaans and the new icon, `mvp.11` a clean first page and the medicine texts in Afrikaans, `mvp.12` the [settings](settings-page.md), and `mvp.13` the [icon with depth](../design/mockups/2026-12-26-icon-depth/README.md). All their automatic tests pass, but this test by another agent was not repeated for them. The last copy, of 1 January, still needs that. None of the twenty checks is ticked off yet, because each also needs a phone or your own online project.
+**Nothing failed in `mvp.6`, the last copy that was tested this way.** It has all seventeen jobs, the three small repairs that you chose and sign-in with Google. An agent that built none of the app tried everything a computer can try. **`mvp.7` to `mvp.13` came after it.** `mvp.7` adds the Excel list and the visit of the vet, `mvp.8` the [simple features](../plans/stages/2-field-mvp/simple-features.md), `mvp.9` the [old weights](old-weights.md), `mvp.10` the [photos](photos.md), Afrikaans and the new icon, `mvp.11` a clean first page and the medicine texts in Afrikaans, `mvp.12` the [settings](settings-page.md), and `mvp.13` the [icon with depth](../design/mockups/2026-12-26-icon-depth/README.md). All their automatic tests pass, but this test by another agent was not repeated for them. On 1 January the [steps of the walk were played on `mvp.13`](../releases/v1.0.0-mvp.13.md#the-walk-of-2-january-played-on-the-computer), and nothing failed. The chat that did it had made the signing and the icon, but none of the features. None of the twenty checks is ticked off yet, because each also needs a phone or your own online project.
 
 ## What it does
 

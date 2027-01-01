@@ -12,7 +12,7 @@ The checks F1 to F15 in the [release record](../../release.json) decide whether 
 
 **On 2 January, take the copy that is made on the evening of 1 January.** This page then names it. **Until then `mvp.13` is there to try:** all steps below fit it. Older copies still have a profile where the steps say the gear. Choose **English** on its first page for this walk, because the steps name the English buttons. It has all seventeen common jobs, sign-in with Google, loading a list from Excel, the visit of the vet, the simple features and old weights. The common jobs get five more checks, F16 to F20, which are steps 25 to 36 below. The newer parts are steps 37 to 53. [All its automatic tests pass](../../../releases/v1.0.0-mvp.9.md). Signing in with Google worked on Gerrit's own phone on 27 December. Step 2 stays, because the walk takes a new copy and a second phone.
 
-**Checked on the morning of 1 January: nothing in the app has changed since `mvp.13`.** A copy made tonight would be the same app with a higher number. So `mvp.13` can be the copy for this walk, unless something still goes into the app today. Gerrit chooses.
+**Checked on the morning of 1 January: nothing in the app has changed since `mvp.13`.** A copy made tonight would be the same app with a higher number. So `mvp.13` can be the copy for this walk, unless something still goes into the app today. Gerrit chooses. That evening a computer [walked the steps on it](../../../releases/v1.0.0-mvp.13.md#the-walk-of-2-january-played-on-the-computer) in the order of this page, and nothing failed.
 
 **Eight older files stay ready.** `mvp.12` is the same app with the plain bull as its icon.
 
@@ -52,7 +52,7 @@ Call this phone **A**. Write down its name and its Android version.
 | 1 | Install the file. If a Demo from before 25 December is on it, remove that first. | **StockMan Demo** stands beside any other StockMan. | F1 |
 | 2 | Tap **Continue with Google** and go back without choosing. Tap it again and choose your account, then **Try a sample farm**. Google is [switched on since 25 December](https://github.com/GerritSt/StockMan/blob/feature/ignus-version/supabase/README.md#let-people-sign-in-with-google). Its page names an address that ends in `supabase.co`, not StockMan. That is right. | The first time StockMan says **You did not choose a Google account**. The second time you come back in StockMan with your own name. 100 invented cattle and 6 groups. | F10 |
 | 3 | Search for **17**, then for **0017**. | 17 is an Angus heifer and 0017 a Bonsmara cow. Each has its own card. | F2 |
-| 4 | Open Group 1 on the Farm page and move it to another camp. Then give it another name. | It takes its 11 cattle along. The card of 0017 still says where it stood before. | F3 |
+| 4 | Open Group 1 on the Farm page and move it to another camp. Then give it another name. | It takes its 12 cattle along, with C-11 of step 43. Before step 43 they are 11. The card of 0017 still says where it stood before. | F3 |
 | 5 | On Herd, tap the **+** (**Add cattle** in older copies), then **Type the tags** (not in `mvp.2`), and type ten tags of your own. Also try 17 again, and 017. | Ten new cattle. 17 is refused, and 017 warns that 17 and 0017 are there too. | F4 |
 | 6 | Put those ten in Group 2. | The ones without a group go down by ten. | F4 |
 | 7 | Start a session with the renamed group, **Weigh** and **Vaccinate**, with **Sample Vaccine**. | It says how many cattle before you start. | F5 |
@@ -82,7 +82,7 @@ Phone **B** is the second one. Start with the file and **Create an account**, wi
 | 21 | Flight mode on both. Move Group 3 to two different camps. Put 0017 in two different groups. Add the same new tag on both. Then switch flight mode off. | Both phones ask about all three. The first answer counts, on both phones, and the history shows both records. | F14 |
 | 22 | Start a session on A and weigh two animals. Open that session on B. | B can look and can't record. | F15 |
 | 23 | On B, tap **Take over**, with the app open on A. | A stops recording in it. B goes on with both weights there. | F15 |
-| 24 | On A, take the other person off the farm. | B loses the farm once it has signal. What that person recorded stays on A. | F12 |
+| 24 | On A, take the other person off the farm. While that person still has a session open, the app warns first, and the button says, for example, **Take Ben off anyway**. | B loses the farm once it has signal. What that person recorded stays on A. | F12 |
 
 ## The other fifteen jobs
 
